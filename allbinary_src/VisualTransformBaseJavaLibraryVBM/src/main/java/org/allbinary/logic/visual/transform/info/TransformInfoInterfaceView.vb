@@ -1,0 +1,43 @@
+' Generated Code Do Not Modify
+Option Strict Off
+Option Explicit On
+Option Infer Off
+Option Compare Binary
+
+Imports Microsoft.VisualBasic
+
+'
+' AllBinary Open License Version 1
+' Copyright (c) 2011 AllBinary
+' 
+' By agreeing to this license you and any business entity you represent are
+' legally bound to the AllBinary Open License Version 1 legal agreement.
+' 
+' You may obtain the AllBinary Open License Version 1 legal agreement from
+' AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+' 
+' Created By: Travis Berthelot
+'  
+Namespace AllBinary
+
+    Public Class TransformInfoInterfaceView
+        Implements DomNodeInterface
+        Public f_transformInfoInterface As TransformInfoInterface
+    
+
+        Public Sub New(ByVal transformInfoInterface As TransformInfoInterface)
+        Me.f_transformInfoInterface = transformInfoInterface
+        End Sub
+    
+
+        Public Overridable Overloads Function toXmlNode(ByVal document As Document) As Node
+        Return ModDomHelper.createNameValueNodes(document, TransformInfoData.getInstance().f_NAME, Me.f_transformInfoInterface.toHashMap())
+        End Function
+
+        Private Function jimpl_DomNodeInterface_toXmlNode_1(ByVal jp0 As Document) As Node Implements DomNodeInterface.toXmlNode
+            Return Me.toXmlNode(jp0)
+        End Function
+    End Class
+
+End Namespace
+

@@ -1,0 +1,66 @@
+' Generated Code Do Not Modify
+Option Strict Off
+Option Explicit On
+Option Infer Off
+Option Compare Binary
+
+Imports Microsoft.VisualBasic
+
+'
+' AllBinary Open License Version 1
+' Copyright (c) 2011 AllBinary
+' 
+' By agreeing to this license you and any business entity you represent are
+' legally bound to the AllBinary Open License Version 1 legal agreement.
+' 
+' You may obtain the AllBinary Open License Version 1 legal agreement from
+' AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+' 
+' Created By: Travis Berthelot
+'  
+Namespace AllBinary
+
+    Public Class ShippingAddressesEntityFactory
+        Public f_logUtil As LogUtil
+        Public Shared f_instance As ShippingAddressesEntityFactory
+
+        Shared Sub New()
+            ShippingAddressesEntityFactory.f_instance = New ShippingAddressesEntityFactory()
+        End Sub
+
+        Private Sub jfields_ShippingAddressesEntityFactory()
+            Me.f_logUtil = LogUtil.getInstance()
+        End Sub
+    
+
+        Public Shared Overloads Function getInstance() As ShippingAddressesEntityFactory
+        Return ShippingAddressesEntityFactory.f_instance
+        End Function
+    
+
+        Public Sub New()
+            Me.jfields_ShippingAddressesEntityFactory()
+        End Sub
+    
+
+        Public Overridable Overloads Function getInstance(ByVal userName As String) As StreetAddressesEntity
+        Try
+            Return New ShippingAddressesEntity(userName)
+        Catch jex1 As System.Exception
+            Dim jt1 As Object = JR.throwable(jex1)
+            If TypeOf jt1 Is JException Then
+                Dim e As JException = jt1
+            Dim commonStrings As CommonStrings = CommonStrings.getInstance()
+            If LogConfigTypes.f_LOGGING.contains(LogConfigTypeFactory.getInstance().f_ENTITYFACTORYERROR) Then
+                Me.f_logUtil.put(commonStrings.f_EXCEPTION, Me, "getShippingAddressesEntityInstance()", e)
+            End If
+            Return Nothing
+            Else
+                Throw
+            End If
+        End Try
+        End Function
+    End Class
+
+End Namespace
+

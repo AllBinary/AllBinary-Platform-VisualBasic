@@ -1,0 +1,60 @@
+' Generated Code Do Not Modify
+Option Strict Off
+Option Explicit On
+Option Infer Off
+Option Compare Binary
+
+Imports Microsoft.VisualBasic
+
+'
+' AllBinary Open License Version 1
+' Copyright (c) 2011 AllBinary
+' 
+' By agreeing to this license you and any business entity you represent are
+' legally bound to the AllBinary Open License Version 1 legal agreement.
+' 
+' You may obtain the AllBinary Open License Version 1 legal agreement from
+' AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+' 
+' Created By: Travis Berthelot
+'  
+Namespace AllBinary
+
+    Public Class DownloadItemsTag
+        Inherits TableTag
+    
+
+        Public Sub New()
+        Me.setTagHelperFactory(New DownloadItemsHelperFactory())
+        Me.setTagRequestHelperFactory(New DownloadItemsRequestHelperFactory())
+        End Sub
+    
+
+        Public Overloads Overrides Function doStartTag() As Integer
+        Try
+            If Me.isEnabled() Then
+                If Me.getCommand() IsNot Nothing Then
+                    If (((JString.compareTo(Me.getCommand(), GLOBALS2.f_BACKUP) <> 0) AndAlso (JString.compareTo(Me.getCommand(), GLOBALS2.f_RESTORE) <> 0)) AndAlso (JString.compareTo(Me.getCommand(), Me.f_commonStrings.f_CREATE) <> 0)) AndAlso (JString.compareTo(Me.getCommand(), Me.f_commonStrings.f_DROP) <> 0) Then
+                        Dim parentTag As Tag = Me.getParent()
+                        ParentInventoryTagHelper.getInstance().isValid(Me, parentTag)
+                        Me.getPropertiesHashMap().put(AbTagData.f_PARENT, parentTag)
+                    End If
+                    Return MyBase.doStartTag()
+                End If
+            End If
+            Return DownloadItemsTag.f_SKIP_BODY
+        Catch jex1 As System.Exception
+            Dim jt1 As Object = JR.throwable(jex1)
+            If TypeOf jt1 Is JException Then
+                Dim e As JException = jt1
+            AbResponseHandler.sendJspTagRedirect(Me.f_pageContext, e)
+            Return DownloadItemsTag.f_SKIP_BODY
+            Else
+                Throw
+            End If
+        End Try
+        End Function
+    End Class
+
+End Namespace
+

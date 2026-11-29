@@ -1,0 +1,226 @@
+' Generated Code Do Not Modify
+Option Strict Off
+Option Explicit On
+Option Infer Off
+Option Compare Binary
+
+Imports Microsoft.VisualBasic
+
+'
+' AllBinary Open License Version 1
+' Copyright (c) 2011 AllBinary
+' 
+' By agreeing to this license you and any business entity you represent are
+' legally bound to the AllBinary Open License Version 1 legal agreement.
+' 
+' You may obtain the AllBinary Open License Version 1 legal agreement from
+' AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+' 
+' Created By: Travis Berthelot
+'  
+Namespace AllBinary
+
+    Public Class MirrorImageJPanel
+        Inherits JPanel
+        Implements ImageProcessorInputCompositeInterface
+        Public f_logUtil As LogUtil
+        Public f_commonStrings As CommonStrings
+        Public f_imageStrings As ImageStrings
+        Public f_imageProcessorInput As ImageProcessorInput
+        Public f_result As BufferedImage
+        Public f_buttonGroup As ButtonGroup
+        Public f_generateJButton As JButton
+        Public f_horizontalJCheckBox As JCheckBox
+        Public f_jLabel2 As JLabel
+        Public f_jLayeredPane1 As JLayeredPane
+        Public f_jPanel1 As JPanel
+        Public f_jPanel2 As JPanel
+        Public f_jPanel3 As JPanel
+        Public f_renameJRadioButton As JRadioButton
+        Public f_verticleJCheckBox As JCheckBox
+        Public f_writeOverOriginalJRadioButton As JRadioButton
+
+        Private Sub jfields_MirrorImageJPanel()
+            Me.f_logUtil = LogUtil.getInstance()
+            Me.f_commonStrings = CommonStrings.getInstance()
+            Me.f_imageStrings = ImageStrings.getInstance()
+        End Sub
+    
+
+        Public Sub New(ByVal imageProcessorInput As ImageProcessorInput)
+            MyBase.New()
+            Me.jfields_MirrorImageJPanel()
+        
+        Me.f_logUtil.putF("Starting", Me, Me.f_commonStrings.f_CONSTRUCTOR)
+        Me.initComponents()
+        Me.f_imageProcessorInput = imageProcessorInput
+        End Sub
+    
+
+        Public Overridable Overloads Sub process()
+        Call New MirrorImageJPanel_jAnon1(Me).start()
+        End Sub
+    
+
+        Public Overloads Sub initComponents()
+        Me.f_jLayeredPane1 = New JLayeredPane()
+        Me.f_buttonGroup = New ButtonGroup()
+        Me.f_jPanel1 = New MirrorImageJPanel_jAnon2(Me)
+        Me.f_jPanel2 = New JPanel()
+        Me.f_horizontalJCheckBox = New JCheckBox()
+        Me.f_verticleJCheckBox = New JCheckBox()
+        Me.f_generateJButton = New JButton()
+        Me.f_renameJRadioButton = New JRadioButton()
+        Me.f_writeOverOriginalJRadioButton = New JRadioButton()
+        Me.f_jPanel3 = New JPanel()
+        Me.f_jLabel2 = New JLabel()
+        Dim jPanel1Layout As GroupLayout = New GroupLayout(Me.f_jPanel1)
+        Me.f_jPanel1.setLayout(jPanel1Layout)
+        jPanel1Layout.setHorizontalGroup(jPanel1Layout.createParallelGroup(org.f_jdesktop.f_layout.f_GroupLayout.f_LEADING).add(0, 522, JShort.f_MAX_VALUE))
+        jPanel1Layout.setVerticalGroup(jPanel1Layout.createParallelGroup(org.f_jdesktop.f_layout.f_GroupLayout.f_LEADING).add(0, 230, JShort.f_MAX_VALUE))
+        Me.f_horizontalJCheckBox.setSelected(True)
+        Me.f_horizontalJCheckBox.setText("Horizontal")
+        Me.f_horizontalJCheckBox.setEnabled(False)
+        Me.f_verticleJCheckBox.setText("Verticle")
+        Me.f_verticleJCheckBox.setEnabled(False)
+        Me.f_generateJButton.setText("Generate")
+        Me.f_generateJButton.addActionListener(New MirrorImageJPanel_jAnon3(Me))
+        Me.f_renameJRadioButton.setText("Save As filename_mirror")
+        Me.f_renameJRadioButton.addActionListener(New MirrorImageJPanel_jAnon4(Me))
+        Me.f_writeOverOriginalJRadioButton.setText("Write Over Original")
+        Dim jPanel2Layout As GroupLayout = New GroupLayout(Me.f_jPanel2)
+        Me.f_jPanel2.setLayout(jPanel2Layout)
+        jPanel2Layout.setHorizontalGroup(jPanel2Layout.createParallelGroup(org.f_jdesktop.f_layout.f_GroupLayout.f_LEADING).add(jPanel2Layout.createSequentialGroup().addContainerGap(org.f_jdesktop.f_layout.f_GroupLayout.f_DEFAULT_SIZE, JShort.f_MAX_VALUE).add(Me.f_verticleJCheckBox).addPreferredGap(org.f_jdesktop.f_layout.f_LayoutStyle.f_UNRELATED).add(Me.f_horizontalJCheckBox).addPreferredGap(org.f_jdesktop.f_layout.f_LayoutStyle.f_RELATED).add(Me.f_writeOverOriginalJRadioButton).addPreferredGap(org.f_jdesktop.f_layout.f_LayoutStyle.f_UNRELATED).add(Me.f_renameJRadioButton).addPreferredGap(org.f_jdesktop.f_layout.f_LayoutStyle.f_RELATED).add(Me.f_generateJButton).add(37, 37, 37)))
+        jPanel2Layout.setVerticalGroup(jPanel2Layout.createParallelGroup(org.f_jdesktop.f_layout.f_GroupLayout.f_LEADING).add(jPanel2Layout.createSequentialGroup().add(jPanel2Layout.createParallelGroup(org.f_jdesktop.f_layout.f_GroupLayout.f_BASELINE).add(Me.f_horizontalJCheckBox).add(Me.f_verticleJCheckBox).add(Me.f_writeOverOriginalJRadioButton).add(Me.f_renameJRadioButton).add(Me.f_generateJButton)).addContainerGap()))
+        Me.f_jLabel2.setText("Results:")
+        Dim jPanel3Layout As GroupLayout = New GroupLayout(Me.f_jPanel3)
+        Me.f_jPanel3.setLayout(jPanel3Layout)
+        jPanel3Layout.setHorizontalGroup(jPanel3Layout.createParallelGroup(org.f_jdesktop.f_layout.f_GroupLayout.f_LEADING).add(jPanel3Layout.createSequentialGroup().add(Me.f_jLabel2).addContainerGap(433, JShort.f_MAX_VALUE)))
+        jPanel3Layout.setVerticalGroup(jPanel3Layout.createParallelGroup(org.f_jdesktop.f_layout.f_GroupLayout.f_LEADING).add(Me.f_jLabel2))
+        Dim layout As GroupLayout = New GroupLayout(Me)
+        Me.setLayout(layout)
+        layout.setHorizontalGroup(layout.createParallelGroup(org.f_jdesktop.f_layout.f_GroupLayout.f_LEADING).add(org.f_jdesktop.f_layout.f_GroupLayout.f_TRAILING, layout.createSequentialGroup().addContainerGap().add(Me.f_jPanel3, org.f_jdesktop.f_layout.f_GroupLayout.f_DEFAULT_SIZE, org.f_jdesktop.f_layout.f_GroupLayout.f_DEFAULT_SIZE, JShort.f_MAX_VALUE).addContainerGap()).add(Me.f_jPanel1, org.f_jdesktop.f_layout.f_GroupLayout.f_DEFAULT_SIZE, org.f_jdesktop.f_layout.f_GroupLayout.f_DEFAULT_SIZE, JShort.f_MAX_VALUE).add(layout.createSequentialGroup().add(Me.f_jPanel2, org.f_jdesktop.f_layout.f_GroupLayout.f_DEFAULT_SIZE, org.f_jdesktop.f_layout.f_GroupLayout.f_DEFAULT_SIZE, JShort.f_MAX_VALUE).addContainerGap(org.f_jdesktop.f_layout.f_GroupLayout.f_DEFAULT_SIZE, JShort.f_MAX_VALUE)))
+        layout.setVerticalGroup(layout.createParallelGroup(org.f_jdesktop.f_layout.f_GroupLayout.f_LEADING).add(layout.createSequentialGroup().add(Me.f_jPanel2, org.f_jdesktop.f_layout.f_GroupLayout.f_PREFERRED_SIZE, 25, org.f_jdesktop.f_layout.f_GroupLayout.f_PREFERRED_SIZE).addPreferredGap(org.f_jdesktop.f_layout.f_LayoutStyle.f_RELATED).add(Me.f_jPanel3, org.f_jdesktop.f_layout.f_GroupLayout.f_PREFERRED_SIZE, org.f_jdesktop.f_layout.f_GroupLayout.f_DEFAULT_SIZE, org.f_jdesktop.f_layout.f_GroupLayout.f_PREFERRED_SIZE).addPreferredGap(org.f_jdesktop.f_layout.f_LayoutStyle.f_RELATED).add(Me.f_jPanel1, org.f_jdesktop.f_layout.f_GroupLayout.f_DEFAULT_SIZE, org.f_jdesktop.f_layout.f_GroupLayout.f_DEFAULT_SIZE, JShort.f_MAX_VALUE)))
+        End Sub
+    
+
+        Public Overloads Sub generateJButtonActionPerformed(ByVal evt As ActionEvent)
+        Me.process()
+        End Sub
+    
+
+        Public Overloads Sub renameJRadioButtonActionPerformed(ByVal evt As ActionEvent)
+        End Sub
+    
+
+        Public Overridable Overloads Function getImageProcessorInput() As ImageProcessorInput
+        Return Me.f_imageProcessorInput
+        End Function
+    
+
+        Public Overridable Overloads Sub setImageProcessorInput(ByVal imageProcessorInput As ImageProcessorInput)
+        Me.f_imageProcessorInput = imageProcessorInput
+        End Sub
+
+        Private Function jimpl_ImageProcessorInputCompositeInterface_getImageProcessorInput_1() As ImageProcessorInput Implements ImageProcessorInputCompositeInterface.getImageProcessorInput
+            Return Me.getImageProcessorInput()
+        End Function
+
+        Private Sub jimpl_ImageProcessorInputCompositeInterface_setImageProcessorInput_2(ByVal jp0 As ImageProcessorInput) Implements ImageProcessorInputCompositeInterface.setImageProcessorInput
+            Me.setImageProcessorInput(jp0)
+        End Sub
+    End Class
+
+    Public Class MirrorImageJPanel_jAnon1
+        Inherits Thread
+        Public jouter As MirrorImageJPanel
+
+        Public Sub New(ByVal jouter As MirrorImageJPanel)
+            MyBase.New()
+            Me.jouter = jouter
+        End Sub
+
+        Public Overloads Overrides Sub run()
+                Dim logUtil As LogUtil = LogUtil.getInstance()
+                Try
+                    Dim imageProcessorInput As ImageProcessorInput = Me.jouter.getImageProcessorInput()
+                    Dim bufferedImageArray As BufferedImage() = imageProcessorInput.getBufferedImageArray()
+                    If True Then
+                    Dim index As Integer = 0
+                    Do While index < bufferedImageArray.Length
+                        Me.jouter.f_result = MirrorImageUtil.getInstance().getImage(bufferedImageArray(index), Me.jouter.f_verticleJCheckBox.isSelected(), Me.jouter.f_horizontalJCheckBox.isSelected())
+                        Dim file As File = imageProcessorInput.getFiles()(index)
+                        If Me.jouter.f_writeOverOriginalJRadioButton.isSelected() Then
+                        ElseIf Me.jouter.f_renameJRadioButton.isSelected() Then
+                            Dim filePath As String = file.getAbsolutePath()
+                            Dim extensionIndex As Integer = JString.indexOf(filePath, Me.jouter.f_imageStrings.f_PNG_EXTENSION)
+                            filePath = JR.str(JString.substring(filePath, 0, extensionIndex)) & "_mirror" & JR.str(Me.jouter.f_imageStrings.f_PNG_EXTENSION)
+                            logUtil.putF("Renamed File: " & JR.str(filePath), Me, Me.jouter.f_commonStrings.f_RUN)
+                            file = New File(filePath)
+                        End If
+                        Dim isWritten As Boolean = ImageIO.write(CType(Me.jouter.f_result, RenderedImage), Me.jouter.f_imageStrings.f_PNG, file)
+                        logUtil.putF("File: " & JR.str(file) & " Wrote: " & JR.str(isWritten), Me, Me.jouter.f_commonStrings.f_RUN)
+                        Me.jouter.getParent().repaint()
+                    jcontinue1:
+                        index += 1
+                    Loop
+                    End If
+                    jbreak1:
+                Catch jex1 As System.Exception
+                    Dim jt1 As Object = JR.throwable(jex1)
+                    If TypeOf jt1 Is JException Then
+                        Dim e As JException = jt1
+                    logUtil.put(Me.jouter.f_commonStrings.f_EXCEPTION, Me, Me.jouter.f_commonStrings.f_RUN, e)
+                    Else
+                        Throw
+                    End If
+                End Try
+        End Sub
+    End Class
+
+    Public Class MirrorImageJPanel_jAnon2
+        Inherits JPanel
+        Public jouter As MirrorImageJPanel
+
+        Public Sub New(ByVal jouter As MirrorImageJPanel)
+            MyBase.New()
+            Me.jouter = jouter
+        End Sub
+
+        Public Overloads Sub paint(ByVal graphics As Graphics)
+                If Me.jouter.f_result IsNot Nothing Then
+                    graphics.drawImage(Me.jouter.f_result, 0, 0, Me.jouter.f_result.getWidth(Nothing), Me.jouter.f_result.getHeight(Nothing), Nothing)
+                End If
+        End Sub
+    End Class
+
+    Public Class MirrorImageJPanel_jAnon3
+        Inherits ActionListener
+        Public jouter As MirrorImageJPanel
+
+        Public Sub New(ByVal jouter As MirrorImageJPanel)
+            MyBase.New()
+            Me.jouter = jouter
+        End Sub
+
+        Public Overloads Sub actionPerformed(ByVal evt As ActionEvent)
+                Me.jouter.generateJButtonActionPerformed(evt)
+        End Sub
+    End Class
+
+    Public Class MirrorImageJPanel_jAnon4
+        Inherits ActionListener
+        Public jouter As MirrorImageJPanel
+
+        Public Sub New(ByVal jouter As MirrorImageJPanel)
+            MyBase.New()
+            Me.jouter = jouter
+        End Sub
+
+        Public Overloads Sub actionPerformed(ByVal evt As ActionEvent)
+                Me.jouter.renameJRadioButtonActionPerformed(evt)
+        End Sub
+    End Class
+
+End Namespace
+

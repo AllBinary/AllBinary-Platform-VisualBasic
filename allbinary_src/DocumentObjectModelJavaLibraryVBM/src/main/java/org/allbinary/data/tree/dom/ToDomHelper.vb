@@ -1,0 +1,39 @@
+' Generated Code Do Not Modify
+Option Strict Off
+Option Explicit On
+Option Infer Off
+Option Compare Binary
+
+Imports Microsoft.VisualBasic
+
+'
+' AllBinary Open License Version 1
+' Copyright (c) 2011 AllBinary
+' 
+' By agreeing to this license you and any business entity you represent are
+' legally bound to the AllBinary Open License Version 1 legal agreement.
+' 
+' You may obtain the AllBinary Open License Version 1 legal agreement from
+' AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+' 
+' Created By: Travis Berthelot
+'  
+Namespace AllBinary
+
+    Public Class ToDomHelper
+    
+
+        Public Sub New()
+        End Sub
+    
+
+        Public Shared Overloads Function convertNull(ByVal value As String) As String
+        If value Is Nothing Then
+            value = StringUtil.getInstance().f_NULL_STRING
+        End If
+        Return value
+        End Function
+    End Class
+
+End Namespace
+

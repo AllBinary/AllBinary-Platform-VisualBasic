@@ -1,0 +1,45 @@
+' Generated Code Do Not Modify
+Option Strict Off
+Option Explicit On
+Option Infer Off
+Option Compare Binary
+
+Imports Microsoft.VisualBasic
+
+'
+' AllBinary Open License Version 1
+' Copyright (c) 2011 AllBinary
+' 
+' By agreeing to this license you and any business entity you represent are
+' legally bound to the AllBinary Open License Version 1 legal agreement.
+' 
+' You may obtain the AllBinary Open License Version 1 legal agreement from
+' AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+' 
+' Created By: Travis Berthelot
+'  
+Namespace AllBinary
+
+    Public Class LogFactory
+        Public Shared f_LOG As Log
+
+        Shared Sub New()
+            LogFactory.f_LOG = New Log(StringUtil.getInstance().f_EMPTY_STRING, NullUtil.getInstance().f_NULL_OBJECT, StringUtil.getInstance().f_EMPTY_STRING, NullUtil.getInstance().f_NULL_OBJECT)
+        End Sub
+
+        Public Sub New()
+        End Sub
+    
+
+        Public Shared Overloads Function getInstance(ByVal specialMessage As String, ByVal anyType As Object, ByVal functionName As String, ByVal exception As Object) As Log
+        Throw JR.toThrow(New JRuntimeException())
+        End Function
+    
+
+        Public Shared Overloads Function getInstanceF(ByVal specialMessage As String, ByVal anyType As Object, ByVal functionName As String) As Log
+        Throw JR.toThrow(New JRuntimeException())
+        End Function
+    End Class
+
+End Namespace
+

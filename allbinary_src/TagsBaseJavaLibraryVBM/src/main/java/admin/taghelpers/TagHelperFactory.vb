@@ -1,0 +1,46 @@
+' Generated Code Do Not Modify
+Option Strict Off
+Option Explicit On
+Option Infer Off
+Option Compare Binary
+
+Imports Microsoft.VisualBasic
+
+' 
+' AllBinary Open License Version 1 
+' Copyright (c) 2025 AllBinary 
+'  
+' By agreeing to this license you and any business entity you represent are 
+' legally bound to the AllBinary Open License Version 1 legal agreement. 
+'  
+' You may obtain the AllBinary Open License Version 1 legal agreement from 
+' AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+'  
+' Created By: Travis Berthelot 
+'   
+Namespace AllBinary
+
+    Public Class TagHelperFactory
+        Implements TagHelperFactoryInterface
+        Public f_commonStrings As CommonStrings
+
+        Public Sub New()
+            Me.jfields_TagHelperFactory()
+        End Sub
+
+        Private Sub jfields_TagHelperFactory()
+            Me.f_commonStrings = CommonStrings.getInstance()
+        End Sub
+    
+
+        Public Overridable Overloads Function getInstance(ByVal hashMap As HashMap, ByVal pageContext As PageContext) As Object
+        Throw JR.toThrow(New JRuntimeException())
+        End Function
+
+        Private Function jimpl_TagHelperFactoryInterface_getInstance_1(ByVal jp0 As HashMap, ByVal jp1 As PageContext) As Object Implements TagHelperFactoryInterface.getInstance
+            Return Me.getInstance(jp0, jp1)
+        End Function
+    End Class
+
+End Namespace
+

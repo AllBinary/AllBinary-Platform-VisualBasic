@@ -1,0 +1,58 @@
+' Generated Code Do Not Modify
+Option Strict Off
+Option Explicit On
+Option Infer Off
+Option Compare Binary
+
+Imports Microsoft.VisualBasic
+
+'
+' AllBinary Open License Version 1
+' Copyright (c) 2011 AllBinary
+' 
+' By agreeing to this license you and any business entity you represent are
+' legally bound to the AllBinary Open License Version 1 legal agreement.
+' 
+' You may obtain the AllBinary Open License Version 1 legal agreement from
+' AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+' 
+' Created By: Travis Berthelot
+'  
+Namespace AllBinary
+
+    Public Class ColorCacheFactory
+        Public Shared f_cacheInterface As AutomaticCacheInterface
+
+        Shared Sub New()
+            ColorCacheFactory.f_cacheInterface = Nothing
+        Dim logUtil As LogUtil = LogUtil.getInstance()
+        Dim commonStrings As CommonStrings = CommonStrings.getInstance()
+        Dim STATIC_BLOCK As String = "Static Block"
+        Try
+            logUtil.putF(commonStrings.f_START, "ColorCacheFactory", STATIC_BLOCK)
+            ColorCacheFactory.f_cacheInterface = AutomaticCacheInterfaceFactory.getInstance(New ColorCacheableFactory(), CacheTypeFactory.getInstance().f_CACHE, CachePolicyFactory.getInstance().f_THIRTY_MINUTES_TEN_THOUSAND_MAX)
+            logUtil.putF(commonStrings.f_END, "ColorCacheFactory", STATIC_BLOCK)
+        Catch jex1 As System.Exception
+            Dim jt1 As Object = JR.throwable(jex1)
+            If TypeOf jt1 Is JException Then
+                Dim e As JException = jt1
+            logUtil.put(commonStrings.f_EXCEPTION, "ColorCacheFactory", STATIC_BLOCK, e)
+            Else
+                Throw
+            End If
+        End Try
+        End Sub
+    
+    
+
+        Public Sub New()
+        End Sub
+    
+
+        Public Shared Overloads Function getInstance() As AutomaticCacheInterface
+        Return ColorCacheFactory.f_cacheInterface
+        End Function
+    End Class
+
+End Namespace
+

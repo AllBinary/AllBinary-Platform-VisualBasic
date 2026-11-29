@@ -1,0 +1,92 @@
+' Generated Code Do Not Modify
+Option Strict Off
+Option Explicit On
+Option Infer Off
+Option Compare Binary
+
+Imports Microsoft.VisualBasic
+
+'
+' AllBinary Open License Version 1
+' Copyright (c) 2011 AllBinary
+' 
+' By agreeing to this license you and any business entity you represent are
+' legally bound to the AllBinary Open License Version 1 legal agreement.
+' 
+' You may obtain the AllBinary Open License Version 1 legal agreement from
+' AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+' 
+' Created By: Travis Berthelot
+'  
+Namespace AllBinary
+
+    Public Class GameFeatureItemStateListener
+        Implements ItemStateListener
+        Public f_logUtil As LogUtil
+        Public f_gameOptionsForm As GameOptionsForm
+        Public Shared f_toggleList As BasicArrayList
+
+        Shared Sub New()
+            GameFeatureItemStateListener.f_toggleList = New BasicArrayListD()
+        End Sub
+
+        Private Sub jfields_GameFeatureItemStateListener()
+            Me.f_logUtil = LogUtil.getInstance()
+        End Sub
+    
+
+        Public Sub New(ByVal gameOptionsForm As GameOptionsForm)
+            Me.jfields_GameFeatureItemStateListener()
+        Me.f_gameOptionsForm = gameOptionsForm
+        Dim gameFeatureFactory As GameFeatureFactory = GameFeatureFactory.getInstance()
+        GameFeatureItemStateListener.add(gameFeatureFactory.f_ARTIFICIAL_INTELLEGENCE_PROCESSOR)
+        GameFeatureItemStateListener.add(gameFeatureFactory.f_COLLIDABLE_INTERFACE_LAYER_PROCESSOR)
+        GameFeatureItemStateListener.add(gameFeatureFactory.f_DAMAGE_FLOATERS)
+        GameFeatureItemStateListener.add(gameFeatureFactory.f_DROPPED_ITEMS)
+        GameFeatureItemStateListener.add(gameFeatureFactory.f_GAME_INPUT_LAYER_PROCESSOR)
+        GameFeatureItemStateListener.add(gameFeatureFactory.f_HEALTH_BARS)
+        GameFeatureItemStateListener.add(gameFeatureFactory.f_SOUND)
+        GameFeatureItemStateListener.add(gameFeatureFactory.f_TICKABLE_LAYER_PROCESSOR)
+        End Sub
+    
+
+        Public Shared Overloads Sub add(ByVal gameFeature As GameFeature)
+        If Not (GameFeatureItemStateListener.f_toggleList.contains(gameFeature)) Then
+            GameFeatureItemStateListener.f_toggleList.add(gameFeature)
+        End If
+        End Sub
+    
+
+        Public Overridable Overloads Sub itemStateChanged(ByVal item As LcduiItem)
+        Try
+            Dim itemLabel As String = item.getLabel()
+            Me.f_logUtil.putF(JR.toString(New StringMaker().append(CommonLabels.getInstance().f_ITEM_LABEL).append(itemLabel)), Me, "itemStateChanged")
+            If TypeOf item Is GameConfigurationGauge Then
+                GameConfigurationUtil.getInstance().change(Me.f_gameOptionsForm, CType(item, GameConfigurationGauge))
+            ElseIf TypeOf item Is ChoiceGroup Then
+                Dim gameFeatureUtil As GameFeatureUtil = GameFeatureUtil.getInstance()
+                If gameFeatureUtil.isExclusive(itemLabel) Then
+                    gameFeatureUtil.updateExclusiveForChoiceGroup(CType(item, ChoiceGroup))
+                Else
+                    gameFeatureUtil.updateMultiple(CType(item, ChoiceGroup))
+                End If
+            End If
+        Catch jex1 As System.Exception
+            Dim jt1 As Object = JR.throwable(jex1)
+            If TypeOf jt1 Is JException Then
+                Dim e As JException = jt1
+            Dim commonStrings As CommonStrings = CommonStrings.getInstance()
+            Me.f_logUtil.put(commonStrings.f_EXCEPTION, Me, "itemStateChanged", e)
+            Else
+                Throw
+            End If
+        End Try
+        End Sub
+
+        Private Sub jimpl_ItemStateListener_itemStateChanged_1(ByVal jp0 As LcduiItem) Implements ItemStateListener.itemStateChanged
+            Me.itemStateChanged(jp0)
+        End Sub
+    End Class
+
+End Namespace
+

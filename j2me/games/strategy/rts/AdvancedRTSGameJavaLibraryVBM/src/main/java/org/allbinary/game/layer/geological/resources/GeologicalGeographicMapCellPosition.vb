@@ -1,0 +1,41 @@
+' Generated Code Do Not Modify
+Option Strict Off
+Option Explicit On
+Option Infer Off
+Option Compare Binary
+
+Imports Microsoft.VisualBasic
+
+' 
+' AllBinary Open License Version 1 
+' Copyright (c) 2006 AllBinary 
+'  
+' By agreeing to this license you and any business entity you represent are 
+' legally bound to the AllBinary Open License Version 1 legal agreement. 
+'  
+' You may obtain the AllBinary Open License Version 1 legal agreement from 
+' AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+'  
+' Created By: Travis Berthelot 
+'   
+Namespace AllBinary
+
+    Public Class GeologicalGeographicMapCellPosition
+        Inherits GeographicMapCellPosition
+        Public f_geologicalResource As GeologicalResource
+    
+
+        Public Sub New(ByVal column As Integer, ByVal row As Integer, ByVal columns As Integer, ByVal rows As Integer, ByVal width As Integer, ByVal height As Integer, ByVal geologicalResource As GeologicalResource)
+            MyBase.New(column, row, columns, rows, width, height)
+        
+        Me.f_geologicalResource = geologicalResource
+        End Sub
+    
+
+        Public Overridable Overloads Function getGeologicalResource() As GeologicalResource
+        Return Me.f_geologicalResource
+        End Function
+    End Class
+
+End Namespace
+

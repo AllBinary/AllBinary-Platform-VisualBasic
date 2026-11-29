@@ -1,0 +1,104 @@
+' Generated Code Do Not Modify
+Option Strict Off
+Option Explicit On
+Option Infer Off
+Option Compare Binary
+
+Imports Microsoft.VisualBasic
+
+'
+' AllBinary Open License Version 1
+' Copyright (c) 2011 AllBinary
+' 
+' By agreeing to this license you and any business entity you represent are
+' legally bound to the AllBinary Open License Version 1 legal agreement.
+' 
+' You may obtain the AllBinary Open License Version 1 legal agreement from
+' AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+' 
+' Created By: Travis Berthelot
+'   
+Namespace AllBinary
+
+    Public Class LogUtil
+        Public f_logger As Logger
+        Public f_logFormatUtil As LogFormatUtil
+        Public Shared f_instance As LogUtil
+
+        Shared Sub New()
+            LogUtil.f_instance = New LogUtil()
+        End Sub
+
+        Private Sub jfields_LogUtil()
+            Me.f_logger = Logger.getLogger("LogUtil")
+            Me.f_logFormatUtil = LogFormatUtil.getInstance()
+        End Sub
+    
+
+        Public Shared Overloads Function getInstance() As LogUtil
+        Return LogUtil.f_instance
+        End Function
+    
+
+        Public Sub New()
+            Me.jfields_LogUtil()
+        End Sub
+    
+
+        Public Overridable Overloads Sub init()
+        PreLogUtil.put("Loggin Initialized", Me, "init()")
+        End Sub
+    
+
+        Public Overridable Overloads Sub putL(ByVal log As Log)
+        Dim exception As Object = log.getThrowable()
+        Try
+            If exception IsNot Nothing Then
+                Dim specialMessage As String = log.getSpecialMessage()
+                Dim anyType As Object = log.getObject()
+                Dim functionName As String = log.getFunctionName()
+                Dim className As String = CommonStrings.getInstance().f_EMPTY
+                Dim clazz As String = JR.getClass(anyType)
+                If clazz IsNot Nothing Then
+                    className = clazz
+                End If
+                Dim message As String = Me.f_logFormatUtil.[get](className, functionName, specialMessage, exception)
+                Me.f_logger.log(Level.f_INFO, message)
+            End If
+        Catch jex1 As System.Exception
+            Dim jt1 As Object = JR.throwable(jex1)
+            If TypeOf jt1 Is JException Then
+                Dim e As JException = jt1
+            Else
+                Throw
+            End If
+        End Try
+        End Sub
+    
+
+        Public Overridable Overloads Sub put(ByVal specialMessage As String, ByVal anyType As Object, ByVal functionName As String, ByVal exception As Object)
+        Try
+            Dim className As String = CommonStrings.getInstance().f_EMPTY
+            Dim clazz As String = JR.getClass(anyType)
+            If clazz IsNot Nothing Then
+                className = clazz
+            End If
+            Dim message As String = Me.f_logFormatUtil.getS(className, functionName, specialMessage)
+            If exception IsNot Nothing Then
+                Me.f_logger.log(Level.f_SEVERE, message, exception)
+            Else
+                Me.f_logger.log(Level.f_INFO, message)
+            End If
+        Catch jex2 As System.Exception
+            Dim jt2 As Object = JR.throwable(jex2)
+            If TypeOf jt2 Is JException Then
+                Dim e As JException = jt2
+            Else
+                Throw
+            End If
+        End Try
+        End Sub
+    End Class
+
+End Namespace
+

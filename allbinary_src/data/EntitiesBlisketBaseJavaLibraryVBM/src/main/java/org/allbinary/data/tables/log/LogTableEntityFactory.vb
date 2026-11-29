@@ -1,0 +1,66 @@
+' Generated Code Do Not Modify
+Option Strict Off
+Option Explicit On
+Option Infer Off
+Option Compare Binary
+
+Imports Microsoft.VisualBasic
+
+'
+' AllBinary Open License Version 1
+' Copyright (c) 2011 AllBinary
+' 
+' By agreeing to this license you and any business entity you represent are
+' legally bound to the AllBinary Open License Version 1 legal agreement.
+' 
+' You may obtain the AllBinary Open License Version 1 legal agreement from
+' AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+' 
+' Created By: Travis Berthelot
+'  
+Namespace AllBinary
+
+    Public Class LogTableEntityFactory
+        Public f_logUtil As LogUtil
+        Public Shared f_instance As LogTableEntityFactory
+
+        Shared Sub New()
+            LogTableEntityFactory.f_instance = New LogTableEntityFactory()
+        End Sub
+
+        Private Sub jfields_LogTableEntityFactory()
+            Me.f_logUtil = LogUtil.getInstance()
+        End Sub
+    
+
+        Public Shared Overloads Function getInstance() As LogTableEntityFactory
+        Return LogTableEntityFactory.f_instance
+        End Function
+    
+
+        Public Sub New()
+            Me.jfields_LogTableEntityFactory()
+        End Sub
+    
+
+        Public Overridable Overloads Function getLogTableEntityInstance() As LogTableEntity
+        Try
+            Return New LogTableEntity()
+        Catch jex1 As System.Exception
+            Dim jt1 As Object = JR.throwable(jex1)
+            If TypeOf jt1 Is JException Then
+                Dim e As JException = jt1
+            If LogConfigTypes.f_LOGGING.contains(LogConfigTypeFactory.getInstance().f_ENTITYFACTORYERROR) Then
+                Dim commonStrings As CommonStrings = CommonStrings.getInstance()
+                Me.f_logUtil.put(commonStrings.f_EXCEPTION, Me, commonStrings.f_GET_INSTANCE, e)
+            End If
+            Return Nothing
+            Else
+                Throw
+            End If
+        End Try
+        End Function
+    End Class
+
+End Namespace
+
