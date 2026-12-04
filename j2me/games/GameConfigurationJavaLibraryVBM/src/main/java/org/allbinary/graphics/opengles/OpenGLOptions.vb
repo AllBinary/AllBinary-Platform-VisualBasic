@@ -27,18 +27,18 @@ Namespace AllBinary
     
 
         Public Overridable Overloads Sub init()
-        Dim openGLFeatureFactory As OpenGLFeatureFactory = OpenGLFeatureFactory.getInstance()
-        If Features.getInstance().isFeature(openGLFeatureFactory.f_OPENGL_OPTIONS) Then
+        Dim openGLFeatureFactory_ As OpenGLFeatureFactory = OpenGLFeatureFactory.getInstance()
+        If Features.getInstance().isFeature(openGLFeatureFactory_.f_OPENGL_OPTIONS) Then
             Dim openGLMultipleList As BasicArrayList = New BasicArrayListD()
-            openGLMultipleList.add(openGLFeatureFactory.f_OPENGL)
+            openGLMultipleList.add(openGLFeatureFactory_.f_OPENGL)
             GameFeatureChoiceGroups.getMultipleInstance().add("OpenGL (Complete Restart)", openGLMultipleList)
             Dim openGLVersionSelectorMultipleList As BasicArrayList = New BasicArrayListD()
-            openGLVersionSelectorMultipleList.add(openGLFeatureFactory.f_OPENGL_AUTO_SELECT)
-            openGLVersionSelectorMultipleList.add(openGLFeatureFactory.f_OPENGL_MINIMUM)
+            openGLVersionSelectorMultipleList.add(openGLFeatureFactory_.f_OPENGL_AUTO_SELECT)
+            openGLVersionSelectorMultipleList.add(openGLFeatureFactory_.f_OPENGL_MINIMUM)
             GameFeatureChoiceGroups.getExclusiveInstance().add("OpenGL Version Selector", openGLVersionSelectorMultipleList)
             Dim openGLImageColorMultipleList As BasicArrayList = New BasicArrayListD()
-            openGLImageColorMultipleList.add(openGLFeatureFactory.f_IMAGE_COLOR_DEPTH_4444)
-            openGLImageColorMultipleList.add(openGLFeatureFactory.f_IMAGE_COLOR_DEPTH_8888)
+            openGLImageColorMultipleList.add(openGLFeatureFactory_.f_IMAGE_COLOR_DEPTH_4444)
+            openGLImageColorMultipleList.add(openGLFeatureFactory_.f_IMAGE_COLOR_DEPTH_8888)
             GameFeatureChoiceGroups.getExclusiveInstance().add("OpenGL Image Color RGBA", openGLImageColorMultipleList)
         End If
         End Sub

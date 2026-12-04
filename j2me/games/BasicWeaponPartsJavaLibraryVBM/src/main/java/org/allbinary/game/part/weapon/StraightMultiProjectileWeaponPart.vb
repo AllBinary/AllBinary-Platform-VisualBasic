@@ -31,13 +31,13 @@ Namespace AllBinary
         End Sub
     
 
-        Public Shared Overloads Function createStraightMultiProjectileWeaponPart(ByVal animationInterface As Animation, ByVal weaponLayerCircularStaticPool As WeaponLayerCircularPool) As StraightMultiProjectileWeaponPart
-        Return New StraightMultiProjectileWeaponPart(animationInterface, AllBinaryLayer.f_NULL_ALLBINARY_LAYER, weaponLayerCircularStaticPool, 2, WeaponProperties.f_NULL_WEAPON_PROPERTIES, NoScoreable.getInstance(), RelativeRelationship.f_NULL_RELATIVE_RELATIONSHIP)
+        Public Shared Overloads Function createStraightMultiProjectileWeaponPart(ByVal animationInterface_ As Animation, ByVal weaponLayerCircularStaticPool As WeaponLayerCircularPool) As StraightMultiProjectileWeaponPart
+        Return New StraightMultiProjectileWeaponPart(animationInterface_, AllBinaryLayer.f_NULL_ALLBINARY_LAYER, weaponLayerCircularStaticPool, 2, WeaponProperties.f_NULL_WEAPON_PROPERTIES, NoScoreable.getInstance(), RelativeRelationship.f_NULL_RELATIVE_RELATIONSHIP)
         End Function
     
 
-        Public Sub New(ByVal animationInterface As Animation, ByVal sourceLayerInterface As AllBinaryLayer, ByVal weaponLayerCircularStaticPool As WeaponLayerCircularPool, ByVal total As Integer, ByVal weaponProperties As WeaponProperties, ByVal scoreableInterface As ScoreableInterface, ByVal relativeRelationship As RelativeRelationship)
-            MyBase.New(animationInterface, sourceLayerInterface, weaponProperties, scoreableInterface, relativeRelationship)
+        Public Sub New(ByVal animationInterface_ As Animation, ByVal sourceLayerInterface As AllBinaryLayer, ByVal weaponLayerCircularStaticPool As WeaponLayerCircularPool, ByVal total As Integer, ByVal weaponProperties_ As WeaponProperties, ByVal scoreableInterface_ As ScoreableInterface, ByVal relativeRelationship_ As RelativeRelationship)
+            MyBase.New(animationInterface_, sourceLayerInterface, weaponProperties_, scoreableInterface_, relativeRelationship_)
             Me.jfields_StraightMultiProjectileWeaponPart()
         
         Me.f_total = total
@@ -45,7 +45,7 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overloads Overrides Sub processScore(ByVal allbinaryLayerManager As AllBinaryLayerManager, ByVal angle As Short, ByVal otherAngle As Short, ByVal weaponProperties As WeaponProperties, ByVal scoreableInterface As ScoreableInterface)
+        Public Overloads Overrides Sub processScore(ByVal allbinaryLayerManager_ As AllBinaryLayerManager, ByVal angle As Short, ByVal otherAngle As Short, ByVal weaponProperties_ As WeaponProperties, ByVal scoreableInterface_ As ScoreableInterface)
         Dim sourceLayerInterface As AllBinaryLayer = Me.getOwnerLayerInterface()
         Dim reducedWidth As Integer = ((sourceLayerInterface.getWidth() * 8) \ 10)
         Dim halfWidth As Integer = (reducedWidth >> 1)
@@ -55,7 +55,7 @@ Namespace AllBinary
         Dim beamX As Integer = 0
         Dim cosine As Long = 0L
         Dim beamY As Integer = 0
-        Dim weaponLayer As WeaponLayer = Nothing
+        Dim weaponLayer_ As WeaponLayer = Nothing
         Dim increment As Integer = reducedWidth \ (Me.f_total - 1)
         Dim [next] As Integer = -(halfWidth)
         If True Then
@@ -65,8 +65,8 @@ Namespace AllBinary
             beamX = CInt((sine \ Me.f_noDecimalTrigTable.f_SCALE))
             cosine = ([next] * Me.f_noDecimalTrigTable.cos(CInt(angle)))
             beamY = -(CInt((cosine \ Me.f_noDecimalTrigTable.f_SCALE)))
-            weaponLayer = Me.f_weaponLayerCircularStaticPool.getInstanceWeaponLayer(sourceLayerInterface, x + beamX, y + beamY, 0, CInt(angle), CInt(otherAngle), weaponProperties, scoreableInterface)
-            allbinaryLayerManager.append(weaponLayer)
+            weaponLayer_ = Me.f_weaponLayerCircularStaticPool.getInstanceWeaponLayer(sourceLayerInterface, x + beamX, y + beamY, 0, CInt(angle), CInt(otherAngle), weaponProperties_, scoreableInterface_)
+            allbinaryLayerManager_.append(weaponLayer_)
             [next] = [next] + increment
         jcontinue1:
             index += 1

@@ -22,9 +22,9 @@ Namespace AllBinary
 
     Public Interface PathFindingNodeCostInfoFactoryInterface
         Inherits PathFindingNodeCostInfoFactoryBaseInterface
-        Overloads Function getInstance(ByVal comingFromGeographicMapCellPosition As GeographicMapCellPosition, ByVal geographicMapCellPosition As GeographicMapCellPosition, ByVal costFromStart As Long, ByVal costToEnd As Long) As PathFindingNodeCostInfo
-        Overloads Function getInstance(ByVal comingFromGeographicMapCellPosition As GeographicMapCellPosition, ByVal geographicMapCellPosition As GeographicMapCellPosition) As PathFindingNodeCostInfo
-        Overloads Function getTotalCost(ByVal comingFromGeographicMapCellPosition As GeographicMapCellPosition, ByVal geographicMapCellPosition As GeographicMapCellPosition) As Long
+        Overloads Function getInstance(ByVal comingFromGeographicMapCellPosition As GeographicMapCellPosition, ByVal geographicMapCellPosition_ As GeographicMapCellPosition, ByVal costFromStart As Long, ByVal costToEnd As Long) As PathFindingNodeCostInfo
+        Overloads Function getInstance(ByVal comingFromGeographicMapCellPosition As GeographicMapCellPosition, ByVal geographicMapCellPosition_ As GeographicMapCellPosition) As PathFindingNodeCostInfo
+        Overloads Function getTotalCost(ByVal comingFromGeographicMapCellPosition As GeographicMapCellPosition, ByVal geographicMapCellPosition_ As GeographicMapCellPosition) As Long
     End Interface
 
 End Namespace

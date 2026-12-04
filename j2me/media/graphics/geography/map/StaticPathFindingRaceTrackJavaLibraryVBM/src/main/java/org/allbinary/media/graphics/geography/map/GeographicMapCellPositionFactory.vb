@@ -38,17 +38,17 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overloads Overrides Function getInstance(ByVal geographicMapInterface As BasicGeographicMap) As BasicGeographicMapCellPositionFactory
-        Dim commonStrings As CommonStrings = CommonStrings.getInstance()
-        Dim allBinaryTiledLayer As AllBinaryTiledLayer = geographicMapInterface.getAllBinaryTiledLayer()
-        Dim geographicMapCellPositionFactoryCanBeNull As Object = GeographicMapCellPositionFactory.f_hashtable.[get](allBinaryTiledLayer.getDataId())
+        Public Overloads Overrides Function getInstance(ByVal geographicMapInterface_ As BasicGeographicMap) As BasicGeographicMapCellPositionFactory
+        Dim commonStrings_ As CommonStrings = CommonStrings.getInstance()
+        Dim allBinaryTiledLayer_ As AllBinaryTiledLayer = geographicMapInterface_.getAllBinaryTiledLayer()
+        Dim geographicMapCellPositionFactoryCanBeNull As Object = GeographicMapCellPositionFactory.f_hashtable.[get](allBinaryTiledLayer_.getDataId())
         If geographicMapCellPositionFactoryCanBeNull Is Nothing Then
-            Me.f_logUtil.putF(JR.toString(New StringMaker().append("Creating GeographicMapCellPositionFactory for TileLayer: ").appendint(allBinaryTiledLayer.getDataId().intValue())), Me, commonStrings.f_GET_INSTANCE)
-            geographicMapCellPositionFactoryCanBeNull = New BasicGeographicMapCellPositionFactory(geographicMapInterface)
-            GeographicMapCellPositionFactory.f_hashtable.put(allBinaryTiledLayer.getDataId(), geographicMapCellPositionFactoryCanBeNull)
+            Me.f_logUtil.putF(JR.toString(New StringMaker().append("Creating GeographicMapCellPositionFactory for TileLayer: ").appendint(allBinaryTiledLayer_.getDataId().intValue())), Me, commonStrings_.f_GET_INSTANCE)
+            geographicMapCellPositionFactoryCanBeNull = New BasicGeographicMapCellPositionFactory(geographicMapInterface_)
+            GeographicMapCellPositionFactory.f_hashtable.put(allBinaryTiledLayer_.getDataId(), geographicMapCellPositionFactoryCanBeNull)
             Return CType(geographicMapCellPositionFactoryCanBeNull, BasicGeographicMapCellPositionFactory)
         Else
-            Me.f_logUtil.putF(JR.toString(New StringMaker().append("Reusing GeographicMapCellPositionFactory for TileLayer: ").appendint(allBinaryTiledLayer.getDataId().intValue())), Me, commonStrings.f_GET_INSTANCE)
+            Me.f_logUtil.putF(JR.toString(New StringMaker().append("Reusing GeographicMapCellPositionFactory for TileLayer: ").appendint(allBinaryTiledLayer_.getDataId().intValue())), Me, commonStrings_.f_GET_INSTANCE)
             Return CType(geographicMapCellPositionFactoryCanBeNull, BasicGeographicMapCellPositionFactory)
         End If
         End Function

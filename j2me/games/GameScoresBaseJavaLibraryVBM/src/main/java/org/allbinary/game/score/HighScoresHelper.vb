@@ -42,17 +42,17 @@ Namespace AllBinary
     
 
         Public Overloads Overrides Function getNextHighScores() As HighScores
-        Dim highScores As HighScores = Me.f_highScoresArrayP(Me.f_circularIndexUtil.getIndex())
+        Dim highScores_ As HighScores = Me.f_highScoresArrayP(Me.f_circularIndexUtil.getIndex())
         Dim index As Integer = 0
-        Do While ((highScores.getTotal() < 1) OrElse (Me.f_lastIndex = Me.f_circularIndexUtil.getIndex())) AndAlso (index < Me.f_highScoresArrayP.Length)
+        Do While ((highScores_.getTotal() < 1) OrElse (Me.f_lastIndex = Me.f_circularIndexUtil.getIndex())) AndAlso (index < Me.f_highScoresArrayP.Length)
             Me.f_circularIndexUtil.[next]()
-            highScores = Me.f_highScoresArrayP(Me.f_circularIndexUtil.getIndex())
+            highScores_ = Me.f_highScoresArrayP(Me.f_circularIndexUtil.getIndex())
             index += 1
         jcontinue1:
         Loop
         jbreak1:
         Me.f_lastIndex = Me.f_circularIndexUtil.getIndex()
-        Return highScores
+        Return highScores_
         End Function
     
 
@@ -61,12 +61,12 @@ Namespace AllBinary
             Return False
         End If
         Dim anyScores As Boolean = False
-        Dim highScores As HighScores = Nothing
+        Dim highScores_ As HighScores = Nothing
         If True Then
         Dim index As Integer = Me.f_highScoresArrayP.Length - 1
         Do While index >= 0
-            highScores = Me.f_highScoresArrayP(index)
-            If highScores.getTotal() > 0 Then
+            highScores_ = Me.f_highScoresArrayP(index)
+            If highScores_.getTotal() > 0 Then
                 anyScores = True
             End If
         jcontinue2:

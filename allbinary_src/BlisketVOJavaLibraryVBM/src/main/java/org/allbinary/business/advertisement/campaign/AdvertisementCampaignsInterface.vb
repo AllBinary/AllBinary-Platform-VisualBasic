@@ -21,7 +21,7 @@ Imports Microsoft.VisualBasic
 Namespace AllBinary
 
     Public Interface AdvertisementCampaignsInterface
-        Overloads Sub add(ByVal advertisementInterface As AdvertisementInterface)
+        Overloads Sub add(ByVal advertisementInterface_ As AdvertisementInterface)
         Overloads Function [get](ByVal index As Integer) As AdvertisementInterface
         Overloads Function size() As Integer
         Overloads Function isEnabled() As Boolean

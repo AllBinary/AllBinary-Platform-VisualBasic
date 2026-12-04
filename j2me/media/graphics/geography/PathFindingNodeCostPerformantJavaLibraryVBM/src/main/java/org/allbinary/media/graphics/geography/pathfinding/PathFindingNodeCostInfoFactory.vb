@@ -28,16 +28,16 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overloads Overrides Sub create(ByVal geographicMapInterface As BasicGeographicMap, ByVal goingToGeographicMapCellPosition As GeographicMapCellPosition, ByVal geographicMapCellPosition As GeographicMapCellPosition, ByVal costFromStart As Long, ByVal costToEnd As Long)
+        Public Overloads Overrides Sub create(ByVal geographicMapInterface_ As BasicGeographicMap, ByVal goingToGeographicMapCellPosition As GeographicMapCellPosition, ByVal geographicMapCellPosition_ As GeographicMapCellPosition, ByVal costFromStart As Long, ByVal costToEnd As Long)
         End Sub
     
 
-        Public Overloads Overrides Function getTotalCost(ByVal geographicMapInterface As BasicGeographicMap, ByVal comingFromGeographicMapCellPosition As GeographicMapCellPosition, ByVal geographicMapCellPosition As GeographicMapCellPosition) As Long
-        Dim geographicMapCellType As GeographicMapCellType = geographicMapInterface.getCellTypeAt(comingFromGeographicMapCellPosition)
-        Dim geographicMapCellType2 As GeographicMapCellType = geographicMapInterface.getCellTypeAt(geographicMapCellPosition)
-        Dim raceTrackGeographicMapCellType As RaceTrackGeographicMapCellType = CType(geographicMapCellType, RaceTrackGeographicMapCellType)
+        Public Overloads Overrides Function getTotalCost(ByVal geographicMapInterface_ As BasicGeographicMap, ByVal comingFromGeographicMapCellPosition As GeographicMapCellPosition, ByVal geographicMapCellPosition_ As GeographicMapCellPosition) As Long
+        Dim geographicMapCellType_ As GeographicMapCellType = geographicMapInterface_.getCellTypeAt(comingFromGeographicMapCellPosition)
+        Dim geographicMapCellType2 As GeographicMapCellType = geographicMapInterface_.getCellTypeAt(geographicMapCellPosition_)
+        Dim raceTrackGeographicMapCellType_ As RaceTrackGeographicMapCellType = CType(geographicMapCellType_, RaceTrackGeographicMapCellType)
         Dim raceTrackGeographicMapCellType2 As RaceTrackGeographicMapCellType = CType(geographicMapCellType2, RaceTrackGeographicMapCellType)
-        Return (CLng(raceTrackGeographicMapCellType.getTravelCost())) + raceTrackGeographicMapCellType2.getTravelCost()
+        Return (CLng(raceTrackGeographicMapCellType_.getTravelCost())) + raceTrackGeographicMapCellType2.getTravelCost()
         End Function
     End Class
 

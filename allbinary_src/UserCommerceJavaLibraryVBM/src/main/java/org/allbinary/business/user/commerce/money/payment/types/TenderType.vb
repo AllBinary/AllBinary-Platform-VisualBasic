@@ -29,8 +29,8 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Function isEqual(ByVal tenderType As TenderType) As Boolean
-        If JString.compareTo(JR.toString(Me), JR.toString(tenderType)) = 0 Then
+        Public Overridable Overloads Function isEqual(ByVal tenderType_ As TenderType) As Boolean
+        If JString.compareTo(JR.toString(Me), JR.toString(tenderType_)) = 0 Then
             Return True
         Else
             Return False

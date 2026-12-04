@@ -47,11 +47,11 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Sub putL(ByVal log As Log)
-        Dim specialMessage As String = log.getSpecialMessage()
-        Dim anyType As Object = log.getObject()
-        Dim functionName As String = log.getFunctionName()
-        Dim exception As Object = log.getThrowable()
+        Public Overridable Overloads Sub putL(ByVal log_ As Log)
+        Dim specialMessage As String = log_.getSpecialMessage()
+        Dim anyType As Object = log_.getObject()
+        Dim functionName As String = log_.getFunctionName()
+        Dim exception As Object = log_.getThrowable()
         Me.put(specialMessage, anyType, functionName, exception)
         End Sub
     
@@ -61,8 +61,8 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Sub putFS(ByVal specialMessage As String, ByVal [string] As String, ByVal functionName As String)
-        Me.putS(specialMessage, [string], functionName, NullUtil.getInstance().f_NULL_OBJECT)
+        Public Overridable Overloads Sub putFS(ByVal specialMessage As String, ByVal string_ As String, ByVal functionName As String)
+        Me.putS(specialMessage, string_, functionName, NullUtil.getInstance().f_NULL_OBJECT)
         End Sub
     
 
@@ -74,9 +74,9 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Sub putS(ByVal specialMessage As String, ByVal [string] As String, ByVal functionName As String, ByVal exception As Object)
+        Public Overridable Overloads Sub putS(ByVal specialMessage As String, ByVal string_ As String, ByVal functionName As String, ByVal exception As Object)
         Dim className As String = Me.f_LABEL
-        className = JString.newString(JR.toString(New StringMaker().append([string]).append(Me.f_commonSeps.f_COLON).append(JInteger.toHexString(TsUtil.getInstance().hashCode([string])))))
+        className = JString.newString(JR.toString(New StringMaker().append(string_).append(Me.f_commonSeps.f_COLON).append(JInteger.toHexString(TsUtil.getInstance().hashCode(string_)))))
         Dim message As String = Me.f_logFormatUtil.[get](className, functionName, specialMessage, exception)
         android.f_util.f_Log.i(Me.f_LABEL, message)
         End Sub

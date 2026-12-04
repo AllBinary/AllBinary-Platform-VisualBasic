@@ -37,7 +37,7 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Function create(ByVal raceTrackGeographicMap As RaceTrackGeographicMap) As CustomMapGeneratorBase
+        Public Overridable Overloads Function create(ByVal raceTrackGeographicMap_ As RaceTrackGeographicMap) As CustomMapGeneratorBase
         Return New CustomMapGeneratorBase()
         End Function
     End Class

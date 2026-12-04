@@ -25,8 +25,8 @@ Namespace AllBinary
         Public f_name As String
     
 
-        Public Sub New(ByVal angle As Short, ByVal name As String)
-            MyBase.New(angle)
+        Public Sub New(ByVal angle_ As Short, ByVal name As String)
+            MyBase.New(angle_)
         
         Me.f_name = name
         End Sub

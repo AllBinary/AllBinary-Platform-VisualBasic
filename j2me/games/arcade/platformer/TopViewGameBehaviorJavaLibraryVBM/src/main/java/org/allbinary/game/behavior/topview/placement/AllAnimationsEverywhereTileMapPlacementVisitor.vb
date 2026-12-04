@@ -27,22 +27,22 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overloads Overrides Sub visit(ByVal lastMap As TiledMap, ByVal mapData As Integer()())
-        Dim size As Integer = mapData.Length
-        Dim size2 As Integer = mapData(0).Length - 7
+        Public Overloads Overrides Sub visit(ByVal lastMap As TiledMap, ByVal mapData_ As Integer()())
+        Dim size As Integer = mapData_.Length
+        Dim size2 As Integer = mapData_(0).Length - 7
         If True Then
         Dim index As Integer = 0
         Do While index < size
             If True Then
             Dim index2 As Integer = 0
             Do While index2 < size2
-                mapData(index)(index2) = 1
-                mapData(index)(index2 + 1) = 17
-                mapData(index)(index2 + 2) = 33
-                mapData(index)(index2 + 3) = 49
-                mapData(index)(index2 + 4) = 65
-                mapData(index)(index2 + 5) = 81
-                mapData(index)(index2 + 6) = 97
+                mapData_(index)(index2) = 1
+                mapData_(index)(index2 + 1) = 17
+                mapData_(index)(index2 + 2) = 33
+                mapData_(index)(index2 + 3) = 49
+                mapData_(index)(index2 + 4) = 65
+                mapData_(index)(index2 + 5) = 81
+                mapData_(index)(index2 + 6) = 97
             jcontinue2:
                 index2 = index2 + 7
             Loop

@@ -43,25 +43,25 @@ Namespace AllBinary
 
         Public Sub New()
             Me.jfields_CancelTouchButtonInputFactory()
-        Dim basicTouchInputFactory As BasicTouchInputFactory = BasicTouchInputFactory.getInstance()
+        Dim basicTouchInputFactory_ As BasicTouchInputFactory = BasicTouchInputFactory.getInstance()
         If True Then
         Dim index As Integer = Me.f_cancelInputArray.Length - 1
         Do While index >= 0
-            Me.f_cancelInputArray(index) = basicTouchInputFactory.f_NONE
+            Me.f_cancelInputArray(index) = basicTouchInputFactory_.f_NONE
         jcontinue1:
             index -= 1
         Loop
         End If
         jbreak1:
-        Me.f_cancelInputArray(basicTouchInputFactory.f_UP.getSourceId()) = basicTouchInputFactory.f_DOWN
-        Me.f_cancelInputArray(basicTouchInputFactory.f_DOWN.getSourceId()) = basicTouchInputFactory.f_UP
-        Me.f_cancelInputArray(basicTouchInputFactory.f_LEFT.getSourceId()) = basicTouchInputFactory.f_RIGHT
-        Me.f_cancelInputArray(basicTouchInputFactory.f_RIGHT.getSourceId()) = basicTouchInputFactory.f_LEFT
+        Me.f_cancelInputArray(basicTouchInputFactory_.f_UP.getSourceId()) = basicTouchInputFactory_.f_DOWN
+        Me.f_cancelInputArray(basicTouchInputFactory_.f_DOWN.getSourceId()) = basicTouchInputFactory_.f_UP
+        Me.f_cancelInputArray(basicTouchInputFactory_.f_LEFT.getSourceId()) = basicTouchInputFactory_.f_RIGHT
+        Me.f_cancelInputArray(basicTouchInputFactory_.f_RIGHT.getSourceId()) = basicTouchInputFactory_.f_LEFT
         End Sub
     
 
-        Public Overridable Overloads Function getCancel(ByVal touchButtonInput As TouchButtonInput) As TouchButtonInput
-        Return Me.f_cancelInputArray(touchButtonInput.getSourceId())
+        Public Overridable Overloads Function getCancel(ByVal touchButtonInput_ As TouchButtonInput) As TouchButtonInput
+        Return Me.f_cancelInputArray(touchButtonInput_.getSourceId())
         End Function
     End Class
 

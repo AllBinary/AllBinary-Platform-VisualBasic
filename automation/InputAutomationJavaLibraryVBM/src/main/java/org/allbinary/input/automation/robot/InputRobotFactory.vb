@@ -48,13 +48,13 @@ Namespace AllBinary
         Try
             Dim graphenv As GraphicsEnvironment = GraphicsEnvironment.getLocalGraphicsEnvironment()
             Dim screens As GraphicsDevice() = graphenv.getScreenDevices()
-            Dim inputRobotInterface As InputRobotInterface = Nothing
+            Dim inputRobotInterface_ As InputRobotInterface = Nothing
             If True Then
             Dim i As Integer = 0
             Do While i < screens.Length
-                inputRobotInterface = CType(New InputRobot(screens(i)), InputRobotInterface)
-                Me.f_logUtil.putF("Adding Robot: " & JR.str(inputRobotInterface.getName()), Me, "getRobots")
-                Me.[get]().put(inputRobotInterface.getName(), inputRobotInterface)
+                inputRobotInterface_ = CType(New InputRobot(screens(i)), InputRobotInterface)
+                Me.f_logUtil.putF("Adding Robot: " & JR.str(inputRobotInterface_.getName()), Me, "getRobots")
+                Me.[get]().put(inputRobotInterface_.getName(), inputRobotInterface_)
             jcontinue1:
                 i += 1
             Loop
@@ -64,7 +64,7 @@ Namespace AllBinary
         Catch jex1 As System.Exception
             Dim jt1 As Object = JR.throwable(jex1)
             If TypeOf jt1 Is JException Then
-                Dim e As JException = jt1
+                Dim e_ As JException = jt1
             Me.f_logUtil.putF(Me.f_commonStrings.f_EXCEPTION, Me, Me.f_commonStrings.f_CONSTRUCTOR)
             Else
                 Throw
@@ -78,10 +78,10 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Sub add(ByVal inputRobotInterface As InputRobotInterface)
-        Me.f_logUtil.putF("Adding InputRobotInterface: " & JR.str(inputRobotInterface.getName()), Me, "add")
-        Me.[get]().put(inputRobotInterface.getName(), inputRobotInterface)
-        Dim helpSet As HelpSet = inputRobotInterface.getHelpSet()
+        Public Overridable Overloads Sub add(ByVal inputRobotInterface_ As InputRobotInterface)
+        Me.f_logUtil.putF("Adding InputRobotInterface: " & JR.str(inputRobotInterface_.getName()), Me, "add")
+        Me.[get]().put(inputRobotInterface_.getName(), inputRobotInterface_)
+        Dim helpSet As HelpSet = inputRobotInterface_.getHelpSet()
         If Me.f_helpSetListenerInterface IsNot Nothing Then
             If helpSet IsNot Nothing Then
                 If Not (JavaHelpSetNotifier.isNotified(helpSet)) Then
@@ -89,7 +89,7 @@ Namespace AllBinary
                     Me.f_helpSetListenerInterface.helpSetAdded(helpSetEvent)
                 End If
             Else
-                Me.f_logUtil.putF("Null HelpSet For: " & JR.str(inputRobotInterface.getName()), Me, "add")
+                Me.f_logUtil.putF("Null HelpSet For: " & JR.str(inputRobotInterface_.getName()), Me, "add")
             End If
         Else
             Me.f_logUtil.putF("No HelpSet Listener", Me, "add")
@@ -105,8 +105,8 @@ Namespace AllBinary
         If True Then
         Dim index As Integer = 0
         Do While index < size
-            Dim inputRobotInterface As InputRobotInterface = InputRobotFactory.getInstance().[get](CType(nameArray(index), String))
-            InputRobotFactory.loadLibrary(inputRobotInterface)
+            Dim inputRobotInterface_ As InputRobotInterface = InputRobotFactory.getInstance().[get](CType(nameArray(index), String))
+            InputRobotFactory.loadLibrary(inputRobotInterface_)
         jcontinue2:
             index += 1
         Loop
@@ -115,24 +115,24 @@ Namespace AllBinary
         End Sub
     
 
-        Public Shared Overloads Sub loadLibraries(ByVal collection As Collection)
-        Dim logUtil As LogUtil = LogUtil.getInstance()
-        logUtil.putF("Loading Libraries", "InputRobotFactory", "loadLibraries")
-        Dim iterator As Iterator = collection.iterator()
-        Do While iterator.hasNext()
-            InputRobotFactory.loadLibrary(CType(iterator.[next](), InputRobotInterface))
+        Public Shared Overloads Sub loadLibraries(ByVal collection_ As Collection)
+        Dim logUtil_ As LogUtil = LogUtil.getInstance()
+        logUtil_.putF("Loading Libraries", "InputRobotFactory", "loadLibraries")
+        Dim iterator_ As Iterator = collection_.iterator()
+        Do While iterator_.hasNext()
+            InputRobotFactory.loadLibrary(CType(iterator_.[next](), InputRobotInterface))
         jcontinue3:
         Loop
         jbreak3:
         End Sub
     
 
-        Public Shared Overloads Sub loadLibrary(ByVal inputRobotInterface As InputRobotInterface)
-        Dim logUtil As LogUtil = LogUtil.getInstance()
-        If InterfaceUtil.isImplemented("SecuredNativeLibraryInterface", inputRobotInterface) Then
-            logUtil.putF("Loading Library: " & JR.str(inputRobotInterface.getName()), "InputRobotFactory", "loadLibraries")
-            Dim securedNativeLibraryInterface As SecuredNativeLibraryInterface = CType(inputRobotInterface, SecuredNativeLibraryInterface)
-            securedNativeLibraryInterface.load()
+        Public Shared Overloads Sub loadLibrary(ByVal inputRobotInterface_ As InputRobotInterface)
+        Dim logUtil_ As LogUtil = LogUtil.getInstance()
+        If InterfaceUtil.isImplemented("SecuredNativeLibraryInterface", inputRobotInterface_) Then
+            logUtil_.putF("Loading Library: " & JR.str(inputRobotInterface_.getName()), "InputRobotFactory", "loadLibraries")
+            Dim securedNativeLibraryInterface_ As SecuredNativeLibraryInterface = CType(inputRobotInterface_, SecuredNativeLibraryInterface)
+            securedNativeLibraryInterface_.load()
         End If
         End Sub
     
@@ -140,17 +140,17 @@ Namespace AllBinary
         Public Overridable Overloads Sub unloadLibraries()
         Me.f_logUtil.putF("Unloading Libraries", Me, "unloadLibraries")
         Dim [set] As [Set] = Me.[get]().keySet()
-        Dim inputRobotInterface As InputRobotInterface = Nothing
+        Dim inputRobotInterface_ As InputRobotInterface = Nothing
         Dim inputRobotArray As Object() = [set].toArray()
         Dim size As Integer = inputRobotArray.Length
         If True Then
         Dim index As Integer = 0
         Do While index < size
-            inputRobotInterface = Me.[get](CType(inputRobotArray(index), String))
-            If InterfaceUtil.isImplemented("SecuredNativeLibraryInterface", inputRobotInterface) Then
-                Me.f_logUtil.putF("Unloading Library: " & JR.str(inputRobotInterface.getName()), Me, "unloadLibraries")
-                Dim securedNativeLibraryInterface As SecuredNativeLibraryInterface = CType(inputRobotInterface, SecuredNativeLibraryInterface)
-                securedNativeLibraryInterface.unload()
+            inputRobotInterface_ = Me.[get](CType(inputRobotArray(index), String))
+            If InterfaceUtil.isImplemented("SecuredNativeLibraryInterface", inputRobotInterface_) Then
+                Me.f_logUtil.putF("Unloading Library: " & JR.str(inputRobotInterface_.getName()), Me, "unloadLibraries")
+                Dim securedNativeLibraryInterface_ As SecuredNativeLibraryInterface = CType(inputRobotInterface_, SecuredNativeLibraryInterface)
+                securedNativeLibraryInterface_.unload()
             End If
         jcontinue4:
             index += 1

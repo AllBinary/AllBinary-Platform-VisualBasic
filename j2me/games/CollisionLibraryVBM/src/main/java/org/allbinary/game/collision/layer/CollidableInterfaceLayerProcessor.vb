@@ -30,16 +30,16 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overloads Overrides Sub processAt(ByVal allBinaryLayerManager As AllBinaryLayerManager, ByVal layerInterface As AllBinaryLayer, ByVal index As Integer)
-        Dim collidableInterfaceCompositeInterface As CollidableInterfaceCompositeInterface = CType(layerInterface, CollidableInterfaceCompositeInterface)
-        If collidableInterfaceCompositeInterface.getCollidableInferface().isCollidable(CType(collidableInterfaceCompositeInterface, CollidableCompositeLayer)) Then
-            AllBinaryCollisionManager.getInstance().process(Me.getLayerManager(), collidableInterfaceCompositeInterface, index)
+        Public Overloads Overrides Sub processAt(ByVal allBinaryLayerManager_ As AllBinaryLayerManager, ByVal layerInterface_ As AllBinaryLayer, ByVal index As Integer)
+        Dim collidableInterfaceCompositeInterface_ As CollidableInterfaceCompositeInterface = CType(layerInterface_, CollidableInterfaceCompositeInterface)
+        If collidableInterfaceCompositeInterface_.getCollidableInferface().isCollidable(CType(collidableInterfaceCompositeInterface_, CollidableCompositeLayer)) Then
+            AllBinaryCollisionManager.getInstance().process(Me.getLayerManager(), collidableInterfaceCompositeInterface_, index)
         End If
         End Sub
     
 
-        Public Overloads Overrides Function isProcessorLayer(ByVal layerInterface As AllBinaryLayer) As Boolean
-        If layerInterface.implmentsCollidableInterface() Then
+        Public Overloads Overrides Function isProcessorLayer(ByVal layerInterface_ As AllBinaryLayer) As Boolean
+        If layerInterface_.implmentsCollidableInterface() Then
             Return True
         Else
             Return False

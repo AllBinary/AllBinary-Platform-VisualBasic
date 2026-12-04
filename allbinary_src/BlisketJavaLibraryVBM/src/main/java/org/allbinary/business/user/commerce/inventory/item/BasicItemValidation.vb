@@ -34,9 +34,9 @@ Namespace AllBinary
         End Sub
     
 
-        Public Sub New(ByVal itemInterface As ItemInterface)
+        Public Sub New(ByVal itemInterface_ As ItemInterface)
             Me.jfields_BasicItemValidation()
-        Me.f_itemInterface = itemInterface
+        Me.f_itemInterface = itemInterface_
         End Sub
     
 
@@ -45,26 +45,26 @@ Namespace AllBinary
             If ((Me.f_itemInterface.getId() Is Nothing) OrElse (JString.length(Me.f_itemInterface.getId()) < 1)) OrElse (JString.length(Me.f_itemInterface.getId()) > AbSqlData.f_MAXNUM) Then
                 Return False
             End If
-            Dim stringValidationUtil As StringValidationUtil = StringValidationUtil.getInstance()
-            If (Me.f_itemInterface.getId() IsNot Nothing) AndAlso (Not (stringValidationUtil.isNumber(Me.f_itemInterface.getId()))) Then
+            Dim stringValidationUtil_ As StringValidationUtil = StringValidationUtil.getInstance()
+            If (Me.f_itemInterface.getId() IsNot Nothing) AndAlso (Not (stringValidationUtil_.isNumber(Me.f_itemInterface.getId()))) Then
                 Return False
             End If
             If ((Me.f_itemInterface.getNumber() Is Nothing) OrElse (JString.length(Me.f_itemInterface.getNumber()) < 1)) OrElse (JString.length(Me.f_itemInterface.getNumber()) > AbSqlData.f_MAXNUM) Then
                 Return False
             End If
-            If (Me.f_itemInterface.getNumber() IsNot Nothing) AndAlso (Not (stringValidationUtil.isNumber(Me.f_itemInterface.getNumber()))) Then
+            If (Me.f_itemInterface.getNumber() IsNot Nothing) AndAlso (Not (stringValidationUtil_.isNumber(Me.f_itemInterface.getNumber()))) Then
                 Return False
             End If
             If ((Me.f_itemInterface.getInBaskets() Is Nothing) OrElse (JString.length(Me.f_itemInterface.getInBaskets()) < 1)) OrElse (JString.length(Me.f_itemInterface.getInBaskets()) > AbSqlData.f_MAXNUM) Then
                 Return False
             End If
-            If (Me.f_itemInterface.getInBaskets() IsNot Nothing) AndAlso (Not (stringValidationUtil.isNumber(Me.f_itemInterface.getInBaskets()))) Then
+            If (Me.f_itemInterface.getInBaskets() IsNot Nothing) AndAlso (Not (stringValidationUtil_.isNumber(Me.f_itemInterface.getInBaskets()))) Then
                 Return False
             End If
             If ((Me.f_itemInterface.getWeight() Is Nothing) OrElse (JString.length(Me.f_itemInterface.getWeight()) < 1)) OrElse (JString.length(Me.f_itemInterface.getWeight()) > Me.f_MAXWEIGHT) Then
                 Return False
             End If
-            If (Me.f_itemInterface.getWeight() IsNot Nothing) AndAlso (Not (stringValidationUtil.isNumber(Me.f_itemInterface.getWeight()))) Then
+            If (Me.f_itemInterface.getWeight() IsNot Nothing) AndAlso (Not (stringValidationUtil_.isNumber(Me.f_itemInterface.getWeight()))) Then
                 Return False
             End If
             If ((Me.f_itemInterface.getEnabled() Is Nothing) OrElse (JString.length(Me.f_itemInterface.getEnabled()) < 1)) OrElse (JString.length(Me.f_itemInterface.getEnabled()) > AbSqlData.f_MAXSTRING) Then
@@ -131,26 +131,26 @@ Namespace AllBinary
             If ((Me.f_itemInterface.getId() Is Nothing) OrElse (JString.length(Me.f_itemInterface.getId()) < 1)) OrElse (JString.length(Me.f_itemInterface.getId()) > AbSqlData.f_MAXNUM) Then
                 stringBuffer.append("Id is invalid. Must be number < " & JR.str(AbSqlData.f_MAXNUM) & " and > 0 digits.<br />")
             End If
-            Dim stringValidationUtil As StringValidationUtil = StringValidationUtil.getInstance()
-            If (Me.f_itemInterface.getId() IsNot Nothing) AndAlso (Not (stringValidationUtil.isNumber(Me.f_itemInterface.getId()))) Then
+            Dim stringValidationUtil_ As StringValidationUtil = StringValidationUtil.getInstance()
+            If (Me.f_itemInterface.getId() IsNot Nothing) AndAlso (Not (stringValidationUtil_.isNumber(Me.f_itemInterface.getId()))) Then
                 stringBuffer.append("Id is invalid. Must be > 0.<br />")
             End If
             If ((Me.f_itemInterface.getNumber() Is Nothing) OrElse (JString.length(Me.f_itemInterface.getNumber()) < 1)) OrElse (JString.length(Me.f_itemInterface.getNumber()) > AbSqlData.f_MAXNUM) Then
                 stringBuffer.append("Number of items is invalid. Must be number < " & JR.str(AbSqlData.f_MAXNUM) & " and > 0 digits.<br />")
             End If
-            If (Me.f_itemInterface.getNumber() IsNot Nothing) AndAlso (Not (stringValidationUtil.isNumber(Me.f_itemInterface.getNumber()))) Then
+            If (Me.f_itemInterface.getNumber() IsNot Nothing) AndAlso (Not (stringValidationUtil_.isNumber(Me.f_itemInterface.getNumber()))) Then
                 stringBuffer.append("Number of items value is not a valid number.<br />")
             End If
             If ((Me.f_itemInterface.getInBaskets() Is Nothing) OrElse (JString.length(Me.f_itemInterface.getInBaskets()) < 1)) OrElse (JString.length(Me.f_itemInterface.getInBaskets()) > AbSqlData.f_MAXNUM) Then
                 stringBuffer.append("Number in baskets is invalid. Must be < " & JR.str(AbSqlData.f_MAXNUM) & " and > 0 digits.<br />")
             End If
-            If (Me.f_itemInterface.getInBaskets() IsNot Nothing) AndAlso (Not (stringValidationUtil.isNumber(Me.f_itemInterface.getInBaskets()))) Then
+            If (Me.f_itemInterface.getInBaskets() IsNot Nothing) AndAlso (Not (stringValidationUtil_.isNumber(Me.f_itemInterface.getInBaskets()))) Then
                 stringBuffer.append("In Baskets value is not a valid number.<br />")
             End If
             If ((Me.f_itemInterface.getWeight() Is Nothing) OrElse (JString.length(Me.f_itemInterface.getWeight()) < 1)) OrElse (JString.length(Me.f_itemInterface.getWeight()) > Me.f_MAXWEIGHT) Then
                 stringBuffer.append("Weight value is invalid. Must be < " & JR.str(Me.f_MAXWEIGHT) & " and > 0 digits.<br />")
             End If
-            If (Me.f_itemInterface.getWeight() IsNot Nothing) AndAlso (Not (stringValidationUtil.isNumber(Me.f_itemInterface.getWeight()))) Then
+            If (Me.f_itemInterface.getWeight() IsNot Nothing) AndAlso (Not (stringValidationUtil_.isNumber(Me.f_itemInterface.getWeight()))) Then
                 stringBuffer.append("Weight value is not a valid number.<br />")
             End If
             If ((Me.f_itemInterface.getEnabled() Is Nothing) OrElse (JString.length(Me.f_itemInterface.getEnabled()) < 1)) OrElse (JString.length(Me.f_itemInterface.getEnabled()) > AbSqlData.f_MAXSTRING) Then
@@ -216,7 +216,7 @@ Namespace AllBinary
         End Function
     
 
-        Public Overloads Overrides Function toValidationInfoNode(ByVal document As Document) As Node
+        Public Overloads Overrides Function toValidationInfoNode(ByVal document_ As Document) As Node
         Return Nothing
         End Function
     End Class

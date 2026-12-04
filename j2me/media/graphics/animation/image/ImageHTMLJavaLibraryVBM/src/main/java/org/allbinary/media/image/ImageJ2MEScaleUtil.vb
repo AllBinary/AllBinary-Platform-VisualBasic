@@ -51,8 +51,8 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Function scale(ByVal image As Image, ByVal width As Integer, ByVal height As Integer) As Image
-        Return image
+        Public Overridable Overloads Function scale(ByVal image_ As Image, ByVal width As Integer, ByVal height As Integer) As Image
+        Return image_
         End Function
     End Class
 

@@ -49,15 +49,15 @@ Namespace AllBinary
         End Function
     
 
-        Public Overloads Overrides Function offer(ByVal emailInterface As EmailInterface) As Boolean
-        Me.offer(CObj(emailInterface))
-        Me.post(emailInterface)
+        Public Overloads Overrides Function offer(ByVal emailInterface_ As EmailInterface) As Boolean
+        Me.offer(CObj(emailInterface_))
+        Me.post(emailInterface_)
         Return True
         End Function
     
 
-        Public Overloads Sub remove(ByVal emailInterface As EmailInterface)
-        Me.remove(CObj(emailInterface))
+        Public Overloads Sub remove(ByVal emailInterface_ As EmailInterface)
+        Me.remove(CObj(emailInterface_))
         End Sub
     
 
@@ -66,9 +66,9 @@ Namespace AllBinary
         End Function
     
 
-        Public Overloads Sub post(ByVal emailInterface As EmailInterface)
-        If Me.send(emailInterface) Then
-            Me.remove(emailInterface)
+        Public Overloads Sub post(ByVal emailInterface_ As EmailInterface)
+        If Me.send(emailInterface_) Then
+            Me.remove(emailInterface_)
             Me.processAllUnsent()
         End If
         End Sub
@@ -79,9 +79,9 @@ Namespace AllBinary
         If True Then
         Dim index As Integer = 0
         Do While index < size
-            Dim emailInterface As EmailInterface = CType(Me.f_queueVector.[get](index), EmailInterface)
-            If Me.send(emailInterface) Then
-                Me.remove(emailInterface)
+            Dim emailInterface_ As EmailInterface = CType(Me.f_queueVector.[get](index), EmailInterface)
+            If Me.send(emailInterface_) Then
+                Me.remove(emailInterface_)
                 Me.processAllUnsent()
             End If
         jcontinue1:
@@ -92,14 +92,14 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overloads Function send(ByVal emailInterface As EmailInterface) As Boolean
+        Public Overloads Function send(ByVal emailInterface_ As EmailInterface) As Boolean
         Try
             If LogConfigTypes.f_LOGGING.contains(LogConfigTypeFactory.getInstance().f_EMAILLOGGING) Then
-                Me.f_logUtil.putF("Sending: " & JR.str(emailInterface.log()), Me, "send")
+                Me.f_logUtil.putF("Sending: " & JR.str(emailInterface_.log()), Me, "send")
             End If
-            Transport.send(emailInterface.getMimeMessage())
+            Transport.send(emailInterface_.getMimeMessage())
             If LogConfigTypes.f_LOGGING.contains(LogConfigTypeFactory.getInstance().f_EMAILLOGGING) Then
-                Me.f_logUtil.putF("Email Send Debug: " & JR.str(emailInterface.getDebugInfo()), Me, "send")
+                Me.f_logUtil.putF("Email Send Debug: " & JR.str(emailInterface_.getDebugInfo()), Me, "send")
             End If
             Return True
         Catch jex1 As System.Exception
@@ -107,7 +107,7 @@ Namespace AllBinary
             If TypeOf jt1 Is JException Then
                 Dim e As JException = jt1
             If LogConfigTypes.f_LOGGING.contains(LogConfigTypeFactory.getInstance().f_EMAILLOGGING) Then
-                Me.f_logUtil.put("Failed Email Send Debug: " & JR.str(emailInterface.getDebugInfo()), Me, "send", e)
+                Me.f_logUtil.put("Failed Email Send Debug: " & JR.str(emailInterface_.getDebugInfo()), Me, "send", e)
             End If
             Return False
             Else

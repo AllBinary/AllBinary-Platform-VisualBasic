@@ -47,32 +47,32 @@ Namespace AllBinary
         End Sub
     
 
-        Public Sub New(ByVal hashtable As ABHashtable, ByVal ownerLayerInterface As AllBinaryLayer, ByVal gameInput As GameInput)
-            MyBase.New(ownerLayerInterface, gameInput)
+        Public Sub New(ByVal hashtable_ As ABHashtable, ByVal ownerLayerInterface As AllBinaryLayer, ByVal gameInput_ As GameInput)
+            MyBase.New(ownerLayerInterface, gameInput_)
             Me.jfields_HorizontalScreenPatrolAI()
         
-        Me.f_sound_u0 = CType(hashtable.[get](HorizontalScreenPatrolAI.f_SOUND_u5), Sound)
+        Me.f_sound_u0 = CType(hashtable_.[get](HorizontalScreenPatrolAI.f_SOUND_u5), Sound)
         If Me.f_sound_u0 Is Nothing Then
             Throw JR.toThrow(New JException("No Sound Provided!!"))
         End If
         End Sub
     
 
-        Public Overloads Overrides Sub processAI(ByVal allBinaryLayerManager As AllBinaryLayerManager)
+        Public Overloads Overrides Sub processAI(ByVal allBinaryLayerManager_ As AllBinaryLayerManager)
         MyBase.processKeyAI(Me.f_keyDirection)
         If Me.f_timeDelayHelper.isTimeTNT() Then
-            Dim layerInterface As AllBinaryLayer = Me.getOwnerLayerInterface()
-            Dim currentOwnerLayerX As Integer = layerInterface.getXP()
-            If currentOwnerLayerX < (-(layerInterface.getWidth())) Then
+            Dim layerInterface_ As AllBinaryLayer = Me.getOwnerLayerInterface()
+            Dim currentOwnerLayerX As Integer = layerInterface_.getXP()
+            If currentOwnerLayerX < (-(layerInterface_.getWidth())) Then
                 Dim y As Integer = MyRandomFactory.getInstance().getAbsoluteNextIntAllowZero(50)
-                layerInterface.setPosition((Me.f_displayInfoSingleton.getLastWidth() + layerInterface.getWidth()) + 50, y, layerInterface.getZP())
+                layerInterface_.setPosition((Me.f_displayInfoSingleton.getLastWidth() + layerInterface_.getWidth()) + 50, y, layerInterface_.getZP())
                 Me.f_firedIndex = 0
                 Me.f_firingX = Me.f_displayInfoSingleton.getLastHalfWidth() + MyRandomFactory.getInstance().getNextInt(Me.f_displayInfoSingleton.getLastHalfWidth())
                 Me.f_secondaryPlayerQueue.add(Me.f_sound_u0)
             End If
-            If (currentOwnerLayerX < Me.f_firingX) AndAlso (currentOwnerLayerX > (-(layerInterface.getWidth()))) Then
+            If (currentOwnerLayerX < Me.f_firingX) AndAlso (currentOwnerLayerX > (-(layerInterface_.getWidth()))) Then
                 MyBase.processKeyAI(Canvas.f_KEY_NUM1)
-                Dim gameLayerManager As AllBinaryGameLayerManager = CType(allBinaryLayerManager, AllBinaryGameLayerManager)
+                Dim gameLayerManager As AllBinaryGameLayerManager = CType(allBinaryLayerManager_, AllBinaryGameLayerManager)
                 Dim FIRE As Integer = (gameLayerManager.getGameInfo().getCurrentLevel() + 12) >> 2
                 If FIRE > Me.f_MAX_FIRE Then
                     FIRE = Me.f_MAX_FIRE

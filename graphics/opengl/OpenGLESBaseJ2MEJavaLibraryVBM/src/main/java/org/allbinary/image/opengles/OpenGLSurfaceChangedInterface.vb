@@ -9,7 +9,7 @@ Imports Microsoft.VisualBasic
 Namespace AllBinary
 
     Public Interface OpenGLSurfaceChangedInterface
-        Overloads Sub [set](ByVal gl As GL)
+        Overloads Sub [set](ByVal gl_ As GL)
     End Interface
 
 End Namespace

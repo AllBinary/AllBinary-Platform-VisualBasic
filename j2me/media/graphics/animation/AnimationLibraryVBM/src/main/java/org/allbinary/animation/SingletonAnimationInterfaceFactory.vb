@@ -25,8 +25,8 @@ Namespace AllBinary
         Public f_animationInterface As Animation
     
 
-        Public Sub New(ByVal animationInterface As Animation)
-        Me.f_animationInterface = animationInterface
+        Public Sub New(ByVal animationInterface_ As Animation)
+        Me.f_animationInterface = animationInterface_
         End Sub
     
 
@@ -35,12 +35,12 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Function getInstanceAnimation(ByVal animationInterface As Animation) As Animation
+        Public Overridable Overloads Function getInstanceAnimation(ByVal animationInterface_ As Animation) As Animation
         Return Me.f_animationInterface
         End Function
     
 
-        Public Overridable Overloads Sub setInitialScale(ByVal scaleProperties As ScaleProperties)
+        Public Overridable Overloads Sub setInitialScale(ByVal scaleProperties_ As ScaleProperties)
         End Sub
 
         Private Function jimpl_AnimationInterfaceFactoryInterface_getInstance_1(ByVal jp0 As Integer) As Animation Implements AnimationInterfaceFactoryInterface.getInstance

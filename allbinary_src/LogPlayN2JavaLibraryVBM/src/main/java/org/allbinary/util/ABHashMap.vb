@@ -52,8 +52,8 @@ Namespace AllBinary
         End Function
     
 
-        Public Overloads Overrides Sub putAll(ByVal map As Map)
-        MyBase.putAll(map)
+        Public Overloads Overrides Sub putAll(ByVal map_ As Map)
+        MyBase.putAll(map_)
         End Sub
     
 

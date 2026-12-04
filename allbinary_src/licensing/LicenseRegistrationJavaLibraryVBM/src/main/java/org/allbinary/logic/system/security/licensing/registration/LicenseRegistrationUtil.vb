@@ -29,15 +29,15 @@ Namespace AllBinary
 
         Public Shared Overloads Sub process(ByVal abeClientInformation As AbeClientInformationInterface, ByVal registrationId As String)
         Try
-            Dim commonStrings As CommonStrings = CommonStrings.getInstance()
-            PreLogUtil.put(JR.str(CommonLabels.getInstance().f_START_LABEL) & "License Registration", "LicenseRegistrationUtil", commonStrings.f_PROCESS)
-            Dim registrationConfiguration As RegistrationConfiguration = RegistrationConfiguration.getInstance()
-            registrationConfiguration.setRegistrationCode(registrationId)
-            registrationConfiguration.write()
-            Dim hashtable As ABHashtable = abeClientInformation.toHashtable()
-            hashtable.put(RegistrationConfiguration.getInstance().f_NAME, registrationId)
-            hashtable.put("message", SpecialMessageUtil.getInstance().[get]())
-            Call New XmlRpcRemoteLicenseRegistrationClient(abeClientInformation).[get](hashtable)
+            Dim commonStrings_ As CommonStrings = CommonStrings.getInstance()
+            PreLogUtil.put(JR.str(CommonLabels.getInstance().f_START_LABEL) & "License Registration", "LicenseRegistrationUtil", commonStrings_.f_PROCESS)
+            Dim registrationConfiguration_ As RegistrationConfiguration = RegistrationConfiguration.getInstance()
+            registrationConfiguration_.setRegistrationCode(registrationId)
+            registrationConfiguration_.write()
+            Dim hashtable_ As ABHashtable = abeClientInformation.toHashtable()
+            hashtable_.put(RegistrationConfiguration.getInstance().f_NAME, registrationId)
+            hashtable_.put("message", SpecialMessageUtil.getInstance().[get]())
+            Call New XmlRpcRemoteLicenseRegistrationClient(abeClientInformation).[get](hashtable_)
         Catch jex1 As System.Exception
             Dim jt1 As Object = JR.throwable(jex1)
             If TypeOf jt1 Is JException Then

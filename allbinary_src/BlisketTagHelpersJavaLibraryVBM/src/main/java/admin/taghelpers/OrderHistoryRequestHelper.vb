@@ -87,8 +87,8 @@ Namespace AllBinary
             End If
             Dim success As String = "Status successfully set to: " & JR.str(newStatus)
             OrderHistoryEntityFactory.getInstance().setStatus(Me.f_id, newStatus)
-            Dim orderHistory As OrderHistory = OrderHistoryEntityFactory.getInstance().getOrder(Me.f_id)
-            Call New OrderStatusEmail(Me.f_abeClientInformation, orderHistory).process()
+            Dim orderHistory_ As OrderHistory = OrderHistoryEntityFactory.getInstance().getOrder(Me.f_id)
+            Call New OrderStatusEmail(Me.f_abeClientInformation, orderHistory_).process()
             If LogConfigTypes.f_LOGGING.contains(LogConfigTypeFactory.getInstance().f_SQLTAGS) Then
                 Me.f_logUtil.putF("Success", Me, "setOrderStatus()")
             End If

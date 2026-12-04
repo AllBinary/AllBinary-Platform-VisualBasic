@@ -31,11 +31,11 @@ Namespace AllBinary
         End Sub
     
 
-        Public Shared Overloads Sub shutdown(ByVal soundsFactoryInterface As SoundsFactoryInterface)
-        Dim logUtil As LogUtil = LogUtil.getInstance()
-        Dim commonStrings As CommonStrings = CommonStrings.getInstance()
-        logUtil.putF(commonStrings.f_START, AllBinaryMediaManagerShutdown.f_instance, "shutdown")
-        AllBinaryMediaManager.shutdown(soundsFactoryInterface)
+        Public Shared Overloads Sub shutdown(ByVal soundsFactoryInterface_ As SoundsFactoryInterface)
+        Dim logUtil_ As LogUtil = LogUtil.getInstance()
+        Dim commonStrings_ As CommonStrings = CommonStrings.getInstance()
+        logUtil_.putF(commonStrings_.f_START, AllBinaryMediaManagerShutdown.f_instance, "shutdown")
+        AllBinaryMediaManager.shutdown(soundsFactoryInterface_)
         End Sub
     End Class
 

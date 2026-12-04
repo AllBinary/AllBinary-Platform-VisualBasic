@@ -33,20 +33,20 @@ Namespace AllBinary
         End Sub
     
 
-        Public Sub New(ByVal name As String, ByVal remoteInfo As RemoteInfo, ByVal total As Integer, ByVal pickedUpLayerInterfaceFactoryInterface As PickedUpLayerInterfaceFactoryInterface, ByVal animationInterface As Animation, ByVal rectangle As Rectangle, ByVal viewPosition As ViewPositionBase)
-            MyBase.New(remoteInfo, BasicGroupFactory.getInstance().f_NONE_ARRAY, name, rectangle, viewPosition)
+        Public Sub New(ByVal name As String, ByVal remoteInfo_ As RemoteInfo, ByVal total As Integer, ByVal pickedUpLayerInterfaceFactoryInterface_ As PickedUpLayerInterfaceFactoryInterface, ByVal animationInterface_ As Animation, ByVal rectangle_ As Rectangle, ByVal viewPosition As ViewPositionBase)
+            MyBase.New(remoteInfo_, BasicGroupFactory.getInstance().f_NONE_ARRAY, name, rectangle_, viewPosition)
             Me.jfields_PickupLayer()
         
         Me.setCollidableInferface(CollidableAlwaysPickupNeverCollideBehaviorFactory.getInstance().createBehavior())
         Me.setLayerWidth(10)
         Me.setLayerHeight(10)
-        Me.init(pickedUpLayerInterfaceFactoryInterface, animationInterface)
+        Me.init(pickedUpLayerInterfaceFactoryInterface_, animationInterface_)
         End Sub
     
 
-        Public Overridable Overloads Sub init(ByVal pickedUpLayerInterfaceFactoryInterface As PickedUpLayerInterfaceFactoryInterface, ByVal animationInterface As Animation)
-        Me.f_pickedUpLayerInterfaceFactoryInterface = pickedUpLayerInterfaceFactoryInterface
-        Me.f_animationInterface = animationInterface
+        Public Overridable Overloads Sub init(ByVal pickedUpLayerInterfaceFactoryInterface_ As PickedUpLayerInterfaceFactoryInterface, ByVal animationInterface_ As Animation)
+        Me.f_pickedUpLayerInterfaceFactoryInterface = pickedUpLayerInterfaceFactoryInterface_
+        Me.f_animationInterface = animationInterface_
         Me.setDestroyed(False)
         End Sub
     
@@ -56,19 +56,19 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overloads Overrides Sub paint(ByVal graphics As Graphics)
+        Public Overloads Overrides Sub paint(ByVal graphics_ As Graphics)
         Dim viewPosition As ViewPositionBase = Me.getViewPosition()
         Dim viewX As Integer = viewPosition.getX()
         Dim viewY As Integer = viewPosition.getY()
-        Me.f_animationInterface.paintXY(graphics, viewX, viewY)
+        Me.f_animationInterface.paintXY(graphics_, viewX, viewY)
         End Sub
     
 
-        Public Overloads Overrides Sub paintThreed(ByVal graphics As Graphics)
+        Public Overloads Overrides Sub paintThreed(ByVal graphics_ As Graphics)
         Dim viewPosition As ViewPositionBase = Me.getViewPosition()
         Dim viewX As Integer = viewPosition.getX()
         Dim viewY As Integer = viewPosition.getY()
-        Me.f_animationInterface.paintThreedXYZ(graphics, viewX, viewY, 3)
+        Me.f_animationInterface.paintThreedXYZ(graphics_, viewX, viewY, 3)
         End Sub
     
 
@@ -104,9 +104,9 @@ Namespace AllBinary
         End Function
     
 
-        Public Overloads Overrides Sub [set](ByVal gl As GL)
-        Dim openGLSurfaceChangedInterface As OpenGLSurfaceChangedInterface = CType(Me.f_animationInterface, OpenGLSurfaceChangedInterface)
-        openGLSurfaceChangedInterface.[set](gl)
+        Public Overloads Overrides Sub [set](ByVal gl_ As GL)
+        Dim openGLSurfaceChangedInterface_ As OpenGLSurfaceChangedInterface = CType(Me.f_animationInterface, OpenGLSurfaceChangedInterface)
+        openGLSurfaceChangedInterface_.[set](gl_)
         End Sub
 
         Private Function jimpl_PickedUpLayerInterface_getPickedUpLayerInterfaceFactoryInterface_1() As PickedUpLayerInterfaceFactoryInterface Implements PickedUpLayerInterface.getPickedUpLayerInterfaceFactoryInterface

@@ -28,15 +28,15 @@ Namespace AllBinary
     
 
         Public Shared Overloads Function getInstance(ByVal propertiesHashMap As HashMap, ByVal pageContext As PageContext) As TransformInfoInterface
-        Dim logUtil As LogUtil = LogUtil.getInstance()
+        Dim logUtil_ As LogUtil = LogUtil.getInstance()
         Try
-            Dim weblisketSession As WeblisketSession = New WeblisketSession(propertiesHashMap, pageContext)
-            If Not (StringValidationUtil.getInstance().isEmpty(weblisketSession.getStoreName())) Then
-                Dim storeFrontInterface As StoreFrontInterface = StoreFrontFactory.getInstance(weblisketSession.getStoreName())
-                If storeFrontInterface IsNot Nothing Then
-                    Return CType(New TransformInfoHttpStore(storeFrontInterface, propertiesHashMap, pageContext), TransformInfoInterface)
+            Dim weblisketSession_ As WeblisketSession = New WeblisketSession(propertiesHashMap, pageContext)
+            If Not (StringValidationUtil.getInstance().isEmpty(weblisketSession_.getStoreName())) Then
+                Dim storeFrontInterface_ As StoreFrontInterface = StoreFrontFactory.getInstance(weblisketSession_.getStoreName())
+                If storeFrontInterface_ IsNot Nothing Then
+                    Return CType(New TransformInfoHttpStore(storeFrontInterface_, propertiesHashMap, pageContext), TransformInfoInterface)
                 Else
-                    Throw JR.toThrow(New JException("No StoreFront with: " & JR.str(weblisketSession.getStoreName())))
+                    Throw JR.toThrow(New JException("No StoreFront with: " & JR.str(weblisketSession_.getStoreName())))
                 End If
             Else
                 Return CType(New TransformInfoHttpContext(propertiesHashMap, pageContext), TransformInfoInterface)
@@ -46,8 +46,8 @@ Namespace AllBinary
             If TypeOf jt1 Is JException Then
                 Dim e As JException = jt1
             If LogConfigTypes.f_LOGGING.contains(LogConfigTypeFactory.getInstance().f_TAGHELPERFACTORYERROR) Then
-                Dim commonStrings As CommonStrings = CommonStrings.getInstance()
-                logUtil.put(commonStrings.f_EXCEPTION, "TransformInfoFactory", commonStrings.f_GET_INSTANCE, e)
+                Dim commonStrings_ As CommonStrings = CommonStrings.getInstance()
+                logUtil_.put(commonStrings_.f_EXCEPTION, "TransformInfoFactory", commonStrings_.f_GET_INSTANCE, e)
             End If
             Throw JR.toThrow(e)
             Else

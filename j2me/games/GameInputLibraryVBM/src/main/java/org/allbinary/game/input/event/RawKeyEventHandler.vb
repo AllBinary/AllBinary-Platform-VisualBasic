@@ -103,8 +103,8 @@ Namespace AllBinary
                 Dim jt1 As Object = JR.throwable(jex1)
                 If TypeOf jt1 Is JException Then
                     Dim e As JException = jt1
-                Dim commonStrings As CommonStrings = CommonStrings.getInstance()
-                Me.f_logUtil.put(commonStrings.f_EXCEPTION, Me, EventStrings.getInstance().f_FIRE_EVENT, e)
+                Dim commonStrings_ As CommonStrings = CommonStrings.getInstance()
+                Me.f_logUtil.put(commonStrings_.f_EXCEPTION, Me, EventStrings.getInstance().f_FIRE_EVENT, e)
                 Else
                     Throw
                 End If
@@ -141,8 +141,8 @@ Namespace AllBinary
                 Dim jt2 As Object = JR.throwable(jex2)
                 If TypeOf jt2 Is JException Then
                     Dim e As JException = jt2
-                Dim commonStrings As CommonStrings = CommonStrings.getInstance()
-                Me.f_logUtil.put(commonStrings.f_EXCEPTION, Me, commonStrings.f_TOSTRING, e)
+                Dim commonStrings_ As CommonStrings = CommonStrings.getInstance()
+                Me.f_logUtil.put(commonStrings_.f_EXCEPTION, Me, commonStrings_.f_TOSTRING, e)
                 Else
                     Throw
                 End If

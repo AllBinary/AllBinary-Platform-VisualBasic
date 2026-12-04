@@ -43,8 +43,8 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Function createSprite(ByVal image As Image, ByVal frameWidth As Integer, ByVal frameHeight As Integer) As Sprite
-        Return New Sprite(image, frameWidth, frameHeight)
+        Public Overridable Overloads Function createSprite(ByVal image_ As Image, ByVal frameWidth As Integer, ByVal frameHeight As Integer) As Sprite
+        Return New Sprite(image_, frameWidth, frameHeight)
         End Function
 
         Private Function jimpl_SpriteFactoryInterface_createSprite_1(ByVal jp0 As Image, ByVal jp1 As Integer, ByVal jp2 As Integer) As Sprite Implements SpriteFactoryInterface.createSprite

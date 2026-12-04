@@ -76,12 +76,12 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Function getWebAppPath(ByVal categoryHierarchyInterface As CategoryHierarchyInterface) As String
+        Public Overridable Overloads Function getWebAppPath(ByVal categoryHierarchyInterface_ As CategoryHierarchyInterface) As String
         Throw JR.toThrow(New JException("Not Root"))
         End Function
     
 
-        Public Overridable Overloads Function getPath(ByVal categoryHierarchyInterface As CategoryHierarchyInterface) As AbPath
+        Public Overridable Overloads Function getPath(ByVal categoryHierarchyInterface_ As CategoryHierarchyInterface) As AbPath
         Return AbPath.createAbPath()
         End Function
     
@@ -115,7 +115,7 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Function toValidationInfoNode(ByVal document As Document) As Node
+        Public Overridable Overloads Function toValidationInfoNode(ByVal document_ As Document) As Node
         Return Nothing
         End Function
     

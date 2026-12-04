@@ -46,9 +46,9 @@ Namespace AllBinary
         End Function
     
 
-        Public Overloads Overrides Sub process(ByVal eventObject As AllBinaryEventObject, ByVal eventListenerInterface As EventListenerInterface)
-        Dim virtualKeyboardEventListenerInterface As VirtualKeyboardEventListenerInterface = CType(eventListenerInterface, VirtualKeyboardEventListenerInterface)
-        virtualKeyboardEventListenerInterface.onVirtualKeyboardEvent(CType(eventObject, VirtualKeyboardEvent))
+        Public Overloads Overrides Sub process(ByVal eventObject As AllBinaryEventObject, ByVal eventListenerInterface_ As EventListenerInterface)
+        Dim virtualKeyboardEventListenerInterface_ As VirtualKeyboardEventListenerInterface = CType(eventListenerInterface_, VirtualKeyboardEventListenerInterface)
+        virtualKeyboardEventListenerInterface_.onVirtualKeyboardEvent(CType(eventObject, VirtualKeyboardEvent))
         End Sub
     
 

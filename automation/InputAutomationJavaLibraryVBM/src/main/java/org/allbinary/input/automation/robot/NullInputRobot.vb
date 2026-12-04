@@ -124,18 +124,18 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overloads Overrides Sub mouseMove(ByVal point As Point)
-        MyBase.mouseMove(point)
+        Public Overloads Overrides Sub mouseMove(ByVal point_ As Point)
+        MyBase.mouseMove(point_)
         End Sub
     
 
-        Public Overloads Overrides Sub mouseMoveToTarget(ByVal rectangle As Rectangle)
-        MyBase.mouseMoveToTarget(rectangle)
+        Public Overloads Overrides Sub mouseMoveToTarget(ByVal rectangle_ As Rectangle)
+        MyBase.mouseMoveToTarget(rectangle_)
         End Sub
     
 
-        Public Overloads Overrides Sub mouseMoveToTarget(ByVal rectangle As Rectangle, ByVal x As Object, ByVal y As Object)
-        MyBase.mouseMoveToTarget(rectangle, x, y)
+        Public Overloads Overrides Sub mouseMoveToTarget(ByVal rectangle_ As Rectangle, ByVal x As Object, ByVal y As Object)
+        MyBase.mouseMoveToTarget(rectangle_, x, y)
         End Sub
 
         Private Function jimpl_InputRobotInterface_getName_1() As String Implements InputRobotInterface.getName

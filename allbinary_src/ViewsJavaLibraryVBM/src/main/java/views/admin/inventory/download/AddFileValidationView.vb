@@ -34,8 +34,8 @@ Namespace AllBinary
         End Sub
     
 
-        Public Sub New(ByVal transformInfoInterface As TransformInfoInterface)
-            MyBase.New(transformInfoInterface)
+        Public Sub New(ByVal transformInfoInterface_ As TransformInfoInterface)
+            MyBase.New(transformInfoInterface_)
             Me.jfields_AddFileValidationView()
         
         End Sub
@@ -51,8 +51,8 @@ Namespace AllBinary
                 Return False
             End If
             Try
-                Dim inventoryEntity As InventoryEntity = InventoryEntityFactory.getInstance().getInventoryEntityInstance()
-                Me.f_itemInterface = inventoryEntity.getItem(Me.f_id)
+                Dim inventoryEntity_ As InventoryEntity = InventoryEntityFactory.getInstance().getInventoryEntityInstance()
+                Me.f_itemInterface = inventoryEntity_.getItem(Me.f_id)
             Catch jex2 As System.Exception
                 Dim jt2 As Object = JR.throwable(jex2)
                 If TypeOf jt2 Is MoneyException Then
@@ -76,8 +76,8 @@ Namespace AllBinary
                 End If
                 Return False
             End If
-            Dim storeFrontInterface As StoreFrontInterface = StoreFrontFactory.getInstance(Me.getWeblisketSession().getStoreName())
-            Dim fullCategory As String = JR.toString(New StringMaker().append(URLGLOBALS.getWebappPath()).append(storeFrontInterface.getCurrentHostNamePath()).append(Me.f_itemInterface.getCategory()))
+            Dim storeFrontInterface_ As StoreFrontInterface = StoreFrontFactory.getInstance(Me.getWeblisketSession().getStoreName())
+            Dim fullCategory As String = JR.toString(New StringMaker().append(URLGLOBALS.getWebappPath()).append(storeFrontInterface_.getCurrentHostNamePath()).append(Me.f_itemInterface.getCategory()))
             Dim categoryFile As AbFile = AbFile.createAbFile(fullCategory)
             If Not (categoryFile.isDirectory()) Then
                 If LogConfigTypes.f_LOGGING.contains(LogConfigTypeFactory.getInstance().f_VIEW) Then
@@ -89,13 +89,13 @@ Namespace AllBinary
             If HttpFileUploadUtil.getInstance().isValid(downloadableFileObject) Then
                 Dim fileItem As FileItem = CType(downloadableFileObject, FileItem)
                 Dim fileName As String = fileItem.getName()
-                Dim size As Long = fileItem.getSize()
+                Dim size_ As Long = fileItem.getSize()
                 HttpFileUploadUtil.log(fileItem)
-                If JR.same(Me.isValid(fileName, size), False) Then
+                If JR.same(Me.isValid(fileName, size_), False) Then
                     Return False
                 Else
                     Me.processFile(fileItem)
-                    Me.getRequestHashMap().put(DownloadItemData.f_SIZE, JLong.toString(size))
+                    Me.getRequestHashMap().put(DownloadItemData.f_SIZE, JLong.toString(size_))
                 End If
             Else
                 Me.getRequestHashMap().remove(DownloadItemData.f_FILE)
@@ -104,9 +104,9 @@ Namespace AllBinary
             If HttpFileUploadUtil.getInstance().isValid(licenseFileObject) Then
                 Dim fileItem As FileItem = CType(licenseFileObject, FileItem)
                 Dim fileName As String = fileItem.getName()
-                Dim size As Long = fileItem.getSize()
+                Dim size_ As Long = fileItem.getSize()
                 HttpFileUploadUtil.log(fileItem)
-                If JR.same(Me.isValid(fileName, size), False) Then
+                If JR.same(Me.isValid(fileName, size_), False) Then
                 Else
                     Me.processFile(fileItem)
                 End If
@@ -117,9 +117,9 @@ Namespace AllBinary
             If HttpFileUploadUtil.getInstance().isValid(extraFilesObject) Then
                 Dim fileItem As FileItem = CType(extraFilesObject, FileItem)
                 Dim fileName As String = fileItem.getName()
-                Dim size As Long = fileItem.getSize()
+                Dim size_ As Long = fileItem.getSize()
                 HttpFileUploadUtil.log(fileItem)
-                If JR.same(Me.isValid(fileName, size), False) Then
+                If JR.same(Me.isValid(fileName, size_), False) Then
                 Else
                     Me.processFile(fileItem)
                     Me.unzip(fileItem)
@@ -142,8 +142,8 @@ Namespace AllBinary
                 hashMap.put(DownloadItemData.f_FILE, StringUtil.getInstance().f_EMPTY_STRING)
             End If
             Me.f_downloadableItem = New DownloadableItem(hashMap)
-            Dim downloadableItemValidation As DownloadableItemValidation = New DownloadableItemValidation(Me.f_downloadableItem)
-            If JR.same(downloadableItemValidation.isValid(), False) Then
+            Dim downloadableItemValidation_ As DownloadableItemValidation = New DownloadableItemValidation(Me.f_downloadableItem)
+            If JR.same(downloadableItemValidation_.isValid(), False) Then
                 If LogConfigTypes.f_LOGGING.contains(LogConfigTypeFactory.getInstance().f_VIEW) Then
                     Me.f_logUtil.putF("DownloadableItem is not valid", Me, Me.f_commonStrings.f_IS_VALID)
                 End If
@@ -170,7 +170,7 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Function toValidationInfoNode(ByVal document As Document) As Node
+        Public Overridable Overloads Function toValidationInfoNode(ByVal document_ As Document) As Node
         Return Nothing
         End Function
     
@@ -189,13 +189,13 @@ Namespace AllBinary
                 End If
                 Return ITEM_NOT_FOUND
             End If
-            Dim basicItemValidation As BasicItemValidation = New BasicItemValidation(Me.f_itemInterface)
-            If JR.same(basicItemValidation.isValid(), False) Then
-                stringBuffer.append(basicItemValidation.validationInfo())
+            Dim basicItemValidation_ As BasicItemValidation = New BasicItemValidation(Me.f_itemInterface)
+            If JR.same(basicItemValidation_.isValid(), False) Then
+                stringBuffer.append(basicItemValidation_.validationInfo())
                 stringBuffer.append("<br/>")
             End If
-            Dim storeFrontInterface As StoreFrontInterface = StoreFrontFactory.getInstance(Me.getWeblisketSession().getStoreName())
-            Dim fullCategory As String = JR.toString(New StringMaker().append(URLGLOBALS.getWebappPath()).append(storeFrontInterface.getCurrentHostNamePath()).append(Me.f_itemInterface.getCategory()))
+            Dim storeFrontInterface_ As StoreFrontInterface = StoreFrontFactory.getInstance(Me.getWeblisketSession().getStoreName())
+            Dim fullCategory As String = JR.toString(New StringMaker().append(URLGLOBALS.getWebappPath()).append(storeFrontInterface_.getCurrentHostNamePath()).append(Me.f_itemInterface.getCategory()))
             If LogConfigTypes.f_LOGGING.contains(LogConfigTypeFactory.getInstance().f_VIEW) Then
                 Me.f_logUtil.putF("Category: " & JR.str(fullCategory), Me, "validationInfo()")
             End If
@@ -210,8 +210,8 @@ Namespace AllBinary
             If HttpFileUploadUtil.getInstance().isValid(downloadableFileObject) Then
                 Dim fileItem As FileItem = CType(downloadableFileObject, FileItem)
                 Dim fileName As String = fileItem.getName()
-                Dim size As Long = fileItem.getSize()
-                Me.validationInfo(stringBuffer, fileName, size)
+                Dim size_ As Long = fileItem.getSize()
+                Me.validationInfo(stringBuffer, fileName, size_)
             Else
                 stringBuffer.append("Download File Missing")
                 stringBuffer.append("<br/>")
@@ -220,22 +220,22 @@ Namespace AllBinary
             If HttpFileUploadUtil.getInstance().isValid(licenseFileObject) Then
                 Dim fileItem As FileItem = CType(licenseFileObject, FileItem)
                 Dim fileName As String = fileItem.getName()
-                Dim size As Long = fileItem.getSize()
-                Me.validationInfo(stringBuffer, fileName, size)
+                Dim size_ As Long = fileItem.getSize()
+                Me.validationInfo(stringBuffer, fileName, size_)
             Else
             End If
             Dim extraFilesObject As Object = Me.getRequestHashMap().[get](DownloadItemData.f_EXTRA_FILES)
             If HttpFileUploadUtil.getInstance().isValid(extraFilesObject) Then
                 Dim fileItem As FileItem = CType(extraFilesObject, FileItem)
                 Dim fileName As String = fileItem.getName()
-                Dim size As Long = fileItem.getSize()
-                Me.validationInfo(stringBuffer, fileName, size)
+                Dim size_ As Long = fileItem.getSize()
+                Me.validationInfo(stringBuffer, fileName, size_)
             Else
             End If
             If Me.f_downloadableItem IsNot Nothing Then
-                Dim downloadableItemValidation As DownloadableItemValidation = New DownloadableItemValidation(Me.f_downloadableItem)
-                If JR.same(downloadableItemValidation.isValid(), False) Then
-                    Dim log As String = downloadableItemValidation.validationInfo()
+                Dim downloadableItemValidation_ As DownloadableItemValidation = New DownloadableItemValidation(Me.f_downloadableItem)
+                If JR.same(downloadableItemValidation_.isValid(), False) Then
+                    Dim log As String = downloadableItemValidation_.validationInfo()
                     If LogConfigTypes.f_LOGGING.contains(LogConfigTypeFactory.getInstance().f_VIEW) Then
                         Me.f_logUtil.putF(log, Me, Me.f_commonStrings.f_IS_VALID)
                     End If
@@ -259,11 +259,11 @@ Namespace AllBinary
         End Function
     
 
-        Public Overloads Function isValid(ByVal fileName As String, ByVal size As Long) As Object
-        Dim fileData As FileData = FileData.getInstance()
-        If size > fileData.f_MINDOWNLOADABLEFILESIZE Then
-            If size < fileData.f_MAXDOWNLOADABLEFILESIZE Then
-                If Not (StringValidationUtil.getInstance().isValidRequired(fileName, fileData.f_MINLEN, fileData.f_MAXLEN)) Then
+        Public Overloads Function isValid(ByVal fileName As String, ByVal size_ As Long) As Object
+        Dim fileData_ As FileData = FileData.getInstance()
+        If size_ > fileData_.f_MINDOWNLOADABLEFILESIZE Then
+            If size_ < fileData_.f_MAXDOWNLOADABLEFILESIZE Then
+                If Not (StringValidationUtil.getInstance().isValidRequired(fileName, fileData_.f_MINLEN, fileData_.f_MAXLEN)) Then
                     If LogConfigTypes.f_LOGGING.contains(LogConfigTypeFactory.getInstance().f_VIEW) Then
                         Dim stringBuffer As StringMaker = New StringMaker()
                         stringBuffer.append("File name is not valid: ")
@@ -277,9 +277,9 @@ Namespace AllBinary
                 If LogConfigTypes.f_LOGGING.contains(LogConfigTypeFactory.getInstance().f_VIEW) Then
                     Dim stringBuffer As StringMaker = New StringMaker()
                     stringBuffer.append("File Size To Large: ")
-                    stringBuffer.appendlong(size)
+                    stringBuffer.appendlong(size_)
                     stringBuffer.append(">")
-                    stringBuffer.appendint(fileData.f_MAXDOWNLOADABLEFILESIZE)
+                    stringBuffer.appendint(fileData_.f_MAXDOWNLOADABLEFILESIZE)
                     Me.f_logUtil.putF(JR.toString(stringBuffer), Me, Me.f_commonStrings.f_IS_VALID)
                 End If
                 Return False
@@ -288,9 +288,9 @@ Namespace AllBinary
             If LogConfigTypes.f_LOGGING.contains(LogConfigTypeFactory.getInstance().f_VIEW) Then
                 Dim stringBuffer As StringMaker = New StringMaker()
                 stringBuffer.append("File Size To Small: ")
-                stringBuffer.appendlong(size)
+                stringBuffer.appendlong(size_)
                 stringBuffer.append(">")
-                stringBuffer.appendint(fileData.f_MINDOWNLOADABLEFILESIZE)
+                stringBuffer.appendint(fileData_.f_MINDOWNLOADABLEFILESIZE)
                 Me.f_logUtil.putF(JR.toString(stringBuffer), Me, Me.f_commonStrings.f_IS_VALID)
             End If
             Return False
@@ -299,15 +299,15 @@ Namespace AllBinary
         End Function
     
 
-        Public Overloads Sub validationInfo(ByVal stringBuffer As StringMaker, ByVal fileName As String, ByVal size As Long)
-        Dim fileData As FileData = FileData.getInstance()
-        If size > fileData.f_MINDOWNLOADABLEFILESIZE Then
-            If size < fileData.f_MAXDOWNLOADABLEFILESIZE Then
-                If Not (StringValidationUtil.getInstance().isValidRequired(fileName, fileData.f_MINLEN, fileData.f_MAXLEN)) Then
+        Public Overloads Sub validationInfo(ByVal stringBuffer As StringMaker, ByVal fileName As String, ByVal size_ As Long)
+        Dim fileData_ As FileData = FileData.getInstance()
+        If size_ > fileData_.f_MINDOWNLOADABLEFILESIZE Then
+            If size_ < fileData_.f_MAXDOWNLOADABLEFILESIZE Then
+                If Not (StringValidationUtil.getInstance().isValidRequired(fileName, fileData_.f_MINLEN, fileData_.f_MAXLEN)) Then
                     stringBuffer.append("File Name must be more than ")
-                    stringBuffer.appendint(fileData.f_MINLEN)
+                    stringBuffer.appendint(fileData_.f_MINLEN)
                     stringBuffer.append(" and less than ")
-                    stringBuffer.appendint(fileData.f_MAXLEN)
+                    stringBuffer.appendint(fileData_.f_MAXLEN)
                     stringBuffer.append(" characters in length: ")
                     stringBuffer.append(fileName)
                     stringBuffer.append("<br/>")
@@ -315,9 +315,9 @@ Namespace AllBinary
                 End If
             Else
                 stringBuffer.append("File Is Not The Right Size. ")
-                stringBuffer.appendint(fileData.f_MINDOWNLOADABLEFILESIZE)
+                stringBuffer.appendint(fileData_.f_MINDOWNLOADABLEFILESIZE)
                 stringBuffer.append("< >")
-                stringBuffer.appendint(fileData.f_MAXDOWNLOADABLEFILESIZE)
+                stringBuffer.appendint(fileData_.f_MAXDOWNLOADABLEFILESIZE)
                 stringBuffer.append("<br/>")
             End If
         End If

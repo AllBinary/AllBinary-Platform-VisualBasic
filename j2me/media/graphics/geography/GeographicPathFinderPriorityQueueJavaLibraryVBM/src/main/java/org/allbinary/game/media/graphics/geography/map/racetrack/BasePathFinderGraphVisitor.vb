@@ -28,8 +28,8 @@ Namespace AllBinary
         Public f_maxPathWeight As Integer
     
 
-        Public Sub New(ByVal geographicMapInterface As BasicGeographicMap, ByVal edgeMinimum As Integer, ByVal minPathWeight As Integer, ByVal maxPathWeight As Integer)
-        Me.f_geographicMapInterface = geographicMapInterface
+        Public Sub New(ByVal geographicMapInterface_ As BasicGeographicMap, ByVal edgeMinimum As Integer, ByVal minPathWeight As Integer, ByVal maxPathWeight As Integer)
+        Me.f_geographicMapInterface = geographicMapInterface_
         Me.f_edgeMinimum = edgeMinimum
         Me.f_minPathWeight = minPathWeight
         Me.f_maxPathWeight = maxPathWeight

@@ -27,17 +27,17 @@ Namespace AllBinary
         End Sub
     
 
-        Public Shared Overloads Function getInstance(ByVal searchRequest As SearchRequest) As ProductListingInterface
-        Dim logUtil As LogUtil = LogUtil.getInstance()
+        Public Shared Overloads Function getInstance(ByVal searchRequest_ As SearchRequest) As ProductListingInterface
+        Dim logUtil_ As LogUtil = LogUtil.getInstance()
         Try
-            Return CType(New ProductListing(searchRequest), ProductListingInterface)
+            Return CType(New ProductListing(searchRequest_), ProductListingInterface)
         Catch jex1 As System.Exception
             Dim jt1 As Object = JR.throwable(jex1)
             If TypeOf jt1 Is JException Then
                 Dim e As JException = jt1
             If LogConfigTypes.f_LOGGING.contains(LogConfigTypeFactory.getInstance().f_FACTORYERROR) Then
-                Dim commonStrings As CommonStrings = CommonStrings.getInstance()
-                logUtil.put(commonStrings.f_EXCEPTION, "ProductListingFactory", commonStrings.f_GET_INSTANCE, e)
+                Dim commonStrings_ As CommonStrings = CommonStrings.getInstance()
+                logUtil_.put(commonStrings_.f_EXCEPTION, "ProductListingFactory", commonStrings_.f_GET_INSTANCE, e)
             End If
             Return Nothing
             Else

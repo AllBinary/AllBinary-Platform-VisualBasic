@@ -44,17 +44,17 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Sub add(ByVal cellPosition As CellPosition, ByVal layerInterface As AllBinaryLayer)
-        Me.f_positionList.add(cellPosition)
-        Me.f_layerList.add(layerInterface)
+        Public Overridable Overloads Sub add(ByVal cellPosition_ As CellPosition, ByVal layerInterface_ As AllBinaryLayer)
+        Me.f_positionList.add(cellPosition_)
+        Me.f_layerList.add(layerInterface_)
         End Sub
     
 
-        Public Overridable Overloads Sub addList(ByVal list As BasicArrayList, ByVal layerInterface As AllBinaryLayer)
+        Public Overridable Overloads Sub addList(ByVal list As BasicArrayList, ByVal layerInterface_ As AllBinaryLayer)
         If True Then
         Dim index As Integer = list.size() - 1
         Do While index >= 0
-            Me.add(CType(list.[get](index), CellPosition), layerInterface)
+            Me.add(CType(list.[get](index), CellPosition), layerInterface_)
         jcontinue1:
             index -= 1
         Loop
@@ -63,8 +63,8 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Sub remove(ByVal cellPosition As CellPosition)
-        Dim index As Integer = Me.f_positionList.indexOf(cellPosition)
+        Public Overridable Overloads Sub remove(ByVal cellPosition_ As CellPosition)
+        Dim index As Integer = Me.f_positionList.indexOf(cellPosition_)
         If index >= 0 Then
             Me.f_positionList.removeAt(index)
             Me.f_layerList.removeAt(index)
@@ -72,10 +72,10 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Sub removeLayer(ByVal layerInterface As AllBinaryLayer)
+        Public Overridable Overloads Sub removeLayer(ByVal layerInterface_ As AllBinaryLayer)
         Dim index As Integer = 0
         Do While index <> (-1)
-            index = Me.f_layerList.indexOf(layerInterface)
+            index = Me.f_layerList.indexOf(layerInterface_)
             If index >= 0 Then
                 Me.f_positionList.removeAt(index)
                 Me.f_layerList.removeAt(index)
@@ -92,8 +92,8 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Function isCellPositionWithDrop(ByVal cellPosition As CellPosition) As Boolean
-        Return Me.f_positionList.contains(cellPosition)
+        Public Overridable Overloads Function isCellPositionWithDrop(ByVal cellPosition_ As CellPosition) As Boolean
+        Return Me.f_positionList.contains(cellPosition_)
         End Function
     
 
@@ -113,8 +113,8 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Function getLayerInterface(ByVal cellPosition As CellPosition) As AllBinaryLayer
-        Dim index As Integer = Me.f_positionList.indexOf(cellPosition)
+        Public Overridable Overloads Function getLayerInterface(ByVal cellPosition_ As CellPosition) As AllBinaryLayer
+        Dim index As Integer = Me.f_positionList.indexOf(cellPosition_)
         If index >= 0 Then
             Return CType(Me.f_layerList.[get](index), AllBinaryLayer)
         Else

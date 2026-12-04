@@ -27,8 +27,8 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overloads Overrides Function getInstance(ByVal image As Image, ByVal bitmapFactory As PlatformBitmapBaseFactory, ByVal textureFactory As PlatformTextureBaseFactory) As Image
-        Return New OpenGLESGL10Image(image, bitmapFactory, textureFactory)
+        Public Overloads Overrides Function getInstance(ByVal image_ As Image, ByVal bitmapFactory As PlatformBitmapBaseFactory, ByVal textureFactory As PlatformTextureBaseFactory) As Image
+        Return New OpenGLESGL10Image(image_, bitmapFactory, textureFactory)
         End Function
     End Class
 

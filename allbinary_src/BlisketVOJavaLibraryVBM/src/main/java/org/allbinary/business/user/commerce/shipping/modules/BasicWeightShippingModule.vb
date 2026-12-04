@@ -40,11 +40,11 @@ Namespace AllBinary
 
         Public Overridable Overloads Function getCost(ByVal order As OrderInterface) As Money
         Dim basket As BasketInterface = order.getBasket()
-        Dim money As Money = New Money()
-        money.add(basket.getTotalWeight())
-        money.multiply(1)
-        money.add("3.50")
-        Return money
+        Dim money_ As Money = New Money()
+        money_.add(basket.getTotalWeight())
+        money_.multiply(1)
+        money_.add("3.50")
+        Return money_
         End Function
     
 

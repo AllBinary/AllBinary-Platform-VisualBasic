@@ -33,10 +33,10 @@ Namespace AllBinary
         Dim index As Integer = JR.intValue(max_x)
         Do While index > JR.intValue(min_x)
             Dim colorInteger As Object = JInteger.valueOf(bufferedImage.getRGB(index, JR.intValue(y)))
-            Dim automaticCacheInterface As AutomaticCacheInterface = ColorCacheFactory.getInstance()
-            Dim colorCacheable As ColorCacheable = CType(automaticCacheInterface.[get](colorInteger), ColorCacheable)
-            Dim color As Color = colorCacheable.getColor()
-            If ((color.getRed() < GraphicsAnalysisUtil.f_MAX) AndAlso (color.getGreen() < GraphicsAnalysisUtil.f_MAX)) AndAlso (color.getBlue() < GraphicsAnalysisUtil.f_MAX) Then
+            Dim automaticCacheInterface_ As AutomaticCacheInterface = ColorCacheFactory.getInstance()
+            Dim colorCacheable_ As ColorCacheable = CType(automaticCacheInterface_.[get](colorInteger), ColorCacheable)
+            Dim color_ As Color = colorCacheable_.getColor()
+            If ((color_.getRed() < GraphicsAnalysisUtil.f_MAX) AndAlso (color_.getGreen() < GraphicsAnalysisUtil.f_MAX)) AndAlso (color_.getBlue() < GraphicsAnalysisUtil.f_MAX) Then
             Else
                 Return index - JR.intValue(min_x)
             End If

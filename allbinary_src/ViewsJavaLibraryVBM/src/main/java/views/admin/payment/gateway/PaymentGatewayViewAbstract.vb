@@ -25,8 +25,8 @@ Namespace AllBinary
         Public f_paymentGatewayPrimaryKey As PaymentGatewayPrimaryKey
     
 
-        Public Sub New(ByVal transformInfoInterface As TransformInfoInterface)
-            MyBase.New(transformInfoInterface)
+        Public Sub New(ByVal transformInfoInterface_ As TransformInfoInterface)
+            MyBase.New(transformInfoInterface_)
         
         Me.getFormData(CType(Me.getPageContext().getRequest(), HttpServletRequest))
         End Sub
@@ -44,8 +44,8 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Sub setPaymentGatewayPrimaryKey(ByVal paymentGatewayPrimaryKey As PaymentGatewayPrimaryKey)
-        Me.f_paymentGatewayPrimaryKey = paymentGatewayPrimaryKey
+        Public Overridable Overloads Sub setPaymentGatewayPrimaryKey(ByVal paymentGatewayPrimaryKey_ As PaymentGatewayPrimaryKey)
+        Me.f_paymentGatewayPrimaryKey = paymentGatewayPrimaryKey_
         End Sub
     End Class
 

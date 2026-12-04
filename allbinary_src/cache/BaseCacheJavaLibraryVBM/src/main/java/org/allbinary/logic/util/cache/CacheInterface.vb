@@ -21,7 +21,7 @@ Imports Microsoft.VisualBasic
 Namespace AllBinary
 
     Public Interface CacheInterface
-        Overloads Sub add(ByVal cacheableInterface As CacheableInterface)
+        Overloads Sub add(ByVal cacheableInterface_ As CacheableInterface)
         Overloads Sub addArray(ByVal cacheableInterfaces As CacheableInterface())
         Overloads Sub clear()
     End Interface

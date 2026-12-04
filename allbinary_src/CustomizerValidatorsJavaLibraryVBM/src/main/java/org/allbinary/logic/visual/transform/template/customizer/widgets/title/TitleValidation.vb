@@ -37,8 +37,8 @@ Namespace AllBinary
         End Sub
     
 
-        Public Sub New(ByVal node As Node)
-            MyBase.New(node)
+        Public Sub New(ByVal node_ As Node)
+            MyBase.New(node_)
             Me.jfields_TitleValidation()
         
         End Sub
@@ -104,7 +104,7 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Function toValidationInfoNode(ByVal document As Document) As Node
+        Public Overridable Overloads Function toValidationInfoNode(ByVal document_ As Document) As Node
         Return Nothing
         End Function
 

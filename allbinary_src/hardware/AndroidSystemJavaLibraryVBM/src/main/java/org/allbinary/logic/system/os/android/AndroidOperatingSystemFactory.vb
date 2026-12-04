@@ -47,25 +47,25 @@ Namespace AllBinary
 
         Public Overridable Overloads Function getOperatingSystemInstance() As GenericOperatingSystem
         Try
-            Dim GenericOperatingSystem As GenericOperatingSystem = Nothing
-            Dim systemProperties As SystemProperties = SystemProperties.getInstance()
-            Dim osName As String = systemProperties.getName()
+            Dim GenericOperatingSystem_ As GenericOperatingSystem = Nothing
+            Dim systemProperties_ As SystemProperties = SystemProperties.getInstance()
+            Dim osName As String = systemProperties_.getName()
             If Me.f_tsUtil.compareTo(osName, OperatingSystems.getInstance().f_ANDROID) = 0 Then
-                GenericOperatingSystem = New AndroidOS()
+                GenericOperatingSystem_ = New AndroidOS()
             Else
                 If OperatingSystems.getInstance().isUnknownSpecificOSAllowed() Then
-                    GenericOperatingSystem = New AndroidOS()
+                    GenericOperatingSystem_ = New AndroidOS()
                 Else
                     Throw JR.toThrow(New JException("Specific Android OS Not Supported: " & JR.str(osName)))
                 End If
             End If
-            Return GenericOperatingSystem
+            Return GenericOperatingSystem_
         Catch jex1 As System.Exception
             Dim jt1 As Object = JR.throwable(jex1)
             If TypeOf jt1 Is JException Then
                 Dim e As JException = jt1
-            Dim commonStrings As CommonStrings = CommonStrings.getInstance()
-            Me.f_logUtil.put("Failed to get OperatingSystem returning NoOperatingSystem", Me, commonStrings.f_GET_INSTANCE, e)
+            Dim commonStrings_ As CommonStrings = CommonStrings.getInstance()
+            Me.f_logUtil.put("Failed to get OperatingSystem returning NoOperatingSystem", Me, commonStrings_.f_GET_INSTANCE, e)
             Return NoOperatingSystem.f_NO_OPERATING_SYSTEM
             Else
                 Throw

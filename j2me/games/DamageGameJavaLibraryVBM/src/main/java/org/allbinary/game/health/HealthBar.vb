@@ -28,10 +28,10 @@ Namespace AllBinary
         Public f_allbinaryLayer As AllBinaryLayer
     
 
-        Public Sub New(ByVal layerInterface As AllBinaryLayer, ByVal healthInterface As Health, ByVal animationInterface As HealthBarAnimation, ByVal direction As Integer)
-        Me.f_allbinaryLayer = layerInterface
-        Me.f_animationInterface = animationInterface
-        Me.f_healthInterface = healthInterface
+        Public Sub New(ByVal layerInterface_ As AllBinaryLayer, ByVal healthInterface_ As Health, ByVal animationInterface_ As HealthBarAnimation, ByVal direction As Integer)
+        Me.f_allbinaryLayer = layerInterface_
+        Me.f_animationInterface = animationInterface_
+        Me.f_healthInterface = healthInterface_
         Me.f_healthInterface.addListener(Me)
         Me.onHealthChange()
         End Sub
@@ -42,13 +42,13 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overloads Overrides Sub paint(ByVal graphics As Graphics)
-        Me.f_animationInterface.paintXY(graphics, 0, 0)
+        Public Overloads Overrides Sub paint(ByVal graphics_ As Graphics)
+        Me.f_animationInterface.paintXY(graphics_, 0, 0)
         End Sub
     
 
-        Public Overloads Overrides Sub paintThreed(ByVal graphics As Graphics)
-        Me.f_animationInterface.paintThreedXYZ(graphics, 0, 0, 0)
+        Public Overloads Overrides Sub paintThreed(ByVal graphics_ As Graphics)
+        Me.f_animationInterface.paintThreedXYZ(graphics_, 0, 0, 0)
         End Sub
 
         Private Sub jimpl_HealthListenerInterface_onHealthChange_1() Implements HealthListenerInterface.onHealthChange

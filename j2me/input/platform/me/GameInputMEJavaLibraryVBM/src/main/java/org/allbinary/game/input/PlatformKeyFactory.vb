@@ -44,43 +44,43 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Function isSubmission(ByVal input As Input) As Boolean
-        Return J2MEKeyFactory.getInstance().isSubmission(input)
+        Public Overridable Overloads Function isSubmission(ByVal input_ As Input) As Boolean
+        Return J2MEKeyFactory.getInstance().isSubmission(input_)
         End Function
     
 
-        Public Overridable Overloads Function isDelete(ByVal input As Input) As Boolean
-        Return J2MEKeyFactory.getInstance().isDelete(input)
+        Public Overridable Overloads Function isDelete(ByVal input_ As Input) As Boolean
+        Return J2MEKeyFactory.getInstance().isDelete(input_)
         End Function
     
 
-        Public Overridable Overloads Function isBackSpace(ByVal input As Input) As Boolean
-        Return J2MEKeyFactory.getInstance().isBackSpace(input)
+        Public Overridable Overloads Function isBackSpace(ByVal input_ As Input) As Boolean
+        Return J2MEKeyFactory.getInstance().isBackSpace(input_)
         End Function
     
 
-        Public Overridable Overloads Function isLeft(ByVal input As Input) As Boolean
-        Return J2MEKeyFactory.getInstance().isLeft(input)
+        Public Overridable Overloads Function isLeft(ByVal input_ As Input) As Boolean
+        Return J2MEKeyFactory.getInstance().isLeft(input_)
         End Function
     
 
-        Public Overridable Overloads Function isRight(ByVal input As Input) As Boolean
-        Return J2MEKeyFactory.getInstance().isRight(input)
+        Public Overridable Overloads Function isRight(ByVal input_ As Input) As Boolean
+        Return J2MEKeyFactory.getInstance().isRight(input_)
         End Function
     
 
-        Public Overridable Overloads Function isUp(ByVal input As Input) As Boolean
-        Return J2MEKeyFactory.getInstance().isUp(input)
+        Public Overridable Overloads Function isUp(ByVal input_ As Input) As Boolean
+        Return J2MEKeyFactory.getInstance().isUp(input_)
         End Function
     
 
-        Public Overridable Overloads Function isDown(ByVal input As Input) As Boolean
-        Return J2MEKeyFactory.getInstance().isDown(input)
+        Public Overridable Overloads Function isDown(ByVal input_ As Input) As Boolean
+        Return J2MEKeyFactory.getInstance().isDown(input_)
         End Function
     
 
-        Public Overridable Overloads Function isEnter(ByVal input As Input) As Boolean
-        Return J2MEKeyFactory.getInstance().isEnter(input)
+        Public Overridable Overloads Function isEnter(ByVal input_ As Input) As Boolean
+        Return J2MEKeyFactory.getInstance().isEnter(input_)
         End Function
     End Class
 

@@ -34,32 +34,32 @@ Namespace AllBinary
 
         Public Overloads Overrides Sub reduce(ByVal velocityProperties As BasicVelocityProperties, ByVal nominator As Integer, ByVal denominator As Integer)
         If velocityProperties.getVelocityXBasicDecimalP().getUnscaled() <> 0L Then
-            Dim basicDecimal As BasicDecimal = velocityProperties.getVelocityXBasicDecimalP()
-            basicDecimal.multiplyint(nominator)
-            basicDecimal.divideint(denominator)
+            Dim basicDecimal_ As BasicDecimal = velocityProperties.getVelocityXBasicDecimalP()
+            basicDecimal_.multiplyint(nominator)
+            basicDecimal_.divideint(denominator)
         End If
         If velocityProperties.getVelocityYBasicDecimalP().getUnscaled() <> 0L Then
-            Dim basicDecimal As BasicDecimal = velocityProperties.getVelocityYBasicDecimalP()
-            basicDecimal.multiplyint(nominator)
-            basicDecimal.divideint(denominator)
+            Dim basicDecimal_ As BasicDecimal = velocityProperties.getVelocityYBasicDecimalP()
+            basicDecimal_.multiplyint(nominator)
+            basicDecimal_.divideint(denominator)
         End If
         End Sub
     
 
         Public Overloads Overrides Sub reduceX(ByVal velocityProperties As BasicVelocityProperties, ByVal nominator As Integer, ByVal denominator As Integer)
-        Dim basicDecimal As BasicDecimal = velocityProperties.getVelocityXBasicDecimalP()
-        If basicDecimal.getUnscaled() <> 0L Then
-            basicDecimal.multiplyint(nominator)
-            basicDecimal.divideint(denominator)
+        Dim basicDecimal_ As BasicDecimal = velocityProperties.getVelocityXBasicDecimalP()
+        If basicDecimal_.getUnscaled() <> 0L Then
+            basicDecimal_.multiplyint(nominator)
+            basicDecimal_.divideint(denominator)
         End If
         End Sub
     
 
         Public Overloads Overrides Sub reduceY(ByVal velocityProperties As BasicVelocityProperties, ByVal nominator As Integer, ByVal denominator As Integer)
         If velocityProperties.getVelocityYBasicDecimalP().getUnscaled() <> 0L Then
-            Dim basicDecimal As BasicDecimal = velocityProperties.getVelocityYBasicDecimalP()
-            basicDecimal.multiplyint(nominator)
-            basicDecimal.divideint(denominator)
+            Dim basicDecimal_ As BasicDecimal = velocityProperties.getVelocityYBasicDecimalP()
+            basicDecimal_.multiplyint(nominator)
+            basicDecimal_.divideint(denominator)
         End If
         End Sub
     End Class

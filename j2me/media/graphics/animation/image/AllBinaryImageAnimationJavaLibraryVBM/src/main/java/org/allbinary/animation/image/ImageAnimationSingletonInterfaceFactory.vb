@@ -24,8 +24,8 @@ Namespace AllBinary
         Inherits SingletonAnimationInterfaceFactory
     
 
-        Public Sub New(ByVal animationInterface As Animation, ByVal width As Integer, ByVal height As Integer)
-            MyBase.New(New ImageAnimation(AnimationFrameToImageUtil.getInstance().getInstanceWH(width, height, animationInterface), AnimationBehavior.getInstance()))
+        Public Sub New(ByVal animationInterface_ As Animation, ByVal width As Integer, ByVal height As Integer)
+            MyBase.New(New ImageAnimation(AnimationFrameToImageUtil.getInstance().getInstanceWH(width, height, animationInterface_), AnimationBehavior.getInstance()))
         
         End Sub
     End Class

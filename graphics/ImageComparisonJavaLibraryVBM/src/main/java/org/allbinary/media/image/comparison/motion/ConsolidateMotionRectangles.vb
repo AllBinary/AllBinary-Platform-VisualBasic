@@ -30,17 +30,17 @@ Namespace AllBinary
         End Sub
     
 
-        Public Sub New(ByVal motionRectangles As MotionRectangles)
-            MyBase.New(ConsolidateMotionRectangles.f_NAME, motionRectangles.getImageComparisonResult())
+        Public Sub New(ByVal motionRectangles_ As MotionRectangles)
+            MyBase.New(ConsolidateMotionRectangles.f_NAME, motionRectangles_.getImageComparisonResult())
             Me.jfields_ConsolidateMotionRectangles()
         
-        Dim vector As BasicArrayList = motionRectangles.getVector()
-        Dim size As Integer = vector.size()
+        Dim vector_ As BasicArrayList = motionRectangles_.getVector()
+        Dim size As Integer = vector_.size()
         If True Then
         Dim index As Integer = 0
         Do While index < size
-            Dim motionRectangle As MotionRectangle = CType(vector.[get](index), MotionRectangle)
-            vector.add(motionRectangle.clone())
+            Dim motionRectangle_ As MotionRectangle = CType(vector_.[get](index), MotionRectangle)
+            vector_.add(motionRectangle_.clone())
         jcontinue1:
             index += 1
         Loop
@@ -51,25 +51,25 @@ Namespace AllBinary
     
 
         Public Overloads Sub consolidateMotionRectangles()
-        Dim vector As BasicArrayList = Me.getVector()
-        Me.f_logUtil.putF("Start - Size Before: " & JR.str(vector.size()), Me, "consolidateMotionRectangleConstraints")
+        Dim vector_ As BasicArrayList = Me.getVector()
+        Me.f_logUtil.putF("Start - Size Before: " & JR.str(vector_.size()), Me, "consolidateMotionRectangleConstraints")
         Dim removeVector As BasicArrayList = New BasicArrayListD()
-        Dim size As Integer = vector.size()
+        Dim size As Integer = vector_.size()
         If True Then
         Dim index As Integer = 0
         Do While index < size
-            Dim motionRectangle As MotionRectangle = CType(vector.[get](index), MotionRectangle)
+            Dim motionRectangle_ As MotionRectangle = CType(vector_.[get](index), MotionRectangle)
             If True Then
             Dim i As Integer = index + 1
-            Do While i < vector.size()
-                Dim motionRectangle2 As MotionRectangle = CType(vector.[get](i), MotionRectangle)
-                Dim rectangle As Rectangle = motionRectangle.getRectangle()
+            Do While i < vector_.size()
+                Dim motionRectangle2 As MotionRectangle = CType(vector_.[get](i), MotionRectangle)
+                Dim rectangle_ As Rectangle = motionRectangle_.getRectangle()
                 Dim rectangle2 As Rectangle = motionRectangle2.getRectangle()
-                Dim x2 As Integer = rectangle.f_x + rectangle.f_width
-                Dim y2 As Integer = rectangle.f_y + rectangle.f_height
+                Dim x2 As Integer = rectangle_.f_x + rectangle_.f_width
+                Dim y2 As Integer = rectangle_.f_y + rectangle_.f_height
                 Dim rightX As Integer = rectangle2.f_x + rectangle2.f_width
                 Dim bottomY As Integer = rectangle2.f_y + rectangle2.f_height
-                If (((rectangle.f_x <= rectangle2.f_x) AndAlso (rectangle.f_y <= rectangle2.f_y)) AndAlso (x2 >= rightX)) AndAlso (y2 >= bottomY) Then
+                If (((rectangle_.f_x <= rectangle2.f_x) AndAlso (rectangle_.f_y <= rectangle2.f_y)) AndAlso (x2 >= rightX)) AndAlso (y2 >= bottomY) Then
                     removeVector.add(motionRectangle2)
                 End If
             jcontinue3:
@@ -87,12 +87,12 @@ Namespace AllBinary
     
 
         Public Overloads Sub remove(ByVal removeVector As BasicArrayList)
-        Dim vector As BasicArrayList = Me.getVector()
+        Dim vector_ As BasicArrayList = Me.getVector()
         Dim size As Integer = removeVector.size()
         If True Then
         Dim index As Integer = 0
         Do While index < size
-            vector.remove(removeVector.[get](index))
+            vector_.remove(removeVector.[get](index))
         jcontinue4:
             index += 1
         Loop

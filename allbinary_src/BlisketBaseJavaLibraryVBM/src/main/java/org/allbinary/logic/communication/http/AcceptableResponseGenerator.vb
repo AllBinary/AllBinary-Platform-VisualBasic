@@ -44,21 +44,21 @@ Namespace AllBinary
     
 
         Public Overridable Overloads Function [get](ByVal httpServletRequest As HttpServletRequest) As String
-        Dim commonStrings As CommonStrings = CommonStrings.getInstance()
+        Dim commonStrings_ As CommonStrings = CommonStrings.getInstance()
         Try
-            Dim acceptableResponseUtil As AcceptableResponseUtil = AcceptableResponseUtil.getInstance()
+            Dim acceptableResponseUtil_ As AcceptableResponseUtil = AcceptableResponseUtil.getInstance()
             Dim acceptable As String = httpServletRequest.getHeader("accept")
-            Dim result As String = acceptableResponseUtil.getTagName(0)
+            Dim result As String = acceptableResponseUtil_.getTagName(0)
             If LogConfigTypes.f_LOGGING.contains(LogConfigTypeFactory.getInstance().f_HTTP) Then
-                Me.f_logUtil.putF("Request Type: " & JR.str(acceptable), Me, commonStrings.f_GET)
+                Me.f_logUtil.putF("Request Type: " & JR.str(acceptable), Me, commonStrings_.f_GET)
             End If
             If acceptable IsNot Nothing Then
-                Dim size As Integer = acceptableResponseUtil.size()
+                Dim size As Integer = acceptableResponseUtil_.size()
                 If True Then
                 Dim index As Integer = 0
                 Do While index < size
-                    If JString.compareTo(acceptable, acceptableResponseUtil.[get](index)) = 0 Then
-                        result = acceptableResponseUtil.getTagName(index)
+                    If JString.compareTo(acceptable, acceptableResponseUtil_.[get](index)) = 0 Then
+                        result = acceptableResponseUtil_.getTagName(index)
                     End If
                 jcontinue1:
                     index += 1
@@ -67,7 +67,7 @@ Namespace AllBinary
                 jbreak1:
             End If
             If LogConfigTypes.f_LOGGING.contains(LogConfigTypeFactory.getInstance().f_HTTP) Then
-                Me.f_logUtil.putF("Response Type: " & JR.str(result), Me, commonStrings.f_GET)
+                Me.f_logUtil.putF("Response Type: " & JR.str(result), Me, commonStrings_.f_GET)
             End If
             Return result
         Catch jex1 As System.Exception
@@ -75,7 +75,7 @@ Namespace AllBinary
             If TypeOf jt1 Is JException Then
                 Dim e As JException = jt1
             If LogConfigTypes.f_LOGGING.contains(LogConfigTypeFactory.getInstance().f_HTTPERROR) Then
-                Me.f_logUtil.put(commonStrings.f_EXCEPTION, Me, commonStrings.f_GET, e)
+                Me.f_logUtil.put(commonStrings_.f_EXCEPTION, Me, commonStrings_.f_GET, e)
             End If
             Throw JR.toThrow(e)
             Else

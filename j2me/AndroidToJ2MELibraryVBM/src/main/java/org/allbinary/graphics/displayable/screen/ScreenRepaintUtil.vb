@@ -26,9 +26,9 @@ Namespace AllBinary
         End Sub
     
 
-        Public Shared Overloads Sub repaint(ByVal displayable As Displayable)
-        Dim canvas As Canvas = CType(displayable, Canvas)
-        canvas.repaint()
+        Public Shared Overloads Sub repaint(ByVal displayable_ As Displayable)
+        Dim canvas_ As Canvas = CType(displayable_, Canvas)
+        canvas_.repaint()
         End Sub
     End Class
 

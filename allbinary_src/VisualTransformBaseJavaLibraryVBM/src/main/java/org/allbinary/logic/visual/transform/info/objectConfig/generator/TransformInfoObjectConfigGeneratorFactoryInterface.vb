@@ -21,7 +21,7 @@ Imports Microsoft.VisualBasic
 Namespace AllBinary
 
     Public Interface TransformInfoObjectConfigGeneratorFactoryInterface
-        Overloads Function getInstance(ByVal transformInfoInterface As TransformInfoInterface) As TransformInfoObjectConfigGenerator
+        Overloads Function getInstance(ByVal transformInfoInterface_ As TransformInfoInterface) As TransformInfoObjectConfigGenerator
     End Interface
 
 End Namespace

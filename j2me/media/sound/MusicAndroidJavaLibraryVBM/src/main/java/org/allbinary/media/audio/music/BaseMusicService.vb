@@ -97,7 +97,7 @@ Namespace AllBinary
 
         Public Overridable Overloads Sub onStartCommandIntent(ByVal intent As Intent)
         Me.f_logUtil.putF(Me.f_commonStrings.f_START, Me, Me.f_commonStateStrings.f_ON_START_COMMAND)
-        Dim musicStrings As MusicStrings = MusicStrings.getInstance()
+        Dim musicStrings_ As MusicStrings = MusicStrings.getInstance()
         If intent IsNot Nothing Then
             Dim command As Integer = intent.getIntExtra(Me.f_commonStateStrings.f_ON_START_COMMAND, -1)
             Me.f_logUtil.putF(JR.str(CommonLabels.getInstance().f_COMMAND_LABEL) & JR.str(command), Me, Me.f_commonStateStrings.f_ON_START_COMMAND)
@@ -108,9 +108,9 @@ Namespace AllBinary
                 Me.[resume]()
                 Return
             Else
-                Me.f_songId = intent.getIntExtra(musicStrings.f_SONG_EXTRA, -1)
-                Me.f_leftVolume = intent.getIntExtra(musicStrings.f_LEFT_VOLUME, -1)
-                Me.f_rightVolume = intent.getIntExtra(musicStrings.f_RIGHT_VOLUME, -1)
+                Me.f_songId = intent.getIntExtra(musicStrings_.f_SONG_EXTRA, -1)
+                Me.f_leftVolume = intent.getIntExtra(musicStrings_.f_LEFT_VOLUME, -1)
+                Me.f_rightVolume = intent.getIntExtra(musicStrings_.f_RIGHT_VOLUME, -1)
             End If
         Else
             Throw JR.toThrow(New JRuntimeException("Started service without intent"))
@@ -120,9 +120,9 @@ Namespace AllBinary
             If (Not JR.same(Me.f_player, NullAndroidCanvas.f_NULL_MEDIA_PLAYER)) AndAlso Me.f_player.isPlaying() Then
                 Dim player As MediaPlayer = Me.f_player
                 Me.f_logUtil.putF(Me.f_ALREADY_PLAYING, Me, Me.f_commonStateStrings.f_ON_START_COMMAND)
-                Dim runnable As Runnable = New MusicRunnable(Me, player, intent)
-                Dim thread As Thread = New Thread(runnable)
-                thread.start()
+                Dim runnable_ As Runnable = New MusicRunnable(Me, player, intent)
+                Dim thread_ As Thread = New Thread(runnable_)
+                thread_.start()
                 Return
             End If
             Me.start()
@@ -137,20 +137,20 @@ Namespace AllBinary
         Public f_intent As Intent
         
 
-        Public Sub New(ByVal baseMusicService As BaseMusicService, ByVal player As MediaPlayer, ByVal intent As Intent)
-            Me.f_baseMusicService = baseMusicService
+        Public Sub New(ByVal baseMusicService_ As BaseMusicService, ByVal player As MediaPlayer, ByVal intent As Intent)
+            Me.f_baseMusicService = baseMusicService_
             Me.f_player = player
             Me.f_intent = intent
         End Sub
         
 
         Public Overloads Overrides Sub run()
-            Dim logUtil As LogUtil = LogUtil.getInstance()
-            Dim commonStrings As CommonStrings = CommonStrings.getInstance()
-            Dim commonStateStrings As CommonStateStrings = CommonStateStrings.getInstance()
+            Dim logUtil_ As LogUtil = LogUtil.getInstance()
+            Dim commonStrings_ As CommonStrings = CommonStrings.getInstance()
+            Dim commonStateStrings_ As CommonStateStrings = CommonStateStrings.getInstance()
             Try
                 Do While Me.f_player.isPlaying()
-                    logUtil.putF(Me.f_baseMusicService.f_WAITING_FOR_MUSIC_TO_END, Me, commonStateStrings.f_ON_START_COMMAND)
+                    logUtil_.putF(Me.f_baseMusicService.f_WAITING_FOR_MUSIC_TO_END, Me, commonStateStrings_.f_ON_START_COMMAND)
                     Thread.sleep(1200)
                 jcontinue1:
                 Loop
@@ -160,7 +160,7 @@ Namespace AllBinary
                 Dim jt1 As Object = JR.throwable(jex1)
                 If TypeOf jt1 Is JException Then
                     Dim e As JException = jt1
-                logUtil.put(commonStrings.f_EXCEPTION, Me, commonStateStrings.f_ON_START_COMMAND, e)
+                logUtil_.put(commonStrings_.f_EXCEPTION, Me, commonStateStrings_.f_ON_START_COMMAND, e)
                 Else
                     Throw
                 End If

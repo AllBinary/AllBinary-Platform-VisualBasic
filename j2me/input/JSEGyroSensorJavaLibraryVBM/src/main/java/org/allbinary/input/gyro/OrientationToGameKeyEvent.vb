@@ -53,7 +53,7 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overloads Sub updateGameKeyEvents(ByVal orientation As Orientation, ByVal yaw As Integer, ByVal pitch As Integer, ByVal roll As Integer)
+        Public Overloads Sub updateGameKeyEvents(ByVal orientation_ As Orientation, ByVal yaw As Integer, ByVal pitch As Integer, ByVal roll As Integer)
         End Sub
     End Class
 

@@ -39,8 +39,8 @@ Namespace AllBinary
             Dim jt1 As Object = JR.throwable(jex1)
             If TypeOf jt1 Is JException Then
                 Dim e As JException = jt1
-            Dim commonStrings As CommonStrings = CommonStrings.getInstance()
-            PreLogUtil.putOE(commonStrings.f_EXCEPTION, Me, "AbCrypt(alg,key)", e)
+            Dim commonStrings_ As CommonStrings = CommonStrings.getInstance()
+            PreLogUtil.putOE(commonStrings_.f_EXCEPTION, Me, "AbCrypt(alg,key)", e)
             Else
                 Throw
             End If

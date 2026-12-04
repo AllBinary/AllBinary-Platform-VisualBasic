@@ -55,47 +55,47 @@ Namespace AllBinary
         End Sub
     
 
-        Public Sub New(ByVal gameCanvas As AllBinaryGameCanvas, ByVal stringArray As String(), ByVal basicColor As BasicColor, ByVal font As Font)
+        Public Sub New(ByVal gameCanvas As AllBinaryGameCanvas, ByVal stringArray As String(), ByVal basicColor_ As BasicColor, ByVal font_ As Font)
             Me.jfields_StartIntermissionPaintable()
         Me.f_gameCanvas = gameCanvas
         Me.f_stringArray = stringArray
         Me.f_lastWidth = New Integer((Me.f_stringArray.Length) - 1) {}
-        Me.setBasicColorP(basicColor)
-        Me.f_color = basicColor.intValue()
-        Me.f_fontSize = font.getSize()
-        Me.f_font = font
+        Me.setBasicColorP(basicColor_)
+        Me.f_color = basicColor_.intValue()
+        Me.f_fontSize = font_.getSize()
+        Me.f_font = font_
         End Sub
     
 
-        Public Overridable Overloads Sub updateMeasurement(ByVal graphics As Graphics)
-        Dim font As Font = graphics.getFont()
-        Me.f_fontHeightP = font.getHeight()
+        Public Overridable Overloads Sub updateMeasurement(ByVal graphics_ As Graphics)
+        Dim font_ As Font = graphics_.getFont()
+        Me.f_fontHeightP = font_.getHeight()
         Me.f_myFontProcessor = MyFontProcessor.getInstance()
         End Sub
     
 
-        Public Overloads Overrides Sub paint(ByVal graphics As Graphics)
-        Me.f_myFontProcessor.process(graphics)
-        Dim existingFont As Font = graphics.getFont()
-        Me.f_fontDebugFactory.setFont(Me.f_font, graphics)
+        Public Overloads Overrides Sub paint(ByVal graphics_ As Graphics)
+        Me.f_myFontProcessor.process(graphics_)
+        Dim existingFont As Font = graphics_.getFont()
+        Me.f_fontDebugFactory.setFont(Me.f_font, graphics_)
         Dim displayInfo As DisplayInfoSingleton = DisplayInfoSingleton.getInstance()
-        Me.f_basicSetColorUtil.setBasicColorP3(graphics, Me.f_basicColor, Me.f_color)
+        Me.f_basicSetColorUtil.setBasicColorP3(graphics_, Me.f_basicColor, Me.f_color)
         Dim beginWidth As Integer = 0
         If True Then
         Dim index As Integer = Me.f_lineYOffsetArray.Length - 1
         Do While index >= 0
             If Me.f_hasChanged Then
-                Me.f_lastWidth(index) = (graphics.getFont().stringWidth(Me.f_stringArray(index)) >> 1)
+                Me.f_lastWidth(index) = (graphics_.getFont().stringWidth(Me.f_stringArray(index)) >> 1)
             End If
             beginWidth = Me.f_lastWidth(index)
-            graphics.drawString(Me.f_stringArray(index), displayInfo.getLastHalfWidth() - beginWidth, displayInfo.getLastHalfHeight() - Me.f_lineYOffsetArray(index), Me.f_anchor)
+            graphics_.drawString(Me.f_stringArray(index), displayInfo.getLastHalfWidth() - beginWidth, displayInfo.getLastHalfHeight() - Me.f_lineYOffsetArray(index), Me.f_anchor)
         jcontinue1:
             index -= 1
         Loop
         End If
         jbreak1:
         Me.f_hasChanged = False
-        Me.f_fontDebugFactory.setFont(existingFont, graphics)
+        Me.f_fontDebugFactory.setFont(existingFont, graphics_)
         End Sub
     
 
@@ -114,8 +114,8 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overloads Overrides Sub setBasicColorP(ByVal basicColor As BasicColor)
-        Me.f_basicColor = basicColor
+        Public Overloads Overrides Sub setBasicColorP(ByVal basicColor_ As BasicColor)
+        Me.f_basicColor = basicColor_
         End Sub
     
 

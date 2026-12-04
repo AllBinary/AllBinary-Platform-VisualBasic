@@ -28,11 +28,11 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Function getInstanceWeaponLayer(ByVal sourceLayerInterface As AllBinaryLayer, ByVal x As Integer, ByVal y As Integer, ByVal z As Integer, ByVal angle As Integer, ByVal otherAngle As Integer, ByVal weaponProperties As WeaponProperties, ByVal scoreable As ScoreableInterface) As WeaponLayer
-        Dim weaponLayer As WeaponLayer = CType(MyBase.getNextInstance(), WeaponLayer)
-        weaponLayer.initXYZ(x, y, z)
-        weaponLayer.init(sourceLayerInterface, angle, otherAngle, weaponProperties, scoreable)
-        Return weaponLayer
+        Public Overridable Overloads Function getInstanceWeaponLayer(ByVal sourceLayerInterface As AllBinaryLayer, ByVal x As Integer, ByVal y As Integer, ByVal z As Integer, ByVal angle As Integer, ByVal otherAngle As Integer, ByVal weaponProperties_ As WeaponProperties, ByVal scoreable As ScoreableInterface) As WeaponLayer
+        Dim weaponLayer_ As WeaponLayer = CType(MyBase.getNextInstance(), WeaponLayer)
+        weaponLayer_.initXYZ(x, y, z)
+        weaponLayer_.init(sourceLayerInterface, angle, otherAngle, weaponProperties_, scoreable)
+        Return weaponLayer_
         End Function
     End Class
 

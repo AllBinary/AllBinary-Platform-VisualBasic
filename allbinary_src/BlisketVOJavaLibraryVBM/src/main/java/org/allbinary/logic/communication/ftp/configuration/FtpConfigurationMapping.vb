@@ -25,8 +25,8 @@ Namespace AllBinary
         Public f_ftpConfigurationInterface As FtpConfigurationInterface
     
 
-        Public Sub New(ByVal ftpConfigurationInterface As FtpConfigurationInterface)
-        Me.f_ftpConfigurationInterface = ftpConfigurationInterface
+        Public Sub New(ByVal ftpConfigurationInterface_ As FtpConfigurationInterface)
+        Me.f_ftpConfigurationInterface = ftpConfigurationInterface_
         End Sub
     
 
@@ -46,12 +46,12 @@ Namespace AllBinary
     
 
         Public Overridable Overloads Function toVector() As BasicArrayList
-        Dim vector As BasicArrayList = New BasicArrayListD()
-        vector.add(Me.f_ftpConfigurationInterface.getServer())
-        vector.add(Me.f_ftpConfigurationInterface.getUserName())
-        vector.add(Me.f_ftpConfigurationInterface.getPassword())
-        vector.add(Me.f_ftpConfigurationInterface.getPath())
-        Return vector
+        Dim vector_ As BasicArrayList = New BasicArrayListD()
+        vector_.add(Me.f_ftpConfigurationInterface.getServer())
+        vector_.add(Me.f_ftpConfigurationInterface.getUserName())
+        vector_.add(Me.f_ftpConfigurationInterface.getPassword())
+        vector_.add(Me.f_ftpConfigurationInterface.getPath())
+        Return vector_
         End Function
 
         Private Function jimpl_TableMappingInterface_getKey_1() As Object Implements TableMappingInterface.getKey

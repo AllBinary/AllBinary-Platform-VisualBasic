@@ -38,17 +38,17 @@ Namespace AllBinary
         Try
             Dim process As Process = Nothing
             Dim environmentVariables As Properties = New Properties()
-            Dim operatingSystemInterface As GenericOperatingSystem = OperatingSystemFactory.getInstance().getOperatingSystemInstance()
-            Dim osName As String = operatingSystemInterface.getName()
+            Dim operatingSystemInterface_ As GenericOperatingSystem = OperatingSystemFactory.getInstance().getOperatingSystemInstance()
+            Dim osName As String = operatingSystemInterface_.getName()
             Dim linuxCommand As String = "env"
             Dim windowsCommand As String = "cmd.exe /c set"
             Dim solarisCommand As String = linuxCommand
-            Dim operatingSystems As OperatingSystems = OperatingSystems.getInstance()
-            If JString.compareTo(osName, operatingSystems.f_LINUX) = 0 Then
+            Dim operatingSystems_ As OperatingSystems = OperatingSystems.getInstance()
+            If JString.compareTo(osName, operatingSystems_.f_LINUX) = 0 Then
                 process = Runtime.getRuntime().exec(linuxCommand)
-            ElseIf JString.indexOf(osName, operatingSystems.f_WINDOWS) >= 0 Then
+            ElseIf JString.indexOf(osName, operatingSystems_.f_WINDOWS) >= 0 Then
                 process = Runtime.getRuntime().exec(windowsCommand)
-            ElseIf JString.compareTo(osName, operatingSystems.f_SOLARIS) = 0 Then
+            ElseIf JString.compareTo(osName, operatingSystems_.f_SOLARIS) = 0 Then
                 process = Runtime.getRuntime().exec(solarisCommand)
             Else
                 Throw JR.toThrow(New JException())
@@ -207,15 +207,15 @@ Namespace AllBinary
         Public Overridable Overloads Sub setVariable(ByVal var As String, ByVal val As String)
         Try
             Dim process As Process = Nothing
-            Dim operatingSystemInterface As GenericOperatingSystem = OperatingSystemFactory.getInstance().getOperatingSystemInstance()
-            Dim operatingSystems As OperatingSystems = OperatingSystems.getInstance()
-            Dim osName As String = operatingSystemInterface.getName()
+            Dim operatingSystemInterface_ As GenericOperatingSystem = OperatingSystemFactory.getInstance().getOperatingSystemInstance()
+            Dim operatingSystems_ As OperatingSystems = OperatingSystems.getInstance()
+            Dim osName As String = operatingSystemInterface_.getName()
             Dim windowsCommand As String = "cmd.exe /c set" & JR.str(var) & "=" & JR.str(val)
-            If JString.compareTo(osName, operatingSystems.f_LINUX) = 0 Then
+            If JString.compareTo(osName, operatingSystems_.f_LINUX) = 0 Then
                 Throw JR.toThrow(New JException())
-            ElseIf JString.indexOf(osName, operatingSystems.f_WINDOWS) >= 0 Then
+            ElseIf JString.indexOf(osName, operatingSystems_.f_WINDOWS) >= 0 Then
                 process = Runtime.getRuntime().exec(windowsCommand)
-            ElseIf JString.compareTo(osName, operatingSystems.f_SOLARIS) = 0 Then
+            ElseIf JString.compareTo(osName, operatingSystems_.f_SOLARIS) = 0 Then
                 Throw JR.toThrow(New JException())
             Else
                 Throw JR.toThrow(New JException())

@@ -34,8 +34,8 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overloads Overrides Sub paint(ByVal graphics As Graphics)
-        Me.f_gameCanvas.draw(graphics)
+        Public Overloads Overrides Sub paint(ByVal graphics_ As Graphics)
+        Me.f_gameCanvas.draw(graphics_)
         End Sub
     End Class
 

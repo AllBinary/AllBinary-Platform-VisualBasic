@@ -56,13 +56,13 @@ Namespace AllBinary
         End If
         jbreak1:
         Dim countedBasicArrayList As BasicArrayList = CountedPickedUpLayerInterfaceFactoryPool.getInstance().getList()
-        Dim layerInterfaceFactoryInterface As CountedPickedUpLayerInterfaceFactory = Nothing
+        Dim layerInterfaceFactoryInterface_ As CountedPickedUpLayerInterfaceFactory = Nothing
         Dim size As Integer = countedBasicArrayList.size()
         If True Then
         Dim index As Integer = 0
         Do While index < size
-            layerInterfaceFactoryInterface = CType(countedBasicArrayList.f_objectArray(index), CountedPickedUpLayerInterfaceFactory)
-            Me.f_list.add(New CountedLayerInterfaceFactoryPart(0, layerInterfaceFactoryInterface))
+            layerInterfaceFactoryInterface_ = CType(countedBasicArrayList.f_objectArray(index), CountedPickedUpLayerInterfaceFactory)
+            Me.f_list.add(New CountedLayerInterfaceFactoryPart(0, layerInterfaceFactoryInterface_))
         jcontinue2:
             index += 1
         Loop
@@ -73,8 +73,8 @@ Namespace AllBinary
         stringBuffer.appendint(Me.f_list.size())
         stringBuffer.append(" Counted: ")
         stringBuffer.appendint(countedBasicArrayList.size())
-        Dim commonStrings As CommonStrings = CommonStrings.getInstance()
-        Me.f_logUtil.putF(JR.toString(stringBuffer), Me, commonStrings.f_GET_INSTANCE)
+        Dim commonStrings_ As CommonStrings = CommonStrings.getInstance()
+        Me.f_logUtil.putF(JR.toString(stringBuffer), Me, commonStrings_.f_GET_INSTANCE)
         Dim newPartInterfaceArray As PartInterface() = New PartInterface((Me.f_list.size()) - 1) {}
         Dim newSize As Integer = newPartInterfaceArray.Length
         If True Then

@@ -24,8 +24,8 @@ Namespace AllBinary
         Inherits AdvancedRTSGameLayer
     
 
-        Public Sub New(ByVal remoteInfo As RemoteInfo, ByVal parentLayer As PathFindingLayerInterface, ByVal groupInterface As Group(), ByVal rootName As String, ByVal name As String, ByVal animationInterfaceFactoryInterface As AnimationInterfaceFactoryInterface, ByVal proceduralAnimationInterfaceFactoryInterface As ProceduralAnimationInterfaceFactoryInterface, ByVal rectangle As Rectangle, ByVal x As Integer, ByVal y As Integer)
-            MyBase.New(remoteInfo, parentLayer, AdvancedRTSProperties.createProperties(), groupInterface, rootName, name, New Health(1000), NullRTSFormInputFactory.getInstance(), animationInterfaceFactoryInterface, animationInterfaceFactoryInterface, animationInterfaceFactoryInterface, animationInterfaceFactoryInterface, animationInterfaceFactoryInterface, proceduralAnimationInterfaceFactoryInterface, rectangle, x, y, New TileLayerPositionIntoViewPosition())
+        Public Sub New(ByVal remoteInfo_ As RemoteInfo, ByVal parentLayer As PathFindingLayerInterface, ByVal groupInterface_ As Group(), ByVal rootName As String, ByVal name As String, ByVal animationInterfaceFactoryInterface_ As AnimationInterfaceFactoryInterface, ByVal proceduralAnimationInterfaceFactoryInterface_ As ProceduralAnimationInterfaceFactoryInterface, ByVal rectangle_ As Rectangle, ByVal x As Integer, ByVal y As Integer)
+            MyBase.New(remoteInfo_, parentLayer, AdvancedRTSProperties.createProperties(), groupInterface_, rootName, name, New Health(1000), NullRTSFormInputFactory.getInstance(), animationInterfaceFactoryInterface_, animationInterfaceFactoryInterface_, animationInterfaceFactoryInterface_, animationInterfaceFactoryInterface_, animationInterfaceFactoryInterface_, proceduralAnimationInterfaceFactoryInterface_, rectangle_, x, y, New TileLayerPositionIntoViewPosition())
         
         Me.setCollidableInferface(New CollidableWaypointBehavior(True))
         Me.getWaypointBehavior().setWaypoint(New Waypoint(Me, AttackSound.getInstance()))
@@ -33,20 +33,20 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overloads Overrides Sub construct(ByVal rtsPlayerLayerInterface As RTSPlayerLayerInterface)
+        Public Overloads Overrides Sub construct(ByVal rtsPlayerLayerInterface_ As RTSPlayerLayerInterface)
         Me.f_percentCompleteP = 100
-        Me.initVisibility(rtsPlayerLayerInterface)
+        Me.initVisibility(rtsPlayerLayerInterface_)
         End Sub
     
 
-        Public Overloads Overrides Sub paint(ByVal graphics As Graphics)
+        Public Overloads Overrides Sub paint(ByVal graphics_ As Graphics)
         If Me.isVisible() Then
-            MyBase.paint(graphics)
+            MyBase.paint(graphics_)
         End If
         End Sub
     
 
-        Public Overloads Overrides Sub processTick(ByVal allBinaryLayerManager As AllBinaryLayerManager)
+        Public Overloads Overrides Sub processTick(ByVal allBinaryLayerManager_ As AllBinaryLayerManager)
         Try
             Me.f_indexedButShouldBeRotationAnimationInterface.nextFrame()
         Catch jex1 As System.Exception

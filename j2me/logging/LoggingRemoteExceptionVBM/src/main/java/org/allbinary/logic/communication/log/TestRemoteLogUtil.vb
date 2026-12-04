@@ -26,9 +26,9 @@ Namespace AllBinary
 
         Public Sub New()
         Globals.getInstance().init(ClassLoader.getSystemClassLoader(), TestRemoteLogUtil.f_PATH)
-        Dim logUtil As LogUtil = LogUtil.getInstance()
-        Dim commonStrings As CommonStrings = CommonStrings.getInstance()
-        logUtil.put(commonStrings.f_EXCEPTION, "Test", "TestClass", New JException("Pretend Exception"))
+        Dim logUtil_ As LogUtil = LogUtil.getInstance()
+        Dim commonStrings_ As CommonStrings = CommonStrings.getInstance()
+        logUtil_.put(commonStrings_.f_EXCEPTION, "Test", "TestClass", New JException("Pretend Exception"))
         End Sub
     
 

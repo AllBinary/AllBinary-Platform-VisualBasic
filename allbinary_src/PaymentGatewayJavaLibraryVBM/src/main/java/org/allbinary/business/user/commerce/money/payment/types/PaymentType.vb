@@ -26,18 +26,18 @@ Namespace AllBinary
         Public f_paymentProcessorInterfaceFactoryInterface As PaymentProcessorInterfaceFactoryInterface
     
 
-        Public Sub New(ByVal basicPaymentType As BasicPaymentType)
-        Me.f_basicPaymentType = basicPaymentType
+        Public Sub New(ByVal basicPaymentType_ As BasicPaymentType)
+        Me.f_basicPaymentType = basicPaymentType_
         Me.f_paymentTransactionInterfaceFactoryInterface = Nothing
         Me.f_paymentProcessorInterfaceFactoryInterface = Nothing
         PaymentTypeUtil.getInstance().add(Me)
         End Sub
     
 
-        Public Sub New(ByVal basicPaymentType As BasicPaymentType, ByVal paymentTransactionInterfaceFactoryInterface As PaymentTransactionInterfaceFactoryInterface, ByVal paymentProcessorInterfaceFactoryInterface As PaymentProcessorInterfaceFactoryInterface)
-        Me.f_basicPaymentType = basicPaymentType
-        Me.f_paymentTransactionInterfaceFactoryInterface = paymentTransactionInterfaceFactoryInterface
-        Me.f_paymentProcessorInterfaceFactoryInterface = paymentProcessorInterfaceFactoryInterface
+        Public Sub New(ByVal basicPaymentType_ As BasicPaymentType, ByVal paymentTransactionInterfaceFactoryInterface_ As PaymentTransactionInterfaceFactoryInterface, ByVal paymentProcessorInterfaceFactoryInterface_ As PaymentProcessorInterfaceFactoryInterface)
+        Me.f_basicPaymentType = basicPaymentType_
+        Me.f_paymentTransactionInterfaceFactoryInterface = paymentTransactionInterfaceFactoryInterface_
+        Me.f_paymentProcessorInterfaceFactoryInterface = paymentProcessorInterfaceFactoryInterface_
         PaymentTypeUtil.getInstance().add(Me)
         End Sub
     
@@ -59,15 +59,15 @@ Namespace AllBinary
     
 
         Public Overridable Overloads Function toVector() As BasicArrayList
-        Dim vector As BasicArrayList = New BasicArrayListD()
-        vector.addAllList(Me.getBasicPaymentType().toVector())
+        Dim vector_ As BasicArrayList = New BasicArrayListD()
+        vector_.addAllList(Me.getBasicPaymentType().toVector())
         If Me.f_paymentTransactionInterfaceFactoryInterface IsNot Nothing Then
-            vector.add(JR.getClass(Me.f_paymentTransactionInterfaceFactoryInterface))
+            vector_.add(JR.getClass(Me.f_paymentTransactionInterfaceFactoryInterface))
         End If
         If Me.f_paymentProcessorInterfaceFactoryInterface IsNot Nothing Then
-            vector.add(JR.getClass(Me.f_paymentProcessorInterfaceFactoryInterface))
+            vector_.add(JR.getClass(Me.f_paymentProcessorInterfaceFactoryInterface))
         End If
-        Return vector
+        Return vector_
         End Function
     
 

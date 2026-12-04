@@ -36,8 +36,8 @@ Namespace AllBinary
         End Sub
     
 
-        Public Sub New(ByVal databaseConnectionInfoInterface As DatabaseConnectionInfoInterface)
-            MyBase.New(CType(databaseConnectionInfoInterface, DbConnectionInfo))
+        Public Sub New(ByVal databaseConnectionInfoInterface_ As DatabaseConnectionInfoInterface)
+            MyBase.New(CType(databaseConnectionInfoInterface_, DbConnectionInfo))
             Me.jfields_InitDbCrypted()
         
         End Sub
@@ -134,9 +134,9 @@ Namespace AllBinary
                 Me.f_logUtil.putF(JR.str(Me.f_UNABLE_TO_CREATE_DATABASE) & JR.str(LOGDB), Me, Me.f_METHOD_ADD_DATABASES)
                 Return False
             End If
-            Dim file As AbFile = FileFactory.getInstance().getInstance(Me.f_SQL_FILE)
-            file.createNewFile()
-            Dim idOutData As AbDataOutputStream = DataOutputStreamFactory.getInstance().getInstanceForAbFile(file)
+            Dim file_ As AbFile = FileFactory.getInstance().getInstance(Me.f_SQL_FILE)
+            file_.createNewFile()
+            Dim idOutData As AbDataOutputStream = DataOutputStreamFactory.getInstance().getInstanceForAbFile(file_)
             idOutData.writeBytes(JR.toString(Me.f_sqlCommandLog))
             Return True
         Catch jex2 As System.Exception

@@ -27,14 +27,14 @@ Namespace AllBinary
         End Sub
     
 
-        Public Shared Overloads Function getInstance(ByVal node As Node) As ProfileActionScriptOutputInterface
-        Dim profileActionScriptOutputInterface As ProfileActionScriptOutputInterface = Nothing
-        If DomSearchHelper.getNodeNoThrow(ImageActionScriptOutputData.f_NAME, node.getChildNodes()) IsNot Nothing Then
-            profileActionScriptOutputInterface = New ImageActionScriptOutput(node)
+        Public Shared Overloads Function getInstance(ByVal node_ As Node) As ProfileActionScriptOutputInterface
+        Dim profileActionScriptOutputInterface_ As ProfileActionScriptOutputInterface = Nothing
+        If DomSearchHelper.getNodeNoThrow(ImageActionScriptOutputData.f_NAME, node_.getChildNodes()) IsNot Nothing Then
+            profileActionScriptOutputInterface_ = New ImageActionScriptOutput(node_)
         Else
             Throw JR.toThrow(New JException("No Such ActionScript Output"))
         End If
-        Return profileActionScriptOutputInterface
+        Return profileActionScriptOutputInterface_
         End Function
     End Class
 

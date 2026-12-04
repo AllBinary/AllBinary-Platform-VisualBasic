@@ -43,14 +43,14 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Function process(ByVal bufferedImageArray As BufferedImage(), ByVal colorRangeInterface As ColorRangeInterface) As ImageAnalysisResults()
-        Dim commonStrings As CommonStrings = CommonStrings.getInstance()
-        Me.f_logUtil.putF(JR.str(CommonLabels.getInstance().f_START) & JR.str(JR.toString(colorRangeInterface)), Me, commonStrings.f_PROCESS)
+        Public Overridable Overloads Function process(ByVal bufferedImageArray As BufferedImage(), ByVal colorRangeInterface_ As ColorRangeInterface) As ImageAnalysisResults()
+        Dim commonStrings_ As CommonStrings = CommonStrings.getInstance()
+        Me.f_logUtil.putF(JR.str(CommonLabels.getInstance().f_START) & JR.str(JR.toString(colorRangeInterface_)), Me, commonStrings_.f_PROCESS)
         Dim imageAnalysisResultsArray As ImageAnalysisResults() = New ImageAnalysisResults((bufferedImageArray.Length) - 1) {}
         If True Then
         Dim index As Integer = 0
         Do While index < bufferedImageArray.Length
-            imageAnalysisResultsArray(index) = ImageAnalysis.process(bufferedImageArray(index), colorRangeInterface)
+            imageAnalysisResultsArray(index) = ImageAnalysis.process(bufferedImageArray(index), colorRangeInterface_)
         jcontinue1:
             index += 1
         Loop
@@ -60,8 +60,8 @@ Namespace AllBinary
         End Function
     
 
-        Public Shared Overloads Function process(ByVal bufferedImage As BufferedImage, ByVal colorRangeInterface As ColorRangeInterface) As ImageAnalysisResults
-        Dim imageAnalysisResults As ImageAnalysisResults = New ImageAnalysisResults()
+        Public Shared Overloads Function process(ByVal bufferedImage As BufferedImage, ByVal colorRangeInterface_ As ColorRangeInterface) As ImageAnalysisResults
+        Dim imageAnalysisResults_ As ImageAnalysisResults = New ImageAnalysisResults()
         Dim redTotal As Long = 0
         Dim greenTotal As Long = 0
         Dim blueTotal As Long = 0
@@ -72,13 +72,13 @@ Namespace AllBinary
             Dim indexX As Integer = 0
             Do While indexX < bufferedImage.getWidth()
                 Dim keyInteger As Object = JInteger.valueOf(bufferedImage.getRGB(indexX, indexY))
-                Dim colorCacheable As ColorCacheable = CType(ColorCacheFactory.getInstance().[get](keyInteger), ColorCacheable)
-                Dim color As Color = colorCacheable.getColor()
-                ImageAnalysis.processColorRangeResults(imageAnalysisResults, colorRangeInterface, color)
-                ImageAnalysis.processImageColorResults(imageAnalysisResults.getImageColorResults(), colorRangeInterface, color)
-                redTotal = redTotal + color.getRed()
-                greenTotal = greenTotal + color.getGreen()
-                blueTotal = blueTotal + color.getBlue()
+                Dim colorCacheable_ As ColorCacheable = CType(ColorCacheFactory.getInstance().[get](keyInteger), ColorCacheable)
+                Dim color_ As Color = colorCacheable_.getColor()
+                ImageAnalysis.processColorRangeResults(imageAnalysisResults_, colorRangeInterface_, color_)
+                ImageAnalysis.processImageColorResults(imageAnalysisResults_.getImageColorResults(), colorRangeInterface_, color_)
+                redTotal = redTotal + color_.getRed()
+                greenTotal = greenTotal + color_.getGreen()
+                blueTotal = blueTotal + color_.getBlue()
             jcontinue3:
                 indexX += 1
             Loop
@@ -89,42 +89,42 @@ Namespace AllBinary
         Loop
         End If
         jbreak2:
-        Dim totalPixels As Long = imageAnalysisResults.getImageColorRangeResults().getTotalPixelsChecked()
-        Dim colorAverage As ColorAverage = imageAnalysisResults.getImageColorResults().getColorAverage()
-        colorAverage.setAvgRed((CSng(redTotal)) / totalPixels)
-        colorAverage.setAvgGreen((CSng(greenTotal)) / totalPixels)
-        colorAverage.setAvgBlue((CSng(blueTotal)) / totalPixels)
-        Return imageAnalysisResults
+        Dim totalPixels As Long = imageAnalysisResults_.getImageColorRangeResults().getTotalPixelsChecked()
+        Dim colorAverage_ As ColorAverage = imageAnalysisResults_.getImageColorResults().getColorAverage()
+        colorAverage_.setAvgRed((CSng(redTotal)) / totalPixels)
+        colorAverage_.setAvgGreen((CSng(greenTotal)) / totalPixels)
+        colorAverage_.setAvgBlue((CSng(blueTotal)) / totalPixels)
+        Return imageAnalysisResults_
         End Function
     
 
-        Public Shared Overloads Sub processColorRangeResults(ByVal imageAnalysisResults As ImageAnalysisResults, ByVal colorRangeInterface As ColorRangeInterface, ByVal color As Color)
-        If colorRangeInterface.isInRange(color) Then
-            imageAnalysisResults.getImageColorRangeResults().addMatchingPixelsChecked()
+        Public Shared Overloads Sub processColorRangeResults(ByVal imageAnalysisResults_ As ImageAnalysisResults, ByVal colorRangeInterface_ As ColorRangeInterface, ByVal color_ As Color)
+        If colorRangeInterface_.isInRange(color_) Then
+            imageAnalysisResults_.getImageColorRangeResults().addMatchingPixelsChecked()
         Else
         End If
-        imageAnalysisResults.getImageColorRangeResults().addTotalPixelsChecked()
+        imageAnalysisResults_.getImageColorRangeResults().addTotalPixelsChecked()
         End Sub
     
 
-        Public Shared Overloads Sub processImageColorResults(ByVal imageColorResults As ImageColorResults, ByVal colorRangeInterface As ColorRangeInterface, ByVal color As Color)
-        If color.getRed() < imageColorResults.getColorRange().getMinRed() Then
-            imageColorResults.getColorRange().setMinRed(color.getRed())
+        Public Shared Overloads Sub processImageColorResults(ByVal imageColorResults_ As ImageColorResults, ByVal colorRangeInterface_ As ColorRangeInterface, ByVal color_ As Color)
+        If color_.getRed() < imageColorResults_.getColorRange().getMinRed() Then
+            imageColorResults_.getColorRange().setMinRed(color_.getRed())
         End If
-        If color.getGreen() < imageColorResults.getColorRange().getMinGreen() Then
-            imageColorResults.getColorRange().setMinGreen(color.getGreen())
+        If color_.getGreen() < imageColorResults_.getColorRange().getMinGreen() Then
+            imageColorResults_.getColorRange().setMinGreen(color_.getGreen())
         End If
-        If color.getBlue() < imageColorResults.getColorRange().getMinBlue() Then
-            imageColorResults.getColorRange().setMinBlue(color.getBlue())
+        If color_.getBlue() < imageColorResults_.getColorRange().getMinBlue() Then
+            imageColorResults_.getColorRange().setMinBlue(color_.getBlue())
         End If
-        If color.getRed() > imageColorResults.getColorRange().getMaxRed() Then
-            imageColorResults.getColorRange().setMaxRed(color.getRed())
+        If color_.getRed() > imageColorResults_.getColorRange().getMaxRed() Then
+            imageColorResults_.getColorRange().setMaxRed(color_.getRed())
         End If
-        If color.getGreen() > imageColorResults.getColorRange().getMaxGreen() Then
-            imageColorResults.getColorRange().setMaxGreen(color.getGreen())
+        If color_.getGreen() > imageColorResults_.getColorRange().getMaxGreen() Then
+            imageColorResults_.getColorRange().setMaxGreen(color_.getGreen())
         End If
-        If color.getBlue() > imageColorResults.getColorRange().getMaxBlue() Then
-            imageColorResults.getColorRange().setMaxBlue(color.getBlue())
+        If color_.getBlue() > imageColorResults_.getColorRange().getMaxBlue() Then
+            imageColorResults_.getColorRange().setMaxBlue(color_.getBlue())
         End If
         End Sub
     End Class

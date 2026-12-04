@@ -34,9 +34,9 @@ Namespace AllBinary
         End Sub
     
 
-        Public Sub New(ByVal basicColor As BasicColor)
+        Public Sub New(ByVal basicColor_ As BasicColor)
             Me.jfields_TouchButtonsMappingPaintable()
-        Me.f_foregroundColor = basicColor.intValue()
+        Me.f_foregroundColor = basicColor_.intValue()
         Me.init()
         End Sub
     
@@ -48,8 +48,8 @@ Namespace AllBinary
             Dim jt1 As Object = JR.throwable(jex1)
             If TypeOf jt1 Is JException Then
                 Dim e As JException = jt1
-            Dim commonStrings As CommonStrings = CommonStrings.getInstance()
-            Me.f_logUtil.put(commonStrings.f_EXCEPTION, Me, "updateRectangle", e)
+            Dim commonStrings_ As CommonStrings = CommonStrings.getInstance()
+            Me.f_logUtil.put(commonStrings_.f_EXCEPTION, Me, "updateRectangle", e)
             Else
                 Throw
             End If
@@ -61,15 +61,15 @@ Namespace AllBinary
         Dim totalColumns As Integer = Me.f_touchButtonLocationHelper.getTotalColumns()
         Dim totalRows As Integer = Me.f_touchButtonLocationHelper.getTotalRows()
         Dim paintableTable As Paintable()() = JR.newArray2(Of Paintable)(totalColumns, totalRows)
-        Dim cellPositionFactory As CellPositionFactory = CellPositionFactory.getInstance()
-        Dim commonButtons As CommonButtons = CommonButtons.getInstance()
+        Dim cellPositionFactory_ As CellPositionFactory = CellPositionFactory.getInstance()
+        Dim commonButtons_ As CommonButtons = CommonButtons.getInstance()
         If True Then
         Dim index As Integer = totalColumns - 1
         Do While index >= 0
             If True Then
             Dim rowIndex As Integer = totalRows - 1
             Do While rowIndex >= 0
-                Me.f_paintableTable(index)(rowIndex) = TouchButton.createButton(BasicTouchInputFactory.getInstance().f_NONE, TouchButtonBlankResource.getInstance(), commonButtons.f_NORMAL_BUTTON, cellPositionFactory.getInstanceColRow(index, rowIndex), Me.f_touchButtonLocationHelper.getColumnsRemainderHalf(), Me.f_touchButtonLocationHelper.getRowsRemainderHalf())
+                Me.f_paintableTable(index)(rowIndex) = TouchButton.createButton(BasicTouchInputFactory.getInstance().f_NONE, TouchButtonBlankResource.getInstance(), commonButtons_.f_NORMAL_BUTTON, cellPositionFactory_.getInstanceColRow(index, rowIndex), Me.f_touchButtonLocationHelper.getColumnsRemainderHalf(), Me.f_touchButtonLocationHelper.getRowsRemainderHalf())
             jcontinue2:
                 rowIndex -= 1
             Loop
@@ -84,7 +84,7 @@ Namespace AllBinary
         End Function
     
 
-        Public Overloads Overrides Sub paint(ByVal graphics As Graphics)
+        Public Overloads Overrides Sub paint(ByVal graphics_ As Graphics)
         Dim totalColumns As Integer = Me.f_touchButtonLocationHelper.getTotalColumns()
         Dim totalRows As Integer = Me.f_touchButtonLocationHelper.getTotalRows()
         If True Then
@@ -93,7 +93,7 @@ Namespace AllBinary
             If True Then
             Dim rowIndex As Integer = totalRows - 1
             Do While rowIndex >= 0
-                Me.f_paintableTable(index)(rowIndex).paint(graphics)
+                Me.f_paintableTable(index)(rowIndex).paint(graphics_)
             jcontinue4:
                 rowIndex -= 1
             Loop

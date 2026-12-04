@@ -29,23 +29,23 @@ Namespace AllBinary
         End Sub
     
 
-        Public Sub New(ByVal transformInfoInterface As TransformInfoInterface)
-            MyBase.New(transformInfoInterface)
+        Public Sub New(ByVal transformInfoInterface_ As TransformInfoInterface)
+            MyBase.New(transformInfoInterface_)
             Me.jfields_InsertTemplateCustomizerTransformInfoObjectConfig()
         
         End Sub
     
 
-        Public Sub New(ByVal transformInfoInterface As TransformInfoInterface, ByVal document As Document)
-            MyBase.New(transformInfoInterface, document)
+        Public Sub New(ByVal transformInfoInterface_ As TransformInfoInterface, ByVal document_ As Document)
+            MyBase.New(transformInfoInterface_, document_)
             Me.jfields_InsertTemplateCustomizerTransformInfoObjectConfig()
         
         Me.setDocument(Me.generate(Me.toXmlDoc()))
         End Sub
     
 
-        Public Sub New(ByVal transformInfoInterface As TransformInfoInterface, ByVal name As String, ByVal type As String)
-            MyBase.New(transformInfoInterface, name, type)
+        Public Sub New(ByVal transformInfoInterface_ As TransformInfoInterface, ByVal name As String, ByVal type As String)
+            MyBase.New(transformInfoInterface_, name, type)
             Me.jfields_InsertTemplateCustomizerTransformInfoObjectConfig()
         
         Me.setDocument(Me.generate(Me.toXmlDoc()))
@@ -56,26 +56,26 @@ Namespace AllBinary
         If LogConfigTypes.f_LOGGING.contains(LogConfigTypeFactory.getInstance().f_VIEW) Then
             Me.f_logUtil.putF("Setting: " & JR.str(aParentViewName), Me, "set()")
         End If
-        Dim document As Document = Me.toXmlDoc()
-        Dim parentComponentsNodeList As NodeList = document.getElementsByTagName(TransformInfosData.getInstance().f_NAME)
+        Dim document_ As Document = Me.toXmlDoc()
+        Dim parentComponentsNodeList As NodeList = document_.getElementsByTagName(TransformInfosData.getInstance().f_NAME)
         If (parentComponentsNodeList IsNot Nothing) AndAlso (parentComponentsNodeList.getLength() > 0) Then
             If LogConfigTypes.f_LOGGING.contains(LogConfigTypeFactory.getInstance().f_VIEW) Then
                 Me.f_logUtil.putF("Replacing", Me, "set()")
             End If
             Dim componentNode As Node = parentComponentsNodeList.item(0).getChildNodes().item(0)
             If componentNode IsNot Nothing Then
-                document.removeChild(componentNode)
+                document_.removeChild(componentNode)
             End If
-            parentComponentsNodeList.item(0).appendChild(New TransformInfoDomNodeView(aParentViewName).toXmlNode(document))
+            parentComponentsNodeList.item(0).appendChild(New TransformInfoDomNodeView(aParentViewName).toXmlNode(document_))
         Else
             If LogConfigTypes.f_LOGGING.contains(LogConfigTypeFactory.getInstance().f_VIEW) Then
                 Me.f_logUtil.putF("Setting", Me, "set()")
             End If
-            Dim objectConfigNode As Node = document.getElementsByTagName(TransformInfoObjectConfigData.getInstance().f_NAME).item(0)
-            Dim parentComponentsNode As Node = document.createElement(TransformInfosData.getInstance().f_NAME)
+            Dim objectConfigNode As Node = document_.getElementsByTagName(TransformInfoObjectConfigData.getInstance().f_NAME).item(0)
+            Dim parentComponentsNode As Node = document_.createElement(TransformInfosData.getInstance().f_NAME)
             objectConfigNode.appendChild(parentComponentsNode)
-            Dim transformInfoDomNodeView As TransformInfoDomNodeView = New TransformInfoDomNodeView(aParentViewName)
-            parentComponentsNode.appendChild(transformInfoDomNodeView.toXmlNode(document))
+            Dim transformInfoDomNodeView_ As TransformInfoDomNodeView = New TransformInfoDomNodeView(aParentViewName)
+            parentComponentsNode.appendChild(transformInfoDomNodeView_.toXmlNode(document_))
         End If
         End Sub
     End Class

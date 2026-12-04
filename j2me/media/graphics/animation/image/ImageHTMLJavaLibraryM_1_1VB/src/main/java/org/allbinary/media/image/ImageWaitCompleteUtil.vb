@@ -38,9 +38,9 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overloads Overrides Sub waitForImage(ByVal image As Image, ByVal name As String)
+        Public Overloads Overrides Sub waitForImage(ByVal image_ As Image, ByVal name As String)
         Me.f_timeDelayHelper.setStartTimeTNT()
-        Me.waitForATime(image, name, Me.f_timeDelayHelper)
+        Me.waitForATime(image_, name, Me.f_timeDelayHelper)
         End Sub
     
 
@@ -51,32 +51,32 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overloads Sub waitForATime(ByVal image As Image, ByVal name As String, ByVal timeDelayHelper As TimeDelayHelper)
-        Dim playnImage As PlaynImage = CType(image, PlaynImage)
-        Dim playnCoreImage As Image = CType(playnImage.getImage(), Image)
+        Public Overloads Sub waitForATime(ByVal image_ As Image, ByVal name As String, ByVal timeDelayHelper_ As TimeDelayHelper)
+        Dim playnImage_ As PlaynImage = CType(image_, PlaynImage)
+        Dim playnCoreImage As Image = CType(playnImage_.getImage(), Image)
         Do While (Not (playnCoreImage.isReady())) OrElse ((playnCoreImage.width() + playnCoreImage.height()) <= 0)
-            If timeDelayHelper.isTimeTNT() Then
+            If timeDelayHelper_.isTimeTNT() Then
                 Throw JR.toThrow(New JException("waitFor: Timeout Waiting or GameHtmlHasLoadedResourcesProcessor does not have this Image: " & JR.str(name)))
             End If
         jcontinue1:
         Loop
         jbreak1:
-        If Not (image.isReady()) Then
-            image.init(image.getImage())
+        If Not (image_.isReady()) Then
+            image_.init(image_.getImage())
         End If
         End Sub
     
 
         Public Overloads Overrides Sub waitForAll()
         Me.f_allTimeDelayHelper.setStartTimeTNT()
-        Dim hashtable As ABHashtable = GameFeatureImageCacheFactory.getInstance().getHashtableP()
-        Dim objectArray As Object() = HashtableUtil.getInstance().getKeysAsArray(hashtable)
+        Dim hashtable_ As ABHashtable = GameFeatureImageCacheFactory.getInstance().getHashtableP()
+        Dim objectArray As Object() = HashtableUtil.getInstance().getKeysAsArray(hashtable_)
         Dim size As Integer = objectArray.Length
         PreLogUtil.put("Image Total: " & JR.str(size), Me, "waitForAll")
         If True Then
         Dim index As Integer = 0
         Do While index < size
-            Me.waitForATime(CType(hashtable.[get](objectArray(index)), Image), CType(objectArray(index), String), Me.f_allTimeDelayHelper)
+            Me.waitForATime(CType(hashtable_.[get](objectArray(index)), Image), CType(objectArray(index), String), Me.f_allTimeDelayHelper)
         jcontinue2:
             index += 1
         Loop

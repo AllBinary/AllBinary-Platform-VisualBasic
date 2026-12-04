@@ -21,7 +21,7 @@ Imports Microsoft.VisualBasic
 Namespace AllBinary
 
     Public Interface PaymentGatewayDomNodeFactoryInterface
-        Overloads Function getInstance(ByVal paymentGatewayInterface As PaymentGatewayInterface) As DomNodeInterface
+        Overloads Function getInstance(ByVal paymentGatewayInterface_ As PaymentGatewayInterface) As DomNodeInterface
     End Interface
 
 End Namespace

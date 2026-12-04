@@ -24,8 +24,8 @@ Namespace AllBinary
         Inherits BasicTransformer
     
 
-        Public Sub New(ByVal abeClientInformation As AbeClientInformationInterface, ByVal transformInfoInterface As TransformInfoInterface)
-            MyBase.New(abeClientInformation, transformInfoInterface)
+        Public Sub New(ByVal abeClientInformation As AbeClientInformationInterface, ByVal transformInfoInterface_ As TransformInfoInterface)
+            MyBase.New(abeClientInformation, transformInfoInterface_)
         
         Me.setURIResolver(CType(New StoreUriResolver(Me.getTransformInfoInterface(), CType(Me.getURIResolver(), BasicUriResolver)), URIResolver))
         End Sub

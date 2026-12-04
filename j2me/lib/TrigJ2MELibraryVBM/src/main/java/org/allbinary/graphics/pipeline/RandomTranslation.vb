@@ -27,9 +27,9 @@ Namespace AllBinary
     
 
         Public Shared Overloads Function getInstance(ByVal vector As BasicArrayList, ByVal howMuch As Integer) As BasicArrayList
-        Dim myRandomFactory As MyRandomFactory = MyRandomFactory.getInstance()
-        Dim x As Integer = -(myRandomFactory.getNextInt(howMuch))
-        Dim y As Integer = myRandomFactory.getNextInt(howMuch)
+        Dim myRandomFactory_ As MyRandomFactory = MyRandomFactory.getInstance()
+        Dim x As Integer = -(myRandomFactory_.getNextInt(howMuch))
+        Dim y As Integer = myRandomFactory_.getNextInt(howMuch)
         Dim graphicsPipe As BasicGraphicsPipeline = New BasicGraphicsPipeline(vector)
         graphicsPipe.createMatrix()
         graphicsPipe.translate(x, y)

@@ -44,18 +44,18 @@ Namespace AllBinary
         End Sub
     
 
-        Public Sub New(ByVal image As Image, ByVal layerInterfaceFactoryInterface As CostLayerInterfaceFactoryInterface)
+        Public Sub New(ByVal image_ As Image, ByVal layerInterfaceFactoryInterface_ As CostLayerInterfaceFactoryInterface)
             Me.jfields_RTSLayerCostAnimation()
-        Me.f_image = image
-        Me.f_layerInterfaceFactoryInterface = layerInterfaceFactoryInterface
+        Me.f_image = image_
+        Me.f_layerInterfaceFactoryInterface = layerInterfaceFactoryInterface_
         Me.update()
         End Sub
     
 
-        Public Overridable Overloads Sub updateMeasurement(ByVal graphics As Graphics)
-        Dim font As Font = graphics.getFont()
-        Me.f_fontHeight = font.getHeight()
-        Me.f_adjustedCostX = font.stringWidth(Me.f_DOLLAR)
+        Public Overridable Overloads Sub updateMeasurement(ByVal graphics_ As Graphics)
+        Dim font_ As Font = graphics_.getFont()
+        Me.f_fontHeight = font_.getHeight()
+        Me.f_adjustedCostX = font_.stringWidth(Me.f_DOLLAR)
         Me.f_myFontProcessor = MyFontProcessor.getInstance()
         End Sub
     
@@ -72,8 +72,8 @@ Namespace AllBinary
             Dim jt1 As Object = JR.throwable(jex1)
             If TypeOf jt1 Is JException Then
                 Dim e As JException = jt1
-            Dim commonStrings As CommonStrings = CommonStrings.getInstance()
-            Me.f_logUtil.put(commonStrings.f_EXCEPTION, Me, "onTechEvent", e)
+            Dim commonStrings_ As CommonStrings = CommonStrings.getInstance()
+            Me.f_logUtil.put(commonStrings_.f_EXCEPTION, Me, "onTechEvent", e)
             Else
                 Throw
             End If
@@ -88,13 +88,13 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overloads Overrides Sub paintXY(ByVal graphics As Graphics, ByVal x As Integer, ByVal y As Integer)
-        Me.f_myFontProcessor.process(graphics)
-        MyBase.paintXY(graphics, x, y)
+        Public Overloads Overrides Sub paintXY(ByVal graphics_ As Graphics, ByVal x As Integer, ByVal y As Integer)
+        Me.f_myFontProcessor.process(graphics_)
+        MyBase.paintXY(graphics_, x, y)
         Dim adjustedCostY As Integer = Me.f_image.getHeight() - Me.f_fontHeight
         Dim xa As Integer = x + 2
-        graphics.drawString(Me.f_DOLLAR, xa, y + adjustedCostY, 0)
-        graphics.drawChars(Me.f_costString, 0, Me.f_len, x + Me.f_adjustedCostX, y + adjustedCostY, 0)
+        graphics_.drawString(Me.f_DOLLAR, xa, y + adjustedCostY, 0)
+        graphics_.drawChars(Me.f_costString, 0, Me.f_len, x + Me.f_adjustedCostX, y + adjustedCostY, 0)
         End Sub
 
         Private Sub jimpl_TechEventListenerInterface_onTechEvent_1(ByVal jp0 As AllBinaryEventObject) Implements TechEventListenerInterface.onTechEvent

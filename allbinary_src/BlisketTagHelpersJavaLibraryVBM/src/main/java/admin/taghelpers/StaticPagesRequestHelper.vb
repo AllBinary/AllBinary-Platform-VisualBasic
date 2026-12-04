@@ -57,17 +57,17 @@ Namespace AllBinary
             If LogConfigTypes.f_LOGGING.contains(LogConfigTypeFactory.getInstance().f_EMAILLOGGING) Then
                 Me.f_logUtil.putF("Generated Static Pages Notification Email", Me, "email")
             End If
-            Dim storeFrontInterface As StoreFrontInterface = StoreFrontFactory.getInstance(Me.f_storeName)
+            Dim storeFrontInterface_ As StoreFrontInterface = StoreFrontFactory.getInstance(Me.f_storeName)
             Dim adminEmailSubject As String = "Generated Static Pages Email Notification"
             Dim adminEmailTextBody As String = "Generated static pages for store: " & JR.str(Me.f_storeName)
             Dim adminBasicEmailInfo As BasicEmailInfo = CType(New AdminEmailInfo(adminEmailSubject, adminEmailTextBody), BasicEmailInfo)
-            Dim storeAdminBasicEmailInfo As BasicEmailInfo = CType(New StoreEmailInfo(storeFrontInterface, adminEmailSubject, adminEmailTextBody), BasicEmailInfo)
+            Dim storeAdminBasicEmailInfo As BasicEmailInfo = CType(New StoreEmailInfo(storeFrontInterface_, adminEmailSubject, adminEmailTextBody), BasicEmailInfo)
             Dim storeAdminEmailInfo As EmailInfo = New EmailInfo(storeAdminBasicEmailInfo)
-            Dim adminEmailInfo As EmailInfo = New EmailInfo(adminBasicEmailInfo)
+            Dim adminEmailInfo_ As EmailInfo = New EmailInfo(adminBasicEmailInfo)
             Dim adminUserEmailEventHandler As UserEmailEventHandler = AdminUserEmailEventHandlerSingletons.getInstance().getInstance(Me.f_abeClientInformation, UserEmailEventNameData.f_STOREGENERATINGSTATICPAGES)
-            Dim storeAdminUserEmailEventHandler As UserEmailEventHandler = StoreAdminUserEmailEventHandlerSingletons.getInstance().getInstance(UserEmailEventNameData.f_STOREGENERATINGSTATICPAGES, Me.f_abeClientInformation, storeFrontInterface)
+            Dim storeAdminUserEmailEventHandler As UserEmailEventHandler = StoreAdminUserEmailEventHandlerSingletons.getInstance().getInstance(UserEmailEventNameData.f_STOREGENERATINGSTATICPAGES, Me.f_abeClientInformation, storeFrontInterface_)
             storeAdminUserEmailEventHandler.receiveEmailInfo(UserEmailEventNameData.f_STOREGENERATINGSTATICPAGES, storeAdminEmailInfo)
-            adminUserEmailEventHandler.receiveEmailInfo(UserEmailEventNameData.f_STOREGENERATINGSTATICPAGES, adminEmailInfo)
+            adminUserEmailEventHandler.receiveEmailInfo(UserEmailEventNameData.f_STOREGENERATINGSTATICPAGES, adminEmailInfo_)
         Catch jex1 As System.Exception
             Dim jt1 As Object = JR.throwable(jex1)
             If TypeOf jt1 Is JException Then
@@ -85,8 +85,8 @@ Namespace AllBinary
         Public Overridable Overloads Function generateStaticPages() As String
         Try
             Dim contentType As String = AcceptableResponseGenerator.getInstance().[get](Me.f_request)
-            Dim searchRequest As SearchRequest = New SearchRequest(Nothing, Me.f_searchParams, Me.f_xslFile, contentType, Me.getPropertiesHashMap(), Me.getPageContext())
-            Dim success As String = ProductListingFactory.getInstance(searchRequest).generateAll(Me.f_storeName)
+            Dim searchRequest_ As SearchRequest = New SearchRequest(Nothing, Me.f_searchParams, Me.f_xslFile, contentType, Me.getPropertiesHashMap(), Me.getPageContext())
+            Dim success As String = ProductListingFactory.getInstance(searchRequest_).generateAll(Me.f_storeName)
             Me.email()
             If LogConfigTypes.f_LOGGING.contains(LogConfigTypeFactory.getInstance().f_SQLTAGS) Then
                 Me.f_logUtil.putF(success, Me, "generateStaticPages()")
@@ -110,9 +110,9 @@ Namespace AllBinary
 
         Public Overridable Overloads Function makePublic() As String
         Try
-            Dim storeFrontInterface As StoreFrontInterface = StoreFrontFactory.getInstance(Me.f_storeName)
-            Dim fromAbPath As AbPath = New AbPath(JR.str(storeFrontInterface.getTestHtmlPath()) & JR.str(storeFrontInterface.getStaticPath()), StringUtil.getInstance().f_EMPTY_STRING)
-            Dim toAbPath As AbPath = New AbPath(JR.str(URLGLOBALS.getWebappPath()) & JR.str(storeFrontInterface.getName()) & JR.str(AbPathData.getInstance().f_SEPARATOR) & JR.str(storeFrontInterface.getStaticPath()), StringUtil.getInstance().f_EMPTY_STRING)
+            Dim storeFrontInterface_ As StoreFrontInterface = StoreFrontFactory.getInstance(Me.f_storeName)
+            Dim fromAbPath As AbPath = New AbPath(JR.str(storeFrontInterface_.getTestHtmlPath()) & JR.str(storeFrontInterface_.getStaticPath()), StringUtil.getInstance().f_EMPTY_STRING)
+            Dim toAbPath As AbPath = New AbPath(JR.str(URLGLOBALS.getWebappPath()) & JR.str(storeFrontInterface_.getName()) & JR.str(AbPathData.getInstance().f_SEPARATOR) & JR.str(storeFrontInterface_.getStaticPath()), StringUtil.getInstance().f_EMPTY_STRING)
             FileUtil.getInstance().copy(fromAbPath, toAbPath)
             Dim success As String = "Made Public"
             If LogConfigTypes.f_LOGGING.contains(LogConfigTypeFactory.getInstance().f_SQLTAGS) Then

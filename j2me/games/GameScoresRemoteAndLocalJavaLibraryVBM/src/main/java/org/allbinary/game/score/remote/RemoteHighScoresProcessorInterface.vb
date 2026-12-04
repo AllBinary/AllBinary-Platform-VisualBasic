@@ -21,7 +21,7 @@ Imports Microsoft.VisualBasic
 Namespace AllBinary
 
     Public Interface RemoteHighScoresProcessorInterface
-        Overloads Sub process(ByVal remoteHighScores As RemoteHighScores, ByVal abeClientInformation As AbeClientInformationInterface, ByVal gameInfo As GameInfo)
+        Overloads Sub process(ByVal remoteHighScores_ As RemoteHighScores, ByVal abeClientInformation As AbeClientInformationInterface, ByVal gameInfo_ As GameInfo)
     End Interface
 
 End Namespace

@@ -31,12 +31,12 @@ Namespace AllBinary
         End Sub
     
 
-        Public Sub New(ByVal cmdListener As CommandListener, ByVal label As String, ByVal text As String, ByVal maxSize As Integer, ByVal constraints As Integer, ByVal font As Font, ByVal backgroundBasicColor As BasicColor, ByVal foregroundBasicColor As BasicColor)
+        Public Sub New(ByVal cmdListener As CommandListener, ByVal label As String, ByVal text As String, ByVal maxSize As Integer, ByVal constraints As Integer, ByVal font_ As Font, ByVal backgroundBasicColor As BasicColor, ByVal foregroundBasicColor As BasicColor)
             MyBase.New(cmdListener, label, backgroundBasicColor, foregroundBasicColor)
             Me.jfields_CustomTextBox()
         
-        Dim stringUtil As StringUtil = StringUtil.getInstance()
-        Dim textFieldItem As ABTextFieldItem = New ABTextFieldItem(Me, New TextItemVisitor(), stringUtil.f_EMPTY_STRING, stringUtil.f_EMPTY_STRING, maxSize, 0, stringUtil.f_EMPTY_STRING, font, backgroundBasicColor, foregroundBasicColor)
+        Dim stringUtil_ As StringUtil = StringUtil.getInstance()
+        Dim textFieldItem As ABTextFieldItem = New ABTextFieldItem(Me, New TextItemVisitor(), stringUtil_.f_EMPTY_STRING, stringUtil_.f_EMPTY_STRING, maxSize, 0, stringUtil_.f_EMPTY_STRING, font_, backgroundBasicColor, foregroundBasicColor)
         textFieldItem.setString(text)
         Me.f_textFieldItem = textFieldItem
         Me.setTitle(label)
@@ -71,9 +71,9 @@ Namespace AllBinary
         Public Overloads Overrides Sub keyPressedByDevice(ByVal keyCode As Integer, ByVal deviceId As Integer)
         Try
             Me.f_logUtil.putF(JR.toString(New StringMaker().append(CommonSeps.getInstance().f_SPACE).appendint(keyCode)), Me, Me.f_gameInputStrings.f_KEY_PRESSED)
-            Dim platformKeyFactory As PlatformKeyFactory = PlatformKeyFactory.getInstance()
-            Dim input As Input = Me.f_inputFactory.getInstanceById(keyCode)
-            If platformKeyFactory.isSubmission(input) Then
+            Dim platformKeyFactory_ As PlatformKeyFactory = PlatformKeyFactory.getInstance()
+            Dim input_ As Input = Me.f_inputFactory.getInstanceById(keyCode)
+            If platformKeyFactory_.isSubmission(input_) Then
                 Me.submit()
             Else
                 Me.f_textFieldItem.keyPressed(keyCode)
@@ -94,20 +94,20 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overloads Overrides Sub paint(ByVal graphics As Graphics)
-        graphics.setColor(Me.f_backgroundColor)
-        graphics.fillRect(0, 0, Me.f_displayInfo.getLastWidth(), Me.f_displayInfo.getLastHeight())
-        graphics.setColor(Me.f_foregroundColor)
+        Public Overloads Overrides Sub paint(ByVal graphics_ As Graphics)
+        graphics_.setColor(Me.f_backgroundColor)
+        graphics_.fillRect(0, 0, Me.f_displayInfo.getLastWidth(), Me.f_displayInfo.getLastHeight())
+        graphics_.setColor(Me.f_foregroundColor)
         If Not (J2MEUtil.isJ2ME()) Then
-            graphics.drawString(Me.getTitle(), 8, 1, 0)
+            graphics_.drawString(Me.getTitle(), 8, 1, 0)
         End If
-        Me.paintXY(graphics, 8, graphics.getFont().getHeight() + 2)
-        MyBase.paint(graphics)
+        Me.paintXY(graphics_, 8, graphics_.getFont().getHeight() + 2)
+        MyBase.paint(graphics_)
         End Sub
     
 
-        Public Overridable Overloads Sub paintXY(ByVal graphics As Graphics, ByVal x As Integer, ByVal y As Integer)
-        Me.f_textFieldItem.paintXY(graphics, x, y)
+        Public Overridable Overloads Sub paintXY(ByVal graphics_ As Graphics, ByVal x As Integer, ByVal y As Integer)
+        Me.f_textFieldItem.paintXY(graphics_, x, y)
         End Sub
     
 

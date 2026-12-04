@@ -39,8 +39,8 @@ Namespace AllBinary
         End Sub
     
 
-        Public Sub New(ByVal tagHelperFactoryInterface As TagHelperFactoryInterface)
-            MyBase.New(tagHelperFactoryInterface)
+        Public Sub New(ByVal tagHelperFactoryInterface_ As TagHelperFactoryInterface)
+            MyBase.New(tagHelperFactoryInterface_)
             Me.jfields_TransformTag()
         
         If LogConfigTypes.f_LOGGING.contains(LogConfigTypeFactory.getInstance().f_JSPTAG) Then

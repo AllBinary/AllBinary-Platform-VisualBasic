@@ -30,8 +30,8 @@ Namespace AllBinary
         End Sub
     
 
-        Public Sub New(ByVal categoryFactoryInterface As CategoryFactoryInterface)
-            MyBase.New(categoryFactoryInterface)
+        Public Sub New(ByVal categoryFactoryInterface_ As CategoryFactoryInterface)
+            MyBase.New(categoryFactoryInterface_)
             Me.jfields_CategoryLoader()
         
         If LogConfigTypes.f_LOGGING.contains(LogConfigTypeFactory.getInstance().f_CATEGORY) Then
@@ -40,23 +40,23 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Function getDoc(ByVal categoryInterface As CategoryInterface) As Document
+        Public Overridable Overloads Function getDoc(ByVal categoryInterface_ As CategoryInterface) As Document
         Try
-            If categoryInterface.getProperties().getPath(categoryInterface.getHierarchy()) IsNot Nothing Then
-                If categoryInterface.getHierarchy().getLevel() = 1 Then
-                    Dim rootAbFile As AbFile = AbFile.createAbFileFromAbPath(categoryInterface.getRootFilePath())
+            If categoryInterface_.getProperties().getPath(categoryInterface_.getHierarchy()) IsNot Nothing Then
+                If categoryInterface_.getHierarchy().getLevel() = 1 Then
+                    Dim rootAbFile As AbFile = AbFile.createAbFileFromAbPath(categoryInterface_.getRootFilePath())
                     If Not (rootAbFile.isDirectory()) Then
                         rootAbFile.mkdirs()
                         If Not (rootAbFile.isDirectory()) Then
                             Throw JR.toThrow(New JException("Could Not Create Directory"))
                         End If
-                        Me.save(categoryInterface)
+                        Me.save(categoryInterface_)
                     End If
                 End If
-                Dim fileAbPath As AbPath = categoryInterface.getFilePath()
-                Dim cryptFileReader As CryptFileReader = New CryptFileReader(CategoryData.getInstance().f_UNCRYPTED_EXTENSION, CategoryData.getInstance().f_ENCRYPTED_EXTENSION)
-                Dim document As Document = DomDocumentHelper.create(cryptFileReader.[get](fileAbPath))
-                Return document
+                Dim fileAbPath As AbPath = categoryInterface_.getFilePath()
+                Dim cryptFileReader_ As CryptFileReader = New CryptFileReader(CategoryData.getInstance().f_UNCRYPTED_EXTENSION, CategoryData.getInstance().f_ENCRYPTED_EXTENSION)
+                Dim document_ As Document = DomDocumentHelper.create(cryptFileReader_.[get](fileAbPath))
+                Return document_
             Else
                 Throw JR.toThrow(New JException("Null Category"))
             End If
@@ -66,7 +66,7 @@ Namespace AllBinary
                 Dim e As JException = jt1
             If LogConfigTypes.f_LOGGING.contains(LogConfigTypeFactory.getInstance().f_SQLLOGGING) Then
                 Try
-                    categoryInterface.log()
+                    categoryInterface_.log()
                 Catch jex2 As System.Exception
                     Dim jt2 As Object = JR.throwable(jex2)
                     If TypeOf jt2 Is JException Then
@@ -86,11 +86,11 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Function [get](ByVal categoryInterface As CategoryInterface) As CategoryInterface
+        Public Overridable Overloads Function [get](ByVal categoryInterface_ As CategoryInterface) As CategoryInterface
         Try
-            Dim document As Document = Me.getDoc(categoryInterface)
-            Dim categoryNode As Node = DomSearchHelper.getNode(CategoryData.getInstance().f_NAME, document.getChildNodes())
-            Return Me.addProperties(categoryInterface, categoryNode.getChildNodes())
+            Dim document_ As Document = Me.getDoc(categoryInterface_)
+            Dim categoryNode As Node = DomSearchHelper.getNode(CategoryData.getInstance().f_NAME, document_.getChildNodes())
+            Return Me.addProperties(categoryInterface_, categoryNode.getChildNodes())
         Catch jex3 As System.Exception
             Dim jt3 As Object = JR.throwable(jex3)
             If TypeOf jt3 Is JException Then
@@ -106,9 +106,9 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Function [get](ByVal document As Document) As CategoryInterface
+        Public Overridable Overloads Function [get](ByVal document_ As Document) As CategoryInterface
         Try
-            Dim categoryNode As Node = DomSearchHelper.getNode(CategoryData.getInstance().f_NAME, document.getChildNodes())
+            Dim categoryNode As Node = DomSearchHelper.getNode(CategoryData.getInstance().f_NAME, document_.getChildNodes())
             Dim loadedCategoryInterface As CategoryInterface = Me.f_categoryFactoryInterface.getRootInstanceFromNode(categoryNode)
             Return Me.addProperties(loadedCategoryInterface, categoryNode.getChildNodes())
         Catch jex4 As System.Exception
@@ -126,10 +126,10 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Function getAll(ByVal categoryInterface As CategoryInterface) As CategoryInterface
+        Public Overridable Overloads Function getAll(ByVal categoryInterface_ As CategoryInterface) As CategoryInterface
         Try
-            Dim document As Document = Me.getDoc(categoryInterface)
-            Return Me.getAll(document)
+            Dim document_ As Document = Me.getDoc(categoryInterface_)
+            Return Me.getAll(document_)
         Catch jex5 As System.Exception
             Dim jt5 As Object = JR.throwable(jex5)
             If TypeOf jt5 Is JException Then
@@ -145,9 +145,9 @@ Namespace AllBinary
         End Function
     
 
-        Public Overloads Function getAll(ByVal document As Document) As CategoryInterface
+        Public Overloads Function getAll(ByVal document_ As Document) As CategoryInterface
         Try
-            Dim categoryNode As Node = DomSearchHelper.getNode(CategoryData.getInstance().f_NAME, document.getChildNodes())
+            Dim categoryNode As Node = DomSearchHelper.getNode(CategoryData.getInstance().f_NAME, document_.getChildNodes())
             Dim loadedCategoryInterface As CategoryInterface = Me.f_categoryFactoryInterface.getRootInstanceFromNode(categoryNode)
             Return Me.addProperties(loadedCategoryInterface, categoryNode.getChildNodes())
         Catch jex6 As System.Exception
@@ -173,8 +173,8 @@ Namespace AllBinary
                 Do While index < categoryNodeList.getLength()
                     Dim categoryNode As Node = categoryNodeList.item(index)
                     If (categoryNode IsNot Nothing) AndAlso (categoryNode.getNodeName().compareTo(CategoryData.getInstance().f_NAME) = 0) Then
-                        Dim categoryInterface As CategoryInterface = CType(Me.f_categoryFactoryInterface.getInstance(parentCategoryInterface.getHierarchy().getRoot(), parentCategoryInterface, categoryNode), CategoryInterface)
-                        parentCategoryInterface.addChild(categoryInterface)
+                        Dim categoryInterface_ As CategoryInterface = CType(Me.f_categoryFactoryInterface.getInstance(parentCategoryInterface.getHierarchy().getRoot(), parentCategoryInterface, categoryNode), CategoryInterface)
+                        parentCategoryInterface.addChild(categoryInterface_)
                     End If
                 jcontinue1:
                     index += 1
@@ -206,8 +206,8 @@ Namespace AllBinary
                 Do While index < categoryNodeList.getLength()
                     Dim categoryNode As Node = categoryNodeList.item(index)
                     If (categoryNode IsNot Nothing) AndAlso (categoryNode.getNodeName().compareTo(CategoryData.getInstance().f_NAME) = 0) Then
-                        Dim categoryPropertiesInterface As CategoryPropertiesInterface = CType(New CategoryProperties(categoryNode), CategoryPropertiesInterface)
-                        loadedCategoryInterface.addChildProperty(categoryPropertiesInterface)
+                        Dim categoryPropertiesInterface_ As CategoryPropertiesInterface = CType(New CategoryProperties(categoryNode), CategoryPropertiesInterface)
+                        loadedCategoryInterface.addChildProperty(categoryPropertiesInterface_)
                     End If
                 jcontinue2:
                     index += 1

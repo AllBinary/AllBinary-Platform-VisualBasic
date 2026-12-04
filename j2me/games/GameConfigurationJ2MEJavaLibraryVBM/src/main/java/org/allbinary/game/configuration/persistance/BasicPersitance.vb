@@ -55,8 +55,8 @@ Namespace AllBinary
         If True Then
         Dim index As Integer = 0
         Do While index < size
-            Dim [integer] As Object = CObj(Me.f_idList.f_objectArray(index))
-            Me.delete(abeClientInformation, JR.intValue([integer]))
+            Dim integer_ As Object = CObj(Me.f_idList.f_objectArray(index))
+            Me.delete(abeClientInformation, JR.intValue(integer_))
         jcontinue1:
             index += 1
         Loop
@@ -67,11 +67,11 @@ Namespace AllBinary
     
 
         Public Overridable Overloads Sub delete(ByVal abeClientInformation As AbeClientInformationInterface, ByVal deleteId As Integer)
-        Dim recordStore As RecordStore = NullRecordStore.f_NULL_RECORD_STORE
+        Dim recordStore_ As RecordStore = NullRecordStore.f_NULL_RECORD_STORE
         Try
             Me.f_logUtil.putF(JR.toString(New StringMaker().append(Me.f_persistanceStrings.f_DELETING_WITH_ID).appendint(deleteId)), Me, Me.f_commonStrings.f_delete_u0)
-            recordStore = RecordStore.openRecordStore(Me.getRecordId(abeClientInformation), True)
-            recordStore.deleteRecord(deleteId)
+            recordStore_ = RecordStore.openRecordStore(Me.getRecordId(abeClientInformation), True)
+            recordStore_.deleteRecord(deleteId)
         Catch jex1 As System.Exception
             Dim jt1 As Object = JR.throwable(jex1)
             If TypeOf jt1 Is JException Then
@@ -81,9 +81,9 @@ Namespace AllBinary
                 Throw
             End If
         Finally
-            If recordStore IsNot Nothing Then
+            If recordStore_ IsNot Nothing Then
                 PreLogUtil.put(Me.f_persistanceStrings.f_CLOSING_RECORDSTORE, Me, Me.f_commonStrings.f_delete_u0)
-                recordStore.closeRecordStore()
+                recordStore_.closeRecordStore()
             End If
         End Try
         End Sub

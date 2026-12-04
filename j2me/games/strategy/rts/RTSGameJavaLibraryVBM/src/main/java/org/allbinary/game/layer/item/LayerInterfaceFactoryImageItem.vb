@@ -26,11 +26,11 @@ Namespace AllBinary
         Public f_layerInterfaceFactoryInterface As LayerInterfaceFactoryInterface
     
 
-        Public Sub New(ByVal label As String, ByVal img As Image, ByVal layout As Integer, ByVal altText As String, ByVal basicColor As BasicColor, ByVal animationArray As Animation(), ByVal layerInterfaceFactoryInterface As LayerInterfaceFactoryInterface)
-            MyBase.New(label, img, layout, altText, basicColor, 0)
+        Public Sub New(ByVal label As String, ByVal img As Image, ByVal layout_ As Integer, ByVal altText As String, ByVal basicColor_ As BasicColor, ByVal animationArray As Animation(), ByVal layerInterfaceFactoryInterface_ As LayerInterfaceFactoryInterface)
+            MyBase.New(label, img, layout_, altText, basicColor_, 0)
         
         Me.f_animationArray = animationArray
-        Me.f_layerInterfaceFactoryInterface = layerInterfaceFactoryInterface
+        Me.f_layerInterfaceFactoryInterface = layerInterfaceFactoryInterface_
         End Sub
     
 
@@ -39,12 +39,12 @@ Namespace AllBinary
         End Function
     
 
-        Public Overloads Overrides Sub paintXY(ByVal graphics As Graphics, ByVal x As Integer, ByVal y As Integer)
-        MyBase.paintXY(graphics, x, y)
+        Public Overloads Overrides Sub paintXY(ByVal graphics_ As Graphics, ByVal x As Integer, ByVal y As Integer)
+        MyBase.paintXY(graphics_, x, y)
         If True Then
         Dim index As Integer = Me.f_animationArray.Length
         Do While (JR.preDec(index)) >= 0
-            Me.f_animationArray(index).paintXY(graphics, x, y)
+            Me.f_animationArray(index).paintXY(graphics_, x, y)
         jcontinue1:
         Loop
         End If

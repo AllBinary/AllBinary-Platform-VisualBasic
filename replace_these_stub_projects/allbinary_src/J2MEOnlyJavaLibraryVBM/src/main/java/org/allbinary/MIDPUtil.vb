@@ -46,18 +46,18 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Function createImageFromInputStream(ByVal inputStream As InputStream) As Image
-        Return Image.createImageFromInputStream(inputStream)
+        Public Overridable Overloads Function createImageFromInputStream(ByVal inputStream_ As InputStream) As Image
+        Return Image.createImageFromInputStream(inputStream_)
         End Function
     
 
-        Public Overridable Overloads Function createPlayerFromInputStream(ByVal inputStream As InputStream, ByVal type As String) As Player
-        Return Manager.createPlayerFromInputStream(inputStream, type)
+        Public Overridable Overloads Function createPlayerFromInputStream(ByVal inputStream_ As InputStream, ByVal type As String) As Player
+        Return Manager.createPlayerFromInputStream(inputStream_, type)
         End Function
     
 
-        Public Overridable Overloads Function appendItem(ByVal form As Form, ByVal item As LcduiItem) As Integer
-        Return form.appendItem(item)
+        Public Overridable Overloads Function appendItem(ByVal form_ As Form, ByVal item As LcduiItem) As Integer
+        Return form_.appendItem(item)
         End Function
     End Class
 

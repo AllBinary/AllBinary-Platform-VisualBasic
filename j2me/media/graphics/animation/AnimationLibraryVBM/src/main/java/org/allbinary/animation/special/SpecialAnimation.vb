@@ -35,15 +35,15 @@ Namespace AllBinary
         End Function
     
 
-        Public Sub New(ByVal animationBehavior As AnimationBehavior)
-            MyBase.New(animationBehavior)
+        Public Sub New(ByVal animationBehavior_ As AnimationBehavior)
+            MyBase.New(animationBehavior_)
         
         End Sub
     
 
         Public Overloads Overrides Sub nextFrame()
-        Dim indexedAnimationBehavior As IndexedAnimationBehavior = (CType(Me.f_animationBehaviorP, IndexedAnimationBehavior))
-        indexedAnimationBehavior.f_loopIndex += 1
+        Dim indexedAnimationBehavior_ As IndexedAnimationBehavior = (CType(Me.f_animationBehaviorP, IndexedAnimationBehavior))
+        indexedAnimationBehavior_.f_loopIndex += 1
         End Sub
     
 

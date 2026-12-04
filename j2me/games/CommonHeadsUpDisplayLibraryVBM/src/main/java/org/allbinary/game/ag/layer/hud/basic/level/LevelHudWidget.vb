@@ -55,11 +55,11 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overloads Overrides Sub updateMeasurement(ByVal graphics As Graphics)
-        Dim font As Font = graphics.getFont()
-        Me.f_updateMaxWidth = font.getSize() * 4
-        Me.f_offset = font.charsWidth(Me.f_levelString, 0, Me.f_levelString.Length) + font.getSize()
-        MyBase.updateMeasurement(graphics)
+        Public Overloads Overrides Sub updateMeasurement(ByVal graphics_ As Graphics)
+        Dim font_ As Font = graphics_.getFont()
+        Me.f_updateMaxWidth = font_.getSize() * 4
+        Me.f_offset = font_.charsWidth(Me.f_levelString, 0, Me.f_levelString.Length) + font_.getSize()
+        MyBase.updateMeasurement(graphics_)
         End Sub
     
 
@@ -99,12 +99,12 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Sub paint(ByVal graphics As Graphics)
-        MyBase.paintDX(graphics, Me.f_levelString, 0, Me.f_levelString.Length, Me.f_levelNumberCharArray, 0, Me.f_levelNumberTotalDigits, Me.f_offset)
+        Public Overridable Overloads Sub paint(ByVal graphics_ As Graphics)
+        MyBase.paintDX(graphics_, Me.f_levelString, 0, Me.f_levelString.Length, Me.f_levelNumberCharArray, 0, Me.f_levelNumberTotalDigits, Me.f_offset)
         End Sub
     
 
-        Public Overridable Overloads Sub paintThreed(ByVal graphics As Graphics)
+        Public Overridable Overloads Sub paintThreed(ByVal graphics_ As Graphics)
         End Sub
 
         Private Sub jimpl_PaintableInterface_paint_1(ByVal jp0 As Graphics) Implements PaintableInterface.paint

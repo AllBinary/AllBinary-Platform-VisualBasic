@@ -42,10 +42,10 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Sub start(ByVal bundleContext As BundleContext)
+        Public Overridable Overloads Sub start(ByVal bundleContext_ As BundleContext)
         Try
             Me.f_logUtil.putF(Me.f_commonStrings.f_START, Me, Me.f_commonStrings.f_START)
-            InputAutomationBundleActivator.f_bundleContext = bundleContext
+            InputAutomationBundleActivator.f_bundleContext = bundleContext_
             InputAutomationBundleActivator.f_moduleManagementThread = New Thread(New InputAutomationNewBundleRunnable(Me))
             InputAutomationBundleActivator.f_moduleManagementThread.start()
             InputAutomationJFrame.create(Me)

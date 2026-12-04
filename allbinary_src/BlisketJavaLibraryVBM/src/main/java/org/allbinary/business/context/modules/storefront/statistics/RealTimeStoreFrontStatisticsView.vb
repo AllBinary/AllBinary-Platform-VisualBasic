@@ -26,29 +26,29 @@ Namespace AllBinary
         Public f_userRole As UserRole
     
 
-        Public Sub New(ByVal storeFrontStatisticsInterface As StoreFrontStatisticsInterface, ByVal userRole As UserRole)
-        Me.f_storeFrontStatisticsInterface = storeFrontStatisticsInterface
-        Me.f_userRole = userRole
+        Public Sub New(ByVal storeFrontStatisticsInterface_ As StoreFrontStatisticsInterface, ByVal userRole_ As UserRole)
+        Me.f_storeFrontStatisticsInterface = storeFrontStatisticsInterface_
+        Me.f_userRole = userRole_
         End Sub
     
 
-        Public Overridable Overloads Function toXmlNode(ByVal document As Document) As Node
-        Dim node As Node = document.createElement(StoreFrontStatisticsData.getInstance().f_NAME)
-        Dim storeFrontAdvertisementsStatisticsInterface As StoreFrontAdvertisementsStatisticsInterface = Me.f_storeFrontStatisticsInterface.getAdvertisements()
-        Dim storeFrontAdvertisementsStatisticsDomNodeInterface As DomNodeInterface = New StoreFrontAdvertisementsStatisticsView(storeFrontAdvertisementsStatisticsInterface)
-        node.appendChild(storeFrontAdvertisementsStatisticsDomNodeInterface.toXmlNode(document))
-        Dim storeFrontInventoryStatisticsInterface As StoreFrontInventoryStatisticsInterface = Me.f_storeFrontStatisticsInterface.getInventory()
-        Dim storeFrontInventoryStatisticsDomNodeInterface As DomNodeInterface = New StoreFrontInventoryStatisticsView(storeFrontInventoryStatisticsInterface)
-        node.appendChild(storeFrontInventoryStatisticsDomNodeInterface.toXmlNode(document))
-        Dim storeFrontOrdersHistoryStatisticsInterface As StoreFrontOrdersHistoryStatisticsInterface = Me.f_storeFrontStatisticsInterface.getOrders()
-        Dim storeFrontOrdersHistoryStatisticsDomNodeInterface As DomNodeInterface = New StoreFrontOrdersHistoryStatisticsView(storeFrontOrdersHistoryStatisticsInterface)
-        node.appendChild(storeFrontOrdersHistoryStatisticsDomNodeInterface.toXmlNode(document))
+        Public Overridable Overloads Function toXmlNode(ByVal document_ As Document) As Node
+        Dim node_ As Node = document_.createElement(StoreFrontStatisticsData.getInstance().f_NAME)
+        Dim storeFrontAdvertisementsStatisticsInterface_ As StoreFrontAdvertisementsStatisticsInterface = Me.f_storeFrontStatisticsInterface.getAdvertisements()
+        Dim storeFrontAdvertisementsStatisticsDomNodeInterface As DomNodeInterface = New StoreFrontAdvertisementsStatisticsView(storeFrontAdvertisementsStatisticsInterface_)
+        node_.appendChild(storeFrontAdvertisementsStatisticsDomNodeInterface.toXmlNode(document_))
+        Dim storeFrontInventoryStatisticsInterface_ As StoreFrontInventoryStatisticsInterface = Me.f_storeFrontStatisticsInterface.getInventory()
+        Dim storeFrontInventoryStatisticsDomNodeInterface As DomNodeInterface = New StoreFrontInventoryStatisticsView(storeFrontInventoryStatisticsInterface_)
+        node_.appendChild(storeFrontInventoryStatisticsDomNodeInterface.toXmlNode(document_))
+        Dim storeFrontOrdersHistoryStatisticsInterface_ As StoreFrontOrdersHistoryStatisticsInterface = Me.f_storeFrontStatisticsInterface.getOrders()
+        Dim storeFrontOrdersHistoryStatisticsDomNodeInterface As DomNodeInterface = New StoreFrontOrdersHistoryStatisticsView(storeFrontOrdersHistoryStatisticsInterface_)
+        node_.appendChild(storeFrontOrdersHistoryStatisticsDomNodeInterface.toXmlNode(document_))
         If JR.same(Me.f_userRole, UserRoleFactory.getInstance().f_ADMINISTRATOR) Then
-            Dim storeFrontUsersStatisticsInterface As StoreFrontUsersStatisticsInterface = Me.f_storeFrontStatisticsInterface.getUsers()
-            Dim storeFrontUsersStatisticsDomNodeInterface As DomNodeInterface = New StoreFrontUsersStatisticsView(storeFrontUsersStatisticsInterface)
-            node.appendChild(storeFrontUsersStatisticsDomNodeInterface.toXmlNode(document))
+            Dim storeFrontUsersStatisticsInterface_ As StoreFrontUsersStatisticsInterface = Me.f_storeFrontStatisticsInterface.getUsers()
+            Dim storeFrontUsersStatisticsDomNodeInterface As DomNodeInterface = New StoreFrontUsersStatisticsView(storeFrontUsersStatisticsInterface_)
+            node_.appendChild(storeFrontUsersStatisticsDomNodeInterface.toXmlNode(document_))
         End If
-        Return node
+        Return node_
         End Function
 
         Private Function jimpl_DomNodeInterface_toXmlNode_1(ByVal jp0 As Document) As Node Implements DomNodeInterface.toXmlNode

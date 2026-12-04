@@ -43,24 +43,24 @@ Namespace AllBinary
         End Function
     
 
-        Public Overloads Overrides Sub process(ByVal allBinaryLayerManager As AllBinaryLayerManager)
+        Public Overloads Overrides Sub process(ByVal allBinaryLayerManager_ As AllBinaryLayerManager)
         Dim list As BasicArrayList = Me.getList()
         Dim size As Integer = list.size()
-        Dim destroyedEventHandler As DestroyedEventHandler = DestroyedEventHandler.getInstance()
-        Dim destroyEventCircularStaticPool As DestroyEventCircularStaticPool = DestroyEventCircularStaticPool.getInstance()
-        Dim destroyedEvent As DestroyedEvent = Nothing
-        Dim layerInterface As AllBinaryLayer = Nothing
+        Dim destroyedEventHandler_ As DestroyedEventHandler = DestroyedEventHandler.getInstance()
+        Dim destroyEventCircularStaticPool_ As DestroyEventCircularStaticPool = DestroyEventCircularStaticPool.getInstance()
+        Dim destroyedEvent_ As DestroyedEvent = Nothing
+        Dim layerInterface_ As AllBinaryLayer = Nothing
         If True Then
         Dim index As Integer = 0
         Do While index < size
             Dim layerInterfaceCanBeNull As Object = list.f_objectArray(index)
             If layerInterfaceCanBeNull IsNot Nothing Then
-                layerInterface = CType(layerInterfaceCanBeNull, AllBinaryLayer)
-                allBinaryLayerManager.remove(layerInterface)
-                destroyedEvent = destroyEventCircularStaticPool.getInstanceForLayer(layerInterface)
-                destroyedEventHandler.fireEvent(destroyedEvent)
+                layerInterface_ = CType(layerInterfaceCanBeNull, AllBinaryLayer)
+                allBinaryLayerManager_.remove(layerInterface_)
+                destroyedEvent_ = destroyEventCircularStaticPool_.getInstanceForLayer(layerInterface_)
+                destroyedEventHandler_.fireEvent(destroyedEvent_)
             Else
-                Dim commonStrings As CommonStrings = CommonStrings.getInstance()
+                Dim commonStrings_ As CommonStrings = CommonStrings.getInstance()
             End If
         jcontinue1:
             index += 1

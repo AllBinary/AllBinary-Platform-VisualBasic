@@ -44,13 +44,13 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overloads Overrides Sub gravity(ByVal velocityProperties As VelocityProperties, ByVal geographicMapInterfaceArray As BasicGeographicMap(), ByVal geographicMapCellTypeArray As GeographicMapCellType(), ByVal geographicMapCellPosition As GeographicMapCellPosition)
-        If Not JR.same(geographicMapCellPosition, SimpleGeographicMapCellPositionFactory.f_NULL_GEOGRAPHIC_MAP_CELL_POSITION) Then
-            Me.f_geographicMapBehavior.getCellTypeAt(geographicMapInterfaceArray, geographicMapCellTypeArray, geographicMapCellPosition)
+        Public Overloads Overrides Sub gravity(ByVal velocityProperties_ As VelocityProperties, ByVal geographicMapInterfaceArray As BasicGeographicMap(), ByVal geographicMapCellTypeArray As GeographicMapCellType(), ByVal geographicMapCellPosition_ As GeographicMapCellPosition)
+        If Not JR.same(geographicMapCellPosition_, SimpleGeographicMapCellPositionFactory.f_NULL_GEOGRAPHIC_MAP_CELL_POSITION) Then
+            Me.f_geographicMapBehavior.getCellTypeAt(geographicMapInterfaceArray, geographicMapCellTypeArray, geographicMapCellPosition_)
             Dim hasSolidBlock As Boolean = Me.hasSolidBlock(geographicMapInterfaceArray, geographicMapCellTypeArray)
             If Not (hasSolidBlock) Then
-                Me.f_gravityUtil.process(velocityProperties, Me.f_gravityUtil.f_GAME_GRAVITY_VELOCITY)
-                velocityProperties.limitXYToForwardAndReverseMaxVelocity()
+                Me.f_gravityUtil.process(velocityProperties_, Me.f_gravityUtil.f_GAME_GRAVITY_VELOCITY)
+                velocityProperties_.limitXYToForwardAndReverseMaxVelocity()
                 Me.gravity()
             Else
             End If
@@ -58,77 +58,77 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overloads Function getPositionTopLeft(ByVal geographicMapInterfaceArray As BasicGeographicMap(), ByVal layer As AllBinaryLayer, ByVal x As Integer, ByVal y As Integer) As GeographicMapCellPosition
-        Dim xCellPosition As Integer = layer.getXP() + (-(x))
-        Dim yCellPosition As Integer = layer.getYP() + (-(y))
+        Public Overloads Function getPositionTopLeft(ByVal geographicMapInterfaceArray As BasicGeographicMap(), ByVal layer_ As AllBinaryLayer, ByVal x As Integer, ByVal y As Integer) As GeographicMapCellPosition
+        Dim xCellPosition As Integer = layer_.getXP() + (-(x))
+        Dim yCellPosition As Integer = layer_.getYP() + (-(y))
         Return geographicMapInterfaceArray(0).getCellPositionAtXYNoThrow(xCellPosition, yCellPosition)
         End Function
     
 
-        Public Overloads Function getPositionTopRight(ByVal geographicMapInterfaceArray As BasicGeographicMap(), ByVal layer As AllBinaryLayer, ByVal x As Integer, ByVal y As Integer) As GeographicMapCellPosition
-        Dim xCellPosition As Integer = (layer.getXP() + (-(x))) + layer.getWidth()
-        Dim yCellPosition As Integer = layer.getYP() + (-(y))
+        Public Overloads Function getPositionTopRight(ByVal geographicMapInterfaceArray As BasicGeographicMap(), ByVal layer_ As AllBinaryLayer, ByVal x As Integer, ByVal y As Integer) As GeographicMapCellPosition
+        Dim xCellPosition As Integer = (layer_.getXP() + (-(x))) + layer_.getWidth()
+        Dim yCellPosition As Integer = layer_.getYP() + (-(y))
         Return geographicMapInterfaceArray(0).getCellPositionAtXYNoThrow(xCellPosition, yCellPosition)
         End Function
     
 
-        Public Overloads Function getPositionBottomLeft(ByVal geographicMapInterfaceArray As BasicGeographicMap(), ByVal layer As AllBinaryLayer, ByVal x As Integer, ByVal y As Integer) As GeographicMapCellPosition
-        Dim xCellPosition As Integer = layer.getXP() + (-(x))
-        Dim yCellPosition As Integer = (layer.getYP() + (-(y))) + layer.getHeight()
+        Public Overloads Function getPositionBottomLeft(ByVal geographicMapInterfaceArray As BasicGeographicMap(), ByVal layer_ As AllBinaryLayer, ByVal x As Integer, ByVal y As Integer) As GeographicMapCellPosition
+        Dim xCellPosition As Integer = layer_.getXP() + (-(x))
+        Dim yCellPosition As Integer = (layer_.getYP() + (-(y))) + layer_.getHeight()
         Return geographicMapInterfaceArray(0).getCellPositionAtXYNoThrow(xCellPosition, yCellPosition)
         End Function
     
 
-        Public Overloads Function getPositionBottomRight(ByVal geographicMapInterfaceArray As BasicGeographicMap(), ByVal layer As AllBinaryLayer, ByVal x As Integer, ByVal y As Integer) As GeographicMapCellPosition
-        Dim xCellPosition As Integer = (layer.getXP() + (-(x))) + layer.getWidth()
-        Dim yCellPosition As Integer = (layer.getYP() + (-(y))) + layer.getHeight()
+        Public Overloads Function getPositionBottomRight(ByVal geographicMapInterfaceArray As BasicGeographicMap(), ByVal layer_ As AllBinaryLayer, ByVal x As Integer, ByVal y As Integer) As GeographicMapCellPosition
+        Dim xCellPosition As Integer = (layer_.getXP() + (-(x))) + layer_.getWidth()
+        Dim yCellPosition As Integer = (layer_.getYP() + (-(y))) + layer_.getHeight()
         Return geographicMapInterfaceArray(0).getCellPositionAtXYNoThrow(xCellPosition, yCellPosition)
         End Function
     
 
-        Public Overloads Function getLeftPosition(ByVal geographicMapInterfaceArray As BasicGeographicMap(), ByVal layer As AllBinaryLayer) As GeographicMapCellPosition
-        Dim xCellPosition As Integer = layer.getXP()
-        Dim yCellPosition As Integer = layer.getYP() + layer.getHeight()
+        Public Overloads Function getLeftPosition(ByVal geographicMapInterfaceArray As BasicGeographicMap(), ByVal layer_ As AllBinaryLayer) As GeographicMapCellPosition
+        Dim xCellPosition As Integer = layer_.getXP()
+        Dim yCellPosition As Integer = layer_.getYP() + layer_.getHeight()
         Return geographicMapInterfaceArray(0).getCellPositionAtXYNoThrow(xCellPosition, yCellPosition)
         End Function
     
 
-        Public Overloads Function getRightPosition(ByVal geographicMapInterfaceArray As BasicGeographicMap(), ByVal layer As AllBinaryLayer) As GeographicMapCellPosition
-        Dim xCellPosition As Integer = layer.getXP() + layer.getWidth()
-        Dim yCellPosition As Integer = layer.getYP() + layer.getHeight()
+        Public Overloads Function getRightPosition(ByVal geographicMapInterfaceArray As BasicGeographicMap(), ByVal layer_ As AllBinaryLayer) As GeographicMapCellPosition
+        Dim xCellPosition As Integer = layer_.getXP() + layer_.getWidth()
+        Dim yCellPosition As Integer = layer_.getYP() + layer_.getHeight()
         Return geographicMapInterfaceArray(0).getCellPositionAtXYNoThrow(xCellPosition, yCellPosition)
         End Function
     
 
-        Public Overloads Overrides Function getGeographicMapCellPositionIfNotSolidBlockOrOffMapLocation(ByVal geographicMapInterfaceArray As BasicGeographicMap(), ByVal geographicMapCellTypeArray As GeographicMapCellType(), ByVal velocityProperties As VelocityProperties, ByVal layer As AllBinaryLayer, ByVal x As Integer, ByVal y As Integer) As GeographicMapCellPosition
-        Dim geographicMapCellPosition As GeographicMapCellPosition = SimpleGeographicMapCellPositionFactory.f_NULL_GEOGRAPHIC_MAP_CELL_POSITION
-        Dim topLeftGeographicMapCellPosition As GeographicMapCellPosition = Me.getPositionTopLeft(geographicMapInterfaceArray, layer, x, y)
-        geographicMapCellPosition = Me.getGeographicMapCellPositionIfNotSolidBlockOrOffMap(geographicMapInterfaceArray, geographicMapCellTypeArray, topLeftGeographicMapCellPosition, velocityProperties, layer)
-        If JR.same(geographicMapCellPosition, SimpleGeographicMapCellPositionFactory.f_NULL_GEOGRAPHIC_MAP_CELL_POSITION) Then
+        Public Overloads Overrides Function getGeographicMapCellPositionIfNotSolidBlockOrOffMapLocation(ByVal geographicMapInterfaceArray As BasicGeographicMap(), ByVal geographicMapCellTypeArray As GeographicMapCellType(), ByVal velocityProperties_ As VelocityProperties, ByVal layer_ As AllBinaryLayer, ByVal x As Integer, ByVal y As Integer) As GeographicMapCellPosition
+        Dim geographicMapCellPosition_ As GeographicMapCellPosition = SimpleGeographicMapCellPositionFactory.f_NULL_GEOGRAPHIC_MAP_CELL_POSITION
+        Dim topLeftGeographicMapCellPosition As GeographicMapCellPosition = Me.getPositionTopLeft(geographicMapInterfaceArray, layer_, x, y)
+        geographicMapCellPosition_ = Me.getGeographicMapCellPositionIfNotSolidBlockOrOffMap(geographicMapInterfaceArray, geographicMapCellTypeArray, topLeftGeographicMapCellPosition, velocityProperties_, layer_)
+        If JR.same(geographicMapCellPosition_, SimpleGeographicMapCellPositionFactory.f_NULL_GEOGRAPHIC_MAP_CELL_POSITION) Then
             Return SimpleGeographicMapCellPositionFactory.f_NULL_GEOGRAPHIC_MAP_CELL_POSITION
         End If
-        Dim topRightGeographicMapCellPosition As GeographicMapCellPosition = Me.getPositionTopRight(geographicMapInterfaceArray, layer, x, y)
-        geographicMapCellPosition = Me.getGeographicMapCellPositionIfNotSolidBlockOrOffMap(geographicMapInterfaceArray, geographicMapCellTypeArray, topRightGeographicMapCellPosition, velocityProperties, layer)
-        If JR.same(geographicMapCellPosition, SimpleGeographicMapCellPositionFactory.f_NULL_GEOGRAPHIC_MAP_CELL_POSITION) Then
+        Dim topRightGeographicMapCellPosition As GeographicMapCellPosition = Me.getPositionTopRight(geographicMapInterfaceArray, layer_, x, y)
+        geographicMapCellPosition_ = Me.getGeographicMapCellPositionIfNotSolidBlockOrOffMap(geographicMapInterfaceArray, geographicMapCellTypeArray, topRightGeographicMapCellPosition, velocityProperties_, layer_)
+        If JR.same(geographicMapCellPosition_, SimpleGeographicMapCellPositionFactory.f_NULL_GEOGRAPHIC_MAP_CELL_POSITION) Then
             Return SimpleGeographicMapCellPositionFactory.f_NULL_GEOGRAPHIC_MAP_CELL_POSITION
         End If
-        Dim bottomLeftGeographicMapCellPosition As GeographicMapCellPosition = Me.getPositionBottomLeft(geographicMapInterfaceArray, layer, x, y)
-        geographicMapCellPosition = Me.getGeographicMapCellPositionIfNotSolidBlockOrOffMap(geographicMapInterfaceArray, geographicMapCellTypeArray, bottomLeftGeographicMapCellPosition, velocityProperties, layer)
-        If JR.same(geographicMapCellPosition, SimpleGeographicMapCellPositionFactory.f_NULL_GEOGRAPHIC_MAP_CELL_POSITION) Then
+        Dim bottomLeftGeographicMapCellPosition As GeographicMapCellPosition = Me.getPositionBottomLeft(geographicMapInterfaceArray, layer_, x, y)
+        geographicMapCellPosition_ = Me.getGeographicMapCellPositionIfNotSolidBlockOrOffMap(geographicMapInterfaceArray, geographicMapCellTypeArray, bottomLeftGeographicMapCellPosition, velocityProperties_, layer_)
+        If JR.same(geographicMapCellPosition_, SimpleGeographicMapCellPositionFactory.f_NULL_GEOGRAPHIC_MAP_CELL_POSITION) Then
             Return SimpleGeographicMapCellPositionFactory.f_NULL_GEOGRAPHIC_MAP_CELL_POSITION
         End If
-        Dim bottomRightGeographicMapCellPosition As GeographicMapCellPosition = Me.getPositionBottomRight(geographicMapInterfaceArray, layer, x, y)
-        geographicMapCellPosition = Me.getGeographicMapCellPositionIfNotSolidBlockOrOffMap(geographicMapInterfaceArray, geographicMapCellTypeArray, bottomRightGeographicMapCellPosition, velocityProperties, layer)
-        If JR.same(geographicMapCellPosition, SimpleGeographicMapCellPositionFactory.f_NULL_GEOGRAPHIC_MAP_CELL_POSITION) Then
+        Dim bottomRightGeographicMapCellPosition As GeographicMapCellPosition = Me.getPositionBottomRight(geographicMapInterfaceArray, layer_, x, y)
+        geographicMapCellPosition_ = Me.getGeographicMapCellPositionIfNotSolidBlockOrOffMap(geographicMapInterfaceArray, geographicMapCellTypeArray, bottomRightGeographicMapCellPosition, velocityProperties_, layer_)
+        If JR.same(geographicMapCellPosition_, SimpleGeographicMapCellPositionFactory.f_NULL_GEOGRAPHIC_MAP_CELL_POSITION) Then
         Else
         End If
-        Return geographicMapCellPosition
+        Return geographicMapCellPosition_
         End Function
     
 
-        Public Overloads Overrides Function getGeographicMapCellPositionIfNotSolidBlockOrOffMap(ByVal geographicMapInterfaceArray As BasicGeographicMap(), ByVal geographicMapCellTypeArray As GeographicMapCellType(), ByVal geographicMapCellPosition As GeographicMapCellPosition, ByVal velocityProperties As VelocityProperties, ByVal layer As AllBinaryLayer) As GeographicMapCellPosition
-        If Not JR.same(geographicMapCellPosition, SimpleGeographicMapCellPositionFactory.f_NULL_GEOGRAPHIC_MAP_CELL_POSITION) Then
-            Dim possibleStepGeographicMapCellPosition As GeographicMapCellPosition = geographicMapCellPosition
+        Public Overloads Overrides Function getGeographicMapCellPositionIfNotSolidBlockOrOffMap(ByVal geographicMapInterfaceArray As BasicGeographicMap(), ByVal geographicMapCellTypeArray As GeographicMapCellType(), ByVal geographicMapCellPosition_ As GeographicMapCellPosition, ByVal velocityProperties_ As VelocityProperties, ByVal layer_ As AllBinaryLayer) As GeographicMapCellPosition
+        If Not JR.same(geographicMapCellPosition_, SimpleGeographicMapCellPositionFactory.f_NULL_GEOGRAPHIC_MAP_CELL_POSITION) Then
+            Dim possibleStepGeographicMapCellPosition As GeographicMapCellPosition = geographicMapCellPosition_
             Dim tiledLayer As AllBinaryTiledLayer = geographicMapInterfaceArray(0).getAllBinaryTiledLayer()
             If (((possibleStepGeographicMapCellPosition.getColumn() > 0) AndAlso (possibleStepGeographicMapCellPosition.getRow() > 0)) AndAlso (possibleStepGeographicMapCellPosition.getColumn() < tiledLayer.getColumns())) AndAlso (possibleStepGeographicMapCellPosition.getRow() < tiledLayer.getRows()) Then
                 Me.f_geographicMapBehavior.getCellTypeAt(geographicMapInterfaceArray, geographicMapCellTypeArray, possibleStepGeographicMapCellPosition)
@@ -149,19 +149,19 @@ Namespace AllBinary
         End Function
     
 
-        Public Overloads Overrides Sub moveAndLand(ByVal geographicMapInterfaceArray As BasicGeographicMap(), ByVal geographicMapCellTypeArray As GeographicMapCellType(), ByVal geographicMapCellPosition As GeographicMapCellPosition, ByVal velocityProperties As VelocityProperties, ByVal layer As AllBinaryLayer, ByVal x As Integer, ByVal y As Integer)
-        If Not JR.same(geographicMapCellPosition, SimpleGeographicMapCellPositionFactory.f_NULL_GEOGRAPHIC_MAP_CELL_POSITION) Then
-            Dim topViewCharacterInterface As TopViewCharacterInterface = (CType(layer, TopViewCharacterInterface))
-            topViewCharacterInterface.terrainMove(geographicMapInterfaceArray, geographicMapCellTypeArray, x, y)
+        Public Overloads Overrides Sub moveAndLand(ByVal geographicMapInterfaceArray As BasicGeographicMap(), ByVal geographicMapCellTypeArray As GeographicMapCellType(), ByVal geographicMapCellPosition_ As GeographicMapCellPosition, ByVal velocityProperties_ As VelocityProperties, ByVal layer_ As AllBinaryLayer, ByVal x As Integer, ByVal y As Integer)
+        If Not JR.same(geographicMapCellPosition_, SimpleGeographicMapCellPositionFactory.f_NULL_GEOGRAPHIC_MAP_CELL_POSITION) Then
+            Dim topViewCharacterInterface_ As TopViewCharacterInterface = (CType(layer_, TopViewCharacterInterface))
+            topViewCharacterInterface_.terrainMove(geographicMapInterfaceArray, geographicMapCellTypeArray, x, y)
         Else
         End If
         End Sub
     
 
-        Public Overloads Overrides Function move(ByVal geographicMapInterfaceArray As BasicGeographicMap(), ByVal geographicMapCellTypeArray As GeographicMapCellType(), ByVal velocityProperties As VelocityProperties, ByVal layer As AllBinaryLayer, ByVal x As Integer, ByVal y As Integer) As Boolean
-        Dim geographicMapCellPosition As GeographicMapCellPosition = Me.getGeographicMapCellPositionIfNotSolidBlockOrOffMapLocation(geographicMapInterfaceArray, geographicMapCellTypeArray, velocityProperties, layer, x, y)
-        Me.moveAndLand(geographicMapInterfaceArray, geographicMapCellTypeArray, geographicMapCellPosition, velocityProperties, layer, x, y)
-        If JR.same(geographicMapCellPosition, SimpleGeographicMapCellPositionFactory.f_NULL_GEOGRAPHIC_MAP_CELL_POSITION) Then
+        Public Overloads Overrides Function move(ByVal geographicMapInterfaceArray As BasicGeographicMap(), ByVal geographicMapCellTypeArray As GeographicMapCellType(), ByVal velocityProperties_ As VelocityProperties, ByVal layer_ As AllBinaryLayer, ByVal x As Integer, ByVal y As Integer) As Boolean
+        Dim geographicMapCellPosition_ As GeographicMapCellPosition = Me.getGeographicMapCellPositionIfNotSolidBlockOrOffMapLocation(geographicMapInterfaceArray, geographicMapCellTypeArray, velocityProperties_, layer_, x, y)
+        Me.moveAndLand(geographicMapInterfaceArray, geographicMapCellTypeArray, geographicMapCellPosition_, velocityProperties_, layer_, x, y)
+        If JR.same(geographicMapCellPosition_, SimpleGeographicMapCellPositionFactory.f_NULL_GEOGRAPHIC_MAP_CELL_POSITION) Then
             Return False
         Else
             Return True
@@ -169,43 +169,43 @@ Namespace AllBinary
         End Function
     
 
-        Public Overloads Overrides Sub left(ByVal geographicMapInterfaceArray As BasicGeographicMap(), ByVal geographicMapCellTypeArray As GeographicMapCellType(), ByVal velocityProperties As VelocityProperties, ByVal layer As AllBinaryLayer)
-        Dim geographicMapCellPosition As GeographicMapCellPosition = Me.getLeftPosition(geographicMapInterfaceArray, layer)
-        If Not JR.same(geographicMapCellPosition, SimpleGeographicMapCellPositionFactory.f_NULL_GEOGRAPHIC_MAP_CELL_POSITION) Then
-            Dim possibleStepGeographicMapCellPosition As GeographicMapCellPosition = geographicMapInterfaceArray(0).getGeographicMapCellPositionFactory().getAt(geographicMapCellPosition.getColumn(), geographicMapCellPosition.getRow() - 1)
+        Public Overloads Overrides Sub left(ByVal geographicMapInterfaceArray As BasicGeographicMap(), ByVal geographicMapCellTypeArray As GeographicMapCellType(), ByVal velocityProperties_ As VelocityProperties, ByVal layer_ As AllBinaryLayer)
+        Dim geographicMapCellPosition_ As GeographicMapCellPosition = Me.getLeftPosition(geographicMapInterfaceArray, layer_)
+        If Not JR.same(geographicMapCellPosition_, SimpleGeographicMapCellPositionFactory.f_NULL_GEOGRAPHIC_MAP_CELL_POSITION) Then
+            Dim possibleStepGeographicMapCellPosition As GeographicMapCellPosition = geographicMapInterfaceArray(0).getGeographicMapCellPositionFactory().getAt(geographicMapCellPosition_.getColumn(), geographicMapCellPosition_.getRow() - 1)
             Me.f_geographicMapBehavior.getCellTypeAt(geographicMapInterfaceArray, geographicMapCellTypeArray, possibleStepGeographicMapCellPosition)
             Dim hasSolidBlock As Boolean = Me.hasSolidBlock(geographicMapInterfaceArray, geographicMapCellTypeArray)
             If hasSolidBlock Then
                 If Me.f_autoStepBlocks Then
-                    Dim topViewCharacterInterface As TopViewCharacterInterface = (CType(layer, TopViewCharacterInterface))
-                    topViewCharacterInterface.leftp()
+                    Dim topViewCharacterInterface_ As TopViewCharacterInterface = (CType(layer_, TopViewCharacterInterface))
+                    topViewCharacterInterface_.leftp()
                 Else
-                    velocityProperties.getVelocityXBasicDecimalP().setint(0)
+                    velocityProperties_.getVelocityXBasicDecimalP().setint(0)
                 End If
             Else
-                Dim topViewCharacterInterface As TopViewCharacterInterface = (CType(layer, TopViewCharacterInterface))
-                topViewCharacterInterface.leftp()
+                Dim topViewCharacterInterface_ As TopViewCharacterInterface = (CType(layer_, TopViewCharacterInterface))
+                topViewCharacterInterface_.leftp()
             End If
         End If
         End Sub
     
 
-        Public Overloads Overrides Sub right(ByVal geographicMapInterfaceArray As BasicGeographicMap(), ByVal geographicMapCellTypeArray As GeographicMapCellType(), ByVal velocityProperties As VelocityProperties, ByVal layer As AllBinaryLayer)
-        Dim geographicMapCellPosition As GeographicMapCellPosition = Me.getRightPosition(geographicMapInterfaceArray, layer)
-        If Not JR.same(geographicMapCellPosition, SimpleGeographicMapCellPositionFactory.f_NULL_GEOGRAPHIC_MAP_CELL_POSITION) Then
-            Dim possibleStepGeographicMapCellPosition As GeographicMapCellPosition = geographicMapInterfaceArray(0).getGeographicMapCellPositionFactory().getAt(geographicMapCellPosition.getColumn(), geographicMapCellPosition.getRow() - 1)
+        Public Overloads Overrides Sub right(ByVal geographicMapInterfaceArray As BasicGeographicMap(), ByVal geographicMapCellTypeArray As GeographicMapCellType(), ByVal velocityProperties_ As VelocityProperties, ByVal layer_ As AllBinaryLayer)
+        Dim geographicMapCellPosition_ As GeographicMapCellPosition = Me.getRightPosition(geographicMapInterfaceArray, layer_)
+        If Not JR.same(geographicMapCellPosition_, SimpleGeographicMapCellPositionFactory.f_NULL_GEOGRAPHIC_MAP_CELL_POSITION) Then
+            Dim possibleStepGeographicMapCellPosition As GeographicMapCellPosition = geographicMapInterfaceArray(0).getGeographicMapCellPositionFactory().getAt(geographicMapCellPosition_.getColumn(), geographicMapCellPosition_.getRow() - 1)
             Me.f_geographicMapBehavior.getCellTypeAt(geographicMapInterfaceArray, geographicMapCellTypeArray, possibleStepGeographicMapCellPosition)
             Dim hasSolidBlock As Boolean = Me.hasSolidBlock(geographicMapInterfaceArray, geographicMapCellTypeArray)
             If hasSolidBlock Then
                 If Me.f_autoStepBlocks Then
-                    Dim topViewCharacterInterface As TopViewCharacterInterface = (CType(layer, TopViewCharacterInterface))
-                    topViewCharacterInterface.rightp()
+                    Dim topViewCharacterInterface_ As TopViewCharacterInterface = (CType(layer_, TopViewCharacterInterface))
+                    topViewCharacterInterface_.rightp()
                 Else
-                    velocityProperties.getVelocityXBasicDecimalP().setint(0)
+                    velocityProperties_.getVelocityXBasicDecimalP().setint(0)
                 End If
             Else
-                Dim topViewCharacterInterface As TopViewCharacterInterface = (CType(layer, TopViewCharacterInterface))
-                topViewCharacterInterface.rightp()
+                Dim topViewCharacterInterface_ As TopViewCharacterInterface = (CType(layer_, TopViewCharacterInterface))
+                topViewCharacterInterface_.rightp()
             End If
         End If
         End Sub

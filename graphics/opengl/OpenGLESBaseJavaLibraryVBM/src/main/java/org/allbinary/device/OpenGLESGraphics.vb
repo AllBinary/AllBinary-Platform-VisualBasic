@@ -25,11 +25,11 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Sub updateGL(ByVal gl As GL)
+        Public Overridable Overloads Sub updateGL(ByVal gl_ As GL)
         End Sub
     
 
-        Public Overridable Overloads Sub [set](ByVal gl As GL)
+        Public Overridable Overloads Sub [set](ByVal gl_ As GL)
         End Sub
     
 
@@ -54,7 +54,7 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Sub setFontDebug(ByVal font As Font, ByVal fontDebug As FontDebugBase)
+        Public Overridable Overloads Sub setFontDebug(ByVal font_ As Font, ByVal fontDebug As FontDebugBase)
         Throw JR.toThrow(New JRuntimeException())
         End Sub
 

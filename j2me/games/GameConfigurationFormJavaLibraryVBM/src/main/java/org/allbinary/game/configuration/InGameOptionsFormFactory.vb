@@ -47,18 +47,18 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Sub init(ByVal commandListener As CommandListener, ByVal initInterface As Init, ByVal title As String, ByVal backgrounBasicColor As BasicColor, ByVal foregroundBasicColor As BasicColor)
+        Public Overridable Overloads Sub init(ByVal commandListener_ As CommandListener, ByVal initInterface_ As Init, ByVal title As String, ByVal backgrounBasicColor As BasicColor, ByVal foregroundBasicColor As BasicColor)
         Try
             If JR.same(Me.f_SINGLETON, CommandForm.getNullCommandForm()) Then
-                initInterface.init()
-                Me.f_SINGLETON = New InGameOptionsForm(commandListener, title, backgrounBasicColor, foregroundBasicColor)
+                initInterface_.init()
+                Me.f_SINGLETON = New InGameOptionsForm(commandListener_, title, backgrounBasicColor, foregroundBasicColor)
             End If
         Catch jex1 As System.Exception
             Dim jt1 As Object = JR.throwable(jex1)
             If TypeOf jt1 Is JException Then
                 Dim e As JException = jt1
-            Dim commonStrings As CommonStrings = CommonStrings.getInstance()
-            Me.f_logUtil.put(commonStrings.f_EXCEPTION, Me, commonStrings.f_INIT, e)
+            Dim commonStrings_ As CommonStrings = CommonStrings.getInstance()
+            Me.f_logUtil.put(commonStrings_.f_EXCEPTION, Me, commonStrings_.f_INIT, e)
             Else
                 Throw
             End If

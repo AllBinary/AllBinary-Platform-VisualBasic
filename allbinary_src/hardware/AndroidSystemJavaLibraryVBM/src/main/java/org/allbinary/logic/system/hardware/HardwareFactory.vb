@@ -47,10 +47,10 @@ Namespace AllBinary
 
         Public Overridable Overloads Function getInstance(ByVal os As GenericOperatingSystem) As HardwareInterface
         Try
-            Dim operatingSystems As OperatingSystems = OperatingSystems.getInstance()
-            If Me.f_tsUtil.compareTo(os.getName(), operatingSystems.f_ANDROID) = 0 Then
+            Dim operatingSystems_ As OperatingSystems = OperatingSystems.getInstance()
+            If Me.f_tsUtil.compareTo(os.getName(), operatingSystems_.f_ANDROID) = 0 Then
                 Return New AndroidHardware()
-            ElseIf Me.f_tsUtil.compareTo(os.getName(), operatingSystems.f_HARMONY) = 0 Then
+            ElseIf Me.f_tsUtil.compareTo(os.getName(), operatingSystems_.f_HARMONY) = 0 Then
                 Return New AndroidHardware()
             End If
             Throw JR.toThrow(New JException("No Hardware Imp for: " & JR.str(os.getName())))
@@ -58,8 +58,8 @@ Namespace AllBinary
             Dim jt1 As Object = JR.throwable(jex1)
             If TypeOf jt1 Is JException Then
                 Dim e As JException = jt1
-            Dim commonStrings As CommonStrings = CommonStrings.getInstance()
-            Me.f_logUtil.put("Ignoring Exception Returning NoHardware", Me, commonStrings.f_GET_INSTANCE, e)
+            Dim commonStrings_ As CommonStrings = CommonStrings.getInstance()
+            Me.f_logUtil.put("Ignoring Exception Returning NoHardware", Me, commonStrings_.f_GET_INSTANCE, e)
             Return New NoHardware()
             Else
                 Throw

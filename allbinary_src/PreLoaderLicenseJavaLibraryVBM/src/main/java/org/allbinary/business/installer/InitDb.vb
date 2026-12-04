@@ -44,7 +44,7 @@ Namespace AllBinary
         End Sub
     
 
-        Public Sub New(ByVal dbConnectionInfo As DbConnectionInfo)
+        Public Sub New(ByVal dbConnectionInfo_ As DbConnectionInfo)
             Me.jfields_InitDb()
         End Sub
     
@@ -62,8 +62,8 @@ Namespace AllBinary
         Public Overloads Function getHostName() As String
         Try
             Dim dynamicClass As String = JR.getClass(Me.f_anyType)
-            Dim method As Method = dynamicClass.getMethod(Me.f_METHOD_CALL_GET_HOST_NAME, Nothing)
-            Dim result As String = CType(method.invoke(Me.f_anyType, Nothing), String)
+            Dim method_ As Method = dynamicClass.getMethod(Me.f_METHOD_CALL_GET_HOST_NAME, Nothing)
+            Dim result As String = CType(method_.invoke(Me.f_anyType, Nothing), String)
             Return result
         Catch jex1 As System.Exception
             Dim jt1 As Object = JR.throwable(jex1)
@@ -80,8 +80,8 @@ Namespace AllBinary
         Public Overridable Overloads Function addUsers() As Boolean
         Try
             Dim dynamicClass As String = JR.getClass(Me.f_anyType)
-            Dim method As Method = dynamicClass.getMethod(Me.f_METHOD_CALL_ADD_USERS, Nothing)
-            Dim result As Object = CObj(method.invoke(Me.f_anyType, Nothing))
+            Dim method_ As Method = dynamicClass.getMethod(Me.f_METHOD_CALL_ADD_USERS, Nothing)
+            Dim result As Object = CObj(method_.invoke(Me.f_anyType, Nothing))
             Return JR.booleanValue(result)
         Catch jex2 As System.Exception
             Dim jt2 As Object = JR.throwable(jex2)
@@ -98,8 +98,8 @@ Namespace AllBinary
         Public Overridable Overloads Function addDatabases() As Boolean
         Try
             Dim dynamicClass As String = JR.getClass(Me.f_anyType)
-            Dim method As Method = dynamicClass.getMethod(Me.f_METHOD_CALL_ADD_DATABASES, Nothing)
-            Dim result As Object = CObj(method.invoke(Me.f_anyType, Nothing))
+            Dim method_ As Method = dynamicClass.getMethod(Me.f_METHOD_CALL_ADD_DATABASES, Nothing)
+            Dim result As Object = CObj(method_.invoke(Me.f_anyType, Nothing))
             Return JR.booleanValue(result)
         Catch jex3 As System.Exception
             Dim jt3 As Object = JR.throwable(jex3)
@@ -116,8 +116,8 @@ Namespace AllBinary
         Public Overridable Overloads Function addTables() As Boolean
         Try
             Dim dynamicClass As String = JR.getClass(Me.f_anyType)
-            Dim method As Method = dynamicClass.getMethod(Me.f_METHOD_CALL_ADD_TABLES, Nothing)
-            Dim result As Object = CObj(method.invoke(Me.f_anyType, Nothing))
+            Dim method_ As Method = dynamicClass.getMethod(Me.f_METHOD_CALL_ADD_TABLES, Nothing)
+            Dim result As Object = CObj(method_.invoke(Me.f_anyType, Nothing))
             Return JR.booleanValue(result)
         Catch jex4 As System.Exception
             Dim jt4 As Object = JR.throwable(jex4)
@@ -134,8 +134,8 @@ Namespace AllBinary
         Public Overridable Overloads Function useTemporaryMainPath() As Boolean
         Try
             Dim dynamicClass As String = JR.getClass(Me.f_anyType)
-            Dim method As Method = dynamicClass.getMethod(Me.f_METHOD_CALL_TEMP_MAIN_PATH, Nothing)
-            Dim result As Object = CObj(method.invoke(Me.f_anyType, Nothing))
+            Dim method_ As Method = dynamicClass.getMethod(Me.f_METHOD_CALL_TEMP_MAIN_PATH, Nothing)
+            Dim result As Object = CObj(method_.invoke(Me.f_anyType, Nothing))
             Return JR.booleanValue(result)
         Catch jex5 As System.Exception
             Dim jt5 As Object = JR.throwable(jex5)
@@ -152,8 +152,8 @@ Namespace AllBinary
         Public Overridable Overloads Function useNormalMainPath() As Boolean
         Try
             Dim dynamicClass As String = JR.getClass(Me.f_anyType)
-            Dim method As Method = dynamicClass.getMethod(Me.f_METHOD_CALL_MAIN_PATH, Nothing)
-            Dim result As Object = CObj(method.invoke(Me.f_anyType, Nothing))
+            Dim method_ As Method = dynamicClass.getMethod(Me.f_METHOD_CALL_MAIN_PATH, Nothing)
+            Dim result As Object = CObj(method_.invoke(Me.f_anyType, Nothing))
             Return JR.booleanValue(result)
         Catch jex6 As System.Exception
             Dim jt6 As Object = JR.throwable(jex6)

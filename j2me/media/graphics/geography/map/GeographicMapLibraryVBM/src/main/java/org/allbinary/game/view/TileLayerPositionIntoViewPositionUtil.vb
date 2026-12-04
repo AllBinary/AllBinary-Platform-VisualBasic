@@ -26,11 +26,11 @@ Namespace AllBinary
         End Sub
     
 
-        Public Shared Overloads Sub init(ByVal gameCanvasInterface As AllBinaryGameCanvas, ByVal viewPosition As TileLayerPositionIntoViewPosition)
-        Dim geographicMapCompositeInterface As GeographicMapCompositeInterface = CType(gameCanvasInterface.getLayerManager(), GeographicMapCompositeInterface)
-        Dim geographicMapInterface As BasicGeographicMap = geographicMapCompositeInterface.getGeographicMapInterface()(0)
-        Dim tiledLayer As AllBinaryTiledLayer = geographicMapInterface.getAllBinaryTiledLayer()
-        viewPosition.setTiledLayer(tiledLayer)
+        Public Shared Overloads Sub init(ByVal gameCanvasInterface As AllBinaryGameCanvas, ByVal viewPosition_ As TileLayerPositionIntoViewPosition)
+        Dim geographicMapCompositeInterface_ As GeographicMapCompositeInterface = CType(gameCanvasInterface.getLayerManager(), GeographicMapCompositeInterface)
+        Dim geographicMapInterface_ As BasicGeographicMap = geographicMapCompositeInterface_.getGeographicMapInterface()(0)
+        Dim tiledLayer As AllBinaryTiledLayer = geographicMapInterface_.getAllBinaryTiledLayer()
+        viewPosition_.setTiledLayer(tiledLayer)
         End Sub
     End Class
 

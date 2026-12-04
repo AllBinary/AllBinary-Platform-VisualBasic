@@ -36,16 +36,16 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Sub saveWithBatik(ByVal file As AbFile, ByVal bufferedImage As BufferedImage)
+        Public Overridable Overloads Sub saveWithBatik(ByVal file_ As AbFile, ByVal bufferedImage As BufferedImage)
         Dim batikPNGImageWriter As PNGImageWriter = New PNGImageWriter()
-        Dim fileOutputStream As AbFileOutputStream = AbFileOutputStream.createFromAbFile(file)
+        Dim fileOutputStream As AbFileOutputStream = AbFileOutputStream.createFromAbFile(file_)
         Try
             batikPNGImageWriter.writeImage(bufferedImage, fileOutputStream)
         Finally
             fileOutputStream.flush()
             StreamUtil.getInstance().close(fileOutputStream)
         End Try
-        Me.f_logUtil.putF("Wrote Image: " & JR.str(file.getAbsolutePath()), Me, Me.f_commonStrings.f_SAVE)
+        Me.f_logUtil.putF("Wrote Image: " & JR.str(file_.getAbsolutePath()), Me, Me.f_commonStrings.f_SAVE)
         End Sub
     
 
@@ -54,7 +54,7 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Sub saveWithImageIO(ByVal file As File, ByVal bufferedImage As BufferedImage)
+        Public Overridable Overloads Sub saveWithImageIO(ByVal file_ As File, ByVal bufferedImage As BufferedImage)
         Dim writer As ImageWriter = Nothing
         Dim ios As ImageOutputStream = Nothing
         Try
@@ -64,18 +64,18 @@ Namespace AllBinary
                 Return
             End If
             writer = CType(iter.[next](), ImageWriter)
-            ios = ImageIO.createImageOutputStream(file)
+            ios = ImageIO.createImageOutputStream(file_)
             writer.setOutput(ios)
             Dim iwp As ImageWriteParam = writer.getDefaultWriteParam()
             iwp.setCompressionMode(ImageWriteParam.f_MODE_EXPLICIT)
             iwp.setCompressionQuality(0.95F)
             writer.write(Nothing, New IIOImage(bufferedImage, Nothing, Nothing), iwp)
-            Me.f_logUtil.putF("Wrote Image: " & JR.str(file.getAbsolutePath()), Me, Me.f_commonStrings.f_SAVE)
+            Me.f_logUtil.putF("Wrote Image: " & JR.str(file_.getAbsolutePath()), Me, Me.f_commonStrings.f_SAVE)
         Catch jex2 As System.Exception
             Dim jt2 As Object = JR.throwable(jex2)
             If TypeOf jt2 Is JException Then
-                Dim e As JException = jt2
-            Me.f_logUtil.put(Me.f_commonStrings.f_EXCEPTION, Me, Me.f_commonStrings.f_SAVE, e)
+                Dim e_ As JException = jt2
+            Me.f_logUtil.put(Me.f_commonStrings.f_EXCEPTION, Me, Me.f_commonStrings.f_SAVE, e_)
             Else
                 Throw
             End If
@@ -91,8 +91,8 @@ Namespace AllBinary
                     Catch jex4 As System.Exception
                         Dim jt4 As Object = JR.throwable(jex4)
                         If TypeOf jt4 Is JException Then
-                            Dim e As JException = jt4
-                        Me.f_logUtil.put(Me.f_commonStrings.f_EXCEPTION, ios, Me.f_commonStrings.f_CLOSE, e)
+                            Dim e_ As JException = jt4
+                        Me.f_logUtil.put(Me.f_commonStrings.f_EXCEPTION, ios, Me.f_commonStrings.f_CLOSE, e_)
                         Else
                             Throw
                         End If

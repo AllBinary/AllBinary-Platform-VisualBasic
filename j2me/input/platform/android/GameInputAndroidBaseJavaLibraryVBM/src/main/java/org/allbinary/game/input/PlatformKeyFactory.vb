@@ -38,43 +38,43 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Function isSubmission(ByVal input As Input) As Boolean
-        Return Me.f_androidKeyFactory.isSubmission(input)
+        Public Overridable Overloads Function isSubmission(ByVal input_ As Input) As Boolean
+        Return Me.f_androidKeyFactory.isSubmission(input_)
         End Function
     
 
-        Public Overridable Overloads Function isDelete(ByVal input As Input) As Boolean
-        Return Me.f_androidKeyFactory.isDelete(input)
+        Public Overridable Overloads Function isDelete(ByVal input_ As Input) As Boolean
+        Return Me.f_androidKeyFactory.isDelete(input_)
         End Function
     
 
-        Public Overridable Overloads Function isBackSpace(ByVal input As Input) As Boolean
-        Return Me.f_androidKeyFactory.isBackSpace(input)
+        Public Overridable Overloads Function isBackSpace(ByVal input_ As Input) As Boolean
+        Return Me.f_androidKeyFactory.isBackSpace(input_)
         End Function
     
 
-        Public Overridable Overloads Function isLeft(ByVal input As Input) As Boolean
-        Return Me.f_androidKeyFactory.isLeft(input)
+        Public Overridable Overloads Function isLeft(ByVal input_ As Input) As Boolean
+        Return Me.f_androidKeyFactory.isLeft(input_)
         End Function
     
 
-        Public Overridable Overloads Function isRight(ByVal input As Input) As Boolean
-        Return Me.f_androidKeyFactory.isRight(input)
+        Public Overridable Overloads Function isRight(ByVal input_ As Input) As Boolean
+        Return Me.f_androidKeyFactory.isRight(input_)
         End Function
     
 
-        Public Overridable Overloads Function isUp(ByVal input As Input) As Boolean
-        Return Me.f_androidKeyFactory.isUp(input)
+        Public Overridable Overloads Function isUp(ByVal input_ As Input) As Boolean
+        Return Me.f_androidKeyFactory.isUp(input_)
         End Function
     
 
-        Public Overridable Overloads Function isDown(ByVal input As Input) As Boolean
-        Return Me.f_androidKeyFactory.isDown(input)
+        Public Overridable Overloads Function isDown(ByVal input_ As Input) As Boolean
+        Return Me.f_androidKeyFactory.isDown(input_)
         End Function
     
 
-        Public Overridable Overloads Function isEnter(ByVal input As Input) As Boolean
-        Return Me.f_androidKeyFactory.isEnter(input)
+        Public Overridable Overloads Function isEnter(ByVal input_ As Input) As Boolean
+        Return Me.f_androidKeyFactory.isEnter(input_)
         End Function
     End Class
 

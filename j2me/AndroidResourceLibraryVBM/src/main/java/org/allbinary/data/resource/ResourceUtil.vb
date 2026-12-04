@@ -71,7 +71,7 @@ Namespace AllBinary
 
         Public Overridable Overloads Function getResourceId(ByVal resource As String) As Object
         Dim value As Object = CObj(Me.f_hashMap.[get](resource))
-        If DebugFactory.getInstance() <> NoDebug.getInstance() Then
+        If Not JR.same(DebugFactory.getInstance(), NoDebug.getInstance()) Then
             PreLogUtil.put(JR.toString(New StringMaker().append(resource).append(CommonSeps.getInstance().f_COLON).append(JR.toString(value))), Me, "getResourceId")
         End If
         Return value
@@ -79,7 +79,7 @@ Namespace AllBinary
     
 
         Public Overridable Overloads Sub addResource(ByVal resource As String, ByVal value As Object)
-        If DebugFactory.getInstance() <> NoDebug.getInstance() Then
+        If Not JR.same(DebugFactory.getInstance(), NoDebug.getInstance()) Then
             PreLogUtil.put(JR.toString(New StringMaker().append(resource).append(CommonSeps.getInstance().f_COLON).append(JR.toString(value))), Me, "addResource")
             If Me.containsDuplicate(resource, value) Then
                 ForcedLogUtil.log(JR.toString(New StringMaker().append("Found Duplicate Resource: ").append(resource)), Me)
@@ -94,10 +94,10 @@ Namespace AllBinary
         If True Then
         Dim index As Integer = objectArray.Length
         Do While (JR.preDec(index)) >= 0
-            Dim [integer] As Object = CObj(Me.f_hashMap.[get](CObj(objectArray(index))))
+            Dim integer_ As Object = CObj(Me.f_hashMap.[get](CObj(objectArray(index))))
             If Not JR.same(resource, objectArray(index)) Then
-                If Not JR.same(value, [integer]) Then
-                    If JR.intValue(value) = JR.intValue([integer]) Then
+                If Not JR.same(value, integer_) Then
+                    If JR.intValue(value) = JR.intValue(integer_) Then
                         Return True
                     End If
                 End If
@@ -117,14 +117,14 @@ Namespace AllBinary
     
 
         Public Overridable Overloads Function getResourceAsStream(ByVal resource As String) As InputStream
-        Dim [integer] As Object = CObj(Me.f_hashMap.[get](resource))
-        Dim id As Integer = JR.intValue([integer])
+        Dim integer_ As Object = CObj(Me.f_hashMap.[get](resource))
+        Dim id_ As Integer = JR.intValue(integer_)
         Dim resources As Resources = (CType(Me.f_resources, Resources))
-        Dim inputStream As InputStream = resources.openRawResource(id)
-        If inputStream IsNot Nothing Then
-            Return inputStream
+        Dim inputStream_ As InputStream = resources.openRawResource(id_)
+        If inputStream_ IsNot Nothing Then
+            Return inputStream_
         End If
-        Return inputStream
+        Return inputStream_
         End Function
     End Class
 

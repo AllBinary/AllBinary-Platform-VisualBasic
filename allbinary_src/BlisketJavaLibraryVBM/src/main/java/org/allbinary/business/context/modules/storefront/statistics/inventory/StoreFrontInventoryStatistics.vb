@@ -26,18 +26,18 @@ Namespace AllBinary
         Public f_totalInventorySaleValueMoney As Money
     
 
-        Public Sub New(ByVal storeFrontInterface As StoreFrontInterface)
+        Public Sub New(ByVal storeFrontInterface_ As StoreFrontInterface)
         Me.f_totalInventorySaleValueMoney = New Money()
-        Dim inventoryEntityInterface As InventoryEntityInterface = InventoryEntityFactory.getInstance().getInventoryEntityInstance()
-        Dim itemVector As BasicArrayList = inventoryEntityInterface.getItems(storeFrontInterface)
+        Dim inventoryEntityInterface_ As InventoryEntityInterface = InventoryEntityFactory.getInstance().getInventoryEntityInstance()
+        Dim itemVector As BasicArrayList = inventoryEntityInterface_.getItems(storeFrontInterface_)
         Dim size As Integer = itemVector.size()
         If True Then
         Dim index As Integer = 0
         Do While index < size
-            Dim itemInterface As ItemInterface = CType(itemVector.[get](index), ItemInterface)
-            Dim numberInStock As Integer = JInteger.valueOf(itemInterface.getNumber()).intValue()
+            Dim itemInterface_ As ItemInterface = CType(itemVector.[get](index), ItemInterface)
+            Dim numberInStock As Integer = JInteger.valueOf(itemInterface_.getNumber()).intValue()
             Me.f_totalNumberOfItems = Me.f_totalNumberOfItems + numberInStock
-            Dim itemPriceMoney As Money = itemInterface.getPrice()
+            Dim itemPriceMoney As Money = itemInterface_.getPrice()
             itemPriceMoney.multiply(numberInStock)
             Me.f_totalInventorySaleValueMoney.add(JR.toString(itemPriceMoney))
         jcontinue1:

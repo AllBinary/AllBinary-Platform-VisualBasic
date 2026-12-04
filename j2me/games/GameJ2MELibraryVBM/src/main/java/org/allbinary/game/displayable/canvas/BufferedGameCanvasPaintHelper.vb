@@ -47,16 +47,16 @@ Namespace AllBinary
     
 
         Public Overloads Overrides Sub process()
-        Dim myCanvas As MyCanvas = (CType(Me.f_gameCanvas, MyCanvas))
-        myCanvas.draw(Me.f_offScreenImage(Me.f_circularIndexUtil.getIndex()).getGraphics())
+        Dim myCanvas_ As MyCanvas = (CType(Me.f_gameCanvas, MyCanvas))
+        myCanvas_.draw(Me.f_offScreenImage(Me.f_circularIndexUtil.getIndex()).getGraphics())
         Me.f_circularIndexUtil.[next]()
         Me.f_drawCircularIndexUtil.[next]()
         End Sub
     
 
-        Public Overloads Overrides Sub paint(ByVal graphics As Graphics)
+        Public Overloads Overrides Sub paint(ByVal graphics_ As Graphics)
         Me.f_previousImage = Me.f_offScreenImage(Me.f_drawCircularIndexUtil.getIndex())
-        graphics.drawImage(Me.f_previousImage, 0, 0, Me.f_anchor)
+        graphics_.drawImage(Me.f_previousImage, 0, 0, Me.f_anchor)
         End Sub
     End Class
 

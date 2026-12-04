@@ -25,14 +25,14 @@ Namespace AllBinary
         Implements VirtualKeyboardEventListenerInterface
     
 
-        Public Sub New(ByVal adConfiguration As AdConfiguration)
-            MyBase.New(adConfiguration)
+        Public Sub New(ByVal adConfiguration_ As AdConfiguration)
+            MyBase.New(adConfiguration_)
         
         VirtualKeyboardEventHandler.getInstance().addListenerInterface(Me)
         End Sub
     
 
-        Public Overridable Overloads Sub onVirtualKeyboardEvent(ByVal virtualKeyboardEvent As VirtualKeyboardEvent)
+        Public Overridable Overloads Sub onVirtualKeyboardEvent(ByVal virtualKeyboardEvent_ As VirtualKeyboardEvent)
         End Sub
     
 

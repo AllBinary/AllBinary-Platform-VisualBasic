@@ -52,13 +52,13 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Sub add(ByVal [string] As String)
-        Me.f_vector.add([string])
+        Public Overridable Overloads Sub add(ByVal string_ As String)
+        Me.f_vector.add(string_)
         End Sub
     
 
-        Public Overridable Overloads Sub remove(ByVal [string] As String)
-        Me.f_vector.remove([string])
+        Public Overridable Overloads Sub remove(ByVal string_ As String)
+        Me.f_vector.remove(string_)
         End Sub
     End Class
 

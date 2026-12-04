@@ -38,9 +38,9 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overloads Overrides Sub process(ByVal eventObject As AllBinaryEventObject, ByVal eventListenerInterface As EventListenerInterface)
-        Dim baseMotionGestureEventListener As BaseMotionGestureEventListener = CType(eventListenerInterface, BaseMotionGestureEventListener)
-        baseMotionGestureEventListener.onScrolledMotionGestureEvent(CType(eventObject, MotionGestureEvent))
+        Public Overloads Overrides Sub process(ByVal eventObject As AllBinaryEventObject, ByVal eventListenerInterface_ As EventListenerInterface)
+        Dim baseMotionGestureEventListener_ As BaseMotionGestureEventListener = CType(eventListenerInterface_, BaseMotionGestureEventListener)
+        baseMotionGestureEventListener_.onScrolledMotionGestureEvent(CType(eventObject, MotionGestureEvent))
         End Sub
     End Class
 

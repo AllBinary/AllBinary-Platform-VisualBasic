@@ -26,7 +26,7 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Sub process(ByVal allbinaryLayerManager As AllBinaryLayerManager, ByVal analogLocationInput As AnalogLocationInput)
+        Public Overridable Overloads Sub process(ByVal allbinaryLayerManager_ As AllBinaryLayerManager, ByVal analogLocationInput_ As AnalogLocationInput)
         End Sub
     End Class
 

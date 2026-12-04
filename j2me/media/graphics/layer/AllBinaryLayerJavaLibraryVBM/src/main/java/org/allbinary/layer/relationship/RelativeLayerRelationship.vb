@@ -29,11 +29,11 @@ Namespace AllBinary
         End Sub
     
 
-        Public Sub New(ByVal layer As AllBinaryLayer, ByVal point As GPoint, ByVal typesAllowedList As BasicArrayList)
+        Public Sub New(ByVal layer_ As AllBinaryLayer, ByVal point As GPoint, ByVal typesAllowedList As BasicArrayList)
             MyBase.New(point, typesAllowedList)
             Me.jfields_RelativeLayerRelationship()
         
-        Me.f_layer = layer
+        Me.f_layer = layer_
         End Sub
     
 

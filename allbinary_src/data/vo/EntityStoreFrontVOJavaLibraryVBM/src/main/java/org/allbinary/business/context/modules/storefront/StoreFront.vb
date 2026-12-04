@@ -128,8 +128,8 @@ Namespace AllBinary
         Me.getFormData(hashMap)
         Dim domDocumentString As String = CType(hashMap.[get](StoreFrontData.getInstance().f_CONFIGURATION), String)
         If domDocumentString Is Nothing Then
-            Dim document As Document = DomDocumentHelper.create(domDocumentString)
-            Me.setContextConfigurationInterface(ContextConfigurationInterfaceFactory.getInstance().getInstance(document))
+            Dim document_ As Document = DomDocumentHelper.create(domDocumentString)
+            Me.setContextConfigurationInterface(ContextConfigurationInterfaceFactory.getInstance().getInstance(document_))
         End If
         End Sub
     
@@ -173,32 +173,32 @@ Namespace AllBinary
     
 
         Public Overloads Sub getFormData(ByVal storeHashMap As HashMap)
-        Dim storeFrontData As StoreFrontData = StoreFrontData.getInstance()
-        Me.f_name = CType(storeHashMap.[get](storeFrontData.f_NAME), String)
-        Me.f_basketName = CType(storeHashMap.[get](storeFrontData.f_NAME), String)
-        Me.f_homeHostName = CType(storeHashMap.[get](storeFrontData.f_HOMEHOSTNAME), String)
-        Me.f_homeHostNamePath = Me.createPath(storeFrontData.f_HOMEHOSTNAMEPATH, storeHashMap)
-        Me.f_hostName = CType(storeHashMap.[get](storeFrontData.f_HOSTNAME), String)
-        Me.f_hostNamePath = Me.createPath(storeFrontData.f_HOSTNAMEPATH, storeHashMap)
-        Me.f_testHomeHostName = CType(storeHashMap.[get](storeFrontData.f_TESTHOMEHOSTNAME), String)
-        Me.f_testHomeHostNamePath = Me.createPath(storeFrontData.f_TESTHOMEHOSTNAMEPATH, storeHashMap)
-        Me.f_testHostName = CType(storeHashMap.[get](storeFrontData.f_TESTHOSTNAME), String)
-        Me.f_testHostNamePath = Me.createPath(storeFrontData.f_TESTHOSTNAMEPATH, storeHashMap)
-        Me.f_imagePath = Me.createPath(StoreFront.f_RESOURCES, storeFrontData.f_IMAGEPATH, storeHashMap)
-        Me.f_staticPath = Me.createPath(" Products" & JR.str(AbPathData.getInstance().f_SEPARATOR), storeFrontData.f_STATICPATH, storeHashMap)
-        Me.f_categoryPath = Me.createPath(StoreFront.f_RESOURCES, storeFrontData.f_CATEGORYPATH, storeHashMap)
-        Me.f_inventoryControl = CType(storeHashMap.[get](storeFrontData.f_INVENTORYCONTROL), String)
-        Me.f_subStores = CType(storeHashMap.[get](storeFrontData.f_SUBSTORES), String)
-        Me.f_tagLocation = CType(storeHashMap.[get](storeFrontData.f_TAGLOCATION), String)
-        Me.f_packageLocation = CType(storeHashMap.[get](storeFrontData.f_PACKAGELOCATION), String)
-        Me.f_ftp = CType(storeHashMap.[get](storeFrontData.f_FTP), String)
-        Me.f_ftpPath = Me.createPath(storeFrontData.f_FTPPATH, storeHashMap)
-        Me.f_ftpUserName = CType(storeHashMap.[get](storeFrontData.f_FTPUSERNAME), String)
-        Me.f_ftpPassword = CType(storeHashMap.[get](storeFrontData.f_FTPPASSWORD), String)
-        Me.f_testFtp = CType(storeHashMap.[get](storeFrontData.f_TESTFTP), String)
-        Me.f_testFtpPath = Me.createPath(storeFrontData.f_TESTFTPPATH, storeHashMap)
-        Me.f_testFtpUserName = CType(storeHashMap.[get](storeFrontData.f_TESTFTPUSERNAME), String)
-        Me.f_testFtpPassword = CType(storeHashMap.[get](storeFrontData.f_TESTFTPPASSWORD), String)
+        Dim storeFrontData_ As StoreFrontData = StoreFrontData.getInstance()
+        Me.f_name = CType(storeHashMap.[get](storeFrontData_.f_NAME), String)
+        Me.f_basketName = CType(storeHashMap.[get](storeFrontData_.f_NAME), String)
+        Me.f_homeHostName = CType(storeHashMap.[get](storeFrontData_.f_HOMEHOSTNAME), String)
+        Me.f_homeHostNamePath = Me.createPath(storeFrontData_.f_HOMEHOSTNAMEPATH, storeHashMap)
+        Me.f_hostName = CType(storeHashMap.[get](storeFrontData_.f_HOSTNAME), String)
+        Me.f_hostNamePath = Me.createPath(storeFrontData_.f_HOSTNAMEPATH, storeHashMap)
+        Me.f_testHomeHostName = CType(storeHashMap.[get](storeFrontData_.f_TESTHOMEHOSTNAME), String)
+        Me.f_testHomeHostNamePath = Me.createPath(storeFrontData_.f_TESTHOMEHOSTNAMEPATH, storeHashMap)
+        Me.f_testHostName = CType(storeHashMap.[get](storeFrontData_.f_TESTHOSTNAME), String)
+        Me.f_testHostNamePath = Me.createPath(storeFrontData_.f_TESTHOSTNAMEPATH, storeHashMap)
+        Me.f_imagePath = Me.createPath(StoreFront.f_RESOURCES, storeFrontData_.f_IMAGEPATH, storeHashMap)
+        Me.f_staticPath = Me.createPath(" Products" & JR.str(AbPathData.getInstance().f_SEPARATOR), storeFrontData_.f_STATICPATH, storeHashMap)
+        Me.f_categoryPath = Me.createPath(StoreFront.f_RESOURCES, storeFrontData_.f_CATEGORYPATH, storeHashMap)
+        Me.f_inventoryControl = CType(storeHashMap.[get](storeFrontData_.f_INVENTORYCONTROL), String)
+        Me.f_subStores = CType(storeHashMap.[get](storeFrontData_.f_SUBSTORES), String)
+        Me.f_tagLocation = CType(storeHashMap.[get](storeFrontData_.f_TAGLOCATION), String)
+        Me.f_packageLocation = CType(storeHashMap.[get](storeFrontData_.f_PACKAGELOCATION), String)
+        Me.f_ftp = CType(storeHashMap.[get](storeFrontData_.f_FTP), String)
+        Me.f_ftpPath = Me.createPath(storeFrontData_.f_FTPPATH, storeHashMap)
+        Me.f_ftpUserName = CType(storeHashMap.[get](storeFrontData_.f_FTPUSERNAME), String)
+        Me.f_ftpPassword = CType(storeHashMap.[get](storeFrontData_.f_FTPPASSWORD), String)
+        Me.f_testFtp = CType(storeHashMap.[get](storeFrontData_.f_TESTFTP), String)
+        Me.f_testFtpPath = Me.createPath(storeFrontData_.f_TESTFTPPATH, storeHashMap)
+        Me.f_testFtpUserName = CType(storeHashMap.[get](storeFrontData_.f_TESTFTPUSERNAME), String)
+        Me.f_testFtpPassword = CType(storeHashMap.[get](storeFrontData_.f_TESTFTPPASSWORD), String)
         Me.f_timeCreated = CType(storeHashMap.[get](EntryData.getInstance().f_TIMECREATED), String)
         Me.f_lastModified = CType(storeHashMap.[get](EntryData.getInstance().f_LASTMODIFIED), String)
         End Sub
@@ -213,9 +213,9 @@ Namespace AllBinary
             If JString.compareTo(Me.f_name, storeNameEscaped) <> 0 Then
                 isEscapedCharactersContained = True
             End If
-            Dim stringValidationUtil As StringValidationUtil = StringValidationUtil.getInstance()
+            Dim stringValidationUtil_ As StringValidationUtil = StringValidationUtil.getInstance()
             Dim isSpacesContained As Boolean = False
-            If stringValidationUtil.containsSpaces(Me.f_name) Then
+            If stringValidationUtil_.containsSpaces(Me.f_name) Then
                 isSpacesContained = True
             End If
             If isSpacesContained OrElse isEscapedCharactersContained Then
@@ -231,77 +231,77 @@ Namespace AllBinary
         Public Overridable Overloads Function isValid() As Object
         Dim valid As Object = True
         valid = Me.isNameValid()
-        Dim stringValidationUtil As StringValidationUtil = StringValidationUtil.getInstance()
-        If Not (stringValidationUtil.isValidRequired(Me.f_basketName, Me.f_MINCHAR, Me.f_MAXCHAR)) Then
+        Dim stringValidationUtil_ As StringValidationUtil = StringValidationUtil.getInstance()
+        If Not (stringValidationUtil_.isValidRequired(Me.f_basketName, Me.f_MINCHAR, Me.f_MAXCHAR)) Then
             valid = False
         End If
-        If Not (stringValidationUtil.isValidRequired(Me.f_homeHostName, Me.f_MINCHAR, Me.f_MAXCHAR)) Then
+        If Not (stringValidationUtil_.isValidRequired(Me.f_homeHostName, Me.f_MINCHAR, Me.f_MAXCHAR)) Then
             valid = False
         End If
-        If Not (stringValidationUtil.isValidNotRequired(JR.toString(Me.f_homeHostNamePath), Me.f_MINCHAR, Me.f_MAXCHAR)) Then
+        If Not (stringValidationUtil_.isValidNotRequired(JR.toString(Me.f_homeHostNamePath), Me.f_MINCHAR, Me.f_MAXCHAR)) Then
             valid = False
         End If
-        If Not (stringValidationUtil.isValidRequired(Me.f_hostName, Me.f_MINCHAR, Me.f_MAXCHAR)) Then
+        If Not (stringValidationUtil_.isValidRequired(Me.f_hostName, Me.f_MINCHAR, Me.f_MAXCHAR)) Then
             valid = False
         End If
-        If Not (stringValidationUtil.isValidRequired(JR.toString(Me.f_hostNamePath), Me.f_MINCHAR, Me.f_MAXCHAR)) Then
+        If Not (stringValidationUtil_.isValidRequired(JR.toString(Me.f_hostNamePath), Me.f_MINCHAR, Me.f_MAXCHAR)) Then
             valid = False
         End If
-        If Not (stringValidationUtil.isValidNotRequired(Me.f_testHomeHostName, Me.f_MINCHAR, Me.f_MAXCHAR)) Then
+        If Not (stringValidationUtil_.isValidNotRequired(Me.f_testHomeHostName, Me.f_MINCHAR, Me.f_MAXCHAR)) Then
             valid = False
         End If
-        If Not (stringValidationUtil.isValidNotRequired(JR.toString(Me.f_testHomeHostNamePath), Me.f_MINCHAR, Me.f_MAXCHAR)) Then
+        If Not (stringValidationUtil_.isValidNotRequired(JR.toString(Me.f_testHomeHostNamePath), Me.f_MINCHAR, Me.f_MAXCHAR)) Then
             valid = False
         End If
-        If Not (stringValidationUtil.isValidNotRequired(Me.f_testHostName, Me.f_MINCHAR, Me.f_MAXCHAR)) Then
+        If Not (stringValidationUtil_.isValidNotRequired(Me.f_testHostName, Me.f_MINCHAR, Me.f_MAXCHAR)) Then
             valid = False
         End If
-        If Not (stringValidationUtil.isValidNotRequired(JR.toString(Me.f_testHostNamePath), Me.f_MINCHAR, Me.f_MAXCHAR)) Then
+        If Not (stringValidationUtil_.isValidNotRequired(JR.toString(Me.f_testHostNamePath), Me.f_MINCHAR, Me.f_MAXCHAR)) Then
             valid = False
         End If
-        If Not (stringValidationUtil.isValidRequired(JR.toString(Me.f_imagePath), Me.f_MINCHAR, Me.f_MAXCHAR)) Then
+        If Not (stringValidationUtil_.isValidRequired(JR.toString(Me.f_imagePath), Me.f_MINCHAR, Me.f_MAXCHAR)) Then
             valid = False
         End If
-        If Not (stringValidationUtil.isValidRequired(JR.toString(Me.f_staticPath), Me.f_MINCHAR, Me.f_MAXCHAR)) Then
+        If Not (stringValidationUtil_.isValidRequired(JR.toString(Me.f_staticPath), Me.f_MINCHAR, Me.f_MAXCHAR)) Then
             valid = False
         End If
-        If Not (stringValidationUtil.isValidRequired(JR.toString(Me.f_categoryPath), Me.f_MINCHAR, Me.f_MAXCHAR)) Then
+        If Not (stringValidationUtil_.isValidRequired(JR.toString(Me.f_categoryPath), Me.f_MINCHAR, Me.f_MAXCHAR)) Then
             valid = False
         End If
-        If Not (stringValidationUtil.isValidRequired(Me.f_inventoryControl, Me.f_MINCHAR, Me.f_MAXCHAR)) Then
+        If Not (stringValidationUtil_.isValidRequired(Me.f_inventoryControl, Me.f_MINCHAR, Me.f_MAXCHAR)) Then
             valid = False
         End If
-        If Not (stringValidationUtil.isValidNotRequired(Me.f_subStores, Me.f_MINCHAR, Me.f_MAXCHAR)) Then
+        If Not (stringValidationUtil_.isValidNotRequired(Me.f_subStores, Me.f_MINCHAR, Me.f_MAXCHAR)) Then
             valid = False
         End If
-        If Not (stringValidationUtil.isValidNotRequired(Me.f_tagLocation, Me.f_MINCHAR, Me.f_MAXCHAR)) Then
+        If Not (stringValidationUtil_.isValidNotRequired(Me.f_tagLocation, Me.f_MINCHAR, Me.f_MAXCHAR)) Then
             valid = False
         End If
-        If Not (stringValidationUtil.isValidRequired(Me.f_packageLocation, Me.f_MINCHAR, Me.f_MAXCHAR)) Then
+        If Not (stringValidationUtil_.isValidRequired(Me.f_packageLocation, Me.f_MINCHAR, Me.f_MAXCHAR)) Then
             valid = False
         End If
-        If Not (stringValidationUtil.isValidNotRequired(Me.f_ftp, Me.f_MINCHAR, Me.f_MAXCHAR)) Then
+        If Not (stringValidationUtil_.isValidNotRequired(Me.f_ftp, Me.f_MINCHAR, Me.f_MAXCHAR)) Then
             valid = False
         End If
-        If Not (stringValidationUtil.isValidNotRequired(JR.toString(Me.f_ftpPath), Me.f_MINCHAR, Me.f_MAXCHAR)) Then
+        If Not (stringValidationUtil_.isValidNotRequired(JR.toString(Me.f_ftpPath), Me.f_MINCHAR, Me.f_MAXCHAR)) Then
             valid = False
         End If
-        If Not (stringValidationUtil.isValidNotRequired(Me.f_ftpUserName, Me.f_MINCHAR, Me.f_MAXCHAR)) Then
+        If Not (stringValidationUtil_.isValidNotRequired(Me.f_ftpUserName, Me.f_MINCHAR, Me.f_MAXCHAR)) Then
             valid = False
         End If
-        If Not (stringValidationUtil.isValidNotRequired(Me.f_ftpPassword, Me.f_MINCHAR, Me.f_MAXCHAR)) Then
+        If Not (stringValidationUtil_.isValidNotRequired(Me.f_ftpPassword, Me.f_MINCHAR, Me.f_MAXCHAR)) Then
             valid = False
         End If
-        If Not (stringValidationUtil.isValidNotRequired(Me.f_testFtp, Me.f_MINCHAR, Me.f_MAXCHAR)) Then
+        If Not (stringValidationUtil_.isValidNotRequired(Me.f_testFtp, Me.f_MINCHAR, Me.f_MAXCHAR)) Then
             valid = False
         End If
-        If Not (stringValidationUtil.isValidNotRequired(JR.toString(Me.f_testFtpPath), Me.f_MINCHAR, Me.f_MAXCHAR)) Then
+        If Not (stringValidationUtil_.isValidNotRequired(JR.toString(Me.f_testFtpPath), Me.f_MINCHAR, Me.f_MAXCHAR)) Then
             valid = False
         End If
-        If Not (stringValidationUtil.isValidNotRequired(Me.f_testFtpUserName, Me.f_MINCHAR, Me.f_MAXCHAR)) Then
+        If Not (stringValidationUtil_.isValidNotRequired(Me.f_testFtpUserName, Me.f_MINCHAR, Me.f_MAXCHAR)) Then
             valid = False
         End If
-        If Not (stringValidationUtil.isValidNotRequired(Me.f_testFtpPassword, Me.f_MINCHAR, Me.f_MAXCHAR)) Then
+        If Not (stringValidationUtil_.isValidNotRequired(Me.f_testFtpPassword, Me.f_MINCHAR, Me.f_MAXCHAR)) Then
             valid = False
         End If
         If JR.booleanValue(valid) = True Then
@@ -313,8 +313,8 @@ Namespace AllBinary
     
 
         Public Overridable Overloads Function nameValidationInfo() As String
-        Dim stringValidationUtil As StringValidationUtil = StringValidationUtil.getInstance()
-        If Not (stringValidationUtil.isValidRequired(Me.f_name, Me.f_MINCHAR, Me.f_MAXCHAR)) Then
+        Dim stringValidationUtil_ As StringValidationUtil = StringValidationUtil.getInstance()
+        If Not (stringValidationUtil_.isValidRequired(Me.f_name, Me.f_MINCHAR, Me.f_MAXCHAR)) Then
             Dim stringBuffer As StringMaker = New StringMaker()
             stringBuffer.append("Name is invalid. Must be < ")
             stringBuffer.appendint(Me.f_MAXCHAR)
@@ -327,89 +327,89 @@ Namespace AllBinary
 
         Public Overridable Overloads Function validationInfo() As String
         Try
-            Dim stringValidationUtil As StringValidationUtil = StringValidationUtil.getInstance()
+            Dim stringValidationUtil_ As StringValidationUtil = StringValidationUtil.getInstance()
             Dim stringBuffer As StringMaker = New StringMaker()
             stringBuffer.append(Me.nameValidationInfo())
-            If Not (stringValidationUtil.isValidRequired(Me.f_basketName, Me.f_MINCHAR, Me.f_MAXCHAR)) Then
+            If Not (stringValidationUtil_.isValidRequired(Me.f_basketName, Me.f_MINCHAR, Me.f_MAXCHAR)) Then
                 stringBuffer.append("Basket name is invalid. Must be < ")
                 stringBuffer.appendint(Me.f_MAXCHAR)
                 stringBuffer.append(" and > 0 characters.<br>")
             End If
-            If Not (stringValidationUtil.isValidRequired(Me.f_homeHostName, Me.f_MINCHAR, Me.f_MAXCHAR)) Then
+            If Not (stringValidationUtil_.isValidRequired(Me.f_homeHostName, Me.f_MINCHAR, Me.f_MAXCHAR)) Then
                 stringBuffer.append("Home host name is invalid. Must be < ")
                 stringBuffer.appendint(Me.f_MAXCHAR)
                 stringBuffer.append(" and > 0 characters.<br>")
             End If
-            If Not (stringValidationUtil.isValidNotRequired(JR.toString(Me.f_homeHostNamePath), Me.f_MINCHAR, Me.f_MAXCHAR)) Then
+            If Not (stringValidationUtil_.isValidNotRequired(JR.toString(Me.f_homeHostNamePath), Me.f_MINCHAR, Me.f_MAXCHAR)) Then
                 stringBuffer.append("Home host name path is invalid. Must be < ")
                 stringBuffer.appendint(Me.f_MAXCHAR)
                 stringBuffer.append(" and > 0 characters.<br>")
             End If
-            If Not (stringValidationUtil.isValidRequired(Me.f_hostName, Me.f_MINCHAR, Me.f_MAXCHAR)) Then
+            If Not (stringValidationUtil_.isValidRequired(Me.f_hostName, Me.f_MINCHAR, Me.f_MAXCHAR)) Then
                 stringBuffer.append("Host name is invalid. Must be < ")
                 stringBuffer.appendint(Me.f_MAXCHAR)
                 stringBuffer.append(" and > 0 characters.<br>")
             End If
-            If Not (stringValidationUtil.isValidRequired(JR.toString(Me.f_hostNamePath), Me.f_MINCHAR, Me.f_MAXCHAR)) Then
+            If Not (stringValidationUtil_.isValidRequired(JR.toString(Me.f_hostNamePath), Me.f_MINCHAR, Me.f_MAXCHAR)) Then
                 stringBuffer.append("Host name path is invalid. Must be < ")
                 stringBuffer.appendint(Me.f_MAXCHAR)
                 stringBuffer.append(" and > 0 characters.<br>")
             End If
-            If Not (stringValidationUtil.isValidNotRequired(Me.f_testHomeHostName, Me.f_MINCHAR, Me.f_MAXCHAR)) Then
+            If Not (stringValidationUtil_.isValidNotRequired(Me.f_testHomeHostName, Me.f_MINCHAR, Me.f_MAXCHAR)) Then
                 stringBuffer.append("Test home host name is invalid. Must be < " & JR.str(Me.f_MAXCHAR) & " and > 0 characters.<br>")
             End If
-            If Not (stringValidationUtil.isValidNotRequired(JR.toString(Me.f_testHomeHostNamePath), Me.f_MINCHAR, Me.f_MAXCHAR)) Then
+            If Not (stringValidationUtil_.isValidNotRequired(JR.toString(Me.f_testHomeHostNamePath), Me.f_MINCHAR, Me.f_MAXCHAR)) Then
                 stringBuffer.append("Test home host name path is invalid. Must be < " & JR.str(Me.f_MAXCHAR) & " and > 0 characters.<br>")
             End If
-            If Not (stringValidationUtil.isValidNotRequired(Me.f_testHostName, Me.f_MINCHAR, Me.f_MAXCHAR)) Then
+            If Not (stringValidationUtil_.isValidNotRequired(Me.f_testHostName, Me.f_MINCHAR, Me.f_MAXCHAR)) Then
                 stringBuffer.append("Test host name is invalid. Must be < " & JR.str(Me.f_MAXCHAR) & " and > 0 characters.<br>")
             End If
-            If Not (stringValidationUtil.isValidNotRequired(JR.toString(Me.f_testHostNamePath), Me.f_MINCHAR, Me.f_MAXCHAR)) Then
+            If Not (stringValidationUtil_.isValidNotRequired(JR.toString(Me.f_testHostNamePath), Me.f_MINCHAR, Me.f_MAXCHAR)) Then
                 stringBuffer.append("Test host name path is invalid. Must be < " & JR.str(Me.f_MAXCHAR) & " and > 0 characters.<br>")
             End If
-            If Not (stringValidationUtil.isValidRequired(JR.toString(Me.f_imagePath), Me.f_MINCHAR, Me.f_MAXCHAR)) Then
+            If Not (stringValidationUtil_.isValidRequired(JR.toString(Me.f_imagePath), Me.f_MINCHAR, Me.f_MAXCHAR)) Then
                 stringBuffer.append("Image path is invalid. Must be < " & JR.str(Me.f_MAXCHAR) & " and > 0 characters.<br>")
             End If
-            If Not (stringValidationUtil.isValidRequired(JR.toString(Me.f_staticPath), Me.f_MINCHAR, Me.f_MAXCHAR)) Then
+            If Not (stringValidationUtil_.isValidRequired(JR.toString(Me.f_staticPath), Me.f_MINCHAR, Me.f_MAXCHAR)) Then
                 stringBuffer.append("Static path is invalid. Must be < " & JR.str(Me.f_MAXCHAR) & " and > 0 characters.<br>")
             End If
-            If Not (stringValidationUtil.isValidRequired(JR.toString(Me.f_categoryPath), Me.f_MINCHAR, Me.f_MAXCHAR)) Then
+            If Not (stringValidationUtil_.isValidRequired(JR.toString(Me.f_categoryPath), Me.f_MINCHAR, Me.f_MAXCHAR)) Then
                 stringBuffer.append("Category path is invalid. Must be < " & JR.str(Me.f_MAXCHAR) & " and > 0 characters.<br>")
             End If
-            If Not (stringValidationUtil.isValidRequired(Me.f_inventoryControl, Me.f_MINCHAR, Me.f_MAXCHAR)) Then
+            If Not (stringValidationUtil_.isValidRequired(Me.f_inventoryControl, Me.f_MINCHAR, Me.f_MAXCHAR)) Then
                 stringBuffer.append("Inventory control is invalid. Must be < " & JR.str(Me.f_MAXCHAR) & " and > 0 characters.<br>")
             End If
-            If Not (stringValidationUtil.isValidNotRequired(Me.f_subStores, Me.f_MINCHAR, Me.f_MAXCHAR)) Then
+            If Not (stringValidationUtil_.isValidNotRequired(Me.f_subStores, Me.f_MINCHAR, Me.f_MAXCHAR)) Then
                 stringBuffer.append("Sub stores is invalid. Must be < " & JR.str(Me.f_MAXCHAR) & " and > 0 characters.<br>")
             End If
-            If Not (stringValidationUtil.isValidNotRequired(Me.f_tagLocation, Me.f_MINCHAR, Me.f_MAXCHAR)) Then
+            If Not (stringValidationUtil_.isValidNotRequired(Me.f_tagLocation, Me.f_MINCHAR, Me.f_MAXCHAR)) Then
                 stringBuffer.append("Tag location is invalid. Must be < " & JR.str(Me.f_MAXCHAR) & " and > 0 characters.<br>")
             End If
-            If Not (stringValidationUtil.isValidRequired(Me.f_packageLocation, Me.f_MINCHAR, Me.f_MAXCHAR)) Then
+            If Not (stringValidationUtil_.isValidRequired(Me.f_packageLocation, Me.f_MINCHAR, Me.f_MAXCHAR)) Then
                 stringBuffer.append("Package location is invalid. Must be < " & JR.str(Me.f_MAXCHAR) & " and > 0 characters.<br>")
             End If
-            If Not (stringValidationUtil.isValidNotRequired(Me.f_ftp, Me.f_MINCHAR, Me.f_MAXCHAR)) Then
+            If Not (stringValidationUtil_.isValidNotRequired(Me.f_ftp, Me.f_MINCHAR, Me.f_MAXCHAR)) Then
                 stringBuffer.append("Ftp is invalid. Must be < " & JR.str(Me.f_MAXCHAR) & " and > 0 characters.<br>")
             End If
-            If Not (stringValidationUtil.isValidNotRequired(JR.toString(Me.f_ftpPath), Me.f_MINCHAR, Me.f_MAXCHAR)) Then
+            If Not (stringValidationUtil_.isValidNotRequired(JR.toString(Me.f_ftpPath), Me.f_MINCHAR, Me.f_MAXCHAR)) Then
                 stringBuffer.append("Ftp path is invalid. Must be < " & JR.str(Me.f_MAXCHAR) & " and > 0 characters.<br>")
             End If
-            If Not (stringValidationUtil.isValidNotRequired(Me.f_ftpUserName, Me.f_MINCHAR, Me.f_MAXCHAR)) Then
+            If Not (stringValidationUtil_.isValidNotRequired(Me.f_ftpUserName, Me.f_MINCHAR, Me.f_MAXCHAR)) Then
                 stringBuffer.append("Ftp username is invalid. Must be < " & JR.str(Me.f_MAXCHAR) & " and > 0 characters.<br>")
             End If
-            If Not (stringValidationUtil.isValidNotRequired(Me.f_ftpPassword, Me.f_MINCHAR, Me.f_MAXCHAR)) Then
+            If Not (stringValidationUtil_.isValidNotRequired(Me.f_ftpPassword, Me.f_MINCHAR, Me.f_MAXCHAR)) Then
                 stringBuffer.append("Ftp password is invalid. Must be < " & JR.str(Me.f_MAXCHAR) & " and > 0 characters.<br>")
             End If
-            If Not (stringValidationUtil.isValidNotRequired(Me.f_testFtp, Me.f_MINCHAR, Me.f_MAXCHAR)) Then
+            If Not (stringValidationUtil_.isValidNotRequired(Me.f_testFtp, Me.f_MINCHAR, Me.f_MAXCHAR)) Then
                 stringBuffer.append("Test ftp is invalid. Must be < " & JR.str(Me.f_MAXCHAR) & " and > 0 characters.<br>")
             End If
-            If Not (stringValidationUtil.isValidNotRequired(JR.toString(Me.f_testFtpPath), Me.f_MINCHAR, Me.f_MAXCHAR)) Then
+            If Not (stringValidationUtil_.isValidNotRequired(JR.toString(Me.f_testFtpPath), Me.f_MINCHAR, Me.f_MAXCHAR)) Then
                 stringBuffer.append("Test ftp Path is invalid. Must be < " & JR.str(Me.f_MAXCHAR) & " and > 0 characters.<br>")
             End If
-            If Not (stringValidationUtil.isValidNotRequired(Me.f_testFtpUserName, Me.f_MINCHAR, Me.f_MAXCHAR)) Then
+            If Not (stringValidationUtil_.isValidNotRequired(Me.f_testFtpUserName, Me.f_MINCHAR, Me.f_MAXCHAR)) Then
                 stringBuffer.append("Test ftp username is invalid. Must be < " & JR.str(Me.f_MAXCHAR) & " and > 0 characters.<br>")
             End If
-            If Not (stringValidationUtil.isValidNotRequired(Me.f_testFtpPassword, Me.f_MINCHAR, Me.f_MAXCHAR)) Then
+            If Not (stringValidationUtil_.isValidNotRequired(Me.f_testFtpPassword, Me.f_MINCHAR, Me.f_MAXCHAR)) Then
                 stringBuffer.append("Test ftp password is invalid. Must be < " & JR.str(Me.f_MAXCHAR) & " and > 0 characters.<br>")
             End If
             Return JR.toString(stringBuffer)
@@ -544,8 +544,8 @@ Namespace AllBinary
 
         Public Overridable Overloads Function getSubStores() As BasicArrayList
         Try
-            Dim tokenizer As Tokenizer = New Tokenizer(CommonSeps.getInstance().f_SEMICOLON)
-            Dim subStoreVector As BasicArrayList = tokenizer.getTokensFromString(Me.f_subStores, New BasicArrayListD())
+            Dim tokenizer_ As Tokenizer = New Tokenizer(CommonSeps.getInstance().f_SEMICOLON)
+            Dim subStoreVector As BasicArrayList = tokenizer_.getTokensFromString(Me.f_subStores, New BasicArrayListD())
             Return subStoreVector
         Catch jex2 As System.Exception
             Dim jt2 As Object = JR.throwable(jex2)
@@ -806,8 +806,8 @@ Namespace AllBinary
             Dim viewTotal As Integer = (total * 85) \ 100
             Dim installTotal As Integer = (total * 93) \ 100
             If current < viewTotal Then
-                Dim file As AbFile = AbFile.createAbFileFromAbPath(fromSpecialDirectoryAbPath)
-                If file.isDirectory() Then
+                Dim file_ As AbFile = AbFile.createAbFileFromAbPath(fromSpecialDirectoryAbPath)
+                If file_.isDirectory() Then
                     Dim halfViewTotal As Integer = viewTotal \ 2
                     If current < halfViewTotal Then
                         Me.installViews(fromSpecialDirectoryAbPath, toDirectoryAbPath, current, halfViewTotal)
@@ -887,8 +887,8 @@ Namespace AllBinary
         dataVector.add(JR.toString(Me.f_staticPath))
         dataVector.add(JR.toString(Me.f_categoryPath))
         dataVector.add(Me.f_inventoryControl)
-        Dim contextConfigurationDomDocumentMapping As ContextConfigurationDomDocumentMapping = New ContextConfigurationDomDocumentMapping(Me.getContextConfigurationInterface())
-        dataVector.add(contextConfigurationDomDocumentMapping.toDomDocumentString())
+        Dim contextConfigurationDomDocumentMapping_ As ContextConfigurationDomDocumentMapping = New ContextConfigurationDomDocumentMapping(Me.getContextConfigurationInterface())
+        dataVector.add(contextConfigurationDomDocumentMapping_.toDomDocumentString())
         dataVector.add(Me.f_subStores)
         dataVector.add(Me.f_tagLocation)
         dataVector.add(Me.f_packageLocation)
@@ -900,8 +900,8 @@ Namespace AllBinary
         dataVector.add(JR.toString(Me.f_testFtpPath))
         dataVector.add(Me.f_testFtpUserName)
         dataVector.add(Me.f_testFtpPassword)
-        Dim calendar As Calendar = Calendar.getInstance()
-        Dim time As String = JString.newString(JR.toString(JR.boxLong(calendar.getTimeInMillis())))
+        Dim calendar_ As Calendar = Calendar.getInstance()
+        Dim time As String = JString.newString(JR.toString(JR.boxLong(calendar_.getTimeInMillis())))
         dataVector.add(time)
         dataVector.add(time)
         Return dataVector
@@ -909,36 +909,36 @@ Namespace AllBinary
     
 
         Public Overridable Overloads Function toHashMap() As HashMap
-        Dim storeFrontData As StoreFrontData = StoreFrontData.getInstance()
+        Dim storeFrontData_ As StoreFrontData = StoreFrontData.getInstance()
         Dim dataHashMap As HashMap = StdUtil.getInstance().createHashMap()
-        dataHashMap.put(storeFrontData.f_NAME, Me.f_name)
-        dataHashMap.put(storeFrontData.f_HOMEHOSTNAME, Me.f_homeHostName)
-        dataHashMap.put(storeFrontData.f_HOMEHOSTNAMEPATH, JR.toString(Me.f_homeHostNamePath))
-        dataHashMap.put(storeFrontData.f_HOSTNAME, Me.f_hostName)
-        dataHashMap.put(storeFrontData.f_HOSTNAMEPATH, JR.toString(Me.f_hostNamePath))
-        dataHashMap.put(storeFrontData.f_TESTHOMEHOSTNAME, Me.f_testHomeHostName)
-        dataHashMap.put(storeFrontData.f_TESTHOMEHOSTNAMEPATH, JR.toString(Me.f_testHomeHostNamePath))
-        dataHashMap.put(storeFrontData.f_TESTHOSTNAME, Me.f_testHostName)
-        dataHashMap.put(storeFrontData.f_TESTHOSTNAMEPATH, JR.toString(Me.f_testHostNamePath))
-        dataHashMap.put(storeFrontData.f_IMAGEPATH, JR.toString(Me.f_imagePath))
-        dataHashMap.put(storeFrontData.f_STATICPATH, JR.toString(Me.f_staticPath))
-        dataHashMap.put(storeFrontData.f_CATEGORYPATH, JR.toString(Me.f_categoryPath))
-        dataHashMap.put(storeFrontData.f_INVENTORYCONTROL, Me.f_inventoryControl)
-        Dim contextConfigurationDomDocumentMapping As ContextConfigurationDomDocumentMapping = New ContextConfigurationDomDocumentMapping(Me.getContextConfigurationInterface())
-        dataHashMap.put(storeFrontData.f_CONFIGURATION, contextConfigurationDomDocumentMapping.toDomDocumentString())
-        dataHashMap.put(storeFrontData.f_SUBSTORES, Me.f_subStores)
-        dataHashMap.put(storeFrontData.f_TAGLOCATION, Me.f_tagLocation)
-        dataHashMap.put(storeFrontData.f_PACKAGELOCATION, Me.f_packageLocation)
-        dataHashMap.put(storeFrontData.f_FTP, Me.f_ftp)
-        dataHashMap.put(storeFrontData.f_FTPPATH, JR.toString(Me.f_ftpPath))
-        dataHashMap.put(storeFrontData.f_FTPUSERNAME, Me.f_ftpUserName)
-        dataHashMap.put(storeFrontData.f_FTPPASSWORD, Me.f_ftpPassword)
-        dataHashMap.put(storeFrontData.f_TESTFTP, Me.f_testFtp)
-        dataHashMap.put(storeFrontData.f_TESTFTPPATH, JR.toString(Me.f_testFtpPath))
-        dataHashMap.put(storeFrontData.f_TESTFTPUSERNAME, Me.f_testFtpUserName)
-        dataHashMap.put(storeFrontData.f_TESTFTPPASSWORD, Me.f_testFtpPassword)
-        Dim calendar As Calendar = Calendar.getInstance()
-        Dim time As String = JString.newString(JR.toString(JR.boxLong(calendar.getTimeInMillis())))
+        dataHashMap.put(storeFrontData_.f_NAME, Me.f_name)
+        dataHashMap.put(storeFrontData_.f_HOMEHOSTNAME, Me.f_homeHostName)
+        dataHashMap.put(storeFrontData_.f_HOMEHOSTNAMEPATH, JR.toString(Me.f_homeHostNamePath))
+        dataHashMap.put(storeFrontData_.f_HOSTNAME, Me.f_hostName)
+        dataHashMap.put(storeFrontData_.f_HOSTNAMEPATH, JR.toString(Me.f_hostNamePath))
+        dataHashMap.put(storeFrontData_.f_TESTHOMEHOSTNAME, Me.f_testHomeHostName)
+        dataHashMap.put(storeFrontData_.f_TESTHOMEHOSTNAMEPATH, JR.toString(Me.f_testHomeHostNamePath))
+        dataHashMap.put(storeFrontData_.f_TESTHOSTNAME, Me.f_testHostName)
+        dataHashMap.put(storeFrontData_.f_TESTHOSTNAMEPATH, JR.toString(Me.f_testHostNamePath))
+        dataHashMap.put(storeFrontData_.f_IMAGEPATH, JR.toString(Me.f_imagePath))
+        dataHashMap.put(storeFrontData_.f_STATICPATH, JR.toString(Me.f_staticPath))
+        dataHashMap.put(storeFrontData_.f_CATEGORYPATH, JR.toString(Me.f_categoryPath))
+        dataHashMap.put(storeFrontData_.f_INVENTORYCONTROL, Me.f_inventoryControl)
+        Dim contextConfigurationDomDocumentMapping_ As ContextConfigurationDomDocumentMapping = New ContextConfigurationDomDocumentMapping(Me.getContextConfigurationInterface())
+        dataHashMap.put(storeFrontData_.f_CONFIGURATION, contextConfigurationDomDocumentMapping_.toDomDocumentString())
+        dataHashMap.put(storeFrontData_.f_SUBSTORES, Me.f_subStores)
+        dataHashMap.put(storeFrontData_.f_TAGLOCATION, Me.f_tagLocation)
+        dataHashMap.put(storeFrontData_.f_PACKAGELOCATION, Me.f_packageLocation)
+        dataHashMap.put(storeFrontData_.f_FTP, Me.f_ftp)
+        dataHashMap.put(storeFrontData_.f_FTPPATH, JR.toString(Me.f_ftpPath))
+        dataHashMap.put(storeFrontData_.f_FTPUSERNAME, Me.f_ftpUserName)
+        dataHashMap.put(storeFrontData_.f_FTPPASSWORD, Me.f_ftpPassword)
+        dataHashMap.put(storeFrontData_.f_TESTFTP, Me.f_testFtp)
+        dataHashMap.put(storeFrontData_.f_TESTFTPPATH, JR.toString(Me.f_testFtpPath))
+        dataHashMap.put(storeFrontData_.f_TESTFTPUSERNAME, Me.f_testFtpUserName)
+        dataHashMap.put(storeFrontData_.f_TESTFTPPASSWORD, Me.f_testFtpPassword)
+        Dim calendar_ As Calendar = Calendar.getInstance()
+        Dim time As String = JString.newString(JR.toString(JR.boxLong(calendar_.getTimeInMillis())))
         dataHashMap.put(EntryData.getInstance().f_LASTMODIFIED, time)
         Return dataHashMap
         End Function
@@ -954,8 +954,8 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Sub setContextConfigurationInterface(ByVal contextConfigurationInterface As ContextConfigurationInterface)
-        Me.f_contextConfigurationInterface = contextConfigurationInterface
+        Public Overridable Overloads Sub setContextConfigurationInterface(ByVal contextConfigurationInterface_ As ContextConfigurationInterface)
+        Me.f_contextConfigurationInterface = contextConfigurationInterface_
         End Sub
 
         Private Function jimpl_StoreFrontInterface_isNameValid_1() As Object Implements StoreFrontInterface.isNameValid

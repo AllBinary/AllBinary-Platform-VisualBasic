@@ -38,11 +38,11 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Function getInstanceXYZ(ByVal pickedUpLayerInterfaceFactoryInterface As PickedUpLayerInterfaceFactoryInterface, ByVal x As Integer, ByVal y As Integer, ByVal z As Integer) As PickedUpLayerInterface
-        Dim pickupLayer As PickupLayer = CType(Me.getNextInstance(), PickupLayer)
-        pickupLayer.initXYZ(x, y, z)
-        pickupLayer.init(pickedUpLayerInterfaceFactoryInterface, pickedUpLayerInterfaceFactoryInterface.getAnimationInterface())
-        Return pickupLayer
+        Public Overridable Overloads Function getInstanceXYZ(ByVal pickedUpLayerInterfaceFactoryInterface_ As PickedUpLayerInterfaceFactoryInterface, ByVal x As Integer, ByVal y As Integer, ByVal z As Integer) As PickedUpLayerInterface
+        Dim pickupLayer_ As PickupLayer = CType(Me.getNextInstance(), PickupLayer)
+        pickupLayer_.initXYZ(x, y, z)
+        pickupLayer_.init(pickedUpLayerInterfaceFactoryInterface_, pickedUpLayerInterfaceFactoryInterface_.getAnimationInterface())
+        Return pickupLayer_
         End Function
     End Class
 

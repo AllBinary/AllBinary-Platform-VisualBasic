@@ -24,7 +24,7 @@ Namespace AllBinary
         Inherits Runnable
         Overloads Function isRunning() As Boolean
         Overloads Sub setRunning(ByVal isRunning As Boolean)
-        Overloads Sub setThread(ByVal thread As Thread)
+        Overloads Sub setThread(ByVal thread_ As Thread)
     End Interface
 
 End Namespace

@@ -38,8 +38,8 @@ Namespace AllBinary
     
 
         Public Overridable Overloads Sub setTiledLayer(ByVal tiledLayer As AllBinaryTiledLayer)
-        Dim viewPosition As TileLayerPositionIntoViewPosition = CType(Me.getViewPosition(), TileLayerPositionIntoViewPosition)
-        viewPosition.setTiledLayer(tiledLayer)
+        Dim viewPosition_ As TileLayerPositionIntoViewPosition = CType(Me.getViewPosition(), TileLayerPositionIntoViewPosition)
+        viewPosition_.setTiledLayer(tiledLayer)
         Me.f_viewPositionEventHandler.addListener(CType(Me, AllBinaryLayer))
         End Sub
     

@@ -44,7 +44,7 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Function getRelativeRelationshipList(ByVal resource As String, ByVal layer As AllBinaryLayer) As BasicArrayList
+        Public Overridable Overloads Function getRelativeRelationshipList(ByVal resource As String, ByVal layer_ As AllBinaryLayer) As BasicArrayList
         Dim featureReleaseList As BasicArrayList = Me.getList()
         Dim size As Integer = Me.getList().size()
         If True Then
@@ -54,7 +54,7 @@ Namespace AllBinary
             If featureInterface.isFeature() Then
                 Dim list As BasicArrayList = featureInterface.getResourceRelativeRelationshipList(resource)
                 If Not JR.same(list, Me.f_basicArrayListUtil.getImmutableInstance()) Then
-                    Return Me.duplicate(list, layer)
+                    Return Me.duplicate(list, layer_)
                 End If
             End If
         jcontinue1:
@@ -66,15 +66,15 @@ Namespace AllBinary
         End Function
     
 
-        Public Overloads Function duplicate(ByVal list As BasicArrayList, ByVal layer As AllBinaryLayer) As BasicArrayList
-        Dim pointFactory As PointFactory = PointFactory.getInstance()
+        Public Overloads Function duplicate(ByVal list As BasicArrayList, ByVal layer_ As AllBinaryLayer) As BasicArrayList
+        Dim pointFactory_ As PointFactory = PointFactory.getInstance()
         Dim newList As BasicArrayList = New BasicArrayListD()
         Dim size As Integer = list.size()
         If True Then
         Dim index As Integer = 0
         Do While index < size
-            Dim relativeRelationship As RelativeRelationship = CType(list.f_objectArray(index), RelativeRelationship)
-            newList.add(New RelativeLayerRelationship(layer, pointFactory.createXY(relativeRelationship.getX(), relativeRelationship.getY()), BasicArrayListUtil.getInstance().getImmutableInstance()))
+            Dim relativeRelationship_ As RelativeRelationship = CType(list.f_objectArray(index), RelativeRelationship)
+            newList.add(New RelativeLayerRelationship(layer_, pointFactory_.createXY(relativeRelationship_.getX(), relativeRelationship_.getY()), BasicArrayListUtil.getInstance().getImmutableInstance()))
         jcontinue2:
             index += 1
         Loop

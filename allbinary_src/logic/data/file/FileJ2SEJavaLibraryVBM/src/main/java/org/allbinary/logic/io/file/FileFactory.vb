@@ -41,14 +41,14 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Function getInstance(ByVal file As AbFile, ByVal childFilePath As String) As AbFile
-        Return AbFile.createAbFileWithChild(file, childFilePath)
+        Public Overridable Overloads Function getInstance(ByVal file_ As AbFile, ByVal childFilePath As String) As AbFile
+        Return AbFile.createAbFileWithChild(file_, childFilePath)
         End Function
     
 
         Public Overridable Overloads Function isFile(ByVal path As String) As Boolean
-        Dim file As AbFile = AbFile.createAbFile(path)
-        If file.exists() Then
+        Dim file_ As AbFile = AbFile.createAbFile(path)
+        If file_.exists() Then
             Return True
         Else
             Return False

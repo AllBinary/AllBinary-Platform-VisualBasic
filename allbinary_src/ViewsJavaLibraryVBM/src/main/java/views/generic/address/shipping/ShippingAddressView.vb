@@ -32,8 +32,8 @@ Namespace AllBinary
         End Sub
     
 
-        Public Sub New(ByVal transformInfoInterface As TransformInfoInterface)
-            MyBase.New(transformInfoInterface)
+        Public Sub New(ByVal transformInfoInterface_ As TransformInfoInterface)
+            MyBase.New(transformInfoInterface_)
             Me.jfields_ShippingAddressView()
         
         Dim httpTransformInfoInterface As TransformInfoHttpInterface = CType(Me.getTransformInfoInterface(), TransformInfoHttpInterface)
@@ -46,10 +46,10 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Function toXmlNode(ByVal document As Document) As Node
+        Public Overridable Overloads Function toXmlNode(ByVal document_ As Document) As Node
         Try
-            Dim formNode As Node = document.createElement(StreetAddressData.f_FORM)
-            formNode.appendChild(Me.f_streetAddress.toXmlNode(document))
+            Dim formNode As Node = document_.createElement(StreetAddressData.f_FORM)
+            formNode.appendChild(Me.f_streetAddress.toXmlNode(document_))
             Return formNode
         Catch jex1 As System.Exception
             Dim jt1 As Object = JR.throwable(jex1)

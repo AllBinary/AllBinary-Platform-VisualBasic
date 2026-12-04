@@ -53,11 +53,11 @@ Namespace AllBinary
         If Not (Me.f_currentPriorityRunnable.isDone()) Then
             Me.f_currentPriorityRunnable.run()
         Else
-            Dim runnable As Runnable = Me.getTask()
-            If JR.same(runnable, Me.f_NULL_RUNNABLE) Then
+            Dim runnable_ As Runnable = Me.getTask()
+            If JR.same(runnable_, Me.f_NULL_RUNNABLE) Then
                 Return
             End If
-            Me.f_currentPriorityRunnable = CType(runnable, PriorityRunnable)
+            Me.f_currentPriorityRunnable = CType(runnable_, PriorityRunnable)
             If Not ((JR.same(Me.f_currentPriorityRunnable, Me.f_threadObjectUtil.f_NULL_PRIORITY_RUNNABLE))) Then
                 Me.f_currentPriorityRunnable.reset()
                 Me.f_currentPriorityRunnable.run()
@@ -67,9 +67,9 @@ Namespace AllBinary
     
 
         Public Overridable Overloads Sub runATask()
-        Dim runnable As Runnable = Me.getTask()
-        If runnable IsNot Nothing Then
-            runnable.run()
+        Dim runnable_ As Runnable = Me.getTask()
+        If runnable_ IsNot Nothing Then
+            runnable_.run()
         End If
         End Sub
     
@@ -88,18 +88,18 @@ Namespace AllBinary
         End If
         If task IsNot Nothing Then
             Dim size As Integer = Me.f_taskQueue.size()
-            Dim runnable As PriorityRunnable = Nothing
+            Dim runnable_ As PriorityRunnable = Nothing
             Dim lowerPriorityRunnable As PriorityRunnable = Me.f_threadObjectUtil.f_NULL_PRIORITY_RUNNABLE
             If True Then
-            Dim index As Integer = 0
-            Do While index < size
-                runnable = CType(Me.f_taskQueue.[get](index), PriorityRunnable)
-                If runnable.getPriority() > task.getPriority() Then
-                    lowerPriorityRunnable = runnable
+            Dim index_f As Integer = 0
+            Do While index_f < size
+                runnable_ = CType(Me.f_taskQueue.[get](index_f), PriorityRunnable)
+                If runnable_.getPriority() > task.getPriority() Then
+                    lowerPriorityRunnable = runnable_
                     GoTo jbreak1
                 End If
             jcontinue1:
-                index += 1
+                index_f += 1
             Loop
             End If
             jbreak1:

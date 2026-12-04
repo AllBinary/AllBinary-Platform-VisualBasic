@@ -27,9 +27,9 @@ Namespace AllBinary
         End Sub
     
 
-        Public Shared Overloads Function isOnScreen(ByVal layer As AllBinaryLayer) As Boolean
+        Public Shared Overloads Function isOnScreen(ByVal layer_ As AllBinaryLayer) As Boolean
         Dim displayInfo As DisplayInfoSingleton = DisplayInfoSingleton.getInstance()
-        Dim viewPosition As ViewPositionBase = layer.getViewPosition()
+        Dim viewPosition As ViewPositionBase = layer_.getViewPosition()
         Return GameLayerUtil.isInside(viewPosition.getX(), viewPosition.getY(), viewPosition.getX2(), viewPosition.getY2(), 0, 0, displayInfo.getLastWidth(), displayInfo.getLastHeight())
         End Function
     

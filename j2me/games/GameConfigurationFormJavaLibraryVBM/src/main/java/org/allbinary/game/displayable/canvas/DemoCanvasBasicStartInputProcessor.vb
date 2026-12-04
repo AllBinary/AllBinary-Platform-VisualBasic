@@ -33,12 +33,12 @@ Namespace AllBinary
         Public Overloads Overrides Function processInputList() As Integer
         Dim list As BasicArrayList = Me.getGameKeyEventList()
         Dim size As Integer = list.size()
-        Dim gameKeyEvent As GameKeyEvent = Nothing
+        Dim gameKeyEvent_ As GameKeyEvent = Nothing
         If True Then
         Dim index As Integer = 0
         Do While index < size
-            gameKeyEvent = CType(list.f_objectArray(index), GameKeyEvent)
-            Me.f_logUtil.putF(JR.toString(New StringMaker().append("Start GameKey: ").append(StringUtil.getInstance().toString(gameKeyEvent))), Me, GameInputStrings.getInstance().f_PROCESS_INPUT)
+            gameKeyEvent_ = CType(list.f_objectArray(index), GameKeyEvent)
+            Me.f_logUtil.putF(JR.toString(New StringMaker().append("Start GameKey: ").append(StringUtil.getInstance().toString(gameKeyEvent_))), Me, GameInputStrings.getInstance().f_PROCESS_INPUT)
         jcontinue1:
             index += 1
         Loop

@@ -42,29 +42,29 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Function getEfficiencyPerLevel(ByVal buildingLayer As BuildingLayer) As Integer
-        Return (10000 \ buildingLayer.getMaxLevel()) + (10000 Mod buildingLayer.getMaxLevel())
+        Public Overridable Overloads Function getEfficiencyPerLevel(ByVal buildingLayer_ As BuildingLayer) As Integer
+        Return (10000 \ buildingLayer_.getMaxLevel()) + (10000 Mod buildingLayer_.getMaxLevel())
         End Function
     
 
-        Public Overridable Overloads Function getDamageFloaters(ByVal buildingLayer As BuildingLayer) As DamageFloaters
-        Dim damageFloaters As DamageFloaters = DamageFloaters.getInstance()
+        Public Overridable Overloads Function getDamageFloaters(ByVal buildingLayer_ As BuildingLayer) As DamageFloaters
+        Dim damageFloaters_ As DamageFloaters = DamageFloaters.getInstance()
         If Features.getInstance().isFeature(GameFeatureFactory.getInstance().f_DAMAGE_FLOATERS) Then
-            damageFloaters = New PtsDamageFloaters(buildingLayer)
-            Me.f_damageFloatersPaintableInterface = damageFloaters
+            damageFloaters_ = New PtsDamageFloaters(buildingLayer_)
+            Me.f_damageFloatersPaintableInterface = damageFloaters_
         Else
-            damageFloaters = New DamageFloaters()
+            damageFloaters_ = New DamageFloaters()
         End If
-        Return damageFloaters
+        Return damageFloaters_
         End Function
     
 
-        Public Overridable Overloads Function getHealthBar(ByVal buildingLayer As BuildingLayer) As Paintable
-        Dim healthBar As Paintable = NullPaintable.getInstance()
+        Public Overridable Overloads Function getHealthBar(ByVal buildingLayer_ As BuildingLayer) As Paintable
+        Dim healthBar_ As Paintable = NullPaintable.getInstance()
         If Features.getInstance().isFeature(GameFeatureFactory.getInstance().f_HEALTH_BARS) Then
-            healthBar = New HealthBar(buildingLayer, buildingLayer.getHealthInterface(), New HealthBarTwodAnimation(CType(buildingLayer, AllBinaryLayer), BasicHudFactory.getInstance().f_BOTTOMLEFT), -1)
+            healthBar_ = New HealthBar(buildingLayer_, buildingLayer_.getHealthInterface(), New HealthBarTwodAnimation(CType(buildingLayer_, AllBinaryLayer), BasicHudFactory.getInstance().f_BOTTOMLEFT), -1)
         End If
-        Return healthBar
+        Return healthBar_
         End Function
     
 
@@ -73,8 +73,8 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Function getTrackingEvent(ByVal buildingLayer As BuildingLayer) As TrackingEvent
-        Return New TrackingEvent(buildingLayer)
+        Public Overridable Overloads Function getTrackingEvent(ByVal buildingLayer_ As BuildingLayer) As TrackingEvent
+        Return New TrackingEvent(buildingLayer_)
         End Function
     End Class
 

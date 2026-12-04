@@ -38,25 +38,25 @@ Namespace AllBinary
         End Sub
     
 
-        Public Sub New(ByVal transformInfoInterface As TransformInfoInterface, ByVal cssStyleValidation As CssStyleValidation, ByVal categoryThemePath As String)
+        Public Sub New(ByVal transformInfoInterface_ As TransformInfoInterface, ByVal cssStyleValidation_ As CssStyleValidation, ByVal categoryThemePath As String)
             Me.jfields_ThemeValidation()
-        Me.f_transformInfoInterface = transformInfoInterface
+        Me.f_transformInfoInterface = transformInfoInterface_
         Dim pathData As AbPathData = AbPathData.getInstance()
-        Dim pathUtil As PathUtil = PathUtil.getInstance()
-        Me.f_categoryAbPath = pathUtil.removeNameFromPath(categoryThemePath)
+        Dim pathUtil_ As PathUtil = PathUtil.getInstance()
+        Me.f_categoryAbPath = pathUtil_.removeNameFromPath(categoryThemePath)
         Me.f_themeName = pathData.getNameFromPath(categoryThemePath)
-        Me.f_styleValidationInterface = cssStyleValidation
+        Me.f_styleValidationInterface = cssStyleValidation_
         Me.init()
         End Sub
     
 
-        Public Sub New(ByVal transformInfoInterface As TransformInfoInterface, ByVal hashMap As HashMap)
+        Public Sub New(ByVal transformInfoInterface_ As TransformInfoInterface, ByVal hashMap As HashMap)
             Me.jfields_ThemeValidation()
-        Me.f_transformInfoInterface = transformInfoInterface
+        Me.f_transformInfoInterface = transformInfoInterface_
         Dim categoryThemeAbPath As AbPath = New AbPath(CType(hashMap.[get](ThemeData.getInstance().f_PATH), String), StringUtil.getInstance().f_EMPTY_STRING)
         Dim pathData As AbPathData = AbPathData.getInstance()
-        Dim pathUtil As PathUtil = PathUtil.getInstance()
-        Me.f_categoryAbPath = pathUtil.removeNameFromPath(JR.toString(categoryThemeAbPath))
+        Dim pathUtil_ As PathUtil = PathUtil.getInstance()
+        Me.f_categoryAbPath = pathUtil_.removeNameFromPath(JR.toString(categoryThemeAbPath))
         Me.f_themeName = pathData.getNameFromPath(JR.toString(categoryThemeAbPath))
         If LogConfigTypes.f_LOGGING.contains(LogConfigTypeFactory.getInstance().f_VIEW) Then
             Dim stringBuffer As StringMaker = New StringMaker()
@@ -72,32 +72,32 @@ Namespace AllBinary
         End Sub
     
 
-        Public Sub New(ByVal storeThemeCategoryInterface As StoreThemeCategoryInterface, ByVal node As Node)
+        Public Sub New(ByVal storeThemeCategoryInterface_ As StoreThemeCategoryInterface, ByVal node_ As Node)
             Me.jfields_ThemeValidation()
-        Me.f_transformInfoInterface = storeThemeCategoryInterface.getTransformInfoInterface()
-        Me.f_categoryAbPath = storeThemeCategoryInterface.getPath()
-        Dim themeNameNode As Node = DomSearchHelper.getNode(ThemeData.getInstance().f_NAME, node.getChildNodes())
+        Me.f_transformInfoInterface = storeThemeCategoryInterface_.getTransformInfoInterface()
+        Me.f_categoryAbPath = storeThemeCategoryInterface_.getPath()
+        Dim themeNameNode As Node = DomSearchHelper.getNode(ThemeData.getInstance().f_NAME, node_.getChildNodes())
         Dim valueNode As Node = DomSearchHelper.getNode(DomData.f_VALUE, themeNameNode.getChildNodes())
         Me.f_themeName = DomNodeHelper.getTextNodeValue(valueNode)
-        Dim previewImageNameNode As Node = DomSearchHelper.getNode(ThemeData.getInstance().f_PREVIEW_IMAGE_NAME, node.getChildNodes())
+        Dim previewImageNameNode As Node = DomSearchHelper.getNode(ThemeData.getInstance().f_PREVIEW_IMAGE_NAME, node_.getChildNodes())
         Dim previewImageNameValueNode As Node = DomSearchHelper.getNode(DomData.f_VALUE, previewImageNameNode.getChildNodes())
         Me.f_themePreviewImageName = DomNodeHelper.getTextNodeValue(previewImageNameValueNode)
-        Me.f_webAppAbPath = storeThemeCategoryInterface.getWebAppPath()
-        Me.init(storeThemeCategoryInterface)
+        Me.f_webAppAbPath = storeThemeCategoryInterface_.getWebAppPath()
+        Me.init(storeThemeCategoryInterface_)
         End Sub
     
 
         Public Overloads Sub init()
-        Dim categoryFactoryInterface As CategoryFactoryInterface = New StoreThemeCategoryFactory(Me.getTransformInfoInterface())
-        Dim categoryLoaderInterface As CategoryLoaderInterface = CategoryLoaderFactory.getInstance(categoryFactoryInterface)
-        Dim rootStoreThemeCategoryInterface As StoreThemeCategoryInterface = CType(categoryFactoryInterface.getRootInstance(), StoreThemeCategoryInterface)
+        Dim categoryFactoryInterface_ As CategoryFactoryInterface = New StoreThemeCategoryFactory(Me.getTransformInfoInterface())
+        Dim categoryLoaderInterface_ As CategoryLoaderInterface = CategoryLoaderFactory.getInstance(categoryFactoryInterface_)
+        Dim rootStoreThemeCategoryInterface As StoreThemeCategoryInterface = CType(categoryFactoryInterface_.getRootInstance(), StoreThemeCategoryInterface)
         Me.init(rootStoreThemeCategoryInterface)
         End Sub
     
 
-        Public Overloads Sub init(ByVal storeThemeCategoryInterface As StoreThemeCategoryInterface)
-        Me.f_fileAbPath = New AbPath(JR.str(JR.toString(storeThemeCategoryInterface.getRootFilePath())) & JR.str(JR.toString(Me.f_categoryAbPath)), StringUtil.getInstance().f_EMPTY_STRING)
-        Me.f_webAppAbPath = storeThemeCategoryInterface.getWebAppPath()
+        Public Overloads Sub init(ByVal storeThemeCategoryInterface_ As StoreThemeCategoryInterface)
+        Me.f_fileAbPath = New AbPath(JR.str(JR.toString(storeThemeCategoryInterface_.getRootFilePath())) & JR.str(JR.toString(Me.f_categoryAbPath)), StringUtil.getInstance().f_EMPTY_STRING)
+        Me.f_webAppAbPath = storeThemeCategoryInterface_.getWebAppPath()
         End Sub
     
 
@@ -129,9 +129,9 @@ Namespace AllBinary
         Public Overridable Overloads Function getCssStyleValidation() As CssStyleValidation
         If Me.f_styleValidationInterface Is Nothing Then
             Dim cssStyleFileAbPath As AbPath = New AbPath(JR.toString(Me.f_fileAbPath), JR.str(Me.f_themeName) & JR.str(AbPathData.getInstance().f_EXTENSION_SEP) & JR.str(CategoryData.getInstance().f_UNCRYPTED_EXTENSION))
-            Dim cryptFileReader As CryptFileReader = New CryptFileReader(CategoryData.getInstance().f_UNCRYPTED_EXTENSION, CategoryData.getInstance().f_ENCRYPTED_EXTENSION)
-            Dim document As Document = DomDocumentHelper.create(cryptFileReader.[get](cssStyleFileAbPath))
-            Me.f_styleValidationInterface = New CssStyleValidation(document)
+            Dim cryptFileReader_ As CryptFileReader = New CryptFileReader(CategoryData.getInstance().f_UNCRYPTED_EXTENSION, CategoryData.getInstance().f_ENCRYPTED_EXTENSION)
+            Dim document_ As Document = DomDocumentHelper.create(cryptFileReader_.[get](cssStyleFileAbPath))
+            Me.f_styleValidationInterface = New CssStyleValidation(document_)
         End If
         Return CType(Me.f_styleValidationInterface, CssStyleValidation)
         End Function
@@ -196,7 +196,7 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Function toValidationInfoNode(ByVal document As Document) As Node
+        Public Overridable Overloads Function toValidationInfoNode(ByVal document_ As Document) As Node
         Return Nothing
         End Function
     
@@ -207,31 +207,31 @@ Namespace AllBinary
     
 
         Public Overridable Overloads Function toVector() As BasicArrayList
-        Dim vector As BasicArrayList = New BasicArrayListD()
-        vector.add(Me.getName())
-        vector.add(Me.getPath())
-        vector.add(Me.getPreviewImageName())
-        vector.add(Me.getPreviewImagePath())
-        Return vector
+        Dim vector_ As BasicArrayList = New BasicArrayListD()
+        vector_.add(Me.getName())
+        vector_.add(Me.getPath())
+        vector_.add(Me.getPreviewImageName())
+        vector_.add(Me.getPreviewImagePath())
+        Return vector_
         End Function
     
 
         Public Overridable Overloads Function toHashMap() As HashMap
-        Dim themeData As ThemeData = ThemeData.getInstance()
+        Dim themeData_ As ThemeData = ThemeData.getInstance()
         Dim hashMap As HashMap = StdUtil.getInstance().createHashMap()
-        hashMap.put(themeData.f_NAME, Me.getName())
-        hashMap.put(themeData.f_PATH, Me.getPath())
-        hashMap.put(themeData.f_PREVIEW_IMAGE_NAME, Me.getPreviewImageName())
-        hashMap.put(themeData.f_PREVIEW_IMAGE_PATH, Me.getPreviewImagePath())
+        hashMap.put(themeData_.f_NAME, Me.getName())
+        hashMap.put(themeData_.f_PATH, Me.getPath())
+        hashMap.put(themeData_.f_PREVIEW_IMAGE_NAME, Me.getPreviewImageName())
+        hashMap.put(themeData_.f_PREVIEW_IMAGE_PATH, Me.getPreviewImagePath())
         Return hashMap
         End Function
     
 
-        Public Overridable Overloads Function toXmlNode(ByVal document As Document) As Node
-        Dim node As Node = ModDomHelper.createNameValueNodes(document, ThemeData.getInstance().f_NAME, Me.toHashMap())
-        Dim domNodeInterface As DomNodeInterface = CType(Me.getCssStyleValidation(), DomNodeInterface)
-        node.appendChild(domNodeInterface.toXmlNode(document))
-        Return node
+        Public Overridable Overloads Function toXmlNode(ByVal document_ As Document) As Node
+        Dim node_ As Node = ModDomHelper.createNameValueNodes(document_, ThemeData.getInstance().f_NAME, Me.toHashMap())
+        Dim domNodeInterface_ As DomNodeInterface = CType(Me.getCssStyleValidation(), DomNodeInterface)
+        node_.appendChild(domNodeInterface_.toXmlNode(document_))
+        Return node_
         End Function
 
         Private Function jimpl_ThemeInterface_getName_1() As String Implements ThemeInterface.getName

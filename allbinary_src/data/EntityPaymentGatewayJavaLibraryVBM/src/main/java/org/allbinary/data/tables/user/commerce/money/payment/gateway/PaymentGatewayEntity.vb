@@ -43,19 +43,19 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Sub add(ByVal paymentGatewayInterface As PaymentGatewayInterface)
+        Public Overridable Overloads Sub add(ByVal paymentGatewayInterface_ As PaymentGatewayInterface)
         Try
             If LogConfigTypes.f_LOGGING.contains(LogConfigTypeFactory.getInstance().f_SQLLOGGING) Then
                 Me.f_logUtil.putF(Me.f_commonStrings.f_START, Me, "add")
             End If
-            Dim vector As BasicArrayList = New BasicArrayListD()
-            vector.add(New PaymentGatewayIdGenerator().getNext())
-            vector.addAllList(New PaymentGatewayEncryptedMapping(paymentGatewayInterface).toVector())
-            Dim calendar As Calendar = Calendar.getInstance()
-            Dim time As String = JString.newString(JR.toString(JR.boxLong(calendar.getTimeInMillis())))
-            vector.add(time)
-            vector.add(time)
-            MyBase.insert(vector)
+            Dim vector_ As BasicArrayList = New BasicArrayListD()
+            vector_.add(New PaymentGatewayIdGenerator().getNext())
+            vector_.addAllList(New PaymentGatewayEncryptedMapping(paymentGatewayInterface_).toVector())
+            Dim calendar_ As Calendar = Calendar.getInstance()
+            Dim time As String = JString.newString(JR.toString(JR.boxLong(calendar_.getTimeInMillis())))
+            vector_.add(time)
+            vector_.add(time)
+            MyBase.insert(vector_)
             If LogConfigTypes.f_LOGGING.contains(LogConfigTypeFactory.getInstance().f_SQLLOGGING) Then
                 Me.f_logUtil.putF(Me.f_commonStrings.f_END, Me, "add")
             End If
@@ -73,18 +73,18 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Sub update(ByVal paymentGatewayInterface As PaymentGatewayInterface)
+        Public Overridable Overloads Sub update(ByVal paymentGatewayInterface_ As PaymentGatewayInterface)
         Try
-            Dim calendar As Calendar = Calendar.getInstance()
-            Dim time As String = JString.newString(JR.toString(JR.boxLong(calendar.getTimeInMillis())))
-            paymentGatewayInterface.setLastModified(time)
+            Dim calendar_ As Calendar = Calendar.getInstance()
+            Dim time As String = JString.newString(JR.toString(JR.boxLong(calendar_.getTimeInMillis())))
+            paymentGatewayInterface_.setLastModified(time)
             Dim whereKeyValuePairs As HashMap = StdUtil.getInstance().createHashMap()
-            whereKeyValuePairs.put(JR.toString(StoreFrontData.getInstance().f_NAME), paymentGatewayInterface.getStoreName())
-            whereKeyValuePairs.put(JR.toString(PaymentGatewayData.f_NAME), paymentGatewayInterface.getName())
+            whereKeyValuePairs.put(JR.toString(StoreFrontData.getInstance().f_NAME), paymentGatewayInterface_.getStoreName())
+            whereKeyValuePairs.put(JR.toString(PaymentGatewayData.f_NAME), paymentGatewayInterface_.getName())
             If whereKeyValuePairs.[get](EntryData.getInstance().f_TIMECREATED) IsNot Nothing Then
                 Throw JR.toThrow(New JException("Don't update TimeCreated for update"))
             End If
-            Dim updateHashMap As HashMap = New PaymentGatewayEncryptedMapping(paymentGatewayInterface).toHashMap()
+            Dim updateHashMap As HashMap = New PaymentGatewayEncryptedMapping(paymentGatewayInterface_).toHashMap()
             MyBase.updateWhere(whereKeyValuePairs, updateHashMap)
             If LogConfigTypes.f_LOGGING.contains(LogConfigTypeFactory.getInstance().f_SQLLOGGING) Then
                 Me.f_logUtil.putF(Me.f_commonStrings.f_SUCCESS, Me, "update")
@@ -122,23 +122,23 @@ Namespace AllBinary
                 Dim special7 As String = CType(paymentGatewayHashMap.[get](JR.toString(PaymentGatewayData.f_SPECIAL7)), String)
                 Dim special8 As String = CType(paymentGatewayHashMap.[get](JR.toString(PaymentGatewayData.f_SPECIAL8)), String)
                 Dim special9 As String = CType(paymentGatewayHashMap.[get](JR.toString(PaymentGatewayData.f_SPECIAL9)), String)
-                Dim superCrypt As SuperCrypt = New SuperCrypt(PaymentGatewayData.f_CRYPTNUM)
-                paymentGatewayHashMap.put(JString.toString(UserData.f_USERNAME), superCrypt.decrypt(userName))
-                paymentGatewayHashMap.put(JString.toString(UserData.f_PASSWORD), superCrypt.decrypt(password))
-                paymentGatewayHashMap.put(JR.toString(PaymentGatewayData.f_SPECIAL1), superCrypt.decrypt(special1))
-                paymentGatewayHashMap.put(JR.toString(PaymentGatewayData.f_SPECIAL2), superCrypt.decrypt(special2))
-                paymentGatewayHashMap.put(JR.toString(PaymentGatewayData.f_SPECIAL3), superCrypt.decrypt(special3))
-                paymentGatewayHashMap.put(JR.toString(PaymentGatewayData.f_SPECIAL4), superCrypt.decrypt(special4))
-                paymentGatewayHashMap.put(JR.toString(PaymentGatewayData.f_SPECIAL5), superCrypt.decrypt(special5))
-                paymentGatewayHashMap.put(JR.toString(PaymentGatewayData.f_SPECIAL6), superCrypt.decrypt(special6))
-                paymentGatewayHashMap.put(JR.toString(PaymentGatewayData.f_SPECIAL7), superCrypt.decrypt(special7))
-                paymentGatewayHashMap.put(JR.toString(PaymentGatewayData.f_SPECIAL8), superCrypt.decrypt(special8))
-                paymentGatewayHashMap.put(JR.toString(PaymentGatewayData.f_SPECIAL9), superCrypt.decrypt(special9))
-                Dim paymentGatewayInterface As PaymentGatewayInterface = New PaymentGatewayInterfaceFactory().getInstance(paymentGatewayHashMap)
+                Dim superCrypt_ As SuperCrypt = New SuperCrypt(PaymentGatewayData.f_CRYPTNUM)
+                paymentGatewayHashMap.put(JString.toString(UserData.f_USERNAME), superCrypt_.decrypt(userName))
+                paymentGatewayHashMap.put(JString.toString(UserData.f_PASSWORD), superCrypt_.decrypt(password))
+                paymentGatewayHashMap.put(JR.toString(PaymentGatewayData.f_SPECIAL1), superCrypt_.decrypt(special1))
+                paymentGatewayHashMap.put(JR.toString(PaymentGatewayData.f_SPECIAL2), superCrypt_.decrypt(special2))
+                paymentGatewayHashMap.put(JR.toString(PaymentGatewayData.f_SPECIAL3), superCrypt_.decrypt(special3))
+                paymentGatewayHashMap.put(JR.toString(PaymentGatewayData.f_SPECIAL4), superCrypt_.decrypt(special4))
+                paymentGatewayHashMap.put(JR.toString(PaymentGatewayData.f_SPECIAL5), superCrypt_.decrypt(special5))
+                paymentGatewayHashMap.put(JR.toString(PaymentGatewayData.f_SPECIAL6), superCrypt_.decrypt(special6))
+                paymentGatewayHashMap.put(JR.toString(PaymentGatewayData.f_SPECIAL7), superCrypt_.decrypt(special7))
+                paymentGatewayHashMap.put(JR.toString(PaymentGatewayData.f_SPECIAL8), superCrypt_.decrypt(special8))
+                paymentGatewayHashMap.put(JR.toString(PaymentGatewayData.f_SPECIAL9), superCrypt_.decrypt(special9))
+                Dim paymentGatewayInterface_ As PaymentGatewayInterface = New PaymentGatewayInterfaceFactory().getInstance(paymentGatewayHashMap)
                 If LogConfigTypes.f_LOGGING.contains(LogConfigTypeFactory.getInstance().f_SQLLOGGING) Then
                     Me.f_logUtil.putF(Me.f_commonStrings.f_SUCCESS, Me, "getPaymentGatewayInterface()")
                 End If
-                Return paymentGatewayInterface
+                Return paymentGatewayInterface_
             Else
                 Return New PaymentGatewayInterfaceFactory().getInstance(paymentType)
             End If

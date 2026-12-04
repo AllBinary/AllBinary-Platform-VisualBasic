@@ -26,8 +26,8 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Function getInstance(ByVal raceTrackInfo As RaceTrackInfo, ByVal raceTrackData As RaceTrackData, ByVal tiledLayerFactoryInterface As AllBinaryTiledLayerFactoryInterface, ByVal geographicMapCellPositionFactoryInterface As GeographicMapCellPositionFactoryInterface, ByVal geographicMapCellTypeFactory As GeographicMapCellTypeFactory) As BasicGeographicMap
-        Return New BasicGeographicMap(SmallIntegerSingletonFactory.getInstance().getAt((raceTrackInfo.getId().intValue() + 100) + 1), raceTrackInfo.getName(), raceTrackData.getCellTypeIdToGeographicMapCellTypeArray(), tiledLayerFactoryInterface.getMiniInstance(raceTrackData), BasicColorFactory.getInstance().f_CLEAR_COLOR, BasicColorFactory.getInstance().f_CLEAR_COLOR, geographicMapCellPositionFactoryInterface, New GeographicMapCellPositionBaseFactory(), geographicMapCellTypeFactory)
+        Public Overridable Overloads Function getInstance(ByVal raceTrackInfo_ As RaceTrackInfo, ByVal raceTrackData_ As RaceTrackData, ByVal tiledLayerFactoryInterface As AllBinaryTiledLayerFactoryInterface, ByVal geographicMapCellPositionFactoryInterface_ As GeographicMapCellPositionFactoryInterface, ByVal geographicMapCellTypeFactory_ As GeographicMapCellTypeFactory) As BasicGeographicMap
+        Return New BasicGeographicMap(SmallIntegerSingletonFactory.getInstance().getAt((raceTrackInfo_.getId().intValue() + 100) + 1), raceTrackInfo_.getName(), raceTrackData_.getCellTypeIdToGeographicMapCellTypeArray(), tiledLayerFactoryInterface.getMiniInstance(raceTrackData_), BasicColorFactory.getInstance().f_CLEAR_COLOR, BasicColorFactory.getInstance().f_CLEAR_COLOR, geographicMapCellPositionFactoryInterface_, New GeographicMapCellPositionBaseFactory(), geographicMapCellTypeFactory_)
         End Function
     End Class
 

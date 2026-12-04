@@ -49,48 +49,48 @@ Namespace AllBinary
     
 
         Public Overridable Overloads Function getResourceAsStream(ByVal resource As String) As InputStream
-        Dim inputStream As InputStream = JR.getResourceAsStream(resource)
-        If inputStream Is Nothing Then
-            inputStream = Me.getResourceAsStreamAtStart(resource, 2)
-            If inputStream Is Nothing Then
-                inputStream = Me.getResourceAsStreamAtStart(resource, 1)
-                If inputStream Is Nothing Then
-                    Dim stringMaker As StringMaker = New StringMaker()
+        Dim inputStream_ As InputStream = JR.getResourceAsStream(resource)
+        If inputStream_ Is Nothing Then
+            inputStream_ = Me.getResourceAsStreamAtStart(resource, 2)
+            If inputStream_ Is Nothing Then
+                inputStream_ = Me.getResourceAsStreamAtStart(resource, 1)
+                If inputStream_ Is Nothing Then
+                    Dim stringMaker_ As StringMaker = New StringMaker()
                     Dim index As Integer = JString.lastIndexOf(resource, AscW("/"c))
                     Dim resourcePath As String = JString.substring(resource, index + 1)
-                    inputStream = JR.getResourceAsStream(resourcePath)
-                    If inputStream Is Nothing Then
+                    inputStream_ = JR.getResourceAsStream(resourcePath)
+                    If inputStream_ Is Nothing Then
                         resourcePath = JString.substring(resource, index)
-                        inputStream = JR.getResourceAsStream(resourcePath)
-                        If inputStream Is Nothing Then
+                        inputStream_ = JR.getResourceAsStream(resourcePath)
+                        If inputStream_ Is Nothing Then
                             Dim RES As String = "res"
-                            resourcePath = JR.toString(stringMaker.append(RES).append(JString.substring(resource, index)))
-                            inputStream = JR.getResourceAsStream(resourcePath)
-                            If inputStream Is Nothing Then
-                                stringMaker.delete(0, stringMaker.length())
-                                resourcePath = JR.toString(stringMaker.append("/").append(RES).append(JString.substring(resource, index)))
-                                inputStream = JR.getResourceAsStream(resourcePath)
+                            resourcePath = JR.toString(stringMaker_.append(RES).append(JString.substring(resource, index)))
+                            inputStream_ = JR.getResourceAsStream(resourcePath)
+                            If inputStream_ Is Nothing Then
+                                stringMaker_.delete(0, stringMaker_.length())
+                                resourcePath = JR.toString(stringMaker_.append("/").append(RES).append(JString.substring(resource, index)))
+                                inputStream_ = JR.getResourceAsStream(resourcePath)
                                 Dim COLON As String = CommonSeps.getInstance().f_COLON
-                                If inputStream Is Nothing Then
-                                    stringMaker.delete(0, stringMaker.length())
-                                    resourcePath = JR.toString(stringMaker.append(RES).append(COLON).append(JString.substring(resource, index)))
-                                    inputStream = JR.getResourceAsStream(resourcePath)
-                                    If inputStream Is Nothing Then
-                                        stringMaker.delete(0, stringMaker.length())
-                                        resourcePath = JR.toString(stringMaker.append(RES).append(COLON).append(JString.substring(resource, index + 1)))
-                                        inputStream = JR.getResourceAsStream(resourcePath)
-                                        If inputStream Is Nothing Then
+                                If inputStream_ Is Nothing Then
+                                    stringMaker_.delete(0, stringMaker_.length())
+                                    resourcePath = JR.toString(stringMaker_.append(RES).append(COLON).append(JString.substring(resource, index)))
+                                    inputStream_ = JR.getResourceAsStream(resourcePath)
+                                    If inputStream_ Is Nothing Then
+                                        stringMaker_.delete(0, stringMaker_.length())
+                                        resourcePath = JR.toString(stringMaker_.append(RES).append(COLON).append(JString.substring(resource, index + 1)))
+                                        inputStream_ = JR.getResourceAsStream(resourcePath)
+                                        If inputStream_ Is Nothing Then
                                             Dim RESOURCE_STRING As String = "resource"
-                                            stringMaker.delete(0, stringMaker.length())
-                                            resourcePath = JR.toString(stringMaker.append(RESOURCE_STRING).append(COLON).append(JString.substring(resource, index)))
-                                            inputStream = JR.getResourceAsStream(resourcePath)
-                                            If inputStream Is Nothing Then
-                                                stringMaker.delete(0, stringMaker.length())
-                                                resourcePath = JR.toString(stringMaker.append(RESOURCE_STRING).append(COLON).append(JString.substring(resource, index + 1)))
-                                                inputStream = JR.getResourceAsStream(resourcePath)
-                                                If inputStream Is Nothing Then
-                                                    stringMaker.delete(0, stringMaker.length())
-                                                    Throw JR.toThrow(New JException(JR.toString(stringMaker.append("Unable to obtain: ").append(resource))))
+                                            stringMaker_.delete(0, stringMaker_.length())
+                                            resourcePath = JR.toString(stringMaker_.append(RESOURCE_STRING).append(COLON).append(JString.substring(resource, index)))
+                                            inputStream_ = JR.getResourceAsStream(resourcePath)
+                                            If inputStream_ Is Nothing Then
+                                                stringMaker_.delete(0, stringMaker_.length())
+                                                resourcePath = JR.toString(stringMaker_.append(RESOURCE_STRING).append(COLON).append(JString.substring(resource, index + 1)))
+                                                inputStream_ = JR.getResourceAsStream(resourcePath)
+                                                If inputStream_ Is Nothing Then
+                                                    stringMaker_.delete(0, stringMaker_.length())
+                                                    Throw JR.toThrow(New JException(JR.toString(stringMaker_.append("Unable to obtain: ").append(resource))))
                                                 End If
                                             End If
                                         End If
@@ -102,19 +102,19 @@ Namespace AllBinary
                 End If
             End If
         End If
-        Return inputStream
+        Return inputStream_
         End Function
     
 
         Public Overloads Function getResourceAsStreamAtStart(ByVal resource As String, ByVal startIndex As Integer) As InputStream
-        Dim stringMaker As StringMaker = New StringMaker()
+        Dim stringMaker_ As StringMaker = New StringMaker()
         Dim index As Integer = JString.indexOf(resource, CommonSeps.getInstance().f_COLON)
         Dim resourcePath As String = JString.substring(resource, index + startIndex)
-        Dim inputStream As InputStream = JR.getResourceAsStream(resourcePath)
-        If inputStream IsNot Nothing Then
-            Return inputStream
+        Dim inputStream_ As InputStream = JR.getResourceAsStream(resourcePath)
+        If inputStream_ IsNot Nothing Then
+            Return inputStream_
         End If
-        Return inputStream
+        Return inputStream_
         End Function
     
 

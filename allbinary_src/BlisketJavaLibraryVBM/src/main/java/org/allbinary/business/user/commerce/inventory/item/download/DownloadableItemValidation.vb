@@ -30,9 +30,9 @@ Namespace AllBinary
         End Sub
     
 
-        Public Sub New(ByVal downloadableItem As DownloadableItem)
+        Public Sub New(ByVal downloadableItem_ As DownloadableItem)
             Me.jfields_DownloadableItemValidation()
-        Me.f_downloadableItem = downloadableItem
+        Me.f_downloadableItem = downloadableItem_
         End Sub
     
 
@@ -186,7 +186,7 @@ Namespace AllBinary
         End Function
     
 
-        Public Overloads Overrides Function toValidationInfoNode(ByVal document As Document) As Node
+        Public Overloads Overrides Function toValidationInfoNode(ByVal document_ As Document) As Node
         Return Nothing
         End Function
     End Class

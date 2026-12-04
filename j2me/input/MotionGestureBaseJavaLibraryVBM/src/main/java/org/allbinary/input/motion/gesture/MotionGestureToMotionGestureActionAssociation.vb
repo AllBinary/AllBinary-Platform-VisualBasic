@@ -59,7 +59,7 @@ Namespace AllBinary
         If True Then
         Dim i As Integer = size - 1
         Do While i >= 0
-            If aList.f_objectArray(i) <> Me.f_list.f_objectArray(i) Then
+            If Not JR.same(aList.f_objectArray(i), Me.f_list.f_objectArray(i)) Then
                 Return False
             End If
         jcontinue1:

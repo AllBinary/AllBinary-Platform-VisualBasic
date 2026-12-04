@@ -36,9 +36,9 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Sub addListener(ByVal playerGameInput As PlayerGameInput)
-        If Not (Me.f_list.contains(playerGameInput)) Then
-            Me.f_list.add(playerGameInput)
+        Public Overridable Overloads Sub addListener(ByVal playerGameInput_ As PlayerGameInput)
+        If Not (Me.f_list.contains(playerGameInput_)) Then
+            Me.f_list.add(playerGameInput_)
         End If
         End Sub
     
@@ -49,25 +49,25 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overloads Overrides Sub removeListenerSingleThreaded(ByVal eventListenerInterface As EventListenerInterface)
-        Me.f_list.remove(eventListenerInterface)
-        MyBase.removeListenerSingleThreaded(eventListenerInterface)
+        Public Overloads Overrides Sub removeListenerSingleThreaded(ByVal eventListenerInterface_ As EventListenerInterface)
+        Me.f_list.remove(eventListenerInterface_)
+        MyBase.removeListenerSingleThreaded(eventListenerInterface_)
         End Sub
     
 
-        Public Overloads Overrides Sub removeListener(ByVal eventListenerInterface As EventListenerInterface)
-        Me.f_list.remove(eventListenerInterface)
-        MyBase.removeListener(eventListenerInterface)
+        Public Overloads Overrides Sub removeListener(ByVal eventListenerInterface_ As EventListenerInterface)
+        Me.f_list.remove(eventListenerInterface_)
+        MyBase.removeListener(eventListenerInterface_)
         End Sub
     
 
         Public Overridable Overloads Sub fireEventForInteger(ByVal eventObject As Object)
         If True Then
-        Dim index As Integer = Me.f_list.size()
-        Do While (JR.preDec(index)) >= 0
+        Dim index_f As Integer = Me.f_list.size()
+        Do While (JR.preDec(index_f)) >= 0
             Try
-                Dim playerGameInput As PlayerGameInput = CType(Me.f_list.f_objectArray(index), PlayerGameInput)
-                playerGameInput.onUpKeyEvent(eventObject)
+                Dim playerGameInput_ As PlayerGameInput = CType(Me.f_list.f_objectArray(index_f), PlayerGameInput)
+                playerGameInput_.onUpKeyEvent(eventObject)
             Catch jex1 As System.Exception
                 Dim jt1 As Object = JR.throwable(jex1)
                 If TypeOf jt1 Is JException Then
@@ -82,11 +82,11 @@ Namespace AllBinary
         End If
         jbreak1:
         Dim index As Integer = 0
-        Dim eventListenerInterface As EventListenerInterface = Nothing
+        Dim eventListenerInterface_ As EventListenerInterface = Nothing
         Do While index < Me.f_eventListenerInterfaceList.size()
             Try
-                eventListenerInterface = CType(Me.f_eventListenerInterfaceList.[get](index), EventListenerInterface)
-                Me.processForInteger(eventObject, eventListenerInterface)
+                eventListenerInterface_ = CType(Me.f_eventListenerInterfaceList.[get](index), EventListenerInterface)
+                Me.processForInteger(eventObject, eventListenerInterface_)
             Catch jex2 As System.Exception
                 Dim jt2 As Object = JR.throwable(jex2)
                 If TypeOf jt2 Is JException Then
@@ -103,9 +103,9 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Sub processForInteger(ByVal eventObject As Object, ByVal eventListenerInterface As EventListenerInterface)
-        Dim upKeyEventListenerInterface As UpKeyEventListenerInterface = CType(eventListenerInterface, UpKeyEventListenerInterface)
-        upKeyEventListenerInterface.onUpKeyEvent(eventObject)
+        Public Overridable Overloads Sub processForInteger(ByVal eventObject As Object, ByVal eventListenerInterface_ As EventListenerInterface)
+        Dim upKeyEventListenerInterface_ As UpKeyEventListenerInterface = CType(eventListenerInterface_, UpKeyEventListenerInterface)
+        upKeyEventListenerInterface_.onUpKeyEvent(eventObject)
         End Sub
     
 
@@ -118,9 +118,9 @@ Namespace AllBinary
         Dim index As Integer = 0
         Do While index < Me.f_list.size()
             Try
-                Dim eventListenerInterface As EventListenerInterface = CType(Me.f_list.[get](index), EventListenerInterface)
+                Dim eventListenerInterface_ As EventListenerInterface = CType(Me.f_list.[get](index), EventListenerInterface)
                 stringBuffer.append(UpKeyEventHandlerBase.f_LISTENER_LABEL)
-                stringBuffer.append(JR.toString(eventListenerInterface))
+                stringBuffer.append(JR.toString(eventListenerInterface_))
             Catch jex3 As System.Exception
                 Dim jt3 As Object = JR.throwable(jex3)
                 If TypeOf jt3 Is JException Then

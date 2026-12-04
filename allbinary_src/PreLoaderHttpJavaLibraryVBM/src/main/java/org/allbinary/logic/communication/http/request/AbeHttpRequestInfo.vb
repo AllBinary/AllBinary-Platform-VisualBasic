@@ -40,20 +40,20 @@ Namespace AllBinary
 
         Public Sub New(ByVal hashMap As HashMap)
             Me.jfields_AbeHttpRequestInfo()
-        Dim stringUtil As StringUtil = StringUtil.getInstance()
-        Me.f_httpUserAgent = stringUtil.getNonNull(CType(hashMap.[get](Me.f_abeHttpRequestInfoData.f_HTTP_USER_AGENT), String))
-        Me.f_remoteAddress = stringUtil.getNonNull(CType(hashMap.[get](Me.f_abeHttpRequestInfoData.f_REMOTE_ADDRESS), String))
-        Me.f_remoteHost = stringUtil.getNonNull(CType(hashMap.[get](Me.f_abeHttpRequestInfoData.f_REMOTE_HOST), String))
-        Me.f_remoteHostByAddr = stringUtil.getNonNull(CType(hashMap.[get](Me.f_abeHttpRequestInfoData.f_REMOTE_HOST_BY_ADDRESS), String))
-        Me.f_remotePort = stringUtil.getNonNull(CType(hashMap.[get](Me.f_abeHttpRequestInfoData.f_REMOTE_PORT), String))
-        Me.f_requestedFilePath = stringUtil.getNonNull(CType(hashMap.[get](Me.f_abeHttpRequestInfoData.f_REQUEST_FILE_PATH), String))
+        Dim stringUtil_ As StringUtil = StringUtil.getInstance()
+        Me.f_httpUserAgent = stringUtil_.getNonNull(CType(hashMap.[get](Me.f_abeHttpRequestInfoData.f_HTTP_USER_AGENT), String))
+        Me.f_remoteAddress = stringUtil_.getNonNull(CType(hashMap.[get](Me.f_abeHttpRequestInfoData.f_REMOTE_ADDRESS), String))
+        Me.f_remoteHost = stringUtil_.getNonNull(CType(hashMap.[get](Me.f_abeHttpRequestInfoData.f_REMOTE_HOST), String))
+        Me.f_remoteHostByAddr = stringUtil_.getNonNull(CType(hashMap.[get](Me.f_abeHttpRequestInfoData.f_REMOTE_HOST_BY_ADDRESS), String))
+        Me.f_remotePort = stringUtil_.getNonNull(CType(hashMap.[get](Me.f_abeHttpRequestInfoData.f_REMOTE_PORT), String))
+        Me.f_requestedFilePath = stringUtil_.getNonNull(CType(hashMap.[get](Me.f_abeHttpRequestInfoData.f_REQUEST_FILE_PATH), String))
         End Sub
     
 
         Public Sub New(ByVal httpServletRequest As HttpServletRequest)
             Me.jfields_AbeHttpRequestInfo()
-        Dim stringUtil As StringUtil = StringUtil.getInstance()
-        Me.f_httpUserAgent = stringUtil.f_EMPTY_STRING
+        Dim stringUtil_ As StringUtil = StringUtil.getInstance()
+        Me.f_httpUserAgent = stringUtil_.f_EMPTY_STRING
         Dim enumuration As Enumeration = httpServletRequest.getHeaderNames()
         Do While enumuration.hasMoreElements()
             Dim key As String = CType(enumuration.nextElement(), String)
@@ -64,7 +64,7 @@ Namespace AllBinary
         jcontinue1:
         Loop
         jbreak1:
-        Me.f_remoteHostByAddr = stringUtil.f_EMPTY_STRING
+        Me.f_remoteHostByAddr = stringUtil_.f_EMPTY_STRING
         Me.f_remoteAddress = httpServletRequest.getRemoteAddr()
         Me.f_remoteHost = httpServletRequest.getRemoteHost()
         Me.f_requestedFilePath = httpServletRequest.getServletPath()
@@ -85,14 +85,14 @@ Namespace AllBinary
     
 
         Public Overridable Overloads Function toVector() As BasicArrayList
-        Dim vector As BasicArrayList = New BasicArrayListD()
-        vector.add(Me.f_httpUserAgent)
-        vector.add(Me.f_remoteAddress)
-        vector.add(Me.f_remoteHost)
-        vector.add(Me.f_remoteHostByAddr)
-        vector.add(Me.f_remotePort)
-        vector.add(Me.f_requestedFilePath)
-        Return vector
+        Dim vector_ As BasicArrayList = New BasicArrayListD()
+        vector_.add(Me.f_httpUserAgent)
+        vector_.add(Me.f_remoteAddress)
+        vector_.add(Me.f_remoteHost)
+        vector_.add(Me.f_remoteHostByAddr)
+        vector_.add(Me.f_remotePort)
+        vector_.add(Me.f_requestedFilePath)
+        Return vector_
         End Function
     
 

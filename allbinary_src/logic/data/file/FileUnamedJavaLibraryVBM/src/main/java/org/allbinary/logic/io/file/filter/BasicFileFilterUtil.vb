@@ -30,8 +30,8 @@ Namespace AllBinary
         Public Shared Overloads Function getInstance(ByVal extension As String) As FileFilter
         Dim vector As BasicArrayList = New BasicArrayListD()
         vector.add(extension)
-        Dim includeFileExtensionsBooleanFileVisitor As IncludeFileExtensionsBooleanFileVisitor = New IncludeFileExtensionsBooleanFileVisitor(vector)
-        Return CType(New VisitorFileFilter(includeFileExtensionsBooleanFileVisitor), FileFilter)
+        Dim includeFileExtensionsBooleanFileVisitor_ As IncludeFileExtensionsBooleanFileVisitor = New IncludeFileExtensionsBooleanFileVisitor(vector)
+        Return CType(New VisitorFileFilter(includeFileExtensionsBooleanFileVisitor_), FileFilter)
         End Function
     End Class
 

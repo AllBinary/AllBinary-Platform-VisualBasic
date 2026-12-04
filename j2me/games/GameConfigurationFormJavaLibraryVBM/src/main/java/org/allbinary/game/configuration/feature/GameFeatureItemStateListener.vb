@@ -35,24 +35,24 @@ Namespace AllBinary
         End Sub
     
 
-        Public Sub New(ByVal gameOptionsForm As GameOptionsForm)
+        Public Sub New(ByVal gameOptionsForm_ As GameOptionsForm)
             Me.jfields_GameFeatureItemStateListener()
-        Me.f_gameOptionsForm = gameOptionsForm
-        Dim gameFeatureFactory As GameFeatureFactory = GameFeatureFactory.getInstance()
-        GameFeatureItemStateListener.add(gameFeatureFactory.f_ARTIFICIAL_INTELLEGENCE_PROCESSOR)
-        GameFeatureItemStateListener.add(gameFeatureFactory.f_COLLIDABLE_INTERFACE_LAYER_PROCESSOR)
-        GameFeatureItemStateListener.add(gameFeatureFactory.f_DAMAGE_FLOATERS)
-        GameFeatureItemStateListener.add(gameFeatureFactory.f_DROPPED_ITEMS)
-        GameFeatureItemStateListener.add(gameFeatureFactory.f_GAME_INPUT_LAYER_PROCESSOR)
-        GameFeatureItemStateListener.add(gameFeatureFactory.f_HEALTH_BARS)
-        GameFeatureItemStateListener.add(gameFeatureFactory.f_SOUND)
-        GameFeatureItemStateListener.add(gameFeatureFactory.f_TICKABLE_LAYER_PROCESSOR)
+        Me.f_gameOptionsForm = gameOptionsForm_
+        Dim gameFeatureFactory_ As GameFeatureFactory = GameFeatureFactory.getInstance()
+        GameFeatureItemStateListener.add(gameFeatureFactory_.f_ARTIFICIAL_INTELLEGENCE_PROCESSOR)
+        GameFeatureItemStateListener.add(gameFeatureFactory_.f_COLLIDABLE_INTERFACE_LAYER_PROCESSOR)
+        GameFeatureItemStateListener.add(gameFeatureFactory_.f_DAMAGE_FLOATERS)
+        GameFeatureItemStateListener.add(gameFeatureFactory_.f_DROPPED_ITEMS)
+        GameFeatureItemStateListener.add(gameFeatureFactory_.f_GAME_INPUT_LAYER_PROCESSOR)
+        GameFeatureItemStateListener.add(gameFeatureFactory_.f_HEALTH_BARS)
+        GameFeatureItemStateListener.add(gameFeatureFactory_.f_SOUND)
+        GameFeatureItemStateListener.add(gameFeatureFactory_.f_TICKABLE_LAYER_PROCESSOR)
         End Sub
     
 
-        Public Shared Overloads Sub add(ByVal gameFeature As GameFeature)
-        If Not (GameFeatureItemStateListener.f_toggleList.contains(gameFeature)) Then
-            GameFeatureItemStateListener.f_toggleList.add(gameFeature)
+        Public Shared Overloads Sub add(ByVal gameFeature_ As GameFeature)
+        If Not (GameFeatureItemStateListener.f_toggleList.contains(gameFeature_)) Then
+            GameFeatureItemStateListener.f_toggleList.add(gameFeature_)
         End If
         End Sub
     
@@ -64,19 +64,19 @@ Namespace AllBinary
             If TypeOf item Is GameConfigurationGauge Then
                 GameConfigurationUtil.getInstance().change(Me.f_gameOptionsForm, CType(item, GameConfigurationGauge))
             ElseIf TypeOf item Is ChoiceGroup Then
-                Dim gameFeatureUtil As GameFeatureUtil = GameFeatureUtil.getInstance()
-                If gameFeatureUtil.isExclusive(itemLabel) Then
-                    gameFeatureUtil.updateExclusiveForChoiceGroup(CType(item, ChoiceGroup))
+                Dim gameFeatureUtil_ As GameFeatureUtil = GameFeatureUtil.getInstance()
+                If gameFeatureUtil_.isExclusive(itemLabel) Then
+                    gameFeatureUtil_.updateExclusiveForChoiceGroup(CType(item, ChoiceGroup))
                 Else
-                    gameFeatureUtil.updateMultiple(CType(item, ChoiceGroup))
+                    gameFeatureUtil_.updateMultiple(CType(item, ChoiceGroup))
                 End If
             End If
         Catch jex1 As System.Exception
             Dim jt1 As Object = JR.throwable(jex1)
             If TypeOf jt1 Is JException Then
                 Dim e As JException = jt1
-            Dim commonStrings As CommonStrings = CommonStrings.getInstance()
-            Me.f_logUtil.put(commonStrings.f_EXCEPTION, Me, "itemStateChanged", e)
+            Dim commonStrings_ As CommonStrings = CommonStrings.getInstance()
+            Me.f_logUtil.put(commonStrings_.f_EXCEPTION, Me, "itemStateChanged", e)
             Else
                 Throw
             End If

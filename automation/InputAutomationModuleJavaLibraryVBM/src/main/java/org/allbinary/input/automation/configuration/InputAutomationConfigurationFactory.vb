@@ -46,35 +46,35 @@ Namespace AllBinary
     
 
         Public Overridable Overloads Sub init(ByVal abeClientInformation As AbeClientInformationInterface)
-        Dim logUtil As LogUtil = LogUtil.getInstance()
-        Dim commonStrings As CommonStrings = CommonStrings.getInstance()
+        Dim logUtil_ As LogUtil = LogUtil.getInstance()
+        Dim commonStrings_ As CommonStrings = CommonStrings.getInstance()
         Dim INPUT_AUTOMATION_CONFIGURATION As String = "InputAutomationConfiguration"
-        Dim file As File = InputAutomationConfiguration.getFile()
-        If file.isFile() Then
-            logUtil.putF("LoadingConfiguration", INPUT_AUTOMATION_CONFIGURATION, commonStrings.f_INIT)
+        Dim file_ As File = InputAutomationConfiguration.getFile()
+        If file_.isFile() Then
+            logUtil_.putF("LoadingConfiguration", INPUT_AUTOMATION_CONFIGURATION, commonStrings_.f_INIT)
             Dim jaxbContext As JAXBContext = JAXBContext.newInstance("InputAutomationConfiguration")
             Dim unmarshaller As Unmarshaller = jaxbContext.createUnmarshaller()
-            Dim root As JAXBElement = unmarshaller.unmarshal(New StreamSource(New FileInputStream(file)), "InputAutomationConfiguration")
+            Dim root As JAXBElement = unmarshaller.unmarshal(New StreamSource(New FileInputStream(file_)), "InputAutomationConfiguration")
             Me.f_inputAutomationConfiguration = CType(root.getValue(), InputAutomationConfiguration)
             Dim inputAutomationModuleConfigurationList As List = Me.f_inputAutomationConfiguration.getInputAutomationModuleConfigurationList()
-            logUtil.putF("isInstalled: " & JR.str(Me.f_inputAutomationConfiguration.isInstalled()) & " inputAutomationModuleConfigurationList: " & JR.str(inputAutomationModuleConfigurationList), INPUT_AUTOMATION_CONFIGURATION, commonStrings.f_INIT)
+            logUtil_.putF("isInstalled: " & JR.str(Me.f_inputAutomationConfiguration.isInstalled()) & " inputAutomationModuleConfigurationList: " & JR.str(inputAutomationModuleConfigurationList), INPUT_AUTOMATION_CONFIGURATION, commonStrings_.f_INIT)
             If inputAutomationModuleConfigurationList IsNot Nothing Then
                 Dim size As Integer = inputAutomationModuleConfigurationList.size()
-                Dim inputAutomationModuleConfiguration As InputAutomationModuleConfiguration = Nothing
+                Dim inputAutomationModuleConfiguration_ As InputAutomationModuleConfiguration = Nothing
                 If True Then
                 Dim index As Integer = 0
                 Do While index < size
-                    inputAutomationModuleConfiguration = inputAutomationModuleConfigurationList.[get](index)
-                    inputAutomationModuleConfiguration.init(abeClientInformation)
+                    inputAutomationModuleConfiguration_ = inputAutomationModuleConfigurationList.[get](index)
+                    inputAutomationModuleConfiguration_.init(abeClientInformation)
                 jcontinue1:
                     index += 1
                 Loop
                 End If
                 jbreak1:
             End If
-            logUtil.putF("LoadedConfiguration", INPUT_AUTOMATION_CONFIGURATION, commonStrings.f_INIT)
+            logUtil_.putF("LoadedConfiguration", INPUT_AUTOMATION_CONFIGURATION, commonStrings_.f_INIT)
         Else
-            logUtil.putF("New Configuration", INPUT_AUTOMATION_CONFIGURATION, commonStrings.f_INIT)
+            logUtil_.putF("New Configuration", INPUT_AUTOMATION_CONFIGURATION, commonStrings_.f_INIT)
             Me.f_inputAutomationConfiguration = New InputAutomationConfiguration()
         End If
         End Sub

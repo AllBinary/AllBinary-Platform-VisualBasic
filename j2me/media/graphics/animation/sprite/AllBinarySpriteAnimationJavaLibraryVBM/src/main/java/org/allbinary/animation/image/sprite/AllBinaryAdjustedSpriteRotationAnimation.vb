@@ -26,8 +26,8 @@ Namespace AllBinary
         Public f_dy As Integer
     
 
-        Public Sub New(ByVal sprite As Sprite, ByVal image As Image, ByVal dx As Integer, ByVal dy As Integer, ByVal animationBehavior As AnimationBehavior)
-            MyBase.New(sprite, image, animationBehavior)
+        Public Sub New(ByVal sprite_ As Sprite, ByVal image_ As Image, ByVal dx As Integer, ByVal dy As Integer, ByVal animationBehavior_ As AnimationBehavior)
+            MyBase.New(sprite_, image_, animationBehavior_)
         
         Me.f_dx = dx
         Me.f_dy = dy

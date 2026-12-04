@@ -31,20 +31,20 @@ Namespace AllBinary
         End Sub
     
 
-        Public Sub New(ByVal hashtable As ABHashtable, ByVal ownerLayerInterface As AllBinaryLayer, ByVal gameInput As GameInput)
-            MyBase.New(hashtable, ownerLayerInterface, gameInput)
+        Public Sub New(ByVal hashtable_ As ABHashtable, ByVal ownerLayerInterface As AllBinaryLayer, ByVal gameInput_ As GameInput)
+            MyBase.New(hashtable_, ownerLayerInterface, gameInput_)
             Me.jfields_MultiKeyPressesAI()
         
         Me.update()
         End Sub
     
 
-        Public Overloads Overrides Sub processAI(ByVal allBinaryLayerManager As AllBinaryLayerManager)
+        Public Overloads Overrides Sub processAI(ByVal allBinaryLayerManager_ As AllBinaryLayerManager)
         End Sub
     
 
         Public Overloads Sub update()
-        Dim gameInput As GameInput = Me.getGameInput()
+        Dim gameInput_ As GameInput = Me.getGameInput()
         Dim keys As Object() = Me.f_keys
         Dim size As Integer = keys.Length
         If Me.isOn() Then
@@ -53,7 +53,7 @@ Namespace AllBinary
             Do While index < size
                 Dim key As Integer = keys(index).intValue()
                 If key <> (-1) Then
-                    gameInput.add(Me.f_gameKeyEventFactory.getInstanceForKey(Me, key))
+                    gameInput_.add(Me.f_gameKeyEventFactory.getInstanceForKey(Me, key))
                 End If
             jcontinue2:
                 index += 1
@@ -66,7 +66,7 @@ Namespace AllBinary
             Do While index < size
                 Dim key As Integer = keys(index).intValue()
                 If key <> (-1) Then
-                    gameInput.addForRemoval(Me.f_gameKeyEventFactory.getInstanceForKey(Me, key))
+                    gameInput_.addForRemoval(Me.f_gameKeyEventFactory.getInstanceForKey(Me, key))
                 End If
             jcontinue1:
                 index += 1

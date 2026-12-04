@@ -40,14 +40,14 @@ Namespace AllBinary
     
 
         Public Overloads Overrides Sub removeAllListeners()
-        Dim eventListenerInterface As EventListenerInterface = NullEventListener.f_NULL_EVENT_LISTENER
+        Dim eventListenerInterface_ As EventListenerInterface = NullEventListener.f_NULL_EVENT_LISTENER
         Dim list As BasicArrayList = Me.f_eventListenerInterfaceList
         If list.size() > 0 Then
-            eventListenerInterface = CType(list.f_objectArray(0), EventListenerInterface)
+            eventListenerInterface_ = CType(list.f_objectArray(0), EventListenerInterface)
         End If
         MyBase.removeAllListeners()
-        If Not JR.same(eventListenerInterface, NullEventListener.f_NULL_EVENT_LISTENER) Then
-            Me.addListenerInterface(eventListenerInterface)
+        If Not JR.same(eventListenerInterface_, NullEventListener.f_NULL_EVENT_LISTENER) Then
+            Me.addListenerInterface(eventListenerInterface_)
         End If
         End Sub
     
@@ -57,12 +57,12 @@ Namespace AllBinary
         End Function
     
 
-        Public Overloads Overrides Sub process(ByVal eventObject As AllBinaryEventObject, ByVal eventListenerInterface As EventListenerInterface)
+        Public Overloads Overrides Sub process(ByVal eventObject As AllBinaryEventObject, ByVal eventListenerInterface_ As EventListenerInterface)
         If Not (Me.f_enabled) Then
             Return
         End If
-        Dim gameNotificationListenerInterface As GameNotificationListenerInterface = CType(eventListenerInterface, GameNotificationListenerInterface)
-        gameNotificationListenerInterface.onGameNotificationEvent(CType(eventObject, GameNotificationEvent))
+        Dim gameNotificationListenerInterface_ As GameNotificationListenerInterface = CType(eventListenerInterface_, GameNotificationListenerInterface)
+        gameNotificationListenerInterface_.onGameNotificationEvent(CType(eventObject, GameNotificationEvent))
         End Sub
     End Class
 

@@ -30,23 +30,23 @@ Namespace AllBinary
         End Sub
     
 
-        Public Sub New(ByVal storeFrontInterface As StoreFrontInterface, ByVal subject As String, ByVal textBody As String)
+        Public Sub New(ByVal storeFrontInterface_ As StoreFrontInterface, ByVal subject As String, ByVal textBody As String)
             MyBase.New(subject, textBody)
             Me.jfields_StoreEmailInfo()
         
         If LogConfigTypes.f_LOGGING.contains(LogConfigTypeFactory.getInstance().f_EMAILLOGGING) Then
-            Dim commonStrings As CommonStrings = CommonStrings.getInstance()
-            Me.f_logUtil.putF(commonStrings.f_START, Me, commonStrings.f_CONSTRUCTOR)
+            Dim commonStrings_ As CommonStrings = CommonStrings.getInstance()
+            Me.f_logUtil.putF(commonStrings_.f_START, Me, commonStrings_.f_CONSTRUCTOR)
         End If
-        Me.f_storeFrontInterface = storeFrontInterface
+        Me.f_storeFrontInterface = storeFrontInterface_
         Me.init()
         End Sub
     
 
         Public Overloads Overrides Sub init()
-        Dim contextConfigurationInterface As ContextConfigurationInterface = Me.f_storeFrontInterface.getContextConfigurationInterface()
-        Dim emailServerConfigurationInterface As EmailServerConfigurationInterface = contextConfigurationInterface.getEmailServerConfigurationInterface()
-        Me.setEmailServerConfigurationInterface(emailServerConfigurationInterface)
+        Dim contextConfigurationInterface_ As ContextConfigurationInterface = Me.f_storeFrontInterface.getContextConfigurationInterface()
+        Dim emailServerConfigurationInterface_ As EmailServerConfigurationInterface = contextConfigurationInterface_.getEmailServerConfigurationInterface()
+        Me.setEmailServerConfigurationInterface(emailServerConfigurationInterface_)
         End Sub
     End Class
 

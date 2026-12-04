@@ -25,7 +25,7 @@ Namespace AllBinary
         Overloads Function getRaceTrackInfo() As RaceTrackInfo
         Overloads Sub setRaceTrackInfo(ByVal aRaceTrackInfo As RaceTrackInfo)
         Overloads Function getRaceTrackData() As RaceTrackData
-        Overloads Sub setRaceTrackData(ByVal raceTrackData As RaceTrackData)
+        Overloads Sub setRaceTrackData(ByVal raceTrackData_ As RaceTrackData)
     End Interface
 
 End Namespace

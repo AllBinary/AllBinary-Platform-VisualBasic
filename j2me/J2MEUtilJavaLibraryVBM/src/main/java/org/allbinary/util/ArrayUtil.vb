@@ -147,25 +147,25 @@ Namespace AllBinary
 
         Public Overridable Overloads Function toStringFromTwoDimensionaArray(ByVal twoDimensionalIntArray As Integer()()) As String
         Dim stringBuffer As StringMaker = New StringMaker()
-        Dim commonSeps As CommonSeps = CommonSeps.getInstance()
+        Dim commonSeps_ As CommonSeps = CommonSeps.getInstance()
         Dim endIndex As Integer = twoDimensionalIntArray.Length
         Dim endIndex2 As Integer = twoDimensionalIntArray(0).Length
         If True Then
         Dim index As Integer = 0
         Do While index < endIndex
-            stringBuffer.append(commonSeps.f_BRACE_OPEN)
+            stringBuffer.append(commonSeps_.f_BRACE_OPEN)
             If True Then
             Dim index2 As Integer = 0
             Do While index2 < endIndex2
                 stringBuffer.appendint(CInt(twoDimensionalIntArray(index)(index2)))
-                stringBuffer.append(commonSeps.f_COMMA_SEP)
+                stringBuffer.append(commonSeps_.f_COMMA_SEP)
             jcontinue5:
                 index2 += 1
             Loop
             End If
             jbreak5:
-            stringBuffer.append(commonSeps.f_BRACE_CLOSE)
-            stringBuffer.append(commonSeps.f_NEW_LINE)
+            stringBuffer.append(commonSeps_.f_BRACE_CLOSE)
+            stringBuffer.append(commonSeps_.f_NEW_LINE)
         jcontinue4:
             index += 1
         Loop
@@ -177,12 +177,12 @@ Namespace AllBinary
 
         Public Overridable Overloads Function toStringFromObjectArray(ByVal objectArray As Object()) As String
         Dim stringBuffer As StringMaker = New StringMaker()
-        Dim commonSeps As CommonSeps = CommonSeps.getInstance()
+        Dim commonSeps_ As CommonSeps = CommonSeps.getInstance()
         If True Then
         Dim index As Integer = 0
         Do While index < objectArray.Length
             stringBuffer.append(StringUtil.getInstance().toString(objectArray(index)))
-            stringBuffer.append(commonSeps.f_COMMA_SEP)
+            stringBuffer.append(commonSeps_.f_COMMA_SEP)
         jcontinue6:
             index += 1
         Loop
@@ -194,12 +194,12 @@ Namespace AllBinary
 
         Public Overridable Overloads Function toStringFromByteArray(ByVal byteArray As SByte()) As String
         Dim stringBuffer As StringMaker = New StringMaker()
-        Dim commonSeps As CommonSeps = CommonSeps.getInstance()
+        Dim commonSeps_ As CommonSeps = CommonSeps.getInstance()
         If True Then
         Dim index As Integer = 0
         Do While index < byteArray.Length
             stringBuffer.appendbyte(byteArray(index))
-            stringBuffer.append(commonSeps.f_COMMA_SEP)
+            stringBuffer.append(commonSeps_.f_COMMA_SEP)
         jcontinue7:
             index += 1
         Loop

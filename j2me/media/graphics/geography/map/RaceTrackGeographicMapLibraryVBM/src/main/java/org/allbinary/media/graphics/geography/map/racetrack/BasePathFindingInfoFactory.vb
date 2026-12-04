@@ -32,23 +32,23 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Sub init(ByVal geographicMapInterface As BasicGeographicMap, ByVal pathFindingInfo As PathFindingInfo, ByVal mapArray As Integer()())
+        Public Overridable Overloads Sub init(ByVal geographicMapInterface_ As BasicGeographicMap, ByVal pathFindingInfo_ As PathFindingInfo, ByVal mapArray As Integer()())
         ' Java local class RaceTrackGeographicMapCellPositionFactoryInitVisitor is not converted
-        geographicMapInterface.getGeographicMapCellPositionFactory().visit(New RaceTrackGeographicMapCellPositionFactoryInitVisitor(Me, geographicMapInterface, pathFindingInfo, mapArray))
+        geographicMapInterface_.getGeographicMapCellPositionFactory().visit(New RaceTrackGeographicMapCellPositionFactoryInitVisitor(Me, geographicMapInterface_, pathFindingInfo_, mapArray))
         End Sub
     
 
-        Public Overloads Sub addStartPathFindingNode(ByVal pathFindingInfo As PathFindingInfo, ByVal startGeographicMapCellPosition As GeographicMapCellPosition)
-        pathFindingInfo.addStartPathFindingNode(New PathFindingNode(NullUtil.getInstance().f_NULL_OBJECT, startGeographicMapCellPosition))
+        Public Overloads Sub addStartPathFindingNode(ByVal pathFindingInfo_ As PathFindingInfo, ByVal startGeographicMapCellPosition As GeographicMapCellPosition)
+        pathFindingInfo_.addStartPathFindingNode(New PathFindingNode(NullUtil.getInstance().f_NULL_OBJECT, startGeographicMapCellPosition))
         End Sub
     
 
-        Public Overloads Sub addEndPathFindingNode(ByVal pathFindingInfo As PathFindingInfo, ByVal endGeographicMapCellPosition As GeographicMapCellPosition)
-        pathFindingInfo.addEndPathFindingNode(New PathFindingNode(NullUtil.getInstance().f_NULL_OBJECT, endGeographicMapCellPosition))
+        Public Overloads Sub addEndPathFindingNode(ByVal pathFindingInfo_ As PathFindingInfo, ByVal endGeographicMapCellPosition As GeographicMapCellPosition)
+        pathFindingInfo_.addEndPathFindingNode(New PathFindingNode(NullUtil.getInstance().f_NULL_OBJECT, endGeographicMapCellPosition))
         End Sub
     
 
-        Public Overridable Overloads Function getInstancePathFindingInfo(ByVal geographicMapInterface As BasicGeographicMap, ByVal graphArray As Integer()()) As PathFindingInfo
+        Public Overridable Overloads Function getInstancePathFindingInfo(ByVal geographicMapInterface_ As BasicGeographicMap, ByVal graphArray As Integer()()) As PathFindingInfo
         Throw JR.toThrow(New JRuntimeException())
         End Function
     End Class

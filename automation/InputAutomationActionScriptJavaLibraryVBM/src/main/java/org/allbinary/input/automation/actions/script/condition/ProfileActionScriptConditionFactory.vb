@@ -27,16 +27,16 @@ Namespace AllBinary
         End Sub
     
 
-        Public Shared Overloads Function getInstance(ByVal node As Node) As ProfileActionScriptConditionInterface
-        Dim profileActionScriptConditionInterface As ProfileActionScriptConditionInterface = Nothing
-        If DomSearchHelper.getNodeNoThrow(ColorAtActionScriptConditionData.f_NAME, node.getChildNodes()) IsNot Nothing Then
-            profileActionScriptConditionInterface = New ColorAtActionScriptCondition(node)
-        ElseIf DomSearchHelper.getNodeNoThrow(TimeIntervalActionScriptConditionData.f_NAME, node.getChildNodes()) IsNot Nothing Then
-            profileActionScriptConditionInterface = New TimeIntervalActionScriptCondition(node)
-        ElseIf DomSearchHelper.getNodeNoThrow(AlwaysActionScriptConditionData.f_NAME, node.getChildNodes()) IsNot Nothing Then
-            profileActionScriptConditionInterface = New AlwaysActionScriptCondition(node)
+        Public Shared Overloads Function getInstance(ByVal node_ As Node) As ProfileActionScriptConditionInterface
+        Dim profileActionScriptConditionInterface_ As ProfileActionScriptConditionInterface = Nothing
+        If DomSearchHelper.getNodeNoThrow(ColorAtActionScriptConditionData.f_NAME, node_.getChildNodes()) IsNot Nothing Then
+            profileActionScriptConditionInterface_ = New ColorAtActionScriptCondition(node_)
+        ElseIf DomSearchHelper.getNodeNoThrow(TimeIntervalActionScriptConditionData.f_NAME, node_.getChildNodes()) IsNot Nothing Then
+            profileActionScriptConditionInterface_ = New TimeIntervalActionScriptCondition(node_)
+        ElseIf DomSearchHelper.getNodeNoThrow(AlwaysActionScriptConditionData.f_NAME, node_.getChildNodes()) IsNot Nothing Then
+            profileActionScriptConditionInterface_ = New AlwaysActionScriptCondition(node_)
         End If
-        Return profileActionScriptConditionInterface
+        Return profileActionScriptConditionInterface_
         End Function
     End Class
 

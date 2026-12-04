@@ -40,14 +40,14 @@ Namespace AllBinary
         Dim bufferedImageCacheables As BufferedImageCacheable() = Nothing
         Dim originalBufferedImage As BufferedImage = imageComparisonInfo.getBufferedImages()(0)
         bufferedImageCacheables = New BufferedImageCacheable((2) - 1) {}
-        Dim bufferedImageInfo As BufferedImageInfo = BufferedImageInfoFactory.getInstance(imageComparisonInfo.f_imageWidth, imageComparisonInfo.f_imageHeight, originalBufferedImage.[getType]())
-        Dim poolInterface As PoolInterface = BufferedImagePoolSingleton.getInstance()
+        Dim bufferedImageInfo_ As BufferedImageInfo = BufferedImageInfoFactory.getInstance(imageComparisonInfo.f_imageWidth, imageComparisonInfo.f_imageHeight, originalBufferedImage.[getType]())
+        Dim poolInterface_ As PoolInterface = BufferedImagePoolSingleton.getInstance()
         If True Then
         Dim index As Integer = 0
         Do While index < bufferedImageCacheables.Length
-            Dim bufferedImageCacheable As BufferedImageCacheable = CType(poolInterface.remove(bufferedImageInfo), BufferedImageCacheable)
-            bufferedImageCacheables(index) = bufferedImageCacheable
-            bufferedImageCacheables(index).getBufferedImage().setRGB(ChangedPixelsUtil.f_START_X, ChangedPixelsUtil.f_START_Y, bufferedImageInfo.getWidth(), bufferedImageInfo.getHeight(), ChangedPixelsUtil.f_CLEAR_INT_ARRAY, ChangedPixelsUtil.f_OFFSET, ChangedPixelsUtil.f_SCAN_SIZE)
+            Dim bufferedImageCacheable_ As BufferedImageCacheable = CType(poolInterface_.remove(bufferedImageInfo_), BufferedImageCacheable)
+            bufferedImageCacheables(index) = bufferedImageCacheable_
+            bufferedImageCacheables(index).getBufferedImage().setRGB(ChangedPixelsUtil.f_START_X, ChangedPixelsUtil.f_START_Y, bufferedImageInfo_.getWidth(), bufferedImageInfo_.getHeight(), ChangedPixelsUtil.f_CLEAR_INT_ARRAY, ChangedPixelsUtil.f_OFFSET, ChangedPixelsUtil.f_SCAN_SIZE)
         jcontinue1:
             index += 1
         Loop
@@ -58,13 +58,13 @@ Namespace AllBinary
         If True Then
         Dim index As Integer = 0
         Do While index < size
-            Dim pixelDelta As PixelDelta = CType(vector.[get](index), PixelDelta)
-            If pixelDelta.getColorDelta() Is Nothing Then
+            Dim pixelDelta_ As PixelDelta = CType(vector.[get](index), PixelDelta)
+            If pixelDelta_.getColorDelta() Is Nothing Then
                 JSystem.f_out.print("ColorDelta")
                 JSystem.[exit](0)
             End If
-            bufferedImageCacheables(0).getBufferedImage().setRGB(pixelDelta.getPoint().getX(), pixelDelta.getPoint().getY(), pixelDelta.getColorDelta().getRgb1())
-            bufferedImageCacheables(1).getBufferedImage().setRGB(pixelDelta.getPoint().getX(), pixelDelta.getPoint().getY(), pixelDelta.getColorDelta().getRgb2())
+            bufferedImageCacheables(0).getBufferedImage().setRGB(pixelDelta_.getPoint().getX(), pixelDelta_.getPoint().getY(), pixelDelta_.getColorDelta().getRgb1())
+            bufferedImageCacheables(1).getBufferedImage().setRGB(pixelDelta_.getPoint().getX(), pixelDelta_.getPoint().getY(), pixelDelta_.getColorDelta().getRgb2())
         jcontinue2:
             index += 1
         Loop

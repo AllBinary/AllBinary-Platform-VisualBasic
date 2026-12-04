@@ -37,11 +37,11 @@ Namespace AllBinary
         End Sub
     
 
-        Public Sub New(ByVal name As String, ByVal motionGestureInput As MotionGestureInput, ByVal inputToGameKeyMapping As InputToGameKeyMapping)
-            MyBase.New(name, motionGestureInput)
+        Public Sub New(ByVal name As String, ByVal motionGestureInput_ As MotionGestureInput, ByVal inputToGameKeyMapping_ As InputToGameKeyMapping)
+            MyBase.New(name, motionGestureInput_)
             Me.jfields_GameKeyCompleteMotionGestureInputEvent()
         
-        Me.f_inputToGameKeyMapping = inputToGameKeyMapping
+        Me.f_inputToGameKeyMapping = inputToGameKeyMapping_
         GameKeyCompleteMotionGestureInputEventFactory.getInstance().add(Me)
         Me.update()
         End Sub
@@ -60,8 +60,8 @@ Namespace AllBinary
             Dim jt1 As Object = JR.throwable(jex1)
             If TypeOf jt1 Is JException Then
                 Dim e As JException = jt1
-            Dim commonStrings As CommonStrings = CommonStrings.getInstance()
-            Me.f_logUtil.put(commonStrings.f_EXCEPTION, Me, commonStrings.f_UPDATE, e)
+            Dim commonStrings_ As CommonStrings = CommonStrings.getInstance()
+            Me.f_logUtil.put(commonStrings_.f_EXCEPTION, Me, commonStrings_.f_UPDATE, e)
             Else
                 Throw
             End If
@@ -69,8 +69,8 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Sub setGameKeyEvent(ByVal gameKeyEvent As GameKeyEvent)
-        Me.f_gameKeyEvent = gameKeyEvent
+        Public Overridable Overloads Sub setGameKeyEvent(ByVal gameKeyEvent_ As GameKeyEvent)
+        Me.f_gameKeyEvent = gameKeyEvent_
         End Sub
     
 
@@ -79,8 +79,8 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Sub setGameKey(ByVal gameKey As GameKey)
-        Me.f_gameKey = gameKey
+        Public Overridable Overloads Sub setGameKey(ByVal gameKey_ As GameKey)
+        Me.f_gameKey = gameKey_
         End Sub
     
 

@@ -34,7 +34,7 @@ Namespace AllBinary
         Overloads Sub initCommands(ByVal cmdListener As CommandListener)
         Overloads Function getCurrentStateHashtable() As ABHashtable
         Overloads Function getLoadStateHashtable() As ABHashtable
-        Overloads Sub setLoadStateHashtable(ByVal hashtable As ABHashtable)
+        Overloads Sub setLoadStateHashtable(ByVal hashtable_ As ABHashtable)
         Overloads Function [getType]() As Integer
     End Interface
 

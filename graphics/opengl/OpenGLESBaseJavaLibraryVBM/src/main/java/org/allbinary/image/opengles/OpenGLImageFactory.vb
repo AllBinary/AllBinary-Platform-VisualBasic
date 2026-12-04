@@ -31,7 +31,7 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Function getInstance(ByVal image As Image, ByVal bitmapFactory As PlatformBitmapBaseFactory, ByVal textureFactory As PlatformTextureBaseFactory) As Image
+        Public Overridable Overloads Function getInstance(ByVal image_ As Image, ByVal bitmapFactory As PlatformBitmapBaseFactory, ByVal textureFactory As PlatformTextureBaseFactory) As Image
         Throw JR.toThrow(New JRuntimeException())
         End Function
     End Class

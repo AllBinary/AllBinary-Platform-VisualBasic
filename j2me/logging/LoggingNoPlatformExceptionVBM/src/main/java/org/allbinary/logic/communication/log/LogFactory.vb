@@ -31,7 +31,7 @@ Namespace AllBinary
         End Sub
     
 
-        Public Shared Overloads Function getInstance(ByVal specialMessage As String, ByVal anyType As Object, ByVal functionName As String, ByVal exception As Object) As Log
+        Public Shared Overloads Function getInstance(ByVal specialMessage As String, ByVal anyType As Object, ByVal functionName As String, ByVal exception_ As Object) As Log
         Throw JR.toThrow(New JRuntimeException())
         End Function
     

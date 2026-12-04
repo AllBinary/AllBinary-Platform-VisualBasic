@@ -37,8 +37,8 @@ Namespace AllBinary
         End Function
     
 
-        Public Overloads Overrides Sub updateAlpha(ByVal imageModifierUtil As ImageModifierUtil, ByVal originalImage As Image, ByVal imageToShow As Image, ByVal index As Integer, ByVal alpha As Integer)
-        imageModifierUtil.setAlpha(originalImage, imageToShow, index, alpha)
+        Public Overloads Overrides Sub updateAlpha(ByVal imageModifierUtil_ As ImageModifierUtil, ByVal originalImage As Image, ByVal imageToShow As Image, ByVal index As Integer, ByVal alpha As Integer)
+        imageModifierUtil_.setAlpha(originalImage, imageToShow, index, alpha)
         End Sub
     End Class
 

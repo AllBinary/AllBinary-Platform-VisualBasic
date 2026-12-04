@@ -26,16 +26,16 @@ Namespace AllBinary
     
 
         Public Sub New()
-        Dim bundleContext As BundleContext = InputAutomationBundleActivator.getBundleContext()
-        If bundleContext IsNot Nothing Then
-            Dim bundleArray As Bundle() = bundleContext.getBundles()
+        Dim bundleContext_ As BundleContext = InputAutomationBundleActivator.getBundleContext()
+        If bundleContext_ IsNot Nothing Then
+            Dim bundleArray As Bundle() = bundleContext_.getBundles()
             If True Then
             Dim index As Integer = 0
             Do While index < bundleArray.Length
-                Dim bundle As Bundle = bundleArray(index)
-                Dim symbolicName As String = bundle.getSymbolicName()
+                Dim bundle_ As Bundle = bundleArray(index)
+                Dim symbolicName As String = bundle_.getSymbolicName()
                 If JString.compareTo(symbolicName, DesktopBundle.f_DESKTOP_SYMBOLIC_NAME) = 0 Then
-                    Me.f_bundle = bundle
+                    Me.f_bundle = bundle_
                 End If
             jcontinue1:
                 index += 1

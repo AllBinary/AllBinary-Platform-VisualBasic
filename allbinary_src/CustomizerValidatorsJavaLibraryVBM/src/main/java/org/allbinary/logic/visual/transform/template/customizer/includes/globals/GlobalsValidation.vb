@@ -37,7 +37,7 @@ Namespace AllBinary
         End Sub
     
 
-        Public Sub New(ByVal document As Document)
+        Public Sub New(ByVal document_ As Document)
             Me.jfields_GlobalsValidation()
         Throw JR.toThrow(New JException(CommonStrings.getInstance().f_NOT_IMPLEMENTED))
         End Sub
@@ -86,15 +86,15 @@ Namespace AllBinary
         End Function
     
 
-        Public Overloads Overrides Function toValidationInfoNode(ByVal document As Document) As Node
+        Public Overloads Overrides Function toValidationInfoNode(ByVal document_ As Document) As Node
         Return Nothing
         End Function
     
 
-        Public Overridable Overloads Function toXmlNode(ByVal document As Document) As Node
-        Dim node As Node = document.createElement(GlobalsData.f_NAME)
-        node.appendChild(New StoreFrontView(Me.f_storeFrontInterface).toXmlNode(document))
-        Return node
+        Public Overridable Overloads Function toXmlNode(ByVal document_ As Document) As Node
+        Dim node_ As Node = document_.createElement(GlobalsData.f_NAME)
+        node_.appendChild(New StoreFrontView(Me.f_storeFrontInterface).toXmlNode(document_))
+        Return node_
         End Function
 
         Private Function jimpl_DomNodeInterface_toXmlNode_1(ByVal jp0 As Document) As Node Implements DomNodeInterface.toXmlNode

@@ -38,8 +38,8 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Function getLayerInterface(ByVal geographicMapCellPosition As GeographicMapCellPosition) As AllBinaryLayer
-        Return DropCellPositionHistory.getInstance().getLayerInterface(geographicMapCellPosition)
+        Public Overridable Overloads Function getLayerInterface(ByVal geographicMapCellPosition_ As GeographicMapCellPosition) As AllBinaryLayer
+        Return DropCellPositionHistory.getInstance().getLayerInterface(geographicMapCellPosition_)
         End Function
 
         Private Function jimpl_LayerPositionFinderInterface_getLayerInterface_1(ByVal jp0 As GeographicMapCellPosition) As AllBinaryLayer Implements LayerPositionFinderInterface.getLayerInterface

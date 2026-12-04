@@ -29,35 +29,35 @@ Namespace AllBinary
         End Sub
     
 
-        Public Sub New(ByVal categoryFactoryInterface As CategoryFactoryInterface)
+        Public Sub New(ByVal categoryFactoryInterface_ As CategoryFactoryInterface)
             Me.jfields_CategoryPrivateTree()
         If LogConfigTypes.f_LOGGING.contains(LogConfigTypeFactory.getInstance().f_CATEGORY) Then
-            Dim commonStrings As CommonStrings = CommonStrings.getInstance()
-            Me.f_logUtil.putF(commonStrings.f_START, Me, "CategoryPrivateTree(CategoryFactoryInterface categoryFactoryInterface)")
+            Dim commonStrings_ As CommonStrings = CommonStrings.getInstance()
+            Me.f_logUtil.putF(commonStrings_.f_START, Me, "CategoryPrivateTree(CategoryFactoryInterface categoryFactoryInterface)")
         End If
-        Me.f_categoryFactoryInterface = categoryFactoryInterface
+        Me.f_categoryFactoryInterface = categoryFactoryInterface_
         End Sub
     
 
-        Public Overridable Overloads Sub save(ByVal categoryInterface As CategoryInterface)
+        Public Overridable Overloads Sub save(ByVal categoryInterface_ As CategoryInterface)
         If LogConfigTypes.f_LOGGING.contains(LogConfigTypeFactory.getInstance().f_SQLLOGGING) Then
-            Me.f_logUtil.putF("Saving Category File: " & JR.str(categoryInterface.getFilePath()), Me, "save()")
+            Me.f_logUtil.putF("Saving Category File: " & JR.str(categoryInterface_.getFilePath()), Me, "save()")
         End If
-        Dim document As Document = New CategoryComponent(categoryInterface).toXmlDoc()
-        Dim cryptFileWriter As CryptFileWriter = New CryptFileWriter(CategoryData.getInstance().f_UNCRYPTED_EXTENSION, CategoryData.getInstance().f_ENCRYPTED_EXTENSION)
-        cryptFileWriter.write(categoryInterface.getFilePath(), document)
+        Dim document_ As Document = New CategoryComponent(categoryInterface_).toXmlDoc()
+        Dim cryptFileWriter_ As CryptFileWriter = New CryptFileWriter(CategoryData.getInstance().f_UNCRYPTED_EXTENSION, CategoryData.getInstance().f_ENCRYPTED_EXTENSION)
+        cryptFileWriter_.write(categoryInterface_.getFilePath(), document_)
         If LogConfigTypes.f_LOGGING.contains(LogConfigTypeFactory.getInstance().f_SQLLOGGING) Then
             Me.f_logUtil.putF("end", Me, "save()")
         End If
         End Sub
     
 
-        Public Overridable Overloads Sub delete(ByVal categoryInterface As CategoryInterface)
-        If categoryInterface.isLeaf() Then
-            Dim categoryFile As AbFile = AbFile.createAbFileFromAbPath(categoryInterface.getFilePath())
+        Public Overridable Overloads Sub delete(ByVal categoryInterface_ As CategoryInterface)
+        If categoryInterface_.isLeaf() Then
+            Dim categoryFile As AbFile = AbFile.createAbFileFromAbPath(categoryInterface_.getFilePath())
             If categoryFile.delete() Then
                 If LogConfigTypes.f_LOGGING.contains(LogConfigTypeFactory.getInstance().f_SQLLOGGING) Then
-                    Me.f_logUtil.putF("Removed: " & JR.str(categoryInterface.getFilePath()), Me, "delete(CategoryInterface)")
+                    Me.f_logUtil.putF("Removed: " & JR.str(categoryInterface_.getFilePath()), Me, "delete(CategoryInterface)")
                 End If
             End If
         Else

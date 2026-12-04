@@ -26,10 +26,10 @@ Namespace AllBinary
         Public f_progressCanvas As ProgressCanvas
     
 
-        Public Sub New(ByVal midletActivity As Activity, ByVal progressCanvas As ProgressCanvas)
+        Public Sub New(ByVal midletActivity As Activity, ByVal progressCanvas_ As ProgressCanvas)
         Dim midletActivity2 As MidletActivityBase = CType(midletActivity, MidletActivityBase)
         Me.f_midletActivity = CType(midletActivity2, SimpleProgressActivityInterface)
-        Me.f_progressCanvas = progressCanvas
+        Me.f_progressCanvas = progressCanvas_
         End Sub
     
 

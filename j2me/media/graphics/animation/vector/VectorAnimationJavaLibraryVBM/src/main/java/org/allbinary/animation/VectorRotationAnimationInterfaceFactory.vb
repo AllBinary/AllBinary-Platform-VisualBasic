@@ -32,11 +32,11 @@ Namespace AllBinary
         End Sub
     
 
-        Public Sub New(ByVal currentPoints As Integer()()(), ByVal basicColor As BasicColor, ByVal animationBehaviorFactory As AnimationBehaviorFactory)
+        Public Sub New(ByVal currentPoints As Integer()()(), ByVal basicColor_ As BasicColor, ByVal animationBehaviorFactory_ As AnimationBehaviorFactory)
             Me.jfields_VectorRotationAnimationInterfaceFactory()
         Me.f_currentPoints = currentPoints
-        Me.setBasicColorP(basicColor)
-        Me.f_animationBehaviorFactory = animationBehaviorFactory
+        Me.setBasicColorP(basicColor_)
+        Me.f_animationBehaviorFactory = animationBehaviorFactory_
         End Sub
     
 
@@ -45,8 +45,8 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Sub setBasicColorP(ByVal basicColor As BasicColor)
-        Me.f_basicColor = basicColor
+        Public Overridable Overloads Sub setBasicColorP(ByVal basicColor_ As BasicColor)
+        Me.f_basicColor = basicColor_
         End Sub
     
 
@@ -55,7 +55,7 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Sub setInitialScale(ByVal scaleProperties As ScaleProperties)
+        Public Overridable Overloads Sub setInitialScale(ByVal scaleProperties_ As ScaleProperties)
         End Sub
 
         Private Function jimpl_AnimationInterfaceFactoryInterface_getInstance_1(ByVal jp0 As Integer) As Animation Implements AnimationInterfaceFactoryInterface.getInstance

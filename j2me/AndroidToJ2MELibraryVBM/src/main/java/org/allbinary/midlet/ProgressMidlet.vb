@@ -25,10 +25,10 @@ Namespace AllBinary
         Public f_abeClientInformation As AbeClientInformationInterface
     
 
-        Public Sub New(ByVal clientInformationFactory As ClientInformationFactory)
+        Public Sub New(ByVal clientInformationFactory_ As ClientInformationFactory)
         Globals.getInstance().init(TsUtil.getInstance().getClassClassLoader(Me), StringUtil.getInstance().f_EMPTY_STRING)
         Me.preInit()
-        Me.f_abeClientInformation = clientInformationFactory.getInstance()
+        Me.f_abeClientInformation = clientInformationFactory_.getInstance()
         End Sub
     
 
@@ -37,18 +37,18 @@ Namespace AllBinary
     
 
         Public Overridable Overloads Sub exitProgress(ByVal isProgress As Boolean)
-        Dim processor As Processor = MidletExitProcessorFactory.getInstance().getExitInstance(Me)
+        Dim processor_ As Processor = MidletExitProcessorFactory.getInstance().getExitInstance(Me)
         Try
-            Dim primaryThreadPool As ThreadPool = PrimaryThreadPool.getInstance()
-            Dim runnable As Runnable = New ExitRunnable(Me, processor, isProgress)
-            primaryThreadPool.runTask(runnable)
+            Dim primaryThreadPool_ As ThreadPool = PrimaryThreadPool.getInstance()
+            Dim runnable_ As Runnable = New ExitRunnable(Me, processor_, isProgress)
+            primaryThreadPool_.runTask(runnable_)
         Catch jex1 As System.Exception
             Dim jt1 As Object = JR.throwable(jex1)
             If TypeOf jt1 Is JException Then
                 Dim e As JException = jt1
             Me.f_logUtil.put(Me.f_commonStrings.f_EXCEPTION, Me, "exit", e)
             Try
-                processor.process()
+                processor_.process()
             Catch jex2 As System.Exception
                 Dim jt2 As Object = JR.throwable(jex2)
                 If TypeOf jt2 Is JException Then

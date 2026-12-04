@@ -37,12 +37,12 @@ Namespace AllBinary
         End Sub
     
 
-        Public Sub New(ByVal transformInfoInterface As TransformInfoInterface)
+        Public Sub New(ByVal transformInfoInterface_ As TransformInfoInterface)
             Me.jfields_CustomUriTransformView()
         If LogConfigTypes.f_LOGGING.contains(LogConfigTypeFactory.getInstance().f_VIEW) Then
-            Me.f_logUtil.putF("View Name: " & JR.str(transformInfoInterface.getName()), Me, Me.f_commonStrings.f_CONSTRUCTOR)
+            Me.f_logUtil.putF("View Name: " & JR.str(transformInfoInterface_.getName()), Me, Me.f_commonStrings.f_CONSTRUCTOR)
         End If
-        Me.setTransformInfoInterface(transformInfoInterface)
+        Me.setTransformInfoInterface(transformInfoInterface_)
         Me.setTransformDocumentInterface(TransformDocumentFactory.getInstance())
         End Sub
     
@@ -57,8 +57,8 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Sub setTransformInfoInterface(ByVal transformInfoInterface As TransformInfoInterface)
-        Me.f_transformInfoInterface = transformInfoInterface
+        Public Overridable Overloads Sub setTransformInfoInterface(ByVal transformInfoInterface_ As TransformInfoInterface)
+        Me.f_transformInfoInterface = transformInfoInterface_
         End Sub
     
 
@@ -67,8 +67,8 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Sub setTransformDocumentInterface(ByVal transformDocumentInterface As TransformDocumentInterface)
-        Me.f_transformDocumentInterface = transformDocumentInterface
+        Public Overridable Overloads Sub setTransformDocumentInterface(ByVal transformDocumentInterface_ As TransformDocumentInterface)
+        Me.f_transformDocumentInterface = transformDocumentInterface_
         End Sub
     
 
@@ -78,8 +78,8 @@ Namespace AllBinary
     
 
         Public Overridable Overloads Function getDoc() As Document
-        Dim document As Document = Me.getTransformInfoInterface().getDataDocument()
-        Dim dataNode As Node = Me.getTransformDocumentInterface().getDoc().importNode(document.getFirstChild(), True)
+        Dim document_ As Document = Me.getTransformInfoInterface().getDataDocument()
+        Dim dataNode As Node = Me.getTransformDocumentInterface().getDoc().importNode(document_.getFirstChild(), True)
         If dataNode IsNot Nothing Then
             Me.getTransformDocumentInterface().getBaseNode().appendChild(dataNode)
         End If

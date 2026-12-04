@@ -27,10 +27,10 @@ Namespace AllBinary
         End Sub
     
 
-        Public Shared Overloads Function getChangeEvent(ByVal inputRobotInterface As InputRobotInterface) As InputAutomationRobotChangeEvent
-        Dim inputAutomationRobotInterfaceWrapper As InputAutomationRobotInterfaceWrapper = New InputAutomationRobotInterfaceWrapper(inputRobotInterface)
-        Dim inputAutomationRobotChangeEvent As InputAutomationRobotChangeEvent = New InputAutomationRobotChangeEvent(inputAutomationRobotInterfaceWrapper)
-        Return inputAutomationRobotChangeEvent
+        Public Shared Overloads Function getChangeEvent(ByVal inputRobotInterface_ As InputRobotInterface) As InputAutomationRobotChangeEvent
+        Dim inputAutomationRobotInterfaceWrapper_ As InputAutomationRobotInterfaceWrapper = New InputAutomationRobotInterfaceWrapper(inputRobotInterface_)
+        Dim inputAutomationRobotChangeEvent_ As InputAutomationRobotChangeEvent = New InputAutomationRobotChangeEvent(inputAutomationRobotInterfaceWrapper_)
+        Return inputAutomationRobotChangeEvent_
         End Function
     End Class
 

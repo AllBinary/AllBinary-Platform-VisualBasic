@@ -34,8 +34,8 @@ Namespace AllBinary
         End Sub
     
 
-        Public Shared Overloads Function createForm(ByVal commandListener As CommandListener, ByVal title As String, ByVal backgrounBasicColor As BasicColor, ByVal foregroundBasicColor As BasicColor) As CommandForm
-        SaveGameForm.f_FORM = New SaveGameForm(commandListener, title, backgrounBasicColor, foregroundBasicColor)
+        Public Shared Overloads Function createForm(ByVal commandListener_ As CommandListener, ByVal title As String, ByVal backgrounBasicColor As BasicColor, ByVal foregroundBasicColor As BasicColor) As CommandForm
+        SaveGameForm.f_FORM = New SaveGameForm(commandListener_, title, backgrounBasicColor, foregroundBasicColor)
         Return SaveGameForm.f_FORM
         End Function
     
@@ -45,22 +45,22 @@ Namespace AllBinary
         End Function
     
 
-        Public Sub New(ByVal commandListener As CommandListener, ByVal title As String, ByVal backgrounBasicColor As BasicColor, ByVal foregroundBasicColor As BasicColor)
-            MyBase.New(commandListener, title, backgrounBasicColor, foregroundBasicColor)
+        Public Sub New(ByVal commandListener_ As CommandListener, ByVal title As String, ByVal backgrounBasicColor As BasicColor, ByVal foregroundBasicColor As BasicColor)
+            MyBase.New(commandListener_, title, backgrounBasicColor, foregroundBasicColor)
             Me.jfields_SaveGameForm()
         
         Me.f_logUtil.putF(Me.f_commonStrings.f_START, Me, Me.f_commonStrings.f_CONSTRUCTOR)
         Dim timeString As String = JLong.toString(ABSystemWrapper.getInstance().currentTimeMillis())
         Me.f_meUtil.appendItem(Me, New TextField("Name: ", timeString, 30, TextField.f_ANY))
-        Me.initCommands(commandListener)
+        Me.initCommands(commandListener_)
         End Sub
     
 
         Public Overloads Overrides Sub initCommands(ByVal cmdListener As CommandListener)
-        Dim gameCommandsFactory As GameCommandsFactory = GameCommandsFactory.getInstance()
+        Dim gameCommandsFactory_ As GameCommandsFactory = GameCommandsFactory.getInstance()
         Me.removeAllCommands()
-        Me.addCommand(gameCommandsFactory.f_SAVE)
-        Me.addCommand(gameCommandsFactory.f_CLOSE_AND_SHOW_GAME_CANVAS)
+        Me.addCommand(gameCommandsFactory_.f_SAVE)
+        Me.addCommand(gameCommandsFactory_.f_CLOSE_AND_SHOW_GAME_CANVAS)
         Me.setCommandListener(cmdListener)
         End Sub
     End Class

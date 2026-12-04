@@ -31,8 +31,8 @@ Namespace AllBinary
         End Sub
     
 
-        Public Sub New(ByVal transformInfoInterface As TransformInfoInterface)
-            MyBase.New(transformInfoInterface)
+        Public Sub New(ByVal transformInfoInterface_ As TransformInfoInterface)
+            MyBase.New(transformInfoInterface_)
             Me.jfields_EditValidationView()
         
         Dim httpTransformInfoInterface As TransformInfoHttpInterface = CType(Me.getTransformInfoInterface(), TransformInfoHttpInterface)
@@ -100,7 +100,7 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Function toValidationInfoNode(ByVal document As Document) As Node
+        Public Overridable Overloads Function toValidationInfoNode(ByVal document_ As Document) As Node
         Return Nothing
         End Function
     

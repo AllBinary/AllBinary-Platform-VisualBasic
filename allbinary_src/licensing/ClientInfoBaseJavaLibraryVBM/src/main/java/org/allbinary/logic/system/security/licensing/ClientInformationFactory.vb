@@ -27,11 +27,11 @@ Namespace AllBinary
     
 
         Public Overridable Overloads Function getInstance() As ClientInformation
-        Dim logUtil As LogUtil = LogUtil.getInstance()
-        Dim commonStrings As CommonStrings = CommonStrings.getInstance()
-        logUtil.putF(commonStrings.f_NOT_IMPLEMENTED, Me, commonStrings.f_GET_INSTANCE)
-        Dim stringUtil As StringUtil = StringUtil.getInstance()
-        Return New ClientInformation(stringUtil.f_NULL_STRING, stringUtil.f_NULL_STRING, stringUtil.f_NULL_STRING, stringUtil.f_NULL_STRING)
+        Dim logUtil_ As LogUtil = LogUtil.getInstance()
+        Dim commonStrings_ As CommonStrings = CommonStrings.getInstance()
+        logUtil_.putF(commonStrings_.f_NOT_IMPLEMENTED, Me, commonStrings_.f_GET_INSTANCE)
+        Dim stringUtil_ As StringUtil = StringUtil.getInstance()
+        Return New ClientInformation(stringUtil_.f_NULL_STRING, stringUtil_.f_NULL_STRING, stringUtil_.f_NULL_STRING, stringUtil_.f_NULL_STRING)
         End Function
     End Class
 

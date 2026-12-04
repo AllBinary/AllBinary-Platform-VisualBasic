@@ -26,19 +26,19 @@ Namespace AllBinary
         Public f_dy As Integer
     
 
-        Public Shared Overloads Function createAdjustedImageArrayRotationAnimationInfo(ByVal anyType As Object, ByVal animationBehavior As AnimationBehavior) As AdjustedImageArrayRotationAnimation
+        Public Shared Overloads Function createAdjustedImageArrayRotationAnimationInfo(ByVal anyType As Object, ByVal animationBehavior_ As AnimationBehavior) As AdjustedImageArrayRotationAnimation
         Dim imageRotationAnimationInfo As ImageArrayRotationAnimationInfo = CType(anyType, ImageArrayRotationAnimationInfo)
-        Return New AdjustedImageArrayRotationAnimation(imageRotationAnimationInfo.getImageArray(), imageRotationAnimationInfo.getAngleInfoP(), imageRotationAnimationInfo.getTotalAngle(), imageRotationAnimationInfo.getDx(), imageRotationAnimationInfo.getDy(), animationBehavior)
+        Return New AdjustedImageArrayRotationAnimation(imageRotationAnimationInfo.getImageArray(), imageRotationAnimationInfo.getAngleInfoP(), imageRotationAnimationInfo.getTotalAngle(), imageRotationAnimationInfo.getDx(), imageRotationAnimationInfo.getDy(), animationBehavior_)
         End Function
     
 
-        Public Shared Overloads Function createAnimation(ByVal imageArray As Image(), ByVal angleInfo As AngleInfo, ByVal totalAngle As Integer, ByVal animationBehavior As AnimationBehavior) As AdjustedImageArrayRotationAnimation
-        Return New AdjustedImageArrayRotationAnimation(imageArray, angleInfo, totalAngle, -((imageArray(0).getWidth() >> 2)), -((imageArray(0).getHeight() >> 2)), animationBehavior)
+        Public Shared Overloads Function createAnimation(ByVal imageArray As Image(), ByVal angleInfo_ As AngleInfo, ByVal totalAngle As Integer, ByVal animationBehavior_ As AnimationBehavior) As AdjustedImageArrayRotationAnimation
+        Return New AdjustedImageArrayRotationAnimation(imageArray, angleInfo_, totalAngle, -((imageArray(0).getWidth() >> 2)), -((imageArray(0).getHeight() >> 2)), animationBehavior_)
         End Function
     
 
-        Public Sub New(ByVal imageArray As Image(), ByVal angleInfo As AngleInfo, ByVal totalAngle As Integer, ByVal dx As Integer, ByVal dy As Integer, ByVal animationBehavior As AnimationBehavior)
-            MyBase.New(imageArray, angleInfo, totalAngle, animationBehavior)
+        Public Sub New(ByVal imageArray As Image(), ByVal angleInfo_ As AngleInfo, ByVal totalAngle As Integer, ByVal dx As Integer, ByVal dy As Integer, ByVal animationBehavior_ As AnimationBehavior)
+            MyBase.New(imageArray, angleInfo_, totalAngle, animationBehavior_)
         
         Me.init(dx, dy)
         End Sub
@@ -50,8 +50,8 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overloads Overrides Sub paintXY(ByVal graphics As Graphics, ByVal x As Integer, ByVal y As Integer)
-        MyBase.paintXY(graphics, x + Me.f_dx, y + Me.f_dy)
+        Public Overloads Overrides Sub paintXY(ByVal graphics_ As Graphics, ByVal x As Integer, ByVal y As Integer)
+        MyBase.paintXY(graphics_, x + Me.f_dx, y + Me.f_dy)
         End Sub
     
 

@@ -25,10 +25,10 @@ Namespace AllBinary
         Public f_highScoresCanvas As HighScoresCanvas
     
 
-        Public Sub New(ByVal highScoresCanvas As HighScoresCanvas)
+        Public Sub New(ByVal highScoresCanvas_ As HighScoresCanvas)
             MyBase.New(New BasicArrayListD(), New BasicArrayListD(), -1)
         
-        Me.f_highScoresCanvas = highScoresCanvas
+        Me.f_highScoresCanvas = highScoresCanvas_
         End Sub
     
 
@@ -40,25 +40,25 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overloads Overrides Sub onPressGameKeyEvent(ByVal gameKeyEvent As GameKeyEvent)
-        MyBase.onPressGameKeyEvent(gameKeyEvent)
+        Public Overloads Overrides Sub onPressGameKeyEvent(ByVal gameKeyEvent_ As GameKeyEvent)
+        MyBase.onPressGameKeyEvent(gameKeyEvent_)
         Me.update()
         End Sub
     
 
-        Public Overloads Overrides Sub onDownGameKeyEvent(ByVal gameKeyEvent As GameKeyEvent)
-        MyBase.onDownGameKeyEvent(gameKeyEvent)
+        Public Overloads Overrides Sub onDownGameKeyEvent(ByVal gameKeyEvent_ As GameKeyEvent)
+        MyBase.onDownGameKeyEvent(gameKeyEvent_)
         Me.update()
         End Sub
     
 
-        Public Overloads Overrides Sub onUpGameKeyEvent(ByVal gameKeyEvent As GameKeyEvent)
-        MyBase.onUpGameKeyEvent(gameKeyEvent)
+        Public Overloads Overrides Sub onUpGameKeyEvent(ByVal gameKeyEvent_ As GameKeyEvent)
+        MyBase.onUpGameKeyEvent(gameKeyEvent_)
         Me.update()
         End Sub
     
 
-        Public Overridable Overloads Sub paint(ByVal graphics As Graphics)
+        Public Overridable Overloads Sub paint(ByVal graphics_ As Graphics)
         End Sub
     
 

@@ -24,8 +24,8 @@ Namespace AllBinary
         Inherits CustomTextBox
     
 
-        Public Sub New(ByVal cmdListener As CommandListener, ByVal label As String, ByVal text As String, ByVal maxSize As Integer, ByVal constraints As Integer, ByVal font As Font, ByVal backgroundBasicColor As BasicColor, ByVal foregroundBasicColor As BasicColor)
-            MyBase.New(cmdListener, label, text, maxSize, constraints, font, backgroundBasicColor, foregroundBasicColor)
+        Public Sub New(ByVal cmdListener As CommandListener, ByVal label As String, ByVal text As String, ByVal maxSize As Integer, ByVal constraints As Integer, ByVal font_ As Font, ByVal backgroundBasicColor As BasicColor, ByVal foregroundBasicColor As BasicColor)
+            MyBase.New(cmdListener, label, text, maxSize, constraints, font_, backgroundBasicColor, foregroundBasicColor)
         
         Me.getTextFieldItem().setFocus(True)
         End Sub

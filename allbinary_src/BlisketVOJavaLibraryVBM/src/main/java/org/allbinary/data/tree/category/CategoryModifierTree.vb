@@ -34,8 +34,8 @@ Namespace AllBinary
         End Sub
     
 
-        Public Sub New(ByVal categoryFactoryInterface As CategoryFactoryInterface)
-            MyBase.New(categoryFactoryInterface)
+        Public Sub New(ByVal categoryFactoryInterface_ As CategoryFactoryInterface)
+            MyBase.New(categoryFactoryInterface_)
             Me.jfields_CategoryModifierTree()
         
         If LogConfigTypes.f_LOGGING.contains(LogConfigTypeFactory.getInstance().f_CATEGORY) Then

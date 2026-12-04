@@ -39,14 +39,14 @@ Namespace AllBinary
 
         Public Shared Overloads Function isNotified(ByVal helpSet As HelpSet) As Boolean
         Dim isNotified_ As Boolean = False
-        Dim url As URL = helpSet.getHelpSetURL()
+        Dim url_ As URL = helpSet.getHelpSetURL()
         Dim size As Integer = JavaHelpSetNotifier.f_vector.size()
         Dim urlArray As Object() = JavaHelpSetNotifier.f_vector.toArray()
         If True Then
         Dim i As Integer = 0
         Do While i < size
             Dim nextURL As URL = CType(urlArray(i), URL)
-            If JString.compareTo(JR.toString(url), JR.toString(nextURL)) = 0 Then
+            If JString.compareTo(JR.toString(url_), JR.toString(nextURL)) = 0 Then
                 isNotified_ = True
             End If
         jcontinue1:
@@ -54,7 +54,7 @@ Namespace AllBinary
         Loop
         End If
         jbreak1:
-        JavaHelpSetNotifier.f_vector.add(url)
+        JavaHelpSetNotifier.f_vector.add(url_)
         Return isNotified_
         End Function
     End Class

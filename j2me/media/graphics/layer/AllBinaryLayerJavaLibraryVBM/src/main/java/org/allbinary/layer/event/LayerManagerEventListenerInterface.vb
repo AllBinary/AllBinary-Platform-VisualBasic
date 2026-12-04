@@ -22,8 +22,8 @@ Namespace AllBinary
 
     Public Interface LayerManagerEventListenerInterface
         Inherits EventListenerInterface
-        Overloads Sub onCreateLayerManagerEvent(ByVal layerManagerEvent As LayerManagerEvent)
-        Overloads Sub onDeleteLayerManagerEvent(ByVal layerManagerEvent As LayerManagerEvent)
+        Overloads Sub onCreateLayerManagerEvent(ByVal layerManagerEvent_ As LayerManagerEvent)
+        Overloads Sub onDeleteLayerManagerEvent(ByVal layerManagerEvent_ As LayerManagerEvent)
     End Interface
 
 End Namespace

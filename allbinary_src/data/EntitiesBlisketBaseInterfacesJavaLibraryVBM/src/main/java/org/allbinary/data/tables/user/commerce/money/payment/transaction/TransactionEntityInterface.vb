@@ -23,7 +23,7 @@ Namespace AllBinary
     Public Interface TransactionEntityInterface
         Inherits BasicDataTableInterface
         Overloads Sub remove(ByVal userName As String, ByVal orderNumber As String)
-        Overloads Sub add(ByVal userName As String, ByVal orderNumber As String, ByVal paymentTransactionInterface As PaymentTransactionInterface)
+        Overloads Sub add(ByVal userName As String, ByVal orderNumber As String, ByVal paymentTransactionInterface_ As PaymentTransactionInterface)
     End Interface
 
 End Namespace

@@ -51,25 +51,25 @@ Namespace AllBinary
 
         Public Overridable Overloads Function getOperatingSystemInstance() As GenericOperatingSystem
         Try
-            Dim operatingSystems As OperatingSystems = OperatingSystems.getInstance()
-            Dim systemProperties As SystemProperties = SystemProperties.getInstance()
-            Dim osName As String = systemProperties.getName()
-            Dim osArch As String = systemProperties.getArch()
-            Dim osVersion As String = systemProperties.getVersion()
+            Dim operatingSystems_ As OperatingSystems = OperatingSystems.getInstance()
+            Dim systemProperties_ As SystemProperties = SystemProperties.getInstance()
+            Dim osName As String = systemProperties_.getName()
+            Dim osArch As String = systemProperties_.getArch()
+            Dim osVersion As String = systemProperties_.getVersion()
             If Not (Me.f_hasDetected) Then
                 Me.f_logUtil.putF("osName: " & JR.str(osName), Me, Me.f_commonStrings.f_GET_INSTANCE)
                 Me.f_hasDetected = True
-                If JString.indexOf(osName, operatingSystems.f_LINUX) >= 0 Then
+                If JString.indexOf(osName, operatingSystems_.f_LINUX) >= 0 Then
                     If LogConfigTypes.f_LOGGING.contains(LogConfigTypeFactory.getInstance().f_FACTORYERROR) Then
                         Me.f_logUtil.putF("Found a Linux OS", Me, Me.f_commonStrings.f_GET_INSTANCE)
                     End If
                     Me.f_genericOperatingSystem = LinuxOperatingSystemFactory.getInstance().getOperatingSystemInstance()
-                ElseIf JString.indexOf(osName, operatingSystems.f_WINDOWS) >= 0 Then
+                ElseIf JString.indexOf(osName, operatingSystems_.f_WINDOWS) >= 0 Then
                     If LogConfigTypes.f_LOGGING.contains(LogConfigTypeFactory.getInstance().f_FACTORYERROR) Then
                         Me.f_logUtil.putF("Found a Windows OS", Me, Me.f_commonStrings.f_GET_INSTANCE)
                     End If
                     Me.f_genericOperatingSystem = WindowsOperatingSystemFactory.getInstance().getOperatingSystemInstance()
-                ElseIf JString.indexOf(osName, operatingSystems.f_SOLARIS) >= 0 Then
+                ElseIf JString.indexOf(osName, operatingSystems_.f_SOLARIS) >= 0 Then
                     If LogConfigTypes.f_LOGGING.contains(LogConfigTypeFactory.getInstance().f_FACTORYERROR) Then
                         Me.f_logUtil.putF("Found a Solaris OS", Me, Me.f_commonStrings.f_GET_INSTANCE)
                     End If
@@ -77,9 +77,9 @@ Namespace AllBinary
                 Else
                     Throw JR.toThrow(New JException(JR.toString(New StringMaker().append("OS Not Supported: ").append(osName))))
                 End If
-                Dim log As Log = LogFactory.getInstanceF(JR.toString(New StringMaker().append("OperatingSystem Info: ").append(StringUtil.getInstance().toString(Me.f_genericOperatingSystem))), Me, Me.f_commonStrings.f_GET_INSTANCE)
-                JSystem.f_out.println(JR.toString(log))
-                Me.f_logUtil.putL(log)
+                Dim log_ As Log = LogFactory.getInstanceF(JR.toString(New StringMaker().append("OperatingSystem Info: ").append(StringUtil.getInstance().toString(Me.f_genericOperatingSystem))), Me, Me.f_commonStrings.f_GET_INSTANCE)
+                JSystem.f_out.println(JR.toString(log_))
+                Me.f_logUtil.putL(log_)
             End If
             Return Me.f_genericOperatingSystem
         Catch jex1 As System.Exception

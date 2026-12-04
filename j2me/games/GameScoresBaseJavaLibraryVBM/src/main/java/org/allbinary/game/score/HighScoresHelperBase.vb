@@ -37,11 +37,11 @@ Namespace AllBinary
 
         Public Overridable Overloads Sub setHighScoresArray(ByVal highScoresArrayP As HighScores())
         If highScoresArrayP IsNot Nothing Then
-            Dim commonStrings As CommonStrings = CommonStrings.getInstance()
-            Me.f_logUtil.putF(JR.toString(New StringMaker().append(commonStrings.f_START).appendint(highScoresArrayP.Length)), Me, "setHighScoresArray")
+            Dim commonStrings_ As CommonStrings = CommonStrings.getInstance()
+            Me.f_logUtil.putF(JR.toString(New StringMaker().append(commonStrings_.f_START).appendint(highScoresArrayP.Length)), Me, "setHighScoresArray")
         Else
-            Dim commonStrings As CommonStrings = CommonStrings.getInstance()
-            Me.f_logUtil.putF(commonStrings.f_START, Me, "setHighScoresArray")
+            Dim commonStrings_ As CommonStrings = CommonStrings.getInstance()
+            Me.f_logUtil.putF(commonStrings_.f_START, Me, "setHighScoresArray")
         End If
         Me.f_highScoresArrayP = highScoresArrayP
         End Sub

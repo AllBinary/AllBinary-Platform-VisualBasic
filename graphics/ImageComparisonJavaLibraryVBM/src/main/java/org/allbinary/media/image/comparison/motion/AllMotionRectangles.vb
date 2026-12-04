@@ -25,10 +25,10 @@ Namespace AllBinary
         Public Const f_NAME As String = "allMotionRectangles_"
     
 
-        Public Sub New(ByVal imageComparisonResult As ImageComparisonResult)
-            MyBase.New(AllMotionRectangles.f_NAME, imageComparisonResult)
+        Public Sub New(ByVal imageComparisonResult_ As ImageComparisonResult)
+            MyBase.New(AllMotionRectangles.f_NAME, imageComparisonResult_)
         
-        Me.createMotionRectangles(imageComparisonResult)
+        Me.createMotionRectangles(imageComparisonResult_)
         End Sub
     
 
@@ -38,8 +38,8 @@ Namespace AllBinary
         If True Then
         Dim index As Integer = 0
         Do While index < size
-            Dim pixelDelta As PixelDelta = CType(vector.[get](index), PixelDelta)
-            Me.addPixelDeltaToAMotionRectangle(pixelDelta)
+            Dim pixelDelta_ As PixelDelta = CType(vector.[get](index), PixelDelta)
+            Me.addPixelDeltaToAMotionRectangle(pixelDelta_)
         jcontinue1:
             index += 1
         Loop
@@ -48,23 +48,23 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overloads Function addPixelDeltaToExistingMotionRectangle(ByVal pixelDelta As PixelDelta) As Boolean
+        Public Overloads Function addPixelDeltaToExistingMotionRectangle(ByVal pixelDelta_ As PixelDelta) As Boolean
         Dim vector As BasicArrayList = Me.getVector()
         Dim size As Integer = vector.size()
         If True Then
         Dim index As Integer = 0
         Do While index < size
-            Dim motionRectangle As MotionRectangle = CType(vector.[get](index), MotionRectangle)
-            If Me.shouldPixelDeltaPartOfMotionRectangle(motionRectangle, pixelDelta) Then
-                Dim newWidth As Integer = pixelDelta.getPoint().getX() - motionRectangle.getRectangle().f_x
-                Dim newHeight As Integer = pixelDelta.getPoint().getY() - motionRectangle.getRectangle().f_y
-                If newWidth < motionRectangle.getRectangle().f_width Then
-                    newWidth = motionRectangle.getRectangle().f_width
+            Dim motionRectangle_ As MotionRectangle = CType(vector.[get](index), MotionRectangle)
+            If Me.shouldPixelDeltaPartOfMotionRectangle(motionRectangle_, pixelDelta_) Then
+                Dim newWidth As Integer = pixelDelta_.getPoint().getX() - motionRectangle_.getRectangle().f_x
+                Dim newHeight As Integer = pixelDelta_.getPoint().getY() - motionRectangle_.getRectangle().f_y
+                If newWidth < motionRectangle_.getRectangle().f_width Then
+                    newWidth = motionRectangle_.getRectangle().f_width
                 End If
-                If newHeight < motionRectangle.getRectangle().f_height Then
-                    newHeight = motionRectangle.getRectangle().f_height
+                If newHeight < motionRectangle_.getRectangle().f_height Then
+                    newHeight = motionRectangle_.getRectangle().f_height
                 End If
-                motionRectangle.getRectangle().setSize(newWidth, newHeight)
+                motionRectangle_.getRectangle().setSize(newWidth, newHeight)
                 Return True
             End If
         jcontinue2:
@@ -76,36 +76,36 @@ Namespace AllBinary
         End Function
     
 
-        Public Overloads Sub addPixelDeltaToAMotionRectangle(ByVal pixelDelta As PixelDelta)
-        If Not (Me.addPixelDeltaToExistingMotionRectangle(pixelDelta)) Then
-            Dim newRectangle As Rectangle = New Rectangle(pixelDelta.getPoint().getX(), pixelDelta.getPoint().getY(), 1, 1)
-            Dim motionRectangle As MotionRectangle = New MotionRectangle(newRectangle)
-            motionRectangle.getPixelDeltaVector().add(pixelDelta)
-            Me.getVector().add(motionRectangle)
+        Public Overloads Sub addPixelDeltaToAMotionRectangle(ByVal pixelDelta_ As PixelDelta)
+        If Not (Me.addPixelDeltaToExistingMotionRectangle(pixelDelta_)) Then
+            Dim newRectangle As Rectangle = New Rectangle(pixelDelta_.getPoint().getX(), pixelDelta_.getPoint().getY(), 1, 1)
+            Dim motionRectangle_ As MotionRectangle = New MotionRectangle(newRectangle)
+            motionRectangle_.getPixelDeltaVector().add(pixelDelta_)
+            Me.getVector().add(motionRectangle_)
         End If
         End Sub
     
 
-        Public Overloads Function shouldPixelDeltaPartOfMotionRectangle(ByVal motionRectangle As MotionRectangle, ByVal pixelDelta As PixelDelta) As Boolean
+        Public Overloads Function shouldPixelDeltaPartOfMotionRectangle(ByVal motionRectangle_ As MotionRectangle, ByVal pixelDelta_ As PixelDelta) As Boolean
         Dim isPixelLeftOfTheRectangle As Boolean = False
-        If motionRectangle.getRectangle().f_y > pixelDelta.getPoint().getY() Then
+        If motionRectangle_.getRectangle().f_y > pixelDelta_.getPoint().getY() Then
             Throw JR.toThrow(New JException("PixelAboveTheRectangle"))
         End If
-        If motionRectangle.getRectangle().f_x > pixelDelta.getPoint().getX() Then
+        If motionRectangle_.getRectangle().f_x > pixelDelta_.getPoint().getX() Then
             isPixelLeftOfTheRectangle = True
         End If
         If Not (isPixelLeftOfTheRectangle) Then
-            Return Me.isPixelDeltaLikelyPartOfMotionRectangle(motionRectangle, pixelDelta)
+            Return Me.isPixelDeltaLikelyPartOfMotionRectangle(motionRectangle_, pixelDelta_)
         End If
         Return False
         End Function
     
 
-        Public Overloads Function isPixelDeltaLikelyPartOfMotionRectangle(ByVal motionRectangle As MotionRectangle, ByVal pixelDelta As PixelDelta) As Boolean
-        Dim maxX As Integer = motionRectangle.getRectangle().f_x + motionRectangle.getRectangle().f_width
-        Dim maxY As Integer = motionRectangle.getRectangle().f_y + motionRectangle.getRectangle().f_height
-        Dim horizontalDistance As Integer = pixelDelta.getPoint().getX() - maxX
-        Dim verticalDistance As Integer = pixelDelta.getPoint().getY() - maxY
+        Public Overloads Function isPixelDeltaLikelyPartOfMotionRectangle(ByVal motionRectangle_ As MotionRectangle, ByVal pixelDelta_ As PixelDelta) As Boolean
+        Dim maxX As Integer = motionRectangle_.getRectangle().f_x + motionRectangle_.getRectangle().f_width
+        Dim maxY As Integer = motionRectangle_.getRectangle().f_y + motionRectangle_.getRectangle().f_height
+        Dim horizontalDistance As Integer = pixelDelta_.getPoint().getX() - maxX
+        Dim verticalDistance As Integer = pixelDelta_.getPoint().getY() - maxY
         If (horizontalDistance < Me.f_MAX_PIXEL_DISTANCE_THRESHOLD) AndAlso (verticalDistance < Me.f_MAX_PIXEL_DISTANCE_THRESHOLD) Then
             Return True
         End If

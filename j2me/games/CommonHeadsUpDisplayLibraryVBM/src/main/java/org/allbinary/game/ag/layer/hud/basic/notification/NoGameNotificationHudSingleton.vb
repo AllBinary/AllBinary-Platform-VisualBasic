@@ -43,14 +43,14 @@ Namespace AllBinary
         Public Sub New()
             Me.jfields_NoGameNotificationHudSingleton()
         Try
-            Dim basicHudFactory As BasicHudFactory = BasicHudFactory.getInstance()
+            Dim basicHudFactory_ As BasicHudFactory = BasicHudFactory.getInstance()
             Me.f_gameNotificationHud = New NoGameGameNotificationHud()
         Catch jex1 As System.Exception
             Dim jt1 As Object = JR.throwable(jex1)
             If TypeOf jt1 Is JException Then
                 Dim e As JException = jt1
-            Dim commonStrings As CommonStrings = CommonStrings.getInstance()
-            Me.f_logUtil.put(commonStrings.f_EXCEPTION, Me, commonStrings.f_CONSTRUCTOR, e)
+            Dim commonStrings_ As CommonStrings = CommonStrings.getInstance()
+            Me.f_logUtil.put(commonStrings_.f_EXCEPTION, Me, commonStrings_.f_CONSTRUCTOR, e)
             Else
                 Throw
             End If

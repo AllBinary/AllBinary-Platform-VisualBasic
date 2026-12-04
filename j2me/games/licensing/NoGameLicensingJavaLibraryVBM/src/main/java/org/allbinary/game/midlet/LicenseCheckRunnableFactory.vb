@@ -26,7 +26,7 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Function getInstance(ByVal specialDemoGameMidlet As SpecialDemoGameMidlet) As ABRunnable
+        Public Overridable Overloads Function getInstance(ByVal specialDemoGameMidlet_ As SpecialDemoGameMidlet) As ABRunnable
         Return NullABRunnable.getInstance()
         End Function
     End Class

@@ -39,7 +39,7 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Function [get](ByVal anyType As Object, ByVal cryptInterface As CryptInterface) As Object
+        Public Overridable Overloads Function [get](ByVal anyType As Object, ByVal cryptInterface_ As CryptInterface) As Object
         Try
             Dim param As BasicArrayList = New BasicArrayListD()
             Dim serverUrl As String = Me.getClientInfo().getLicenseServer(Me.getServer())
@@ -51,13 +51,13 @@ Namespace AllBinary
             stringBuffer.append(Me.f_SEP)
             stringBuffer.append(serverUrl)
             Me.f_logUtil.putF(JR.toString(stringBuffer), Me, Me.f_commonStrings.f_GET)
-            Dim xmlRpcClient As XmlRpcClient = New XmlRpcClient(serverUrl)
-            Me.setClient(xmlRpcClient)
-            xmlRpcClient.setBasicAuthentication(StringUtil.getInstance().f_EMPTY_STRING, StringUtil.getInstance().f_EMPTY_STRING)
-            Dim hashtable As ABHashtable = CType(anyType, ABHashtable)
-            Me.f_logUtil.putF(JR.str(Me.f_CLIENT_INFO) & JR.str(JR.toString(hashtable)), Me, Me.f_commonStrings.f_GET)
-            param.add(hashtable)
-            Dim result As Object = xmlRpcClient.executeWithCrypt(Me.getRemoteMethod(), param, cryptInterface)
+            Dim xmlRpcClient_ As XmlRpcClient = New XmlRpcClient(serverUrl)
+            Me.setClient(xmlRpcClient_)
+            xmlRpcClient_.setBasicAuthentication(StringUtil.getInstance().f_EMPTY_STRING, StringUtil.getInstance().f_EMPTY_STRING)
+            Dim hashtable_ As ABHashtable = CType(anyType, ABHashtable)
+            Me.f_logUtil.putF(JR.str(Me.f_CLIENT_INFO) & JR.str(JR.toString(hashtable_)), Me, Me.f_commonStrings.f_GET)
+            param.add(hashtable_)
+            Dim result As Object = xmlRpcClient_.executeWithCrypt(Me.getRemoteMethod(), param, cryptInterface_)
             Me.f_logUtil.putF(JR.str(Me.f_RESULT) & JR.str(JR.toString(result)), Me, Me.f_commonStrings.f_GET)
             XmlRpcAbeClient.f_isOnline = True
             Return result

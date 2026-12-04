@@ -46,8 +46,8 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Sub setUserEmailConfigurationInterface(ByVal userEmailConfigurationInterface As UserEmailConfigurationInterface)
-        Me.f_userEmailConfigurationInterface = userEmailConfigurationInterface
+        Public Overridable Overloads Sub setUserEmailConfigurationInterface(ByVal userEmailConfigurationInterface_ As UserEmailConfigurationInterface)
+        Me.f_userEmailConfigurationInterface = userEmailConfigurationInterface_
         End Sub
     
 
@@ -61,13 +61,13 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Sub setTimeCreated(ByVal timeCreated As TimeCreated)
-        Me.f_timeCreated = timeCreated
+        Public Overridable Overloads Sub setTimeCreated(ByVal timeCreated_ As TimeCreated)
+        Me.f_timeCreated = timeCreated_
         End Sub
     
 
-        Public Overridable Overloads Sub setTimeLastModified(ByVal timeLastModified As TimeLastModified)
-        Me.f_timeLastModified = timeLastModified
+        Public Overridable Overloads Sub setTimeLastModified(ByVal timeLastModified_ As TimeLastModified)
+        Me.f_timeLastModified = timeLastModified_
         End Sub
 
         Private Function jimpl_UserConfigurationInterface_getUserEmailConfigurationInterface_1() As UserEmailConfigurationInterface Implements UserConfigurationInterface.getUserEmailConfigurationInterface

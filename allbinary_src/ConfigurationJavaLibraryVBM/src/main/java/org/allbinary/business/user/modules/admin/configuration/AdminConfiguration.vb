@@ -60,9 +60,9 @@ Namespace AllBinary
     
 
         Public Overridable Overloads Sub write()
-        Dim contextConfigurationDomDocumentMapping As ContextConfigurationDomDocumentMapping = New ContextConfigurationDomDocumentMapping(Me.getContextConfigurationInterface())
-        Dim cryptFileWriter As CryptFileWriter = New CryptFileWriter(ContextConfigurationData.getInstance().f_UNCRYPTED_EXTENSION, ContextConfigurationData.getInstance().f_ENCRYPTED_EXTENSION)
-        cryptFileWriter.write(ContextConfigurationPathUtil.getAbPath(AdminConfigurationData.f_CONTEXTNAME), contextConfigurationDomDocumentMapping.toXmlDoc())
+        Dim contextConfigurationDomDocumentMapping_ As ContextConfigurationDomDocumentMapping = New ContextConfigurationDomDocumentMapping(Me.getContextConfigurationInterface())
+        Dim cryptFileWriter_ As CryptFileWriter = New CryptFileWriter(ContextConfigurationData.getInstance().f_UNCRYPTED_EXTENSION, ContextConfigurationData.getInstance().f_ENCRYPTED_EXTENSION)
+        cryptFileWriter_.write(ContextConfigurationPathUtil.getAbPath(AdminConfigurationData.f_CONTEXTNAME), contextConfigurationDomDocumentMapping_.toXmlDoc())
         End Sub
     
 
@@ -71,8 +71,8 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Sub setContextConfigurationInterface(ByVal contextConfigurationInterface As ContextConfigurationInterface)
-        Me.f_contextConfigurationInterface = contextConfigurationInterface
+        Public Overridable Overloads Sub setContextConfigurationInterface(ByVal contextConfigurationInterface_ As ContextConfigurationInterface)
+        Me.f_contextConfigurationInterface = contextConfigurationInterface_
         End Sub
 
         Private Sub jimpl_AdminConfigurationInterface_write_1() Implements AdminConfigurationInterface.write

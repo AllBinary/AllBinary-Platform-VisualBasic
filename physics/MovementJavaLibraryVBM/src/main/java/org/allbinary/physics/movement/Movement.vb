@@ -32,7 +32,7 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Sub process(ByVal layer As AllBinaryGameLayer)
+        Public Overridable Overloads Sub process(ByVal layer_ As AllBinaryGameLayer)
         End Sub
     
 

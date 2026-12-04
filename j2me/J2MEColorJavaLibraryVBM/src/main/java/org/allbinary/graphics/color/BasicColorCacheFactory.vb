@@ -48,13 +48,13 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Function getAndOrCreate(ByVal [integer] As Object) As BasicColor
-        Dim basicColor As BasicColor = CType(Me.f_hashtable.[get]([integer]), BasicColor)
-        If basicColor Is Nothing Then
-            basicColor = BasicColorFactory.getInstance().createInstance(JR.intValue([integer]))
-            Me.f_hashtable.put([integer], basicColor)
+        Public Overridable Overloads Function getAndOrCreate(ByVal integer_ As Object) As BasicColor
+        Dim basicColor_ As BasicColor = CType(Me.f_hashtable.[get](integer_), BasicColor)
+        If basicColor_ Is Nothing Then
+            basicColor_ = BasicColorFactory.getInstance().createInstance(JR.intValue(integer_))
+            Me.f_hashtable.put(integer_, basicColor_)
         End If
-        Return basicColor
+        Return basicColor_
         End Function
     End Class
 

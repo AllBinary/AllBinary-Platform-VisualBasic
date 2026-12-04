@@ -44,41 +44,41 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Sub updateMeasurement(ByVal graphics As Graphics)
-        Dim font As Font = graphics.getFont()
-        Me.f_charHeight = font.getHeight()
+        Public Overridable Overloads Sub updateMeasurement(ByVal graphics_ As Graphics)
+        Dim font_ As Font = graphics_.getFont()
+        Me.f_charHeight = font_.getHeight()
         Me.f_myFontProcessor = MyFontProcessor.getInstance()
         End Sub
     
 
         Public Overridable Overloads Sub onEvent(ByVal eventObject As AllBinaryEventObject)
-        Dim colorChangeEvent As ColorChangeEvent = CType(eventObject, ColorChangeEvent)
-        Me.f_basicColor = colorChangeEvent.getBasicColorP()
+        Dim colorChangeEvent_ As ColorChangeEvent = CType(eventObject, ColorChangeEvent)
+        Me.f_basicColor = colorChangeEvent_.getBasicColorP()
         End Sub
     
 
-        Public Overloads Overrides Sub paint(ByVal graphics As Graphics)
-        Me.f_myFontProcessor.process(graphics)
+        Public Overloads Overrides Sub paint(ByVal graphics_ As Graphics)
+        Me.f_myFontProcessor.process(graphics_)
         Dim width As Integer = Me.f_displayInfoSingleton.getLastWidth()
         Dim height As Integer = Me.f_displayInfoSingleton.getLastHeight()
-        graphics.setColor(Me.getBasicColorP().intValue())
+        graphics_.setColor(Me.getBasicColorP().intValue())
         Dim heading As String = Me.f_highScores.getHeading()
-        Dim topScoresWidth As Integer = (graphics.getFont().stringWidth(heading) >> 1)
+        Dim topScoresWidth As Integer = (graphics_.getFont().stringWidth(heading) >> 1)
         Dim charHeight As Integer = Me.f_charHeight
-        graphics.drawString(heading, (width >> 1) - topScoresWidth, charHeight, Me.f_anchor)
-        graphics.drawString(Me.f_highScores.getColumnOneHeading(), 10, charHeight * 3, Me.f_anchor)
+        graphics_.drawString(heading, (width >> 1) - topScoresWidth, charHeight, Me.f_anchor)
+        graphics_.drawString(Me.f_highScores.getColumnOneHeading(), 10, charHeight * 3, Me.f_anchor)
         Dim columnTwoHeading As String = Me.f_highScores.getColumnTwoHeading()
-        Dim columnTwoHeadingWidth As Integer = graphics.getFont().stringWidth(columnTwoHeading)
-        graphics.drawString(columnTwoHeading, (width - 10) - columnTwoHeadingWidth, charHeight * 3, Me.f_anchor)
+        Dim columnTwoHeadingWidth As Integer = graphics_.getFont().stringWidth(columnTwoHeading)
+        graphics_.drawString(columnTwoHeading, (width - 10) - columnTwoHeadingWidth, charHeight * 3, Me.f_anchor)
         Dim index As Integer = 4
         Dim largestSecondColumnWidth As Integer = columnTwoHeadingWidth
         Dim list As BasicArrayList = Me.f_highScores.getList()
         Dim size As Integer = list.size()
         Dim vectorIndex As Integer = 0
-        Dim highScore As HighScore = Nothing
+        Dim highScore_ As HighScore = Nothing
         Do While (vectorIndex < size) AndAlso ((charHeight * index) < (height - (charHeight * 2)))
-            highScore = CType(list.f_objectArray(vectorIndex), HighScore)
-            Dim nextScoreWidth As Integer = graphics.getFont().stringWidth(highScore.getScoreString())
+            highScore_ = CType(list.f_objectArray(vectorIndex), HighScore)
+            Dim nextScoreWidth As Integer = graphics_.getFont().stringWidth(highScore_.getScoreString())
             If nextScoreWidth > largestSecondColumnWidth Then
                 largestSecondColumnWidth = nextScoreWidth
             End If
@@ -88,9 +88,9 @@ Namespace AllBinary
         jbreak1:
         vectorIndex = 0
         Do While (vectorIndex < size) AndAlso ((charHeight * index) < (height - (charHeight * 2)))
-            highScore = CType(list.f_objectArray(vectorIndex), HighScore)
-            graphics.drawString(highScore.getName(), 10, charHeight * index, Me.f_anchor)
-            graphics.drawString(highScore.getScoreString(), (width - 10) - largestSecondColumnWidth, charHeight * index, Me.f_anchor)
+            highScore_ = CType(list.f_objectArray(vectorIndex), HighScore)
+            graphics_.drawString(highScore_.getName(), 10, charHeight * index, Me.f_anchor)
+            graphics_.drawString(highScore_.getScoreString(), (width - 10) - largestSecondColumnWidth, charHeight * index, Me.f_anchor)
             index += 1
             vectorIndex += 1
         jcontinue2:
@@ -99,8 +99,8 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overloads Overrides Sub setBasicColorP(ByVal basicColor As BasicColor)
-        Me.f_basicColor = basicColor
+        Public Overloads Overrides Sub setBasicColorP(ByVal basicColor_ As BasicColor)
+        Me.f_basicColor = basicColor_
         End Sub
     
 
@@ -109,8 +109,8 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Sub setHighScores(ByVal highScores As HighScores)
-        Me.f_highScores = highScores
+        Public Overridable Overloads Sub setHighScores(ByVal highScores_ As HighScores)
+        Me.f_highScores = highScores_
         End Sub
 
         Private Sub jimpl_UpdateMyFontInterface_updateMeasurement_1(ByVal jp0 As Graphics) Implements UpdateMyFontInterface.updateMeasurement

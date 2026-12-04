@@ -19,20 +19,20 @@ Namespace AllBinary
         End Sub
     
 
-        Public Sub New(ByVal name As String, ByVal movement As Movement, ByVal animationInterface As Animation, ByVal rectangle As Rectangle, ByVal viewPosition As ViewPositionBase, ByVal timeDelay As Integer)
-            MyBase.New(name, RemoteInfo.f_REMOTE_INFO, -1, movement, animationInterface, SimpleWeaponLayer.createDestroyed(), rectangle, viewPosition)
+        Public Sub New(ByVal name As String, ByVal movement_ As Movement, ByVal animationInterface_ As Animation, ByVal rectangle_ As Rectangle, ByVal viewPosition As ViewPositionBase, ByVal timeDelay As Integer)
+            MyBase.New(name, RemoteInfo.f_REMOTE_INFO, -1, movement_, animationInterface_, SimpleWeaponLayer.createDestroyed(), rectangle_, viewPosition)
             Me.jfields_TempExplosionWeaponLayer()
         
         Me.f_timeDelayHelper.f_delay = timeDelay
         End Sub
     
 
-        Public Overloads Overrides Sub processTick(ByVal allBinaryLayerManager As AllBinaryLayerManager)
+        Public Overloads Overrides Sub processTick(ByVal allBinaryLayerManager_ As AllBinaryLayerManager)
         If Me.f_timeDelayHelper.isTime(GameTickTimeDelayHelperFactory.getInstance().f_startTime) Then
             Me.getCollidableInferface().collide(Me, Me)
             Me.f_totalDamage = Me.getInitDamage() + 1
         End If
-        MyBase.processTick(allBinaryLayerManager)
+        MyBase.processTick(allBinaryLayerManager_)
         End Sub
     End Class
 

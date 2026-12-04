@@ -24,7 +24,7 @@ Namespace AllBinary
         Inherits EventListenerInterface
         Overloads Sub onDemoStart()
         Overloads Sub onGameStart()
-        Overloads Sub onDemoGameMidletEvent(ByVal demoGameMidletEvent As DemoGameMidletEvent)
+        Overloads Sub onDemoGameMidletEvent(ByVal demoGameMidletEvent_ As DemoGameMidletEvent)
     End Interface
 
 End Namespace

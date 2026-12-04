@@ -70,21 +70,21 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Function isCollisionInterface(ByVal ownerLayer As CollidableCompositeLayer, ByVal collidableInterfaceCompositeInterface As CollidableInterfaceCompositeInterface) As Boolean
-        Return Me.f_layerCollisionUtil.isCollision(ownerLayer, CType(collidableInterfaceCompositeInterface, AllBinaryLayer))
+        Public Overridable Overloads Function isCollisionInterface(ByVal ownerLayer As CollidableCompositeLayer, ByVal collidableInterfaceCompositeInterface_ As CollidableInterfaceCompositeInterface) As Boolean
+        Return Me.f_layerCollisionUtil.isCollision(ownerLayer, CType(collidableInterfaceCompositeInterface_, AllBinaryLayer))
         End Function
     
 
-        Public Overridable Overloads Sub collideInterface(ByVal ownerLayer As CollidableCompositeLayer, ByVal collidableInterfaceCompositeInterface As CollidableInterfaceCompositeInterface)
+        Public Overridable Overloads Sub collideInterface(ByVal ownerLayer As CollidableCompositeLayer, ByVal collidableInterfaceCompositeInterface_ As CollidableInterfaceCompositeInterface)
         Throw JR.toThrow(New JException(Me.f_commonStrings.f_NOT_IMPLEMENTED))
         End Sub
     
 
-        Public Overridable Overloads Sub paint(ByVal ownerLayer As CollidableCompositeLayer, ByVal graphics As Graphics)
+        Public Overridable Overloads Sub paint(ByVal ownerLayer As CollidableCompositeLayer, ByVal graphics_ As Graphics)
         End Sub
     
 
-        Public Overridable Overloads Function getCollisionTypeWith(ByVal layerInterface As AllBinaryLayer) As CollisionType
+        Public Overridable Overloads Function getCollisionTypeWith(ByVal layerInterface_ As AllBinaryLayer) As CollisionType
         Return CollisionTypeFactory.getInstance().f_NONE
         End Function
 

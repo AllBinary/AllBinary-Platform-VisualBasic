@@ -32,7 +32,7 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overloads Overrides Sub load(ByVal gl As GL10, ByVal target As Integer, ByVal level As Integer, ByVal image As Image, ByVal border As Integer, ByVal flip As Boolean)
+        Public Overloads Overrides Sub load(ByVal gl_ As GL10, ByVal target As Integer, ByVal level As Integer, ByVal image_ As Image, ByVal border As Integer, ByVal flip As Boolean)
         Throw JR.toThrow(New JRuntimeException())
         End Sub
     End Class

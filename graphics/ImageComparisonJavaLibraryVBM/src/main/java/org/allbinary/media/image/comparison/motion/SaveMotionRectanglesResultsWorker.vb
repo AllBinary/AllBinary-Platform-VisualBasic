@@ -44,14 +44,14 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Sub onMotionRectanglesImageComparisonResultsEvent(ByVal motionRectanglesResultsEvent As MotionRectanglesResultsEvent)
-        Me.getMotionRectanglesVector().add(motionRectanglesResultsEvent)
+        Public Overridable Overloads Sub onMotionRectanglesImageComparisonResultsEvent(ByVal motionRectanglesResultsEvent_ As MotionRectanglesResultsEvent)
+        Me.getMotionRectanglesVector().add(motionRectanglesResultsEvent_)
         Me.run()
         End Sub
     
 
-        Public Overridable Overloads Sub onEvent(ByVal allBinaryEventObject As AllBinaryEventObject)
-        Me.onMotionRectanglesImageComparisonResultsEvent(CType(allBinaryEventObject, MotionRectanglesResultsEvent))
+        Public Overridable Overloads Sub onEvent(ByVal allBinaryEventObject_ As AllBinaryEventObject)
+        Me.onMotionRectanglesImageComparisonResultsEvent(CType(allBinaryEventObject_, MotionRectanglesResultsEvent))
         End Sub
     
 
@@ -71,10 +71,10 @@ Namespace AllBinary
             Me.setRunning(True)
             Dim timeHelper As TimeDelayHelper = New TimeDelayHelper(1000)
             timeHelper.setStartTimeTNT()
-            Dim motionRectanglesResultsEvent As MotionRectanglesResultsEvent = CType(Me.getMotionRectanglesVector().[get](0), MotionRectanglesResultsEvent)
-            Dim motionRectangles As MotionRectangles = motionRectanglesResultsEvent.getMotionRectangles()
-            Call New MotionRectanglesImageInputOutput().save(motionRectangles, motionRectanglesResultsEvent.getFrame())
-            Me.getMotionRectanglesVector().remove(motionRectangles)
+            Dim motionRectanglesResultsEvent_ As MotionRectanglesResultsEvent = CType(Me.getMotionRectanglesVector().[get](0), MotionRectanglesResultsEvent)
+            Dim motionRectangles_ As MotionRectangles = motionRectanglesResultsEvent_.getMotionRectangles()
+            Call New MotionRectanglesImageInputOutput().save(motionRectangles_, motionRectanglesResultsEvent_.getFrame())
+            Me.getMotionRectanglesVector().remove(motionRectangles_)
             Me.f_logUtil.putF(JR.str(CommonLabels.getInstance().f_ELAPSED) & JR.str(timeHelper.getElapsedTNT()), Me, Me.f_commonStrings.f_RUN)
             Me.f_logUtil.putF(Me.f_commonStrings.f_END, Me, Me.f_commonStrings.f_RUN)
         Catch jex1 As System.Exception

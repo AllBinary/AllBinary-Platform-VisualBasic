@@ -35,9 +35,9 @@ Namespace AllBinary
 
         Public Sub New()
             Me.jfields_DefaultGameInitializationListener()
-        Dim gameInitializedEventHandler As GameInitializedEventHandler = GameInitializedEventHandler.getInstance()
-        gameInitializedEventHandler.removeAllListeners()
-        gameInitializedEventHandler.addListenerInterface(CType(Me, GameInitializedListenerInterface))
+        Dim gameInitializedEventHandler_ As GameInitializedEventHandler = GameInitializedEventHandler.getInstance()
+        gameInitializedEventHandler_.removeAllListeners()
+        gameInitializedEventHandler_.addListenerInterface(CType(Me, GameInitializedListenerInterface))
         End Sub
     
 
@@ -46,18 +46,18 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Sub onGameInitialized(ByVal gameInitializedEvent As GameInitializedEvent)
+        Public Overridable Overloads Sub onGameInitialized(ByVal gameInitializedEvent_ As GameInitializedEvent)
         Dim ON_GAME_INITIALIZED As String = "onGameInitialized"
-        Dim commonStrings As CommonStrings = CommonStrings.getInstance()
+        Dim commonStrings_ As CommonStrings = CommonStrings.getInstance()
         Try
-            Me.f_logUtil.putF(commonStrings.f_START, Me, ON_GAME_INITIALIZED)
+            Me.f_logUtil.putF(commonStrings_.f_START, Me, ON_GAME_INITIALIZED)
             Do While Not (Me.f_swtJOGLProcessor.isHolderCreated())
-                Me.f_logUtil.putF(commonStrings.f_UPDATE, Me, ON_GAME_INITIALIZED)
+                Me.f_logUtil.putF(commonStrings_.f_UPDATE, Me, ON_GAME_INITIALIZED)
                 Thread.sleep(20)
             jcontinue1:
             Loop
             jbreak1:
-            FeatureResourceInitializationUtil.getInstance().init(gameInitializedEvent.getLevel())
+            FeatureResourceInitializationUtil.getInstance().init(gameInitializedEvent_.getLevel())
             If Me.f_firstTime Then
                 Me.f_firstTime = False
             Else
@@ -67,7 +67,7 @@ Namespace AllBinary
             Dim jt1 As Object = JR.throwable(jex1)
             If TypeOf jt1 Is JException Then
                 Dim e As JException = jt1
-            Me.f_logUtil.put(commonStrings.f_EXCEPTION, Me, ON_GAME_INITIALIZED, e)
+            Me.f_logUtil.put(commonStrings_.f_EXCEPTION, Me, ON_GAME_INITIALIZED, e)
             Else
                 Throw
             End If

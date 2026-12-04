@@ -51,8 +51,8 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Sub add(ByVal gameConfiguration As GameConfiguration)
-        Me.f_list.add(gameConfiguration)
+        Public Overridable Overloads Sub add(ByVal gameConfiguration_ As GameConfiguration)
+        Me.f_list.add(gameConfiguration_)
         End Sub
     
 

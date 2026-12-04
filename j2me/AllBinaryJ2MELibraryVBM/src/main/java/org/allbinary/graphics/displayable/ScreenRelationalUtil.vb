@@ -24,8 +24,8 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Function getScaleImage(ByVal image As Image) As Single
-        Return Me.getScaleWH(image.getWidth(), image.getHeight())
+        Public Overridable Overloads Function getScaleImage(ByVal image_ As Image) As Single
+        Return Me.getScaleWH(image_.getWidth(), image_.getHeight())
         End Function
     
 
@@ -35,10 +35,10 @@ Namespace AllBinary
     
 
         Public Overridable Overloads Function getScaleWHA(ByVal aWidth As Integer, ByVal aHeight As Integer, ByVal add As Integer) As Single
-        Dim displayInfoSingleton As DisplayInfoSingleton = DisplayInfoSingleton.getInstance()
-        Dim last As Integer() = displayInfoSingleton.getLast()
-        Dim width As Single = CSng(last(displayInfoSingleton.f_WIDTH))
-        Dim height As Single = CSng(last(displayInfoSingleton.f_HEIGHT))
+        Dim displayInfoSingleton_ As DisplayInfoSingleton = DisplayInfoSingleton.getInstance()
+        Dim last As Integer() = displayInfoSingleton_.getLast()
+        Dim width As Single = CSng(last(displayInfoSingleton_.f_WIDTH))
+        Dim height As Single = CSng(last(displayInfoSingleton_.f_HEIGHT))
         Dim largestSize As Single = width
         If largestSize < height Then
             largestSize = height

@@ -22,7 +22,7 @@ Namespace AllBinary
 
     Public Interface MovementInterface
         Overloads Sub init(ByVal speedBasicDecimal As BasicDecimal, ByVal angle As Integer, ByVal otherAngle As Integer)
-        Overloads Sub process(ByVal layer As AllBinaryGameLayer)
+        Overloads Sub process(ByVal layer_ As AllBinaryGameLayer)
         Overloads Sub [stop]()
     End Interface
 

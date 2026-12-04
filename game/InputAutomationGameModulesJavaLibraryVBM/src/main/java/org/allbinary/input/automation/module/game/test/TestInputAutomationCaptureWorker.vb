@@ -38,20 +38,20 @@ Namespace AllBinary
         End Sub
     
 
-        Public Sub New(ByVal inputAutomationActionInterface As InputAutomationActionInterface, ByVal genericProfileActions As GenericProfileActions, ByVal imageComparatorConstraintsInterface As ImageComparatorConstraintsInterface, ByVal motionRectangleConstraintsInterface As MotionRectangleConstraintsInterface)
-            MyBase.New(inputAutomationActionInterface)
+        Public Sub New(ByVal inputAutomationActionInterface_ As InputAutomationActionInterface, ByVal genericProfileActions_ As GenericProfileActions, ByVal imageComparatorConstraintsInterface_ As ImageComparatorConstraintsInterface, ByVal motionRectangleConstraintsInterface_ As MotionRectangleConstraintsInterface)
+            MyBase.New(inputAutomationActionInterface_)
             Me.jfields_TestInputAutomationCaptureWorker()
         
         Me.f_logUtil.putF(Me.f_MESSAGE, Me, Me.f_commonStrings.f_CONSTRUCTOR)
-        Me.setGenericProfileActions(genericProfileActions)
+        Me.setGenericProfileActions(genericProfileActions_)
         End Sub
     
 
         Public Overridable Overloads Sub processDataWorkerResults()
-        Dim cacheInterface As J2SECacheInterface = CType(CapturedBufferedImagesCacheSingleton.getInstance(), J2SECacheInterface)
-        If cacheInterface.keySet().size() > 0 Then
+        Dim cacheInterface_ As J2SECacheInterface = CType(CapturedBufferedImagesCacheSingleton.getInstance(), J2SECacheInterface)
+        If cacheInterface_.keySet().size() > 0 Then
             Me.f_logUtil.putF(Me.f_IMAGE_AVAILABLE_SO_PROCESSING, Me, Me.f_PROCESS_DATA_WORKER_RESULTS)
-            Dim anyType As Object = cacheInterface.keySet().toArray()(0)
+            Dim anyType As Object = cacheInterface_.keySet().toArray()(0)
             Dim hashMap As HashMap = Me.getGenericProfileActions().getHashMap()
             Dim [set] As [Set] = hashMap.keySet()
             Dim actionNameArray As Object() = [set].toArray()
@@ -60,15 +60,15 @@ Namespace AllBinary
             Dim index As Integer = 0
             Do While index < size
                 Dim actionNameString As String = CType(actionNameArray(index), String)
-                Dim genericProfileAction As GenericProfileAction = CType(hashMap.[get](actionNameString), GenericProfileAction)
-                Dim genericProfileActionScript As GenericProfileActionScript = genericProfileAction.getGenericProfileActionScript()
-                Dim vector As BasicArrayList = genericProfileActionScript.getProfileActionConditionInterfaceVector()
+                Dim genericProfileAction_ As GenericProfileAction = CType(hashMap.[get](actionNameString), GenericProfileAction)
+                Dim genericProfileActionScript_ As GenericProfileActionScript = genericProfileAction_.getGenericProfileActionScript()
+                Dim vector As BasicArrayList = genericProfileActionScript_.getProfileActionConditionInterfaceVector()
             jcontinue1:
                 index += 1
             Loop
             End If
             jbreak1:
-            cacheInterface.[get](anyType)
+            cacheInterface_.[get](anyType)
         Else
             Me.f_logUtil.putF(Me.f_IMAGE_NOT_AVAILABLE, Me, Me.f_PROCESS_DATA_WORKER_RESULTS)
         End If
@@ -87,8 +87,8 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Sub setGenericProfileActions(ByVal genericProfileActions As GenericProfileActions)
-        Me.f_genericProfileActions = genericProfileActions
+        Public Overridable Overloads Sub setGenericProfileActions(ByVal genericProfileActions_ As GenericProfileActions)
+        Me.f_genericProfileActions = genericProfileActions_
         End Sub
     End Class
 

@@ -34,11 +34,11 @@ Namespace AllBinary
         End Sub
     
 
-        Public Sub New(ByVal midlet As AllBinaryMidlet, ByVal processor As Processor, ByVal isProgress As Boolean)
+        Public Sub New(ByVal midlet_ As AllBinaryMidlet, ByVal processor_ As Processor, ByVal isProgress As Boolean)
             Me.jfields_ExitRunnable()
-        Me.f_midlet = midlet
+        Me.f_midlet = midlet_
         Me.f_isProgress = isProgress
-        Me.f_processor = processor
+        Me.f_processor = processor_
         End Sub
     
 

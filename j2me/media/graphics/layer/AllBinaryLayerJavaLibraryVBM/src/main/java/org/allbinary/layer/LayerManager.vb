@@ -34,13 +34,13 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Function contains(ByVal layerInterface As AllBinaryLayer) As Boolean
-        Return Me.f_list.contains(layerInterface)
+        Public Overridable Overloads Function contains(ByVal layerInterface_ As AllBinaryLayer) As Boolean
+        Return Me.f_list.contains(layerInterface_)
         End Function
     
 
-        Public Overridable Overloads Sub update(ByVal layerInterface As AllBinaryLayer)
-        Dim had As Boolean = Me.f_list.remove(layerInterface)
+        Public Overridable Overloads Sub update(ByVal layerInterface_ As AllBinaryLayer)
+        Dim had As Boolean = Me.f_list.remove(layerInterface_)
         If had Then
             Dim nextLayerInterface As AllBinaryLayer = Nothing
             Dim size As Integer = Me.f_list.size()
@@ -48,8 +48,8 @@ Namespace AllBinary
             Dim index As Integer = 0
             Do While index < size
                 nextLayerInterface = CType(Me.f_list.[get](index), AllBinaryLayer)
-                If layerInterface.getZP() > nextLayerInterface.getZP() Then
-                    Me.f_list.addAt(index, layerInterface)
+                If layerInterface_.getZP() > nextLayerInterface.getZP() Then
+                    Me.f_list.addAt(index, layerInterface_)
                     Return
                 End If
             jcontinue1:
@@ -57,20 +57,20 @@ Namespace AllBinary
             Loop
             End If
             jbreak1:
-            Me.f_list.add(layerInterface)
+            Me.f_list.add(layerInterface_)
         End If
         End Sub
     
 
-        Public Overridable Overloads Sub insert(ByVal layerInterface As AllBinaryLayer)
+        Public Overridable Overloads Sub insert(ByVal layerInterface_ As AllBinaryLayer)
         Dim nextLayerInterface As AllBinaryLayer = Nothing
         Dim size As Integer = Me.f_list.size()
         If True Then
         Dim index As Integer = 0
         Do While index < size
             nextLayerInterface = CType(Me.f_list.[get](index), AllBinaryLayer)
-            If layerInterface.getZP() > nextLayerInterface.getZP() Then
-                Me.appendAt(layerInterface, index)
+            If layerInterface_.getZP() > nextLayerInterface.getZP() Then
+                Me.appendAt(layerInterface_, index)
                 Return
             End If
         jcontinue2:
@@ -78,27 +78,27 @@ Namespace AllBinary
         Loop
         End If
         jbreak2:
-        Me.append(layerInterface)
+        Me.append(layerInterface_)
         End Sub
     
 
-        Public Overridable Overloads Sub append(ByVal layerInterface As AllBinaryLayer)
-        Me.f_layerManagerLogging.append(layerInterface)
-        Me.f_list.add(layerInterface)
+        Public Overridable Overloads Sub append(ByVal layerInterface_ As AllBinaryLayer)
+        Me.f_layerManagerLogging.append(layerInterface_)
+        Me.f_list.add(layerInterface_)
         End Sub
     
 
-        Public Overridable Overloads Sub appendAt(ByVal layerInterface As AllBinaryLayer, ByVal index As Integer)
-        Me.f_layerManagerLogging.appendAt(layerInterface, index)
-        Me.f_list.addAt(index, layerInterface)
+        Public Overridable Overloads Sub appendAt(ByVal layerInterface_ As AllBinaryLayer, ByVal index As Integer)
+        Me.f_layerManagerLogging.appendAt(layerInterface_, index)
+        Me.f_list.addAt(index, layerInterface_)
         End Sub
     
 
-        Public Overridable Overloads Sub remove(ByVal layerInterface As AllBinaryLayer)
+        Public Overridable Overloads Sub remove(ByVal layerInterface_ As AllBinaryLayer)
         If True Then
-            Me.f_layerManagerLogging.remove(layerInterface)
-            Dim result As Boolean = Me.f_list.remove(layerInterface)
-            Me.f_layerManagerLogging.removeResult(Me, layerInterface, result)
+            Me.f_layerManagerLogging.remove(layerInterface_)
+            Dim result As Boolean = Me.f_list.remove(layerInterface_)
+            Me.f_layerManagerLogging.removeResult(Me, layerInterface_, result)
         End If
         End Sub
     

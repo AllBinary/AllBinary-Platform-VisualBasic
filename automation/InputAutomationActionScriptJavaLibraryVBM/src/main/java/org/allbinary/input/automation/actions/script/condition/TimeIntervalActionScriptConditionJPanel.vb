@@ -39,11 +39,11 @@ Namespace AllBinary
         End Sub
     
 
-        Public Sub New(ByVal timeIntervalActionScriptConditionInterface As TimeIntervalActionScriptConditionInterface)
+        Public Sub New(ByVal timeIntervalActionScriptConditionInterface_ As TimeIntervalActionScriptConditionInterface)
             Me.jfields_TimeIntervalActionScriptConditionJPanel()
         Me.f_logUtil.putF(Me.f_commonStrings.f_START, Me, Me.f_commonStrings.f_CONSTRUCTOR)
         Me.initComponents()
-        Me.f_timeIntervalActionScriptConditionInterface = timeIntervalActionScriptConditionInterface
+        Me.f_timeIntervalActionScriptConditionInterface = timeIntervalActionScriptConditionInterface_
         Me.[set]()
         End Sub
     
@@ -101,10 +101,10 @@ Namespace AllBinary
         Me.f_timeIntervalActionJButton.setText("Edit")
         Me.f_timeIntervalActionJButton.addActionListener(New TimeIntervalActionScriptConditionJPanel_jAnon2(Me))
         Me.f_jLabel1.setText("Time Interval:")
-        Dim layout As GroupLayout = New GroupLayout(Me)
-        Me.setLayout(layout)
-        layout.setHorizontalGroup(layout.createParallelGroup(GroupLayout.f_Alignment.f_LEADING).addGroup(layout.createSequentialGroup().addComponent(Me.f_jLabel1).addPreferredGap(LayoutStyle.f_ComponentPlacement.f_RELATED, GroupLayout.f_DEFAULT_SIZE, JShort.f_MAX_VALUE).addComponent(Me.f_timeIntervalActionJButton)))
-        layout.setVerticalGroup(layout.createParallelGroup(GroupLayout.f_Alignment.f_LEADING).addGroup(layout.createParallelGroup(GroupLayout.f_Alignment.f_BASELINE).addComponent(Me.f_jLabel1).addComponent(Me.f_timeIntervalActionJButton)))
+        Dim layout_ As GroupLayout = New GroupLayout(Me)
+        Me.setLayout(layout_)
+        layout_.setHorizontalGroup(layout_.createParallelGroup(GroupLayout.f_Alignment.f_LEADING).addGroup(layout_.createSequentialGroup().addComponent(Me.f_jLabel1).addPreferredGap(LayoutStyle.f_ComponentPlacement.f_RELATED, GroupLayout.f_DEFAULT_SIZE, JShort.f_MAX_VALUE).addComponent(Me.f_timeIntervalActionJButton)))
+        layout_.setVerticalGroup(layout_.createParallelGroup(GroupLayout.f_Alignment.f_LEADING).addGroup(layout_.createParallelGroup(GroupLayout.f_Alignment.f_BASELINE).addComponent(Me.f_jLabel1).addComponent(Me.f_timeIntervalActionJButton)))
         End Sub
     
 

@@ -21,8 +21,8 @@ Imports Microsoft.VisualBasic
 Namespace AllBinary
 
     Public Interface PaintableInterface
-        Overloads Sub paint(ByVal graphics As Graphics)
-        Overloads Sub paintThreed(ByVal graphics As Graphics)
+        Overloads Sub paint(ByVal graphics_ As Graphics)
+        Overloads Sub paintThreed(ByVal graphics_ As Graphics)
     End Interface
 
 End Namespace

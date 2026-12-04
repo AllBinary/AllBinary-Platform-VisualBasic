@@ -31,12 +31,12 @@ Namespace AllBinary
         End Sub
     
 
-        Public Sub New(ByVal transformInfoInterface As TransformInfoInterface)
-            MyBase.New(transformInfoInterface)
+        Public Sub New(ByVal transformInfoInterface_ As TransformInfoInterface)
+            MyBase.New(transformInfoInterface_)
             Me.jfields_InsertCustomizerValidationView()
         
         If LogConfigTypes.f_LOGGING.contains(LogConfigTypeFactory.getInstance().f_VIEW) Then
-            Me.f_logUtil.putF("View Name: " & JR.str(transformInfoInterface.getName()), Me, Me.f_commonStrings.f_CONSTRUCTOR)
+            Me.f_logUtil.putF("View Name: " & JR.str(transformInfoInterface_.getName()), Me, Me.f_commonStrings.f_CONSTRUCTOR)
         End If
         Dim requestHashMap As HashMap = New RequestParams(Me.getPageContext()).toHashMap()
         Me.f_viewName = CType(requestHashMap.[get](TransformInfoData.getInstance().f_NAME), String)
@@ -65,8 +65,8 @@ Namespace AllBinary
                 If True Then
                 Dim index As Integer = 0
                 Do While index < size
-                    Dim transformInfo As TransformInfo = CType(componentVector.[get](index), TransformInfo)
-                    Dim transformInfoName As String = transformInfo.getName()
+                    Dim transformInfo_ As TransformInfo = CType(componentVector.[get](index), TransformInfo)
+                    Dim transformInfoName As String = transformInfo_.getName()
                     If LogConfigTypes.f_LOGGING.contains(LogConfigTypeFactory.getInstance().f_VIEW) Then
                         Me.f_logUtil.putF("Setting Template Component with ViewName: " & JR.str(transformInfoName), Me, Me.f_commonStrings.f_IS_VALID)
                     End If
@@ -78,19 +78,19 @@ Namespace AllBinary
                     Dim viewNamePostfix As String = JString.substring(Me.f_viewName, endIndex, JString.length(Me.f_viewName))
                     Dim newViewNameStringBuffer As StringMaker = New StringMaker()
                     newViewNameStringBuffer.append(storePrepend)
-                    Dim commonSeps As CommonSeps = CommonSeps.getInstance()
-                    Dim transformInfosData As TransformInfosData = TransformInfosData.getInstance()
-                    If JString.indexOf(transformInfoName, transformInfosData.f_SMALL_PREVIEW) >= 0 Then
-                        newViewNameStringBuffer.append(commonSeps.f_SPACE)
-                        newViewNameStringBuffer.append(transformInfosData.f_SMALL_PREVIEW)
-                    ElseIf JString.indexOf(transformInfoName, transformInfosData.f_PREVIEW) >= 0 Then
-                        newViewNameStringBuffer.append(commonSeps.f_SPACE)
-                        newViewNameStringBuffer.append(transformInfosData.f_PREVIEW)
+                    Dim commonSeps_ As CommonSeps = CommonSeps.getInstance()
+                    Dim transformInfosData_ As TransformInfosData = TransformInfosData.getInstance()
+                    If JString.indexOf(transformInfoName, transformInfosData_.f_SMALL_PREVIEW) >= 0 Then
+                        newViewNameStringBuffer.append(commonSeps_.f_SPACE)
+                        newViewNameStringBuffer.append(transformInfosData_.f_SMALL_PREVIEW)
+                    ElseIf JString.indexOf(transformInfoName, transformInfosData_.f_PREVIEW) >= 0 Then
+                        newViewNameStringBuffer.append(commonSeps_.f_SPACE)
+                        newViewNameStringBuffer.append(transformInfosData_.f_PREVIEW)
                     End If
-                    newViewNameStringBuffer.append(commonSeps.f_SPACE)
+                    newViewNameStringBuffer.append(commonSeps_.f_SPACE)
                     newViewNameStringBuffer.append(viewNamePostfix)
                     If JString.indexOf(transformInfoName, GeneratorTransformInfoData.f_NAME) >= 0 Then
-                        newViewNameStringBuffer.append(commonSeps.f_SPACE)
+                        newViewNameStringBuffer.append(commonSeps_.f_SPACE)
                         newViewNameStringBuffer.append(GeneratorTransformInfoData.f_NAME)
                     End If
                     Dim newViewName As String = JR.toString(newViewNameStringBuffer)
@@ -161,7 +161,7 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Function toValidationInfoNode(ByVal document As Document) As Node
+        Public Overridable Overloads Function toValidationInfoNode(ByVal document_ As Document) As Node
         Return Nothing
         End Function
     

@@ -24,20 +24,20 @@ Namespace AllBinary
         Inherits BasicGeographicMapCellPositionFactory
     
 
-        Public Sub New(ByVal geographicMapInterface As BasicGeographicMap)
-            MyBase.New(geographicMapInterface)
+        Public Sub New(ByVal geographicMapInterface_ As BasicGeographicMap)
+            MyBase.New(geographicMapInterface_)
         
         End Sub
     
 
         Public Overloads Overrides Function createInstance(ByVal i_column As Integer, ByVal i_row As Integer, ByVal width As Integer, ByVal height As Integer) As GeographicMapCellPosition
-        Dim hashtable As ABHashtable = GeographicMapCellPositionFactory.getHashtable()
+        Dim hashtable_ As ABHashtable = GeographicMapCellPositionFactory.getHashtable()
         Dim cellPositionKey As String = CellPosition.toStringColRow(i_column, i_row)
-        Dim cellPositionCanBeNull As Object = hashtable.[get](cellPositionKey)
+        Dim cellPositionCanBeNull As Object = hashtable_.[get](cellPositionKey)
         If cellPositionCanBeNull Is Nothing Then
             cellPositionCanBeNull = Me.f_geographicMapCellPositionFactoryInterface.getInstance(Me.f_geographicMapInterface, i_column, i_row, Me.getColumns(), Me.getRows(), width, height)
             Me.f_geographicMapCellPositionArray(i_row)(i_column) = CType(cellPositionCanBeNull, GeographicMapCellPosition)
-            hashtable.put(cellPositionKey, cellPositionCanBeNull)
+            hashtable_.put(cellPositionKey, cellPositionCanBeNull)
         End If
         Return CType(cellPositionCanBeNull, GeographicMapCellPosition)
         End Function

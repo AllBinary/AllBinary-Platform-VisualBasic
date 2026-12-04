@@ -85,17 +85,17 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Sub addRow(ByVal htmlRow As HtmlRow)
-        If Me.f_numberOfColumns < htmlRow.getNumberOfColumns() Then
-        Me.f_numberOfColumns = htmlRow.getNumberOfColumns()
+        Public Overridable Overloads Sub addRow(ByVal htmlRow_ As HtmlRow)
+        If Me.f_numberOfColumns < htmlRow_.getNumberOfColumns() Then
+        Me.f_numberOfColumns = htmlRow_.getNumberOfColumns()
         End If
-        Me.f_htmlRowsVector.add(htmlRow)
+        Me.f_htmlRowsVector.add(htmlRow_)
         End Sub
     
 
         Public Overrides Function ToString() As String
-        Dim stringUtil As StringUtil = StringUtil.getInstance()
-        Dim result As String = stringUtil.f_EMPTY_STRING
+        Dim stringUtil_ As StringUtil = StringUtil.getInstance()
+        Dim result As String = stringUtil_.f_EMPTY_STRING
         Dim attributeKeys As Object() = Me.f_otherAttributes.keySet().toArray()
         result = Me.f_before
         result = JR.str(result) & JR.str(Me.f_START)
@@ -105,7 +105,7 @@ Namespace AllBinary
         Do While i < attributeKeys.Length
             Dim key As String = CType(attributeKeys(i), String)
             Dim value As String = CType(Me.f_otherAttributes.[get](key), String)
-            If (value IsNot Nothing) AndAlso (JString.compareTo(value, stringUtil.f_EMPTY_STRING) <> 0) Then
+            If (value IsNot Nothing) AndAlso (JString.compareTo(value, stringUtil_.f_EMPTY_STRING) <> 0) Then
                 result = JR.str(result) & JR.str(key)
                 result = JR.str(result) & JR.str(("=" & """" & ""))
                 result = JR.str(result) & JR.str(value)

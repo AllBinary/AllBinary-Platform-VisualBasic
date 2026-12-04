@@ -30,27 +30,27 @@ Namespace AllBinary
         End Sub
     
 
-        Public Sub New(ByVal transformInfoInterface As TransformInfoInterface)
+        Public Sub New(ByVal transformInfoInterface_ As TransformInfoInterface)
             Me.jfields_RootStoreCategoryPropertiesFactory()
-        Me.f_categoryPropertiesInterface = CType(New RootStoreCategoryProperties(transformInfoInterface), CategoryPropertiesInterface)
+        Me.f_categoryPropertiesInterface = CType(New RootStoreCategoryProperties(transformInfoInterface_), CategoryPropertiesInterface)
         End Sub
     
 
-        Public Sub New(ByVal transformInfoInterface As TransformInfoInterface, ByVal abPath As AbPath)
+        Public Sub New(ByVal transformInfoInterface_ As TransformInfoInterface, ByVal abPath_ As AbPath)
             Me.jfields_RootStoreCategoryPropertiesFactory()
-        Me.f_categoryPropertiesInterface = CType(New RootStoreCategoryProperties(transformInfoInterface, abPath), CategoryPropertiesInterface)
+        Me.f_categoryPropertiesInterface = CType(New RootStoreCategoryProperties(transformInfoInterface_, abPath_), CategoryPropertiesInterface)
         End Sub
     
 
-        Public Sub New(ByVal transformInfoInterface As TransformInfoInterface, ByVal node As Node)
+        Public Sub New(ByVal transformInfoInterface_ As TransformInfoInterface, ByVal node_ As Node)
             Me.jfields_RootStoreCategoryPropertiesFactory()
-        Me.f_categoryPropertiesInterface = CType(New RootStoreCategoryProperties(transformInfoInterface, node), CategoryPropertiesInterface)
+        Me.f_categoryPropertiesInterface = CType(New RootStoreCategoryProperties(transformInfoInterface_, node_), CategoryPropertiesInterface)
         End Sub
     
 
-        Public Sub New(ByVal transformInfoInterface As TransformInfoInterface, ByVal categoryPropertiesHashMap As HashMap)
+        Public Sub New(ByVal transformInfoInterface_ As TransformInfoInterface, ByVal categoryPropertiesHashMap As HashMap)
             Me.jfields_RootStoreCategoryPropertiesFactory()
-        Me.f_categoryPropertiesInterface = CType(New RootStoreCategoryProperties(transformInfoInterface, categoryPropertiesHashMap), CategoryPropertiesInterface)
+        Me.f_categoryPropertiesInterface = CType(New RootStoreCategoryProperties(transformInfoInterface_, categoryPropertiesHashMap), CategoryPropertiesInterface)
         End Sub
     
 
@@ -61,9 +61,9 @@ Namespace AllBinary
             Dim jt1 As Object = JR.throwable(jex1)
             If TypeOf jt1 Is JException Then
                 Dim e As JException = jt1
-            Dim commonStrings As CommonStrings = CommonStrings.getInstance()
+            Dim commonStrings_ As CommonStrings = CommonStrings.getInstance()
             If LogConfigTypes.f_LOGGING.contains(LogConfigTypeFactory.getInstance().f_ENTITYFACTORYERROR) Then
-                Me.f_logUtil.put(commonStrings.f_EXCEPTION, Me, commonStrings.f_GET_INSTANCE, e)
+                Me.f_logUtil.put(commonStrings_.f_EXCEPTION, Me, commonStrings_.f_GET_INSTANCE, e)
             End If
             Return Nothing
             Else

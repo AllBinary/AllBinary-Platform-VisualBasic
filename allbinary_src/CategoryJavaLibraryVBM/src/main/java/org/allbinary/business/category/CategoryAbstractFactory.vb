@@ -46,7 +46,7 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Function getRootInstanceFromNode(ByVal node As Node) As CategoryInterface
+        Public Overridable Overloads Function getRootInstanceFromNode(ByVal node_ As Node) As CategoryInterface
         Throw JR.toThrow(New JRuntimeException())
         End Function
     
@@ -56,8 +56,8 @@ Namespace AllBinary
             If LogConfigTypes.f_LOGGING.contains(LogConfigTypeFactory.getInstance().f_CATEGORY) Then
                 Me.f_logUtil.putF(Me.f_commonStrings.f_START, Me, "getInstance(String)")
             End If
-            Dim categoryPropertiesFactoryInterface As CategoryPropertiesFactoryInterface = CType(New CategoryPropertiesFactory(categoryName), CategoryPropertiesFactoryInterface)
-            Return CType(New Category(categoryPropertiesFactoryInterface), CategoryInterface)
+            Dim categoryPropertiesFactoryInterface_ As CategoryPropertiesFactoryInterface = CType(New CategoryPropertiesFactory(categoryName), CategoryPropertiesFactoryInterface)
+            Return CType(New Category(categoryPropertiesFactoryInterface_), CategoryInterface)
         Catch jex1 As System.Exception
             Dim jt1 As Object = JR.throwable(jex1)
             If TypeOf jt1 Is JException Then
@@ -78,8 +78,8 @@ Namespace AllBinary
             If LogConfigTypes.f_LOGGING.contains(LogConfigTypeFactory.getInstance().f_CATEGORY) Then
                 Me.f_logUtil.putF(Me.f_commonStrings.f_START, Me, "getInstance(CategoryInterface, CategoryInterface, String)")
             End If
-            Dim categoryPropertiesFactoryInterface As CategoryPropertiesFactoryInterface = CType(New CategoryPropertiesFactory(categoryName), CategoryPropertiesFactoryInterface)
-            Return CType(New Category(rootCategoryInterface, parentCategoryInterface, categoryPropertiesFactoryInterface), CategoryInterface)
+            Dim categoryPropertiesFactoryInterface_ As CategoryPropertiesFactoryInterface = CType(New CategoryPropertiesFactory(categoryName), CategoryPropertiesFactoryInterface)
+            Return CType(New Category(rootCategoryInterface, parentCategoryInterface, categoryPropertiesFactoryInterface_), CategoryInterface)
         Catch jex2 As System.Exception
             Dim jt2 As Object = JR.throwable(jex2)
             If TypeOf jt2 Is JException Then
@@ -95,13 +95,13 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Function getInstance(ByVal node As Node) As CategoryInterface
+        Public Overridable Overloads Function getInstance(ByVal node_ As Node) As CategoryInterface
         Try
             If LogConfigTypes.f_LOGGING.contains(LogConfigTypeFactory.getInstance().f_CATEGORY) Then
                 Me.f_logUtil.putF(Me.f_commonStrings.f_START, Me, "getInstance(Node)")
             End If
-            Dim categoryPropertiesFactoryInterface As CategoryPropertiesFactoryInterface = CType(New CategoryPropertiesFactory(node), CategoryPropertiesFactoryInterface)
-            Return CType(New Category(categoryPropertiesFactoryInterface), CategoryInterface)
+            Dim categoryPropertiesFactoryInterface_ As CategoryPropertiesFactoryInterface = CType(New CategoryPropertiesFactory(node_), CategoryPropertiesFactoryInterface)
+            Return CType(New Category(categoryPropertiesFactoryInterface_), CategoryInterface)
         Catch jex3 As System.Exception
             Dim jt3 As Object = JR.throwable(jex3)
             If TypeOf jt3 Is JException Then
@@ -117,13 +117,13 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Function getInstance(ByVal rootCategoryInterface As CategoryInterface, ByVal parentCategoryInterface As CategoryInterface, ByVal node As Node) As CategoryInterface
+        Public Overridable Overloads Function getInstance(ByVal rootCategoryInterface As CategoryInterface, ByVal parentCategoryInterface As CategoryInterface, ByVal node_ As Node) As CategoryInterface
         Try
             If LogConfigTypes.f_LOGGING.contains(LogConfigTypeFactory.getInstance().f_CATEGORY) Then
                 Me.f_logUtil.putF(Me.f_commonStrings.f_START, Me, "getInstance(CategoryInterface, CategoryInterface, Node)")
             End If
-            Dim categoryPropertiesFactoryInterface As CategoryPropertiesFactoryInterface = CType(New CategoryPropertiesFactory(node), CategoryPropertiesFactoryInterface)
-            Return CType(New Category(rootCategoryInterface, parentCategoryInterface, categoryPropertiesFactoryInterface), CategoryInterface)
+            Dim categoryPropertiesFactoryInterface_ As CategoryPropertiesFactoryInterface = CType(New CategoryPropertiesFactory(node_), CategoryPropertiesFactoryInterface)
+            Return CType(New Category(rootCategoryInterface, parentCategoryInterface, categoryPropertiesFactoryInterface_), CategoryInterface)
         Catch jex4 As System.Exception
             Dim jt4 As Object = JR.throwable(jex4)
             If TypeOf jt4 Is JException Then
@@ -144,8 +144,8 @@ Namespace AllBinary
             If LogConfigTypes.f_LOGGING.contains(LogConfigTypeFactory.getInstance().f_CATEGORY) Then
                 Me.f_logUtil.putF(Me.f_commonStrings.f_START, Me, "getInstance(CategoryInterface, CategoryInterface, HashMap)")
             End If
-            Dim categoryPropertiesFactoryInterface As CategoryPropertiesFactoryInterface = CType(New CategoryPropertiesFactory(categoryPropertiesHashMap), CategoryPropertiesFactoryInterface)
-            Return CType(New Category(rootCategoryInterface, parentCategoryInterface, categoryPropertiesFactoryInterface), CategoryInterface)
+            Dim categoryPropertiesFactoryInterface_ As CategoryPropertiesFactoryInterface = CType(New CategoryPropertiesFactory(categoryPropertiesHashMap), CategoryPropertiesFactoryInterface)
+            Return CType(New Category(rootCategoryInterface, parentCategoryInterface, categoryPropertiesFactoryInterface_), CategoryInterface)
         Catch jex5 As System.Exception
             Dim jt5 As Object = JR.throwable(jex5)
             If TypeOf jt5 Is JException Then

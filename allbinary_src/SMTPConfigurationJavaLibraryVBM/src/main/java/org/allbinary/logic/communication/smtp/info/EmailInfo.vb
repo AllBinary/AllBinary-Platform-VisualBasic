@@ -31,28 +31,28 @@ Namespace AllBinary
         End Sub
     
 
-        Public Sub New(ByVal basicEmailInfo As BasicEmailInfo)
+        Public Sub New(ByVal basicEmailInfo_ As BasicEmailInfo)
             Me.jfields_EmailInfo()
         If LogConfigTypes.f_LOGGING.contains(LogConfigTypeFactory.getInstance().f_EMAILLOGGING) Then
-            Dim commonStrings As CommonStrings = CommonStrings.getInstance()
-            Me.f_logUtil.putF(commonStrings.f_START, Me, commonStrings.f_CONSTRUCTOR)
+            Dim commonStrings_ As CommonStrings = CommonStrings.getInstance()
+            Me.f_logUtil.putF(commonStrings_.f_START, Me, commonStrings_.f_CONSTRUCTOR)
         End If
-        Me.init(basicEmailInfo, Nothing, Nothing)
+        Me.init(basicEmailInfo_, Nothing, Nothing)
         End Sub
     
 
-        Public Sub New(ByVal basicEmailInfo As BasicEmailInfo, ByVal htmlAttachment As String, ByVal contentBase As String)
+        Public Sub New(ByVal basicEmailInfo_ As BasicEmailInfo, ByVal htmlAttachment As String, ByVal contentBase As String)
             Me.jfields_EmailInfo()
         If LogConfigTypes.f_LOGGING.contains(LogConfigTypeFactory.getInstance().f_EMAILLOGGING) Then
-            Dim commonStrings As CommonStrings = CommonStrings.getInstance()
-            Me.f_logUtil.putF(commonStrings.f_START, Me, commonStrings.f_CONSTRUCTOR)
+            Dim commonStrings_ As CommonStrings = CommonStrings.getInstance()
+            Me.f_logUtil.putF(commonStrings_.f_START, Me, commonStrings_.f_CONSTRUCTOR)
         End If
-        Me.init(basicEmailInfo, Nothing, Nothing)
+        Me.init(basicEmailInfo_, Nothing, Nothing)
         End Sub
     
 
-        Public Overloads Sub init(ByVal basicEmailInfo As BasicEmailInfo, ByVal htmlAttachment As String, ByVal contentBase As String)
-        Me.f_basicEmailInfo = basicEmailInfo
+        Public Overloads Sub init(ByVal basicEmailInfo_ As BasicEmailInfo, ByVal htmlAttachment As String, ByVal contentBase As String)
+        Me.f_basicEmailInfo = basicEmailInfo_
         Me.f_htmlAttachment = htmlAttachment
         Me.f_contentBase = contentBase
         End Sub

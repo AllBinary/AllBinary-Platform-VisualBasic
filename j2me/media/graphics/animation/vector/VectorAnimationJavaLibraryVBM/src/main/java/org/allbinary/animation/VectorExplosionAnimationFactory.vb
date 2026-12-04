@@ -32,15 +32,15 @@ Namespace AllBinary
         End Sub
     
 
-        Public Sub New(ByVal basicColor As BasicColor, ByVal animationBehaviorFactory As AnimationBehaviorFactory)
+        Public Sub New(ByVal basicColor_ As BasicColor, ByVal animationBehaviorFactory_ As AnimationBehaviorFactory)
             Me.jfields_VectorExplosionAnimationFactory()
-        Me.f_animationBehaviorFactory = animationBehaviorFactory
-        Me.setBasicColorP(basicColor)
+        Me.f_animationBehaviorFactory = animationBehaviorFactory_
+        Me.setBasicColorP(basicColor_)
         End Sub
     
 
-        Public Overridable Overloads Function getInstanceAnimation(ByVal animationInterface As Animation) As Animation
-        Dim vectorRotationAnimationInterface As VectorAnimationInterface = CType(animationInterface, VectorAnimationInterface)
+        Public Overridable Overloads Function getInstanceAnimation(ByVal animationInterface_ As Animation) As Animation
+        Dim vectorRotationAnimationInterface As VectorAnimationInterface = CType(animationInterface_, VectorAnimationInterface)
         Dim frame As Integer = vectorRotationAnimationInterface.getFrame()
         Dim framePoints As Integer()() = vectorRotationAnimationInterface.getPoints(frame)
         Dim points As Integer()()() = Me.f_vectorExplosionGenerator.getInstance(framePoints, 6, Me.f_vectorExplosionGenerator.f_ROTATION)
@@ -48,8 +48,8 @@ Namespace AllBinary
         End Function
     
 
-        Public Overloads Sub setBasicColorP(ByVal basicColor As BasicColor)
-        Me.f_basicColor = basicColor
+        Public Overloads Sub setBasicColorP(ByVal basicColor_ As BasicColor)
+        Me.f_basicColor = basicColor_
         End Sub
     
 

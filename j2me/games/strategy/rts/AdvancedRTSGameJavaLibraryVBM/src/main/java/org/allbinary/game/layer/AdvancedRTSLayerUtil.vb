@@ -35,10 +35,10 @@ Namespace AllBinary
         End Function
     
 
-        Public Overloads Function createFakeRTSLayerHashtable(ByVal baseRaceTrackGeographicMap As BaseRaceTrackGeographicMap) As ABHashtable
-        Dim hashtable As ABHashtable = RTSLayerUtil.getInstance().createFakeRTSLayerHashtable(baseRaceTrackGeographicMap)
-        hashtable.put(WorkWaypoint.f_ID, SmallIntegerSingletonFactory.getInstance().getAt(50))
-        Return hashtable
+        Public Overloads Function createFakeRTSLayerHashtable(ByVal baseRaceTrackGeographicMap_ As BaseRaceTrackGeographicMap) As ABHashtable
+        Dim hashtable_ As ABHashtable = RTSLayerUtil.getInstance().createFakeRTSLayerHashtable(baseRaceTrackGeographicMap_)
+        hashtable_.put(WorkWaypoint.f_ID, SmallIntegerSingletonFactory.getInstance().getAt(50))
+        Return hashtable_
         End Function
     End Class
 

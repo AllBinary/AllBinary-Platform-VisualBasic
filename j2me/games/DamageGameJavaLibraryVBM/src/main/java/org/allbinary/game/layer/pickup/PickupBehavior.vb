@@ -51,18 +51,18 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Sub doPickup(ByVal pickupProcessorInterface As PickupProcessorInterface)
+        Public Overridable Overloads Sub doPickup(ByVal pickupProcessorInterface_ As PickupProcessorInterface)
         Try
-            Dim healthInterfaceCompositeInterface As HealthInterfaceCompositeInterface = CType(Me.f_ownerLayerInterface, HealthInterfaceCompositeInterface)
-            If healthInterfaceCompositeInterface.getHealthInterface().isAlive() Then
-                pickupProcessorInterface.process(Me.f_ownerLayerInterface)
+            Dim healthInterfaceCompositeInterface_ As HealthInterfaceCompositeInterface = CType(Me.f_ownerLayerInterface, HealthInterfaceCompositeInterface)
+            If healthInterfaceCompositeInterface_.getHealthInterface().isAlive() Then
+                pickupProcessorInterface_.process(Me.f_ownerLayerInterface)
             End If
         Catch jex1 As System.Exception
             Dim jt1 As Object = JR.throwable(jex1)
             If TypeOf jt1 Is JException Then
                 Dim e As JException = jt1
-            Dim commonStrings As CommonStrings = CommonStrings.getInstance()
-            Me.f_logUtil.put(commonStrings.f_EXCEPTION, Me, "doPickup", e)
+            Dim commonStrings_ As CommonStrings = CommonStrings.getInstance()
+            Me.f_logUtil.put(commonStrings_.f_EXCEPTION, Me, "doPickup", e)
             Else
                 Throw
             End If
@@ -72,26 +72,26 @@ Namespace AllBinary
 
         Public Overridable Overloads Sub doPickupLayer(ByVal pickupLayerInterface As PickedUpLayerInterface)
         Try
-            Dim pickedUpLayerInterfaceFactoryInterface As PickedUpLayerInterfaceFactoryInterface = pickupLayerInterface.getPickedUpLayerInterfaceFactoryInterface()
-            Dim pickedUpLayerType As PickedUpLayerType = pickedUpLayerInterfaceFactoryInterface.getPickedUpLayerType()
-            Dim pickedUpLayerTypeFactory As PickedUpLayerTypeFactory = PickedUpLayerTypeFactory.getInstance()
-            If (((JR.same(pickedUpLayerType, pickedUpLayerTypeFactory.f_BEAM)) OrElse (JR.same(pickedUpLayerType, pickedUpLayerTypeFactory.f_MINE))) OrElse (JR.same(pickedUpLayerType, pickedUpLayerTypeFactory.f_PROJECTILE))) OrElse (JR.same(pickedUpLayerType, pickedUpLayerTypeFactory.f_ENHANCEMENT)) Then
-                Me.add(CType(pickedUpLayerInterfaceFactoryInterface, CountedPickedUpLayerInterfaceFactoryInterface))
-            ElseIf JR.same(pickedUpLayerInterfaceFactoryInterface.getPickedUpLayerType(), pickedUpLayerTypeFactory.f_PART) Then
-                Dim collidableDestroyableDamageableLayer As CollidableDestroyableDamageableLayer = CType(Me.f_ownerLayerInterface, CollidableDestroyableDamageableLayer)
-                collidableDestroyableDamageableLayer.addPart(pickedUpLayerInterfaceFactoryInterface)
-            ElseIf JR.same(pickedUpLayerType, pickedUpLayerTypeFactory.f_NONE) Then
+            Dim pickedUpLayerInterfaceFactoryInterface_ As PickedUpLayerInterfaceFactoryInterface = pickupLayerInterface.getPickedUpLayerInterfaceFactoryInterface()
+            Dim pickedUpLayerType_ As PickedUpLayerType = pickedUpLayerInterfaceFactoryInterface_.getPickedUpLayerType()
+            Dim pickedUpLayerTypeFactory_ As PickedUpLayerTypeFactory = PickedUpLayerTypeFactory.getInstance()
+            If (((JR.same(pickedUpLayerType_, pickedUpLayerTypeFactory_.f_BEAM)) OrElse (JR.same(pickedUpLayerType_, pickedUpLayerTypeFactory_.f_MINE))) OrElse (JR.same(pickedUpLayerType_, pickedUpLayerTypeFactory_.f_PROJECTILE))) OrElse (JR.same(pickedUpLayerType_, pickedUpLayerTypeFactory_.f_ENHANCEMENT)) Then
+                Me.add(CType(pickedUpLayerInterfaceFactoryInterface_, CountedPickedUpLayerInterfaceFactoryInterface))
+            ElseIf JR.same(pickedUpLayerInterfaceFactoryInterface_.getPickedUpLayerType(), pickedUpLayerTypeFactory_.f_PART) Then
+                Dim collidableDestroyableDamageableLayer_ As CollidableDestroyableDamageableLayer = CType(Me.f_ownerLayerInterface, CollidableDestroyableDamageableLayer)
+                collidableDestroyableDamageableLayer_.addPart(pickedUpLayerInterfaceFactoryInterface_)
+            ElseIf JR.same(pickedUpLayerType_, pickedUpLayerTypeFactory_.f_NONE) Then
             Else
-                Dim pickupProcessorInterface As PickupProcessorInterface = CType(pickedUpLayerInterfaceFactoryInterface, PickupProcessorInterface)
-                Me.doPickup(pickupProcessorInterface)
+                Dim pickupProcessorInterface_ As PickupProcessorInterface = CType(pickedUpLayerInterfaceFactoryInterface_, PickupProcessorInterface)
+                Me.doPickup(pickupProcessorInterface_)
             End If
             pickupLayerInterface.setPickedUp()
         Catch jex2 As System.Exception
             Dim jt2 As Object = JR.throwable(jex2)
             If TypeOf jt2 Is JException Then
                 Dim e As JException = jt2
-            Dim commonStrings As CommonStrings = CommonStrings.getInstance()
-            PreLogUtil.putOE(commonStrings.f_EXCEPTION, Me, "doPickup", e)
+            Dim commonStrings_ As CommonStrings = CommonStrings.getInstance()
+            PreLogUtil.putOE(commonStrings_.f_EXCEPTION, Me, "doPickup", e)
             Else
                 Throw
             End If
@@ -99,34 +99,34 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Sub add(ByVal countedPickedUpLayerInterfaceFactoryInterface As CountedPickedUpLayerInterfaceFactoryInterface)
-        Dim partIndex As Integer = countedPickedUpLayerInterfaceFactoryInterface.getId() + Me.f_countedIndex
-        Me.addAt(countedPickedUpLayerInterfaceFactoryInterface, partIndex)
+        Public Overridable Overloads Sub add(ByVal countedPickedUpLayerInterfaceFactoryInterface_ As CountedPickedUpLayerInterfaceFactoryInterface)
+        Dim partIndex As Integer = countedPickedUpLayerInterfaceFactoryInterface_.getId() + Me.f_countedIndex
+        Me.addAt(countedPickedUpLayerInterfaceFactoryInterface_, partIndex)
         End Sub
     
 
-        Public Overridable Overloads Sub addAt(ByVal countedPickedUpLayerInterfaceFactoryInterface As CountedPickedUpLayerInterfaceFactoryInterface, ByVal partIndex As Integer)
-        Dim collidableDestroyableDamageableLayer As CollidableDestroyableDamageableLayer = CType(Me.f_ownerLayerInterface, CollidableDestroyableDamageableLayer)
-        Dim countedLayerInterfaceFactory As CountedLayerInterfaceFactoryPart = CType(collidableDestroyableDamageableLayer.getPartInterfaceArray()(partIndex), CountedLayerInterfaceFactoryPart)
-        countedLayerInterfaceFactory.setTotal(countedLayerInterfaceFactory.getTotal() + countedPickedUpLayerInterfaceFactoryInterface.getTotal())
+        Public Overridable Overloads Sub addAt(ByVal countedPickedUpLayerInterfaceFactoryInterface_ As CountedPickedUpLayerInterfaceFactoryInterface, ByVal partIndex As Integer)
+        Dim collidableDestroyableDamageableLayer_ As CollidableDestroyableDamageableLayer = CType(Me.f_ownerLayerInterface, CollidableDestroyableDamageableLayer)
+        Dim countedLayerInterfaceFactory As CountedLayerInterfaceFactoryPart = CType(collidableDestroyableDamageableLayer_.getPartInterfaceArray()(partIndex), CountedLayerInterfaceFactoryPart)
+        countedLayerInterfaceFactory.setTotal(countedLayerInterfaceFactory.getTotal() + countedPickedUpLayerInterfaceFactoryInterface_.getTotal())
         End Sub
     
 
         Public Overridable Overloads Function getFirstAvailableCountedLayerInterfaceFactory(ByVal pickedUpLayerTypeArray As PickedUpLayerType()) As CountedLayerInterfaceFactoryPart
-        Dim collidableDestroyableDamageableLayer As CollidableDestroyableDamageableLayer = CType(Me.f_ownerLayerInterface, CollidableDestroyableDamageableLayer)
-        Dim partInterfaceArray As PartInterface() = collidableDestroyableDamageableLayer.getPartInterfaceArray()
+        Dim collidableDestroyableDamageableLayer_ As CollidableDestroyableDamageableLayer = CType(Me.f_ownerLayerInterface, CollidableDestroyableDamageableLayer)
+        Dim partInterfaceArray As PartInterface() = collidableDestroyableDamageableLayer_.getPartInterfaceArray()
         Dim size As Integer = partInterfaceArray.Length
         Dim nextCountedLayerInterfaceFactory As CountedLayerInterfaceFactoryPart = Nothing
-        Dim countedPickedUpLayerInterfaceFactory As CountedPickedUpLayerInterfaceFactory = Nothing
+        Dim countedPickedUpLayerInterfaceFactory_ As CountedPickedUpLayerInterfaceFactory = Nothing
         If True Then
         Dim index As Integer = Me.f_countedIndex
         Do While index < size
-            nextCountedLayerInterfaceFactory = CType(collidableDestroyableDamageableLayer.getPartInterfaceArray()(index), CountedLayerInterfaceFactoryPart)
-            countedPickedUpLayerInterfaceFactory = nextCountedLayerInterfaceFactory.getCountedPickedUpLayerInterfaceFactory()
+            nextCountedLayerInterfaceFactory = CType(collidableDestroyableDamageableLayer_.getPartInterfaceArray()(index), CountedLayerInterfaceFactoryPart)
+            countedPickedUpLayerInterfaceFactory_ = nextCountedLayerInterfaceFactory.getCountedPickedUpLayerInterfaceFactory()
             If True Then
             Dim index2 As Integer = pickedUpLayerTypeArray.Length
             Do While (JR.preDec(index2)) >= 0
-                If JR.same(countedPickedUpLayerInterfaceFactory.getPickedUpLayerType(), pickedUpLayerTypeArray(index2)) Then
+                If JR.same(countedPickedUpLayerInterfaceFactory_.getPickedUpLayerType(), pickedUpLayerTypeArray(index2)) Then
                     If nextCountedLayerInterfaceFactory.getTotal() > 0 Then
                         Return nextCountedLayerInterfaceFactory
                     End If
@@ -146,14 +146,14 @@ Namespace AllBinary
 
         Public Overridable Overloads Function getCountedLayerInterfaceFactoryForSlot(ByVal slotIndex As Integer) As CountedLayerInterfaceFactoryPart
         Dim currentSlot As Integer = 0
-        Dim collidableDestroyableDamageableLayer As CollidableDestroyableDamageableLayer = CType(Me.f_ownerLayerInterface, CollidableDestroyableDamageableLayer)
-        Dim partInterfaceArray As PartInterface() = collidableDestroyableDamageableLayer.getPartInterfaceArray()
+        Dim collidableDestroyableDamageableLayer_ As CollidableDestroyableDamageableLayer = CType(Me.f_ownerLayerInterface, CollidableDestroyableDamageableLayer)
+        Dim partInterfaceArray As PartInterface() = collidableDestroyableDamageableLayer_.getPartInterfaceArray()
         Dim size As Integer = partInterfaceArray.Length
         Dim nextCountedLayerInterfaceFactory As CountedLayerInterfaceFactoryPart = Nothing
         If True Then
         Dim index As Integer = Me.f_countedIndex
         Do While index < size
-            nextCountedLayerInterfaceFactory = CType(collidableDestroyableDamageableLayer.getPartInterfaceArray()(index), CountedLayerInterfaceFactoryPart)
+            nextCountedLayerInterfaceFactory = CType(collidableDestroyableDamageableLayer_.getPartInterfaceArray()(index), CountedLayerInterfaceFactoryPart)
             If nextCountedLayerInterfaceFactory.getTotal() > 0 Then
                 If currentSlot = slotIndex Then
                     Return nextCountedLayerInterfaceFactory

@@ -45,8 +45,8 @@ Namespace AllBinary
     
 
         Public Overridable Overloads Function isDirectoryOrFile(ByVal path As String) As Boolean
-        Dim file As File = New File(path)
-        Return file.isDirectory() OrElse file.isFile()
+        Dim file_ As File = New File(path)
+        Return file_.isDirectory() OrElse file_.isFile()
         End Function
     
 
@@ -56,9 +56,9 @@ Namespace AllBinary
     
 
         Public Overridable Overloads Function getFilesAsStringArrayForPath(ByVal currentDirPath As String) As String()
-        Dim file As File = New File(currentDirPath)
-        If file.exists() Then
-            Return file.list()
+        Dim file_ As File = New File(currentDirPath)
+        If file_.exists() Then
+            Return file_.list()
         Else
             Return StringUtil.getInstance().getArrayInstance()
         End If
@@ -72,10 +72,10 @@ Namespace AllBinary
     
 
         Public Overridable Overloads Function readAsString(ByVal fileName As String, ByVal bytes As SByte()) As String
-        Dim closeable As Object = NullUtil.getInstance().f_NULL_OBJECT
+        Dim closeable_ As Object = NullUtil.getInstance().f_NULL_OBJECT
         Try
             Dim idFile As InputStream = New FileInputStream(fileName)
-            closeable = idFile
+            closeable_ = idFile
             Dim size As Integer = idFile.read(bytes)
             If size > 0 Then
                 Return JString.newString(bytes, 0, size)
@@ -89,17 +89,17 @@ Namespace AllBinary
                 Throw
             End If
         Finally
-            Me.close(closeable)
+            Me.close(closeable_)
         End Try
         Return StringUtil.getInstance().f_EMPTY_STRING
         End Function
     
 
-        Public Overridable Overloads Function close(ByVal closeable As Object) As Boolean
+        Public Overridable Overloads Function close(ByVal closeable_ As Object) As Boolean
         Try
-            If closeable IsNot Nothing Then
-                Dim inputStream As InputStream = (CType(closeable, InputStream))
-                inputStream.close()
+            If closeable_ IsNot Nothing Then
+                Dim inputStream_ As InputStream = (CType(closeable_, InputStream))
+                inputStream_.close()
             End If
             Return True
         Catch jex2 As System.Exception

@@ -38,9 +38,9 @@ Namespace AllBinary
         End Function
     
 
-        Public Overloads Overrides Sub process(ByVal eventObject As AllBinaryEventObject, ByVal eventListenerInterface As EventListenerInterface)
-        Dim scrollMapEventListenerInterface As ScrollMapEventListenerInterface = (CType(eventListenerInterface, ScrollMapEventListenerInterface))
-        scrollMapEventListenerInterface.onMoveEvent(CType(eventObject, ScrollMapEvent))
+        Public Overloads Overrides Sub process(ByVal eventObject As AllBinaryEventObject, ByVal eventListenerInterface_ As EventListenerInterface)
+        Dim scrollMapEventListenerInterface_ As ScrollMapEventListenerInterface = (CType(eventListenerInterface_, ScrollMapEventListenerInterface))
+        scrollMapEventListenerInterface_.onMoveEvent(CType(eventObject, ScrollMapEvent))
         End Sub
     End Class
 

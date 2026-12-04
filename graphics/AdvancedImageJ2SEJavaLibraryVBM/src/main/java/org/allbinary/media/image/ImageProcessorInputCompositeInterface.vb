@@ -22,7 +22,7 @@ Namespace AllBinary
 
     Public Interface ImageProcessorInputCompositeInterface
         Overloads Function getImageProcessorInput() As ImageProcessorInput
-        Overloads Sub setImageProcessorInput(ByVal imageProcessorInput As ImageProcessorInput)
+        Overloads Sub setImageProcessorInput(ByVal imageProcessorInput_ As ImageProcessorInput)
     End Interface
 
 End Namespace

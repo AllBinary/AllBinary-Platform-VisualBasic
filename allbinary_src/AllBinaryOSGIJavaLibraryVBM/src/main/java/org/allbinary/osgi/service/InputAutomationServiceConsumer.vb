@@ -35,11 +35,11 @@ Namespace AllBinary
         End Sub
     
 
-        Public Sub New(ByVal registryName As String, ByVal bundleContext As BundleContext, ByVal osgiServiceVisitorInterface As OSGIServiceVisitorInterface)
+        Public Sub New(ByVal registryName As String, ByVal bundleContext_ As BundleContext, ByVal osgiServiceVisitorInterface_ As OSGIServiceVisitorInterface)
             Me.jfields_InputAutomationServiceConsumer()
         Me.setRegistryName(registryName)
-        Me.setBundleContext(bundleContext)
-        Me.setOsgiServiceVisitorInterface(osgiServiceVisitorInterface)
+        Me.setBundleContext(bundleContext_)
+        Me.setOsgiServiceVisitorInterface(osgiServiceVisitorInterface_)
         End Sub
     
 
@@ -48,13 +48,13 @@ Namespace AllBinary
         Dim vector As BasicArrayList = Me.f_osgiServiceUtil.getServicesObjectVector(Me.getBundleContext(), Me.getServiceReferences())
         Me.f_logUtil.putF("Processing " & JR.str(vector.size()) & " Services", Me, Me.f_commonStrings.f_PROCESS)
         Dim size As Integer = vector.size()
-        Dim osgiServiceInterface As OSGIServiceInterface = Nothing
+        Dim osgiServiceInterface_ As OSGIServiceInterface = Nothing
         If True Then
         Dim index As Integer = 0
         Do While index < size
-            osgiServiceInterface = CType(vector.[get](index), OSGIServiceInterface)
-            If Not (Me.getOsgiServiceVisitorInterface().visit(osgiServiceInterface)) Then
-                Throw JR.toThrow(New JException("Unable to process service: " & JR.str(osgiServiceInterface)))
+            osgiServiceInterface_ = CType(vector.[get](index), OSGIServiceInterface)
+            If Not (Me.getOsgiServiceVisitorInterface().visit(osgiServiceInterface_)) Then
+                Throw JR.toThrow(New JException("Unable to process service: " & JR.str(osgiServiceInterface_)))
             End If
         jcontinue1:
             index += 1
@@ -94,8 +94,8 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Sub setOsgiServiceVisitorInterface(ByVal osgiServiceVisitorInterface As OSGIServiceVisitorInterface)
-        Me.f_osgiServiceVisitorInterface = osgiServiceVisitorInterface
+        Public Overridable Overloads Sub setOsgiServiceVisitorInterface(ByVal osgiServiceVisitorInterface_ As OSGIServiceVisitorInterface)
+        Me.f_osgiServiceVisitorInterface = osgiServiceVisitorInterface_
         End Sub
     End Class
 

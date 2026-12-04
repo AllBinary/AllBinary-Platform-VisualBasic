@@ -31,8 +31,8 @@ Namespace AllBinary
         End Sub
     
 
-        Public Sub New(ByVal transformInfoInterface As TransformInfoInterface)
-            MyBase.New(transformInfoInterface)
+        Public Sub New(ByVal transformInfoInterface_ As TransformInfoInterface)
+            MyBase.New(transformInfoInterface_)
             Me.jfields_InsertThemeValidationView()
         
         If LogConfigTypes.f_LOGGING.contains(LogConfigTypeFactory.getInstance().f_VIEW) Then
@@ -56,11 +56,11 @@ Namespace AllBinary
             If LogConfigTypes.f_LOGGING.contains(LogConfigTypeFactory.getInstance().f_VIEW) Then
                 Me.f_logUtil.putF("Started Validation", Me, Me.f_commonStrings.f_IS_VALID)
             End If
-            Dim themeValidation As ThemeValidation = New ThemeValidation(Me.getTransformInfoInterface(), Me.f_requestHashMap)
-            If JR.same(themeValidation.isValid(), False) Then
+            Dim themeValidation_ As ThemeValidation = New ThemeValidation(Me.getTransformInfoInterface(), Me.f_requestHashMap)
+            If JR.same(themeValidation_.isValid(), False) Then
                 isValid_ = False
             End If
-            Me.f_validationInterface = themeValidation.getCssStyleValidation()
+            Me.f_validationInterface = themeValidation_.getCssStyleValidation()
             isValid_ = Me.f_validationInterface.isValid()
             If JR.same(isValid_, True) Then
                 CustomizerUtil.getInstance().insert(Me.getTransformInfoInterface(), CType(Me.f_validationInterface, DomNodeInterface))
@@ -105,7 +105,7 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Function toValidationInfoNode(ByVal document As Document) As Node
+        Public Overridable Overloads Function toValidationInfoNode(ByVal document_ As Document) As Node
         Return Nothing
         End Function
     

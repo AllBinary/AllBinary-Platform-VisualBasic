@@ -25,19 +25,19 @@ Namespace AllBinary
     
 
         Public Overridable Overloads Sub flattenCubicBezier(ByVal x0 As Integer, ByVal y0 As Integer, ByVal x1 As Integer, ByVal y1 As Integer, ByVal x2 As Integer, ByVal y2 As Integer, ByVal x3 As Integer, ByVal y3 As Integer, ByVal outX As Integer(), ByVal outY As Integer(), ByVal count As Integer(), ByVal maxPoints As Integer)
-        Dim fixedPoint As FixedPoint = FixedPoint.getInstance()
+        Dim fixedPoint_ As FixedPoint = FixedPoint.getInstance()
         Dim steps As Integer = 10
         If True Then
         Dim i As Integer = 1
         Do While i <= steps
-            Dim t As Integer = fixedPoint.div(fixedPoint.toFixed(CDbl(i)), fixedPoint.toFixed(steps))
-            Dim mt As Integer = fixedPoint.f_ONE - t
-            Dim mt3 As Integer = fixedPoint.mul(fixedPoint.mul(mt, mt), mt)
-            Dim mt2t3 As Integer = 3 * fixedPoint.mul(fixedPoint.mul(mt, mt), t)
-            Dim mtt23 As Integer = 3 * fixedPoint.mul(fixedPoint.mul(mt, t), t)
-            Dim t3 As Integer = fixedPoint.mul(fixedPoint.mul(t, t), t)
-            Dim x As Integer = ((fixedPoint.mul(mt3, x0) + fixedPoint.mul(mt2t3, x1)) + fixedPoint.mul(mtt23, x2)) + fixedPoint.mul(t3, x3)
-            Dim y As Integer = ((fixedPoint.mul(mt3, y0) + fixedPoint.mul(mt2t3, y1)) + fixedPoint.mul(mtt23, y2)) + fixedPoint.mul(t3, y3)
+            Dim t As Integer = fixedPoint_.div(fixedPoint_.toFixed(CDbl(i)), fixedPoint_.toFixed(steps))
+            Dim mt As Integer = fixedPoint_.f_ONE - t
+            Dim mt3 As Integer = fixedPoint_.mul(fixedPoint_.mul(mt, mt), mt)
+            Dim mt2t3 As Integer = 3 * fixedPoint_.mul(fixedPoint_.mul(mt, mt), t)
+            Dim mtt23 As Integer = 3 * fixedPoint_.mul(fixedPoint_.mul(mt, t), t)
+            Dim t3 As Integer = fixedPoint_.mul(fixedPoint_.mul(t, t), t)
+            Dim x As Integer = ((fixedPoint_.mul(mt3, x0) + fixedPoint_.mul(mt2t3, x1)) + fixedPoint_.mul(mtt23, x2)) + fixedPoint_.mul(t3, x3)
+            Dim y As Integer = ((fixedPoint_.mul(mt3, y0) + fixedPoint_.mul(mt2t3, y1)) + fixedPoint_.mul(mtt23, y2)) + fixedPoint_.mul(t3, y3)
             If count(0) < maxPoints Then
                 outX(count(0)) = x
                 outY(count(0)) = y

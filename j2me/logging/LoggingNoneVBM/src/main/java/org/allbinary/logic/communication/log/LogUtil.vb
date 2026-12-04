@@ -37,7 +37,7 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Sub putP(ByVal log As Log)
+        Public Overridable Overloads Sub putP(ByVal log_ As Log)
         End Sub
     
 

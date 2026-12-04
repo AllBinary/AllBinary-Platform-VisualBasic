@@ -25,10 +25,10 @@ Namespace AllBinary
         Public f_demoGameMidletState As DemoGameMidletState
     
 
-        Public Sub New(ByVal anyType As Object, ByVal demoGameMidletState As DemoGameMidletState)
+        Public Sub New(ByVal anyType As Object, ByVal demoGameMidletState_ As DemoGameMidletState)
             MyBase.New(anyType)
         
-        Me.f_demoGameMidletState = demoGameMidletState
+        Me.f_demoGameMidletState = demoGameMidletState_
         End Sub
     
 
@@ -37,8 +37,8 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Sub setDemoGameMidletState(ByVal demoGameMidletState As DemoGameMidletState)
-        Me.f_demoGameMidletState = demoGameMidletState
+        Public Overridable Overloads Sub setDemoGameMidletState(ByVal demoGameMidletState_ As DemoGameMidletState)
+        Me.f_demoGameMidletState = demoGameMidletState_
         End Sub
     
 

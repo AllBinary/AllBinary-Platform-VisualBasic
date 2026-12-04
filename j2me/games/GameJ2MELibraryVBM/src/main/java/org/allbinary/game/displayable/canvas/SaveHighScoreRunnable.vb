@@ -39,7 +39,7 @@ Namespace AllBinary
     
 
         Public Overridable Overloads Sub run()
-        Dim logUtil As LogUtil = LogUtil.getInstance()
+        Dim logUtil_ As LogUtil = LogUtil.getInstance()
         Try
             If Me.f_isLast Then
                 Me.f_textBox.submit()
@@ -50,8 +50,8 @@ Namespace AllBinary
             Dim jt1 As Object = JR.throwable(jex1)
             If TypeOf jt1 Is JException Then
                 Dim e As JException = jt1
-            Dim commonStrings As CommonStrings = CommonStrings.getInstance()
-            logUtil.put(commonStrings.f_EXCEPTION, Me, "run", e)
+            Dim commonStrings_ As CommonStrings = CommonStrings.getInstance()
+            logUtil_.put(commonStrings_.f_EXCEPTION, Me, "run", e)
             Me.f_progressCanvas.[end]()
             Else
                 Throw

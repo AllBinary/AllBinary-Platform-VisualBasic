@@ -36,18 +36,18 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Function toXmlNode(ByVal document As Document) As Node
+        Public Overridable Overloads Function toXmlNode(ByVal document_ As Document) As Node
         Try
-            Dim node As Node = document.createElement(StreetAddressData.f_STATES)
+            Dim node_ As Node = document_.createElement(StreetAddressData.f_STATES)
             Dim statesFile As String = JR.str(URLGLOBALS.getMainPath()) & JR.str(FREEBLISKET_PATH_GLOBALS.getInstance().f_LINEDATAPATH) & "states.txt"
-            Dim lineReader As LineReader = New LineReader(statesFile)
-            Do While lineReader.hasNext()
-                Dim [option] As String = lineReader.[next]()
-                node.appendChild(ModDomHelper.createNameValueNodes(document, StreetAddressData.f_STATE, [option]))
+            Dim lineReader_ As LineReader = New LineReader(statesFile)
+            Do While lineReader_.hasNext()
+                Dim [option] As String = lineReader_.[next]()
+                node_.appendChild(ModDomHelper.createNameValueNodes(document_, StreetAddressData.f_STATE, [option]))
             jcontinue1:
             Loop
             jbreak1:
-            Return node
+            Return node_
         Catch jex1 As System.Exception
             Dim jt1 As Object = JR.throwable(jex1)
             If TypeOf jt1 Is JException Then

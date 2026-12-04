@@ -27,21 +27,21 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Function getInstance(ByVal raceTrackInfo As RaceTrackInfo, ByVal raceTrackData As RaceTrackData) As AllBinaryTiledLayer
-        Dim allbinaryTiledLayer As AllBinaryTiledLayer = Nothing
-        Dim tiledLayer As TiledLayer = New TiledLayerFactory().getInstance(raceTrackData)
-        allbinaryTiledLayer = New AllBinaryJ2METiledLayer(raceTrackData.getId(), tiledLayer, raceTrackData.getMapArray(), BasicColorFactory.getInstance().f_RED.intValue())
-        allbinaryTiledLayer.setCells(raceTrackData.getMapArray())
-        Return allbinaryTiledLayer
+        Public Overridable Overloads Function getInstance(ByVal raceTrackInfo_ As RaceTrackInfo, ByVal raceTrackData_ As RaceTrackData) As AllBinaryTiledLayer
+        Dim allbinaryTiledLayer_ As AllBinaryTiledLayer = Nothing
+        Dim tiledLayer_ As TiledLayer = New TiledLayerFactory().getInstance(raceTrackData_)
+        allbinaryTiledLayer_ = New AllBinaryJ2METiledLayer(raceTrackData_.getId(), tiledLayer_, raceTrackData_.getMapArray(), BasicColorFactory.getInstance().f_RED.intValue())
+        allbinaryTiledLayer_.setCells(raceTrackData_.getMapArray())
+        Return allbinaryTiledLayer_
         End Function
     
 
-        Public Overridable Overloads Function getMiniInstance(ByVal raceTrackData As RaceTrackData) As AllBinaryTiledLayer
-        Dim smallIntegerSingletonFactory As SmallIntegerSingletonFactory = SmallIntegerSingletonFactory.getInstance()
-        Dim tiledLayer As TiledLayer = New TiledLayerFactory().getMiniInstance(raceTrackData)
-        Dim allbinaryTiledLayer As AllBinaryTiledLayer = New AllBinaryJ2METiledLayer(smallIntegerSingletonFactory.getAt((raceTrackData.getId().intValue() + 100) + 1), tiledLayer, raceTrackData.getMapArray(), BasicColorFactory.getInstance().f_RED.intValue())
-        allbinaryTiledLayer.setCells(raceTrackData.getMapArray())
-        Return allbinaryTiledLayer
+        Public Overridable Overloads Function getMiniInstance(ByVal raceTrackData_ As RaceTrackData) As AllBinaryTiledLayer
+        Dim smallIntegerSingletonFactory_ As SmallIntegerSingletonFactory = SmallIntegerSingletonFactory.getInstance()
+        Dim tiledLayer_ As TiledLayer = New TiledLayerFactory().getMiniInstance(raceTrackData_)
+        Dim allbinaryTiledLayer_ As AllBinaryTiledLayer = New AllBinaryJ2METiledLayer(smallIntegerSingletonFactory_.getAt((raceTrackData_.getId().intValue() + 100) + 1), tiledLayer_, raceTrackData_.getMapArray(), BasicColorFactory.getInstance().f_RED.intValue())
+        allbinaryTiledLayer_.setCells(raceTrackData_.getMapArray())
+        Return allbinaryTiledLayer_
         End Function
 
         Private Function jimpl_AllBinaryTiledLayerFactoryInterface_getInstance_1(ByVal jp0 As RaceTrackInfo, ByVal jp1 As RaceTrackData) As AllBinaryTiledLayer Implements AllBinaryTiledLayerFactoryInterface.getInstance

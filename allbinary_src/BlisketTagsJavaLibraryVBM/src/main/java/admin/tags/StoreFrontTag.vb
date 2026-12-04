@@ -50,8 +50,8 @@ Namespace AllBinary
         Public Overloads Function getCurrentLocation() As String
         Try
             Dim anyType As Object = New StoreFrontHelperFactory().getInstance(Me.f_propertiesHashMap, Me.f_pageContext)
-            Dim method As Method = JR.getClass(anyType).getMethod("getCurrentLocation", Nothing)
-            Dim result As String = CType(method.invoke(anyType, Nothing), String)
+            Dim method_ As Method = JR.getClass(anyType).getMethod("getCurrentLocation", Nothing)
+            Dim result As String = CType(method_.invoke(anyType, Nothing), String)
             Return result
         Catch jex1 As System.Exception
             Dim jt1 As Object = JR.throwable(jex1)
@@ -75,8 +75,8 @@ Namespace AllBinary
         Public Overloads Function getCurrentHomeLocation() As String
         Try
             Dim anyType As Object = New StoreFrontHelperFactory().getInstance(Me.f_propertiesHashMap, Me.f_pageContext)
-            Dim method As Method = JR.getClass(anyType).getMethod("getCurrentHomeLocation", Nothing)
-            Dim result As String = CType(method.invoke(anyType, Nothing), String)
+            Dim method_ As Method = JR.getClass(anyType).getMethod("getCurrentHomeLocation", Nothing)
+            Dim result As String = CType(method_.invoke(anyType, Nothing), String)
             Return result
         Catch jex2 As System.Exception
             Dim jt2 As Object = JR.throwable(jex2)

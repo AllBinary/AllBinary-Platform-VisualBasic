@@ -50,7 +50,7 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Sub setThread(ByVal thread As Thread)
+        Public Overridable Overloads Sub setThread(ByVal thread_ As Thread)
         End Sub
     
 

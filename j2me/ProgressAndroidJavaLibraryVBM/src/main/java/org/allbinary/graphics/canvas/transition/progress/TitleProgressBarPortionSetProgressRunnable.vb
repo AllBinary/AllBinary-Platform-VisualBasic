@@ -29,8 +29,8 @@ Namespace AllBinary
         End Sub
     
 
-        Public Sub New(ByVal midletActivity As Activity, ByVal progressCanvas As ProgressCanvas)
-            MyBase.New(midletActivity, progressCanvas)
+        Public Sub New(ByVal midletActivity As Activity, ByVal progressCanvas_ As ProgressCanvas)
+            MyBase.New(midletActivity, progressCanvas_)
             Me.jfields_TitleProgressBarPortionSetProgressRunnable()
         
         End Sub
@@ -38,14 +38,14 @@ Namespace AllBinary
 
         Public Overloads Overrides Sub run()
         Try
-            Dim progressCanvas As AndroidBasicTitleProgressBar = CType(Me.f_progressCanvas, AndroidBasicTitleProgressBar)
-            Me.f_midletActivity.onSetProgress(JR.d2i((Me.f_progressCanvas.getValue() + (Me.f_progressCanvas.getMaxValue() / progressCanvas.getPortion()))), Me.f_progressCanvas.getText())
+            Dim progressCanvas_ As AndroidBasicTitleProgressBar = CType(Me.f_progressCanvas, AndroidBasicTitleProgressBar)
+            Me.f_midletActivity.onSetProgress(JR.d2i((Me.f_progressCanvas.getValue() + (Me.f_progressCanvas.getMaxValue() / progressCanvas_.getPortion()))), Me.f_progressCanvas.getText())
         Catch jex1 As System.Exception
             Dim jt1 As Object = JR.throwable(jex1)
             If TypeOf jt1 Is JException Then
                 Dim e As JException = jt1
-            Dim commonStrings As CommonStrings = CommonStrings.getInstance()
-            Me.f_logUtil.put(commonStrings.f_EXCEPTION, Me, commonStrings.f_RUN, e)
+            Dim commonStrings_ As CommonStrings = CommonStrings.getInstance()
+            Me.f_logUtil.put(commonStrings_.f_EXCEPTION, Me, commonStrings_.f_RUN, e)
             Else
                 Throw
             End If

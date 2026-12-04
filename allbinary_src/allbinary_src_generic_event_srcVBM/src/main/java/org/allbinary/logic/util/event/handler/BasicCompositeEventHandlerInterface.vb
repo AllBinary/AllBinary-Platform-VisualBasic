@@ -22,7 +22,7 @@ Namespace AllBinary
 
     Public Interface BasicCompositeEventHandlerInterface
         Overloads Function getEventHandler() As BasicEventHandlerInterface
-        Overloads Sub setEventHandler(ByVal basicEventHandlerInterface As BasicEventHandlerInterface)
+        Overloads Sub setEventHandler(ByVal basicEventHandlerInterface_ As BasicEventHandlerInterface)
     End Interface
 
 End Namespace

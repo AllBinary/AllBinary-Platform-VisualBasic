@@ -44,12 +44,12 @@ Namespace AllBinary
         End Sub
     
 
-        Public Sub New(ByVal commandListener As CommandListener, ByVal allBinaryGameLayerManager As AllBinaryGameLayerManager)
-            MyBase.New(commandListener, GameInputMappingInstructionsCanvas.f_NAME, allBinaryGameLayerManager.getBackgroundBasicColor(), allBinaryGameLayerManager.getForegroundBasicColor())
+        Public Sub New(ByVal commandListener_ As CommandListener, ByVal allBinaryGameLayerManager_ As AllBinaryGameLayerManager)
+            MyBase.New(commandListener_, GameInputMappingInstructionsCanvas.f_NAME, allBinaryGameLayerManager_.getBackgroundBasicColor(), allBinaryGameLayerManager_.getForegroundBasicColor())
             Me.jfields_GameInputMappingInstructionsCanvas()
         
         Me.f_logUtil.putF(Me.f_commonStrings.f_START, Me, Me.f_commonStrings.f_CONSTRUCTOR)
-        Me.f_colorFillPaintable = ColorFillPaintableFactory.getInstance().getInstance(allBinaryGameLayerManager.getBackgroundBasicColor(), False)
+        Me.f_colorFillPaintable = ColorFillPaintableFactory.getInstance().getInstance(allBinaryGameLayerManager_.getBackgroundBasicColor(), False)
         End Sub
     
 
@@ -60,15 +60,15 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overloads Overrides Sub paint(ByVal graphics As Graphics)
-        Me.f_myFontProcessor.process(graphics)
-        Me.f_colorFillPaintable.paint(graphics)
+        Public Overloads Overrides Sub paint(ByVal graphics_ As Graphics)
+        Me.f_myFontProcessor.process(graphics_)
+        Me.f_colorFillPaintable.paint(graphics_)
         Dim halfWidth As Integer = Me.f_displayInfo.getLastHalfWidth()
-        Dim beginWidth As Integer = (graphics.getFont().stringWidth(Me.f_TITLE) >> 1)
-        graphics.setColor(Me.f_foregroundColor)
-        graphics.drawString(Me.f_TITLE, halfWidth - beginWidth, Me.f_fontHeight, Me.f_anchor)
-        Me.f_drawStringUtil.drawCenterStrings(graphics, Me.f_instructions, Me.f_displayInfo.getLastWidth(), Me.f_fontHeight, halfWidth, 3 * Me.f_fontHeight)
-        MyBase.paint(graphics)
+        Dim beginWidth As Integer = (graphics_.getFont().stringWidth(Me.f_TITLE) >> 1)
+        graphics_.setColor(Me.f_foregroundColor)
+        graphics_.drawString(Me.f_TITLE, halfWidth - beginWidth, Me.f_fontHeight, Me.f_anchor)
+        Me.f_drawStringUtil.drawCenterStrings(graphics_, Me.f_instructions, Me.f_displayInfo.getLastWidth(), Me.f_fontHeight, halfWidth, 3 * Me.f_fontHeight)
+        MyBase.paint(graphics_)
         End Sub
     End Class
 

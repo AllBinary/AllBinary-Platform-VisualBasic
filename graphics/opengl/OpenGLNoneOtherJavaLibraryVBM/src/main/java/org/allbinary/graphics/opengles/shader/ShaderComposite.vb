@@ -63,21 +63,21 @@ Namespace AllBinary
         End Sub
     
 
-        Public Sub New(ByVal requiresOpenGLVersion As String, ByVal shaderArray As Shader(), ByVal compositeShaderUpdater As CompositeShaderUpdater, ByVal shaderInitializer As ShaderInitializer, ByVal modelViewProjection As ModelViewProjection, ByVal colorOpenGLProcessor As OpenGLProcessor, ByVal vertexOpenGLProcessor As OpenGLProcessor, ByVal disableProgramShaderOpenGLProcessor As OpenGLProcessor)
+        Public Sub New(ByVal requiresOpenGLVersion As String, ByVal shaderArray As Shader(), ByVal compositeShaderUpdater_ As CompositeShaderUpdater, ByVal shaderInitializer_ As ShaderInitializer, ByVal modelViewProjection_ As ModelViewProjection, ByVal colorOpenGLProcessor As OpenGLProcessor, ByVal vertexOpenGLProcessor As OpenGLProcessor, ByVal disableProgramShaderOpenGLProcessor As OpenGLProcessor)
             Me.jfields_ShaderComposite()
         Me.f_requiresOpenGLVersion = requiresOpenGLVersion
         Me.f_shaderArray = shaderArray
-        Me.f_shaderInitializer = shaderInitializer
-        Me.f_compositeShaderUpdater = compositeShaderUpdater
-        Me.f_modelViewProjection = modelViewProjection
+        Me.f_shaderInitializer = shaderInitializer_
+        Me.f_compositeShaderUpdater = compositeShaderUpdater_
+        Me.f_modelViewProjection = modelViewProjection_
         Me.f_colorOpenGLProcessor = colorOpenGLProcessor
         Me.f_vertexOpenGLProcessor = vertexOpenGLProcessor
         Me.f_disableProgramShaderOpenGLProcessor = disableProgramShaderOpenGLProcessor
         End Sub
     
 
-        Public Overridable Overloads Sub init(ByVal gl As GL10)
-        Me.f_programHandle = Me.f_shaderInitializer.init(gl, Me.f_shaderArray, StringUtil.getInstance().getArrayInstance())
+        Public Overridable Overloads Sub init(ByVal gl_ As GL10)
+        Me.f_programHandle = Me.f_shaderInitializer.init(gl_, Me.f_shaderArray, StringUtil.getInstance().getArrayInstance())
         End Sub
     End Class
 

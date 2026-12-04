@@ -46,46 +46,46 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Sub pause(ByVal allBinaryGameCanvas As AllBinaryGameCanvas)
+        Public Overridable Overloads Sub pause(ByVal allBinaryGameCanvas_ As AllBinaryGameCanvas)
         End Sub
     
 
-        Public Overridable Overloads Sub unPause(ByVal allBinaryGameCanvas As AllBinaryGameCanvas)
+        Public Overridable Overloads Sub unPause(ByVal allBinaryGameCanvas_ As AllBinaryGameCanvas)
         End Sub
     
 
-        Public Overridable Overloads Sub updateTouch(ByVal allBinaryGameCanvas As AllBinaryGameCanvas)
+        Public Overridable Overloads Sub updateTouch(ByVal allBinaryGameCanvas_ As AllBinaryGameCanvas)
         End Sub
     
 
-        Public Overridable Overloads Sub updateScreenButtonPaintable(ByVal allBinaryGameCanvas As AllBinaryGameCanvas)
-        allBinaryGameCanvas.setTouchPaintableP(NullPaintable.getInstance())
+        Public Overridable Overloads Sub updateScreenButtonPaintable(ByVal allBinaryGameCanvas_ As AllBinaryGameCanvas)
+        allBinaryGameCanvas_.setTouchPaintableP(NullPaintable.getInstance())
         End Sub
     
 
-        Public Overridable Overloads Sub setGameState(ByVal allBinaryGameCanvas As AllBinaryGameCanvas)
+        Public Overridable Overloads Sub setGameState(ByVal allBinaryGameCanvas_ As AllBinaryGameCanvas)
         End Sub
     
 
-        Public Overridable Overloads Sub removeAllGameKeyInputListeners(ByVal allBinaryGameCanvas As AllBinaryGameCanvas)
+        Public Overridable Overloads Sub removeAllGameKeyInputListeners(ByVal allBinaryGameCanvas_ As AllBinaryGameCanvas)
         End Sub
     
 
-        Public Overridable Overloads Sub updateEndGameProcessor(ByVal allBinaryGameCanvas As AllBinaryGameCanvas)
+        Public Overridable Overloads Sub updateEndGameProcessor(ByVal allBinaryGameCanvas_ As AllBinaryGameCanvas)
         End Sub
     
 
-        Public Overridable Overloads Sub buildGame(ByVal allBinaryGameCanvas As AllBinaryGameCanvas)
+        Public Overridable Overloads Sub buildGame(ByVal allBinaryGameCanvas_ As AllBinaryGameCanvas)
         End Sub
     
 
-        Public Overridable Overloads Sub run(ByVal allBinaryGameCanvas As AllBinaryGameCanvas)
-        Dim commonStrings As CommonStrings = CommonStrings.getInstance()
-        Me.f_logUtil.putF(JR.toString(GameTypeFactory.getInstance().f_BOT), Me, commonStrings.f_RUN)
+        Public Overridable Overloads Sub run(ByVal allBinaryGameCanvas_ As AllBinaryGameCanvas)
+        Dim commonStrings_ As CommonStrings = CommonStrings.getInstance()
+        Me.f_logUtil.putF(JR.toString(GameTypeFactory.getInstance().f_BOT), Me, commonStrings_.f_RUN)
         End Sub
     
 
-        Public Overridable Overloads Sub setHighScore(ByVal abeClientInformation As AbeClientInformationInterface, ByVal allBinaryGameCanvas As AllBinaryGameCanvas, ByVal name As String, ByVal score As Long, ByVal autoSubmit As Boolean, ByVal isLast As Boolean)
+        Public Overridable Overloads Sub setHighScore(ByVal abeClientInformation As AbeClientInformationInterface, ByVal allBinaryGameCanvas_ As AllBinaryGameCanvas, ByVal name As String, ByVal score As Long, ByVal autoSubmit As Boolean, ByVal isLast As Boolean)
         End Sub
     End Class
 

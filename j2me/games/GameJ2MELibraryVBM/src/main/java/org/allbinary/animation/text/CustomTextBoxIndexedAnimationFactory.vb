@@ -40,17 +40,17 @@ Namespace AllBinary
     
 
         Public Overridable Overloads Function getInstance(ByVal instanceId As Integer) As Animation
-        Dim abToGBUtil As ABToGBUtil = ABToGBUtil.getInstance()
-        Dim abCanvas As AllBinaryGameCanvas = CType(abToGBUtil.f_abCanvas, AllBinaryGameCanvas)
-        Dim font As Font = Font.getFont(Font.f_FACE_SYSTEM, Font.f_STYLE_PLAIN, Me.f_scaleProperties.f_scaleHeight)
-        Dim customTextBox As CustomTextBox = New CustomTextBox2(abCanvas.getCustomCommandListener(), StringUtil.getInstance().f_EMPTY_STRING, StringUtil.getInstance().f_EMPTY_STRING, Me.f_maxLength, TextField.f_ANY, font, abCanvas.getLayerManager().getBackgroundBasicColor(), abCanvas.getLayerManager().getForegroundBasicColor())
-        Return New CustomTextBoxIndexedAnimation(customTextBox)
+        Dim abToGBUtil_ As ABToGBUtil = ABToGBUtil.getInstance()
+        Dim abCanvas As AllBinaryGameCanvas = CType(abToGBUtil_.f_abCanvas, AllBinaryGameCanvas)
+        Dim font_ As Font = Font.getFont(Font.f_FACE_SYSTEM, Font.f_STYLE_PLAIN, Me.f_scaleProperties.f_scaleHeight)
+        Dim customTextBox_ As CustomTextBox = New CustomTextBox2(abCanvas.getCustomCommandListener(), StringUtil.getInstance().f_EMPTY_STRING, StringUtil.getInstance().f_EMPTY_STRING, Me.f_maxLength, TextField.f_ANY, font_, abCanvas.getLayerManager().getBackgroundBasicColor(), abCanvas.getLayerManager().getForegroundBasicColor())
+        Return New CustomTextBoxIndexedAnimation(customTextBox_)
         End Function
     
 
-        Public Overridable Overloads Sub setInitialScale(ByVal scaleProperties As ScaleProperties)
+        Public Overridable Overloads Sub setInitialScale(ByVal scaleProperties_ As ScaleProperties)
         Dim fontSize As Integer = Me.f_scaleProperties.f_scaleHeight
-        Me.f_scaleProperties = scaleProperties
+        Me.f_scaleProperties = scaleProperties_
         If Me.f_scaleProperties.f_scaleHeight < 6 Then
             Me.f_scaleProperties.f_scaleHeight = fontSize
         End If

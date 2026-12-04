@@ -37,7 +37,7 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Function getInstanceItemPaintable(ByVal paintableForm As PaintableForm) As ItemPaintable
+        Public Overridable Overloads Function getInstanceItemPaintable(ByVal paintableForm_ As PaintableForm) As ItemPaintable
         Return ItemPaintableFactory.f_instance
         End Function
     End Class

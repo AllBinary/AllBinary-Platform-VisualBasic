@@ -24,16 +24,16 @@ Namespace AllBinary
         Inherits BasicAI
     
 
-        Public Sub New(ByVal ownerLayerInterface As AllBinaryLayer, ByVal gameInput As GameInput)
-            MyBase.New(ownerLayerInterface, gameInput)
+        Public Sub New(ByVal ownerLayerInterface As AllBinaryLayer, ByVal gameInput_ As GameInput)
+            MyBase.New(ownerLayerInterface, gameInput_)
         
         End Sub
     
 
-        Public Overloads Overrides Sub processAI(ByVal allBinaryLayerManager As AllBinaryLayerManager)
+        Public Overloads Overrides Sub processAI(ByVal allBinaryLayerManager_ As AllBinaryLayerManager)
         Dim ownerLayerInterface As AllBinaryLayer = Me.getOwnerLayerInterface()
-        Dim velocityInterfaceCompositeInterface As VelocityInterfaceCompositeInterface = (CType(ownerLayerInterface, VelocityInterfaceCompositeInterface))
-        Dim velocityProperties As BasicVelocityProperties = velocityInterfaceCompositeInterface.getVelocityProperties()
+        Dim velocityInterfaceCompositeInterface_ As VelocityInterfaceCompositeInterface = (CType(ownerLayerInterface, VelocityInterfaceCompositeInterface))
+        Dim velocityProperties As BasicVelocityProperties = velocityInterfaceCompositeInterface_.getVelocityProperties()
         Dim x As Integer = ownerLayerInterface.getXP()
         Dim y As Integer = ownerLayerInterface.getYP()
         Dim x2 As Integer = ownerLayerInterface.getX2()

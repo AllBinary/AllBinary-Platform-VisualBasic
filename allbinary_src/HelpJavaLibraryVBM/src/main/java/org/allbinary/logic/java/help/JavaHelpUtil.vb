@@ -69,9 +69,9 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Function getHelpSet(ByVal url As URL) As HelpSet
+        Public Overridable Overloads Function getHelpSet(ByVal url_ As URL) As HelpSet
         Try
-            Return New HelpSet(Nothing, url)
+            Return New HelpSet(Nothing, url_)
         Catch jex2 As System.Exception
             Dim jt2 As Object = JR.throwable(jex2)
             If TypeOf jt2 Is JException Then
@@ -106,8 +106,8 @@ Namespace AllBinary
 
         Public Shared Overloads Sub main(ByVal args As String())
         Try
-            Dim javaHelpUtil As JavaHelpUtil = JavaHelpUtil.getInstance()
-            javaHelpUtil.show(javaHelpUtil.getHelpSet("G:/mnt/bc/mydev/working/automation/InputAutomationJavaApplication/AllBinaryInputAutomationHelp/AllBinaryInputAutomation.hs"))
+            Dim javaHelpUtil_ As JavaHelpUtil = JavaHelpUtil.getInstance()
+            javaHelpUtil_.show(javaHelpUtil_.getHelpSet("G:/mnt/bc/mydev/working/automation/InputAutomationJavaApplication/AllBinaryInputAutomationHelp/AllBinaryInputAutomation.hs"))
         Catch jex4 As System.Exception
             Dim jt4 As Object = JR.throwable(jex4)
             If TypeOf jt4 Is JException Then

@@ -21,7 +21,7 @@ Imports Microsoft.VisualBasic
 Namespace AllBinary
 
     Public Interface PathGeneratorInterface
-        Overloads Function createList(ByVal geographicMapInterface As BasicGeographicMap, ByVal geographicMapCellHistory As GeographicMapCellHistory, ByVal pathFindingInfo As PathFindingInfo, ByVal totalPaths As Integer) As BasicArrayList
+        Overloads Function createList(ByVal geographicMapInterface_ As BasicGeographicMap, ByVal geographicMapCellHistory_ As GeographicMapCellHistory, ByVal pathFindingInfo_ As PathFindingInfo, ByVal totalPaths As Integer) As BasicArrayList
     End Interface
 
 End Namespace

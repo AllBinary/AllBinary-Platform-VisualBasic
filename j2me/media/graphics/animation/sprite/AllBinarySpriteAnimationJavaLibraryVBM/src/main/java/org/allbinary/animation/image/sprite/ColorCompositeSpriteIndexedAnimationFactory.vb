@@ -31,8 +31,8 @@ Namespace AllBinary
         End Sub
     
 
-        Public Sub New(ByVal image As Image, ByVal basicColorArray As BasicColor(), ByVal width As Integer, ByVal height As Integer, ByVal animationBehaviorFactory As AnimationBehaviorFactory)
-            MyBase.New(image, PrimitiveIntUtil.getArrayInstance(), width, height, 0, 0, animationBehaviorFactory)
+        Public Sub New(ByVal image_ As Image, ByVal basicColorArray As BasicColor(), ByVal width As Integer, ByVal height As Integer, ByVal animationBehaviorFactory_ As AnimationBehaviorFactory)
+            MyBase.New(image_, PrimitiveIntUtil.getArrayInstance(), width, height, 0, 0, animationBehaviorFactory_)
             Me.jfields_ColorCompositeSpriteIndexedAnimationFactory()
         
         Me.f_basicColorArray = basicColorArray
@@ -40,12 +40,12 @@ Namespace AllBinary
     
 
         Public Overloads Overrides Function getInstance(ByVal instanceId As Integer) As Animation
-        Dim sprite As Sprite = Me.f_animationFactorySpriteScaleUtil.createImage(Me.getImage(), Me.f_animationFactoryInitializationVisitor.f_width, Me.f_animationFactoryInitializationVisitor.f_height, Me.f_scaleProperties.f_scaleWidth, Me.f_scaleProperties.f_scaleHeight)
-        Return New SpriteIndexedAnimation(sprite, Me.getImage(), Me.f_basicColorArray, Me.f_animationBehaviorFactory.getOrCreateInstance())
+        Dim sprite_ As Sprite = Me.f_animationFactorySpriteScaleUtil.createImage(Me.getImage(), Me.f_animationFactoryInitializationVisitor.f_width, Me.f_animationFactoryInitializationVisitor.f_height, Me.f_scaleProperties.f_scaleWidth, Me.f_scaleProperties.f_scaleHeight)
+        Return New SpriteIndexedAnimation(sprite_, Me.getImage(), Me.f_basicColorArray, Me.f_animationBehaviorFactory.getOrCreateInstance())
         End Function
     
 
-        Public Overridable Overloads Function getInstanceAnimation(ByVal animationInterface As Animation) As Animation
+        Public Overridable Overloads Function getInstanceAnimation(ByVal animationInterface_ As Animation) As Animation
         Return Me.getInstance(0)
         End Function
 

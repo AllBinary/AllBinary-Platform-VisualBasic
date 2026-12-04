@@ -37,9 +37,9 @@ Namespace AllBinary
         End Sub
     
 
-        Public Sub New(ByVal sound As Sound)
+        Public Sub New(ByVal sound_ As Sound)
             Me.jfields_WaypointBase()
-        Me.f_sound = sound
+        Me.f_sound = sound_
         End Sub
     
 
@@ -48,8 +48,8 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Sub setAllBinaryGameLayerManager(ByVal allBinaryGameLayerManager As AllBinaryGameLayerManager)
-        Me.f_allBinaryGameLayerManagerP = allBinaryGameLayerManager
+        Public Overridable Overloads Sub setAllBinaryGameLayerManager(ByVal allBinaryGameLayerManager_ As AllBinaryGameLayerManager)
+        Me.f_allBinaryGameLayerManagerP = allBinaryGameLayerManager_
         End Sub
     
 
@@ -63,22 +63,22 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Function getPathFindingInfo(ByVal geographicMapCellPosition As GeographicMapCellPosition) As PathFindingInfo
+        Public Overridable Overloads Function getPathFindingInfo(ByVal geographicMapCellPosition_ As GeographicMapCellPosition) As PathFindingInfo
         Throw JR.toThrow(New JRuntimeException())
         End Function
     
 
-        Public Overridable Overloads Function getPathsList(ByVal geographicMapCellPosition As GeographicMapCellPosition, ByVal pathFindingInfo As PathFindingInfo, ByVal multipassState As MultipassState) As BasicArrayList
+        Public Overridable Overloads Function getPathsList(ByVal geographicMapCellPosition_ As GeographicMapCellPosition, ByVal pathFindingInfo_ As PathFindingInfo, ByVal multipassState_ As MultipassState) As BasicArrayList
         Throw JR.toThrow(New JRuntimeException())
         End Function
     
 
-        Public Overridable Overloads Function getPathsListRunnable(ByVal geographicMapCellPosition As GeographicMapCellPosition) As BasicArrayList
+        Public Overridable Overloads Function getPathsListRunnable(ByVal geographicMapCellPosition_ As GeographicMapCellPosition) As BasicArrayList
         Throw JR.toThrow(New JRuntimeException())
         End Function
     
 
-        Public Overridable Overloads Function getPathsListFromCacheOnly(ByVal geographicMapCellPosition As GeographicMapCellPosition) As BasicArrayList
+        Public Overridable Overloads Function getPathsListFromCacheOnly(ByVal geographicMapCellPosition_ As GeographicMapCellPosition) As BasicArrayList
         Throw JR.toThrow(New JRuntimeException())
         End Function
     

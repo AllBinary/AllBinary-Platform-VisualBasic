@@ -47,49 +47,49 @@ Namespace AllBinary
         End Function
     
 
-        Public Sub New(ByVal remoteInfo As RemoteInfo, ByVal buildingPropertiesFactory As BuildingPropertiesFactory, ByVal advancedRTSProperties As AdvancedRTSProperties, ByVal groupInterface As Group(), ByVal rootName As String, ByVal name As String, ByVal healthInterface As Health, ByVal rtsFormInput As RTSFormInput, ByVal animationInterfaceFactoryInterface As AnimationInterfaceFactoryInterface, ByVal emptyAnimationInterfaceFactoryInterface As AnimationInterfaceFactoryInterface, ByVal baseAnimationInterfaceFactoryInterface As AnimationInterfaceFactoryInterface, ByVal buildAnimationInterfaceFactoryInterface As AnimationInterfaceFactoryInterface, ByVal verticleBuildAnimationInterfaceFactoryInterface As AnimationInterfaceFactoryInterface, ByVal proceduralAnimationInterfaceFactoryInterface As ProceduralAnimationInterfaceFactoryInterface, ByVal rectangle As Rectangle, ByVal x As Integer, ByVal y As Integer)
-            MyBase.New(remoteInfo, NullPathFindingLayer.f_NULL_PATH_FINDING_LAYER, advancedRTSProperties, groupInterface, rootName, name, healthInterface, rtsFormInput, animationInterfaceFactoryInterface, emptyAnimationInterfaceFactoryInterface, baseAnimationInterfaceFactoryInterface, buildAnimationInterfaceFactoryInterface, verticleBuildAnimationInterfaceFactoryInterface, proceduralAnimationInterfaceFactoryInterface, rectangle, x, y, New TileLayerPositionIntoViewPosition())
+        Public Sub New(ByVal remoteInfo_ As RemoteInfo, ByVal buildingPropertiesFactory_ As BuildingPropertiesFactory, ByVal advancedRTSProperties_ As AdvancedRTSProperties, ByVal groupInterface_ As Group(), ByVal rootName As String, ByVal name As String, ByVal healthInterface_ As Health, ByVal rtsFormInput_ As RTSFormInput, ByVal animationInterfaceFactoryInterface_ As AnimationInterfaceFactoryInterface, ByVal emptyAnimationInterfaceFactoryInterface As AnimationInterfaceFactoryInterface, ByVal baseAnimationInterfaceFactoryInterface As AnimationInterfaceFactoryInterface, ByVal buildAnimationInterfaceFactoryInterface As AnimationInterfaceFactoryInterface, ByVal verticleBuildAnimationInterfaceFactoryInterface As AnimationInterfaceFactoryInterface, ByVal proceduralAnimationInterfaceFactoryInterface_ As ProceduralAnimationInterfaceFactoryInterface, ByVal rectangle_ As Rectangle, ByVal x As Integer, ByVal y As Integer)
+            MyBase.New(remoteInfo_, NullPathFindingLayer.f_NULL_PATH_FINDING_LAYER, advancedRTSProperties_, groupInterface_, rootName, name, healthInterface_, rtsFormInput_, animationInterfaceFactoryInterface_, emptyAnimationInterfaceFactoryInterface, baseAnimationInterfaceFactoryInterface, buildAnimationInterfaceFactoryInterface, verticleBuildAnimationInterfaceFactoryInterface, proceduralAnimationInterfaceFactoryInterface_, rectangle_, x, y, New TileLayerPositionIntoViewPosition())
             Me.jfields_BuildingLayer()
         
         Me.setCollidableInferface(New CollidableRTSBehavior(True))
         Me.getWaypointBehavior().setWaypoint(New Waypoint(Me, SelectSound.getInstance()))
-        Me.f_damageFloaters = buildingPropertiesFactory.getDamageFloaters(Me)
-        Me.f_damageFloatersPaintableInterface = buildingPropertiesFactory.f_damageFloatersPaintableInterface
-        Me.f_healthBar = buildingPropertiesFactory.getHealthBar(Me)
-        Me.f_pathsHashtable = buildingPropertiesFactory.getHashtable()
+        Me.f_damageFloaters = buildingPropertiesFactory_.getDamageFloaters(Me)
+        Me.f_damageFloatersPaintableInterface = buildingPropertiesFactory_.f_damageFloatersPaintableInterface
+        Me.f_healthBar = buildingPropertiesFactory_.getHealthBar(Me)
+        Me.f_pathsHashtable = buildingPropertiesFactory_.getHashtable()
         Me.setMaxLevel(30)
         Me.setProductivity(1)
         Me.setEfficiency(Me.calculateEfficiency())
-        Me.f_efficiencyPerLevel = buildingPropertiesFactory.getEfficiencyPerLevel(Me)
+        Me.f_efficiencyPerLevel = buildingPropertiesFactory_.getEfficiencyPerLevel(Me)
         Me.f_efficiency = Me.f_efficiencyPerLevel
         Me.generateMoveOutOfBuildAreaPaths()
-        Me.f_trackingEvent = buildingPropertiesFactory.getTrackingEvent(Me)
+        Me.f_trackingEvent = buildingPropertiesFactory_.getTrackingEvent(Me)
         End Sub
     
 
-        Public Overloads Overrides Sub initVisibility(ByVal rtsPlayerLayerInterface As RTSPlayerLayerInterface)
-        Dim advancedRTSPlayerLayerInterface As AdvancedRTSPlayerLayerInterface = CType(rtsPlayerLayerInterface, AdvancedRTSPlayerLayerInterface)
-        If advancedRTSPlayerLayerInterface.isLocalPlayer() Then
+        Public Overloads Overrides Sub initVisibility(ByVal rtsPlayerLayerInterface_ As RTSPlayerLayerInterface)
+        Dim advancedRTSPlayerLayerInterface_ As AdvancedRTSPlayerLayerInterface = CType(rtsPlayerLayerInterface_, AdvancedRTSPlayerLayerInterface)
+        If advancedRTSPlayerLayerInterface_.isLocalPlayer() Then
             Me.f_local = True
             Me.addVisibility()
         Else
             Me.f_local = False
         End If
-        MyBase.initVisibility(rtsPlayerLayerInterface)
+        MyBase.initVisibility(rtsPlayerLayerInterface_)
         End Sub
     
 
-        Public Overloads Overrides Sub construct(ByVal rtsPlayerLayerInterface As RTSPlayerLayerInterface)
-        MyBase.construct(rtsPlayerLayerInterface)
+        Public Overloads Overrides Sub construct(ByVal rtsPlayerLayerInterface_ As RTSPlayerLayerInterface)
+        MyBase.construct(rtsPlayerLayerInterface_)
         TrackingEventHandler.getInstance().addListenerInterface(Me)
         End Sub
     
 
-        Public Overloads Overrides Sub onMovement(ByVal trackingEvent As TrackingEvent)
+        Public Overloads Overrides Sub onMovement(ByVal trackingEvent_ As TrackingEvent)
         Try
-            Dim layerInterface As AdvancedRTSGameLayer = CType(trackingEvent.getLayerInterface(), AdvancedRTSGameLayer)
-            If layerInterface.getGroupInterface()(0) <> Me.getGroupInterface()(0) Then
-                layerInterface.onMovementFound(Me.f_trackingEvent)
+            Dim layerInterface_ As AdvancedRTSGameLayer = CType(trackingEvent_.getLayerInterface(), AdvancedRTSGameLayer)
+            If Not JR.same(layerInterface_.getGroupInterface()(0), Me.getGroupInterface()(0)) Then
+                layerInterface_.onMovementFound(Me.f_trackingEvent)
             End If
         Catch jex1 As System.Exception
             Dim jt1 As Object = JR.throwable(jex1)
@@ -103,7 +103,7 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overloads Overrides Sub processBuiltTick(ByVal allBinaryLayerManager As AllBinaryLayerManager)
+        Public Overloads Overrides Sub processBuiltTick(ByVal allBinaryLayerManager_ As AllBinaryLayerManager)
         If Me.getHealthInterface().isDamaged() Then
             Me.setAnimationInterface(Me.f_destroyAnimationInterface)
         End If
@@ -127,7 +127,7 @@ Namespace AllBinary
                 Me.setReadyForExplosion(True)
             End If
         Else
-            MyBase.processBuiltTick(allBinaryLayerManager)
+            MyBase.processBuiltTick(allBinaryLayerManager_)
         End If
         Me.f_indexedButShouldBeRotationAnimationInterface.nextFrame()
         End Sub
@@ -207,7 +207,7 @@ Namespace AllBinary
         Dim occupyList As BasicArrayList = Me.f_geographicMapCellPositionAreaBase.getOccupyingGeographicMapCellPositionList()
         Dim surroundList As BasicArrayList = Me.f_geographicMapCellPositionAreaBase.getSurroundingGeographicMapCellPositionList()
         Dim NO_DIRECTION As Direction = DirectionFactory.getInstance().f_NO_DIRECTION
-        Dim geographicMapDirectionUtil As GeographicMapDirectionUtil = GeographicMapDirectionUtil.getInstance()
+        Dim geographicMapDirectionUtil_ As GeographicMapDirectionUtil = GeographicMapDirectionUtil.getInstance()
         Dim pathsList As BasicArrayList = Nothing
         Dim occupyGeographicMapCellPosition As GeographicMapCellPosition = Nothing
         Dim surroundGeographicMapCellPosition As GeographicMapCellPosition = Nothing
@@ -221,7 +221,7 @@ Namespace AllBinary
             Dim index As Integer = surroundList.size() - 1
             Do While index >= 0
                 surroundGeographicMapCellPosition = CType(surroundList.[get](index), GeographicMapCellPosition)
-                If Not JR.same(geographicMapDirectionUtil.getEightDirectionFromCellPositionToAdjacentCellPosition(surroundGeographicMapCellPosition, occupyGeographicMapCellPosition), NO_DIRECTION) Then
+                If Not JR.same(geographicMapDirectionUtil_.getEightDirectionFromCellPositionToAdjacentCellPosition(surroundGeographicMapCellPosition, occupyGeographicMapCellPosition), NO_DIRECTION) Then
                     list = New BasicArrayListS(1)
                     list.add(surroundGeographicMapCellPosition)
                     pathsList.add(list)
@@ -240,8 +240,8 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overloads Overrides Function getMoveOutOfBuildAreaPath(ByVal geographicMapCellPosition As GeographicMapCellPosition) As BasicArrayList
-        Dim pathsList As BasicArrayList = CType(Me.f_pathsHashtable.[get](geographicMapCellPosition), BasicArrayList)
+        Public Overloads Overrides Function getMoveOutOfBuildAreaPath(ByVal geographicMapCellPosition_ As GeographicMapCellPosition) As BasicArrayList
+        Dim pathsList As BasicArrayList = CType(Me.f_pathsHashtable.[get](geographicMapCellPosition_), BasicArrayList)
         Return pathsList
         End Function
     
@@ -256,11 +256,11 @@ Namespace AllBinary
         End Function
     
 
-        Public Overloads Overrides Sub paint(ByVal graphics As Graphics)
+        Public Overloads Overrides Sub paint(ByVal graphics_ As Graphics)
         If Me.isVisible() Then
-            MyBase.paint(graphics)
-            Me.f_damageFloatersPaintableInterface.paint(graphics)
-            Me.f_healthBar.paint(graphics)
+            MyBase.paint(graphics_)
+            Me.f_damageFloatersPaintableInterface.paint(graphics_)
+            Me.f_healthBar.paint(graphics_)
         End If
         End Sub
     
@@ -325,16 +325,16 @@ Namespace AllBinary
     
 
         Public Overloads Overrides Function createHudPaintable() As SelectionHudPaintable
-        Dim buildingInfoHudPaintable As BuildingInfoHudPaintable = BuildingInfoHudPaintable.getInstance()
-        buildingInfoHudPaintable.setBasicColorP(Me.f_allBinaryGameLayerManagerP.getForegroundBasicColor())
-        buildingInfoHudPaintable.setRtsLayer(Me)
-        Return buildingInfoHudPaintable
+        Dim buildingInfoHudPaintable_ As BuildingInfoHudPaintable = BuildingInfoHudPaintable.getInstance()
+        buildingInfoHudPaintable_.setBasicColorP(Me.f_allBinaryGameLayerManagerP.getForegroundBasicColor())
+        buildingInfoHudPaintable_.setRtsLayer(Me)
+        Return buildingInfoHudPaintable_
         End Function
     
 
         Public Overloads Overrides Function getHudPaintable() As SelectionHudPaintable
-        Dim buildingInfoHudPaintable As BuildingInfoHudPaintable = BuildingInfoHudPaintable.getInstance()
-        Return buildingInfoHudPaintable
+        Dim buildingInfoHudPaintable_ As BuildingInfoHudPaintable = BuildingInfoHudPaintable.getInstance()
+        Return buildingInfoHudPaintable_
         End Function
     
 

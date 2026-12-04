@@ -37,9 +37,9 @@ Namespace AllBinary
         End Sub
     
 
-        Public Sub New(ByVal document As Document)
+        Public Sub New(ByVal document_ As Document)
             Me.jfields_GenericBodyValidation()
-        Dim nodeList As NodeList = document.getElementsByTagName(BodyData.getInstance().f_NAME)
+        Dim nodeList As NodeList = document_.getElementsByTagName(BodyData.getInstance().f_NAME)
         If True Then
         Dim index As Integer = 0
         Do While index < nodeList.getLength()
@@ -123,14 +123,14 @@ Namespace AllBinary
         End Function
     
 
-        Public Overloads Overrides Function toValidationInfoNode(ByVal document As Document) As Node
+        Public Overloads Overrides Function toValidationInfoNode(ByVal document_ As Document) As Node
         Return Nothing
         End Function
     
 
-        Public Overridable Overloads Function toXmlNode(ByVal document As Document) As Node
-        Dim node As Node = ModDomHelper.createNameValueNodes(document, BodyData.getInstance().f_NAME, Me.f_body)
-        Return node
+        Public Overridable Overloads Function toXmlNode(ByVal document_ As Document) As Node
+        Dim node_ As Node = ModDomHelper.createNameValueNodes(document_, BodyData.getInstance().f_NAME, Me.f_body)
+        Return node_
         End Function
 
         Private Function jimpl_DomNodeInterface_toXmlNode_1(ByVal jp0 As Document) As Node Implements DomNodeInterface.toXmlNode

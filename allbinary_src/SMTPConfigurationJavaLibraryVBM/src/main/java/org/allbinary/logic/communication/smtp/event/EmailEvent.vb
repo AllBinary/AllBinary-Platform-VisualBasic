@@ -27,11 +27,11 @@ Namespace AllBinary
         Public f_attempts As Integer
     
 
-        Public Sub New(ByVal emailEventHandler As Object, ByVal userEmailEventNameData As UserEmailEventNameData, ByVal emailInfo As EmailInfo, ByVal attempts As Integer)
+        Public Sub New(ByVal emailEventHandler As Object, ByVal userEmailEventNameData_ As UserEmailEventNameData, ByVal emailInfo_ As EmailInfo, ByVal attempts As Integer)
             MyBase.New(emailEventHandler)
         
-        Me.f_userEmailEventNameData = userEmailEventNameData
-        Me.f_emailInfo = emailInfo
+        Me.f_userEmailEventNameData = userEmailEventNameData_
+        Me.f_emailInfo = emailInfo_
         End Sub
     
 

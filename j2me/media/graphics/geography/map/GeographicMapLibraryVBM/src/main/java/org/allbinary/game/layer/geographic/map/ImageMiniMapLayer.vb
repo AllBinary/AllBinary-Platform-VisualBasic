@@ -31,8 +31,8 @@ Namespace AllBinary
         End Sub
     
 
-        Public Sub New(ByVal geographicMapInterface As BasicGeographicMap, ByVal viewPosition As ViewPositionBase)
-            MyBase.New(geographicMapInterface, viewPosition)
+        Public Sub New(ByVal geographicMapInterface_ As BasicGeographicMap, ByVal viewPosition As ViewPositionBase)
+            MyBase.New(geographicMapInterface_, viewPosition)
             Me.jfields_ImageMiniMapLayer()
         
         End Sub
@@ -45,9 +45,9 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overloads Overrides Sub paint(ByVal graphics As Graphics)
-        graphics.drawImage(Me.f_image, Me.f_x, Me.f_y, Me.f_anchor)
-        Me.paintDots(graphics)
+        Public Overloads Overrides Sub paint(ByVal graphics_ As Graphics)
+        graphics_.drawImage(Me.f_image, Me.f_x, Me.f_y, Me.f_anchor)
+        Me.paintDots(graphics_)
         End Sub
     End Class
 

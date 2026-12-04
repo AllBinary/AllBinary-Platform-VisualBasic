@@ -96,7 +96,7 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Sub generate(ByVal data As Integer(), ByVal visitor As Visitor)
+        Public Overridable Overloads Sub generate(ByVal data As Integer(), ByVal visitor_ As Visitor)
         Dim iterations As Long = Me.factorial(data.Length)
         JSystem.f_out.print(Me.f_TOTAL_ITERATIONS_TABLE)
         JSystem.f_out.println(iterations)
@@ -104,7 +104,7 @@ Namespace AllBinary
         Dim count As Long = 0
         Do While count < (iterations - 1)
             Me.getNext(data)
-            visitor.visit(Me)
+            visitor_.visit(Me)
         jcontinue5:
             count += 1L
         Loop

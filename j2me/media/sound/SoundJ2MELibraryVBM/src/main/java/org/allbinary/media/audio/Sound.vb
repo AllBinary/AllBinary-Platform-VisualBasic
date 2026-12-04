@@ -46,8 +46,8 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Sub setPlayerP(ByVal player As Player)
-        Me.f_player = player
+        Public Overridable Overloads Sub setPlayerP(ByVal player_ As Player)
+        Me.f_player = player_
         End Sub
     
 
@@ -67,8 +67,8 @@ Namespace AllBinary
             Dim jt1 As Object = JR.throwable(jex1)
             If TypeOf jt1 Is JException Then
                 Dim e As JException = jt1
-            Dim commonStrings As CommonStrings = CommonStrings.getInstance()
-            PreLogUtil.put(commonStrings.f_EXCEPTION, Me, commonStrings.f_RUN)
+            Dim commonStrings_ As CommonStrings = CommonStrings.getInstance()
+            PreLogUtil.put(commonStrings_.f_EXCEPTION, Me, commonStrings_.f_RUN)
             Else
                 Throw
             End If

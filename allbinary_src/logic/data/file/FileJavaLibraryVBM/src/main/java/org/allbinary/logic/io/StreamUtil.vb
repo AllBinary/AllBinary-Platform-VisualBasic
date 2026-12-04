@@ -43,27 +43,27 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Function [get](ByVal inputStream As InputStream, ByVal outputStream As OutputStream, ByVal buffer As SByte()) As OutputStream
+        Public Overridable Overloads Function [get](ByVal inputStream_ As InputStream, ByVal outputStream_ As OutputStream, ByVal buffer As SByte()) As OutputStream
         Dim len As Integer = 0
         Do While True
-            len = inputStream.read(buffer, 0, buffer.Length)
+            len = inputStream_.read(buffer, 0, buffer.Length)
             If len <> (-1) Then
             Else
                 GoTo jbreak1
             End If
-            outputStream.write(buffer, 0, len)
+            outputStream_.write(buffer, 0, len)
         jcontinue1:
         Loop
         jbreak1:
-        Return outputStream
+        Return outputStream_
         End Function
     
 
-        Public Overridable Overloads Function getByteArray(ByVal inputStream As InputStream, ByVal outputStream2 As ByteArrayOutputStream, ByVal byteArray As SByte()) As SByte()
-        Dim outputStream As ByteArrayOutputStream = outputStream2
+        Public Overridable Overloads Function getByteArray(ByVal inputStream_ As InputStream, ByVal outputStream2_ As ByteArrayOutputStream, ByVal byteArray As SByte()) As SByte()
+        Dim outputStream_ As ByteArrayOutputStream = outputStream2_
         Try
-            Me.[get](inputStream, outputStream, byteArray)
-            Return outputStream.toByteArray()
+            Me.[get](inputStream_, outputStream_, byteArray)
+            Return outputStream_.toByteArray()
         Catch jex1 As System.Exception
             Dim jt1 As Object = JR.throwable(jex1)
             If TypeOf jt1 Is JException Then
@@ -73,23 +73,23 @@ Namespace AllBinary
                 Throw
             End If
         Finally
-            Me.close(outputStream)
+            Me.close(outputStream_)
         End Try
         End Function
     
 
-        Public Overridable Overloads Function close(ByVal closeable As Closeable) As Boolean
+        Public Overridable Overloads Function close(ByVal closeable_ As Closeable) As Boolean
         Try
-            If closeable IsNot Nothing Then
-                closeable.close()
+            If closeable_ IsNot Nothing Then
+                closeable_.close()
             End If
             Return True
         Catch jex2 As System.Exception
             Dim jt2 As Object = JR.throwable(jex2)
             If TypeOf jt2 Is JException Then
                 Dim e As JException = jt2
-            Dim commonStrings As CommonStrings = CommonStrings.getInstance()
-            Me.f_logUtil.put(commonStrings.f_EXCEPTION, Me, commonStrings.f_CLOSE, e)
+            Dim commonStrings_ As CommonStrings = CommonStrings.getInstance()
+            Me.f_logUtil.put(commonStrings_.f_EXCEPTION, Me, commonStrings_.f_CLOSE, e)
             Return False
             Else
                 Throw

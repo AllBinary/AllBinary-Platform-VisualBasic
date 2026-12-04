@@ -50,22 +50,22 @@ Namespace AllBinary
         End Sub
     
 
-        Public Sub New(ByVal label As String, ByVal img As Image, ByVal layout As Integer, ByVal altText As String, ByVal basicColor As BasicColor, ByVal rtsInterface As RTSInterface)
-            MyBase.New(label, img, layout, altText, basicColor, 0)
+        Public Sub New(ByVal label As String, ByVal img As Image, ByVal layout_ As Integer, ByVal altText As String, ByVal basicColor_ As BasicColor, ByVal rtsInterface_ As RTSInterface)
+            MyBase.New(label, img, layout_, altText, basicColor_, 0)
             Me.jfields_TechnologyRTSInterfaceImageItem()
         
-        Me.f_rtsInterface = rtsInterface
+        Me.f_rtsInterface = rtsInterface_
         Me.update()
         End Sub
     
 
-        Public Overridable Overloads Sub updateMeasurement(ByVal graphics As Graphics)
-        Dim font As Font = graphics.getFont()
-        Dim fontHeight As Integer = font.getHeight()
+        Public Overridable Overloads Sub updateMeasurement(ByVal graphics_ As Graphics)
+        Dim font_ As Font = graphics_.getFont()
+        Dim fontHeight As Integer = font_.getHeight()
         Dim imageHeight As Integer = 0
-        Dim image As Image = Me.getImage()
-        If Not JR.same(image, NullImage.f_NULL_IMAGE) Then
-            imageHeight = image.getHeight()
+        Dim image_ As Image = Me.getImage()
+        If Not JR.same(image_, NullImage.f_NULL_IMAGE) Then
+            imageHeight = image_.getHeight()
         End If
         Me.f_adjustedCostLabelY = ((-(Me.f_yOffset)) + imageHeight) - (3 * fontHeight)
         Me.f_adjustedCostY = ((-(Me.f_yOffset)) + imageHeight) - (2 * fontHeight)
@@ -87,15 +87,15 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overloads Overrides Sub paintXY(ByVal graphics As Graphics, ByVal x As Integer, ByVal y As Integer)
-        Me.f_myFontProcessor.process(graphics)
-        MyBase.paintXY(graphics, x, y)
+        Public Overloads Overrides Sub paintXY(ByVal graphics_ As Graphics, ByVal x As Integer, ByVal y As Integer)
+        Me.f_myFontProcessor.process(graphics_)
+        MyBase.paintXY(graphics_, x, y)
         Dim xa As Integer = x + 2
-        graphics.drawString(Me.f_COST, xa, y + Me.f_adjustedCostLabelY, 0)
-        graphics.drawString(Me.f_DOLLAR, xa, y + Me.f_adjustedCostY, 0)
-        graphics.drawChars(Me.f_costString, 0, Me.f_costLength, x + Me.f_adjustedCostX, y + Me.f_adjustedCostY, 0)
-        graphics.drawString(Me.f_LEVEL, xa, y + Me.f_adjustedLevelY, 0)
-        graphics.drawChars(Me.f_levelString, 0, Me.f_levelLength, x + Me.f_adjustedLevelX, y + Me.f_adjustedLevelY, 0)
+        graphics_.drawString(Me.f_COST, xa, y + Me.f_adjustedCostLabelY, 0)
+        graphics_.drawString(Me.f_DOLLAR, xa, y + Me.f_adjustedCostY, 0)
+        graphics_.drawChars(Me.f_costString, 0, Me.f_costLength, x + Me.f_adjustedCostX, y + Me.f_adjustedCostY, 0)
+        graphics_.drawString(Me.f_LEVEL, xa, y + Me.f_adjustedLevelY, 0)
+        graphics_.drawChars(Me.f_levelString, 0, Me.f_levelLength, x + Me.f_adjustedLevelX, y + Me.f_adjustedLevelY, 0)
         End Sub
 
         Private Sub jimpl_UpdateMyFontInterface_updateMeasurement_1(ByVal jp0 As Graphics) Implements UpdateMyFontInterface.updateMeasurement

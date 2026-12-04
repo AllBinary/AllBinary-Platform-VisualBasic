@@ -27,17 +27,17 @@ Namespace AllBinary
         End Sub
     
 
-        Public Shared Overloads Function getInstance(ByVal categoryFactoryInterface As CategoryFactoryInterface) As CategoryLoaderInterface
-        Dim logUtil As LogUtil = LogUtil.getInstance()
+        Public Shared Overloads Function getInstance(ByVal categoryFactoryInterface_ As CategoryFactoryInterface) As CategoryLoaderInterface
+        Dim logUtil_ As LogUtil = LogUtil.getInstance()
         Try
-            Return New CategoryLoader(categoryFactoryInterface)
+            Return New CategoryLoader(categoryFactoryInterface_)
         Catch jex1 As System.Exception
             Dim jt1 As Object = JR.throwable(jex1)
             If TypeOf jt1 Is JException Then
                 Dim e As JException = jt1
-            Dim commonStrings As CommonStrings = CommonStrings.getInstance()
+            Dim commonStrings_ As CommonStrings = CommonStrings.getInstance()
             If LogConfigTypes.f_LOGGING.contains(LogConfigTypeFactory.getInstance().f_ENTITYFACTORYERROR) Then
-                logUtil.put(commonStrings.f_EXCEPTION, "CategoryNodeFactory", commonStrings.f_GET_INSTANCE, e)
+                logUtil_.put(commonStrings_.f_EXCEPTION, "CategoryNodeFactory", commonStrings_.f_GET_INSTANCE, e)
             End If
             Return Nothing
             Else

@@ -36,8 +36,8 @@ Namespace AllBinary
         End Function
     
 
-        Public Overloads Sub initOnRun(ByVal fullScreenInterface As Canvas, ByVal commandListener As CommandListener)
-        If commandListener IsNot Nothing Then
+        Public Overloads Sub initOnRun(ByVal fullScreenInterface As Canvas, ByVal commandListener_ As CommandListener)
+        If commandListener_ IsNot Nothing Then
             Me.init(fullScreenInterface)
         End If
         End Sub
@@ -48,9 +48,9 @@ Namespace AllBinary
     
 
         Public Overloads Function isScreenChange(ByVal isFullScreen As Boolean) As Boolean
-        Dim mainFeatureFactory As MainFeatureFactory = MainFeatureFactory.getInstance()
-        Dim features As Features = Features.getInstance()
-        If features.isFeature(mainFeatureFactory.f_FULL_SCREEN) <> isFullScreen Then
+        Dim mainFeatureFactory_ As MainFeatureFactory = MainFeatureFactory.getInstance()
+        Dim features_ As Features = Features.getInstance()
+        If features_.isFeature(mainFeatureFactory_.f_FULL_SCREEN) <> isFullScreen Then
             Return True
         End If
         Return False

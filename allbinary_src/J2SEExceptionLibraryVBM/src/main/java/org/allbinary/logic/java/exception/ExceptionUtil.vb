@@ -47,10 +47,10 @@ Namespace AllBinary
 
         Public Overridable Overloads Function getStackTrace(ByVal e As JThrowable) As String
         If e IsNot Nothing Then
-            Dim byteArrayOutputStream As ByteArrayOutputStream = New ByteArrayOutputStream()
-            Dim printStream As PrintStream = New PrintStream(byteArrayOutputStream)
-            e.printStackTrace(printStream)
-            Dim output As String = JR.toString(byteArrayOutputStream)
+            Dim byteArrayOutputStream_ As ByteArrayOutputStream = New ByteArrayOutputStream()
+            Dim printStream_ As PrintStream = New PrintStream(byteArrayOutputStream_)
+            e.printStackTrace(printStream_)
+            Dim output As String = JR.toString(byteArrayOutputStream_)
             Return JString.newString(output)
         End If
         Return Me.f_NONE

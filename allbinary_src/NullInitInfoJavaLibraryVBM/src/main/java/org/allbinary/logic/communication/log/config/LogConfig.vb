@@ -37,16 +37,16 @@ Namespace AllBinary
         End Sub
     
 
-        Public Sub New(ByVal node As Node)
-        Dim enabledValueNode As Node = DomSearchHelper.getNode(EntryData.getInstance().f_ENABLE, node.getChildNodes())
+        Public Sub New(ByVal node_ As Node)
+        Dim enabledValueNode As Node = DomSearchHelper.getNode(EntryData.getInstance().f_ENABLE, node_.getChildNodes())
         Dim isEnabledString As String = DomNodeHelper.getTextNodeValue(enabledValueNode)
         Me.f_isEnabled = BooleanUtil.getInstance().getFromString(isEnabledString)
-        Dim logConfigData As LogConfigData = LogConfigData.getInstance()
-        Dim nameValueNode As Node = DomSearchHelper.getNode(logConfigData.f_NAME, node.getChildNodes())
+        Dim logConfigData_ As LogConfigData = LogConfigData.getInstance()
+        Dim nameValueNode As Node = DomSearchHelper.getNode(logConfigData_.f_NAME, node_.getChildNodes())
         Me.f_name = DomNodeHelper.getTextNodeValue(nameValueNode)
-        Dim descriptionValueNode As Node = DomSearchHelper.getNode(logConfigData.f_DESCRIPTION, node.getChildNodes())
+        Dim descriptionValueNode As Node = DomSearchHelper.getNode(logConfigData_.f_DESCRIPTION, node_.getChildNodes())
         Me.f_description = DomNodeHelper.getTextNodeValue(descriptionValueNode)
-        Dim fileValueNode As Node = DomSearchHelper.getNode(logConfigData.f_FILE, node.getChildNodes())
+        Dim fileValueNode As Node = DomSearchHelper.getNode(logConfigData_.f_FILE, node_.getChildNodes())
         Me.f_fileName = DomNodeHelper.getTextNodeValue(fileValueNode)
         End Sub
     

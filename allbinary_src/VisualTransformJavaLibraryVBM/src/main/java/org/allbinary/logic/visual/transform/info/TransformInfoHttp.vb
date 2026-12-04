@@ -92,25 +92,25 @@ Namespace AllBinary
         If LogConfigTypes.f_LOGGING.contains(LogConfigTypeFactory.getInstance().f_VIEW) Then
             Me.f_logUtil.putF("Properties HashMap: " & JR.str(JR.toString(hashMap)), Me, "set()")
         End If
-        Dim transformInfoData As TransformInfoData = TransformInfoData.getInstance()
-        Me.setName(CType(hashMap.[get](transformInfoData.f_NAME), String))
+        Dim transformInfoData_ As TransformInfoData = TransformInfoData.getInstance()
+        Me.setName(CType(hashMap.[get](transformInfoData_.f_NAME), String))
         Me.setStoreName(CType(hashMap.[get](StoreFrontData.getInstance().f_NAME), String))
-        Me.setObjectFile(CType(hashMap.[get](transformInfoData.f_OBJECTFILENAME), String))
-        Me.setObject(CType(hashMap.[get](transformInfoData.f_OBJECT), String))
-        Dim stringValidationUtil As StringValidationUtil = StringValidationUtil.getInstance()
-        Dim objectConfigString As String = CType(hashMap.[get](transformInfoData.f_OBJECTCONFIG), String)
-        If stringValidationUtil.isValidRequired(objectConfigString, 10, AbSqlData.f_MAXBLOB) Then
+        Me.setObjectFile(CType(hashMap.[get](transformInfoData_.f_OBJECTFILENAME), String))
+        Me.setObject(CType(hashMap.[get](transformInfoData_.f_OBJECT), String))
+        Dim stringValidationUtil_ As StringValidationUtil = StringValidationUtil.getInstance()
+        Dim objectConfigString As String = CType(hashMap.[get](transformInfoData_.f_OBJECTCONFIG), String)
+        If stringValidationUtil_.isValidRequired(objectConfigString, 10, AbSqlData.f_MAXBLOB) Then
             Me.setObjectConfig(objectConfigString)
         Else
             Me.setObjectConfig(JR.toString(New TransformInfoObjectConfig(Me)))
         End If
-        If Not (stringValidationUtil.isEmpty(CType(hashMap.[get](transformInfoData.f_OBJECTCONFIGFILENAME), String))) Then
-            Me.setObjectConfigFile(CType(hashMap.[get](transformInfoData.f_OBJECTCONFIGFILENAME), String))
+        If Not (stringValidationUtil_.isEmpty(CType(hashMap.[get](transformInfoData_.f_OBJECTCONFIGFILENAME), String))) Then
+            Me.setObjectConfigFile(CType(hashMap.[get](transformInfoData_.f_OBJECTCONFIGFILENAME), String))
         End If
-        Me.setTemplateFile(CType(hashMap.[get](transformInfoData.f_TEMPLATEFILENAME), String))
-        Me.setTemplate(CType(hashMap.[get](transformInfoData.f_TEMPLATE), String))
-        Me.setDataFile(CType(hashMap.[get](transformInfoData.f_DATAFILENAME), String))
-        Me.setData(CType(hashMap.[get](transformInfoData.f_DATA), String))
+        Me.setTemplateFile(CType(hashMap.[get](transformInfoData_.f_TEMPLATEFILENAME), String))
+        Me.setTemplate(CType(hashMap.[get](transformInfoData_.f_TEMPLATE), String))
+        Me.setDataFile(CType(hashMap.[get](transformInfoData_.f_DATAFILENAME), String))
+        Me.setData(CType(hashMap.[get](transformInfoData_.f_DATA), String))
         If LogConfigTypes.f_LOGGING.contains(LogConfigTypeFactory.getInstance().f_TAGHELPERFACTORY) Then
             Me.f_logUtil.putF(Me.log(), Me, "set()")
         End If

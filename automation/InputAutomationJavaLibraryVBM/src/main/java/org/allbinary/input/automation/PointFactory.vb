@@ -33,12 +33,12 @@ Namespace AllBinary
     
 
         Public Shared Overloads Function getInstance(ByVal x As Integer, ByVal y As Integer) As Point
-        Dim point As Point = PointFactory.f_pointArray(x)(y)
-        If point Is Nothing Then
+        Dim point_ As Point = PointFactory.f_pointArray(x)(y)
+        If point_ Is Nothing Then
             PointFactory.f_pointArray(x)(y) = New Point(x, y)
-            point = PointFactory.f_pointArray(x)(y)
+            point_ = PointFactory.f_pointArray(x)(y)
         End If
-        Return point
+        Return point_
         End Function
     End Class
 

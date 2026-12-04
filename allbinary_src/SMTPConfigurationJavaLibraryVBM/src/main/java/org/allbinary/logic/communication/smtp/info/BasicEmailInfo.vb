@@ -34,8 +34,8 @@ Namespace AllBinary
         Public Sub New(ByVal subject As String, ByVal textBody As String)
             Me.jfields_BasicEmailInfo()
         If LogConfigTypes.f_LOGGING.contains(LogConfigTypeFactory.getInstance().f_EMAILLOGGING) Then
-            Dim commonStrings As CommonStrings = CommonStrings.getInstance()
-            Me.f_logUtil.putF(commonStrings.f_START, Me, commonStrings.f_CONSTRUCTOR)
+            Dim commonStrings_ As CommonStrings = CommonStrings.getInstance()
+            Me.f_logUtil.putF(commonStrings_.f_START, Me, commonStrings_.f_CONSTRUCTOR)
         End If
         Me.f_subject = subject
         Me.f_textBody = textBody
@@ -57,8 +57,8 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Sub setEmailServerConfigurationInterface(ByVal emailServerConfigurationInterface As EmailServerConfigurationInterface)
-        Me.f_emailServerConfigurationInterface = emailServerConfigurationInterface
+        Public Overridable Overloads Sub setEmailServerConfigurationInterface(ByVal emailServerConfigurationInterface_ As EmailServerConfigurationInterface)
+        Me.f_emailServerConfigurationInterface = emailServerConfigurationInterface_
         End Sub
     
 

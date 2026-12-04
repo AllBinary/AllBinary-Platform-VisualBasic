@@ -44,12 +44,12 @@ Namespace AllBinary
         End Sub
     
 
-        Public Sub New(ByVal imageProcessorInput As ImageProcessorInput)
+        Public Sub New(ByVal imageProcessorInput_ As ImageProcessorInput)
             MyBase.New()
             Me.jfields_ResizeImageJPanel()
         
         Me.initComponents()
-        Me.f_imageProcessorInput = imageProcessorInput
+        Me.f_imageProcessorInput = imageProcessorInput_
         Dim numberStringArray As String() = New String((101) - 1) {}
         numberStringArray(0) = JInteger.toString(-1)
         If True Then
@@ -96,8 +96,8 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Sub setImageProcessorInput(ByVal imageProcessorInput As ImageProcessorInput)
-        Me.f_imageProcessorInput = imageProcessorInput
+        Public Overridable Overloads Sub setImageProcessorInput(ByVal imageProcessorInput_ As ImageProcessorInput)
+        Me.f_imageProcessorInput = imageProcessorInput_
         End Sub
     
 
@@ -127,10 +127,10 @@ Namespace AllBinary
         Me.f_adjustFor16AboveJButton.addActionListener(New ResizeImageJPanel_jAnon7(Me))
         Me.f_adjustFor16BelowJButton.setText("Adjust for 16 Below")
         Me.f_adjustFor16BelowJButton.addActionListener(New ResizeImageJPanel_jAnon8(Me))
-        Dim layout As GroupLayout = New GroupLayout(Me)
-        Me.setLayout(layout)
-        layout.setHorizontalGroup(layout.createParallelGroup(GroupLayout.f_Alignment.f_LEADING).addGroup(layout.createSequentialGroup().addContainerGap().addGroup(layout.createParallelGroup(GroupLayout.f_Alignment.f_LEADING).addComponent(Me.f_jLabel1).addComponent(Me.f_jLabel2).addComponent(Me.f_jLabel3)).addPreferredGap(LayoutStyle.f_ComponentPlacement.f_RELATED).addGroup(layout.createParallelGroup(GroupLayout.f_Alignment.f_LEADING, False).addComponent(Me.f_jComboBox1, 0, GroupLayout.f_DEFAULT_SIZE, JShort.f_MAX_VALUE).addComponent(Me.f_jTextField1).addComponent(Me.f_jTextField2)).addPreferredGap(LayoutStyle.f_ComponentPlacement.f_UNRELATED).addGroup(layout.createParallelGroup(GroupLayout.f_Alignment.f_LEADING).addComponent(Me.f_floatPercentJTextField, GroupLayout.f_PREFERRED_SIZE, GroupLayout.f_DEFAULT_SIZE, GroupLayout.f_PREFERRED_SIZE).addComponent(Me.f_adjustFor16AboveJButton).addComponent(Me.f_adjustFor16BelowJButton)).addContainerGap(GroupLayout.f_DEFAULT_SIZE, JShort.f_MAX_VALUE)).addGroup(layout.createSequentialGroup().addComponent(Me.f_updateJButton).addPreferredGap(LayoutStyle.f_ComponentPlacement.f_RELATED).addComponent(Me.f_aboveJButton).addGap(0, 250, JShort.f_MAX_VALUE)))
-        layout.setVerticalGroup(layout.createParallelGroup(GroupLayout.f_Alignment.f_LEADING).addGroup(layout.createSequentialGroup().addContainerGap().addGroup(layout.createParallelGroup(GroupLayout.f_Alignment.f_BASELINE).addComponent(Me.f_jLabel1).addComponent(Me.f_jComboBox1, GroupLayout.f_PREFERRED_SIZE, GroupLayout.f_DEFAULT_SIZE, GroupLayout.f_PREFERRED_SIZE).addComponent(Me.f_floatPercentJTextField, GroupLayout.f_PREFERRED_SIZE, GroupLayout.f_DEFAULT_SIZE, GroupLayout.f_PREFERRED_SIZE)).addPreferredGap(LayoutStyle.f_ComponentPlacement.f_RELATED).addGroup(layout.createParallelGroup(GroupLayout.f_Alignment.f_BASELINE).addComponent(Me.f_jTextField1, GroupLayout.f_PREFERRED_SIZE, GroupLayout.f_DEFAULT_SIZE, GroupLayout.f_PREFERRED_SIZE).addComponent(Me.f_jLabel2).addComponent(Me.f_adjustFor16AboveJButton)).addPreferredGap(LayoutStyle.f_ComponentPlacement.f_RELATED).addGroup(layout.createParallelGroup(GroupLayout.f_Alignment.f_BASELINE).addComponent(Me.f_jLabel3).addComponent(Me.f_jTextField2, GroupLayout.f_PREFERRED_SIZE, GroupLayout.f_DEFAULT_SIZE, GroupLayout.f_PREFERRED_SIZE).addComponent(Me.f_adjustFor16BelowJButton)).addGap(18, 18, 18).addGroup(layout.createParallelGroup(GroupLayout.f_Alignment.f_BASELINE).addComponent(Me.f_aboveJButton).addComponent(Me.f_updateJButton)).addContainerGap(175, JShort.f_MAX_VALUE)))
+        Dim layout_ As GroupLayout = New GroupLayout(Me)
+        Me.setLayout(layout_)
+        layout_.setHorizontalGroup(layout_.createParallelGroup(GroupLayout.f_Alignment.f_LEADING).addGroup(layout_.createSequentialGroup().addContainerGap().addGroup(layout_.createParallelGroup(GroupLayout.f_Alignment.f_LEADING).addComponent(Me.f_jLabel1).addComponent(Me.f_jLabel2).addComponent(Me.f_jLabel3)).addPreferredGap(LayoutStyle.f_ComponentPlacement.f_RELATED).addGroup(layout_.createParallelGroup(GroupLayout.f_Alignment.f_LEADING, False).addComponent(Me.f_jComboBox1, 0, GroupLayout.f_DEFAULT_SIZE, JShort.f_MAX_VALUE).addComponent(Me.f_jTextField1).addComponent(Me.f_jTextField2)).addPreferredGap(LayoutStyle.f_ComponentPlacement.f_UNRELATED).addGroup(layout_.createParallelGroup(GroupLayout.f_Alignment.f_LEADING).addComponent(Me.f_floatPercentJTextField, GroupLayout.f_PREFERRED_SIZE, GroupLayout.f_DEFAULT_SIZE, GroupLayout.f_PREFERRED_SIZE).addComponent(Me.f_adjustFor16AboveJButton).addComponent(Me.f_adjustFor16BelowJButton)).addContainerGap(GroupLayout.f_DEFAULT_SIZE, JShort.f_MAX_VALUE)).addGroup(layout_.createSequentialGroup().addComponent(Me.f_updateJButton).addPreferredGap(LayoutStyle.f_ComponentPlacement.f_RELATED).addComponent(Me.f_aboveJButton).addGap(0, 250, JShort.f_MAX_VALUE)))
+        layout_.setVerticalGroup(layout_.createParallelGroup(GroupLayout.f_Alignment.f_LEADING).addGroup(layout_.createSequentialGroup().addContainerGap().addGroup(layout_.createParallelGroup(GroupLayout.f_Alignment.f_BASELINE).addComponent(Me.f_jLabel1).addComponent(Me.f_jComboBox1, GroupLayout.f_PREFERRED_SIZE, GroupLayout.f_DEFAULT_SIZE, GroupLayout.f_PREFERRED_SIZE).addComponent(Me.f_floatPercentJTextField, GroupLayout.f_PREFERRED_SIZE, GroupLayout.f_DEFAULT_SIZE, GroupLayout.f_PREFERRED_SIZE)).addPreferredGap(LayoutStyle.f_ComponentPlacement.f_RELATED).addGroup(layout_.createParallelGroup(GroupLayout.f_Alignment.f_BASELINE).addComponent(Me.f_jTextField1, GroupLayout.f_PREFERRED_SIZE, GroupLayout.f_DEFAULT_SIZE, GroupLayout.f_PREFERRED_SIZE).addComponent(Me.f_jLabel2).addComponent(Me.f_adjustFor16AboveJButton)).addPreferredGap(LayoutStyle.f_ComponentPlacement.f_RELATED).addGroup(layout_.createParallelGroup(GroupLayout.f_Alignment.f_BASELINE).addComponent(Me.f_jLabel3).addComponent(Me.f_jTextField2, GroupLayout.f_PREFERRED_SIZE, GroupLayout.f_DEFAULT_SIZE, GroupLayout.f_PREFERRED_SIZE).addComponent(Me.f_adjustFor16BelowJButton)).addGap(18, 18, 18).addGroup(layout_.createParallelGroup(GroupLayout.f_Alignment.f_BASELINE).addComponent(Me.f_aboveJButton).addComponent(Me.f_updateJButton)).addContainerGap(175, JShort.f_MAX_VALUE)))
         End Sub
     
 
@@ -172,22 +172,22 @@ Namespace AllBinary
         End Sub
 
         Public Overloads Overrides Sub run()
-                Dim logUtil As LogUtil = LogUtil.getInstance()
+                Dim logUtil_ As LogUtil = LogUtil.getInstance()
                 Try
-                    Dim imageUtil As ImageUtil = ImageUtil.getInstance()
+                    Dim imageUtil_ As ImageUtil = ImageUtil.getInstance()
                     Dim percent As Object = JInteger.valueOf(CType(Me.jouter.f_jComboBox1.getSelectedItem(), String))
                     Dim percentAsFloat As Object = JFloat.parseFloat(Me.jouter.f_floatPercentJTextField.getText())
-                    Dim imageProcessorInput As ImageProcessorInput = Me.jouter.getImageProcessorInput()
-                    Dim files As File() = imageProcessorInput.getFiles()
+                    Dim imageProcessorInput_ As ImageProcessorInput = Me.jouter.getImageProcessorInput()
+                    Dim files As File() = imageProcessorInput_.getFiles()
                     Dim generatedBufferedImageArray As BufferedImage() = Nothing
                     If JR.intValue(percentAsFloat) <> (-1) Then
-                        generatedBufferedImageArray = imageUtil.createBufferedImage2(imageProcessorInput.getBufferedImageArray(), percentAsFloat, True)
+                        generatedBufferedImageArray = imageUtil_.createBufferedImage2(imageProcessorInput_.getBufferedImageArray(), percentAsFloat, True)
                     ElseIf JR.intValue(percent) <> (-1) Then
-                        generatedBufferedImageArray = imageUtil.createBufferedImageForResize(imageProcessorInput.getBufferedImageArray(), percent, True)
+                        generatedBufferedImageArray = imageUtil_.createBufferedImageForResize(imageProcessorInput_.getBufferedImageArray(), percent, True)
                     Else
                         Dim width As Object = JInteger.valueOf(CType(Me.jouter.f_jTextField1.getText(), String))
                         Dim height As Object = JInteger.valueOf(CType(Me.jouter.f_jTextField2.getText(), String))
-                        generatedBufferedImageArray = imageUtil.createBufferedImage3(imageProcessorInput.getBufferedImageArray(), width, height, True)
+                        generatedBufferedImageArray = imageUtil_.createBufferedImage3(imageProcessorInput_.getBufferedImageArray(), width, height, True)
                     End If
                     Dim araster As Raster = generatedBufferedImageArray(0).getAlphaRaster()
                     If araster Is Nothing Then
@@ -195,11 +195,11 @@ Namespace AllBinary
                     Else
                         JSystem.f_out.println("Found Alpha Channel In Result")
                     End If
-                    Dim imagePersistanceUtil As ImagePersistanceUtil = ImagePersistanceUtil.getInstance()
+                    Dim imagePersistanceUtil_ As ImagePersistanceUtil = ImagePersistanceUtil.getInstance()
                     If True Then
                     Dim index As Integer = 0
                     Do While index < generatedBufferedImageArray.Length
-                        imagePersistanceUtil.saveWithBatik(FileWrapperUtil.wrapFile(files(index)), generatedBufferedImageArray(index))
+                        imagePersistanceUtil_.saveWithBatik(FileWrapperUtil.wrapFile(files(index)), generatedBufferedImageArray(index))
                     jcontinue2:
                         index += 1
                     Loop
@@ -210,7 +210,7 @@ Namespace AllBinary
                     Dim jt1 As Object = JR.throwable(jex1)
                     If TypeOf jt1 Is JException Then
                         Dim e As JException = jt1
-                    logUtil.put(Me.jouter.f_commonStrings.f_EXCEPTION, Me, Me.jouter.f_commonStrings.f_RUN, e)
+                    logUtil_.put(Me.jouter.f_commonStrings.f_EXCEPTION, Me, Me.jouter.f_commonStrings.f_RUN, e)
                     Else
                         Throw
                     End If
@@ -228,11 +228,11 @@ Namespace AllBinary
         End Sub
 
         Public Overloads Overrides Sub run()
-                Dim logUtil As LogUtil = LogUtil.getInstance()
+                Dim logUtil_ As LogUtil = LogUtil.getInstance()
                 Try
-                    Dim imageProcessorInput As ImageProcessorInput = Me.jouter.getImageProcessorInput()
-                    Dim size As Integer = imageProcessorInput.getBufferedImageArray().Length
-                    Dim bufferedImageArray As BufferedImage() = imageProcessorInput.getBufferedImageArray()
+                    Dim imageProcessorInput_ As ImageProcessorInput = Me.jouter.getImageProcessorInput()
+                    Dim size As Integer = imageProcessorInput_.getBufferedImageArray().Length
+                    Dim bufferedImageArray As BufferedImage() = imageProcessorInput_.getBufferedImageArray()
                     Dim bufferedImage As BufferedImage = Nothing
                     If True Then
                     Dim index As Integer = 0
@@ -250,7 +250,7 @@ Namespace AllBinary
                     Dim jt2 As Object = JR.throwable(jex2)
                     If TypeOf jt2 Is JException Then
                         Dim e As JException = jt2
-                    logUtil.put(Me.jouter.f_commonStrings.f_EXCEPTION, Me, Me.jouter.f_commonStrings.f_RUN, e)
+                    logUtil_.put(Me.jouter.f_commonStrings.f_EXCEPTION, Me, Me.jouter.f_commonStrings.f_RUN, e)
                     Else
                         Throw
                     End If
@@ -268,11 +268,11 @@ Namespace AllBinary
         End Sub
 
         Public Overloads Overrides Sub run()
-                Dim logUtil As LogUtil = LogUtil.getInstance()
+                Dim logUtil_ As LogUtil = LogUtil.getInstance()
                 Try
-                    Dim imageProcessorInput As ImageProcessorInput = Me.jouter.getImageProcessorInput()
-                    Dim size As Integer = imageProcessorInput.getBufferedImageArray().Length
-                    Dim bufferedImageArray As BufferedImage() = imageProcessorInput.getBufferedImageArray()
+                    Dim imageProcessorInput_ As ImageProcessorInput = Me.jouter.getImageProcessorInput()
+                    Dim size As Integer = imageProcessorInput_.getBufferedImageArray().Length
+                    Dim bufferedImageArray As BufferedImage() = imageProcessorInput_.getBufferedImageArray()
                     Dim bufferedImage As BufferedImage = Nothing
                     If True Then
                     Dim index As Integer = 0
@@ -290,7 +290,7 @@ Namespace AllBinary
                     Dim jt3 As Object = JR.throwable(jex3)
                     If TypeOf jt3 Is JException Then
                         Dim e As JException = jt3
-                    logUtil.put(Me.jouter.f_commonStrings.f_EXCEPTION, Me, Me.jouter.f_commonStrings.f_RUN, e)
+                    logUtil_.put(Me.jouter.f_commonStrings.f_EXCEPTION, Me, Me.jouter.f_commonStrings.f_RUN, e)
                     Else
                         Throw
                     End If
@@ -308,11 +308,11 @@ Namespace AllBinary
         End Sub
 
         Public Overloads Overrides Sub run()
-                Dim logUtil As LogUtil = LogUtil.getInstance()
+                Dim logUtil_ As LogUtil = LogUtil.getInstance()
                 Try
-                    Dim imageProcessorInput As ImageProcessorInput = Me.jouter.getImageProcessorInput()
-                    Dim size As Integer = imageProcessorInput.getBufferedImageArray().Length
-                    Dim bufferedImageArray As BufferedImage() = imageProcessorInput.getBufferedImageArray()
+                    Dim imageProcessorInput_ As ImageProcessorInput = Me.jouter.getImageProcessorInput()
+                    Dim size As Integer = imageProcessorInput_.getBufferedImageArray().Length
+                    Dim bufferedImageArray As BufferedImage() = imageProcessorInput_.getBufferedImageArray()
                     Dim bufferedImage As BufferedImage = Nothing
                     If True Then
                     Dim index As Integer = 0
@@ -330,7 +330,7 @@ Namespace AllBinary
                     Dim jt4 As Object = JR.throwable(jex4)
                     If TypeOf jt4 Is JException Then
                         Dim e As JException = jt4
-                    logUtil.put(Me.jouter.f_commonStrings.f_EXCEPTION, Me, Me.jouter.f_commonStrings.f_RUN, e)
+                    logUtil_.put(Me.jouter.f_commonStrings.f_EXCEPTION, Me, Me.jouter.f_commonStrings.f_RUN, e)
                     Else
                         Throw
                     End If

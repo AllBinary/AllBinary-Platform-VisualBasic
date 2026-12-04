@@ -57,20 +57,20 @@ Namespace AllBinary
 
         Public Overridable Overloads Sub [set]()
         Try
-            Dim initInfoEntity As InitInfoEntity = New InitInfoEntity()
+            Dim initInfoEntity_ As InitInfoEntity = New InitInfoEntity()
             If LogConfigTypes.f_LOGGING.contains(LogConfigTypeFactory.getInstance().f_PRELOADER) Then
                 PreLogUtil.put("created entity", "InitInfo", "set()")
             End If
-            If Not (initInfoEntity.[is]()) Then
+            If Not (initInfoEntity_.[is]()) Then
                 If LogConfigTypes.f_LOGGING.contains(LogConfigTypeFactory.getInstance().f_PRELOADER) Then
                     PreLogUtil.put("adding", "InitInfo", "set()")
                 End If
-                initInfoEntity.add()
+                initInfoEntity_.add()
             Else
                 If LogConfigTypes.f_LOGGING.contains(LogConfigTypeFactory.getInstance().f_PRELOADER) Then
                     PreLogUtil.put("update", "InitInfo", "set()")
                 End If
-                initInfoEntity.update()
+                initInfoEntity_.update()
             End If
             Me.f_hasRead = False
         Catch jex1 As System.Exception
@@ -111,8 +111,8 @@ Namespace AllBinary
             Me.f_testing_u0 = Nothing
             Me.f_mainPath_u1 = Nothing
             Me.f_testHtmlPath_u2 = Nothing
-            Dim initInfoEntity As InitInfoEntity = New InitInfoEntity()
-            initInfoEntity.[get]()
+            Dim initInfoEntity_ As InitInfoEntity = New InitInfoEntity()
+            initInfoEntity_.[get]()
         Catch jex3 As System.Exception
             Dim jt3 As Object = JR.throwable(jex3)
             If TypeOf jt3 Is JException Then
@@ -214,12 +214,12 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Function isMainPathValid(ByVal abPath As AbPath) As Boolean
+        Public Overridable Overloads Function isMainPathValid(ByVal abPath_ As AbPath) As Boolean
         Return True
         End Function
     
 
-        Public Overridable Overloads Function isTestHtmlPathValid(ByVal abPath As AbPath) As Boolean
+        Public Overridable Overloads Function isTestHtmlPathValid(ByVal abPath_ As AbPath) As Boolean
         Return True
         End Function
     

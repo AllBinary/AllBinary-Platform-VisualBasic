@@ -42,7 +42,7 @@ Namespace AllBinary
         End Function
     
 
-        Public Overloads Function isAuthorized(ByVal authenticationHelper As AuthenticationHelper, ByVal filePath As String) As Boolean
+        Public Overloads Function isAuthorized(ByVal authenticationHelper_ As AuthenticationHelper, ByVal filePath As String) As Boolean
         If LogConfigTypes.f_LOGGING.contains(LogConfigTypeFactory.getInstance().f_VIEWERROR) Then
             Me.f_logUtil.putF(JR.str(CommonLabels.getInstance().f_START) & JR.str(filePath), Me, "isAuthorized()")
         End If
@@ -50,16 +50,16 @@ Namespace AllBinary
         Dim fullPath As AbPath = New AbPath(JR.str(URLGLOBALS.getWebappPath()) & JR.str(JString.substring(filePath, 0, endIndex)), StringUtil.getInstance().f_EMPTY_STRING)
         Dim downloadFilePermissions As HttpFilePermissions = New HttpFilePermissions(fullPath)
         Dim userRoles As BasicArrayList = downloadFilePermissions.getUserRoles()
-        Dim userRole As UserRole = authenticationHelper.getRole()
-        Dim basicUserRole As BasicUserRole = userRole.getBasicUserRole()
-        If userRoles.contains(basicUserRole) Then
+        Dim userRole_ As UserRole = authenticationHelper_.getRole()
+        Dim basicUserRole_ As BasicUserRole = userRole_.getBasicUserRole()
+        If userRoles.contains(basicUserRole_) Then
             If LogConfigTypes.f_LOGGING.contains(LogConfigTypeFactory.getInstance().f_VIEW) Then
                 Me.f_logUtil.putF("Authorized", Me, "isAuthorized()")
             End If
             Return True
         Else
             If LogConfigTypes.f_LOGGING.contains(LogConfigTypeFactory.getInstance().f_VIEW) Then
-                Me.f_logUtil.putF("Not Authorized: " & JR.str(JR.toString(basicUserRole)), Me, "isAuthorized()")
+                Me.f_logUtil.putF("Not Authorized: " & JR.str(JR.toString(basicUserRole_)), Me, "isAuthorized()")
             End If
             Return False
         End If

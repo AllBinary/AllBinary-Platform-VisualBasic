@@ -32,8 +32,8 @@ Namespace AllBinary
         End Sub
     
 
-        Public Sub New(ByVal transformInfoInterface As TransformInfoInterface)
-            MyBase.New(transformInfoInterface)
+        Public Sub New(ByVal transformInfoInterface_ As TransformInfoInterface)
+            MyBase.New(transformInfoInterface_)
             Me.jfields_ShippingMethodsView()
         
         Me.f_storeFrontInterface = StoreFrontFactory.getInstance(Me.getTransformInfoInterface().getStoreName())
@@ -41,25 +41,25 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Function toXmlNode(ByVal document As Document) As Node
+        Public Overridable Overloads Function toXmlNode(ByVal document_ As Document) As Node
         Try
-            Dim shippingMethodsNode As Node = document.createElement(ShippingMethodsData.f_SHIPPINGMETHODSORDERSUMMARIES)
+            Dim shippingMethodsNode As Node = document_.createElement(ShippingMethodsData.f_SHIPPINGMETHODSORDERSUMMARIES)
             Dim order As OrderInterface = Me.getWeblisketSession().getOrder()
             Dim basket As BasketInterface = Me.getWeblisketSession().getOrder().getBasket()
             Dim shippingAddressesEntityInterface As StreetAddressesEntityInterface = ShippingAddressesEntityFactory.getInstance().getInstance(Me.getWeblisketSession().getUserName())
-            Dim streetAddress As StreetAddress = shippingAddressesEntityInterface.getDefault()
+            Dim streetAddress_ As StreetAddress = shippingAddressesEntityInterface.getDefault()
             Dim shippingVector As BasicArrayList = Me.f_shippingMethods.[get]()
             Dim size As Integer = shippingVector.size()
             If True Then
             Dim index As Integer = 0
             Do While index < size
-                Dim shippingMethodNode As Node = document.createElement(ShippingMethodsData.f_SHIPPINGMETHODORDERSUMMARY)
+                Dim shippingMethodNode As Node = document_.createElement(ShippingMethodsData.f_SHIPPINGMETHODORDERSUMMARY)
                 Dim shipping As ShippingInterface = CType(shippingVector.[get](index), ShippingInterface)
                 Dim shippingView As DomNodeInterface = CType(shipping, DomNodeInterface)
-                shippingMethodNode.appendChild(shippingView.toXmlNode(document))
+                shippingMethodNode.appendChild(shippingView.toXmlNode(document_))
                 Dim shippingCost As Money = shipping.getCost(order)
                 Dim subTotal As Money = basket.getSubTotal()
-                Dim taxRate As Object = TaxFactory.getInstance().getInstance(Me.f_abeClientInformation, Me.f_storeFrontInterface).getTaxRate(streetAddress, Me.f_storeFrontInterface)
+                Dim taxRate As Object = TaxFactory.getInstance().getInstance(Me.f_abeClientInformation, Me.f_storeFrontInterface).getTaxRate(streetAddress_, Me.f_storeFrontInterface)
                 Dim tax As Money = New Money()
                 Dim total As Money = New Money()
                 total.add(JR.toString(shippingCost))
@@ -67,12 +67,12 @@ Namespace AllBinary
                 tax.add(JR.toString(total))
                 tax.multiply(taxRate)
                 total.add(JR.toString(tax))
-                shippingMethodNode.appendChild(ModDomHelper.createNameValueNodes(document, ShippingMethodsData.f_SHIPPINGCOST, JR.toString(shippingCost)))
-                shippingMethodNode.appendChild(ModDomHelper.createNameValueNodes(document, ShippingMethodsData.f_TAXRATE, JR.toString(taxRate)))
-                shippingMethodNode.appendChild(ModDomHelper.createNameValueNodes(document, ShippingMethodsData.f_SUBTOTAL, JR.toString(subTotal)))
-                shippingMethodNode.appendChild(ModDomHelper.createNameValueNodes(document, ShippingMethodsData.f_TAX, JR.toString(tax)))
-                shippingMethodNode.appendChild(ModDomHelper.createNameValueNodes(document, ShippingMethodsData.f_TOTAL, JR.toString(total)))
-                shippingMethodNode.appendChild(ModDomHelper.createNameValueNodes(document, EntryData.getInstance().f_DEFAULT, Me.f_shippingMethods.getDefault().getName()))
+                shippingMethodNode.appendChild(ModDomHelper.createNameValueNodes(document_, ShippingMethodsData.f_SHIPPINGCOST, JR.toString(shippingCost)))
+                shippingMethodNode.appendChild(ModDomHelper.createNameValueNodes(document_, ShippingMethodsData.f_TAXRATE, JR.toString(taxRate)))
+                shippingMethodNode.appendChild(ModDomHelper.createNameValueNodes(document_, ShippingMethodsData.f_SUBTOTAL, JR.toString(subTotal)))
+                shippingMethodNode.appendChild(ModDomHelper.createNameValueNodes(document_, ShippingMethodsData.f_TAX, JR.toString(tax)))
+                shippingMethodNode.appendChild(ModDomHelper.createNameValueNodes(document_, ShippingMethodsData.f_TOTAL, JR.toString(total)))
+                shippingMethodNode.appendChild(ModDomHelper.createNameValueNodes(document_, EntryData.getInstance().f_DEFAULT, Me.f_shippingMethods.getDefault().getName()))
                 shippingMethodsNode.appendChild(shippingMethodNode)
             jcontinue1:
                 index += 1

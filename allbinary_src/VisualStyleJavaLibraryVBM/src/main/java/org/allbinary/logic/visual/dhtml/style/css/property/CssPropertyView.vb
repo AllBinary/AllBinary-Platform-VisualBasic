@@ -36,15 +36,15 @@ Namespace AllBinary
         End Sub
     
 
-        Public Sub New(ByVal node As Node)
+        Public Sub New(ByVal node_ As Node)
             Me.jfields_CssPropertyView()
-        Me.f_cssProperty = New CssProperty(node)
+        Me.f_cssProperty = New CssProperty(node_)
         End Sub
     
 
-        Public Sub New(ByVal cssProperty As CssProperty)
+        Public Sub New(ByVal cssProperty_ As CssProperty)
             Me.jfields_CssPropertyView()
-        Me.f_cssProperty = cssProperty
+        Me.f_cssProperty = cssProperty_
         End Sub
     
 
@@ -53,8 +53,8 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Function toXmlNode(ByVal document As Document) As Node
-        Return Me.f_cssProperty.toXmlNode(document)
+        Public Overridable Overloads Function toXmlNode(ByVal document_ As Document) As Node
+        Return Me.f_cssProperty.toXmlNode(document_)
         End Function
 
         Private Function jimpl_DomNodeInterface_toXmlNode_1(ByVal jp0 As Document) As Node Implements DomNodeInterface.toXmlNode

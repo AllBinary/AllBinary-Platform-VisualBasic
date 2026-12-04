@@ -46,10 +46,10 @@ Namespace AllBinary
         End Sub
     
 
-        Public Sub New(ByVal layerInterface As AllBinaryLayer)
+        Public Sub New(ByVal layerInterface_ As AllBinaryLayer)
             Me.jfields_PtsDamageFloaters()
         Me.f_primitiveLongUtil = PrimitiveLongUtil.createPowerOfTen(100000)
-        Me.f_layerInterface = layerInterface
+        Me.f_layerInterface = layerInterface_
         Dim CHAR_ARRAY As Char() = CharArrayFactory.getInstance().getZeroCharArray()
         If True Then
         Dim index As Integer = Me.f_lastDamageString.Length - 1
@@ -72,17 +72,17 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overloads Overrides Sub paint(ByVal graphics As Graphics)
-        Dim viewPosition As ViewPositionBase = Me.f_layerInterface.getViewPosition()
-        Dim x As Integer = viewPosition.getX()
-        Dim y As Integer = viewPosition.getY()
+        Public Overloads Overrides Sub paint(ByVal graphics_ As Graphics)
+        Dim viewPosition_ As ViewPositionBase = Me.f_layerInterface.getViewPosition()
+        Dim x As Integer = viewPosition_.getX()
+        Dim y As Integer = viewPosition_.getY()
         If True Then
         Dim index As Integer = Me.f_lastDamage.Length - 1
         Do While index >= 0
             If Me.f_lastDamage(index) <> 0 Then
                 Dim delta As Integer = 10 * (index + 2)
-                Me.f_basicSetColorUtil.setBasicColorP(graphics, PtsDamageFloaters.f_basicColorArrayIndexer.[get]())
-                graphics.drawChars(Me.f_lastDamageString(index), 0, Me.f_lastDamageStringSizeArray(index), x - Me.f_myRandomFactory.getNextInt(delta), y - delta, 0)
+                Me.f_basicSetColorUtil.setBasicColorP(graphics_, PtsDamageFloaters.f_basicColorArrayIndexer.[get]())
+                graphics_.drawChars(Me.f_lastDamageString(index), 0, Me.f_lastDamageStringSizeArray(index), x - Me.f_myRandomFactory.getNextInt(delta), y - delta, 0)
                 PtsDamageFloaters.f_basicColorArrayIndexer.[next]()
             End If
             Me.f_lastDamage(index) = 0

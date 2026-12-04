@@ -26,11 +26,11 @@ Namespace AllBinary
         Public f_image As Image
     
 
-        Public Sub New(ByVal sprite As Sprite, ByVal image As Image, ByVal angleInfo As AngleInfo, ByVal animationBehavior As AnimationBehavior)
-            MyBase.New(angleInfo, CircularIndexUtil.createInstance(360 \ CInt(angleInfo.getAngleIncrementInfo().getAngleIncrement())), animationBehavior)
+        Public Sub New(ByVal sprite_ As Sprite, ByVal image_ As Image, ByVal angleInfo_ As AngleInfo, ByVal animationBehavior_ As AnimationBehavior)
+            MyBase.New(angleInfo_, CircularIndexUtil.createInstance(360 \ CInt(angleInfo_.getAngleIncrementInfo().getAngleIncrement())), animationBehavior_)
         
-        Me.f_sprite = sprite
-        Me.f_image = image
+        Me.f_sprite = sprite_
+        Me.f_image = image_
         End Sub
     
 

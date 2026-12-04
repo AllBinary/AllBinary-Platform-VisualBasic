@@ -38,7 +38,7 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Function getInstanceForApp(ByVal softwareInformation As SoftwareInformation) As GameAdStateBase
+        Public Overridable Overloads Function getInstanceForApp(ByVal softwareInformation_ As SoftwareInformation) As GameAdStateBase
         Me.f_gameAdState = Me.f_gameAdStateArray(0)
         Return Me.f_gameAdStateArray(0)
         End Function

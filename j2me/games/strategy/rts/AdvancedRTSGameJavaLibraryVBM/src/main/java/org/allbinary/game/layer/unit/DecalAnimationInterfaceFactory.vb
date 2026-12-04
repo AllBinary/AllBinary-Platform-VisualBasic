@@ -36,14 +36,14 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Function getAnimationFactory(ByVal basicGameResources As BasicGameResources, ByVal basicColor As BasicColor) As AnimationInterfaceFactoryInterface
-        Dim animationInterfaceFactoryInterface As AnimationInterfaceFactoryInterface = Nothing
-        If JR.same(basicColor, BasicColorFactory.getInstance().f_RED) Then
-            animationInterfaceFactoryInterface = FeaturedAnimationInterfaceFactoryInterfaceFactory.getInstance().[get](basicGameResources.f_RESOURCE)
+        Public Overridable Overloads Function getAnimationFactory(ByVal basicGameResources_ As BasicGameResources, ByVal basicColor_ As BasicColor) As AnimationInterfaceFactoryInterface
+        Dim animationInterfaceFactoryInterface_ As AnimationInterfaceFactoryInterface = Nothing
+        If JR.same(basicColor_, BasicColorFactory.getInstance().f_RED) Then
+            animationInterfaceFactoryInterface_ = FeaturedAnimationInterfaceFactoryInterfaceFactory.getInstance().[get](basicGameResources_.f_RESOURCE)
         Else
-            animationInterfaceFactoryInterface = NullRotationAnimationFactory.getFactoryInstance()
+            animationInterfaceFactoryInterface_ = NullRotationAnimationFactory.getFactoryInstance()
         End If
-        Return animationInterfaceFactoryInterface
+        Return animationInterfaceFactoryInterface_
         End Function
     End Class
 

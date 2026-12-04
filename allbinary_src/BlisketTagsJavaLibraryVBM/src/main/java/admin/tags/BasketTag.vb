@@ -50,8 +50,8 @@ Namespace AllBinary
         Public Overloads Function isBasketEmpty() As Boolean
         Try
             Dim anyType As Object = New BasketHelperFactory().getInstance(Me.f_propertiesHashMap, Me.f_pageContext)
-            Dim method As Method = JR.getClass(anyType).getMethod("isBasketEmpty", Nothing)
-            Dim emptyBoolean As Object = CObj(method.invoke(anyType, Nothing))
+            Dim method_ As Method = JR.getClass(anyType).getMethod("isBasketEmpty", Nothing)
+            Dim emptyBoolean As Object = CObj(method_.invoke(anyType, Nothing))
             Return JR.booleanValue(emptyBoolean)
         Catch jex1 As System.Exception
             Dim jt1 As Object = JR.throwable(jex1)
@@ -74,8 +74,8 @@ Namespace AllBinary
         Public Overloads Function addItemToBasket() As Boolean
         Try
             Dim anyType As Object = New BasketRequestHelperFactory().getInstance(Me.f_propertiesHashMap, Me.f_pageContext)
-            Dim method As Method = JR.getClass(anyType).getMethod("addItemToBasket", Nothing)
-            Dim emptyBoolean As Object = CObj(method.invoke(anyType, Nothing))
+            Dim method_ As Method = JR.getClass(anyType).getMethod("addItemToBasket", Nothing)
+            Dim emptyBoolean As Object = CObj(method_.invoke(anyType, Nothing))
             Return JR.booleanValue(emptyBoolean)
         Catch jex2 As System.Exception
             Dim jt2 As Object = JR.throwable(jex2)
@@ -99,8 +99,8 @@ Namespace AllBinary
         Public Overloads Function removeItemFromBasket() As Boolean
         Try
             Dim anyType As Object = New BasketRequestHelperFactory().getInstance(Me.f_propertiesHashMap, Me.f_pageContext)
-            Dim method As Method = JR.getClass(anyType).getMethod("removeItemFromBasket", Nothing)
-            Dim emptyBoolean As Object = CObj(method.invoke(anyType, Nothing))
+            Dim method_ As Method = JR.getClass(anyType).getMethod("removeItemFromBasket", Nothing)
+            Dim emptyBoolean As Object = CObj(method_.invoke(anyType, Nothing))
             Return JR.booleanValue(emptyBoolean)
         Catch jex3 As System.Exception
             Dim jt3 As Object = JR.throwable(jex3)
@@ -124,8 +124,8 @@ Namespace AllBinary
         Public Overloads Function adjustBasket() As Boolean
         Try
             Dim anyType As Object = New BasketRequestHelperFactory().getInstance(Me.f_propertiesHashMap, Me.f_pageContext)
-            Dim method As Method = JR.getClass(anyType).getMethod("adjustBasket", Nothing)
-            Dim emptyBoolean As Object = CObj(method.invoke(anyType, Nothing))
+            Dim method_ As Method = JR.getClass(anyType).getMethod("adjustBasket", Nothing)
+            Dim emptyBoolean As Object = CObj(method_.invoke(anyType, Nothing))
             Return JR.booleanValue(emptyBoolean)
         Catch jex4 As System.Exception
             Dim jt4 As Object = JR.throwable(jex4)

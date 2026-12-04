@@ -29,7 +29,7 @@ Namespace AllBinary
     
 
         Public Shared Overloads Function getInstance() As AdvertisementCampaignInternalEntityInterface
-        Dim logUtil As LogUtil = LogUtil.getInstance()
+        Dim logUtil_ As LogUtil = LogUtil.getInstance()
         Try
             Return CType(New AdvertisementCampaignInternalEntity(), AdvertisementCampaignInternalEntityInterface)
         Catch jex1 As System.Exception
@@ -37,8 +37,8 @@ Namespace AllBinary
             If TypeOf jt1 Is JException Then
                 Dim e As JException = jt1
             If LogConfigTypes.f_LOGGING.contains(LogConfigTypeFactory.getInstance().f_ENTITYFACTORYERROR) Then
-                Dim commonStrings As CommonStrings = CommonStrings.getInstance()
-                logUtil.put(commonStrings.f_EXCEPTION, "AdvertisementCampaignEntityFactory", commonStrings.f_GET_INSTANCE, e)
+                Dim commonStrings_ As CommonStrings = CommonStrings.getInstance()
+                logUtil_.put(commonStrings_.f_EXCEPTION, "AdvertisementCampaignEntityFactory", commonStrings_.f_GET_INSTANCE, e)
             End If
             Return Nothing
             Else

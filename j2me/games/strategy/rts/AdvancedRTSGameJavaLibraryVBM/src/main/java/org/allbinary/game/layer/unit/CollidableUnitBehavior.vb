@@ -38,24 +38,24 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overloads Overrides Sub collideNone(ByVal ownerLayer As CollidableCompositeLayer, ByVal collidableInterfaceCompositeInterface As CollidableCompositeLayer)
-        Me.chase(ownerLayer, collidableInterfaceCompositeInterface)
-        Dim rtsLayer As AdvancedRTSGameLayer = CType(collidableInterfaceCompositeInterface, AdvancedRTSGameLayer)
-        If rtsLayer.[getType]() = UnitLayer.getStaticType() Then
-            Me.collideUnit(ownerLayer, CType(rtsLayer, UnitLayer))
+        Public Overloads Overrides Sub collideNone(ByVal ownerLayer As CollidableCompositeLayer, ByVal collidableInterfaceCompositeInterface_ As CollidableCompositeLayer)
+        Me.chase(ownerLayer, collidableInterfaceCompositeInterface_)
+        Dim rtsLayer_ As AdvancedRTSGameLayer = CType(collidableInterfaceCompositeInterface_, AdvancedRTSGameLayer)
+        If rtsLayer_.[getType]() = UnitLayer.getStaticType() Then
+            Me.collideUnit(ownerLayer, CType(rtsLayer_, UnitLayer))
         End If
         End Sub
     
 
-        Public Overloads Function steer(ByVal ownerLayer As CollidableCompositeLayer, ByVal collidableInterfaceCompositeInterface As CollidableCompositeLayer) As Boolean
+        Public Overloads Function steer(ByVal ownerLayer As CollidableCompositeLayer, ByVal collidableInterfaceCompositeInterface_ As CollidableCompositeLayer) As Boolean
         Dim ownerUnitLayer As UnitLayer = CType(ownerLayer, UnitLayer)
-        Dim unitLayer As UnitLayer = CType(collidableInterfaceCompositeInterface, UnitLayer)
-        Dim angleInfo2 As AngleInfo = unitLayer.getRotationAnimationInterface().getAngleInfoP()
-        Dim angleInfo As AngleInfo = ownerUnitLayer.getRotationAnimationInterface().getAngleInfoP()
-        Dim angle As Integer = CInt(angleInfo.getAngle()) - CInt(angleInfo2.getAngle())
-        If (angle < 90) OrElse (angle > 270) Then
+        Dim unitLayer_ As UnitLayer = CType(collidableInterfaceCompositeInterface_, UnitLayer)
+        Dim angleInfo2 As AngleInfo = unitLayer_.getRotationAnimationInterface().getAngleInfoP()
+        Dim angleInfo_ As AngleInfo = ownerUnitLayer.getRotationAnimationInterface().getAngleInfoP()
+        Dim angle_ As Integer = CInt(angleInfo_.getAngle()) - CInt(angleInfo2.getAngle())
+        If (angle_ < 90) OrElse (angle_ > 270) Then
             Return True
-        ElseIf (angle >= 90) OrElse (angle <= 270) Then
+        ElseIf (angle_ >= 90) OrElse (angle_ <= 270) Then
             ownerUnitLayer.getGameKeyEventList().add(GameKeyEventFactory.getInstance().getInstanceForKey(ownerUnitLayer, Canvas.f_RIGHT))
             Return False
         End If
@@ -63,11 +63,11 @@ Namespace AllBinary
         End Function
     
 
-        Public Overloads Sub chase(ByVal ownerLayer As CollidableCompositeLayer, ByVal collidableInterfaceCompositeInterface As CollidableCompositeLayer)
-        Dim rtsLayer As AdvancedRTSGameLayer = CType(collidableInterfaceCompositeInterface, AdvancedRTSGameLayer)
-        If rtsLayer.[getType]() = UnitLayer.getStaticType() Then
-            If Not (Me.f_simpleSteeringVisitor.getList().contains(collidableInterfaceCompositeInterface)) Then
-                Me.f_simpleSteeringVisitor.getList().add(collidableInterfaceCompositeInterface)
+        Public Overloads Sub chase(ByVal ownerLayer As CollidableCompositeLayer, ByVal collidableInterfaceCompositeInterface_ As CollidableCompositeLayer)
+        Dim rtsLayer_ As AdvancedRTSGameLayer = CType(collidableInterfaceCompositeInterface_, AdvancedRTSGameLayer)
+        If rtsLayer_.[getType]() = UnitLayer.getStaticType() Then
+            If Not (Me.f_simpleSteeringVisitor.getList().contains(collidableInterfaceCompositeInterface_)) Then
+                Me.f_simpleSteeringVisitor.getList().add(collidableInterfaceCompositeInterface_)
             End If
             Dim ownerUnitLayer As UnitLayer = CType(ownerLayer, UnitLayer)
             Dim list As BasicArrayList = ownerUnitLayer.getUnitWaypointBehavior().getSteeringVisitorList()
@@ -78,51 +78,51 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Sub collideUnit(ByVal ownerLayer As CollidableCompositeLayer, ByVal unitLayer As UnitLayer)
+        Public Overridable Overloads Sub collideUnit(ByVal ownerLayer As CollidableCompositeLayer, ByVal unitLayer_ As UnitLayer)
         Dim ownerUnitLayer As UnitLayer = CType(ownerLayer, UnitLayer)
         Dim partialPositionList As BasicArrayList = UnitLayer.getPartialpositionlist()
-        Dim geographicMapCompositeInterface As GeographicMapCompositeInterface = CType(ownerUnitLayer.f_allBinaryGameLayerManagerP, GeographicMapCompositeInterface)
-        Dim geographicMapInterface As BasicGeographicMap = geographicMapCompositeInterface.getGeographicMapInterface()(0)
-        Dim basicGeographicMap As BasicGeographicMap = geographicMapInterface
-        Dim dropCellPositionHistory As DropCellPositionHistory = DropCellPositionHistory.getInstance()
-        Dim tiledLayerUtil As TiledLayerUtil = TiledLayerUtil.getInstance()
-        Dim tiledLayer As AllBinaryTiledLayer = basicGeographicMap.getAllBinaryTiledLayer()
-        If (ownerLayer.getXP() < unitLayer.getXP()) AndAlso (ownerLayer.getX2() > unitLayer.getXP()) Then
+        Dim geographicMapCompositeInterface_ As GeographicMapCompositeInterface = CType(ownerUnitLayer.f_allBinaryGameLayerManagerP, GeographicMapCompositeInterface)
+        Dim geographicMapInterface_ As BasicGeographicMap = geographicMapCompositeInterface_.getGeographicMapInterface()(0)
+        Dim basicGeographicMap_ As BasicGeographicMap = geographicMapInterface_
+        Dim dropCellPositionHistory_ As DropCellPositionHistory = DropCellPositionHistory.getInstance()
+        Dim tiledLayerUtil_ As TiledLayerUtil = TiledLayerUtil.getInstance()
+        Dim tiledLayer As AllBinaryTiledLayer = basicGeographicMap_.getAllBinaryTiledLayer()
+        If (ownerLayer.getXP() < unitLayer_.getXP()) AndAlso (ownerLayer.getX2() > unitLayer_.getXP()) Then
             Dim diff As Integer = ownerLayer.getWidth() + 1
-            Me.f_layerPartialCellPositionsUtil.getAllDXY(basicGeographicMap, ownerLayer, -(diff), 0, partialPositionList)
-            If Not (dropCellPositionHistory.anyCellPositionWithDrop(partialPositionList)) Then
-                Dim x As Integer = unitLayer.getXP() - diff
+            Me.f_layerPartialCellPositionsUtil.getAllDXY(basicGeographicMap_, ownerLayer, -(diff), 0, partialPositionList)
+            If Not (dropCellPositionHistory_.anyCellPositionWithDrop(partialPositionList)) Then
+                Dim x As Integer = unitLayer_.getXP() - diff
                 Dim y As Integer = ownerLayer.getYP()
-                x = tiledLayerUtil.keepOnMapX(tiledLayer, x, ownerLayer.getWidth())
-                y = tiledLayerUtil.keepOnMapY(tiledLayer, y, ownerLayer.getHeight())
+                x = tiledLayerUtil_.keepOnMapX(tiledLayer, x, ownerLayer.getWidth())
+                y = tiledLayerUtil_.keepOnMapY(tiledLayer, y, ownerLayer.getHeight())
                 ownerLayer.setPosition(x, y, ownerLayer.getZP())
             End If
-            Me.f_layerPartialCellPositionsUtil.getAllDXY(basicGeographicMap, unitLayer, diff, 0, partialPositionList)
-            If Not (dropCellPositionHistory.anyCellPositionWithDrop(partialPositionList)) Then
-                Dim x As Integer = unitLayer.getXP() + diff
-                Dim y As Integer = unitLayer.getYP()
-                x = tiledLayerUtil.keepOnMapX(tiledLayer, x, unitLayer.getWidth())
-                y = tiledLayerUtil.keepOnMapY(tiledLayer, y, unitLayer.getHeight())
-                unitLayer.setPosition(x, y, unitLayer.getZP())
+            Me.f_layerPartialCellPositionsUtil.getAllDXY(basicGeographicMap_, unitLayer_, diff, 0, partialPositionList)
+            If Not (dropCellPositionHistory_.anyCellPositionWithDrop(partialPositionList)) Then
+                Dim x As Integer = unitLayer_.getXP() + diff
+                Dim y As Integer = unitLayer_.getYP()
+                x = tiledLayerUtil_.keepOnMapX(tiledLayer, x, unitLayer_.getWidth())
+                y = tiledLayerUtil_.keepOnMapY(tiledLayer, y, unitLayer_.getHeight())
+                unitLayer_.setPosition(x, y, unitLayer_.getZP())
             End If
         End If
-        If (ownerLayer.getYP() < unitLayer.getYP()) AndAlso (ownerLayer.getY2() > unitLayer.getYP()) Then
+        If (ownerLayer.getYP() < unitLayer_.getYP()) AndAlso (ownerLayer.getY2() > unitLayer_.getYP()) Then
             Dim diff As Integer = ownerLayer.getHeight() + 1
-            Me.f_layerPartialCellPositionsUtil.getAllDXY(basicGeographicMap, ownerLayer, 0, -(diff), partialPositionList)
-            If Not (dropCellPositionHistory.anyCellPositionWithDrop(partialPositionList)) Then
+            Me.f_layerPartialCellPositionsUtil.getAllDXY(basicGeographicMap_, ownerLayer, 0, -(diff), partialPositionList)
+            If Not (dropCellPositionHistory_.anyCellPositionWithDrop(partialPositionList)) Then
                 Dim x As Integer = ownerLayer.getXP()
-                Dim y As Integer = unitLayer.getYP() - diff
-                x = tiledLayerUtil.keepOnMapX(tiledLayer, x, ownerLayer.getWidth())
-                y = tiledLayerUtil.keepOnMapY(tiledLayer, y, ownerLayer.getHeight())
+                Dim y As Integer = unitLayer_.getYP() - diff
+                x = tiledLayerUtil_.keepOnMapX(tiledLayer, x, ownerLayer.getWidth())
+                y = tiledLayerUtil_.keepOnMapY(tiledLayer, y, ownerLayer.getHeight())
                 ownerLayer.setPosition(x, y, ownerLayer.getZP())
             End If
-            Me.f_layerPartialCellPositionsUtil.getAllDXY(basicGeographicMap, unitLayer, 0, diff, partialPositionList)
-            If Not (dropCellPositionHistory.anyCellPositionWithDrop(partialPositionList)) Then
-                Dim x As Integer = unitLayer.getXP()
-                Dim y As Integer = unitLayer.getYP() + diff
-                x = tiledLayerUtil.keepOnMapX(tiledLayer, x, unitLayer.getWidth())
-                y = tiledLayerUtil.keepOnMapY(tiledLayer, y, unitLayer.getHeight())
-                unitLayer.setPosition(x, y, unitLayer.getZP())
+            Me.f_layerPartialCellPositionsUtil.getAllDXY(basicGeographicMap_, unitLayer_, 0, diff, partialPositionList)
+            If Not (dropCellPositionHistory_.anyCellPositionWithDrop(partialPositionList)) Then
+                Dim x As Integer = unitLayer_.getXP()
+                Dim y As Integer = unitLayer_.getYP() + diff
+                x = tiledLayerUtil_.keepOnMapX(tiledLayer, x, unitLayer_.getWidth())
+                y = tiledLayerUtil_.keepOnMapY(tiledLayer, y, unitLayer_.getHeight())
+                unitLayer_.setPosition(x, y, unitLayer_.getZP())
             End If
         End If
         End Sub
@@ -136,12 +136,12 @@ Namespace AllBinary
         
 
         Public Overridable Overloads Function visit(ByVal anyType As Object) As Object
-            Dim logUtil As LogUtil = LogUtil.getInstance()
+            Dim logUtil_ As LogUtil = LogUtil.getInstance()
             Try
                 Dim ownerLayer As CollidableCompositeLayer = CType(anyType, CollidableCompositeLayer)
                 If Me.getList().size() > 0 Then
-                    Dim allbinaryLayer As CollidableCompositeLayer = CType(Me.getList().[get](0), CollidableCompositeLayer)
-                    Dim clear As Boolean = Me.steer(ownerLayer, allbinaryLayer)
+                    Dim allbinaryLayer_ As CollidableCompositeLayer = CType(Me.getList().[get](0), CollidableCompositeLayer)
+                    Dim clear As Boolean = Me.steer(ownerLayer, allbinaryLayer_)
                     If clear Then
                         Me.getList().clear()
                         Return NullUtil.getInstance().f_NULL_OBJECT
@@ -153,8 +153,8 @@ Namespace AllBinary
                 Dim jt1 As Object = JR.throwable(jex1)
                 If TypeOf jt1 Is JException Then
                     Dim e As JException = jt1
-                Dim commonStrings As CommonStrings = CommonStrings.getInstance()
-                logUtil.put(commonStrings.f_EXCEPTION, Me, "visit", e)
+                Dim commonStrings_ As CommonStrings = CommonStrings.getInstance()
+                logUtil_.put(commonStrings_.f_EXCEPTION, Me, "visit", e)
                 Return NullUtil.getInstance().f_NULL_OBJECT
                 Else
                     Throw

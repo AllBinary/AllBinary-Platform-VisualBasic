@@ -45,11 +45,11 @@ Namespace AllBinary
         End Sub
     
 
-        Public Sub New(ByVal hashtable As ABHashtable, ByVal ownerLayerInterface As AllBinaryLayer, ByVal gameInput As GameInput)
-            MyBase.New(ownerLayerInterface, gameInput)
+        Public Sub New(ByVal hashtable_ As ABHashtable, ByVal ownerLayerInterface As AllBinaryLayer, ByVal gameInput_ As GameInput)
+            MyBase.New(ownerLayerInterface, gameInput_)
             Me.jfields_BasePatrolAI()
         
-        Me.f_maxDistance = CObj(hashtable.[get](BasePatrolAI.f_MAX_DISTANCE))
+        Me.f_maxDistance = CObj(hashtable_.[get](BasePatrolAI.f_MAX_DISTANCE))
         Me.f_currentDistance = JR.intValue(Me.f_maxDistance)
         End Sub
     
@@ -61,15 +61,15 @@ Namespace AllBinary
     
 
         Public Overloads Sub updateTotalDistance()
-        Dim velocityInterfaceCompositeInterface As VelocityInterfaceCompositeInterface = CType(Me.getOwnerLayerInterface(), VelocityInterfaceCompositeInterface)
-        Dim velocityProperties As BasicVelocityProperties = velocityInterfaceCompositeInterface.getVelocityProperties()
+        Dim velocityInterfaceCompositeInterface_ As VelocityInterfaceCompositeInterface = CType(Me.getOwnerLayerInterface(), VelocityInterfaceCompositeInterface)
+        Dim velocityProperties As BasicVelocityProperties = velocityInterfaceCompositeInterface_.getVelocityProperties()
         Me.f_xTotalDistance = Me.f_xTotalDistance + velocityProperties.getVelocityXBasicDecimalP().getScaled()
         End Sub
     
 
         Public Overloads Sub changeDirectionIfReachedPacingAreaMax()
-        Dim mathUtil As MathUtil = MathUtil.getInstance()
-        Dim totalDistance As Integer = mathUtil.abs(Me.f_xTotalDistance)
+        Dim mathUtil_ As MathUtil = MathUtil.getInstance()
+        Dim totalDistance As Integer = mathUtil_.abs(Me.f_xTotalDistance)
         If totalDistance > Me.f_currentDistance Then
             Me.nextDirection()
         End If

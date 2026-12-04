@@ -30,16 +30,16 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overloads Overrides Function visit(ByVal file As AbFile) As Object
+        Public Overloads Overrides Function visit(ByVal file_ As AbFile) As Object
         If Me.getFilterStringBasicArrayList().size() = 0 Then
             Return True
         End If
-        Return MyBase.visit(file)
+        Return MyBase.visit(file_)
         End Function
     
 
-        Public Overloads Overrides Function visit(ByVal file As AbFile, ByVal fileNameString As String) As Object
-        Dim fileNameAndExtension As String = file.getPath()
+        Public Overloads Overrides Function visit(ByVal file_ As AbFile, ByVal fileNameString As String) As Object
+        Dim fileNameAndExtension As String = file_.getPath()
         If JString.length(fileNameAndExtension) > JString.length(fileNameString) Then
             Dim startIndex As Integer = JString.length(fileNameAndExtension) - JString.length(fileNameString)
             Dim fileName As String = JString.substring(fileNameAndExtension, startIndex)

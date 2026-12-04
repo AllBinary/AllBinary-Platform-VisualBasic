@@ -68,8 +68,8 @@ Namespace AllBinary
             title = newDisplay.getTitle()
             Me.f_logUtil.putF(JR.toString(New StringMaker().append(Me.f_SETTING_).append(title).append(Me.f__DISPLAY_).append(StringUtil.getInstance().toString(newDisplay))), Me, Me.f_SET_DISPLAY)
         End If
-        Dim display As Display = Me.getDisplay()
-        display.setCurrent(newDisplay)
+        Dim display_ As Display = Me.getDisplay()
+        display_.setCurrent(newDisplay)
         End Sub
     
 
@@ -125,9 +125,9 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Sub setStartStateHashtable(ByVal hashtable As ABHashtable)
-        Me.f_logUtil.putF(JR.toString(New StringMaker().append(CommonLabels.getInstance().f_START_LABEL).append(StringUtil.getInstance().toString(hashtable))), Me, "setStartStateHashtable")
-        Me.f_hashtable = hashtable
+        Public Overridable Overloads Sub setStartStateHashtable(ByVal hashtable_ As ABHashtable)
+        Me.f_logUtil.putF(JR.toString(New StringMaker().append(CommonLabels.getInstance().f_START_LABEL).append(StringUtil.getInstance().toString(hashtable_))), Me, "setStartStateHashtable")
+        Me.f_hashtable = hashtable_
         End Sub
     
 
@@ -143,7 +143,7 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Sub commandAction(ByVal command As Command, ByVal displayable As Displayable)
+        Public Overridable Overloads Sub commandAction(ByVal command_ As Command, ByVal displayable_ As Displayable)
         End Sub
 
         Private Sub jimpl_CommandListener_commandAction_1(ByVal jp0 As Command, ByVal jp1 As Displayable) Implements CommandListener.commandAction

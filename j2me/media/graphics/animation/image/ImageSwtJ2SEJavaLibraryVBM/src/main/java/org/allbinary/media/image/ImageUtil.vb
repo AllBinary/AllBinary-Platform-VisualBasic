@@ -72,14 +72,14 @@ Namespace AllBinary
         Dim size As Integer = bufferedImageArray.Length
         Dim scaledBufferedImageArray As Image() = New Image((size) - 1) {}
         Dim bufferedImage As Image = Nothing
-        Dim imageData As ImageData = Nothing
+        Dim imageData_ As ImageData = Nothing
         If True Then
         Dim index As Integer = 0
         Do While index < size
             bufferedImage = bufferedImageArray(index)
-            imageData = bufferedImage.getImageData()
-            Dim newWidth As Integer = ((imageData.f_width * percent) \ 100)
-            Dim newHeight As Integer = ((imageData.f_height * percent) \ 100)
+            imageData_ = bufferedImage.getImageData()
+            Dim newWidth As Integer = ((imageData_.f_width * percent) \ 100)
+            Dim newHeight As Integer = ((imageData_.f_height * percent) \ 100)
             scaledBufferedImageArray(index) = Me.createBufferedImage5(bufferedImage, newWidth, newHeight, scale)
         jcontinue1:
             index += 1
@@ -94,14 +94,14 @@ Namespace AllBinary
         Dim size As Integer = bufferedImageArray.Length
         Dim scaledBufferedImageArray As Image() = New Image((size) - 1) {}
         Dim bufferedImage As Image = Nothing
-        Dim imageData As ImageData = Nothing
+        Dim imageData_ As ImageData = Nothing
         If True Then
         Dim index As Integer = 0
         Do While index < size
             bufferedImage = bufferedImageArray(index)
-            imageData = bufferedImage.getImageData()
-            Dim newWidth As Integer = JR.d2i((imageData.f_width * percent))
-            Dim newHeight As Integer = JR.d2i((imageData.f_height * percent))
+            imageData_ = bufferedImage.getImageData()
+            Dim newWidth As Integer = JR.d2i((imageData_.f_width * percent))
+            Dim newHeight As Integer = JR.d2i((imageData_.f_height * percent))
             scaledBufferedImageArray(index) = Me.createBufferedImage5(bufferedImage, newWidth, newHeight, scale)
         jcontinue2:
             index += 1
@@ -139,9 +139,9 @@ Namespace AllBinary
     
 
         Public Overridable Overloads Function createBufferedImage6(ByVal bufferedImage As Image, ByVal newWidth As Integer, ByVal newHeight As Integer, ByVal scale As Boolean, ByVal allowTranslate As Boolean) As Image
-        Dim imageData As ImageData = bufferedImage.getImageData()
-        Dim width As Single = imageData.f_width
-        Dim height As Single = imageData.f_height
+        Dim imageData_ As ImageData = bufferedImage.getImageData()
+        Dim width As Single = imageData_.f_width
+        Dim height As Single = imageData_.f_height
         Dim d_newWidth As Single = newWidth
         Dim d_newHeight As Single = newHeight
         Dim widthRatio As Single = d_newWidth / width
@@ -161,37 +161,37 @@ Namespace AllBinary
             Me.f_logUtil.putF(JR.toString(New StringMaker().append("Translate dx: ").appendfloat(dx).append(" dy: ").appendfloat(dy)), Me, Me.f_CREATE_BUFFERED_IMAGE)
         End If
         Dim newBufferedImage As Image = New Image(BareMain.f_shell.getDisplay(), newWidth, newHeight)
-        Dim gc As GC = New GC(newBufferedImage)
-        Dim affineTransform As Transform = New Transform(gc.getDevice())
+        Dim gc_ As GC = New GC(newBufferedImage)
+        Dim affineTransform As Transform = New Transform(gc_.getDevice())
         affineTransform.scale(ratioX, ratioY)
         affineTransform.translate(dx, dy)
-        gc.setTransform(affineTransform)
-        gc.setAntialias(SWT.f_ON)
-        gc.setInterpolation(SWT.f_HIGH)
-        gc.drawImage(bufferedImage, 0, 0, bufferedImage.getBounds().f_width, bufferedImage.getBounds().f_height, 0, 0, newWidth, newHeight)
-        gc.dispose()
+        gc_.setTransform(affineTransform)
+        gc_.setAntialias(SWT.f_ON)
+        gc_.setInterpolation(SWT.f_HIGH)
+        gc_.drawImage(bufferedImage, 0, 0, bufferedImage.getBounds().f_width, bufferedImage.getBounds().f_height, 0, 0, newWidth, newHeight)
+        gc_.dispose()
         Return newBufferedImage
         End Function
     
 
-        Public Overridable Overloads Function drawTransformedImage(ByVal image As Image, ByVal parent As Composite, ByVal dx As Integer, ByVal dy As Integer, ByVal width As Integer, ByVal height As Integer) As Canvas
+        Public Overridable Overloads Function drawTransformedImage(ByVal image_ As Image, ByVal parent As Composite, ByVal dx As Integer, ByVal dy As Integer, ByVal width As Integer, ByVal height As Integer) As Canvas
         Dim imageCanvas As Canvas = New Canvas(parent, SWT.f_NONE_u4)
-        imageCanvas.addPaintListener(New ImageUtil_jAnon1(Me, dx, dy, image, width, height))
+        imageCanvas.addPaintListener(New ImageUtil_jAnon1(Me, dx, dy, image_, width, height))
         Return imageCanvas
         End Function
     
 
         Public Overridable Overloads Function toString(ByVal bufferedImage As Image) As String
-        Dim commonLabels As CommonLabels = CommonLabels.getInstance()
+        Dim commonLabels_ As CommonLabels = CommonLabels.getInstance()
         Dim stringBuffer As StringMaker = New StringMaker()
-        Dim imageData As ImageData = bufferedImage.getImageData()
+        Dim imageData_ As ImageData = bufferedImage.getImageData()
         stringBuffer.append(" org.eclipse.swt.graphics.Image: ")
-        stringBuffer.append(commonLabels.f_WIDTH_LABEL)
-        stringBuffer.appendint(imageData.f_width)
-        stringBuffer.append(commonLabels.f_HEIGHT_LABEL)
-        stringBuffer.appendint(imageData.f_height)
+        stringBuffer.append(commonLabels_.f_WIDTH_LABEL)
+        stringBuffer.appendint(imageData_.f_width)
+        stringBuffer.append(commonLabels_.f_HEIGHT_LABEL)
+        stringBuffer.appendint(imageData_.f_height)
         stringBuffer.append(" Type: ")
-        stringBuffer.appendint(imageData.f_type)
+        stringBuffer.appendint(CInt(imageData_.f_type))
         Return JR.toString(stringBuffer)
         End Function
     End Class
@@ -214,13 +214,13 @@ Namespace AllBinary
             Me.jc_height = jc_height
         End Sub
 
-        Public Overloads Sub paintControl(ByVal [event] As PaintEvent)
-                Dim gc As GC = [event].f_gc
-                Dim affineTransform As Transform = New Transform(gc.getDevice())
+        Public Overloads Sub paintControl(ByVal event_ As PaintEvent)
+                Dim gc_ As GC = event_.f_gc
+                Dim affineTransform As Transform = New Transform(gc_.getDevice())
                 affineTransform.translate(Me.jc_dx, Me.jc_dy)
-                gc.setAntialias(SWT.f_ON)
-                gc.setInterpolation(SWT.f_HIGH)
-                gc.drawImage(Me.jc_image, 0, 0, Me.jc_image.getBounds().f_width, Me.jc_image.getBounds().f_height, 0, 0, Me.jc_width, Me.jc_height)
+                gc_.setAntialias(SWT.f_ON)
+                gc_.setInterpolation(SWT.f_HIGH)
+                gc_.drawImage(Me.jc_image, 0, 0, Me.jc_image.getBounds().f_width, Me.jc_image.getBounds().f_height, 0, 0, Me.jc_width, Me.jc_height)
         End Sub
 
         Private Sub jimpl_PaintListener_paintControl_1(ByVal jp0 As PaintEvent) Implements PaintListener.paintControl

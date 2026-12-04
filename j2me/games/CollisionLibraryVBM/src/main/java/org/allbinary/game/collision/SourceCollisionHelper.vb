@@ -24,14 +24,14 @@ Namespace AllBinary
         Inherits CollisionHelper
     
 
-        Public Sub New(ByVal layerInterface As AllBinaryLayer)
-            MyBase.New(layerInterface)
+        Public Sub New(ByVal layerInterface_ As AllBinaryLayer)
+            MyBase.New(layerInterface_)
         
         End Sub
     
 
-        Public Overloads Overrides Function isCollidable(ByVal layerInterface As CollidableCompositeLayer) As Boolean
-        If Not JR.same(Me.f_sourceLayerInterface, layerInterface) Then
+        Public Overloads Overrides Function isCollidable(ByVal layerInterface_ As CollidableCompositeLayer) As Boolean
+        If Not JR.same(Me.f_sourceLayerInterface, layerInterface_) Then
             Return True
         End If
         Return False

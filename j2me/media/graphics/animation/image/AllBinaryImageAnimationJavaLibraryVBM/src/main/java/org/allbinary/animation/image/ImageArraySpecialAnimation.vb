@@ -34,8 +34,8 @@ Namespace AllBinary
         End Sub
     
 
-        Public Sub New(ByVal imageArray As Image(), ByVal animationBehavior As AnimationBehavior)
-            MyBase.New(imageArray, animationBehavior)
+        Public Sub New(ByVal imageArray As Image(), ByVal animationBehavior_ As AnimationBehavior)
+            MyBase.New(imageArray, animationBehavior_)
             Me.jfields_ImageArraySpecialAnimation()
         
         Me.reset()
@@ -79,10 +79,10 @@ Namespace AllBinary
         End Function
     
 
-        Public Overloads Overrides Sub paintXY(ByVal graphics As Graphics, ByVal x As Integer, ByVal y As Integer)
+        Public Overloads Overrides Sub paintXY(ByVal graphics_ As Graphics, ByVal x As Integer, ByVal y As Integer)
         x = DisplayInfoSingleton.getInstance().getLastHalfWidth() - (Me.getImage(Me.f_circularIndexUtil.getIndex()).getWidth() >> 1)
         y = 5
-        MyBase.paintXY(graphics, x, y)
+        MyBase.paintXY(graphics_, x, y)
         End Sub
 
         Private Sub jimpl_SpecialAnimationInterface_setLastFrame_1() Implements SpecialAnimationInterface.setLastFrame

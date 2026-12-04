@@ -62,8 +62,8 @@ Namespace AllBinary
         End Sub
     
 
-        Public Sub New(ByVal transformInfoInterface As TransformInfoInterface)
-            MyBase.New(transformInfoInterface)
+        Public Sub New(ByVal transformInfoInterface_ As TransformInfoInterface)
+            MyBase.New(transformInfoInterface_)
             Me.jfields_DateRangeOrderHistoryView()
         
         Me.f_request = CType(Me.getPageContext().getRequest(), HttpServletRequest)
@@ -114,7 +114,7 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Function toXmlNode(ByVal document As Document) As Node
+        Public Overridable Overloads Function toXmlNode(ByVal document_ As Document) As Node
         Try
             If LogConfigTypes.f_LOGGING.contains(LogConfigTypeFactory.getInstance().f_VIEW) Then
                 Dim stringBuffer As StringMaker = New StringMaker()
@@ -125,7 +125,7 @@ Namespace AllBinary
                 stringBuffer.append(") and status")
                 Me.f_logUtil.putF(JR.toString(stringBuffer), Me, "view")
             End If
-            Dim node As Node = document.createElement(OrderData.f_ORDERS)
+            Dim node_ As Node = document_.createElement(OrderData.f_ORDERS)
             If (Me.f_preprocessing IsNot Nothing) AndAlso (JString.compareTo(Me.f_preprocessing, Me.f_ON) = 0) Then
                 If LogConfigTypes.f_LOGGING.contains(LogConfigTypeFactory.getInstance().f_VIEW) Then
                     Me.f_logUtil.putF("Adding Preprocessing Orders", Me, "toXmlNode")
@@ -135,8 +135,8 @@ Namespace AllBinary
                 If True Then
                 Dim index As Integer = 0
                 Do While index < size
-                    Dim orderHistory As OrderHistory = CType(orderHistoryVector.[get](index), OrderHistory)
-                    node.appendChild(orderHistory.toXmlNode(document))
+                    Dim orderHistory_ As OrderHistory = CType(orderHistoryVector.[get](index), OrderHistory)
+                    node_.appendChild(orderHistory_.toXmlNode(document_))
                 jcontinue1:
                     index += 1
                 Loop
@@ -152,8 +152,8 @@ Namespace AllBinary
                 If True Then
                 Dim index As Integer = 0
                 Do While index < size
-                    Dim orderHistory As OrderHistory = CType(orderHistoryVector.[get](index), OrderHistory)
-                    node.appendChild(orderHistory.toXmlNode(document))
+                    Dim orderHistory_ As OrderHistory = CType(orderHistoryVector.[get](index), OrderHistory)
+                    node_.appendChild(orderHistory_.toXmlNode(document_))
                 jcontinue2:
                     index += 1
                 Loop
@@ -169,8 +169,8 @@ Namespace AllBinary
                 If True Then
                 Dim index As Integer = 0
                 Do While index < size
-                    Dim orderHistory As OrderHistory = CType(orderHistoryVector.[get](index), OrderHistory)
-                    node.appendChild(orderHistory.toXmlNode(document))
+                    Dim orderHistory_ As OrderHistory = CType(orderHistoryVector.[get](index), OrderHistory)
+                    node_.appendChild(orderHistory_.toXmlNode(document_))
                 jcontinue3:
                     index += 1
                 Loop
@@ -186,8 +186,8 @@ Namespace AllBinary
                 If True Then
                 Dim index As Integer = 0
                 Do While index < size
-                    Dim orderHistory As OrderHistory = CType(orderHistoryVector.[get](index), OrderHistory)
-                    node.appendChild(orderHistory.toXmlNode(document))
+                    Dim orderHistory_ As OrderHistory = CType(orderHistoryVector.[get](index), OrderHistory)
+                    node_.appendChild(orderHistory_.toXmlNode(document_))
                 jcontinue4:
                     index += 1
                 Loop
@@ -203,21 +203,21 @@ Namespace AllBinary
                 If True Then
                 Dim index As Integer = 0
                 Do While index < size
-                    Dim orderHistory As OrderHistory = CType(orderHistoryVector.[get](index), OrderHistory)
-                    node.appendChild(orderHistory.toXmlNode(document))
+                    Dim orderHistory_ As OrderHistory = CType(orderHistoryVector.[get](index), OrderHistory)
+                    node_.appendChild(orderHistory_.toXmlNode(document_))
                 jcontinue5:
                     index += 1
                 Loop
                 End If
                 jbreak5:
             End If
-            node.appendChild(ModDomHelper.createNameValueNodes(document, OrderHistoryData.f_PREPROCESSINGNAME, OrderHistoryData.f_PREPROCESSING))
-            node.appendChild(ModDomHelper.createNameValueNodes(document, OrderHistoryData.f_PROCESSINGNAME, OrderHistoryData.f_PROCESSING))
-            node.appendChild(ModDomHelper.createNameValueNodes(document, OrderHistoryData.f_CANCELLEDNAME, OrderHistoryData.f_CANCELLED))
-            node.appendChild(ModDomHelper.createNameValueNodes(document, OrderHistoryData.f_PARTIALLYSHIPPEDNAME, OrderHistoryData.f_PARTIALLYSHIPPED))
-            node.appendChild(ModDomHelper.createNameValueNodes(document, OrderHistoryData.f_SHIPPEDNAME, OrderHistoryData.f_SHIPPED))
-            node.appendChild(ModDomHelper.createNameValueNodes(document, GLOBALS2.f_VIEWNAME, GLOBALS2.f_VIEW))
-            Return node
+            node_.appendChild(ModDomHelper.createNameValueNodes(document_, OrderHistoryData.f_PREPROCESSINGNAME, OrderHistoryData.f_PREPROCESSING))
+            node_.appendChild(ModDomHelper.createNameValueNodes(document_, OrderHistoryData.f_PROCESSINGNAME, OrderHistoryData.f_PROCESSING))
+            node_.appendChild(ModDomHelper.createNameValueNodes(document_, OrderHistoryData.f_CANCELLEDNAME, OrderHistoryData.f_CANCELLED))
+            node_.appendChild(ModDomHelper.createNameValueNodes(document_, OrderHistoryData.f_PARTIALLYSHIPPEDNAME, OrderHistoryData.f_PARTIALLYSHIPPED))
+            node_.appendChild(ModDomHelper.createNameValueNodes(document_, OrderHistoryData.f_SHIPPEDNAME, OrderHistoryData.f_SHIPPED))
+            node_.appendChild(ModDomHelper.createNameValueNodes(document_, GLOBALS2.f_VIEWNAME, GLOBALS2.f_VIEW))
+            Return node_
         Catch jex2 As System.Exception
             Dim jt2 As Object = JR.throwable(jex2)
             If TypeOf jt2 Is JException Then
@@ -241,8 +241,8 @@ Namespace AllBinary
             End If
             If Me.f_dateType IsNot Nothing Then
                 If JString.compareTo(Me.f_dateType, OrderHistoryData.f_TYPELONG) = 0 Then
-                    Dim calendar As Calendar = Calendar.getInstance()
-                    Dim currentTime As Long = calendar.getTimeInMillis()
+                    Dim calendar_ As Calendar = Calendar.getInstance()
+                    Dim currentTime As Long = calendar_.getTimeInMillis()
                     Dim rangeDate As String = StringUtil.getInstance().f_EMPTY_STRING
                     If JString.compareTo(Me.f_command, Me.f_VIEWORDERSINLASTHOUR) = 0 Then
                         Dim oneHour As Long = ((CLng(60)) * 60) * 1000
@@ -264,11 +264,11 @@ Namespace AllBinary
                     Dim time As String = JString.newString(JR.toString(JR.boxLong(currentTime)))
                     Me.f_toDate = time
                 ElseIf JString.compareTo(Me.f_dateType, OrderHistoryData.f_TYPECAESAR) = 0 Then
-                    Dim calendar As Calendar = Calendar.getInstance()
-                    TimeUtil.getInstance().setCalendar(calendar, Me.f_fromYear, Me.f_fromMonth, Me.f_fromDay, Me.f_fromHour)
-                    Me.f_fromDate = JR.toString(JR.boxLong(calendar.getTimeInMillis()))
-                    TimeUtil.getInstance().setCalendar(calendar, Me.f_toYear, Me.f_toMonth, Me.f_toDay, Me.f_toHour)
-                    Me.f_toDate = JR.toString(JR.boxLong(calendar.getTimeInMillis()))
+                    Dim calendar_ As Calendar = Calendar.getInstance()
+                    TimeUtil.getInstance().setCalendar(calendar_, Me.f_fromYear, Me.f_fromMonth, Me.f_fromDay, Me.f_fromHour)
+                    Me.f_fromDate = JR.toString(JR.boxLong(calendar_.getTimeInMillis()))
+                    TimeUtil.getInstance().setCalendar(calendar_, Me.f_toYear, Me.f_toMonth, Me.f_toDay, Me.f_toHour)
+                    Me.f_toDate = JR.toString(JR.boxLong(calendar_.getTimeInMillis()))
                 End If
                 If StringValidationUtil.getInstance().isEmpty(Me.f_toDate) OrElse (JString.length(Me.f_toDate) > Me.f_MAXLEN) Then
                     isValid_ = False
@@ -307,7 +307,7 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Function toValidationInfoNode(ByVal document As Document) As Node
+        Public Overridable Overloads Function toValidationInfoNode(ByVal document_ As Document) As Node
         Return Nothing
         End Function
     

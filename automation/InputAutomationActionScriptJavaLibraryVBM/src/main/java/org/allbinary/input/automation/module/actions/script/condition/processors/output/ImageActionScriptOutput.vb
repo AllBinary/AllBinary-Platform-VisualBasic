@@ -37,12 +37,12 @@ Namespace AllBinary
         End Sub
     
 
-        Public Sub New(ByVal node As Node)
-            MyBase.New(ImageActionScriptOutput.f_NAME, node)
+        Public Sub New(ByVal node_ As Node)
+            MyBase.New(ImageActionScriptOutput.f_NAME, node_)
             Me.jfields_ImageActionScriptOutput()
         
         Me.f_logUtil.putF(Me.f_commonStrings.f_START, Me, Me.f_commonStrings.f_CONSTRUCTOR)
-        Dim actionNode As Node = DomSearchHelper.getNode(ImageActionScriptOutputData.f_NAME, node.getChildNodes())
+        Dim actionNode As Node = DomSearchHelper.getNode(ImageActionScriptOutputData.f_NAME, node_.getChildNodes())
         If actionNode IsNot Nothing Then
             Dim nodeList As NodeList = actionNode.getChildNodes()
             If True Then
@@ -97,12 +97,12 @@ Namespace AllBinary
         End Function
     
 
-        Public Overloads Overrides Function toXmlNode(ByVal document As Document) As Node
-        Dim node As Node = MyBase.toXmlNode(document)
-        Dim newNode As Node = ModDomHelper.createNodeWithValueNodes(document, ImageActionScriptOutputData.f_NAME, Me.toHashMap())
-        newNode.appendChild(Me.getImageTypes().toXmlNode(document))
-        node.appendChild(newNode)
-        Return node
+        Public Overloads Overrides Function toXmlNode(ByVal document_ As Document) As Node
+        Dim node_ As Node = MyBase.toXmlNode(document_)
+        Dim newNode As Node = ModDomHelper.createNodeWithValueNodes(document_, ImageActionScriptOutputData.f_NAME, Me.toHashMap())
+        newNode.appendChild(Me.getImageTypes().toXmlNode(document_))
+        node_.appendChild(newNode)
+        Return node_
         End Function
     
 
@@ -158,8 +158,8 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Sub setImageTypes(ByVal imageTypes As ImageTypes)
-        Me.f_imageTypes = imageTypes
+        Public Overridable Overloads Sub setImageTypes(ByVal imageTypes_ As ImageTypes)
+        Me.f_imageTypes = imageTypes_
         End Sub
 
         Private Function jimpl_ImageActionScriptOutputInterface_getImageTypes_1() As ImageTypes Implements ImageActionScriptOutputInterface.getImageTypes

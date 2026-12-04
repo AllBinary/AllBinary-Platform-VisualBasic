@@ -37,23 +37,23 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overloads Overrides Sub updateMeasurement(ByVal graphics As Graphics)
-        MyBase.updateMeasurement(graphics)
-        Dim font As Font = graphics.getFont()
-        Me.f_textLine2Y = (Me.f_y + font.getHeight())
+        Public Overloads Overrides Sub updateMeasurement(ByVal graphics_ As Graphics)
+        MyBase.updateMeasurement(graphics_)
+        Dim font_ As Font = graphics_.getFont()
+        Me.f_textLine2Y = (Me.f_y + font_.getHeight())
         End Sub
     
 
         Public Overloads Overrides Sub updateSelectionInfo()
-        Dim rtsLayer As RTSLayer = CType(Me.f_rtsLayerP, RTSLayer)
-        Me.setName(rtsLayer.getName())
-        Me.setAnimationInterface(rtsLayer.getVerticleBuildAnimationInterface())
-        Me.f_keyvalueDrawString.update(rtsLayer.getParentLayer().getName())
+        Dim rtsLayer_ As RTSLayer = CType(Me.f_rtsLayerP, RTSLayer)
+        Me.setName(rtsLayer_.getName())
+        Me.setAnimationInterface(rtsLayer_.getVerticleBuildAnimationInterface())
+        Me.f_keyvalueDrawString.update(rtsLayer_.getParentLayer().getName())
         End Sub
     
 
-        Public Overridable Overloads Sub setRtsLayer(ByVal rtsLayer As RTSLayer)
-        Me.f_rtsLayerP = rtsLayer
+        Public Overridable Overloads Sub setRtsLayer(ByVal rtsLayer_ As RTSLayer)
+        Me.f_rtsLayerP = rtsLayer_
         End Sub
     
 
@@ -62,10 +62,10 @@ Namespace AllBinary
         End Function
     
 
-        Public Overloads Overrides Sub paint(ByVal graphics As Graphics)
-        MyBase.paint(graphics)
-        Me.f_keyvalueDrawString.paint(graphics, Me.f_textLine2Y)
-        Me.getAnimationInterface().paintXY(graphics, Me.f_imageX, Me.f_y)
+        Public Overloads Overrides Sub paint(ByVal graphics_ As Graphics)
+        MyBase.paint(graphics_)
+        Me.f_keyvalueDrawString.paint(graphics_, Me.f_textLine2Y)
+        Me.getAnimationInterface().paintXY(graphics_, Me.f_imageX, Me.f_y)
         End Sub
     End Class
 

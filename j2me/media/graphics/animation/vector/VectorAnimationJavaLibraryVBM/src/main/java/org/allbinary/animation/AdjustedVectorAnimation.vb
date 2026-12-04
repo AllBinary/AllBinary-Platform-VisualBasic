@@ -26,16 +26,16 @@ Namespace AllBinary
         Public f_dy As Integer
     
 
-        Public Sub New(ByVal currentPoints As Integer()()(), ByVal basicColor As BasicColor, ByVal dx As Integer, ByVal dy As Integer, ByVal animationBehavior As AnimationBehavior)
-            MyBase.New(currentPoints, basicColor, animationBehavior)
+        Public Sub New(ByVal currentPoints As Integer()()(), ByVal basicColor_ As BasicColor, ByVal dx As Integer, ByVal dy As Integer, ByVal animationBehavior_ As AnimationBehavior)
+            MyBase.New(currentPoints, basicColor_, animationBehavior_)
         
         Me.f_dx = dx
         Me.f_dy = dy
         End Sub
     
 
-        Public Overloads Overrides Sub paintXY(ByVal graphics As Graphics, ByVal x As Integer, ByVal y As Integer)
-        MyBase.paintXY(graphics, x + Me.f_dx, y + Me.f_dy)
+        Public Overloads Overrides Sub paintXY(ByVal graphics_ As Graphics, ByVal x As Integer, ByVal y As Integer)
+        MyBase.paintXY(graphics_, x + Me.f_dx, y + Me.f_dy)
         End Sub
     End Class
 

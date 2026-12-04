@@ -31,13 +31,13 @@ Namespace AllBinary
     
 
         Public Overridable Overloads Function getInstance(ByVal hashMap As HashMap, ByVal pageContext As PageContext) As Object
-        Dim abeClientInformation As AbeClientInformationInterface = ServiceClientInformationInterfaceFactory.getInstance()
-        Return HelperFactory.getInstance(abeClientInformation, CustomLoaderHelperFactory.f_FACTORYNAME, CustomLoaderHelperFactory.f_CLASSNAME, hashMap, pageContext)
+        Dim abeClientInformation_ As AbeClientInformationInterface = ServiceClientInformationInterfaceFactory.getInstance()
+        Return HelperFactory.getInstance(abeClientInformation_, CustomLoaderHelperFactory.f_FACTORYNAME, CustomLoaderHelperFactory.f_CLASSNAME, hashMap, pageContext)
         End Function
     
 
-        Public Overridable Overloads Function getInstance(ByVal abeClientInformation As AbeClientInformationInterface) As Object
-        Return HelperFactory.getInstance(abeClientInformation, CustomLoaderHelperFactory.f_FACTORYNAME, CustomLoaderHelperFactory.f_CLASSNAME)
+        Public Overridable Overloads Function getInstance(ByVal abeClientInformation_ As AbeClientInformationInterface) As Object
+        Return HelperFactory.getInstance(abeClientInformation_, CustomLoaderHelperFactory.f_FACTORYNAME, CustomLoaderHelperFactory.f_CLASSNAME)
         End Function
 
         Private Function jimpl_TagHelperFactoryInterface_getInstance_1(ByVal jp0 As HashMap, ByVal jp1 As PageContext) As Object Implements TagHelperFactoryInterface.getInstance

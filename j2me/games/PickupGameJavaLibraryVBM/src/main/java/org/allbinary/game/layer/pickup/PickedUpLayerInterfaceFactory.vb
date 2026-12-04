@@ -27,10 +27,10 @@ Namespace AllBinary
         Public f_animationInterface As Animation
     
 
-        Public Sub New(ByVal pickeUpLayerType As PickedUpLayerType, ByVal iconLayer As IconLayer, ByVal animationInterface As Animation)
+        Public Sub New(ByVal pickeUpLayerType As PickedUpLayerType, ByVal iconLayer_ As IconLayer, ByVal animationInterface_ As Animation)
         Me.f_pickedUpLayerType = pickeUpLayerType
-        Me.f_animationInterface = animationInterface
-        Me.f_iconLayer = iconLayer
+        Me.f_animationInterface = animationInterface_
+        Me.f_iconLayer = iconLayer_
         End Sub
     
 

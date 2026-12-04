@@ -30,22 +30,22 @@ Namespace AllBinary
         End Sub
     
 
-        Public Shared Overloads Function createFactory(ByVal image As Image, ByVal dx As Integer, ByVal dy As Integer) As AllBinaryArrayImageRotationAnimationFactory
-        Dim arrayImageRotationAnimationFactory As AllBinaryArrayImageRotationAnimationFactory = New AllBinaryArrayImageRotationAnimationFactory(image, image.getWidth(), image.getHeight(), CInt(AngleFactory.getInstance().f_TOTAL_ANGLE) \ GameConfigurationCentral.getInstance().getGameControlFidelity(), AnimationBehaviorFactory.getInstance())
+        Public Shared Overloads Function createFactory(ByVal image_ As Image, ByVal dx As Integer, ByVal dy As Integer) As AllBinaryArrayImageRotationAnimationFactory
+        Dim arrayImageRotationAnimationFactory As AllBinaryArrayImageRotationAnimationFactory = New AllBinaryArrayImageRotationAnimationFactory(image_, image_.getWidth(), image_.getHeight(), CInt(AngleFactory.getInstance().f_TOTAL_ANGLE) \ GameConfigurationCentral.getInstance().getGameControlFidelity(), AnimationBehaviorFactory.getInstance())
         arrayImageRotationAnimationFactory.initDXY(dx, dy)
         Return arrayImageRotationAnimationFactory
         End Function
     
 
-        Public Shared Overloads Function createFactoryA(ByVal image As Image, ByVal dx As Integer, ByVal dy As Integer, ByVal angleIncrement As Integer) As AllBinaryArrayImageRotationAnimationFactory
-        Dim arrayImageRotationAnimationFactory As AllBinaryArrayImageRotationAnimationFactory = New AllBinaryArrayImageRotationAnimationFactory(image, image.getWidth(), image.getHeight(), angleIncrement, AnimationBehaviorFactory.getInstance())
+        Public Shared Overloads Function createFactoryA(ByVal image_ As Image, ByVal dx As Integer, ByVal dy As Integer, ByVal angleIncrement As Integer) As AllBinaryArrayImageRotationAnimationFactory
+        Dim arrayImageRotationAnimationFactory As AllBinaryArrayImageRotationAnimationFactory = New AllBinaryArrayImageRotationAnimationFactory(image_, image_.getWidth(), image_.getHeight(), angleIncrement, AnimationBehaviorFactory.getInstance())
         arrayImageRotationAnimationFactory.initDXY(dx, dy)
         Return arrayImageRotationAnimationFactory
         End Function
     
 
-        Public Sub New(ByVal image As Image, ByVal width As Integer, ByVal height As Integer, ByVal angleIncrement As Integer, ByVal animationBehaviorFactory As AnimationBehaviorFactory)
-            MyBase.New(image, PrimitiveIntUtil.getArrayInstance(), width, height, 0, 0, animationBehaviorFactory)
+        Public Sub New(ByVal image_ As Image, ByVal width As Integer, ByVal height As Integer, ByVal angleIncrement As Integer, ByVal animationBehaviorFactory_ As AnimationBehaviorFactory)
+            MyBase.New(image_, PrimitiveIntUtil.getArrayInstance(), width, height, 0, 0, animationBehaviorFactory_)
             Me.jfields_AllBinaryArrayImageRotationAnimationFactory()
         
         Me.f_angleIncrement = angleIncrement
@@ -69,11 +69,11 @@ Namespace AllBinary
         Public Overloads Overrides Function getInstance(ByVal instanceId As Integer) As Animation
         Dim scaledImageArray As Image() = New Image((Me.f_imageArray.Length) - 1) {}
         Dim size As Integer = scaledImageArray.Length
-        Dim image As Image = Me.getImage()
+        Dim image_ As Image = Me.getImage()
         If True Then
         Dim index As Integer = 0
         Do While index < size
-            scaledImageArray(index) = Me.f_animationFactoryImageScaleUtil.createImage(image, image.getWidth(), image.getHeight(), Me.f_scaleProperties.f_scaleWidth, Me.f_scaleProperties.f_scaleHeight)
+            scaledImageArray(index) = Me.f_animationFactoryImageScaleUtil.createImage(image_, image_.getWidth(), image_.getHeight(), Me.f_scaleProperties.f_scaleWidth, Me.f_scaleProperties.f_scaleHeight)
         jcontinue1:
             index += 1
         Loop

@@ -65,8 +65,8 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Sub setImageUnifierCell(ByVal imageUnifierCell As ImageUnifierCell)
-        Me.f_imageUnifierCell = imageUnifierCell
+        Public Overridable Overloads Sub setImageUnifierCell(ByVal imageUnifierCell_ As ImageUnifierCell)
+        Me.f_imageUnifierCell = imageUnifierCell_
         End Sub
     End Class
 

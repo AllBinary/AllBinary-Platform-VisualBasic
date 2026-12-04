@@ -9,8 +9,8 @@ Imports Microsoft.VisualBasic
 Namespace AllBinary
 
     Public Interface AllBinaryTiledLayerFactoryInterface
-        Overloads Function getInstance(ByVal raceTrackInfo As RaceTrackInfo, ByVal raceTrackData As RaceTrackData) As AllBinaryTiledLayer
-        Overloads Function getMiniInstance(ByVal raceTrackData As RaceTrackData) As AllBinaryTiledLayer
+        Overloads Function getInstance(ByVal raceTrackInfo_ As RaceTrackInfo, ByVal raceTrackData_ As RaceTrackData) As AllBinaryTiledLayer
+        Overloads Function getMiniInstance(ByVal raceTrackData_ As RaceTrackData) As AllBinaryTiledLayer
     End Interface
 
 End Namespace

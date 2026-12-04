@@ -25,8 +25,8 @@ Namespace AllBinary
         Public f_unitLayer As UnitLayer
     
 
-        Public Sub New(ByVal unitLayer As UnitLayer)
-        Me.f_unitLayer = unitLayer
+        Public Sub New(ByVal unitLayer_ As UnitLayer)
+        Me.f_unitLayer = unitLayer_
         End Sub
     End Class
 

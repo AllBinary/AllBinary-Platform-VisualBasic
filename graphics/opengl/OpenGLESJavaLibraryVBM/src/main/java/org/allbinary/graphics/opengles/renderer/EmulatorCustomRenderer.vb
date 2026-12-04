@@ -36,13 +36,13 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Sub onSurfaceCreated(ByVal gl As GL10, ByVal eglConfig As EGLConfig)
+        Public Overridable Overloads Sub onSurfaceCreated(ByVal gl_ As GL10, ByVal eglConfig_ As EGLConfig)
         Me.f_logUtil.putF(Me.f_commonStrings.f_START, Me, Me.f_renderStrings.f_ON_SURFACE_CREATED)
-        Dim initEmulatorFactory As InitEmulatorFactory = InitEmulatorFactory.getInstance()
-        If Not (initEmulatorFactory.isInitEmulator()) Then
+        Dim initEmulatorFactory_ As InitEmulatorFactory = InitEmulatorFactory.getInstance()
+        If Not (initEmulatorFactory_.isInitEmulator()) Then
             Try
                 Dim WAIT_FOR_EMULATOR As String = "Waiting on Emulator Initialization"
-                Do While Not (initEmulatorFactory.isInitEmulator())
+                Do While Not (initEmulatorFactory_.isInitEmulator())
                     PreLogUtil.put(WAIT_FOR_EMULATOR, Me, Me.f_renderStrings.f_ON_SURFACE_CREATED)
                     Thread.sleep(180)
                 jcontinue1:

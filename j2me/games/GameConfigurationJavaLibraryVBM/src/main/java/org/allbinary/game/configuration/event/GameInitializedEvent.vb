@@ -48,8 +48,8 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Sub setResourceLoadingLevel(ByVal resourceLoadingLevel As ResourceLoadingLevel)
-        Me.f_resourceLoadingLevel = resourceLoadingLevel
+        Public Overridable Overloads Sub setResourceLoadingLevel(ByVal resourceLoadingLevel_ As ResourceLoadingLevel)
+        Me.f_resourceLoadingLevel = resourceLoadingLevel_
         Me.f_level = Me.f_resourceLoadingLevel.getLevel()
         End Sub
     

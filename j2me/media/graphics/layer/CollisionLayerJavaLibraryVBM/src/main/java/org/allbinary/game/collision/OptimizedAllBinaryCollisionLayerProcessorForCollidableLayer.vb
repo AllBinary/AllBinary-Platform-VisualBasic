@@ -30,22 +30,22 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overloads Overrides Sub processAt(ByVal allBinaryLayerManager As AllBinaryLayerManager, ByVal layerInterface As AllBinaryLayer, ByVal startIndex As Integer)
-        Dim collidableInterfaceCompositeInterface As CollidableCompositeLayer = CType(layerInterface, CollidableCompositeLayer)
-        Dim collidableBase As CollidableBaseBehavior = collidableInterfaceCompositeInterface.getCollidableInferface()
-        If collidableBase.isCollidable(collidableInterfaceCompositeInterface) Then
-            Dim layerManager As LayerManager = Me.getLayerManager()
-            Dim size As Integer = layerManager.getSize()
+        Public Overloads Overrides Sub processAt(ByVal allBinaryLayerManager_ As AllBinaryLayerManager, ByVal layerInterface_ As AllBinaryLayer, ByVal startIndex As Integer)
+        Dim collidableInterfaceCompositeInterface_ As CollidableCompositeLayer = CType(layerInterface_, CollidableCompositeLayer)
+        Dim collidableBase As CollidableBaseBehavior = collidableInterfaceCompositeInterface_.getCollidableInferface()
+        If collidableBase.isCollidable(collidableInterfaceCompositeInterface_) Then
+            Dim layerManager_ As LayerManager = Me.getLayerManager()
+            Dim size As Integer = layerManager_.getSize()
             Dim collidableInterfaceCompositeInterface2 As CollidableCompositeLayer = Nothing
             Dim collidableBase2 As CollidableBaseBehavior = Nothing
             If True Then
             Dim index As Integer = startIndex + 1
             Do While index < size
-                collidableInterfaceCompositeInterface2 = CType(layerManager.getLayerAt(index), CollidableCompositeLayer)
+                collidableInterfaceCompositeInterface2 = CType(layerManager_.getLayerAt(index), CollidableCompositeLayer)
                 collidableBase2 = collidableInterfaceCompositeInterface2.getCollidableInferface()
-                If collidableBase2.isCollidable(collidableInterfaceCompositeInterface) AndAlso collidableBase.isCollision(collidableInterfaceCompositeInterface, collidableInterfaceCompositeInterface2) Then
-                    collidableBase.collide(collidableInterfaceCompositeInterface, collidableInterfaceCompositeInterface2)
-                    collidableBase2.collide(collidableInterfaceCompositeInterface2, collidableInterfaceCompositeInterface)
+                If collidableBase2.isCollidable(collidableInterfaceCompositeInterface_) AndAlso collidableBase.isCollision(collidableInterfaceCompositeInterface_, collidableInterfaceCompositeInterface2) Then
+                    collidableBase.collide(collidableInterfaceCompositeInterface_, collidableInterfaceCompositeInterface2)
+                    collidableBase2.collide(collidableInterfaceCompositeInterface2, collidableInterfaceCompositeInterface_)
                 End If
             jcontinue1:
                 index += 1
@@ -56,8 +56,8 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overloads Overrides Function isProcessorLayer(ByVal layerInterface As AllBinaryLayer) As Boolean
-        If layerInterface.implmentsCollidableInterface() Then
+        Public Overloads Overrides Function isProcessorLayer(ByVal layerInterface_ As AllBinaryLayer) As Boolean
+        If layerInterface_.implmentsCollidableInterface() Then
             Return True
         Else
             Return False

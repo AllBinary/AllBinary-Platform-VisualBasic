@@ -28,12 +28,12 @@ Namespace AllBinary
         End Sub
     
 
-        Public Sub New(ByVal androidMediaPlayerWrapper As AndroidMediaPlayerWrapper)
+        Public Sub New(ByVal androidMediaPlayerWrapper_ As AndroidMediaPlayerWrapper)
             Me.jfields_AndroidMediaPlayerWrapperListener()
         Try
             Me.f_logUtil.putF(Me.f_commonStrings.f_START, Me, Me.f_commonStrings.f_CONSTRUCTOR)
-            Me.f_androidMediaPlayerWrapper = androidMediaPlayerWrapper
-            Dim mediaPlayer As MediaPlayer = androidMediaPlayerWrapper.getMediaPlayer()
+            Me.f_androidMediaPlayerWrapper = androidMediaPlayerWrapper_
+            Dim mediaPlayer As MediaPlayer = androidMediaPlayerWrapper_.getMediaPlayer()
             mediaPlayer.setOnCompletionListener(Me.f_mOnCompletionListener)
             mediaPlayer.setOnBufferingUpdateListener(Me.f_mOnBufferingUpdateListener)
             mediaPlayer.setOnPreparedListener(Me.f_mOnPreparedListener)
@@ -105,15 +105,15 @@ Namespace AllBinary
         End Sub
         
 
-        Public Sub New(ByVal androidMediaPlayerWrapperListener As AndroidMediaPlayerWrapperListener)
+        Public Sub New(ByVal androidMediaPlayerWrapperListener_ As AndroidMediaPlayerWrapperListener)
             Me.jfields_AndroidMediaPlayerOnBufferingUpdateListener()
-            Me.f_androidMediaPlayerWrapperListener = androidMediaPlayerWrapperListener
+            Me.f_androidMediaPlayerWrapperListener = androidMediaPlayerWrapperListener_
         End Sub
         
 
         Public Overridable Overloads Sub onBufferingUpdate(ByVal mediaPlayer As MediaPlayer, ByVal i As Integer)
-            Dim logUtil As LogUtil = LogUtil.getInstance()
-            logUtil.putF(JR.toString(New StringMaker().append("Update buffer: ").appendint(i).append("%")), Me, Me.f_ON_BUFFERING_UPDATE)
+            Dim logUtil_ As LogUtil = LogUtil.getInstance()
+            logUtil_.putF(JR.toString(New StringMaker().append("Update buffer: ").appendint(i).append("%")), Me, Me.f_ON_BUFFERING_UPDATE)
             Me.f_androidMediaPlayerWrapperListener.f_androidMediaPlayerWrapper.update(PlayerListener.JStatic.f_DEVICE_UNAVAILABLE)
         End Sub
     End Class
@@ -128,16 +128,16 @@ Namespace AllBinary
         End Sub
         
 
-        Public Sub New(ByVal androidMediaPlayerWrapperListener As AndroidMediaPlayerWrapperListener)
+        Public Sub New(ByVal androidMediaPlayerWrapperListener_ As AndroidMediaPlayerWrapperListener)
             Me.jfields_AndroidMediaPlayerOnPreparedListener()
-            Me.f_androidMediaPlayerWrapperListener = androidMediaPlayerWrapperListener
+            Me.f_androidMediaPlayerWrapperListener = androidMediaPlayerWrapperListener_
         End Sub
         
 
         Public Overridable Overloads Sub onPrepared(ByVal mp As MediaPlayer)
-            Dim logUtil As LogUtil = LogUtil.getInstance()
-            Dim commonStrings As CommonStrings = CommonStrings.getInstance()
-            logUtil.putF(commonStrings.f_START, Me, Me.f_ON_PREPARE)
+            Dim logUtil_ As LogUtil = LogUtil.getInstance()
+            Dim commonStrings_ As CommonStrings = CommonStrings.getInstance()
+            logUtil_.putF(commonStrings_.f_START, Me, Me.f_ON_PREPARE)
             Me.f_androidMediaPlayerWrapperListener.f_androidMediaPlayerWrapper.update(PlayerListener.JStatic.f_DEVICE_AVAILABLE)
         End Sub
     End Class
@@ -152,15 +152,15 @@ Namespace AllBinary
         End Sub
         
 
-        Public Sub New(ByVal androidMediaPlayerWrapperListener As AndroidMediaPlayerWrapperListener)
+        Public Sub New(ByVal androidMediaPlayerWrapperListener_ As AndroidMediaPlayerWrapperListener)
             Me.jfields_AndroidMediaPlayerOnErrorListener()
-            Me.f_androidMediaPlayerWrapperListener = androidMediaPlayerWrapperListener
+            Me.f_androidMediaPlayerWrapperListener = androidMediaPlayerWrapperListener_
         End Sub
         
 
         Public Overridable Overloads Function onError(ByVal mp As MediaPlayer, ByVal what As Integer, ByVal extra As Integer) As Boolean
-            Dim logUtil As LogUtil = LogUtil.getInstance()
-            logUtil.putF(JR.toString(New StringMaker().append(CommonLabels.getInstance().f_START_LABEL).append("What: ").appendint(what).append(" Extra: ").appendint(extra)), Me, Me.f_ON_ERROR)
+            Dim logUtil_ As LogUtil = LogUtil.getInstance()
+            logUtil_.putF(JR.toString(New StringMaker().append(CommonLabels.getInstance().f_START_LABEL).append("What: ").appendint(what).append(" Extra: ").appendint(extra)), Me, Me.f_ON_ERROR)
             Me.f_androidMediaPlayerWrapperListener.f_androidMediaPlayerWrapper.update(PlayerListener.JStatic.f_ERROR)
             Return True
         End Function
@@ -176,16 +176,16 @@ Namespace AllBinary
         End Sub
         
 
-        Public Sub New(ByVal androidMediaPlayerWrapperListener As AndroidMediaPlayerWrapperListener)
+        Public Sub New(ByVal androidMediaPlayerWrapperListener_ As AndroidMediaPlayerWrapperListener)
             Me.jfields_AndroidMediaPlayerOnCompletionListener()
-            Me.f_androidMediaPlayerWrapperListener = androidMediaPlayerWrapperListener
+            Me.f_androidMediaPlayerWrapperListener = androidMediaPlayerWrapperListener_
         End Sub
         
 
         Public Overridable Overloads Sub onCompletion(ByVal mp As MediaPlayer)
-            Dim logUtil As LogUtil = LogUtil.getInstance()
-            Dim commonStrings As CommonStrings = CommonStrings.getInstance()
-            logUtil.putF(commonStrings.f_START, Me, Me.f_ON_COMPLETE)
+            Dim logUtil_ As LogUtil = LogUtil.getInstance()
+            Dim commonStrings_ As CommonStrings = CommonStrings.getInstance()
+            logUtil_.putF(commonStrings_.f_START, Me, Me.f_ON_COMPLETE)
             Me.f_androidMediaPlayerWrapperListener.f_androidMediaPlayerWrapper.update(PlayerListener.JStatic.f_END_OF_MEDIA)
         End Sub
     End Class

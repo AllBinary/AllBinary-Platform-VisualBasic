@@ -51,8 +51,8 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Sub setEmailServerConfigurationInterface(ByVal emailServerConfigurationInterface As EmailServerConfigurationInterface)
-        Me.f_emailServerConfigurationInterface = emailServerConfigurationInterface
+        Public Overridable Overloads Sub setEmailServerConfigurationInterface(ByVal emailServerConfigurationInterface_ As EmailServerConfigurationInterface)
+        Me.f_emailServerConfigurationInterface = emailServerConfigurationInterface_
         End Sub
 
         Private Function jimpl_ContextConfigurationInterface_getEmailServerConfigurationInterface_1() As EmailServerConfigurationInterface Implements ContextConfigurationInterface.getEmailServerConfigurationInterface

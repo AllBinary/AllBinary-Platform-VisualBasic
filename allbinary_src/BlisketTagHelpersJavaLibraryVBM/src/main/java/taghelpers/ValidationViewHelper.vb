@@ -99,9 +99,9 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Function toValidationInfoNode(ByVal document As Document) As Node
+        Public Overridable Overloads Function toValidationInfoNode(ByVal document_ As Document) As Node
         Try
-            Return Me.f_viewInterface.toValidationInfoNode(document)
+            Return Me.f_viewInterface.toValidationInfoNode(document_)
         Catch jex4 As System.Exception
             Dim jt4 As Object = JR.throwable(jex4)
             If TypeOf jt4 Is JException Then

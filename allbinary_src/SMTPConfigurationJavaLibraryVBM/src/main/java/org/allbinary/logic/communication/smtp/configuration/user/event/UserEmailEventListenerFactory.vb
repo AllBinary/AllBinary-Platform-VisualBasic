@@ -27,12 +27,12 @@ Namespace AllBinary
         End Sub
     
 
-        Public Shared Overloads Function getInstance(ByVal abeClientInformation As AbeClientInformationInterface, ByVal userEmailEventConfigurationInterface As UserEmailEventConfigurationInterface, ByVal userInterface As UserInterface) As UserEmailEventListenerInterface
+        Public Shared Overloads Function getInstance(ByVal abeClientInformation As AbeClientInformationInterface, ByVal userEmailEventConfigurationInterface_ As UserEmailEventConfigurationInterface, ByVal userInterface_ As UserInterface) As UserEmailEventListenerInterface
         Dim params As Object() = New Object((1) - 1) {}
         Dim classes As String() = New String((1) - 1) {}
         classes(0) = "UserInterface"
-        params(0) = CObj(userInterface)
-        Return CType(AbeFactory.getInstance().getInstance(abeClientInformation, userEmailEventConfigurationInterface.getEventListenerClassPath(), classes, params), UserEmailEventListenerInterface)
+        params(0) = CObj(userInterface_)
+        Return CType(AbeFactory.getInstance().getInstance(abeClientInformation, userEmailEventConfigurationInterface_.getEventListenerClassPath(), classes, params), UserEmailEventListenerInterface)
         End Function
     End Class
 

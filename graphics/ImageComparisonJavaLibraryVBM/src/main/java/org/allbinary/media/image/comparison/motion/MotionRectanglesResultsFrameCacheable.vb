@@ -26,9 +26,9 @@ Namespace AllBinary
         Public f_frame As Object
     
 
-        Public Sub New(ByVal motionRectangles As MotionRectangles, ByVal frame As Object)
+        Public Sub New(ByVal motionRectangles_ As MotionRectangles, ByVal frame As Object)
         Me.f_frame = frame
-        Me.setMotionRectangles(motionRectangles)
+        Me.setMotionRectangles(motionRectangles_)
         End Sub
     
 
@@ -42,8 +42,8 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Sub setMotionRectangles(ByVal motionRectangles As MotionRectangles)
-        Me.f_motionRectangles = motionRectangles
+        Public Overridable Overloads Sub setMotionRectangles(ByVal motionRectangles_ As MotionRectangles)
+        Me.f_motionRectangles = motionRectangles_
         End Sub
     
 

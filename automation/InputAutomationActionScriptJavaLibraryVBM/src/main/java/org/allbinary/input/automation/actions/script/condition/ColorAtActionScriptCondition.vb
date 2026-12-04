@@ -35,12 +35,12 @@ Namespace AllBinary
         End Sub
     
 
-        Public Sub New(ByVal node As Node)
-            MyBase.New(ColorAtActionScriptCondition.f_NAME, node)
+        Public Sub New(ByVal node_ As Node)
+            MyBase.New(ColorAtActionScriptCondition.f_NAME, node_)
             Me.jfields_ColorAtActionScriptCondition()
         
         Me.f_point = New Point(0, 0)
-        Dim actionNode As Node = DomSearchHelper.getNode(ColorAtActionScriptConditionData.f_NAME, node.getChildNodes())
+        Dim actionNode As Node = DomSearchHelper.getNode(ColorAtActionScriptConditionData.f_NAME, node_.getChildNodes())
         If actionNode IsNot Nothing Then
             Dim nodeList As NodeList = actionNode.getChildNodes()
             If True Then
@@ -54,23 +54,23 @@ Namespace AllBinary
                     Dim locationY As String = DomNodeHelper.getTextNodeValue(childNode)
                     Me.f_point.f_y = JInteger.valueOf(locationY)
                 ElseIf childNode.getNodeName().compareTo(ColorAtActionScriptConditionData.f_MIN_RED) = 0 Then
-                    Dim [string] As String = DomNodeHelper.getTextNodeValue(childNode)
-                    Me.getColorRangeInterface().setMinRed(JInteger.valueOf([string]))
+                    Dim string_ As String = DomNodeHelper.getTextNodeValue(childNode)
+                    Me.getColorRangeInterface().setMinRed(JInteger.valueOf(string_))
                 ElseIf childNode.getNodeName().compareTo(ColorAtActionScriptConditionData.f_MAX_RED) = 0 Then
-                    Dim [string] As String = DomNodeHelper.getTextNodeValue(childNode)
-                    Me.getColorRangeInterface().setMaxRed(JInteger.valueOf([string]))
+                    Dim string_ As String = DomNodeHelper.getTextNodeValue(childNode)
+                    Me.getColorRangeInterface().setMaxRed(JInteger.valueOf(string_))
                 ElseIf childNode.getNodeName().compareTo(ColorAtActionScriptConditionData.f_MIN_GREEN) = 0 Then
-                    Dim [string] As String = DomNodeHelper.getTextNodeValue(childNode)
-                    Me.getColorRangeInterface().setMinGreen(JInteger.valueOf([string]))
+                    Dim string_ As String = DomNodeHelper.getTextNodeValue(childNode)
+                    Me.getColorRangeInterface().setMinGreen(JInteger.valueOf(string_))
                 ElseIf childNode.getNodeName().compareTo(ColorAtActionScriptConditionData.f_MAX_GREEN) = 0 Then
-                    Dim [string] As String = DomNodeHelper.getTextNodeValue(childNode)
-                    Me.getColorRangeInterface().setMaxGreen(JInteger.valueOf([string]))
+                    Dim string_ As String = DomNodeHelper.getTextNodeValue(childNode)
+                    Me.getColorRangeInterface().setMaxGreen(JInteger.valueOf(string_))
                 ElseIf childNode.getNodeName().compareTo(ColorAtActionScriptConditionData.f_MIN_BLUE) = 0 Then
-                    Dim [string] As String = DomNodeHelper.getTextNodeValue(childNode)
-                    Me.getColorRangeInterface().setMinBlue(JInteger.valueOf([string]))
+                    Dim string_ As String = DomNodeHelper.getTextNodeValue(childNode)
+                    Me.getColorRangeInterface().setMinBlue(JInteger.valueOf(string_))
                 ElseIf childNode.getNodeName().compareTo(ColorAtActionScriptConditionData.f_MAX_BLUE) = 0 Then
-                    Dim [string] As String = DomNodeHelper.getTextNodeValue(childNode)
-                    Me.getColorRangeInterface().setMaxBlue(JInteger.valueOf([string]))
+                    Dim string_ As String = DomNodeHelper.getTextNodeValue(childNode)
+                    Me.getColorRangeInterface().setMaxBlue(JInteger.valueOf(string_))
                 End If
             jcontinue1:
                 index += 1
@@ -103,8 +103,8 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Sub setPoint(ByVal point As Point)
-        Me.f_point = point
+        Public Overridable Overloads Sub setPoint(ByVal point_ As Point)
+        Me.f_point = point_
         End Sub
     
 
@@ -128,21 +128,21 @@ Namespace AllBinary
         End Function
     
 
-        Public Overloads Overrides Function toXmlNode(ByVal document As Document) As Node
-        Dim node As Node = MyBase.toXmlNode(document)
-        node.appendChild(ModDomHelper.createNodeWithValueNodes(document, ColorAtActionScriptConditionData.f_NAME, Me.toHashMap()))
-        Return node
+        Public Overloads Overrides Function toXmlNode(ByVal document_ As Document) As Node
+        Dim node_ As Node = MyBase.toXmlNode(document_)
+        node_.appendChild(ModDomHelper.createNodeWithValueNodes(document_, ColorAtActionScriptConditionData.f_NAME, Me.toHashMap()))
+        Return node_
         End Function
     
 
         Public Overloads Overrides Function shouldProcess(ByVal frame As Long) As Boolean
         Dim capturedBufferedImageCacheable As BufferedImageFrameCacheable = CType((CType(CapturedBufferedImagesCacheSingleton.getInstance(), AutomaticCacheInterface)).[get](JLong.valueOf(frame)), BufferedImageFrameCacheable)
         Dim bufferedImage As BufferedImage = capturedBufferedImageCacheable.getBufferedImage()
-        Dim automaticCacheInterface As AutomaticCacheInterface = ColorCacheFactory.getInstance()
+        Dim automaticCacheInterface_ As AutomaticCacheInterface = ColorCacheFactory.getInstance()
         Dim colorInteger As Object = JInteger.valueOf(bufferedImage.getRGB(Me.getPoint().f_x, Me.getPoint().f_y))
-        Dim colorCacheable As ColorCacheable = CType(automaticCacheInterface.[get](colorInteger), ColorCacheable)
-        Dim color As Color = colorCacheable.getColor()
-        If Me.f_colorRangeInterface.isInRange(color) Then
+        Dim colorCacheable_ As ColorCacheable = CType(automaticCacheInterface_.[get](colorInteger), ColorCacheable)
+        Dim color_ As Color = colorCacheable_.getColor()
+        If Me.f_colorRangeInterface.isInRange(color_) Then
             Return MyBase.shouldProcess(frame)
         End If
         Return False
@@ -160,8 +160,8 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Sub setColorRangeInterface(ByVal colorRangeInterface As ColorRangeInterface)
-        Me.f_colorRangeInterface = colorRangeInterface
+        Public Overridable Overloads Sub setColorRangeInterface(ByVal colorRangeInterface_ As ColorRangeInterface)
+        Me.f_colorRangeInterface = colorRangeInterface_
         End Sub
 
         Private Function jimpl_ColorAtActionScriptConditionInterface_getPoint_1() As Point Implements ColorAtActionScriptConditionInterface.getPoint

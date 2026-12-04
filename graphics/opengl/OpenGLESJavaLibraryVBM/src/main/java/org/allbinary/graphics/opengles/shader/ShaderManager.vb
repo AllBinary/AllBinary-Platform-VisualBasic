@@ -51,12 +51,12 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Function load(ByVal gl As GL10, ByVal resource As String, ByVal shaderAsStringArray As String(), ByVal shaderType As Integer) As Integer
+        Public Overridable Overloads Function load(ByVal gl_ As GL10, ByVal resource As String, ByVal shaderAsStringArray As String(), ByVal shaderType As Integer) As Integer
         Return -1
         End Function
     
 
-        Public Overridable Overloads Function loadShader(ByVal gl As GL10, ByVal resource As String, ByVal stringList As BasicArrayList, ByVal shaderType As Integer) As Integer
+        Public Overridable Overloads Function loadShader(ByVal gl_ As GL10, ByVal resource As String, ByVal stringList As BasicArrayList, ByVal shaderType As Integer) As Integer
         Return -1
         End Function
     End Class

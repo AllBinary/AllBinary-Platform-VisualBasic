@@ -31,7 +31,7 @@ Namespace AllBinary
         End Sub
     
 
-        Public Sub New(ByVal node As Node)
+        Public Sub New(ByVal node_ As Node)
         End Sub
     
 
@@ -54,25 +54,25 @@ Namespace AllBinary
         End Function
     
 
-        Public Overloads Overrides Function toValidationInfoNode(ByVal document As Document) As Node
+        Public Overloads Overrides Function toValidationInfoNode(ByVal document_ As Document) As Node
         Return Nothing
         End Function
     
 
-        Public Overridable Overloads Function toXmlNode(ByVal document As Document) As Node
-        Dim node As Node = document.createElement(ThemesData.getInstance().f_NAME)
+        Public Overridable Overloads Function toXmlNode(ByVal document_ As Document) As Node
+        Dim node_ As Node = document_.createElement(ThemesData.getInstance().f_NAME)
         Dim size As Integer = Me.f_themeVector.size()
         If True Then
         Dim i As Integer = 0
         Do While i < size
             Dim themeDomNodeInterface As DomNodeInterface = CType(Me.f_themeVector.[get](i), DomNodeInterface)
-            node.appendChild(themeDomNodeInterface.toXmlNode(document))
+            node_.appendChild(themeDomNodeInterface.toXmlNode(document_))
         jcontinue1:
             i += 1
         Loop
         End If
         jbreak1:
-        Return node
+        Return node_
         End Function
 
         Private Function jimpl_DomNodeInterface_toXmlNode_1(ByVal jp0 As Document) As Node Implements DomNodeInterface.toXmlNode

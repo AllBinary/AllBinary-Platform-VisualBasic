@@ -37,9 +37,9 @@ Namespace AllBinary
         End Sub
     
 
-        Public Sub New(ByVal document As Document)
+        Public Sub New(ByVal document_ As Document)
             Me.jfields_CssStyleValidation()
-        Me.f_cssStyleElementVector = StylesValidationFactory.getInstance().getInstance(document)
+        Me.f_cssStyleElementVector = StylesValidationFactory.getInstance().getInstance(document_)
         End Sub
     
 
@@ -111,27 +111,27 @@ Namespace AllBinary
         End Function
     
 
-        Public Overloads Overrides Function toValidationInfoNode(ByVal document As Document) As Node
+        Public Overloads Overrides Function toValidationInfoNode(ByVal document_ As Document) As Node
         Return Nothing
         End Function
     
 
-        Public Overridable Overloads Function toXmlNode(ByVal document As Document) As Node
-        Dim node As Node = document.createElement(StylesData.getInstance().f_NAME)
-        Dim styleNode As Node = document.createElement(StyleData.getInstance().f_NAME)
-        node.appendChild(styleNode)
+        Public Overridable Overloads Function toXmlNode(ByVal document_ As Document) As Node
+        Dim node_ As Node = document_.createElement(StylesData.getInstance().f_NAME)
+        Dim styleNode As Node = document_.createElement(StyleData.getInstance().f_NAME)
+        node_.appendChild(styleNode)
         Dim size As Integer = Me.f_cssStyleElementVector.size()
         If True Then
         Dim i As Integer = 0
         Do While i < size
             Dim styleDomNodeInterface As DomNodeInterface = CType(Me.f_cssStyleElementVector.[get](i), DomNodeInterface)
-            styleNode.appendChild(styleDomNodeInterface.toXmlNode(document))
+            styleNode.appendChild(styleDomNodeInterface.toXmlNode(document_))
         jcontinue2:
             i += 1
         Loop
         End If
         jbreak2:
-        Return node
+        Return node_
         End Function
 
         Private Function jimpl_DomNodeInterface_toXmlNode_1(ByVal jp0 As Document) As Node Implements DomNodeInterface.toXmlNode

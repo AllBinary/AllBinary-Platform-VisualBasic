@@ -57,9 +57,9 @@ Namespace AllBinary
 
         Public Overridable Overloads Sub setWebappPath(ByVal path As String)
         Try
-            Dim urlGlobals As AppUrlGlobals = New AppUrlGlobals()
-            urlGlobals.setWebappPath(path)
-            URLGLOBALS.init(urlGlobals)
+            Dim urlGlobals_ As AppUrlGlobals = New AppUrlGlobals()
+            urlGlobals_.setWebappPath(path)
+            URLGLOBALS.init(urlGlobals_)
         Catch jex1 As System.Exception
             Dim jt1 As Object = JR.throwable(jex1)
             If TypeOf jt1 Is JException Then

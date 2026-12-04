@@ -34,11 +34,11 @@ Namespace AllBinary
         End Sub
     
 
-        Public Sub New(ByVal vectorInfo As VectorInfo, ByVal basicColor As BasicColor, ByVal vectorAnimationFactoryInterface As VectorAnimationFactoryInterface)
+        Public Sub New(ByVal vectorInfo_ As VectorInfo, ByVal basicColor_ As BasicColor, ByVal vectorAnimationFactoryInterface_ As VectorAnimationFactoryInterface)
             Me.jfields_IndependentVectorExplosionRotationAnimationFactory()
-        Me.f_vectorInfo = vectorInfo
-        Me.f_basicColor = basicColor
-        Me.f_vectorAnimationFactoryInterface = vectorAnimationFactoryInterface
+        Me.f_vectorInfo = vectorInfo_
+        Me.f_basicColor = basicColor_
+        Me.f_vectorAnimationFactoryInterface = vectorAnimationFactoryInterface_
         Me.init()
         End Sub
     
@@ -48,10 +48,10 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Function getInstanceAnimation(ByVal animationInterface As Animation) As Animation
+        Public Overridable Overloads Function getInstanceAnimation(ByVal animationInterface_ As Animation) As Animation
         Dim frame As Integer = 0
-        If animationInterface IsNot Nothing Then
-            Dim rotationAnimationInterface As IndexedAnimation = CType(animationInterface, IndexedAnimation)
+        If animationInterface_ IsNot Nothing Then
+            Dim rotationAnimationInterface As IndexedAnimation = CType(animationInterface_, IndexedAnimation)
             frame = rotationAnimationInterface.getFrame()
         End If
         Dim points As Integer()()() = Me.f_vectorExplosionGenerator.getInstance(Me.f_framePoints(frame), 6, Me.f_vectorExplosionGenerator.f_ROTATION)

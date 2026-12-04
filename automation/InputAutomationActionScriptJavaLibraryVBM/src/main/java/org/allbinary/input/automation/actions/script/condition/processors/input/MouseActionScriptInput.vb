@@ -34,13 +34,13 @@ Namespace AllBinary
         End Sub
     
 
-        Public Sub New(ByVal node As Node)
-            MyBase.New(MouseActionScriptInput.f_NAME, node)
+        Public Sub New(ByVal node_ As Node)
+            MyBase.New(MouseActionScriptInput.f_NAME, node_)
             Me.jfields_MouseActionScriptInput()
         
         Me.f_logUtil.putF(Me.f_commonStrings.f_START, Me, Me.f_commonStrings.f_CONSTRUCTOR)
         Me.f_point = New Point()
-        Dim actionNode As Node = DomSearchHelper.getNode(MouseActionScriptInputData.f_NAME, node.getChildNodes())
+        Dim actionNode As Node = DomSearchHelper.getNode(MouseActionScriptInputData.f_NAME, node_.getChildNodes())
         If actionNode IsNot Nothing Then
             Dim nodeList As NodeList = actionNode.getChildNodes()
             If True Then
@@ -85,8 +85,8 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Sub setPoint(ByVal point As Point)
-        Me.f_point = point
+        Public Overridable Overloads Sub setPoint(ByVal point_ As Point)
+        Me.f_point = point_
         End Sub
     
 
@@ -118,15 +118,15 @@ Namespace AllBinary
         End Function
     
 
-        Public Overloads Overrides Function toXmlNode(ByVal document As Document) As Node
-        Dim node As Node = MyBase.toXmlNode(document)
-        Dim mouseNode As Node = ModDomHelper.createNodeWithValueNodes(document, MouseActionScriptInputData.f_NAME, Me.toHashMap())
-        node.appendChild(mouseNode)
+        Public Overloads Overrides Function toXmlNode(ByVal document_ As Document) As Node
+        Dim node_ As Node = MyBase.toXmlNode(document_)
+        Dim mouseNode As Node = ModDomHelper.createNodeWithValueNodes(document_, MouseActionScriptInputData.f_NAME, Me.toHashMap())
+        node_.appendChild(mouseNode)
         Dim hashMap As HashMap = StdUtil.getInstance().createHashMap()
         hashMap.put(MouseActionScriptInputData.f_MOVE_X, JInteger.toString(Me.getPoint().f_x))
         hashMap.put(MouseActionScriptInputData.f_MOVE_Y, JInteger.toString(Me.getPoint().f_y))
-        mouseNode.appendChild(ModDomHelper.createNodeWithValueNodes(document, MouseActionScriptInputData.f_MOVE, hashMap))
-        Return node
+        mouseNode.appendChild(ModDomHelper.createNodeWithValueNodes(document_, MouseActionScriptInputData.f_MOVE, hashMap))
+        Return node_
         End Function
     
 
@@ -138,23 +138,23 @@ Namespace AllBinary
         Public Overridable Overloads Sub log()
         Dim buttonStringBuffer As StringMaker = New StringMaker()
         buttonStringBuffer.append("1: ")
-        Dim booleanFactory As BooleanFactory = BooleanFactory.getInstance()
+        Dim booleanFactory_ As BooleanFactory = BooleanFactory.getInstance()
         If (Me.getButtonClicks() And InputEvent.f_BUTTON1_MASK) <> 0 Then
-            buttonStringBuffer.append(booleanFactory.f_TRUE_STRING)
+            buttonStringBuffer.append(booleanFactory_.f_TRUE_STRING)
         Else
-            buttonStringBuffer.append(booleanFactory.f_FALSE_STRING)
+            buttonStringBuffer.append(booleanFactory_.f_FALSE_STRING)
         End If
         buttonStringBuffer.append(" 2: ")
         If (Me.getButtonClicks() And InputEvent.f_BUTTON2_MASK) <> 0 Then
-            buttonStringBuffer.append(booleanFactory.f_TRUE_STRING)
+            buttonStringBuffer.append(booleanFactory_.f_TRUE_STRING)
         Else
-            buttonStringBuffer.append(booleanFactory.f_FALSE_STRING)
+            buttonStringBuffer.append(booleanFactory_.f_FALSE_STRING)
         End If
         buttonStringBuffer.append(" 3: ")
         If (Me.getButtonClicks() And InputEvent.f_BUTTON3_MASK) <> 0 Then
-            buttonStringBuffer.append(booleanFactory.f_TRUE_STRING)
+            buttonStringBuffer.append(booleanFactory_.f_TRUE_STRING)
         Else
-            buttonStringBuffer.append(booleanFactory.f_FALSE_STRING)
+            buttonStringBuffer.append(booleanFactory_.f_FALSE_STRING)
         End If
         Me.f_logUtil.putF("Input Type: " & JR.str(Me.getInputRobotInterface().getName()) & " Point: " & JR.str(Me.getPoint()) & " Buttons Clicked: " & JR.str(JR.toString(buttonStringBuffer)), Me, "log")
         End Sub

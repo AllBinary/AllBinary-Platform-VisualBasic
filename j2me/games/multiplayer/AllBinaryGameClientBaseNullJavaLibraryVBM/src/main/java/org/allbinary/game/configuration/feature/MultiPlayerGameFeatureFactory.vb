@@ -26,9 +26,9 @@ Namespace AllBinary
     
 
         Public Overridable Overloads Sub addCommands(ByVal anyType As Object)
-        Dim gameCommandsFactory As GameCommandsFactory = GameCommandsFactory.getInstance()
-        Dim canvas As Canvas = CType(anyType, Canvas)
-        canvas.addCommand(gameCommandsFactory.f_QUIT_COMMAND)
+        Dim gameCommandsFactory_ As GameCommandsFactory = GameCommandsFactory.getInstance()
+        Dim canvas_ As Canvas = CType(anyType, Canvas)
+        canvas_.addCommand(gameCommandsFactory_.f_QUIT_COMMAND)
         End Sub
     End Class
 

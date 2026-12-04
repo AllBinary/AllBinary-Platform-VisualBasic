@@ -53,30 +53,30 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Sub setClassLoader(ByVal classLoader As ClassLoader)
+        Public Overridable Overloads Sub setClassLoader(ByVal classLoader_ As ClassLoader)
         End Sub
     
 
         Public Overridable Overloads Function getResourceAsStream(ByVal resource As String) As InputStream
-        Dim inputStream As InputStream = Me.getResourceAsStreamAtStart(resource, 2)
-        If inputStream Is Nothing Then
-            inputStream = Me.getResourceAsStreamAtStart(resource, 1)
-            If inputStream Is Nothing Then
+        Dim inputStream_ As InputStream = Me.getResourceAsStreamAtStart(resource, 2)
+        If inputStream_ Is Nothing Then
+            inputStream_ = Me.getResourceAsStreamAtStart(resource, 1)
+            If inputStream_ Is Nothing Then
                 Throw JR.toThrow(New JException(JR.toString(New StringMaker().append("Unable to obtain: ").append(resource))))
             End If
         End If
-        Return inputStream
+        Return inputStream_
         End Function
     
 
         Public Overloads Function getResourceAsStreamAtStart(ByVal resource As String, ByVal startIndex As Integer) As InputStream
-        Dim inputStream As InputStream = New FileInputStream(JR.toString(New StringMaker().append(Me.f_path).append(resource).append(Me.f_ext)))
-        If inputStream IsNot Nothing Then
-            Dim byteArray As SByte() = New SByte((inputStream.available()) - 1) {}
-            StreamUtil.getInstance().getByteArray(inputStream, New ByteArrayOutputStream(), byteArray)
+        Dim inputStream_ As InputStream = New FileInputStream(JR.toString(New StringMaker().append(Me.f_path).append(resource).append(Me.f_ext)))
+        If inputStream_ IsNot Nothing Then
+            Dim byteArray As SByte() = New SByte((inputStream_.available()) - 1) {}
+            StreamUtil.getInstance().getByteArray(inputStream_, New ByteArrayOutputStream(), byteArray)
             Return New ByteArrayInputStream(byteArray)
         End If
-        Return inputStream
+        Return inputStream_
         End Function
     
 

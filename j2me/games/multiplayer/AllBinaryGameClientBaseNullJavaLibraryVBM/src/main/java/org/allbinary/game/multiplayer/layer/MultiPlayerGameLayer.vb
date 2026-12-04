@@ -25,8 +25,8 @@ Namespace AllBinary
         Implements MultiPlayerGameLayerInterface
     
 
-        Public Sub New(ByVal remoteInfo As RemoteInfo, ByVal groupInterface As Group(), ByVal name As String, ByVal layerInfo As Rectangle, ByVal viewPosition As ViewPositionBase)
-            MyBase.New(groupInterface, name, layerInfo, viewPosition)
+        Public Sub New(ByVal remoteInfo_ As RemoteInfo, ByVal groupInterface_ As Group(), ByVal name As String, ByVal layerInfo As Rectangle, ByVal viewPosition As ViewPositionBase)
+            MyBase.New(groupInterface_, name, layerInfo, viewPosition)
         
         End Sub
     

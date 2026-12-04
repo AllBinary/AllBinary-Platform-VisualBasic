@@ -34,8 +34,8 @@ Namespace AllBinary
             MyBase.New(before, type, name, after)
             Me.jfields_HtmlValueInput()
         
-        Dim stringUtil As StringUtil = StringUtil.getInstance()
-        Me.f_value_u0 = stringUtil.f_EMPTY_STRING
+        Dim stringUtil_ As StringUtil = StringUtil.getInstance()
+        Me.f_value_u0 = stringUtil_.f_EMPTY_STRING
         Me.addAttribute(Me.f_VALUE_u5, value)
         End Sub
     End Class

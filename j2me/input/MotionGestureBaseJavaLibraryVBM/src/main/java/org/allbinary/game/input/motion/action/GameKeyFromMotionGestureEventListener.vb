@@ -40,25 +40,25 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overloads Overrides Sub onCompleteMotionGestureInputEvent(ByVal completeMotionGestureInputEvent As CompleteMotionGestureInputEvent)
+        Public Overloads Overrides Sub onCompleteMotionGestureInputEvent(ByVal completeMotionGestureInputEvent_ As CompleteMotionGestureInputEvent)
         Try
-            Dim gameKeyCompleteMotionGestureInputEvent As GameKeyCompleteMotionGestureInputEvent = CType(completeMotionGestureInputEvent, GameKeyCompleteMotionGestureInputEvent)
-            Dim gameKeyEvent As GameKeyEvent = gameKeyCompleteMotionGestureInputEvent.getGameKeyEvent()
-            If Not JR.same(gameKeyEvent, Me.f_previousGameKeyEvent) Then
+            Dim gameKeyCompleteMotionGestureInputEvent_ As GameKeyCompleteMotionGestureInputEvent = CType(completeMotionGestureInputEvent_, GameKeyCompleteMotionGestureInputEvent)
+            Dim gameKeyEvent_ As GameKeyEvent = gameKeyCompleteMotionGestureInputEvent_.getGameKeyEvent()
+            If Not JR.same(gameKeyEvent_, Me.f_previousGameKeyEvent) Then
                 If Not JR.same(Me.f_previousGameKeyEvent, GameKeyEvent.f_NONE) Then
                     UpGameKeyEventHandler.getInstance().fireEvent(Me.f_previousGameKeyEvent)
                 End If
-                Me.f_previousGameKeyEvent = gameKeyEvent
-                If (gameKeyEvent IsNot Nothing) AndAlso (Not JR.same(gameKeyEvent, GameKeyEvent.f_NONE)) Then
-                    DownGameKeyEventHandler.getInstance().fireEvent(gameKeyEvent)
+                Me.f_previousGameKeyEvent = gameKeyEvent_
+                If (gameKeyEvent_ IsNot Nothing) AndAlso (Not JR.same(gameKeyEvent_, GameKeyEvent.f_NONE)) Then
+                    DownGameKeyEventHandler.getInstance().fireEvent(gameKeyEvent_)
                 End If
             End If
         Catch jex1 As System.Exception
             Dim jt1 As Object = JR.throwable(jex1)
             If TypeOf jt1 Is JException Then
                 Dim e As JException = jt1
-            Dim commonStrings As CommonStrings = CommonStrings.getInstance()
-            Me.f_logUtil.put(commonStrings.f_EXCEPTION, Me, "onCompleteMotionGestureInputEvent", e)
+            Dim commonStrings_ As CommonStrings = CommonStrings.getInstance()
+            Me.f_logUtil.put(commonStrings_.f_EXCEPTION, Me, "onCompleteMotionGestureInputEvent", e)
             Else
                 Throw
             End If

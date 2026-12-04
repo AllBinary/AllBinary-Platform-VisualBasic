@@ -15,28 +15,28 @@ Namespace AllBinary
         End Sub
     
 
-        Public Shared Overloads Function addImage(ByVal util As OpenGLUtil, ByVal image As Image) As Image
-        Return util.addImage(image)
+        Public Shared Overloads Function addImage(ByVal util As OpenGLUtil, ByVal image_ As Image) As Image
+        Return util.addImage(image_)
         End Function
     
 
-        Public Shared Overloads Function isCustomScaling(ByVal util As OpenGLESImageExclusionUtil, ByVal image As Image) As Boolean
-        Return util.isCustomScaling(image)
+        Public Shared Overloads Function isCustomScaling(ByVal util As OpenGLESImageExclusionUtil, ByVal image_ As Image) As Boolean
+        Return util.isCustomScaling(image_)
         End Function
     
 
-        Public Shared Overloads Function getOpenGLESImage(ByVal image As Image) As OpenGLESImage
-        Return CType(image, OpenGLESImage)
+        Public Shared Overloads Function getOpenGLESImage(ByVal image_ As Image) As OpenGLESImage
+        Return CType(image_, OpenGLESImage)
         End Function
     
 
-        Public Shared Overloads Function getBitmapImage(ByVal image As OpenGLESImage) As Image
-        Return image.f_openGLBitmap.getImage()
+        Public Shared Overloads Function getBitmapImage(ByVal image_ As OpenGLESImage) As Image
+        Return image_.f_openGLBitmap.getImage()
         End Function
     
 
-        Public Shared Overloads Function asImage(ByVal image As OpenGLESImage) As Image
-        Return image
+        Public Shared Overloads Function asImage(ByVal image_ As OpenGLESImage) As Image
+        Return image_
         End Function
     End Class
 

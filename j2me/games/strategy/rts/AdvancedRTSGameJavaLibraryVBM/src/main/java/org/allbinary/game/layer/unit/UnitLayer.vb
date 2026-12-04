@@ -82,8 +82,8 @@ Namespace AllBinary
         End Sub
     
 
-        Public Sub New(ByVal remoteInfo As RemoteInfo, ByVal parentLayer As PathFindingLayerInterface, ByVal advancedRTSProperties As AdvancedRTSProperties, ByVal groupInterface As Group(), ByVal rootName As String, ByVal name As String, ByVal vehicleProperties As VehicleProperties, ByVal healthInterface As Health, ByVal maxResourceLoad As Object, ByVal moveSoundInterface As Sound, ByVal waypointLayerInterfaceFactoryInterface As LayerInterfaceFactoryInterface, ByVal animationInterfaceFactoryInterface As AnimationInterfaceFactoryInterface, ByVal emptyAnimationInterfaceFactoryInterface As AnimationInterfaceFactoryInterface, ByVal baseAnimationInterfaceFactoryInterface As AnimationInterfaceFactoryInterface, ByVal buildAnimationInterfaceFactoryInterface As AnimationInterfaceFactoryInterface, ByVal verticleBuildAnimationInterfaceFactoryInterface As AnimationInterfaceFactoryInterface, ByVal decalAnimationInterfaceFactoryInterface As AnimationInterfaceFactoryInterface, ByVal resourceAnimationInterfaceFactoryInterface As AnimationInterfaceFactoryInterface, ByVal proceduralAnimationInterfaceFactoryInterface As ProceduralAnimationInterfaceFactoryInterface, ByVal rectangle As Rectangle, ByVal direction As Direction, ByVal x As Integer, ByVal y As Integer, ByVal z As Integer, ByVal viewPosition As ViewPositionBase)
-            MyBase.New(remoteInfo, parentLayer, advancedRTSProperties, groupInterface, rootName, name, healthInterface, New WaypointRTSFormInput(groupInterface, True), animationInterfaceFactoryInterface, emptyAnimationInterfaceFactoryInterface, baseAnimationInterfaceFactoryInterface, buildAnimationInterfaceFactoryInterface, verticleBuildAnimationInterfaceFactoryInterface, proceduralAnimationInterfaceFactoryInterface, rectangle, x, y, viewPosition)
+        Public Sub New(ByVal remoteInfo_ As RemoteInfo, ByVal parentLayer As PathFindingLayerInterface, ByVal advancedRTSProperties_ As AdvancedRTSProperties, ByVal groupInterface_ As Group(), ByVal rootName As String, ByVal name As String, ByVal vehicleProperties_ As VehicleProperties, ByVal healthInterface_ As Health, ByVal maxResourceLoad As Object, ByVal moveSoundInterface As Sound, ByVal waypointLayerInterfaceFactoryInterface As LayerInterfaceFactoryInterface, ByVal animationInterfaceFactoryInterface_ As AnimationInterfaceFactoryInterface, ByVal emptyAnimationInterfaceFactoryInterface As AnimationInterfaceFactoryInterface, ByVal baseAnimationInterfaceFactoryInterface As AnimationInterfaceFactoryInterface, ByVal buildAnimationInterfaceFactoryInterface As AnimationInterfaceFactoryInterface, ByVal verticleBuildAnimationInterfaceFactoryInterface As AnimationInterfaceFactoryInterface, ByVal decalAnimationInterfaceFactoryInterface As AnimationInterfaceFactoryInterface, ByVal resourceAnimationInterfaceFactoryInterface As AnimationInterfaceFactoryInterface, ByVal proceduralAnimationInterfaceFactoryInterface_ As ProceduralAnimationInterfaceFactoryInterface, ByVal rectangle_ As Rectangle, ByVal direction_ As Direction, ByVal x As Integer, ByVal y As Integer, ByVal z As Integer, ByVal viewPosition As ViewPositionBase)
+            MyBase.New(remoteInfo_, parentLayer, advancedRTSProperties_, groupInterface_, rootName, name, healthInterface_, New WaypointRTSFormInput(groupInterface_, True), animationInterfaceFactoryInterface_, emptyAnimationInterfaceFactoryInterface, baseAnimationInterfaceFactoryInterface, buildAnimationInterfaceFactoryInterface, verticleBuildAnimationInterfaceFactoryInterface, proceduralAnimationInterfaceFactoryInterface_, rectangle_, x, y, viewPosition)
             Me.jfields_UnitLayer()
         
         Me.setCollidableInferface(New CollidableUnitBehavior(True))
@@ -104,39 +104,39 @@ Namespace AllBinary
         End If
         Me.f_decalAnimation = CType(decalAnimationInterfaceFactoryInterface.getInstance(0), RotationAnimation)
         Me.f_initResourceAnimation = CType(resourceAnimationInterfaceFactoryInterface.getInstance(0), RotationAnimation)
-        Me.f_initResourceAnimation.setFrameByDirection(direction)
-        Me.f_decalAnimation.setFrameByDirection(direction)
+        Me.f_initResourceAnimation.setFrameByDirection(direction_)
+        Me.f_decalAnimation.setFrameByDirection(direction_)
         Me.f_rotationAnimationInterfaceP = CType(Me.f_indexedButShouldBeRotationAnimationInterface, RotationAnimation)
-        Me.f_rotationAnimationInterfaceP.setFrameByDirection(direction)
+        Me.f_rotationAnimationInterfaceP.setFrameByDirection(direction_)
         Me.setMaxLevel(12)
-        Me.f_vehicleProperties = vehicleProperties
+        Me.f_vehicleProperties = vehicleProperties_
         Me.f_trackingEvent = New TrackingEvent(Me)
         Me.f_initPathAnimation = New PathAnimation(Me, LinePathRelativeAnimation.getInstance())
         End Sub
     
 
-        Public Overloads Overrides Sub setAllBinaryGameLayerManager(ByVal allBinaryGameLayerManager As AllBinaryGameLayerManager)
-        MyBase.setAllBinaryGameLayerManager(allBinaryGameLayerManager)
-        Me.f_initPathAnimation.setAllBinaryGameLayerManager(allBinaryGameLayerManager)
+        Public Overloads Overrides Sub setAllBinaryGameLayerManager(ByVal allBinaryGameLayerManager_ As AllBinaryGameLayerManager)
+        MyBase.setAllBinaryGameLayerManager(allBinaryGameLayerManager_)
+        Me.f_initPathAnimation.setAllBinaryGameLayerManager(allBinaryGameLayerManager_)
         End Sub
     
 
-        Public Overloads Overrides Sub updateWaypointBehavior(ByVal geographicMapInterface As BasicGeographicMap)
-        Dim hashtable As ABHashtable = StdUtil.getInstance().createHashtable()
-        hashtable.put(Me.f_groupCommonFactory.f_ID, Me.getGroupInterface())
-        hashtable.put(Layer.f_ID, Me)
-        hashtable.put(AllBinaryGameLayerManager.f_ID, Me.f_allBinaryGameLayerManagerP)
-        Me.setWaypointBehavior(New UnitWaypointBehavior2(Me, CType(Me.f_waypointLayerInterfaceFactoryInterface.getNextInstance(hashtable, Me.f_x, Me.f_y, Me.f_z), AdvancedRTSGameLayer)))
-        Dim features As Features = Features.getInstance()
+        Public Overloads Overrides Sub updateWaypointBehavior(ByVal geographicMapInterface_ As BasicGeographicMap)
+        Dim hashtable_ As ABHashtable = StdUtil.getInstance().createHashtable()
+        hashtable_.put(Me.f_groupCommonFactory.f_ID, Me.getGroupInterface())
+        hashtable_.put(Layer.f_ID, Me)
+        hashtable_.put(AllBinaryGameLayerManager.f_ID, Me.f_allBinaryGameLayerManagerP)
+        Me.setWaypointBehavior(New UnitWaypointBehavior2(Me, CType(Me.f_waypointLayerInterfaceFactoryInterface.getNextInstance(hashtable_, Me.f_x, Me.f_y, Me.f_z), AdvancedRTSGameLayer)))
+        Dim features_ As Features = Features.getInstance()
         Dim waypoint As WaypointBase = If(J2MEUtil.isHTML(), New MultipassNoCacheWaypoint(Me, AttackSound.getInstance()), New NoCacheWaypoint(Me, AttackSound.getInstance()))
         Me.getWaypointBehavior().setWaypoint(waypoint)
-        MyBase.updateWaypointBehavior(geographicMapInterface)
+        MyBase.updateWaypointBehavior(geographicMapInterface_)
         Me.initRangeHack()
         End Sub
     
 
-        Public Overloads Overrides Sub construct(ByVal rtsPlayerLayerInterface As RTSPlayerLayerInterface)
-        MyBase.construct(rtsPlayerLayerInterface)
+        Public Overloads Overrides Sub construct(ByVal rtsPlayerLayerInterface_ As RTSPlayerLayerInterface)
+        MyBase.construct(rtsPlayerLayerInterface_)
         TrackingEventHandler.getInstance().addListenerInterface(Me)
         WaypointEventHandlerFactory.getInstance(Me.getGroupInterface()(0)).addListenerInterface(Me.getUnitWaypointBehavior())
         BuildingEventHandler.getInstance().addListenerInterface(Me)
@@ -152,11 +152,11 @@ Namespace AllBinary
             Me.f_sensorGeographicMapCellPositionList.clear()
             Me.f_sensorGeographicMapCellPositionList.add(currentGeographicMapCellPosition)
             Dim sensorRange As Integer = Me.f_weaponRange * UnitLayer.f_SENSOR_RANGE_MULTIPLIER
-            Dim geographicMapCompositeInterface As GeographicMapCompositeInterface = CType(Me.f_allBinaryGameLayerManagerP, GeographicMapCompositeInterface)
-            Dim geographicMapInterface As BasicGeographicMap = geographicMapCompositeInterface.getGeographicMapInterface()(0)
-            Dim tiledLayer As AllBinaryTiledLayer = geographicMapInterface.getAllBinaryTiledLayer()
+            Dim geographicMapCompositeInterface_ As GeographicMapCompositeInterface = CType(Me.f_allBinaryGameLayerManagerP, GeographicMapCompositeInterface)
+            Dim geographicMapInterface_ As BasicGeographicMap = geographicMapCompositeInterface_.getGeographicMapInterface()(0)
+            Dim tiledLayer As AllBinaryTiledLayer = geographicMapInterface_.getAllBinaryTiledLayer()
             Dim totalCells As Integer = (sensorRange \ tiledLayer.getCellHeight()) \ 2
-            Dim geographicMapCellPositionFactory As BasicGeographicMapCellPositionFactory = geographicMapInterface.getGeographicMapCellPositionFactory()
+            Dim geographicMapCellPositionFactory As BasicGeographicMapCellPositionFactory = geographicMapInterface_.getGeographicMapCellPositionFactory()
             Dim column As Integer = currentGeographicMapCellPosition.getColumn()
             Dim row As Integer = currentGeographicMapCellPosition.getRow()
             Dim lastColumn As Integer = column + totalCells
@@ -181,9 +181,9 @@ Namespace AllBinary
                 If True Then
                 Dim index2 As Integer = lastRow - 1
                 Do While index2 >= firstRow
-                    Dim geographicMapCellPosition As GeographicMapCellPosition = geographicMapCellPositionFactory.getAt(index, index2)
-                    If Not (Me.f_sensorGeographicMapCellPositionList.contains(geographicMapCellPosition)) Then
-                        Me.f_sensorGeographicMapCellPositionList.add(geographicMapCellPosition)
+                    Dim geographicMapCellPosition_ As GeographicMapCellPosition = geographicMapCellPositionFactory.getAt(index, index2)
+                    If Not (Me.f_sensorGeographicMapCellPositionList.contains(geographicMapCellPosition_)) Then
+                        Me.f_sensorGeographicMapCellPositionList.add(geographicMapCellPosition_)
                     End If
                 jcontinue2:
                     index2 -= 1
@@ -241,8 +241,8 @@ Namespace AllBinary
         Dim index As Integer = pathsList.size() - 1
         Do While index >= 0
             Dim geographicMapCellPositionBasicArrayList As BasicArrayList = CType(pathsList.[get](index), BasicArrayList)
-            Dim geographicMapCellPosition As GeographicMapCellPosition = CType(geographicMapCellPositionBasicArrayList.[get](geographicMapCellPositionBasicArrayList.size() - 1), GeographicMapCellPosition)
-            currentDistance = Me.f_layerDistanceUtil.getDistanceAt(Me, geographicMapCellPosition.getMidPoint())
+            Dim geographicMapCellPosition_ As GeographicMapCellPosition = CType(geographicMapCellPositionBasicArrayList.[get](geographicMapCellPositionBasicArrayList.size() - 1), GeographicMapCellPosition)
+            currentDistance = Me.f_layerDistanceUtil.getDistanceAt(Me, geographicMapCellPosition_.getMidPoint())
             If currentDistance < shortestDistance Then
                 shortestDistance = currentDistance
                 closestIndex = index
@@ -254,23 +254,23 @@ Namespace AllBinary
         jbreak3:
         If closestIndex >= 0 Then
             Dim geographicMapCellPositionBasicArrayList As BasicArrayList = CType(pathsList.[get](closestIndex), BasicArrayList)
-            Dim geographicMapCellPosition As GeographicMapCellPosition = CType(geographicMapCellPositionBasicArrayList.[get](0), GeographicMapCellPosition)
-            Me.teleportTo(geographicMapCellPosition)
+            Dim geographicMapCellPosition_ As GeographicMapCellPosition = CType(geographicMapCellPositionBasicArrayList.[get](0), GeographicMapCellPosition)
+            Me.teleportTo(geographicMapCellPosition_)
         End If
         End Sub
     
 
-        Public Overloads Overrides Sub init(ByVal geographicMapCellHistory As GeographicMapCellHistory, ByVal geographicMapCellPositionBasicArrayList As BasicArrayList)
-        geographicMapCellHistory.trackAll(geographicMapCellPositionBasicArrayList)
+        Public Overloads Overrides Sub init(ByVal geographicMapCellHistory_ As GeographicMapCellHistory, ByVal geographicMapCellPositionBasicArrayList As BasicArrayList)
+        geographicMapCellHistory_.trackAll(geographicMapCellPositionBasicArrayList)
         End Sub
     
 
-        Public Overloads Overrides Sub onMovement(ByVal trackingEvent As TrackingEvent)
+        Public Overloads Overrides Sub onMovement(ByVal trackingEvent_ As TrackingEvent)
         Try
-            Dim layerInterface As AdvancedRTSGameLayer = CType(trackingEvent.getLayerInterface(), AdvancedRTSGameLayer)
-            If layerInterface.getGroupInterface()(0) <> Me.getGroupInterface()(0) Then
-                Me.getUnitWaypointBehavior().getPossibleTargetList().add(layerInterface)
-                layerInterface.onMovementFound(Me.getTrackingEvent())
+            Dim layerInterface_ As AdvancedRTSGameLayer = CType(trackingEvent_.getLayerInterface(), AdvancedRTSGameLayer)
+            If Not JR.same(layerInterface_.getGroupInterface()(0), Me.getGroupInterface()(0)) Then
+                Me.getUnitWaypointBehavior().getPossibleTargetList().add(layerInterface_)
+                layerInterface_.onMovementFound(Me.getTrackingEvent())
             End If
         Catch jex1 As System.Exception
             Dim jt1 As Object = JR.throwable(jex1)
@@ -284,27 +284,27 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overloads Overrides Sub onMovementFound(ByVal trackingEvent As TrackingEvent)
-        Dim layerInterface As AdvancedRTSGameLayer = CType(trackingEvent.getLayerInterface(), AdvancedRTSGameLayer)
-        If layerInterface.getGroupInterface()(0) <> Me.getGroupInterface()(0) Then
-            Me.getUnitWaypointBehavior().getPossibleTargetList().add(layerInterface)
+        Public Overloads Overrides Sub onMovementFound(ByVal trackingEvent_ As TrackingEvent)
+        Dim layerInterface_ As AdvancedRTSGameLayer = CType(trackingEvent_.getLayerInterface(), AdvancedRTSGameLayer)
+        If Not JR.same(layerInterface_.getGroupInterface()(0), Me.getGroupInterface()(0)) Then
+            Me.getUnitWaypointBehavior().getPossibleTargetList().add(layerInterface_)
         End If
         End Sub
     
 
         Public Overridable Overloads Sub initRangeHack()
-        Dim basicWeaponPart As BasicWeaponPart = CType(Me.getPartInterfaceArray()(0), BasicWeaponPart)
-        Dim weaponProperties As WeaponProperties = basicWeaponPart.getWeaponProperties()
-        Me.f_weaponRange = weaponProperties.getRange()
+        Dim basicWeaponPart_ As BasicWeaponPart = CType(Me.getPartInterfaceArray()(0), BasicWeaponPart)
+        Dim weaponProperties_ As WeaponProperties = basicWeaponPart_.getWeaponProperties()
+        Me.f_weaponRange = weaponProperties_.getRange()
         Me.f_initRangeAnimation = AdjustedCircleAnimation.createW(Me.f_weaponRange, Me.f_weaponRange, Me.getWidth(), Me.f_basicColorFactory.f_GREEN)
         Dim sensorRange As Integer = Me.f_weaponRange * UnitLayer.f_SENSOR_RANGE_MULTIPLIER
         Me.f_initSensorRangeAnimation = AdjustedCircleAnimation.createW(sensorRange, sensorRange, Me.getWidth(), Me.f_basicColorFactory.f_RED)
         Me.getUnitWaypointBehavior().initRange(Me.f_weaponRange)
-        Me.f_fireTimeHelper.f_delay = (CInt(weaponProperties.getReloadTime()))
+        Me.f_fireTimeHelper.f_delay = (CInt(weaponProperties_.getReloadTime()))
         End Sub
     
 
-        Public Overloads Overrides Sub processBuiltTick(ByVal allBinaryLayerManager As AllBinaryLayerManager)
+        Public Overloads Overrides Sub processBuiltTick(ByVal allBinaryLayerManager_ As AllBinaryLayerManager)
         If Not (Me.getHealthInterface().isAlive()) Then
             If Me.isReadyForExplosion() Then
                 Dim currentFrame As Integer = Me.f_destroyAnimationInterface.getFrame()
@@ -324,34 +324,34 @@ Namespace AllBinary
                 Me.setReadyForExplosion(True)
             End If
         Else
-            MyBase.processBuiltTick(allBinaryLayerManager)
+            MyBase.processBuiltTick(allBinaryLayerManager_)
         End If
         Me.f_captionAnimationHelper.tick()
-        Me.getUnitWaypointBehavior().processTick(allBinaryLayerManager)
+        Me.getUnitWaypointBehavior().processTick(allBinaryLayerManager_)
         End Sub
     
 
-        Public Overloads Overrides Sub teleportTo(ByVal geographicMapCellPosition As GeographicMapCellPosition)
-        Dim point As GPoint = geographicMapCellPosition.getMidPoint()
+        Public Overloads Overrides Sub teleportTo(ByVal geographicMapCellPosition_ As GeographicMapCellPosition)
+        Dim point As GPoint = geographicMapCellPosition_.getMidPoint()
         Me.setPosition(point.getX() - Me.getHalfWidth(), point.getY() - Me.getHalfHeight(), Me.f_z)
         End Sub
     
 
         Public Overloads Overrides Function getCurrentGeographicMapCellPosition() As GeographicMapCellPosition
-        Dim geographicMapCompositeInterface As GeographicMapCompositeInterface = CType(Me.f_allBinaryGameLayerManagerP, GeographicMapCompositeInterface)
-        Dim geographicMapInterface As BasicGeographicMap = geographicMapCompositeInterface.getGeographicMapInterface()(0)
-        Dim geographicMapCellPosition As GeographicMapCellPosition = geographicMapInterface.getCellPositionAtXY(Me.f_x + Me.getHalfWidth(), Me.f_y + Me.getHalfHeight())
-        Dim raceTrackGeographicMap As RaceTrackGeographicMap = CType(geographicMapInterface, RaceTrackGeographicMap)
-        If Not (raceTrackGeographicMap.isValid(geographicMapCellPosition)) Then
-            Throw JR.toThrow(New JException("Position is not really on the map: " & JR.str(geographicMapCellPosition)))
+        Dim geographicMapCompositeInterface_ As GeographicMapCompositeInterface = CType(Me.f_allBinaryGameLayerManagerP, GeographicMapCompositeInterface)
+        Dim geographicMapInterface_ As BasicGeographicMap = geographicMapCompositeInterface_.getGeographicMapInterface()(0)
+        Dim geographicMapCellPosition_ As GeographicMapCellPosition = geographicMapInterface_.getCellPositionAtXY(Me.f_x + Me.getHalfWidth(), Me.f_y + Me.getHalfHeight())
+        Dim raceTrackGeographicMap_ As RaceTrackGeographicMap = CType(geographicMapInterface_, RaceTrackGeographicMap)
+        If Not (raceTrackGeographicMap_.isValid(geographicMapCellPosition_)) Then
+            Throw JR.toThrow(New JException("Position is not really on the map: " & JR.str(geographicMapCellPosition_)))
         End If
-        Return geographicMapCellPosition
+        Return geographicMapCellPosition_
         End Function
     
 
-        Public Overloads Overrides Sub fire(ByVal layerManager As AllBinaryLayerManager, ByVal gameKeyEvent As GameKeyEvent)
+        Public Overloads Overrides Sub fire(ByVal layerManager_ As AllBinaryLayerManager, ByVal gameKeyEvent_ As GameKeyEvent)
         If Me.f_fireTimeHelper.isTimeTNT() Then
-            Me.fireAll(layerManager)
+            Me.fireAll(layerManager_)
         Else
             Me.reload()
         End If
@@ -373,16 +373,16 @@ Namespace AllBinary
     
 
         Public Overloads Overrides Sub down()
-        Dim velocityProperties As VelocityProperties = Me.getVehicleProperties().getVelocityProperties()
-        If Not (velocityProperties.isOverXYMaxForwardVelocity()) Then
+        Dim velocityProperties_ As VelocityProperties = Me.getVehicleProperties().getVelocityProperties()
+        If Not (velocityProperties_.isOverXYMaxForwardVelocity()) Then
             Me.accelerate(Me.f_decelerationBasicDecimal)
         End If
         End Sub
     
 
         Public Overloads Overrides Sub up()
-        Dim velocityProperties As VelocityProperties = Me.getVehicleProperties().getVelocityProperties()
-        If Not (velocityProperties.isOverXYMaxForwardVelocity()) Then
+        Dim velocityProperties_ As VelocityProperties = Me.getVehicleProperties().getVelocityProperties()
+        If Not (velocityProperties_.isOverXYMaxForwardVelocity()) Then
             Me.accelerate(Me.f_accelerationBasicDecimal)
         End If
         End Sub
@@ -399,7 +399,7 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overloads Overrides Sub processInput(ByVal layerManager As AllBinaryLayerManager)
+        Public Overloads Overrides Sub processInput(ByVal layerManager_ As AllBinaryLayerManager)
         Dim list As BasicArrayList = Me.getGameKeyEventList()
         Dim size As Integer = list.size()
         If True Then
@@ -407,7 +407,7 @@ Namespace AllBinary
         Do While index < size
             Dim anyType As Object = list.[get](index)
             Dim key As Integer = GameKeyEventUtil.getKey(anyType)
-            Me.f_inputProcessorArray(key).processEvent(layerManager, GameKeyEvent.f_NONE)
+            Me.f_inputProcessorArray(key).processEvent(layerManager_, GameKeyEvent.f_NONE)
         jcontinue4:
             index += 1
         Loop
@@ -424,12 +424,12 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Sub fireAll(ByVal layerManager As AllBinaryLayerManager)
-        Dim angleInfo As AngleInfo = Me.f_rotationAnimationInterfaceP.getAngleInfoP()
-        Dim angle As Integer = CInt((CInt(angleInfo.getAngle()) + Me.f_slightAngle))
-        Me.f_hashtable.put(SmallIntegerSingletonFactory.getInstance().getAt(1), SmallIntegerSingletonFactory.getInstance().getAt(CInt(AngleFactory.getInstance().getAt(angle).getValue())))
-        Dim salvoInterface As SalvoInterface = CType(Me.getPartInterfaceArray()(0), SalvoInterface)
-        salvoInterface.process(layerManager, CShort(angle), CShort(90))
+        Public Overridable Overloads Sub fireAll(ByVal layerManager_ As AllBinaryLayerManager)
+        Dim angleInfo_ As AngleInfo = Me.f_rotationAnimationInterfaceP.getAngleInfoP()
+        Dim angle_ As Integer = CInt((CInt(angleInfo_.getAngle()) + Me.f_slightAngle))
+        Me.f_hashtable.put(SmallIntegerSingletonFactory.getInstance().getAt(1), SmallIntegerSingletonFactory.getInstance().getAt(CInt(AngleFactory.getInstance().getAt(angle_).getValue())))
+        Dim salvoInterface_ As SalvoInterface = CType(Me.getPartInterfaceArray()(0), SalvoInterface)
+        salvoInterface_.process(layerManager_, CShort(angle_), CShort(90))
         End Sub
     
 
@@ -447,14 +447,14 @@ Namespace AllBinary
     
 
         Public Overridable Overloads Sub groundFriction()
-        Dim vehicleFrictionProperties As VehicleFrictionProperties = Me.getVehicleProperties().getVehicleFrictionProperties()
-        Me.getVehicleProperties().getVehicleFrictionProperties().friction(Me.getVehicleProperties().getVelocityProperties(), vehicleFrictionProperties.getTireFrictionNominator())
+        Dim vehicleFrictionProperties_ As VehicleFrictionProperties = Me.getVehicleProperties().getVehicleFrictionProperties()
+        Me.getVehicleProperties().getVehicleFrictionProperties().friction(Me.getVehicleProperties().getVelocityProperties(), vehicleFrictionProperties_.getTireFrictionNominator())
         End Sub
     
 
         Public Overloads Overrides Sub trackTo(ByVal reason As String)
-        Dim waypointBehaviorBase As WaypointBehaviorBase = CType(Me.f_waypointBehaviorBase, WaypointBehaviorBase)
-        Dim nextUnvisitedPathGeographicMapCellPosition As GeographicMapCellPosition = waypointBehaviorBase.getNextUnvisitedPathGeographicMapCellPosition()
+        Dim waypointBehaviorBase_ As WaypointBehaviorBase = CType(Me.f_waypointBehaviorBase, WaypointBehaviorBase)
+        Dim nextUnvisitedPathGeographicMapCellPosition As GeographicMapCellPosition = waypointBehaviorBase_.getNextUnvisitedPathGeographicMapCellPosition()
         Dim point As GPoint = nextUnvisitedPathGeographicMapCellPosition.getMidPoint()
         Dim dx As Integer = (Me.getXP() + Me.getHalfWidth()) - point.getX()
         Dim dy As Integer = (Me.getYP() + Me.getHalfHeight()) - point.getY()
@@ -470,22 +470,22 @@ Namespace AllBinary
     
 
         Public Overloads Function turnTo(ByVal dx As Integer, ByVal dy As Integer, ByVal targetAngle As Integer) As Boolean
-        Dim waypointBehaviorBase As WaypointBehaviorBase = CType(Me.f_waypointBehaviorBase, WaypointBehaviorBase)
-        Dim nextUnvisitedPathGeographicMapCellPosition As GeographicMapCellPosition = waypointBehaviorBase.getNextUnvisitedPathGeographicMapCellPosition()
+        Dim waypointBehaviorBase_ As WaypointBehaviorBase = CType(Me.f_waypointBehaviorBase, WaypointBehaviorBase)
+        Dim nextUnvisitedPathGeographicMapCellPosition As GeographicMapCellPosition = waypointBehaviorBase_.getNextUnvisitedPathGeographicMapCellPosition()
         Dim evading As Boolean = False
         If JR.same(Me.getUnitWaypointBehavior().getSensorAction(), SensorActionFactory.getInstance().f_EVADE) Then
             Me.f_rtsLogHelper.evade(Me)
             evading = True
             targetAngle = targetAngle + 180
         End If
-        Dim angleInfo As AngleInfo = Me.f_rotationAnimationInterfaceP.getAngleInfoP()
-        Dim angle As Integer = FrameUtil.getInstance().adjustAngleToFrameAngle(CInt(angleInfo.getAngle()) - 270)
-        Me.f_rtsLogHelper.turnTo(Me, dx, dy, angleInfo, angle, Me.f_movementAngle, evading, targetAngle)
-        Dim gameKeyEventFactory As GameKeyEventFactory = GameKeyEventFactory.getInstance()
+        Dim angleInfo_ As AngleInfo = Me.f_rotationAnimationInterfaceP.getAngleInfoP()
+        Dim angle_ As Integer = FrameUtil.getInstance().adjustAngleToFrameAngle(CInt(angleInfo_.getAngle()) - 270)
+        Me.f_rtsLogHelper.turnTo(Me, dx, dy, angleInfo_, angle_, Me.f_movementAngle, evading, targetAngle)
+        Dim gameKeyEventFactory_ As GameKeyEventFactory = GameKeyEventFactory.getInstance()
         If (dx = 0) AndAlso (dy = 0) Then
             Me.f_rtsLogHelper.doneMoving(Me)
             Return True
-        ElseIf (CInt(Me.f_movementAngle.getValue())) = angle Then
+        ElseIf (CInt(Me.f_movementAngle.getValue())) = angle_ Then
             If (dx > 0) AndAlso (JR.same(Me.f_movementAngle, Me.f_angleFactory.f_LEFT)) Then
                 Me.f_rtsLogHelper.movingLeft(Me)
                 Return False
@@ -520,13 +520,13 @@ Namespace AllBinary
                         Me.handleDeltalY(dx, dy)
                     End If
                 End If
-                Dim deltaAngle2 As Integer = Me.f_movementAngle.getValue() - angle
+                Dim deltaAngle2 As Integer = Me.f_movementAngle.getValue() - angle_
                 If deltaAngle2 > 0 Then
                     Me.f_rtsLogHelper.rotateRight(Me)
-                    Me.getGameKeyEventList().add(gameKeyEventFactory.getInstanceForKey(Me, Canvas.f_RIGHT))
+                    Me.getGameKeyEventList().add(gameKeyEventFactory_.getInstanceForKey(Me, Canvas.f_RIGHT))
                 Else
                     Me.f_rtsLogHelper.rotateLeft(Me)
-                    Me.getGameKeyEventList().add(gameKeyEventFactory.getInstanceForKey(Me, Canvas.f_LEFT))
+                    Me.getGameKeyEventList().add(gameKeyEventFactory_.getInstanceForKey(Me, Canvas.f_LEFT))
                 End If
                 Return True
             Else
@@ -538,8 +538,8 @@ Namespace AllBinary
     
 
         Public Overloads Sub handleDeltalX(ByVal dx As Integer, ByVal dy As Integer)
-        Dim waypointBehaviorBase As WaypointBehaviorBase = CType(Me.f_waypointBehaviorBase, WaypointBehaviorBase)
-        Dim nextUnvisitedPathGeographicMapCellPosition As GeographicMapCellPosition = waypointBehaviorBase.getNextUnvisitedPathGeographicMapCellPosition()
+        Dim waypointBehaviorBase_ As WaypointBehaviorBase = CType(Me.f_waypointBehaviorBase, WaypointBehaviorBase)
+        Dim nextUnvisitedPathGeographicMapCellPosition As GeographicMapCellPosition = waypointBehaviorBase_.getNextUnvisitedPathGeographicMapCellPosition()
         If dx > 0 Then
             Me.f_movementAngle = Me.f_angleFactory.f_LEFT
             Me.f_steeringInsideGeographicMapCellPosition = nextUnvisitedPathGeographicMapCellPosition
@@ -552,8 +552,8 @@ Namespace AllBinary
     
 
         Public Overloads Sub handleDeltalY(ByVal dx As Integer, ByVal dy As Integer)
-        Dim waypointBehaviorBase As WaypointBehaviorBase = CType(Me.f_waypointBehaviorBase, WaypointBehaviorBase)
-        Dim nextUnvisitedPathGeographicMapCellPosition As GeographicMapCellPosition = waypointBehaviorBase.getNextUnvisitedPathGeographicMapCellPosition()
+        Dim waypointBehaviorBase_ As WaypointBehaviorBase = CType(Me.f_waypointBehaviorBase, WaypointBehaviorBase)
+        Dim nextUnvisitedPathGeographicMapCellPosition As GeographicMapCellPosition = waypointBehaviorBase_.getNextUnvisitedPathGeographicMapCellPosition()
         If dy > 0 Then
             Me.f_movementAngle = Me.f_angleFactory.f_UP
             Me.f_steeringInsideGeographicMapCellPosition = nextUnvisitedPathGeographicMapCellPosition
@@ -571,8 +571,8 @@ Namespace AllBinary
             If True Then
             Dim index As Integer = list.size() - 1
             Do While index >= 0
-                Dim steeringVisitor As SteeringVisitor = CType(list.[get](index), SteeringVisitor)
-                Dim anyType As Object = steeringVisitor.visit(Me)
+                Dim steeringVisitor_ As SteeringVisitor = CType(list.[get](index), SteeringVisitor)
+                Dim anyType As Object = steeringVisitor_.visit(Me)
                 If anyType Is Nothing Then
                     list.removeAt(index)
                 End If
@@ -589,18 +589,18 @@ Namespace AllBinary
     
 
         Public Overridable Overloads Sub fireOrMove()
-        Dim gameKeyEventFactory As GameKeyEventFactory = GameKeyEventFactory.getInstance()
+        Dim gameKeyEventFactory_ As GameKeyEventFactory = GameKeyEventFactory.getInstance()
         If Me.getUnitWaypointBehavior().needToMove() Then
             Me.f_rtsLayer2LogHelper.steeringUp(Me)
             If Me.f_showMoreCaptionStates AndAlso (Not (Me.f_captionAnimationHelper.isShowing())) Then
                 Me.f_captionAnimationHelper.update(UnitLayer.f_MOVE, Me.f_basicColorFactory.f_GREEN)
             End If
-            Me.getGameKeyEventList().add(gameKeyEventFactory.getInstanceForKey(Me, Canvas.f_UP))
+            Me.getGameKeyEventList().add(gameKeyEventFactory_.getInstanceForKey(Me, Canvas.f_UP))
         Else
             Me.f_captionAnimationHelper.update(CommonPhoneStrings.getInstance().f_FIRE, Me.f_basicColorFactory.f_RED)
             Me.f_rtsLayer2LogHelper.steeringFireOrStop(Me)
             Me.allStop()
-            Me.getGameKeyEventList().add(gameKeyEventFactory.getInstanceForKey(Me, Canvas.f_KEY_NUM0))
+            Me.getGameKeyEventList().add(gameKeyEventFactory_.getInstanceForKey(Me, Canvas.f_KEY_NUM0))
             TrackingEventHandler.getInstance().fireEvent(Me.getTrackingEvent())
         End If
         End Sub
@@ -608,28 +608,28 @@ Namespace AllBinary
 
         Public Overloads Overrides Sub move()
         Try
-            Dim velocityProperties As VelocityProperties = Me.getVehicleProperties().getVelocityProperties()
-            Dim velocityXScaled As Long = CLng(velocityProperties.getVelocityXBasicDecimalP().getScaled())
-            Dim velocityYScaled As Long = CLng(velocityProperties.getVelocityYBasicDecimalP().getScaled())
+            Dim velocityProperties_ As VelocityProperties = Me.getVehicleProperties().getVelocityProperties()
+            Dim velocityXScaled As Long = CLng(velocityProperties_.getVelocityXBasicDecimalP().getScaled())
+            Dim velocityYScaled As Long = CLng(velocityProperties_.getVelocityYBasicDecimalP().getScaled())
             Me.getUnitWaypointBehavior().move()
             If (velocityXScaled <> 0L) OrElse (velocityYScaled <> 0L) Then
                 Me.getUnitWaypointBehavior().setMoving(True)
-                Dim geographicMapCompositeInterface As GeographicMapCompositeInterface = CType(Me.f_allBinaryGameLayerManagerP, GeographicMapCompositeInterface)
-                Dim geographicMapInterface As BasicGeographicMap = geographicMapCompositeInterface.getGeographicMapInterface()(0)
-                Me.f_layerPartialCellPositionsUtil.getAllDXY(geographicMapInterface, Me, CInt(velocityXScaled), CInt(velocityYScaled), UnitLayer.getPartialpositionlist())
-                Dim cellPosition As GeographicMapCellPosition = CType(DropCellPositionHistory.getInstance().getCellPositionWithDrop(UnitLayer.getPartialpositionlist()), GeographicMapCellPosition)
-                If JR.same(cellPosition, Me.f_cellPositionFactory.f_NONE) Then
-                    Dim tiledLayer As AllBinaryTiledLayer = geographicMapInterface.getAllBinaryTiledLayer()
-                    Dim tiledLayerUtil As TiledLayerUtil = TiledLayerUtil.getInstance()
+                Dim geographicMapCompositeInterface_ As GeographicMapCompositeInterface = CType(Me.f_allBinaryGameLayerManagerP, GeographicMapCompositeInterface)
+                Dim geographicMapInterface_ As BasicGeographicMap = geographicMapCompositeInterface_.getGeographicMapInterface()(0)
+                Me.f_layerPartialCellPositionsUtil.getAllDXY(geographicMapInterface_, Me, CInt(velocityXScaled), CInt(velocityYScaled), UnitLayer.getPartialpositionlist())
+                Dim cellPosition_ As GeographicMapCellPosition = CType(DropCellPositionHistory.getInstance().getCellPositionWithDrop(UnitLayer.getPartialpositionlist()), GeographicMapCellPosition)
+                If JR.same(cellPosition_, Me.f_cellPositionFactory.f_NONE) Then
+                    Dim tiledLayer As AllBinaryTiledLayer = geographicMapInterface_.getAllBinaryTiledLayer()
+                    Dim tiledLayerUtil_ As TiledLayerUtil = TiledLayerUtil.getInstance()
                     Dim x As Integer = Me.f_x + (CInt(velocityXScaled))
                     Dim y As Integer = Me.f_y + (CInt(velocityYScaled))
-                    x = tiledLayerUtil.keepOnMapX(tiledLayer, x, Me.getWidth())
-                    y = tiledLayerUtil.keepOnMapY(tiledLayer, y, Me.getHeight())
+                    x = tiledLayerUtil_.keepOnMapX(tiledLayer, x, Me.getWidth())
+                    y = tiledLayerUtil_.keepOnMapY(tiledLayer, y, Me.getHeight())
                     Me.setPosition(x, y, Me.f_z)
                 Else
-                    Dim allbinaryLayer As AllBinaryLayer = DropCellPositionHistory.getInstance().getLayerInterface(cellPosition)
+                    Dim allbinaryLayer_ As AllBinaryLayer = DropCellPositionHistory.getInstance().getLayerInterface(cellPosition_)
                     Me.getUnitWaypointBehavior().setMovingFromStopped(False)
-                    Me.getUnitWaypointBehavior().addBuildingChase(allbinaryLayer, cellPosition)
+                    Me.getUnitWaypointBehavior().addBuildingChase(allbinaryLayer_, cellPosition_)
                 End If
             End If
             If Me.getUnitWaypointBehavior().isMoving() Then
@@ -653,33 +653,33 @@ Namespace AllBinary
     
 
         Public Overloads Overrides Sub allStop()
-        Dim velocityProperties As VelocityProperties = Me.getVehicleProperties().getVelocityProperties()
-        velocityProperties.getVelocityXBasicDecimalP().setint(0)
-        velocityProperties.getVelocityYBasicDecimalP().setint(0)
+        Dim velocityProperties_ As VelocityProperties = Me.getVehicleProperties().getVelocityProperties()
+        velocityProperties_.getVelocityXBasicDecimalP().setint(0)
+        velocityProperties_.getVelocityYBasicDecimalP().setint(0)
         End Sub
     
 
-        Public Overloads Overrides Sub paint(ByVal graphics As Graphics)
+        Public Overloads Overrides Sub paint(ByVal graphics_ As Graphics)
         If Me.isVisible() Then
-            MyBase.paint(graphics)
+            MyBase.paint(graphics_)
             Dim viewPosition As ViewPositionBase = Me.getViewPosition()
             Dim viewX As Integer = viewPosition.getX()
             Dim viewY As Integer = viewPosition.getY()
-            Me.f_decalAnimation.paintXY(graphics, viewX, viewY)
-            Me.f_rangeAnimation.paintXY(graphics, viewX, viewY)
-            Me.f_sensorRangeAnimation.paintXY(graphics, viewX, viewY)
-            Me.f_damageFloatersPaintableInterface.paint(graphics)
-            Me.f_healthBar.paint(graphics)
-            Me.f_captionAnimationHelper.paintXY(graphics, viewX, viewY)
-            Me.f_pathAnimation.paintXY(graphics, viewX, viewY)
-            Me.f_resourceAnimation.paintXY(graphics, viewX, viewY)
+            Me.f_decalAnimation.paintXY(graphics_, viewX, viewY)
+            Me.f_rangeAnimation.paintXY(graphics_, viewX, viewY)
+            Me.f_sensorRangeAnimation.paintXY(graphics_, viewX, viewY)
+            Me.f_damageFloatersPaintableInterface.paint(graphics_)
+            Me.f_healthBar.paint(graphics_)
+            Me.f_captionAnimationHelper.paintXY(graphics_, viewX, viewY)
+            Me.f_pathAnimation.paintXY(graphics_, viewX, viewY)
+            Me.f_resourceAnimation.paintXY(graphics_, viewX, viewY)
         End If
         End Sub
     
 
         Public Overridable Overloads Sub onBuildingEvent(ByVal [event] As RTSLayerEvent)
-        Dim buildingLayer As BuildingLayer = CType([event].getRtsLayer(), BuildingLayer)
-        Me.getUnitWaypointBehavior().moveAwayFromBuilding(buildingLayer)
+        Dim buildingLayer_ As BuildingLayer = CType([event].getRtsLayer(), BuildingLayer)
+        Me.getUnitWaypointBehavior().moveAwayFromBuilding(buildingLayer_)
         End Sub
     
 
@@ -764,16 +764,16 @@ Namespace AllBinary
     
 
         Public Overloads Overrides Function createHudPaintable() As SelectionHudPaintable
-        Dim rtsLayerHudPaintable As RTSLayerHudPaintable = RTSLayerHudPaintable.getInstance()
-        rtsLayerHudPaintable.setBasicColorP(Me.f_allBinaryGameLayerManagerP.getForegroundBasicColor())
-        rtsLayerHudPaintable.setRtsLayer(Me)
-        Return rtsLayerHudPaintable
+        Dim rtsLayerHudPaintable_ As RTSLayerHudPaintable = RTSLayerHudPaintable.getInstance()
+        rtsLayerHudPaintable_.setBasicColorP(Me.f_allBinaryGameLayerManagerP.getForegroundBasicColor())
+        rtsLayerHudPaintable_.setRtsLayer(Me)
+        Return rtsLayerHudPaintable_
         End Function
     
 
         Public Overloads Overrides Function getHudPaintable() As SelectionHudPaintable
-        Dim rtsLayerHudPaintable As RTSLayerHudPaintable = RTSLayerHudPaintable.getInstance()
-        Return rtsLayerHudPaintable
+        Dim rtsLayerHudPaintable_ As RTSLayerHudPaintable = RTSLayerHudPaintable.getInstance()
+        Return rtsLayerHudPaintable_
         End Function
     
 

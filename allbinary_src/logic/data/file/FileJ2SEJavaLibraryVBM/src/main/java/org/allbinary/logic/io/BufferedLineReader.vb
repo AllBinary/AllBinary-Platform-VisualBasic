@@ -24,8 +24,8 @@ Namespace AllBinary
         Public f_tmpIn As BufferedReader
     
 
-        Public Sub New(ByVal file As AbFile)
-        Me.f_tmpIn = New BufferedReader(New FileReader(AbFileNativeUtil.[get](file)))
+        Public Sub New(ByVal file_ As AbFile)
+        Me.f_tmpIn = New BufferedReader(New FileReader(AbFileNativeUtil.[get](file_)))
         End Sub
     
 

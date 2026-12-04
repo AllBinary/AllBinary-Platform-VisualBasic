@@ -65,8 +65,8 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Function getInstance(ByVal file As AbFile, ByVal childFilePath As String) As AbFile
-        Return AbFile.createAbFileWithChild(file, childFilePath)
+        Public Overridable Overloads Function getInstance(ByVal file_ As AbFile, ByVal childFilePath As String) As AbFile
+        Return AbFile.createAbFileWithChild(file_, childFilePath)
         End Function
     End Class
 

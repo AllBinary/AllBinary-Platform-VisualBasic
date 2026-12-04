@@ -52,8 +52,8 @@ Namespace AllBinary
     
 
         Public Overridable Overloads Function isSingleKeyProcessing() As Boolean
-        Dim features As Features = Features.getInstance()
-        If features.isFeature(Me.f_SINGLE_KEY_REPEAT_PRESS) OrElse features.isFeature(Me.f_SINGLE_KEY_PRESS) Then
+        Dim features_ As Features = Features.getInstance()
+        If features_.isFeature(Me.f_SINGLE_KEY_REPEAT_PRESS) OrElse features_.isFeature(Me.f_SINGLE_KEY_PRESS) Then
             Return True
         Else
             Return False

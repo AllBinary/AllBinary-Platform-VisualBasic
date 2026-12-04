@@ -21,7 +21,7 @@ Imports Microsoft.VisualBasic
 Namespace AllBinary
 
     Public Interface GameStateCompositeInterface
-        Overloads Sub setGameState(ByVal gameState As GameState)
+        Overloads Sub setGameState(ByVal gameState_ As GameState)
         Overloads Function getGameState() As GameState
     End Interface
 

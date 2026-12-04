@@ -29,15 +29,15 @@ Namespace AllBinary
         End Sub
     
 
-        Public Sub New(ByVal image As Image, ByVal animationBehaviorFactory As AnimationBehaviorFactory)
-            MyBase.New(image, PrimitiveIntUtil.getArrayInstance(), 0, 0, 0, 0, animationBehaviorFactory)
+        Public Sub New(ByVal image_ As Image, ByVal animationBehaviorFactory_ As AnimationBehaviorFactory)
+            MyBase.New(image_, PrimitiveIntUtil.getArrayInstance(), 0, 0, 0, 0, animationBehaviorFactory_)
             Me.jfields_AllBinaryScreenRelationalImageAnimationInterfaceFactory()
         
         If Not JR.same(Me.f_lastImage, NullImage.f_NULL_IMAGE) Then
-            Dim androidImageInterface As AndroidImageInterface = CType(Me.f_lastImage, AndroidImageInterface)
-            androidImageInterface.getBitmap().recycle()
+            Dim androidImageInterface_ As AndroidImageInterface = CType(Me.f_lastImage, AndroidImageInterface)
+            androidImageInterface_.getBitmap().recycle()
         End If
-        Dim scale As Single = ScreenRelationalUtil.getInstance().getScaleImage(image)
+        Dim scale As Single = ScreenRelationalUtil.getInstance().getScaleImage(image_)
         Me.f_lastImage = ImageScaleUtil.getInstance().createImage(GameFeatureImageCacheFactory.getInstance(), Me.getImage(), scale, scale, False)
         End Sub
     

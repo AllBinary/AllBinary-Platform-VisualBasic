@@ -53,7 +53,7 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Sub [set](ByVal gl As GL)
+        Public Overridable Overloads Sub [set](ByVal gl_ As GL)
         Throw JR.toThrow(New JException(Me.f_commonStrings.f_NOT_IMPLEMENTED))
         End Sub
     
@@ -67,12 +67,12 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Sub processInput(ByVal allBinaryLayerManager As AllBinaryLayerManager)
+        Public Overridable Overloads Sub processInput(ByVal allBinaryLayerManager_ As AllBinaryLayerManager)
         Throw JR.toThrow(New JException(Me.f_commonStrings.f_NOT_IMPLEMENTED))
         End Sub
     
 
-        Public Overridable Overloads Sub processTick(ByVal allBinaryLayerManager As AllBinaryLayerManager)
+        Public Overridable Overloads Sub processTick(ByVal allBinaryLayerManager_ As AllBinaryLayerManager)
         Throw JR.toThrow(New JException(Me.f_commonStrings.f_NOT_IMPLEMENTED))
         End Sub
     
@@ -87,7 +87,7 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overloads Overrides Sub onChangeEvent(ByVal layerManagerEvent As ViewPositionEvent)
+        Public Overloads Overrides Sub onChangeEvent(ByVal layerManagerEvent_ As ViewPositionEvent)
         If GameLayerUtil.isOnScreen(Me) Then
             Me.setVisible(True)
         Else
@@ -96,17 +96,17 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Sub paintFirst(ByVal graphics As Graphics)
-        Me.f_paintable.paint(graphics)
+        Public Overridable Overloads Sub paintFirst(ByVal graphics_ As Graphics)
+        Me.f_paintable.paint(graphics_)
         End Sub
     
 
-        Public Overridable Overloads Sub paintDebug(ByVal graphics As Graphics)
+        Public Overridable Overloads Sub paintDebug(ByVal graphics_ As Graphics)
         Dim viewPosition As ViewPositionBase = Me.getViewPosition()
         Dim viewX As Integer = viewPosition.getX()
         Dim viewY As Integer = viewPosition.getY()
-        Me.f_basicSetColorUtil.setBasicColorP(graphics, Me.f_RED)
-        graphics.drawRect(viewX, viewY, Me.getWidth(), Me.getHeight())
+        Me.f_basicSetColorUtil.setBasicColorP(graphics_, Me.f_RED)
+        graphics_.drawRect(viewX, viewY, Me.getWidth(), Me.getHeight())
         End Sub
     
 

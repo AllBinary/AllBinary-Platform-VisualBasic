@@ -24,8 +24,8 @@ Namespace AllBinary
         Inherits WaypointLayer
     
 
-        Public Sub New(ByVal remoteInfo As RemoteInfo, ByVal parentLayer As PathFindingLayerInterface, ByVal groupInterface As Group(), ByVal rootName As String, ByVal name As String, ByVal animationInterfaceFactoryInterface As AnimationInterfaceFactoryInterface, ByVal proceduralAnimationInterfaceFactoryInterface As ProceduralAnimationInterfaceFactoryInterface, ByVal rectangle As Rectangle, ByVal x As Integer, ByVal y As Integer)
-            MyBase.New(remoteInfo, parentLayer, groupInterface, rootName, name, animationInterfaceFactoryInterface, proceduralAnimationInterfaceFactoryInterface, rectangle, x, y)
+        Public Sub New(ByVal remoteInfo_ As RemoteInfo, ByVal parentLayer As PathFindingLayerInterface, ByVal groupInterface_ As Group(), ByVal rootName As String, ByVal name As String, ByVal animationInterfaceFactoryInterface_ As AnimationInterfaceFactoryInterface, ByVal proceduralAnimationInterfaceFactoryInterface_ As ProceduralAnimationInterfaceFactoryInterface, ByVal rectangle_ As Rectangle, ByVal x As Integer, ByVal y As Integer)
+            MyBase.New(remoteInfo_, parentLayer, groupInterface_, rootName, name, animationInterfaceFactoryInterface_, proceduralAnimationInterfaceFactoryInterface_, rectangle_, x, y)
         
         End Sub
     

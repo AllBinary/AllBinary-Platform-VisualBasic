@@ -27,8 +27,8 @@ Namespace AllBinary
         Public Shared Overloads Function createType(ByVal type As Integer) As BasicPlatormGeographicMapCellType
         Dim types As BasicArrayList = New BasicArrayListS(1)
         types.add(SmallIntegerSingletonFactory.getInstance().getAt(type))
-        Dim basicPlatormGeographicMapCellType As BasicPlatormGeographicMapCellType = New BasicPlatormGeographicMapCellType(types)
-        Return basicPlatormGeographicMapCellType
+        Dim basicPlatormGeographicMapCellType_ As BasicPlatormGeographicMapCellType = New BasicPlatormGeographicMapCellType(types)
+        Return basicPlatormGeographicMapCellType_
         End Function
     
 

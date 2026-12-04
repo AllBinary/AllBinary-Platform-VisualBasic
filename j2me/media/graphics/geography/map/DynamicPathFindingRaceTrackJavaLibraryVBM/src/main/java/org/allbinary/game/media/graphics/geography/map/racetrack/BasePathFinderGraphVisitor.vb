@@ -28,15 +28,15 @@ Namespace AllBinary
         Public f_maxPathWeight As Integer
     
 
-        Public Sub New(ByVal geographicMapInterface As BasicGeographicMap, ByVal edgeMinimum As Integer, ByVal minPathWeight As Integer, ByVal maxPathWeight As Integer)
-        Me.f_geographicMapInterface = geographicMapInterface
+        Public Sub New(ByVal geographicMapInterface_ As BasicGeographicMap, ByVal edgeMinimum As Integer, ByVal minPathWeight As Integer, ByVal maxPathWeight As Integer)
+        Me.f_geographicMapInterface = geographicMapInterface_
         Me.f_edgeMinimum = edgeMinimum
         Me.f_minPathWeight = minPathWeight
         Me.f_maxPathWeight = maxPathWeight
         End Sub
     
 
-        Public Overloads Overrides Sub visit(ByVal graph As SimpleWeightedGraph, ByVal startPathFindingNodeList As BasicArrayList, ByVal endPathFindingNodeList As BasicArrayList)
+        Public Overloads Overrides Sub visit(ByVal graph_ As SimpleWeightedGraph, ByVal startPathFindingNodeList As BasicArrayList, ByVal endPathFindingNodeList As BasicArrayList)
         End Sub
     
 
@@ -55,8 +55,8 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overloads Overrides Function isValid(ByVal graphPath As GraphPath) As Boolean
-        If ((graphPath.getEdgeList().size() > Me.f_edgeMinimum) AndAlso (graphPath.getWeight() < Me.f_maxPathWeight)) AndAlso (graphPath.getWeight() > Me.f_minPathWeight) Then
+        Public Overloads Overrides Function isValid(ByVal graphPath_ As GraphPath) As Boolean
+        If ((graphPath_.getEdgeList().size() > Me.f_edgeMinimum) AndAlso (graphPath_.getWeight() < Me.f_maxPathWeight)) AndAlso (graphPath_.getWeight() > Me.f_minPathWeight) Then
             Return True
         Else
             Return False
@@ -64,16 +64,16 @@ Namespace AllBinary
         End Function
     
 
-        Public Overloads Overrides Function getInvalidReason(ByVal graphPath As GraphPath) As String
+        Public Overloads Overrides Function getInvalidReason(ByVal graphPath_ As GraphPath) As String
         Dim stringBuffer As StringMaker = New StringMaker()
-        If graphPath.getEdgeList().size() < Me.f_edgeMinimum Then
-            stringBuffer.append("Ignoring Small: " & JR.str(graphPath.getEdgeList().size()))
+        If graphPath_.getEdgeList().size() < Me.f_edgeMinimum Then
+            stringBuffer.append("Ignoring Small: " & JR.str(graphPath_.getEdgeList().size()))
         End If
-        If graphPath.getWeight() <= Me.f_minPathWeight Then
-            stringBuffer.append(" Low Weighted Path: " & JR.str(graphPath.getWeight()))
+        If graphPath_.getWeight() <= Me.f_minPathWeight Then
+            stringBuffer.append(" Low Weighted Path: " & JR.str(graphPath_.getWeight()))
         End If
-        If graphPath.getWeight() >= Me.f_maxPathWeight Then
-            stringBuffer.append(" To High Weighted Path: " & JR.str(graphPath.getWeight()))
+        If graphPath_.getWeight() >= Me.f_maxPathWeight Then
+            stringBuffer.append(" To High Weighted Path: " & JR.str(graphPath_.getWeight()))
         End If
         Return JR.toString(stringBuffer)
         End Function

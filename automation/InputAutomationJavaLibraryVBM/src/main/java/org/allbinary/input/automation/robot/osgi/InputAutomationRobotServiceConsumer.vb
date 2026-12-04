@@ -24,8 +24,8 @@ Namespace AllBinary
         Inherits InputAutomationServiceConsumer
     
 
-        Public Sub New(ByVal bundleContext As BundleContext)
-            MyBase.New("InputAutomationRobotServiceInterface", bundleContext, New InputAutomationRobotOSGIServiceVisitor())
+        Public Sub New(ByVal bundleContext_ As BundleContext)
+            MyBase.New("InputAutomationRobotServiceInterface", bundleContext_, New InputAutomationRobotOSGIServiceVisitor())
         
         End Sub
     End Class

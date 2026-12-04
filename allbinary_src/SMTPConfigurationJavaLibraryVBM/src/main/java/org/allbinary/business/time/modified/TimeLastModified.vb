@@ -24,14 +24,14 @@ Namespace AllBinary
         Inherits Time
     
 
-        Public Sub New(ByVal time As String)
-            MyBase.New(JLong.parseLong(time))
+        Public Sub New(ByVal time_ As String)
+            MyBase.New(JLong.parseLong(time_))
         
         End Sub
     
 
-        Public Sub New(ByVal time As Long)
-            MyBase.New(time)
+        Public Sub New(ByVal time_ As Long)
+            MyBase.New(time_)
         
         End Sub
     End Class

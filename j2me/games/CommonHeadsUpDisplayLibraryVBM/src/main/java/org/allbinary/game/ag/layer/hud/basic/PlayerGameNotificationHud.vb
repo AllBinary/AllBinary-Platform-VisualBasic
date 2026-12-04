@@ -56,31 +56,31 @@ Namespace AllBinary
         End Sub
     
 
-        Public Sub New(ByVal location As Integer, ByVal direction As Integer, ByVal bufferZone As Integer, ByVal basicColor As BasicColor)
-            MyBase.New(location, direction, bufferZone, basicColor)
+        Public Sub New(ByVal location As Integer, ByVal direction_ As Integer, ByVal bufferZone As Integer, ByVal basicColor_ As BasicColor)
+            MyBase.New(location, direction_, bufferZone, basicColor_)
             Me.jfields_PlayerGameNotificationHud()
         
         Me.f_circularIndexUtil = CircularIndexUtil.createInstance(0)
-        Dim gameNotificationEventHandler As GameNotificationEventHandler = GameNotificationEventHandler.getInstance()
-        gameNotificationEventHandler.removeAllListeners()
-        gameNotificationEventHandler.addListenerInterface(Me)
+        Dim gameNotificationEventHandler_ As GameNotificationEventHandler = GameNotificationEventHandler.getInstance()
+        gameNotificationEventHandler_.removeAllListeners()
+        gameNotificationEventHandler_.addListenerInterface(Me)
         End Sub
     
 
-        Public Overloads Overrides Sub updateMeasurement(ByVal graphics As Graphics)
+        Public Overloads Overrides Sub updateMeasurement(ByVal graphics_ As Graphics)
         Try
-            MyBase.updateMeasurement(graphics)
-            Dim font As Font = graphics.getFont()
-            Me.f_width = font.stringWidth(Me.f_string)
+            MyBase.updateMeasurement(graphics_)
+            Dim font_ As Font = graphics_.getFont()
+            Me.f_width = font_.stringWidth(Me.f_string)
             Me.f_processor.process()
             Me.f_processor = Processor.getInstance()
         Catch jex1 As System.Exception
             Dim jt1 As Object = JR.throwable(jex1)
             If TypeOf jt1 Is JException Then
                 Dim e As JException = jt1
-            Dim logUtil As LogUtil = LogUtil.getInstance()
-            Dim commonStrings As CommonStrings = CommonStrings.getInstance()
-            logUtil.put(commonStrings.f_EXCEPTION, Me, commonStrings.f_UPDATE, e)
+            Dim logUtil_ As LogUtil = LogUtil.getInstance()
+            Dim commonStrings_ As CommonStrings = CommonStrings.getInstance()
+            logUtil_.put(commonStrings_.f_EXCEPTION, Me, commonStrings_.f_UPDATE, e)
             Else
                 Throw
             End If
@@ -96,24 +96,24 @@ Namespace AllBinary
         End Function
     
 
-        Public Overloads Overrides Sub add(ByVal [string] As String, ByVal seconds As Object, ByVal basicColor As BasicColor, ByVal permanent As Object)
+        Public Overloads Overrides Sub add(ByVal string_ As String, ByVal seconds As Object, ByVal basicColor_ As BasicColor, ByVal permanent As Object)
         If JR.booleanValue(permanent) Then
-            If Not JR.sameString(Me.f_lastString, [string]) Then
-                Me.f_lastString = [string]
-                Me.f_logUtil.putF(JR.toString(New StringMaker().append(Me.f_PERMANENT_GAME_NOTIFICATION).append([string])), Me, Me.f_commonStrings.f_ADD)
+            If Not JR.sameString(Me.f_lastString, string_) Then
+                Me.f_lastString = string_
+                Me.f_logUtil.putF(JR.toString(New StringMaker().append(Me.f_PERMANENT_GAME_NOTIFICATION).append(string_)), Me, Me.f_commonStrings.f_ADD)
             End If
-            Me.f_permanentGameNotification.add([string], seconds, basicColor)
+            Me.f_permanentGameNotification.add(string_, seconds, basicColor_)
             Me.f_circularIndexUtil.setSize(Me.f_permanentGameNotification.getSize())
         Else
-            Me.f_gameNotification.add([string], seconds, basicColor)
+            Me.f_gameNotification.add(string_, seconds, basicColor_)
         End If
         End Sub
     
 
         Public Overloads Overrides Sub processTick()
         If Me.f_timeDelayHelper.isTime(Me.f_gameTickTimeDelayHelper.f_startTime) Then
-            Dim gameAdState As GameAdState = GameAdStateFactory.getInstance().getCurrentInstance()
-            If gameAdState.isShowingAtLocation(Me.getLocation()) Then
+            Dim gameAdState_ As GameAdState = GameAdStateFactory.getInstance().getCurrentInstance()
+            If gameAdState_.isShowingAtLocation(Me.getLocation()) Then
                 Me.f_offsetY = -54
             Else
                 Me.f_offsetY = 0
@@ -174,9 +174,9 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overloads Overrides Sub paint(ByVal graphics As Graphics)
-        Me.f_myFontProcessor.process(graphics)
-        MyBase.paintString(graphics, Me.f_string)
+        Public Overloads Overrides Sub paint(ByVal graphics_ As Graphics)
+        Me.f_myFontProcessor.process(graphics_)
+        MyBase.paintString(graphics_, Me.f_string)
         End Sub
 
         Private Sub jimpl_UpdateMyFontInterface_updateMeasurement_1(ByVal jp0 As Graphics) Implements UpdateMyFontInterface.updateMeasurement

@@ -34,9 +34,9 @@ Namespace AllBinary
     
 
         Public Shared Overloads Sub processProfileActionConditions(ByVal vector As BasicArrayList, ByVal frame As Object)
-        Dim logUtil As LogUtil = LogUtil.getInstance()
-        Dim commonStrings As CommonStrings = CommonStrings.getInstance()
-        logUtil.putF(commonStrings.f_START, "CaptureWorkerUtil", "processProfileActionConditions")
+        Dim logUtil_ As LogUtil = LogUtil.getInstance()
+        Dim commonStrings_ As CommonStrings = CommonStrings.getInstance()
+        logUtil_.putF(commonStrings_.f_START, "CaptureWorkerUtil", "processProfileActionConditions")
         Dim size As Integer = vector.size()
         If True Then
         Dim index As Integer = 0

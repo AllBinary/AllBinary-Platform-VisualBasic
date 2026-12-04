@@ -25,16 +25,16 @@ Namespace AllBinary
         Public f_contextConfigurationInterface As ContextConfigurationInterface
     
 
-        Public Sub New(ByVal contextConfigurationInterface As ContextConfigurationInterface)
-        Me.f_contextConfigurationInterface = contextConfigurationInterface
+        Public Sub New(ByVal contextConfigurationInterface_ As ContextConfigurationInterface)
+        Me.f_contextConfigurationInterface = contextConfigurationInterface_
         End Sub
     
 
         Public Overridable Overloads Function toXmlDoc() As Document
-        Dim document As Document = DomDocumentHelper.create()
-        Dim node As Node = New ContextConfigurationView(Me.f_contextConfigurationInterface).toXmlNode(document)
-        document.appendChild(node)
-        Return document
+        Dim document_ As Document = DomDocumentHelper.create()
+        Dim node_ As Node = New ContextConfigurationView(Me.f_contextConfigurationInterface).toXmlNode(document_)
+        document_.appendChild(node_)
+        Return document_
         End Function
     
 

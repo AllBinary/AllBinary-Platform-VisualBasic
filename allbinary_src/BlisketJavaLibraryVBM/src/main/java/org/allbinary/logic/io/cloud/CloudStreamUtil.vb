@@ -42,47 +42,47 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Function getFile(ByVal file As AbFile) As InputStream
-        Dim inputStream As InputStream = AbFileInputStream.createFromAbFile(file)
-        Dim available As Integer = inputStream.available()
+        Public Overridable Overloads Function getFile(ByVal file_ As AbFile) As InputStream
+        Dim inputStream_ As InputStream = AbFileInputStream.createFromAbFile(file_)
+        Dim available As Integer = inputStream_.available()
         If available > 0 Then
             If LogConfigTypes.f_LOGGING.contains(LogConfigTypeFactory.getInstance().f_VIEW) Then
                 Me.f_logUtil.putF("Cloud File Bytes: " & JR.str(available), Me, "processRequest()")
             End If
         End If
-        Return inputStream
+        Return inputStream_
         End Function
     
 
-        Public Overridable Overloads Function getFileAnyWhere(ByVal file As AbFile) As InputStream
-        Dim inputStream As InputStream = New AbFileLocalInputStream(file)
-        Dim available As Integer = inputStream.available()
+        Public Overridable Overloads Function getFileAnyWhere(ByVal file_ As AbFile) As InputStream
+        Dim inputStream_ As InputStream = New AbFileLocalInputStream(file_)
+        Dim available As Integer = inputStream_.available()
         If available > 0 Then
             If LogConfigTypes.f_LOGGING.contains(LogConfigTypeFactory.getInstance().f_VIEW) Then
                 Me.f_logUtil.putF("Local File Bytes: " & JR.str(available), Me, "processRequest()")
             End If
         Else
-            inputStream = AbFileInputStream.createFromAbFile(file)
-            available = inputStream.available()
+            inputStream_ = AbFileInputStream.createFromAbFile(file_)
+            available = inputStream_.available()
             If available > 0 Then
                 If LogConfigTypes.f_LOGGING.contains(LogConfigTypeFactory.getInstance().f_VIEWERROR) Then
                     Me.f_logUtil.putF("Cloud File Bytes: " & JR.str(available), Me, "processRequest()")
                 End If
             End If
         End If
-        Return inputStream
+        Return inputStream_
         End Function
     
 
-        Public Overridable Overloads Function getFileLocal(ByVal file As AbFile) As InputStream
-        Dim inputStream As InputStream = New AbFileLocalInputStream(file)
-        Dim available As Integer = inputStream.available()
+        Public Overridable Overloads Function getFileLocal(ByVal file_ As AbFile) As InputStream
+        Dim inputStream_ As InputStream = New AbFileLocalInputStream(file_)
+        Dim available As Integer = inputStream_.available()
         If available > 0 Then
             If LogConfigTypes.f_LOGGING.contains(LogConfigTypeFactory.getInstance().f_VIEW) Then
                 Me.f_logUtil.putF("Local File Bytes: " & JR.str(available), Me, "processRequest()")
             End If
         End If
-        Return inputStream
+        Return inputStream_
         End Function
     End Class
 

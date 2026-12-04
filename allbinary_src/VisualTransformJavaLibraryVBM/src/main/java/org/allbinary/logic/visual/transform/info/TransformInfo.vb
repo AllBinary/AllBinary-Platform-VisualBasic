@@ -68,10 +68,10 @@ Namespace AllBinary
     
 
         Public Overridable Overloads Sub override(ByVal hashMap As HashMap)
-        Dim transformInfoData As TransformInfoData = TransformInfoData.getInstance()
-        Dim stringValidationUtil As StringValidationUtil = StringValidationUtil.getInstance()
-        Dim aName As String = CType(hashMap.[get](transformInfoData.f_NAME), String)
-        If Not (stringValidationUtil.isEmpty(aName)) Then
+        Dim transformInfoData_ As TransformInfoData = TransformInfoData.getInstance()
+        Dim stringValidationUtil_ As StringValidationUtil = StringValidationUtil.getInstance()
+        Dim aName As String = CType(hashMap.[get](transformInfoData_.f_NAME), String)
+        If Not (stringValidationUtil_.isEmpty(aName)) Then
             Me.f_name = aName
         End If
         If LogConfigTypes.f_LOGGING.contains(LogConfigTypeFactory.getInstance().f_VIEW) Then
@@ -83,11 +83,11 @@ Namespace AllBinary
             Me.f_logUtil.putF(JR.toString(stringBuffer), Me, "override(HashMap hashMap)")
         End If
         Dim aStoreName As String = CType(hashMap.[get](StoreFrontData.getInstance().f_NAME), String)
-        If Not (stringValidationUtil.isEmpty(aStoreName)) Then
+        If Not (stringValidationUtil_.isEmpty(aStoreName)) Then
             Me.f_storeName = aStoreName
         End If
-        Dim aObjectFileName As String = CType(hashMap.[get](transformInfoData.f_OBJECTFILENAME), String)
-        If Not (stringValidationUtil.isEmpty(aObjectFileName)) Then
+        Dim aObjectFileName As String = CType(hashMap.[get](transformInfoData_.f_OBJECTFILENAME), String)
+        If Not (stringValidationUtil_.isEmpty(aObjectFileName)) Then
             Me.f_objectFileName = aObjectFileName
         End If
         Dim stringBuffer As StringMaker = New StringMaker()
@@ -96,8 +96,8 @@ Namespace AllBinary
         stringBuffer.append(Me.f_storeName)
         stringBuffer.append(AbPathData.getInstance().f_SEPARATOR)
         Dim fileAbPath As AbPath = New AbPath(JR.toString(stringBuffer), StringUtil.getInstance().f_EMPTY_STRING)
-        Dim aObject As String = CType(hashMap.[get](transformInfoData.f_OBJECT), String)
-        If Not (stringValidationUtil.isEmpty(aObject)) Then
+        Dim aObject As String = CType(hashMap.[get](transformInfoData_.f_OBJECT), String)
+        If Not (stringValidationUtil_.isEmpty(aObject)) Then
             If LogConfigTypes.f_LOGGING.contains(LogConfigTypeFactory.getInstance().f_VIEW) Then
                 Me.f_logUtil.putF("TransformInfo override view Object for: " & JR.str(Me.getName()), Me, "override(HashMap hashMap)")
             End If
@@ -106,51 +106,51 @@ Namespace AllBinary
                 Me.f_anyType = fileDataString
             End If
         End If
-        If Not (stringValidationUtil.isEmpty(CType(hashMap.[get](transformInfoData.f_OBJECTCONFIG), String))) Then
+        If Not (stringValidationUtil_.isEmpty(CType(hashMap.[get](transformInfoData_.f_OBJECTCONFIG), String))) Then
             If LogConfigTypes.f_LOGGING.contains(LogConfigTypeFactory.getInstance().f_VIEW) Then
                 Me.f_logUtil.putF("TransformInfo override ObjectConfig for: " & JR.str(Me.getName()), Me, "override(HashMap hashMap)")
             End If
-            Me.setObjectConfig(CType(hashMap.[get](transformInfoData.f_OBJECTCONFIG), String))
+            Me.setObjectConfig(CType(hashMap.[get](transformInfoData_.f_OBJECTCONFIG), String))
         End If
-        Dim objectConfigFileName As String = CType(hashMap.[get](transformInfoData.f_OBJECTCONFIGFILENAME), String)
-        If Not (stringValidationUtil.isEmpty(objectConfigFileName)) Then
+        Dim objectConfigFileName As String = CType(hashMap.[get](transformInfoData_.f_OBJECTCONFIGFILENAME), String)
+        If Not (stringValidationUtil_.isEmpty(objectConfigFileName)) Then
             If LogConfigTypes.f_LOGGING.contains(LogConfigTypeFactory.getInstance().f_VIEW) Then
                 Me.f_logUtil.putF("TransformInfo override ObjectConfig File for: " & JR.str(Me.getName()), Me, "override(HashMap hashMap)")
             End If
             Me.setObjectConfigFile(objectConfigFileName)
         End If
         Dim type As String = CType(hashMap.[get](OutputTypeData.getInstance().f_NAME), String)
-        If Not (stringValidationUtil.isEmpty(type)) Then
+        If Not (stringValidationUtil_.isEmpty(type)) Then
             If Me.getObjectConfigInterface() Is Nothing Then
                 Me.setObjectConfigInterface(New TransformInfoObjectConfig(Me))
             End If
             Me.getObjectConfigInterface().setOutputTypeName(type)
         End If
-        Dim aTemplateFileName As String = CType(hashMap.[get](transformInfoData.f_TEMPLATEFILENAME), String)
-        If Not (stringValidationUtil.isEmpty(aTemplateFileName)) Then
+        Dim aTemplateFileName As String = CType(hashMap.[get](transformInfoData_.f_TEMPLATEFILENAME), String)
+        If Not (stringValidationUtil_.isEmpty(aTemplateFileName)) Then
             Me.f_templateFileName = aTemplateFileName
         End If
-        Dim aTemplate As String = CType(hashMap.[get](transformInfoData.f_TEMPLATE), String)
-        If Not (stringValidationUtil.isEmpty(aTemplate)) Then
+        Dim aTemplate As String = CType(hashMap.[get](transformInfoData_.f_TEMPLATE), String)
+        If Not (stringValidationUtil_.isEmpty(aTemplate)) Then
             If LogConfigTypes.f_LOGGING.contains(LogConfigTypeFactory.getInstance().f_VIEW) Then
                 Me.f_logUtil.putF("TransformInfo override Template for: " & JR.str(Me.getName()), Me, "override(HashMap hashMap)")
             End If
             Dim fileDataString As String = New CryptFileReader(TransformInfoTemplateData.getInstance().f_UNCRYPTED_EXTENSION, TransformInfoTemplateData.getInstance().f_ENCRYPTED_EXTENSION).[get](New AbPath(JR.toString(fileAbPath), aTemplate))
-            If Not (stringValidationUtil.isEmpty(fileDataString)) Then
+            If Not (stringValidationUtil_.isEmpty(fileDataString)) Then
                 Me.f_template = fileDataString
             End If
         End If
-        Dim aDataFileName As String = CType(hashMap.[get](transformInfoData.f_DATAFILENAME), String)
-        If Not (stringValidationUtil.isEmpty(aDataFileName)) Then
+        Dim aDataFileName As String = CType(hashMap.[get](transformInfoData_.f_DATAFILENAME), String)
+        If Not (stringValidationUtil_.isEmpty(aDataFileName)) Then
             Me.f_dataFileName = aDataFileName
         End If
-        Dim aData As String = CType(hashMap.[get](transformInfoData.f_DATA), String)
-        If Not (stringValidationUtil.isEmpty(aData)) Then
+        Dim aData As String = CType(hashMap.[get](transformInfoData_.f_DATA), String)
+        If Not (stringValidationUtil_.isEmpty(aData)) Then
             If LogConfigTypes.f_LOGGING.contains(LogConfigTypeFactory.getInstance().f_VIEW) Then
                 Me.f_logUtil.putF("TransformInfo override Data for: " & JR.str(Me.getName()), Me, "override(HashMap hashMap)")
             End If
             Dim fileDataString As String = New CryptFileReader(TransformInfoDataData.getInstance().f_UNCRYPTED_EXTENSION, TransformInfoDataData.getInstance().f_ENCRYPTED_EXTENSION).[get](New AbPath(JR.toString(fileAbPath), aData))
-            If Not (stringValidationUtil.isEmpty(fileDataString)) Then
+            If Not (stringValidationUtil_.isEmpty(fileDataString)) Then
                 Me.f_data = fileDataString
             End If
         End If
@@ -248,8 +248,8 @@ Namespace AllBinary
     
 
         Public Overridable Overloads Sub setObjectConfig(ByVal value As String)
-        Dim document As Document = DomDocumentHelper.create(value)
-        Me.setObjectConfigInterface(TransformInfoObjectConfigAndManipulatorFactory.getInstance().getInstance(Me.f_abeClientInformation, Me, document))
+        Dim document_ As Document = DomDocumentHelper.create(value)
+        Me.setObjectConfigInterface(TransformInfoObjectConfigAndManipulatorFactory.getInstance().getInstance(Me.f_abeClientInformation, Me, document_))
         End Sub
     
 
@@ -309,12 +309,12 @@ Namespace AllBinary
     
 
         Public Overloads Function getData() As String
-        Dim stringValidationUtil As StringValidationUtil = StringValidationUtil.getInstance()
+        Dim stringValidationUtil_ As StringValidationUtil = StringValidationUtil.getInstance()
         Dim dataFileString As String = Me.getDataFile()
-        If Not (stringValidationUtil.isEmpty(dataFileString)) Then
+        If Not (stringValidationUtil_.isEmpty(dataFileString)) Then
             Try
                 Dim fileData As String = New CryptFileReader(TransformInfoDataData.getInstance().f_UNCRYPTED_EXTENSION, TransformInfoDataData.getInstance().f_ENCRYPTED_EXTENSION).[get](Me.getDataFilePath())
-                If Not (stringValidationUtil.isEmpty(Me.f_data)) Then
+                If Not (stringValidationUtil_.isEmpty(Me.f_data)) Then
                     If LogConfigTypes.f_LOGGING.contains(LogConfigTypeFactory.getInstance().f_VIEW) Then
                         Me.f_logUtil.putF("Data File overriding existing data: " & JR.str(Me.getDataFilePath()), Me, "getData()")
                     End If
@@ -333,7 +333,7 @@ Namespace AllBinary
             End Try
         End If
         Try
-            If Not (stringValidationUtil.isEmpty(Me.f_data)) Then
+            If Not (stringValidationUtil_.isEmpty(Me.f_data)) Then
                 If LogConfigTypes.f_LOGGING.contains(LogConfigTypeFactory.getInstance().f_VIEWERROR) Then
                     Me.f_logUtil.putF("Data: " & JR.str(XmlDocumentHelper.toString(DomDocumentHelper.create(Me.f_data))), Me, "getData()")
                 End If
@@ -368,15 +368,15 @@ Namespace AllBinary
 
         Public Overridable Overloads Function getDataDocument() As Document
         Dim localData As String = Me.getData()
-        Dim stringValidationUtil As StringValidationUtil = StringValidationUtil.getInstance()
-        If stringValidationUtil.isEmpty(localData) Then
+        Dim stringValidationUtil_ As StringValidationUtil = StringValidationUtil.getInstance()
+        If stringValidationUtil_.isEmpty(localData) Then
             If LogConfigTypes.f_LOGGING.contains(LogConfigTypeFactory.getInstance().f_VIEWERROR) Then
                 Me.f_logUtil.putF("No Data So Creating New Document", Me, "getDataDocument()")
             End If
             Return DomDocumentHelper.create()
         Else
-            Dim document As Document = DomDocumentHelper.create(localData)
-            Return document
+            Dim document_ As Document = DomDocumentHelper.create(localData)
+            Return document_
         End If
         End Function
     
@@ -387,42 +387,42 @@ Namespace AllBinary
     
 
         Public Overridable Overloads Function toHashMap() As HashMap
-        Dim transformInfoData As TransformInfoData = TransformInfoData.getInstance()
+        Dim transformInfoData_ As TransformInfoData = TransformInfoData.getInstance()
         Dim hashMap As HashMap = StdUtil.getInstance().createHashMap()
-        hashMap.put(transformInfoData.f_NAME, Me.f_name)
+        hashMap.put(transformInfoData_.f_NAME, Me.f_name)
         hashMap.put(StoreFrontData.getInstance().f_NAME, Me.f_storeName)
-        hashMap.put(transformInfoData.f_OBJECTFILENAME, Me.f_objectFileName)
-        hashMap.put(transformInfoData.f_OBJECT, Me.f_anyType)
-        hashMap.put(transformInfoData.f_OBJECTCONFIGFILENAME, Me.getObjectConfigFile())
-        hashMap.put(transformInfoData.f_OBJECTCONFIG, Encoder.encode(JString.getBytes(JR.toString(Me.getObjectConfigInterface()))))
-        hashMap.put(transformInfoData.f_TEMPLATEFILENAME, Me.f_templateFileName)
-        hashMap.put(transformInfoData.f_TEMPLATE, Me.f_template)
-        hashMap.put(transformInfoData.f_DATAFILENAME, Me.f_dataFileName)
-        hashMap.put(transformInfoData.f_DATA, Encoder.encode(JString.getBytes(Me.f_data)))
-        Dim calendar As Calendar = Calendar.getInstance()
-        Dim time As String = JString.newString(JR.toString(JR.boxLong(calendar.getTimeInMillis())))
+        hashMap.put(transformInfoData_.f_OBJECTFILENAME, Me.f_objectFileName)
+        hashMap.put(transformInfoData_.f_OBJECT, Me.f_anyType)
+        hashMap.put(transformInfoData_.f_OBJECTCONFIGFILENAME, Me.getObjectConfigFile())
+        hashMap.put(transformInfoData_.f_OBJECTCONFIG, Encoder.encode(JString.getBytes(JR.toString(Me.getObjectConfigInterface()))))
+        hashMap.put(transformInfoData_.f_TEMPLATEFILENAME, Me.f_templateFileName)
+        hashMap.put(transformInfoData_.f_TEMPLATE, Me.f_template)
+        hashMap.put(transformInfoData_.f_DATAFILENAME, Me.f_dataFileName)
+        hashMap.put(transformInfoData_.f_DATA, Encoder.encode(JString.getBytes(Me.f_data)))
+        Dim calendar_ As Calendar = Calendar.getInstance()
+        Dim time As String = JString.newString(JR.toString(JR.boxLong(calendar_.getTimeInMillis())))
         hashMap.put(EntryData.getInstance().f_LASTMODIFIED, time)
         Return hashMap
         End Function
     
 
         Public Overridable Overloads Function toVector() As BasicArrayList
-        Dim vector As BasicArrayList = New BasicArrayListD()
-        vector.add(Me.f_name)
-        vector.add(Me.f_storeName)
-        vector.add(Me.f_objectFileName)
-        vector.add(Me.f_anyType)
-        vector.add(Me.getObjectConfigFile())
-        vector.add(Encoder.encode(JString.getBytes(JR.toString(Me.getObjectConfigInterface()))))
-        vector.add(Me.f_templateFileName)
-        vector.add(Me.f_template)
-        vector.add(Me.f_dataFileName)
-        vector.add(Encoder.encode(JString.getBytes(Me.f_data)))
-        Dim calendar As Calendar = Calendar.getInstance()
-        Dim time As String = JString.newString(JR.toString(JR.boxLong(calendar.getTimeInMillis())))
-        vector.add(time)
-        vector.add(time)
-        Return vector
+        Dim vector_ As BasicArrayList = New BasicArrayListD()
+        vector_.add(Me.f_name)
+        vector_.add(Me.f_storeName)
+        vector_.add(Me.f_objectFileName)
+        vector_.add(Me.f_anyType)
+        vector_.add(Me.getObjectConfigFile())
+        vector_.add(Encoder.encode(JString.getBytes(JR.toString(Me.getObjectConfigInterface()))))
+        vector_.add(Me.f_templateFileName)
+        vector_.add(Me.f_template)
+        vector_.add(Me.f_dataFileName)
+        vector_.add(Encoder.encode(JString.getBytes(Me.f_data)))
+        Dim calendar_ As Calendar = Calendar.getInstance()
+        Dim time As String = JString.newString(JR.toString(JR.boxLong(calendar_.getTimeInMillis())))
+        vector_.add(time)
+        vector_.add(time)
+        Return vector_
         End Function
     
 

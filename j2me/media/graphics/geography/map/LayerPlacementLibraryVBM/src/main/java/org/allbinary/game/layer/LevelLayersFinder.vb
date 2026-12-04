@@ -42,17 +42,17 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Function [get](ByVal hashtable As ABHashtable) As BasicArrayList
-        Dim smallIntegerSingletonFactory As SmallIntegerSingletonFactory = SmallIntegerSingletonFactory.getInstance()
+        Public Overridable Overloads Function [get](ByVal hashtable_ As ABHashtable) As BasicArrayList
+        Dim smallIntegerSingletonFactory_ As SmallIntegerSingletonFactory = SmallIntegerSingletonFactory.getInstance()
         Dim list As BasicArrayList = New BasicArrayListD()
-        Dim enumeration As Enumeration = hashtable.keys()
+        Dim enumeration_ As Enumeration = hashtable_.keys()
         Dim layerHashtableCanBeNull As ABHashtable = Nothing
         Dim integerCanBeNull As Object = Nothing
         Dim cachedIntegerCanBeNull As Object = Nothing
-        Do While Me.f_enumerationUtil.hasMoreElements(enumeration)
-            layerHashtableCanBeNull = CType(hashtable.[get](CObj(Me.f_enumerationUtil.nextElement(enumeration))), ABHashtable)
+        Do While Me.f_enumerationUtil.hasMoreElements(enumeration_)
+            layerHashtableCanBeNull = CType(hashtable_.[get](CObj(Me.f_enumerationUtil.nextElement(enumeration_))), ABHashtable)
             integerCanBeNull = CObj(layerHashtableCanBeNull.[get](CObj(Layer.f_ID)))
-            cachedIntegerCanBeNull = smallIntegerSingletonFactory.getAt(JR.intValue(integerCanBeNull))
+            cachedIntegerCanBeNull = smallIntegerSingletonFactory_.getAt(JR.intValue(integerCanBeNull))
             If Not (list.contains(cachedIntegerCanBeNull)) Then
                 list.add(cachedIntegerCanBeNull)
             End If

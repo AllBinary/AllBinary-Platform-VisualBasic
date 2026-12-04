@@ -27,7 +27,7 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Sub updateMeasurement(ByVal graphics As Graphics)
+        Public Overridable Overloads Sub updateMeasurement(ByVal graphics_ As Graphics)
         End Sub
 
         Private Sub jimpl_UpdateMyFontInterface_updateMeasurement_1(ByVal jp0 As Graphics) Implements UpdateMyFontInterface.updateMeasurement

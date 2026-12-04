@@ -44,9 +44,9 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Sub addListener(ByVal analogControllerConfigurationEventListenerInterface As AnalogControllerConfigurationEventListenerInterface)
-        If Not (Me.f_list.contains(analogControllerConfigurationEventListenerInterface)) Then
-            Me.f_list.add(analogControllerConfigurationEventListenerInterface)
+        Public Overridable Overloads Sub addListener(ByVal analogControllerConfigurationEventListenerInterface_ As AnalogControllerConfigurationEventListenerInterface)
+        If Not (Me.f_list.contains(analogControllerConfigurationEventListenerInterface_)) Then
+            Me.f_list.add(analogControllerConfigurationEventListenerInterface_)
         End If
         End Sub
     
@@ -57,9 +57,9 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overloads Overrides Sub removeListener(ByVal eventListenerInterface As EventListenerInterface)
-        Me.f_list.remove(eventListenerInterface)
-        MyBase.removeListener(eventListenerInterface)
+        Public Overloads Overrides Sub removeListener(ByVal eventListenerInterface_ As EventListenerInterface)
+        Me.f_list.remove(eventListenerInterface_)
+        MyBase.removeListener(eventListenerInterface_)
         End Sub
     
 
@@ -87,9 +87,9 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overloads Overrides Sub process(ByVal eventObject As AllBinaryEventObject, ByVal eventListenerInterface As EventListenerInterface)
-        Dim analogControllerConfigurationEventListenerInterface As AnalogControllerConfigurationEventListenerInterface = (CType(eventListenerInterface, AnalogControllerConfigurationEventListenerInterface))
-        analogControllerConfigurationEventListenerInterface.onAnalogControllerConfigurationEvent(CType(eventObject, AnalogControllerConfigurationEvent))
+        Public Overloads Overrides Sub process(ByVal eventObject As AllBinaryEventObject, ByVal eventListenerInterface_ As EventListenerInterface)
+        Dim analogControllerConfigurationEventListenerInterface_ As AnalogControllerConfigurationEventListenerInterface = (CType(eventListenerInterface_, AnalogControllerConfigurationEventListenerInterface))
+        analogControllerConfigurationEventListenerInterface_.onAnalogControllerConfigurationEvent(CType(eventObject, AnalogControllerConfigurationEvent))
         End Sub
     End Class
 

@@ -21,16 +21,16 @@ Imports Microsoft.VisualBasic
 Namespace AllBinary
 
     Public Interface ThirdPartyInApplicationPurchaseInterface
-        Overloads Function isPurchased(ByVal lockableFeature As LockableFeature) As Boolean
+        Overloads Function isPurchased(ByVal lockableFeature_ As LockableFeature) As Boolean
         Overloads Sub onCreate(ByVal anyType As Object, ByVal stateObject As Object)
         Overloads Sub onDestroy()
         Overloads Sub onStart()
         Overloads Sub onActivityResult(ByVal requestCode As Integer, ByVal resultCode As Integer, ByVal dataObject As Object)
         Overloads Sub onSaveInstanceState(ByVal anyType As Object)
         Overloads Sub onStop()
-        Overloads Sub requestPurchase(ByVal lockableFeature As LockableFeature)
+        Overloads Sub requestPurchase(ByVal lockableFeature_ As LockableFeature)
         Overloads Sub requestReceipts()
-        Overloads Sub add(ByVal lockableFeature As LockableFeature)
+        Overloads Sub add(ByVal lockableFeature_ As LockableFeature)
         Overloads Function getUserName() As String
         Overloads Function isEnabled() As Boolean
     End Interface

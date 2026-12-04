@@ -43,30 +43,30 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Function getInstance(ByVal node As Node) As TransformInfoProperties
-        Dim transformInfoChildNodeList As NodeList = node.getChildNodes()
-        Dim transformInfoData As TransformInfoData = TransformInfoData.getInstance()
-        Dim attributes As NamedNodeMap = node.getAttributes()
-        Dim attrNode As Attr = CType(attributes.getNamedItem(transformInfoData.f_NAME), Attr)
+        Public Overridable Overloads Function getInstance(ByVal node_ As Node) As TransformInfoProperties
+        Dim transformInfoChildNodeList As NodeList = node_.getChildNodes()
+        Dim transformInfoData_ As TransformInfoData = TransformInfoData.getInstance()
+        Dim attributes As NamedNodeMap = node_.getAttributes()
+        Dim attrNode As Attr = CType(attributes.getNamedItem(transformInfoData_.f_NAME), Attr)
         Dim name As String = attrNode.getValue()
         If LogConfigTypes.f_LOGGING.contains(LogConfigTypeFactory.getInstance().f_VIEW) Then
             Me.f_logUtil.putF(JR.str(CommonLabels.getInstance().f_NEXT) & " View Name: " & JR.str(name), Me, "toTransformInfoPropertiesHashMap()")
         End If
-        Dim labelNode As Node = DomSearchHelper.getNodeNoThrow(transformInfoData.f_LABEL, transformInfoChildNodeList)
+        Dim labelNode As Node = DomSearchHelper.getNodeNoThrow(transformInfoData_.f_LABEL, transformInfoChildNodeList)
         Dim label As String = DomNodeHelper.getTextNodesValue(labelNode)
         If label Is Nothing Then
             label = name
         End If
-        Dim descriptionNode As Node = DomSearchHelper.getNode(transformInfoData.f_DESCRIPTION, transformInfoChildNodeList)
+        Dim descriptionNode As Node = DomSearchHelper.getNode(transformInfoData_.f_DESCRIPTION, transformInfoChildNodeList)
         Dim description As String = DomNodeHelper.getTextNodesValue(descriptionNode)
-        Dim objectFileNode As Node = DomSearchHelper.getNode(transformInfoData.f_OBJECTFILENAME, transformInfoChildNodeList)
+        Dim objectFileNode As Node = DomSearchHelper.getNode(transformInfoData_.f_OBJECTFILENAME, transformInfoChildNodeList)
         Dim objectFileName As String = DomNodeHelper.getTextNodeValue(objectFileNode)
-        Dim objectConfigFileNode As Node = DomSearchHelper.getNode(transformInfoData.f_OBJECTCONFIGFILENAME, transformInfoChildNodeList)
+        Dim objectConfigFileNode As Node = DomSearchHelper.getNode(transformInfoData_.f_OBJECTCONFIGFILENAME, transformInfoChildNodeList)
         Dim objectConfigFileName As String = DomNodeHelper.getTextNodeValue(objectConfigFileNode)
-        Dim templateFileNode As Node = DomSearchHelper.getNode(transformInfoData.f_TEMPLATEFILENAME, transformInfoChildNodeList)
+        Dim templateFileNode As Node = DomSearchHelper.getNode(transformInfoData_.f_TEMPLATEFILENAME, transformInfoChildNodeList)
         Dim templateFileName As String = DomNodeHelper.getTextNodeValue(templateFileNode)
-        Dim transformInfoProperties As TransformInfoProperties = New TransformInfoProperties(name, label, description, objectFileName, objectConfigFileName, templateFileName)
-        Return transformInfoProperties
+        Dim transformInfoProperties_ As TransformInfoProperties = New TransformInfoProperties(name, label, description, objectFileName, objectConfigFileName, templateFileName)
+        Return transformInfoProperties_
         End Function
     End Class
 

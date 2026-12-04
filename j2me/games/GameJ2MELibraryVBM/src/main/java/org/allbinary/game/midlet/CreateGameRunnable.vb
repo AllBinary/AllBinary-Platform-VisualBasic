@@ -34,10 +34,10 @@ Namespace AllBinary
         End Sub
     
 
-        Public Sub New(ByVal demoGameMidlet As DemoGameMidlet, ByVal hashtable As ABHashtable)
+        Public Sub New(ByVal demoGameMidlet_ As DemoGameMidlet, ByVal hashtable_ As ABHashtable)
             Me.jfields_CreateGameRunnable()
-        Me.f_demoGameMidlet = demoGameMidlet
-        Me.f_hashtable = hashtable
+        Me.f_demoGameMidlet = demoGameMidlet_
+        Me.f_hashtable = hashtable_
         Me.f_startGameMidletEvent = New DemoGameMidletEvent(Me, DemoGameMidletStateFactory.getInstance().f_START_GAME)
         End Sub
     
@@ -45,8 +45,8 @@ Namespace AllBinary
         Public Overridable Overloads Sub run()
         Try
             Me.f_logUtil.putF(Me.f_commonStrings.f_START_RUNNABLE, Me, Me.f_commonStrings.f_RUN)
-            Dim progressCanvas As ProgressCanvas = ProgressCanvasFactory.getInstance()
-            Me.f_demoGameMidlet.commandAction(MyCommandsFactory.getInstance().f_SET_DISPLAYABLE, progressCanvas)
+            Dim progressCanvas_ As ProgressCanvas = ProgressCanvasFactory.getInstance()
+            Me.f_demoGameMidlet.commandAction(MyCommandsFactory.getInstance().f_SET_DISPLAYABLE, progressCanvas_)
             Me.f_demoGameMidlet.stopGameCanvasRunnableInterface()
             Me.f_demoGameMidlet.setGameCanvasRunnableInterface(Me.f_demoGameMidlet.createGameCanvasRunnableInterface())
             Me.f_demoGameMidlet.getGameCanvasRunnableInterface().setLoadStateHashtable(Me.f_hashtable)

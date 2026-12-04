@@ -33,18 +33,18 @@ Namespace AllBinary
     
 
         Public Sub New(ByVal tileTypeToTileIdsMap As ABHashtable, ByVal maxTileId As Integer)
-        Dim commonStrings As CommonStrings = CommonStrings.getInstance()
-        Me.f_logUtil.putF(commonStrings.f_START, Me, commonStrings.f_CONSTRUCTOR)
+        Dim commonStrings_ As CommonStrings = CommonStrings.getInstance()
+        Me.f_logUtil.putF(commonStrings_.f_START, Me, commonStrings_.f_CONSTRUCTOR)
         Me.f_maxTileId = maxTileId
-        Dim basicTopViewGeographicMapStrings As BasicTopViewGeographicMapStrings = BasicTopViewGeographicMapStrings.getInstance()
-        Dim geographicMapCellTypeFactory As GeographicMapCellTypeFactory = GeographicMapCellTypeFactory.getInstance()
-        Dim geographicMapCellTypeArray As GeographicMapCellType() = geographicMapCellTypeFactory.getGeographicMapCellTypeArray()
+        Dim basicTopViewGeographicMapStrings_ As BasicTopViewGeographicMapStrings = BasicTopViewGeographicMapStrings.getInstance()
+        Dim geographicMapCellTypeFactory_ As GeographicMapCellTypeFactory = GeographicMapCellTypeFactory.getInstance()
+        Dim geographicMapCellTypeArray As GeographicMapCellType() = geographicMapCellTypeFactory_.getGeographicMapCellTypeArray()
         Dim type As Integer = 0
         If geographicMapCellTypeArray(type) Is Nothing Then
             JR.ignore(New RaceTrackGeographicMapCellType(CommonStrings.getInstance().f_UNKNOWN, type, 999, 0))
         Else
         End If
-        Dim BLOCK_CELL_TYPE As BasicTopViewGeographicMapCellType = BasicTopViewGeographicMapCellType.createType(basicTopViewGeographicMapStrings.f_DEFAULT, 1, 1)
+        Dim BLOCK_CELL_TYPE As BasicTopViewGeographicMapCellType = BasicTopViewGeographicMapCellType.createType(basicTopViewGeographicMapStrings_.f_DEFAULT, 1, 1)
         Dim OFF_MAP_CELL_TYPE As BasicTopViewGeographicMapCellType = BLOCK_CELL_TYPE
         Dim FLOOR_CELL_TYPE As BasicTopViewGeographicMapCellType = BLOCK_CELL_TYPE
         Dim DOOR_CELL_TYPE As BasicTopViewGeographicMapCellType = BLOCK_CELL_TYPE
@@ -61,26 +61,26 @@ Namespace AllBinary
         Do While index < size
             key = CType(keyArray(index), String)
             idsWithTypeList = CType(tileTypeToTileIdsMap.[get](key), BasicArrayList)
-            If JString.equals(key, basicTopViewGeographicMapStrings.f_WALL) Then
-                basicPlatormGeographicMapCellType = New BasicTopViewGeographicMapCellType(basicTopViewGeographicMapStrings.f_WALL, idsWithTypeList, 1000)
+            If JString.equals(key, basicTopViewGeographicMapStrings_.f_WALL) Then
+                basicPlatormGeographicMapCellType = New BasicTopViewGeographicMapCellType(basicTopViewGeographicMapStrings_.f_WALL, idsWithTypeList, 1000)
                 BLOCK_CELL_TYPE = basicPlatormGeographicMapCellType
-            ElseIf JString.equals(key, basicTopViewGeographicMapStrings.f_OFF_MAP) Then
-                basicPlatormGeographicMapCellType = New BasicTopViewGeographicMapCellType(basicTopViewGeographicMapStrings.f_OFF_MAP, idsWithTypeList, 1001)
+            ElseIf JString.equals(key, basicTopViewGeographicMapStrings_.f_OFF_MAP) Then
+                basicPlatormGeographicMapCellType = New BasicTopViewGeographicMapCellType(basicTopViewGeographicMapStrings_.f_OFF_MAP, idsWithTypeList, 1001)
                 OFF_MAP_CELL_TYPE = basicPlatormGeographicMapCellType
-            ElseIf JString.equals(key, basicTopViewGeographicMapStrings.f_FLOOR) Then
-                basicPlatormGeographicMapCellType = New BasicTopViewGeographicMapCellType(basicTopViewGeographicMapStrings.f_FLOOR, idsWithTypeList, 1)
+            ElseIf JString.equals(key, basicTopViewGeographicMapStrings_.f_FLOOR) Then
+                basicPlatormGeographicMapCellType = New BasicTopViewGeographicMapCellType(basicTopViewGeographicMapStrings_.f_FLOOR, idsWithTypeList, 1)
                 FLOOR_CELL_TYPE = basicPlatormGeographicMapCellType
-            ElseIf JString.equals(key, basicTopViewGeographicMapStrings.f_DOOR) Then
-                basicPlatormGeographicMapCellType = New BasicTopViewGeographicMapCellType(basicTopViewGeographicMapStrings.f_DOOR, idsWithTypeList, 1)
+            ElseIf JString.equals(key, basicTopViewGeographicMapStrings_.f_DOOR) Then
+                basicPlatormGeographicMapCellType = New BasicTopViewGeographicMapCellType(basicTopViewGeographicMapStrings_.f_DOOR, idsWithTypeList, 1)
                 DOOR_CELL_TYPE = basicPlatormGeographicMapCellType
-            ElseIf JString.equals(key, basicTopViewGeographicMapStrings.f_STAIRS_UP) Then
-                basicPlatormGeographicMapCellType = New BasicTopViewGeographicMapCellType(basicTopViewGeographicMapStrings.f_STAIRS_UP, idsWithTypeList, 1)
+            ElseIf JString.equals(key, basicTopViewGeographicMapStrings_.f_STAIRS_UP) Then
+                basicPlatormGeographicMapCellType = New BasicTopViewGeographicMapCellType(basicTopViewGeographicMapStrings_.f_STAIRS_UP, idsWithTypeList, 1)
                 STAIRS_UP_CELL_TYPE = basicPlatormGeographicMapCellType
-            ElseIf JString.equals(key, basicTopViewGeographicMapStrings.f_STAIRS_DOWN) Then
-                basicPlatormGeographicMapCellType = New BasicTopViewGeographicMapCellType(basicTopViewGeographicMapStrings.f_STAIRS_DOWN, idsWithTypeList, 1)
+            ElseIf JString.equals(key, basicTopViewGeographicMapStrings_.f_STAIRS_DOWN) Then
+                basicPlatormGeographicMapCellType = New BasicTopViewGeographicMapCellType(basicTopViewGeographicMapStrings_.f_STAIRS_DOWN, idsWithTypeList, 1)
                 STAIRS_DOWN_CELL_TYPE = basicPlatormGeographicMapCellType
-            ElseIf JString.equals(key, basicTopViewGeographicMapStrings.f_OTHER) Then
-                basicPlatormGeographicMapCellType = New BasicTopViewGeographicMapCellType(basicTopViewGeographicMapStrings.f_OTHER, idsWithTypeList, 1)
+            ElseIf JString.equals(key, basicTopViewGeographicMapStrings_.f_OTHER) Then
+                basicPlatormGeographicMapCellType = New BasicTopViewGeographicMapCellType(basicTopViewGeographicMapStrings_.f_OTHER, idsWithTypeList, 1)
                 OTHER_CELL_TYPE = basicPlatormGeographicMapCellType
             End If
         jcontinue1:
@@ -97,12 +97,12 @@ Namespace AllBinary
         Me.f_OTHER_CELL_TYPE = OTHER_CELL_TYPE
         type = Me.f_maxTileId - 1
         If geographicMapCellTypeArray(type) Is Nothing Then
-            JR.ignore(New RaceTrackGeographicMapCellType(commonStrings.f_START, type, 1, 0))
+            JR.ignore(New RaceTrackGeographicMapCellType(commonStrings_.f_START, type, 1, 0))
         Else
         End If
         type = Me.f_maxTileId - 2
         If geographicMapCellTypeArray(type) Is Nothing Then
-            JR.ignore(New RaceTrackGeographicMapCellType(commonStrings.f_START, type, 1, 0))
+            JR.ignore(New RaceTrackGeographicMapCellType(commonStrings_.f_START, type, 1, 0))
         Else
         End If
         End Sub

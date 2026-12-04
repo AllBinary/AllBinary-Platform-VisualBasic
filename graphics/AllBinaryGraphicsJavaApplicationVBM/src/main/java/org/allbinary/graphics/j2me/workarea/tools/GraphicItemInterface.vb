@@ -22,10 +22,10 @@ Namespace AllBinary
 
     Public Interface GraphicItemInterface
         Overloads Function getName() As String
-        Overloads Sub setColor(ByVal color As Color)
+        Overloads Sub setColor(ByVal color_ As Color)
         Overloads Function getTreeNode() As MutableTreeNode
         Overloads Function getPointsInterface() As Points
-        Overloads Sub setPointsInterface(ByVal points As Points)
+        Overloads Sub setPointsInterface(ByVal points_ As Points)
         Overloads Function isValid() As Boolean
         Overloads Function isActive() As Boolean
         Overloads Sub deactivate()
@@ -38,19 +38,19 @@ Namespace AllBinary
         Overloads Sub addAngle(ByVal angle As Double)
         Overloads Function getAngle() As Double
         Overloads Sub paint(ByVal g As Graphics, ByVal canvasAngle As Object, ByVal dimension As IntegerDimension, ByVal x As Integer, ByVal y As Integer)
-        Overloads Function toDom(ByVal canvasDom As CanvasDom) As Node
+        Overloads Function toDom(ByVal canvasDom_ As CanvasDom) As Node
         Overloads Function removePoint() As GPoint
         Overloads Sub addPoint(ByVal point As GPoint)
-        Overloads Sub mouseClicked(ByVal mouseEvent As MouseEvent, ByVal xPixelsPerCell As Integer, ByVal yPixelsPerCell As Integer)
-        Overloads Sub mouseEntered(ByVal mouseEvent As MouseEvent)
-        Overloads Sub mouseExited(ByVal mouseEvent As MouseEvent)
-        Overloads Sub mousePressed(ByVal mouseEvent As MouseEvent, ByVal xPixelsPerCell As Integer, ByVal yPixelsPerCell As Integer)
-        Overloads Sub mouseReleased(ByVal mouseEvent As MouseEvent, ByVal xPixelsPerCell As Integer, ByVal yPixelsPerCell As Integer)
-        Overloads Sub mouseDragged(ByVal mouseEvent As MouseEvent, ByVal xPixelsPerCell As Integer, ByVal yPixelsPerCell As Integer)
-        Overloads Sub mouseMoved(ByVal mouseEvent As MouseEvent, ByVal xPixelsPerCell As Integer, ByVal yPixelsPerCell As Integer)
-        Overloads Sub keyPressed(ByVal keyEvent As KeyEvent)
-        Overloads Sub keyReleased(ByVal keyEvent As KeyEvent)
-        Overloads Sub keyTyped(ByVal keyEvent As KeyEvent)
+        Overloads Sub mouseClicked(ByVal mouseEvent_ As MouseEvent, ByVal xPixelsPerCell As Integer, ByVal yPixelsPerCell As Integer)
+        Overloads Sub mouseEntered(ByVal mouseEvent_ As MouseEvent)
+        Overloads Sub mouseExited(ByVal mouseEvent_ As MouseEvent)
+        Overloads Sub mousePressed(ByVal mouseEvent_ As MouseEvent, ByVal xPixelsPerCell As Integer, ByVal yPixelsPerCell As Integer)
+        Overloads Sub mouseReleased(ByVal mouseEvent_ As MouseEvent, ByVal xPixelsPerCell As Integer, ByVal yPixelsPerCell As Integer)
+        Overloads Sub mouseDragged(ByVal mouseEvent_ As MouseEvent, ByVal xPixelsPerCell As Integer, ByVal yPixelsPerCell As Integer)
+        Overloads Sub mouseMoved(ByVal mouseEvent_ As MouseEvent, ByVal xPixelsPerCell As Integer, ByVal yPixelsPerCell As Integer)
+        Overloads Sub keyPressed(ByVal keyEvent_ As KeyEvent)
+        Overloads Sub keyReleased(ByVal keyEvent_ As KeyEvent)
+        Overloads Sub keyTyped(ByVal keyEvent_ As KeyEvent)
         Overloads Function duplicate() As GraphicItemInterface
     End Interface
 

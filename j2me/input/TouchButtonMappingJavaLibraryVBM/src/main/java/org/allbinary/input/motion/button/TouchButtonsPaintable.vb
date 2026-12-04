@@ -33,22 +33,22 @@ Namespace AllBinary
         End Sub
     
 
-        Public Sub New(ByVal basicColor As BasicColor)
+        Public Sub New(ByVal basicColor_ As BasicColor)
             Me.jfields_TouchButtonsPaintable()
-        Me.f_foregroundBasicColor = basicColor
-        Me.f_foregroundColor = basicColor.intValue()
+        Me.f_foregroundBasicColor = basicColor_
+        Me.f_foregroundColor = basicColor_.intValue()
         End Sub
     
 
-        Public Overloads Overrides Sub paint(ByVal graphics As Graphics)
+        Public Overloads Overrides Sub paint(ByVal graphics_ As Graphics)
         Dim list As BasicArrayList = Me.f_touchButtonFactory.getList()
-        Me.f_basicSetColorUtil.setBasicColorP3(graphics, Me.f_foregroundBasicColor, Me.f_foregroundColor)
-        Dim touchButton As TouchButton = Nothing
+        Me.f_basicSetColorUtil.setBasicColorP3(graphics_, Me.f_foregroundBasicColor, Me.f_foregroundColor)
+        Dim touchButton_ As TouchButton = Nothing
         If True Then
         Dim index As Integer = list.size()
         Do While (JR.preDec(index)) >= 0
-            touchButton = CType(list.f_objectArray(index), TouchButton)
-            touchButton.paint(graphics)
+            touchButton_ = CType(list.f_objectArray(index), TouchButton)
+            touchButton_.paint(graphics_)
         jcontinue1:
         Loop
         End If
@@ -56,8 +56,8 @@ Namespace AllBinary
         If True Then
         Dim index As Integer = list.size()
         Do While (JR.preDec(index)) >= 0
-            touchButton = CType(list.f_objectArray(index), TouchButton)
-            touchButton.paintHint(graphics)
+            touchButton_ = CType(list.f_objectArray(index), TouchButton)
+            touchButton_.paintHint(graphics_)
         jcontinue2:
         Loop
         End If

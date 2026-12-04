@@ -43,12 +43,12 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Function generateComponentsFromObjectConfig(ByVal abeClientInformation As AbeClientInformationInterface, ByVal transformInfoInterface As TransformInfoInterface, ByVal group As String) As String
+        Public Overridable Overloads Function generateComponentsFromObjectConfig(ByVal abeClientInformation As AbeClientInformationInterface, ByVal transformInfoInterface_ As TransformInfoInterface, ByVal group As String) As String
         If LogConfigTypes.f_LOGGING.contains(LogConfigTypeFactory.getInstance().f_VIEW) Then
             Me.f_logUtil.putF("Started Group: " & JR.str(group), Me, "generateComponentsFromObjectConfig(2)")
         End If
-        Dim transformInfoObjectConfigInterface As TransformInfoObjectConfigInterface = transformInfoInterface.getObjectConfigInterface()
-        Dim result As String = Me.generateComponentsFromObjectConfig(abeClientInformation, transformInfoObjectConfigInterface, transformInfoInterface, group)
+        Dim transformInfoObjectConfigInterface_ As TransformInfoObjectConfigInterface = transformInfoInterface_.getObjectConfigInterface()
+        Dim result As String = Me.generateComponentsFromObjectConfig(abeClientInformation, transformInfoObjectConfigInterface_, transformInfoInterface_, group)
         If LogConfigTypes.f_LOGGING.contains(LogConfigTypeFactory.getInstance().f_VIEW) Then
             Me.f_logUtil.putF("End Group: " & JR.str(group), Me, "generateComponentsFromObjectConfig(2)")
         End If
@@ -56,11 +56,11 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Function generateComponentsFromObjectConfig(ByVal abeClientInformation As AbeClientInformationInterface, ByVal transformInfoObjectConfigInterface As TransformInfoObjectConfigInterface, ByVal transformInfoInterface As TransformInfoInterface, ByVal group As String) As String
+        Public Overridable Overloads Function generateComponentsFromObjectConfig(ByVal abeClientInformation As AbeClientInformationInterface, ByVal transformInfoObjectConfigInterface_ As TransformInfoObjectConfigInterface, ByVal transformInfoInterface_ As TransformInfoInterface, ByVal group As String) As String
         If LogConfigTypes.f_LOGGING.contains(LogConfigTypeFactory.getInstance().f_VIEW) Then
             Me.f_logUtil.putF("Started Group: " & JR.str(group), Me, "generateComponentsFromObjectConfig()")
         End If
-        Dim transformInfoObjectConfigComponentVector As BasicArrayList = transformInfoObjectConfigInterface.getTransformsGroup(group)
+        Dim transformInfoObjectConfigComponentVector As BasicArrayList = transformInfoObjectConfigInterface_.getTransformsGroup(group)
         If LogConfigTypes.f_LOGGING.contains(LogConfigTypeFactory.getInstance().f_VIEW) Then
             Dim stringBuffer As StringMaker = New StringMaker()
             stringBuffer.append("Processing ")
@@ -77,7 +77,7 @@ Namespace AllBinary
         Dim index As Integer = 0
         Do While index < size
             Dim transformInfoObjectConfigComponent As TransformInfoDomNode = CType(transformInfoObjectConfigComponentVector.[get](index), TransformInfoDomNode)
-            TransformGeneratorUtil.getInstance().generate(abeClientInformation, transformInfoObjectConfigComponent, transformInfoInterface)
+            TransformGeneratorUtil.getInstance().generate(abeClientInformation, transformInfoObjectConfigComponent, transformInfoInterface_)
         jcontinue1:
             index += 1
         Loop
@@ -88,7 +88,7 @@ Namespace AllBinary
         End If
         Dim stringBuffer As StringMaker = New StringMaker()
         stringBuffer.append("<!-- Generated all template views successfully for View: ")
-        stringBuffer.append(transformInfoInterface.getName())
+        stringBuffer.append(transformInfoInterface_.getName())
         stringBuffer.append("-->")
         Return JR.toString(stringBuffer)
         End Function

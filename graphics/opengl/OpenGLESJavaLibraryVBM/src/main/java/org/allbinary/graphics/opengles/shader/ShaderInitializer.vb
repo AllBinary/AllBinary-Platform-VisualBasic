@@ -42,7 +42,7 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Function init(ByVal gl As GL10, ByVal shader As Shader(), ByVal attributeArray As String()) As Integer
+        Public Overridable Overloads Function init(ByVal gl_ As GL10, ByVal shader_ As Shader(), ByVal attributeArray As String()) As Integer
         Return -1
         End Function
     End Class

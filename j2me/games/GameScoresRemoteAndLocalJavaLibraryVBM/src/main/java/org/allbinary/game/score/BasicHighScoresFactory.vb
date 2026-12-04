@@ -43,21 +43,21 @@ Namespace AllBinary
         End Sub
     
 
-        Public Sub New(ByVal abeClientInformation As AbeClientInformationInterface, ByVal softwareInformation As SoftwareInformation)
+        Public Sub New(ByVal abeClientInformation As AbeClientInformationInterface, ByVal softwareInformation_ As SoftwareInformation)
             Me.jfields_BasicHighScoresFactory()
         Me.f_abeClientInformation = abeClientInformation
-        Me.f_softwareInformation = softwareInformation
+        Me.f_softwareInformation = softwareInformation_
         End Sub
     
 
-        Public Overloads Overrides Sub fetchHighScores(ByVal gameInfo As GameInfo, ByVal highScoresResultsListener As HighScoresResultsListener)
+        Public Overloads Overrides Sub fetchHighScores(ByVal gameInfo_ As GameInfo, ByVal highScoresResultsListener_ As HighScoresResultsListener)
         Me.f_logUtil.putF("Getting Remote/Local HighScores", Me, Me.f_FETCH)
-        Me.fetchHighScoresPreload(gameInfo, highScoresResultsListener, True)
+        Me.fetchHighScoresPreload(gameInfo_, highScoresResultsListener_, True)
         End Sub
     
 
-        Public Overloads Overrides Sub fetchHighScoresPreload(ByVal gameInfo As GameInfo, ByVal highScoresResultsListener As HighScoresResultsListener, ByVal preload As Boolean)
-        SecondaryThreadPool.getInstance().runTask(New BasicHighScoresFactory_jAnon1(Me, gameInfo, preload, highScoresResultsListener))
+        Public Overloads Overrides Sub fetchHighScoresPreload(ByVal gameInfo_ As GameInfo, ByVal highScoresResultsListener_ As HighScoresResultsListener, ByVal preload As Boolean)
+        SecondaryThreadPool.getInstance().runTask(New BasicHighScoresFactory_jAnon1(Me, gameInfo_, preload, highScoresResultsListener_))
         End Sub
     
 
@@ -90,27 +90,27 @@ Namespace AllBinary
         End Sub
 
         Public Overloads Overrides Sub run()
-                Dim logUtil As LogUtil = LogUtil.getInstance()
+                Dim logUtil_ As LogUtil = LogUtil.getInstance()
                 Try
-                    logUtil.putF(Me.jouter.f_commonStrings.f_START, Me, Me.jouter.f_FETCH)
+                    logUtil_.putF(Me.jouter.f_commonStrings.f_START, Me, Me.jouter.f_FETCH)
                     Me.jouter.f_highScoresArray(0) = RecordStoreHighScores.getInstance(Me.jouter.f_abeClientInformation, Me.jc_gameInfo, Me.jouter.f_TOP, Me.jouter.f_PERSONAL_HIGH_SCORES, Me.jouter.f_SCORES, New ScoreComparator(True))
-                    Dim gameType As GameType = Me.jc_gameInfo.getGameType()
-                    Dim gameTypeFactory As GameTypeFactory = GameTypeFactory.getInstance()
+                    Dim gameType_ As GameType = Me.jc_gameInfo.getGameType()
+                    Dim gameTypeFactory_ As GameTypeFactory = GameTypeFactory.getInstance()
                     Dim gameInfo2 As GameInfo = Me.jc_gameInfo
-                    If (JR.same(gameType, gameTypeFactory.f_SINGLE_PLAYER)) OrElse (JR.same(gameType, gameTypeFactory.f_BOT)) Then
+                    If (JR.same(gameType_, gameTypeFactory_.f_SINGLE_PLAYER)) OrElse (JR.same(gameType_, gameTypeFactory_.f_BOT)) Then
                         gameInfo2 = BasicHighScoresGameInfoFactory.getInstance().f_SINGLE_PLAYER_SERVER
-                    ElseIf JR.same(gameType, gameTypeFactory.f_MULTI_PLAYER) Then
+                    ElseIf JR.same(gameType_, gameTypeFactory_.f_MULTI_PLAYER) Then
                         gameInfo2 = BasicHighScoresGameInfoFactory.getInstance().f_MULTI_PLAYER_SERVER
                     End If
                     Me.jouter.f_highScoresArray(1) = RemoteHighScores.getInstancePreload(Me.jouter.f_abeClientInformation, Me.jouter.f_softwareInformation, gameInfo2, Me.jouter.f_WORLD_TOP_SCORES, Me.jouter.f_SCORES, BooleanFactory.getInstance().f_FALSE, Me.jc_preload)
-                    logUtil.putF(Me.jouter.f_commonStrings.f_END, Me, Me.jouter.f_FETCH)
+                    logUtil_.putF(Me.jouter.f_commonStrings.f_END, Me, Me.jouter.f_FETCH)
                     LastFetchHighScoresFactory.getInstance().f_highScoresArray = Me.jouter.f_highScoresArray
                     Me.jc_highScoresResultsListener.setHighScoresArray(Me.jouter.f_highScoresArray)
                 Catch jex1 As System.Exception
                     Dim jt1 As Object = JR.throwable(jex1)
                     If TypeOf jt1 Is JException Then
                         Dim e As JException = jt1
-                    logUtil.put(Me.jouter.f_commonStrings.f_EXCEPTION, Me, Me.jouter.f_FETCH, e)
+                    logUtil_.put(Me.jouter.f_commonStrings.f_EXCEPTION, Me, Me.jouter.f_FETCH, e)
                     Else
                         Throw
                     End If

@@ -30,26 +30,26 @@ Namespace AllBinary
         End Sub
     
 
-        Public Sub New(ByVal userInterface As UserInterface)
+        Public Sub New(ByVal userInterface_ As UserInterface)
             Me.jfields_UserEmailEventListenerModule()
-        Me.f_userInterface = userInterface
+        Me.f_userInterface = userInterface_
         End Sub
     
 
-        Public Overridable Overloads Sub onEmailSendFailure(ByVal emailEvent As EmailEvent)
+        Public Overridable Overloads Sub onEmailSendFailure(ByVal emailEvent_ As EmailEvent)
         Dim [to] As String = Me.f_userInterface.getSecondaryEmail()
-        Dim email As BasicEmail = New BasicEmail(emailEvent.getEmailInfo(), [to])
-        EmailQueueFactory.getInstance().offer(CType(email.getEmail(), EmailInterface))
+        Dim email_ As BasicEmail = New BasicEmail(emailEvent_.getEmailInfo(), [to])
+        EmailQueueFactory.getInstance().offer(CType(email_.getEmail(), EmailInterface))
         End Sub
     
 
-        Public Overridable Overloads Sub onEmailSendRequest(ByVal emailEvent As EmailEvent)
+        Public Overridable Overloads Sub onEmailSendRequest(ByVal emailEvent_ As EmailEvent)
         If LogConfigTypes.f_LOGGING.contains(LogConfigTypeFactory.getInstance().f_EMAILLOGGING) Then
-            Me.f_logUtil.putF("Add Email To Que For Sending: " & JR.str(JR.toString(emailEvent)), Me, "onEmailSendRequest")
+            Me.f_logUtil.putF("Add Email To Que For Sending: " & JR.str(JR.toString(emailEvent_)), Me, "onEmailSendRequest")
         End If
         Dim [to] As String = Me.f_userInterface.getMainEmail()
-        Dim email As BasicEmail = New BasicEmail(emailEvent.getEmailInfo(), [to])
-        EmailQueueFactory.getInstance().offer(CType(email.getEmail(), EmailInterface))
+        Dim email_ As BasicEmail = New BasicEmail(emailEvent_.getEmailInfo(), [to])
+        EmailQueueFactory.getInstance().offer(CType(email_.getEmail(), EmailInterface))
         End Sub
 
         Private Sub jimpl_UserEmailEventListenerInterface_onEmailSendRequest_1(ByVal jp0 As EmailEvent) Implements UserEmailEventListenerInterface.onEmailSendRequest

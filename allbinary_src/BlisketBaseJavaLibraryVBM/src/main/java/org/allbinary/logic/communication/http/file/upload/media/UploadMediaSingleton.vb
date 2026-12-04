@@ -45,16 +45,16 @@ Namespace AllBinary
         Dim index As Integer = 0
         Do While index < size
             Dim mediaDataName As String = CType(mediaDataNameArray(index), String)
-            Dim mediaData As MediaData = CType(hashMap.[get](mediaDataName), MediaData)
-            Me.f_readerFileTypesHashMap.put(mediaData.getName(), mediaData.[getType]())
+            Dim mediaData_ As MediaData = CType(hashMap.[get](mediaDataName), MediaData)
+            Me.f_readerFileTypesHashMap.put(mediaData_.getName(), mediaData_.[getType]())
         jcontinue1:
             index += 1
         Loop
         End If
         jbreak1:
-        Dim mediaIOUtil As MediaIOUtil = MediaIOUtil.getInstance()
+        Dim mediaIOUtil_ As MediaIOUtil = MediaIOUtil.getInstance()
         Dim RESIZABLE_MEDIA As String = MediaTypeData.getInstance().f_RESIZABLE_MEDIA
-        Dim readerFileTypes As String() = mediaIOUtil.getReaderFormatNames()
+        Dim readerFileTypes As String() = mediaIOUtil_.getReaderFormatNames()
         If True Then
         Dim index As Integer = 0
         Do While index < readerFileTypes.Length
@@ -64,7 +64,7 @@ Namespace AllBinary
         Loop
         End If
         jbreak2:
-        Dim writerFileTypes As String() = mediaIOUtil.getWriterFormatNames()
+        Dim writerFileTypes As String() = mediaIOUtil_.getWriterFormatNames()
         If True Then
         Dim index As Integer = 0
         Do While index < writerFileTypes.Length

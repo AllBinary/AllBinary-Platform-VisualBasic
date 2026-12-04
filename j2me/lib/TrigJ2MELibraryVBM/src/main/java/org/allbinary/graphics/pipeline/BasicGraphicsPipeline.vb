@@ -47,14 +47,14 @@ Namespace AllBinary
         Public Overridable Overloads Sub translate(ByVal x As Integer, ByVal y As Integer)
         Dim newBasicArrayList As BasicArrayList = New BasicArrayListD()
         Dim size As Integer = Me.f_pointBasicArrayList.size()
-        Dim pointFactory As PointFactory = PointFactory.getInstance()
+        Dim pointFactory_ As PointFactory = PointFactory.getInstance()
         Dim secondPoint As GPoint = Nothing
         If True Then
         Dim index As Integer = 0
         Do While index < size
             secondPoint = CType(Me.f_pointBasicArrayList.f_objectArray(index), GPoint)
             If secondPoint.getX() <> 1000 Then
-                newBasicArrayList.add(pointFactory.createXY(secondPoint.getX() + x, secondPoint.getY() + y))
+                newBasicArrayList.add(pointFactory_.createXY(secondPoint.getX() + x, secondPoint.getY() + y))
             Else
                 newBasicArrayList.add(secondPoint)
             End If
@@ -67,19 +67,19 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Sub rotateToAngle(ByVal angle As Angle)
-        Me.rotate(CInt(angle.getValue()))
+        Public Overridable Overloads Sub rotateToAngle(ByVal angle_ As Angle)
+        Me.rotate(CInt(angle_.getValue()))
         End Sub
     
 
-        Public Overloads Sub rotate(ByVal angle As Integer)
+        Public Overloads Sub rotate(ByVal angle_ As Integer)
         Dim newBasicArrayList As BasicArrayList = New BasicArrayListD()
         Dim secondPoint As GPoint = Nothing
         Dim y As Long = 0L
         Dim secondX As Long = 0L
         Dim secondY As Long = 0L
-        Dim point As GPoint = Nothing
-        Dim pointFactory As PointFactory = PointFactory.getInstance()
+        Dim point_ As GPoint = Nothing
+        Dim pointFactory_ As PointFactory = PointFactory.getInstance()
         Dim size As Integer = Me.f_pointBasicArrayList.size()
         Dim sin As Long = 0L
         Dim cos As Long = 0L
@@ -88,13 +88,13 @@ Namespace AllBinary
         Do While index < size
             secondPoint = CType(Me.f_pointBasicArrayList.f_objectArray(index), GPoint)
             If secondPoint.getX() <> 1000 Then
-                sin = Me.f_noDecimalTrigTable.sin(angle)
-                cos = Me.f_noDecimalTrigTable.cos(angle)
+                sin = Me.f_noDecimalTrigTable.sin(angle_)
+                cos = Me.f_noDecimalTrigTable.cos(angle_)
                 y = secondPoint.getY() * sin
                 secondX = (secondPoint.getX() * cos) - y
                 secondY = (secondPoint.getX() * sin) + (secondPoint.getY() * cos)
-                point = pointFactory.createXY((CInt(secondX)) \ 10000, (CInt(secondY)) \ 10000)
-                newBasicArrayList.add(point)
+                point_ = pointFactory_.createXY((CInt(secondX)) \ 10000, (CInt(secondY)) \ 10000)
+                newBasicArrayList.add(point_)
             Else
                 newBasicArrayList.add(secondPoint)
             End If
@@ -108,12 +108,12 @@ Namespace AllBinary
     
 
         Public Overridable Overloads Sub mirror(ByVal width As Integer)
-        Dim pointFactory As PointFactory = PointFactory.getInstance()
+        Dim pointFactory_ As PointFactory = PointFactory.getInstance()
         Dim halfWidth As Integer = (width >> 1)
         Dim newBasicArrayList As BasicArrayList = New BasicArrayListD()
         Dim secondPoint As GPoint = Nothing
         Dim newX As Integer = 0
-        Dim point As GPoint = Nothing
+        Dim point_ As GPoint = Nothing
         Dim size As Integer = Me.f_pointBasicArrayList.size()
         If True Then
         Dim index As Integer = 0
@@ -126,8 +126,8 @@ Namespace AllBinary
                 Else
                     newX = halfWidth + (halfWidth - secondPoint.getX())
                 End If
-                point = pointFactory.createXY(newX, secondPoint.getY())
-                newBasicArrayList.add(point)
+                point_ = pointFactory_.createXY(newX, secondPoint.getY())
+                newBasicArrayList.add(point_)
             Else
                 newBasicArrayList.add(secondPoint)
             End If

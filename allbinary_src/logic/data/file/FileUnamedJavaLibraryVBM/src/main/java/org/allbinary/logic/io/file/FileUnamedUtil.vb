@@ -42,8 +42,8 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Function process(ByVal [string] As String) As String
-        Dim simplifiedString As String = JString.toLowerCase([string])
+        Public Overridable Overloads Function process(ByVal string_ As String) As String
+        Dim simplifiedString As String = JString.toLowerCase(string_)
         simplifiedString = JString.replace(simplifiedString, Me.f_commonSeps.f_SPACE, Me.f_commonSeps.f_UNDERSCORE)
         simplifiedString = JString.replace(simplifiedString, Me.f_commonSeps.f_DASH, Me.f_commonSeps.f_UNDERSCORE)
         Return simplifiedString

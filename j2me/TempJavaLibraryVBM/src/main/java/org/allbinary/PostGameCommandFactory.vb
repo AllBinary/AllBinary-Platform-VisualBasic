@@ -36,7 +36,7 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Sub addCommands(ByVal canvas As Canvas)
+        Public Overridable Overloads Sub addCommands(ByVal canvas_ As Canvas)
         End Sub
     End Class
 

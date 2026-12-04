@@ -48,21 +48,21 @@ Namespace AllBinary
     
 
         Public Overridable Overloads Function getMousePoint() As Point
-        Dim point As Point = MouseInfo.getPointerInfo().getLocation()
-        Return point
+        Dim point_ As Point = MouseInfo.getPointerInfo().getLocation()
+        Return point_
         End Function
     
 
-        Public Overridable Overloads Sub mouseMoveToTarget(ByVal rectangle As Rectangle, ByVal x As Object, ByVal y As Object)
-        Dim point As Point = PointHelper.getCenterPoint(rectangle)
-        Me.f_robot.mouseMove(point.f_x + x, point.f_y + y)
-        Dim message As String = JR.toString(New StringMaker().append("Moved Mouse To: x: ").appendint(point.f_x).append(" y: ").appendint(point.f_y).append(" in the middle of: ").append(StringUtil.getInstance().toString(rectangle)))
+        Public Overridable Overloads Sub mouseMoveToTarget(ByVal rectangle_ As Rectangle, ByVal x As Object, ByVal y As Object)
+        Dim point_ As Point = PointHelper.getCenterPoint(rectangle_)
+        Me.f_robot.mouseMove(point_.f_x + x, point_.f_y + y)
+        Dim message As String = JR.toString(New StringMaker().append("Moved Mouse To: x: ").appendint(point_.f_x).append(" y: ").appendint(point_.f_y).append(" in the middle of: ").append(StringUtil.getInstance().toString(rectangle_)))
         Me.f_logUtil.putF(message, Me, "moveMouseToTarget")
         End Sub
     
 
-        Public Overridable Overloads Sub mouseMove(ByVal point As Point)
-        Me.mouseMove(point.f_x, point.f_y)
+        Public Overridable Overloads Sub mouseMove(ByVal point_ As Point)
+        Me.mouseMove(point_.f_x, point_.f_y)
         End Sub
     
 
@@ -73,8 +73,8 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Sub mouseMoveToTarget(ByVal rectangle As Rectangle)
-        Me.mouseMoveToTarget(rectangle, 0, 0)
+        Public Overridable Overloads Sub mouseMoveToTarget(ByVal rectangle_ As Rectangle)
+        Me.mouseMoveToTarget(rectangle_, 0, 0)
         End Sub
     
 

@@ -41,11 +41,11 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Sub add(ByVal [string] As String, ByVal seconds As Object, ByVal basicColor As BasicColor)
-        If Not (Me.f_stringList.contains([string])) Then
-            Me.f_stringList.add([string])
+        Public Overridable Overloads Sub add(ByVal string_ As String, ByVal seconds As Object, ByVal basicColor_ As BasicColor)
+        If Not (Me.f_stringList.contains(string_)) Then
+            Me.f_stringList.add(string_)
             Me.f_timeList.add(seconds)
-            Me.f_colorList.add(basicColor)
+            Me.f_colorList.add(basicColor_)
         End If
         End Sub
     

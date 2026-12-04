@@ -43,16 +43,16 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Function getAll(ByVal vector As BasicArrayList, ByVal isReturnOnFailure As Boolean) As BasicArrayList
+        Public Overridable Overloads Function getAll(ByVal vector_ As BasicArrayList, ByVal isReturnOnFailure As Boolean) As BasicArrayList
         Dim fileLockVector As BasicArrayList = New BasicArrayListD()
-        Dim size As Integer = vector.size()
+        Dim size As Integer = vector_.size()
         If True Then
         Dim index As Integer = 0
         Do While index < size
-            Dim file As AbFile = CType(vector.[get](index), AbFile)
-            Dim fileLock As FileLock = Me.getLock(file)
+            Dim file_ As AbFile = CType(vector_.[get](index), AbFile)
+            Dim fileLock As FileLock = Me.getLock(file_)
             If fileLock IsNot Nothing Then
-                Me.f_logUtil.putF("File Lock Obtained: " & JR.str(file.getAbsolutePath()), Me, "getAll")
+                Me.f_logUtil.putF("File Lock Obtained: " & JR.str(file_.getAbsolutePath()), Me, "getAll")
                 fileLockVector.add(fileLock)
             ElseIf isReturnOnFailure Then
                 Me.f_logUtil.putF("Total Locks Obtained: " & JR.str(fileLockVector.size()), Me, "getAll")
@@ -68,14 +68,14 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Function getAllPossible(ByVal vector As BasicArrayList) As BasicArrayList
-        Return Me.getAll(vector, False)
+        Public Overridable Overloads Function getAllPossible(ByVal vector_ As BasicArrayList) As BasicArrayList
+        Return Me.getAll(vector_, False)
         End Function
     
 
-        Public Overridable Overloads Function getAllOrNone(ByVal vector As BasicArrayList) As BasicArrayList
-        Dim fileLockVector As BasicArrayList = Me.getAll(vector, True)
-        If vector.size() <> fileLockVector.size() Then
+        Public Overridable Overloads Function getAllOrNone(ByVal vector_ As BasicArrayList) As BasicArrayList
+        Dim fileLockVector As BasicArrayList = Me.getAll(vector_, True)
+        If vector_.size() <> fileLockVector.size() Then
             Return New BasicArrayListD()
         Else
             Return fileLockVector
@@ -83,9 +83,9 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Function getLock(ByVal file As AbFile) As FileLock
+        Public Overridable Overloads Function getLock(ByVal file_ As AbFile) As FileLock
         Try
-            Return Me.getLock(AbFileOutputStream.createFromAbFileAppend(file, True))
+            Return Me.getLock(AbFileOutputStream.createFromAbFileAppend(file_, True))
         Catch jex1 As System.Exception
             Dim jt1 As Object = JR.throwable(jex1)
             If TypeOf jt1 Is JException Then

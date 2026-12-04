@@ -25,20 +25,20 @@ Namespace AllBinary
         Public f_expectedTotalFrames As Integer
     
 
-        Public Shared Overloads Function createAnimation(ByVal anyType As Object, ByVal animationBehavior As AnimationBehavior) As ImageArrayRotationAnimation
+        Public Shared Overloads Function createAnimation(ByVal anyType As Object, ByVal animationBehavior_ As AnimationBehavior) As ImageArrayRotationAnimation
         Dim imageRotationAnimationInfo As ImageArrayRotationAnimationInfo = CType(anyType, ImageArrayRotationAnimationInfo)
-        Return New ImageArrayRotationAnimation(imageRotationAnimationInfo.getImageArray(), imageRotationAnimationInfo.getAngleInfoP(), imageRotationAnimationInfo.getTotalAngle(), animationBehavior)
+        Return New ImageArrayRotationAnimation(imageRotationAnimationInfo.getImageArray(), imageRotationAnimationInfo.getAngleInfoP(), imageRotationAnimationInfo.getTotalAngle(), animationBehavior_)
         End Function
     
 
-        Public Sub New(ByVal imageArray As Image(), ByVal angleInfo As AngleInfo, ByVal totalAngle As Integer, ByVal animationBehavior As AnimationBehavior)
-            MyBase.New(imageArray, angleInfo, animationBehavior)
+        Public Sub New(ByVal imageArray As Image(), ByVal angleInfo_ As AngleInfo, ByVal totalAngle As Integer, ByVal animationBehavior_ As AnimationBehavior)
+            MyBase.New(imageArray, angleInfo_, animationBehavior_)
         
-        Me.initImageArray(imageArray, angleInfo, totalAngle)
+        Me.initImageArray(imageArray, angleInfo_, totalAngle)
         End Sub
     
 
-        Public Overloads Sub initImageArray(ByVal imageArray As Image(), ByVal angleInfo As AngleInfo, ByVal totalAngle As Integer)
+        Public Overloads Sub initImageArray(ByVal imageArray As Image(), ByVal angleInfo_ As AngleInfo, ByVal totalAngle As Integer)
         Me.f_expectedTotalFrames = totalAngle \ CInt(Me.f_angleInfo.getAngleIncrementInfo().getAngleIncrement())
         Me.f_angleInfo.adjustAngle(0)
         If Me.f_expectedTotalFrames <> Me.getSize() Then

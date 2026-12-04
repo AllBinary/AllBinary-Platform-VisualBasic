@@ -43,19 +43,19 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Sub generate(ByVal abeClientInformation As AbeClientInformationInterface, ByVal transformInfoInterface As TransformInfoInterface, ByVal ownerTransformInfoInterface As TransformInfoInterface)
+        Public Overridable Overloads Sub generate(ByVal abeClientInformation As AbeClientInformationInterface, ByVal transformInfoInterface_ As TransformInfoInterface, ByVal ownerTransformInfoInterface As TransformInfoInterface)
         Try
             If LogConfigTypes.f_LOGGING.contains(LogConfigTypeFactory.getInstance().f_VIEW) Then
-                Me.f_logUtil.putF("Generating View: " & JR.str(transformInfoInterface.getName()), Me, "generate()")
+                Me.f_logUtil.putF("Generating View: " & JR.str(transformInfoInterface_.getName()), Me, "generate()")
             End If
-            Dim componentInterface As TransformInterface = TransformFactory.getInstance().getInstance(abeClientInformation, transformInfoInterface.getName(), ownerTransformInfoInterface)
+            Dim componentInterface As TransformInterface = TransformFactory.getInstance().getInstance(abeClientInformation, transformInfoInterface_.getName(), ownerTransformInfoInterface)
             Dim result As String = componentInterface.view()
             Dim httpTransformInfoInterface As TransformInfoHttpInterface = CType(componentInterface.getTransformInfoInterface(), TransformInfoHttpInterface)
-            Dim inputOutputTypeData As InputOutputTypeData = InputOutputTypeData.getInstance()
+            Dim inputOutputTypeData_ As InputOutputTypeData = InputOutputTypeData.getInstance()
             If JString.indexOf(result, "<HTML>") >= 0 Then
-                httpTransformInfoInterface.getPropertiesHashMap().put(inputOutputTypeData.f_NAME, inputOutputTypeData.f_DEFAULT)
+                httpTransformInfoInterface.getPropertiesHashMap().put(inputOutputTypeData_.f_NAME, inputOutputTypeData_.f_DEFAULT)
             Else
-                httpTransformInfoInterface.getPropertiesHashMap().put(inputOutputTypeData.f_NAME, inputOutputTypeData.f_DEFAULT_FRAGMENT)
+                httpTransformInfoInterface.getPropertiesHashMap().put(inputOutputTypeData_.f_NAME, inputOutputTypeData_.f_DEFAULT_FRAGMENT)
             End If
             Call New StoreFileGenerator(componentInterface.getTransformInfoInterface()).process(result)
         Catch jex1 As System.Exception
@@ -73,8 +73,8 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Sub generate(ByVal abeClientInformation As AbeClientInformationInterface, ByVal transformInfoDomNode As TransformInfoDomNode, ByVal ownerTransformInfoInterface As TransformInfoInterface)
-        Me.generate(abeClientInformation, transformInfoDomNode.getTransformInfoInterface(), ownerTransformInfoInterface)
+        Public Overridable Overloads Sub generate(ByVal abeClientInformation As AbeClientInformationInterface, ByVal transformInfoDomNode_ As TransformInfoDomNode, ByVal ownerTransformInfoInterface As TransformInfoInterface)
+        Me.generate(abeClientInformation, transformInfoDomNode_.getTransformInfoInterface(), ownerTransformInfoInterface)
         End Sub
     End Class
 

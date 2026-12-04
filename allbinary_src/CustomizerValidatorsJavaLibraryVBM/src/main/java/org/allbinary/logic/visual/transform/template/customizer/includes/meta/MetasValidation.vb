@@ -46,7 +46,7 @@ Namespace AllBinary
         End Sub
     
 
-        Public Sub New(ByVal document As Document)
+        Public Sub New(ByVal document_ As Document)
             Me.jfields_MetasValidation()
         Throw JR.toThrow(New JException(CommonStrings.getInstance().f_NOT_IMPLEMENTED))
         End Sub
@@ -95,26 +95,26 @@ Namespace AllBinary
         End Function
     
 
-        Public Overloads Overrides Function toValidationInfoNode(ByVal document As Document) As Node
+        Public Overloads Overrides Function toValidationInfoNode(ByVal document_ As Document) As Node
         Return Nothing
         End Function
     
 
-        Public Overridable Overloads Function toXmlNode(ByVal document As Document) As Node
-        Dim node As Node = document.createElement(HtmlMetasData.getInstance().f_NAME)
+        Public Overridable Overloads Function toXmlNode(ByVal document_ As Document) As Node
+        Dim node_ As Node = document_.createElement(HtmlMetasData.getInstance().f_NAME)
         Dim metaArray As MetaValidation() = CType(Me.f_metaValidationVector.toArrayType(New MetaValidation((Me.f_metaValidationVector.size()) - 1) {}), MetaValidation())
         Dim size As Integer = metaArray.Length
         If True Then
         Dim i As Integer = 0
         Do While i < size
-            Dim metaValidation As MetaValidation = metaArray(i)
-            node.appendChild(metaValidation.toXmlNode(document))
+            Dim metaValidation_ As MetaValidation = metaArray(i)
+            node_.appendChild(metaValidation_.toXmlNode(document_))
         jcontinue1:
             i += 1
         Loop
         End If
         jbreak1:
-        Return node
+        Return node_
         End Function
 
         Private Function jimpl_DomNodeInterface_toXmlNode_1(ByVal jp0 As Document) As Node Implements DomNodeInterface.toXmlNode

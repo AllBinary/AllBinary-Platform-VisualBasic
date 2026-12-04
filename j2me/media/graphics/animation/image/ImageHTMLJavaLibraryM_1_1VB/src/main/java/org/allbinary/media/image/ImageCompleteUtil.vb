@@ -44,25 +44,25 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Sub waitForImage(ByVal image As Image, ByVal name As String)
+        Public Overridable Overloads Sub waitForImage(ByVal image_ As Image, ByVal name As String)
         End Sub
     
 
-        Public Overridable Overloads Function isReady(ByVal image As Image, ByVal name As String, ByVal timeDelayHelper As TimeDelayHelper) As Boolean
-        Dim playnImage As PlaynImage = CType(image, PlaynImage)
-        Dim playnCoreImage As Image = CType(playnImage.getImage(), Image)
+        Public Overridable Overloads Function isReady(ByVal image_ As Image, ByVal name As String, ByVal timeDelayHelper_ As TimeDelayHelper) As Boolean
+        Dim playnImage_ As PlaynImage = CType(image_, PlaynImage)
+        Dim playnCoreImage As Image = CType(playnImage_.getImage(), Image)
         If (Not (playnCoreImage.isReady())) OrElse ((playnCoreImage.width() + playnCoreImage.height()) <= 0) Then
             Me.handleTimeout(name)
             Return False
         End If
-        If Not (image.isReady()) Then
-            image.init(image.getImage())
-            If Not (image.isReady()) Then
-                PreLogUtil.put("Waiting for Not Ready Image: " & JR.str(image.getName()), Me, Me.f_ISREADY)
+        If Not (image_.isReady()) Then
+            image_.init(image_.getImage())
+            If Not (image_.isReady()) Then
+                PreLogUtil.put("Waiting for Not Ready Image: " & JR.str(image_.getName()), Me, Me.f_ISREADY)
             End If
         End If
-        Dim commonStrings As CommonStrings = CommonStrings.getInstance()
-        PreLogUtil.put(JR.str(Me.f_COMPLETE) & JR.str(image.getName()), Me, commonStrings.f_SUCCESS)
+        Dim commonStrings_ As CommonStrings = CommonStrings.getInstance()
+        PreLogUtil.put(JR.str(Me.f_COMPLETE) & JR.str(image_.getName()), Me, commonStrings_.f_SUCCESS)
         Return True
         End Function
     

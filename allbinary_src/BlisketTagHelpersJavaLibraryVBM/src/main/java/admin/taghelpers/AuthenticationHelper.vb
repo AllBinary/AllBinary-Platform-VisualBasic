@@ -83,8 +83,8 @@ Namespace AllBinary
         If Me.f_role IsNot Nothing Then
             Dim timeCreated As Long = Me.f_weblisketSession.getCreationTime()
             Dim sessionTimout As Long = Me.f_role.getSessionTimeout()
-            Dim calendar As Calendar = Calendar.getInstance()
-            Dim timeFirst As Long = calendar.getTimeInMillis() - sessionTimout
+            Dim calendar_ As Calendar = Calendar.getInstance()
+            Dim timeFirst As Long = calendar_.getTimeInMillis() - sessionTimout
             If timeFirst > timeCreated Then
                 If LogConfigTypes.f_LOGGING.contains(LogConfigTypeFactory.getInstance().f_AUTHENTICATION) Then
                     Dim stringBuffer As StringMaker = New StringMaker()
@@ -112,8 +112,8 @@ Namespace AllBinary
             Dim timeCreated As Long = Me.f_weblisketSession.getCreationTime()
             Dim lastAccess As Long = Me.f_weblisketSession.getLastAccessedTime()
             Dim inactivityAllowed As Long = Me.f_role.getSessionInactivityTimeout()
-            Dim calendar As Calendar = Calendar.getInstance()
-            Dim timeFirst As Long = calendar.getTimeInMillis() - lastAccess
+            Dim calendar_ As Calendar = Calendar.getInstance()
+            Dim timeFirst As Long = calendar_.getTimeInMillis() - lastAccess
             If LogConfigTypes.f_LOGGING.contains(LogConfigTypeFactory.getInstance().f_AUTHENTICATION) Then
                 Dim stringBuffer As StringMaker = New StringMaker()
                 stringBuffer.append("Session Is Rarely Used - Timeout: ")
@@ -191,18 +191,18 @@ Namespace AllBinary
             If Me.f_role IsNot Nothing Then
                 If Me.isAuthenticated() Then
                     If Me.f_sessionUserName IsNot Nothing Then
-                        Dim basicUserRole As BasicUserRole = Me.f_role.getBasicUserRole()
+                        Dim basicUserRole_ As BasicUserRole = Me.f_role.getBasicUserRole()
                         Dim basicUserRoleArray As Object() = roles.toArray()
                         Dim size As Integer = basicUserRoleArray.Length
                         If True Then
                         Dim index As Integer = 0
                         Do While index < size
                             Dim mustBeOfRole As BasicUserRole = CType(basicUserRoleArray(index), BasicUserRole)
-                            If JR.equals(basicUserRole, mustBeOfRole) Then
-                                If JR.equals(basicUserRole, UserRoleFactory.getInstance().f_CUSTOMER) Then
-                                    Dim userEntityInterface As UserEntityInterface = UserEntityFactory.getInstance()
-                                    Dim userInterface As UserInterface = userEntityInterface.getUser(Me.f_sessionUserName)
-                                    If Not (userInterface.isSessionValid().booleanValue()) Then
+                            If JR.equals(basicUserRole_, mustBeOfRole) Then
+                                If JR.equals(basicUserRole_, UserRoleFactory.getInstance().f_CUSTOMER) Then
+                                    Dim userEntityInterface_ As UserEntityInterface = UserEntityFactory.getInstance()
+                                    Dim userInterface_ As UserInterface = userEntityInterface_.getUser(Me.f_sessionUserName)
+                                    If Not (userInterface_.isSessionValid().booleanValue()) Then
                                         Return False
                                     End If
                                 End If
@@ -253,11 +253,11 @@ Namespace AllBinary
             End If
             If (((userName IsNot Nothing) AndAlso (JString.compareTo(userName, StringUtil.getInstance().f_EMPTY_STRING) <> 0)) AndAlso (password IsNot Nothing)) AndAlso (JString.compareTo(password, StringUtil.getInstance().f_EMPTY_STRING) <> 0) Then
                 Dim login As String = Nothing
-                Dim userEntityInterface As UserEntityInterface = UserEntityFactory.getInstance()
-                login = userEntityInterface.login(userName, password)
+                Dim userEntityInterface_ As UserEntityInterface = UserEntityFactory.getInstance()
+                login = userEntityInterface_.login(userName, password)
                 If JString.compareTo(login, GLOBALS2.f_LOGINSUCCESS) = 0 Then
-                    Dim userInterface As UserInterface = userEntityInterface.getUser(userName)
-                    If userInterface.isSessionValid().booleanValue() Then
+                    Dim userInterface_ As UserInterface = userEntityInterface_.getUser(userName)
+                    If userInterface_.isSessionValid().booleanValue() Then
                         Me.f_weblisketSession.setAttempts(JR.boxInteger(0))
                         Return True
                     End If
@@ -309,11 +309,11 @@ Namespace AllBinary
 
         Public Overridable Overloads Function outputSessionInfo() As String
         Try
-            Dim calendar As Calendar = Calendar.getInstance()
+            Dim calendar_ As Calendar = Calendar.getInstance()
             Dim timeCreated As Long = Me.f_weblisketSession.getCreationTime()
             Dim stringBuffer As StringMaker = New StringMaker()
             Dim lastAccess As Long = Me.f_weblisketSession.getLastAccessedTime()
-            stringBuffer.append("Time Since Last Access: " & JR.str((calendar.getTimeInMillis() - lastAccess)) & JR.str(("<br/>" & ChrW(10) & "")))
+            stringBuffer.append("Time Since Last Access: " & JR.str((calendar_.getTimeInMillis() - lastAccess)) & JR.str(("<br/>" & ChrW(10) & "")))
             If Me.f_role IsNot Nothing Then
                 stringBuffer.append("Auth: ")
                 stringBuffer.append(Me.f_authenticated)
@@ -323,7 +323,7 @@ Namespace AllBinary
                 stringBuffer.append(JR.toString(Me.f_role))
                 stringBuffer.append(("<br/>" & ChrW(10) & ""))
                 stringBuffer.append("Time Left: ")
-                stringBuffer.appendlong((Me.f_role.getSessionTimeout() - (calendar.getTimeInMillis() - timeCreated)))
+                stringBuffer.appendlong(CLng((Me.f_role.getSessionTimeout() - (calendar_.getTimeInMillis() - timeCreated))))
                 stringBuffer.append(("<br/>" & ChrW(10) & ""))
                 stringBuffer.append("Inactivity Time Allowed: ")
                 stringBuffer.appendlong(Me.f_role.getSessionTimeout())

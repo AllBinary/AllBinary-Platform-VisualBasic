@@ -37,8 +37,8 @@ Namespace AllBinary
         End Sub
     
 
-        Public Sub New(ByVal location As Integer, ByVal direction As Integer, ByVal bufferZone As Integer, ByVal basicColor As BasicColor)
-            MyBase.New(location, direction, bufferZone, basicColor)
+        Public Sub New(ByVal location As Integer, ByVal direction As Integer, ByVal bufferZone As Integer, ByVal basicColor_ As BasicColor)
+            MyBase.New(location, direction, bufferZone, basicColor_)
             Me.jfields_GameNotificationHud()
         
         End Sub
@@ -49,16 +49,16 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Sub onGameNotificationEvent(ByVal gameNotificationEvent As GameNotificationEvent)
-        If Not JR.same(Me.f_lastGameNotificationEvent, gameNotificationEvent) Then
-            Me.f_lastGameNotificationEvent = gameNotificationEvent
-            Me.f_logUtil.putF(gameNotificationEvent.getString(), Me, Me.f_METHOD_NAME)
+        Public Overridable Overloads Sub onGameNotificationEvent(ByVal gameNotificationEvent_ As GameNotificationEvent)
+        If Not JR.same(Me.f_lastGameNotificationEvent, gameNotificationEvent_) Then
+            Me.f_lastGameNotificationEvent = gameNotificationEvent_
+            Me.f_logUtil.putF(gameNotificationEvent_.getString(), Me, Me.f_METHOD_NAME)
         End If
-        Me.add(gameNotificationEvent.getString(), gameNotificationEvent.getSeconds(), gameNotificationEvent.getBasicColorP(), gameNotificationEvent.getPermanent())
+        Me.add(gameNotificationEvent_.getString(), gameNotificationEvent_.getSeconds(), gameNotificationEvent_.getBasicColorP(), gameNotificationEvent_.getPermanent())
         End Sub
     
 
-        Public Overridable Overloads Sub add(ByVal [string] As String, ByVal seconds As Object, ByVal basicColor As BasicColor, ByVal permanent As Object)
+        Public Overridable Overloads Sub add(ByVal string_ As String, ByVal seconds As Object, ByVal basicColor_ As BasicColor, ByVal permanent As Object)
         End Sub
     
 
@@ -66,7 +66,7 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Sub paint(ByVal graphics As Graphics)
+        Public Overridable Overloads Sub paint(ByVal graphics_ As Graphics)
         End Sub
     
 

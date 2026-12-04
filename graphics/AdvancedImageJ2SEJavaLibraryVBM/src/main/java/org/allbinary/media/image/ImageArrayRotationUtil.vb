@@ -46,7 +46,7 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Sub process(ByVal imageProcessorInput As ImageProcessorInput, ByVal input As String, ByVal visitor As ImageProcessedVisitor)
+        Public Overridable Overloads Sub process(ByVal imageProcessorInput_ As ImageProcessorInput, ByVal input As String, ByVal visitor As ImageProcessedVisitor)
         Dim totalAngle As Object = Nothing
         If JR.sameString(input, Me.f_commonStrings.f_UP) Then
             totalAngle = JInteger.valueOf(-90)
@@ -56,7 +56,7 @@ Namespace AllBinary
             totalAngle = JInteger.valueOf(input)
         End If
         Dim generatedBufferedImage As BufferedImage = Nothing
-        Dim bufferedImageArray As BufferedImage() = imageProcessorInput.getBufferedImageArray()
+        Dim bufferedImageArray As BufferedImage() = imageProcessorInput_.getBufferedImageArray()
         If True Then
         Dim index As Integer = 0
         Do While index < bufferedImageArray.Length

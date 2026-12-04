@@ -91,9 +91,9 @@ Namespace AllBinary
                 Do While pointerIndex >= 0
                     Dim pointerId As Integer = motionEvent.getPointerId(pointerIndex)
                     If Me.isValid(pointerId) Then
-                        Dim scalableListener As ScalableListener = Me.f_displayInfo.getScalableListener()
-                        Dim x As Integer = CInt(((motionEvent.getX(pointerIndex) - Me.f_displayInfo.getLeft()) / scalableListener.getRatio(Me.f_displayInfo.getRatio())))
-                        Dim y As Integer = CInt(((motionEvent.getY(pointerIndex) - Me.f_displayInfo.getTop()) / scalableListener.getRatio(Me.f_displayInfo.getRatio())))
+                        Dim scalableListener_ As ScalableListener = Me.f_displayInfo.getScalableListener()
+                        Dim x As Integer = CInt(((motionEvent.getX(pointerIndex) - Me.f_displayInfo.getLeft()) / scalableListener_.getRatio(Me.f_displayInfo.getRatio())))
+                        Dim y As Integer = CInt(((motionEvent.getY(pointerIndex) - Me.f_displayInfo.getTop()) / scalableListener_.getRatio(Me.f_displayInfo.getRatio())))
                         Me.f_motionRecognizerArray(pointerId).processStartMotionEvent(x, y, motionEvent.getDeviceId(), 0)
                     End If
                 jcontinue4:
@@ -107,9 +107,9 @@ Namespace AllBinary
                 Do While pointerIndex >= 0
                     Dim pointerId As Integer = motionEvent.getPointerId(pointerIndex)
                     If Me.isValid(pointerId) Then
-                        Dim scalableListener As ScalableListener = Me.f_displayInfo.getScalableListener()
-                        Dim x As Integer = CInt(((motionEvent.getX(pointerIndex) - Me.f_displayInfo.getLeft()) / scalableListener.getRatio(Me.f_displayInfo.getRatio())))
-                        Dim y As Integer = CInt(((motionEvent.getY(pointerIndex) - Me.f_displayInfo.getTop()) / scalableListener.getRatio(Me.f_displayInfo.getRatio())))
+                        Dim scalableListener_ As ScalableListener = Me.f_displayInfo.getScalableListener()
+                        Dim x As Integer = CInt(((motionEvent.getX(pointerIndex) - Me.f_displayInfo.getLeft()) / scalableListener_.getRatio(Me.f_displayInfo.getRatio())))
+                        Dim y As Integer = CInt(((motionEvent.getY(pointerIndex) - Me.f_displayInfo.getTop()) / scalableListener_.getRatio(Me.f_displayInfo.getRatio())))
                         Me.f_motionRecognizerArray(pointerId).processEndMotionEvent(x, y, motionEvent.getDeviceId(), 0)
                     End If
                 jcontinue3:
@@ -123,9 +123,9 @@ Namespace AllBinary
                 Do While pointerIndex >= 0
                     Dim pointerId As Integer = motionEvent.getPointerId(pointerIndex)
                     If Me.isValid(pointerId) Then
-                        Dim scalableListener As ScalableListener = Me.f_displayInfo.getScalableListener()
-                        Dim x As Integer = CInt(((motionEvent.getX(pointerIndex) - Me.f_displayInfo.getLeft()) / scalableListener.getRatio(Me.f_displayInfo.getRatio())))
-                        Dim y As Integer = CInt(((motionEvent.getY(pointerIndex) - Me.f_displayInfo.getTop()) / scalableListener.getRatio(Me.f_displayInfo.getRatio())))
+                        Dim scalableListener_ As ScalableListener = Me.f_displayInfo.getScalableListener()
+                        Dim x As Integer = CInt(((motionEvent.getX(pointerIndex) - Me.f_displayInfo.getLeft()) / scalableListener_.getRatio(Me.f_displayInfo.getRatio())))
+                        Dim y As Integer = CInt(((motionEvent.getY(pointerIndex) - Me.f_displayInfo.getTop()) / scalableListener_.getRatio(Me.f_displayInfo.getRatio())))
                         Me.f_motionRecognizerArray(pointerId).processDraggedMotionEvent(x, y, motionEvent.getDeviceId(), 0)
                     End If
                 jcontinue2:

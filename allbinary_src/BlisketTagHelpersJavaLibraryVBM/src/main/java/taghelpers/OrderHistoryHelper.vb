@@ -76,8 +76,8 @@ Namespace AllBinary
             ElseIf JString.compareTo(status, OrderHistoryData.f_PARTIALLYSHIPPED) = 0 Then
                 Return "Order " & JR.str(Me.f_id) & " Partially Shipped. You can cancel unshipped items, but not the whole order.<br/>"
             ElseIf JString.compareTo(status, OrderHistoryData.f_PROCESSING) = 0 Then
-                Dim orderHistoryEntityInterface As OrderHistoryEntityInterface = OrderHistoryEntityFactory.getInstance()
-                orderHistoryEntityInterface.setStatus(Me.f_id, Me.f_newStatus)
+                Dim orderHistoryEntityInterface_ As OrderHistoryEntityInterface = OrderHistoryEntityFactory.getInstance()
+                orderHistoryEntityInterface_.setStatus(Me.f_id, Me.f_newStatus)
                 Return "Order " & JR.str(Me.f_id) & " has been cancelled.<br/>"
             End If
             If LogConfigTypes.f_LOGGING.contains(LogConfigTypeFactory.getInstance().f_SQLTAGS) Then

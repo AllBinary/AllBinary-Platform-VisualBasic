@@ -31,14 +31,14 @@ Namespace AllBinary
         End Sub
     
 
-        Public Sub New(ByVal basicColor As BasicColor)
+        Public Sub New(ByVal basicColor_ As BasicColor)
             Me.jfields_ColorFillBasePaintable()
-        Me.setBasicColorP(basicColor)
+        Me.setBasicColorP(basicColor_)
         End Sub
     
 
-        Public Overloads Overrides Sub setBasicColorP(ByVal basicColor As BasicColor)
-        Me.f_basicColor = basicColor
+        Public Overloads Overrides Sub setBasicColorP(ByVal basicColor_ As BasicColor)
+        Me.f_basicColor = basicColor_
         Me.setColor(Me.getBasicColorP().intValue())
         End Sub
     
@@ -58,7 +58,7 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overloads Overrides Sub paint(ByVal graphics As Graphics)
+        Public Overloads Overrides Sub paint(ByVal graphics_ As Graphics)
         End Sub
 
         Private Function jimpl_ColorCompositeInterface_getBasicColorP_1() As BasicColor Implements ColorCompositeInterface.getBasicColorP

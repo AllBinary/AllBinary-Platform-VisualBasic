@@ -28,8 +28,8 @@ Namespace AllBinary
     
 
         Public Shared Overloads Function getKey(ByVal anyType As Object) As Integer
-        Dim gameKeyEvent As GameKeyEvent = CType(anyType, GameKeyEvent)
-        Return gameKeyEvent.getKey()
+        Dim gameKeyEvent_ As GameKeyEvent = CType(anyType, GameKeyEvent)
+        Return gameKeyEvent_.getKey()
         End Function
     End Class
 

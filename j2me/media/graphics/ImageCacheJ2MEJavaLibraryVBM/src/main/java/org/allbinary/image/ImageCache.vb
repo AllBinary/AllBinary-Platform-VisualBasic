@@ -46,8 +46,8 @@ Namespace AllBinary
     
 
         Public Overridable Overloads Function getIndex(ByVal key As Object) As Integer
-        Dim gdResources As GDResources = GDResources.getInstance()
-        Dim resourceStringArray As String() = gdResources.f_resourceStringArray
+        Dim gdResources_ As GDResources = GDResources.getInstance()
+        Dim resourceStringArray As String() = gdResources_.f_resourceStringArray
         Dim size As Integer = resourceStringArray.Length
         If True Then
         Dim index As Integer = 0
@@ -67,14 +67,14 @@ Namespace AllBinary
 
         Public Overloads Overrides Function [get](ByVal caller As String, ByVal width As Integer, ByVal height As Integer) As Image
         Dim foundIndex As Integer = Me.getIndexWH(width, height)
-        Dim image As Image = Me.getFromAvailable(foundIndex, width, height)
-        If JR.same(image, NullImage.f_NULL_IMAGE) Then
+        Dim image_ As Image = Me.getFromAvailable(foundIndex, width, height)
+        If JR.same(image_, NullImage.f_NULL_IMAGE) Then
             Me.f_volume = Me.f_volume + (width * height)
             If Me.f_volume > 32000 Then
                 Me.f_tsUtil.gc()
                 Me.f_volume = 0
             End If
-            image = Me.createImage(caller, width, height)
+            image_ = Me.createImage(caller, width, height)
             Dim widths As Integer() = Me.f_widths
             If Me.f_nextIndex > (widths.Length - 1) Then
                 If foundIndex = (-1) Then
@@ -83,23 +83,23 @@ Namespace AllBinary
                     Me.f_heights(Me.f_nextIndex) = height
                     Me.f_nextIndex += 1
                 End If
-                Me.f_listOfList(foundIndex).add(image)
+                Me.f_listOfList(foundIndex).add(image_)
             End If
         End If
-        Return image
+        Return image_
         End Function
     
 
         Public Overloads Overrides Function getWithKey(ByVal key As Object) As Image
-        Dim image As Image = Me.getImage(key)
-        If JR.same(image, NullImage.f_NULL_IMAGE) Then
-            Dim resourceUtil As ResourceUtil = ResourceUtil.getInstance()
-            Dim resourceInputStream As InputStream = resourceUtil.getResourceAsStream(CType(key, String))
+        Dim image_ As Image = Me.getImage(key)
+        If JR.same(image_, NullImage.f_NULL_IMAGE) Then
+            Dim resourceUtil_ As ResourceUtil = ResourceUtil.getInstance()
+            Dim resourceInputStream As InputStream = resourceUtil_.getResourceAsStream(CType(key, String))
             If resourceInputStream Is Nothing Then
                 Throw JR.toThrow(New JRuntimeException(JR.toString(New StringMaker().append("Image resource is not available for key: ").append(StringUtil.getInstance().toString(key)))))
             End If
             Try
-                image = Me.createImageFromInputStream(key, resourceInputStream)
+                image_ = Me.createImageFromInputStream(key, resourceInputStream)
             Catch jex1 As System.Exception
                 Dim jt1 As Object = JR.throwable(jex1)
                 If TypeOf jt1 Is JException Then
@@ -110,7 +110,7 @@ Namespace AllBinary
                 Me.f_tsUtil.gc()
                 Me.f_logUtil.putF(Memory.getInfo(), Me, Me.f_commonStrings.f_GET)
                 Thread.sleep(100)
-                image = Me.createImageFromInputStream(key, resourceInputStream)
+                image_ = Me.createImageFromInputStream(key, resourceInputStream)
                 Else
                     Throw
                 End If
@@ -119,9 +119,9 @@ Namespace AllBinary
             Else
                 resourceInputStream.close()
             End If
-            Me.f_hashtable.put(key, image)
+            Me.f_hashtable.put(key, image_)
         End If
-        Return image
+        Return image_
         End Function
     
 

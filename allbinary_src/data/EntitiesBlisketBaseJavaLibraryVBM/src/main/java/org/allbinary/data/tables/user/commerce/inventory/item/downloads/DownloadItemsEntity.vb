@@ -87,16 +87,16 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Function getForItem(ByVal id As String) As BasicArrayList
+        Public Overridable Overloads Function getForItem(ByVal id_ As String) As BasicArrayList
         Dim returnVector As BasicArrayList = New BasicArrayListD()
         Dim keysAndValues As HashMap = StdUtil.getInstance().createHashMap()
-        keysAndValues.put(Me.f_basicItemData.f_ID, id)
-        Dim vector As BasicArrayList = MyBase.getRows(keysAndValues)
-        Dim size As Integer = vector.size()
+        keysAndValues.put(Me.f_basicItemData.f_ID, id_)
+        Dim vector_ As BasicArrayList = MyBase.getRows(keysAndValues)
+        Dim size_ As Integer = vector_.size()
         If True Then
         Dim index As Integer = 0
-        Do While index < size
-            Dim hashMap As HashMap = CType(vector.[get](index), HashMap)
+        Do While index < size_
+            Dim hashMap As HashMap = CType(vector_.[get](index), HashMap)
             returnVector.add(New DownloadableItem(hashMap))
         jcontinue1:
             index += 1
@@ -104,23 +104,23 @@ Namespace AllBinary
         End If
         jbreak1:
         If LogConfigTypes.f_LOGGING.contains(LogConfigTypeFactory.getInstance().f_SQLLOGGING) Then
-            Me.f_logUtil.putF("Found: " & JR.str(size), Me, "getForItem")
+            Me.f_logUtil.putF("Found: " & JR.str(size_), Me, "getForItem")
         End If
         Return returnVector
         End Function
     
 
-        Public Overridable Overloads Function getForItem(ByVal id As String, ByVal downloadItemId As String) As BasicArrayList
+        Public Overridable Overloads Function getForItem(ByVal id_ As String, ByVal downloadItemId As String) As BasicArrayList
         Dim returnVector As BasicArrayList = New BasicArrayListD()
         Dim keysAndValues As HashMap = StdUtil.getInstance().createHashMap()
-        keysAndValues.put(Me.f_basicItemData.f_ID, id)
+        keysAndValues.put(Me.f_basicItemData.f_ID, id_)
         keysAndValues.put(DownloadItemData.f_ID, downloadItemId)
-        Dim vector As BasicArrayList = MyBase.getRows(keysAndValues)
-        Dim size As Integer = vector.size()
+        Dim vector_ As BasicArrayList = MyBase.getRows(keysAndValues)
+        Dim size_ As Integer = vector_.size()
         If True Then
         Dim index As Integer = 0
-        Do While index < size
-            Dim hashMap As HashMap = CType(vector.[get](index), HashMap)
+        Do While index < size_
+            Dim hashMap As HashMap = CType(vector_.[get](index), HashMap)
             returnVector.add(New DownloadableItem(hashMap))
         jcontinue2:
             index += 1
@@ -128,7 +128,7 @@ Namespace AllBinary
         End If
         jbreak2:
         If LogConfigTypes.f_LOGGING.contains(LogConfigTypeFactory.getInstance().f_SQLLOGGING) Then
-            Me.f_logUtil.putF("Found: " & JR.str(size), Me, "getForItem")
+            Me.f_logUtil.putF("Found: " & JR.str(size_), Me, "getForItem")
         End If
         Return returnVector
         End Function

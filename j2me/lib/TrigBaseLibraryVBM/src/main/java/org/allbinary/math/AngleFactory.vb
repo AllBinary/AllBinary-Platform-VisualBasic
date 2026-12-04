@@ -56,9 +56,9 @@ Namespace AllBinary
 
         Public Sub New()
             Me.jfields_AngleFactory()
-        Dim commonPhoneStrings As CommonPhoneStrings = CommonPhoneStrings.getInstance()
+        Dim commonPhoneStrings_ As CommonPhoneStrings = CommonPhoneStrings.getInstance()
         Dim total As Short = CShort(Me.f_angleArray.Length)
-        Me.f_UP = New NamedAngle(CShort(0), commonPhoneStrings.f_UP)
+        Me.f_UP = New NamedAngle(CShort(0), commonPhoneStrings_.f_UP)
         Me.f_angleArray(0) = Me.f_UP
         If True Then
         Dim index As Integer = 1
@@ -69,7 +69,7 @@ Namespace AllBinary
         Loop
         End If
         jbreak1:
-        Me.f_RIGHT = New NamedAngle(CShort(90), commonPhoneStrings.f_RIGHT)
+        Me.f_RIGHT = New NamedAngle(CShort(90), commonPhoneStrings_.f_RIGHT)
         Me.f_angleArray(90) = Me.f_RIGHT
         If True Then
         Dim index As Integer = 91
@@ -80,7 +80,7 @@ Namespace AllBinary
         Loop
         End If
         jbreak2:
-        Me.f_DOWN = New NamedAngle(CShort(180), commonPhoneStrings.f_DOWN)
+        Me.f_DOWN = New NamedAngle(CShort(180), commonPhoneStrings_.f_DOWN)
         Me.f_angleArray(180) = Me.f_DOWN
         If True Then
         Dim index As Integer = 181
@@ -91,7 +91,7 @@ Namespace AllBinary
         Loop
         End If
         jbreak3:
-        Me.f_LEFT = New NamedAngle(CShort(270), commonPhoneStrings.f_LEFT)
+        Me.f_LEFT = New NamedAngle(CShort(270), commonPhoneStrings_.f_LEFT)
         Me.f_angleArray(270) = Me.f_LEFT
         If True Then
         Dim index As Integer = 271
@@ -111,14 +111,14 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Function getClosestDirection(ByVal angle As Integer) As Angle
-        If ((angle >= 315) AndAlso (angle < 360)) OrElse ((angle >= 0) AndAlso (angle < 45)) Then
+        Public Overridable Overloads Function getClosestDirection(ByVal angle_ As Integer) As Angle
+        If ((angle_ >= 315) AndAlso (angle_ < 360)) OrElse ((angle_ >= 0) AndAlso (angle_ < 45)) Then
             Return Me.f_UP
-        ElseIf (angle >= 45) AndAlso (angle < 135) Then
+        ElseIf (angle_ >= 45) AndAlso (angle_ < 135) Then
             Return Me.f_RIGHT
-        ElseIf (angle >= 135) AndAlso (angle < 225) Then
+        ElseIf (angle_ >= 135) AndAlso (angle_ < 225) Then
             Return Me.f_DOWN
-        ElseIf (angle >= 225) AndAlso (angle < 315) Then
+        ElseIf (angle_ >= 225) AndAlso (angle_ < 315) Then
             Return Me.f_LEFT
         End If
         Throw JR.toThrow(New JRuntimeException())
@@ -131,18 +131,18 @@ Namespace AllBinary
     
 
         Public Shared Overloads Sub main(ByVal args As String())
-        Dim stringMaker As StringMaker = New StringMaker()
-        Dim angleFactory As AngleFactory = AngleFactory.getInstance()
+        Dim stringMaker_ As StringMaker = New StringMaker()
+        Dim angleFactory_ As AngleFactory = AngleFactory.getInstance()
         If True Then
         Dim index As Integer = 0
         Do While index < 360
-            stringMaker.appendint(index).append(CommonSeps.getInstance().f_FORWARD_SLASH).appendshort(angleFactory.getClosestDirection(index).getValue()).append(CommonSeps.getInstance().f_NEW_LINE)
+            stringMaker_.appendint(index).append(CommonSeps.getInstance().f_FORWARD_SLASH).appendshort(angleFactory_.getClosestDirection(index).getValue()).append(CommonSeps.getInstance().f_NEW_LINE)
         jcontinue5:
             index += 1
         Loop
         End If
         jbreak5:
-        LogUtil.getInstance().putF(JR.toString(stringMaker), "main", "main")
+        LogUtil.getInstance().putF(JR.toString(stringMaker_), "main", "main")
         End Sub
     End Class
 

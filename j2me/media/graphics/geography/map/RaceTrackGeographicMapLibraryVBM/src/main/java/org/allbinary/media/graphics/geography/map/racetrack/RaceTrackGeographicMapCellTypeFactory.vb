@@ -53,15 +53,15 @@ Namespace AllBinary
 
         Public Sub New()
             Me.jfields_RaceTrackGeographicMapCellTypeFactory()
-        Dim raceTrackGeographicMapCellTypes As RaceTrackGeographicMapCellTypes = RaceTrackGeographicMapCellTypes.getInstance()
-        Me.f_BOTTOM_LEFT_TURN_ROAD_CELL_TYPE = raceTrackGeographicMapCellTypes.f_BOTTOM_LEFT_TURN_ROAD_CELL_TYPE
-        Me.f_BOTTOM_RIGHT_TURN_ROAD_CELL_TYPE = raceTrackGeographicMapCellTypes.f_BOTTOM_RIGHT_TURN_ROAD_CELL_TYPE
-        Me.f_TOP_LEFT_TURN_ROAD_CELL_TYPE = raceTrackGeographicMapCellTypes.f_TOP_LEFT_TURN_ROAD_CELL_TYPE
-        Me.f_TOP_RIGHT_TURN_ROAD_CELL_TYPE = raceTrackGeographicMapCellTypes.f_TOP_RIGHT_TURN_ROAD_CELL_TYPE
-        Me.f_HORIZONTAL_STRAIGHT_ROAD_CELL_TYPE = raceTrackGeographicMapCellTypes.f_HORIZONTAL_STRAIGHT_ROAD_CELL_TYPE
-        Me.f_VERTICAL_STRAIGHT_ROAD_CELL_TYPE = raceTrackGeographicMapCellTypes.f_VERTICAL_STRAIGHT_ROAD_CELL_TYPE
-        Me.f_START_LINE_ROAD_CELL_TYPE = raceTrackGeographicMapCellTypes.f_START_LINE_ROAD_CELL_TYPE
-        Me.f_DEFAULT_FINISH_LINE_ROAD_CELL_TYPE = raceTrackGeographicMapCellTypes.f_DEFAULT_FINISH_LINE_ROAD_CELL_TYPE
+        Dim raceTrackGeographicMapCellTypes_ As RaceTrackGeographicMapCellTypes = RaceTrackGeographicMapCellTypes.getInstance()
+        Me.f_BOTTOM_LEFT_TURN_ROAD_CELL_TYPE = raceTrackGeographicMapCellTypes_.f_BOTTOM_LEFT_TURN_ROAD_CELL_TYPE
+        Me.f_BOTTOM_RIGHT_TURN_ROAD_CELL_TYPE = raceTrackGeographicMapCellTypes_.f_BOTTOM_RIGHT_TURN_ROAD_CELL_TYPE
+        Me.f_TOP_LEFT_TURN_ROAD_CELL_TYPE = raceTrackGeographicMapCellTypes_.f_TOP_LEFT_TURN_ROAD_CELL_TYPE
+        Me.f_TOP_RIGHT_TURN_ROAD_CELL_TYPE = raceTrackGeographicMapCellTypes_.f_TOP_RIGHT_TURN_ROAD_CELL_TYPE
+        Me.f_HORIZONTAL_STRAIGHT_ROAD_CELL_TYPE = raceTrackGeographicMapCellTypes_.f_HORIZONTAL_STRAIGHT_ROAD_CELL_TYPE
+        Me.f_VERTICAL_STRAIGHT_ROAD_CELL_TYPE = raceTrackGeographicMapCellTypes_.f_VERTICAL_STRAIGHT_ROAD_CELL_TYPE
+        Me.f_START_LINE_ROAD_CELL_TYPE = raceTrackGeographicMapCellTypes_.f_START_LINE_ROAD_CELL_TYPE
+        Me.f_DEFAULT_FINISH_LINE_ROAD_CELL_TYPE = raceTrackGeographicMapCellTypes_.f_DEFAULT_FINISH_LINE_ROAD_CELL_TYPE
         End Sub
     
 

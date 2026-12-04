@@ -39,8 +39,8 @@ Namespace AllBinary
             Dim secondPoint As GPoint = CType(Me.f_pointBasicArrayList.[get](index), GPoint)
             Dim secondX As Double = (secondPoint.getX() * JMath.cos(aTheta)) - (secondPoint.getY() * JMath.sin(aTheta))
             Dim secondY As Double = (secondPoint.getX() * JMath.sin(aTheta)) + (secondPoint.getY() * JMath.cos(aTheta))
-            Dim point As GPoint = PointFactory.getInstance().createXY((JR.d2i(secondX)), (JR.d2i(secondY)))
-            newVector.add(point)
+            Dim point_ As GPoint = PointFactory.getInstance().createXY((JR.d2i(secondX)), (JR.d2i(secondY)))
+            newVector.add(point_)
         jcontinue1:
             index += 1
         Loop

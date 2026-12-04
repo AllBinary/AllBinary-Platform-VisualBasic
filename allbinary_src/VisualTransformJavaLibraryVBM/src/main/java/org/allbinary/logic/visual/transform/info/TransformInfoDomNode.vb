@@ -30,16 +30,16 @@ Namespace AllBinary
         End Sub
     
 
-        Public Sub New(ByVal node As Node)
+        Public Sub New(ByVal node_ As Node)
             Me.jfields_TransformInfoDomNode()
         If LogConfigTypes.f_LOGGING.contains(LogConfigTypeFactory.getInstance().f_VIEW) Then
-            Me.f_logUtil.putF("Constructing TransformInfo From TransformInfoDomNode: " & JR.str(node.getNodeName()), Me, "TransformInfoDomNode(Node node)")
+            Me.f_logUtil.putF("Constructing TransformInfo From TransformInfoDomNode: " & JR.str(node_.getNodeName()), Me, "TransformInfoDomNode(Node node)")
         End If
-        Dim transformInfoData As TransformInfoData = TransformInfoData.getInstance()
-        Dim attributes As NamedNodeMap = node.getAttributes()
-        Dim attrNode As Attr = CType(attributes.getNamedItem(transformInfoData.f_NAME), Attr)
+        Dim transformInfoData_ As TransformInfoData = TransformInfoData.getInstance()
+        Dim attributes As NamedNodeMap = node_.getAttributes()
+        Dim attrNode As Attr = CType(attributes.getNamedItem(transformInfoData_.f_NAME), Attr)
         Dim name As String = attrNode.getValue()
-        Dim nodeList As NodeList = node.getChildNodes()
+        Dim nodeList As NodeList = node_.getChildNodes()
         If nodeList.getLength() > 1 Then
             If LogConfigTypes.f_LOGGING.contains(LogConfigTypeFactory.getInstance().f_VIEW) Then
                 Dim stringBuffer As StringMaker = New StringMaker()
@@ -50,13 +50,13 @@ Namespace AllBinary
                 stringBuffer.append(" children")
                 Me.f_logUtil.putF(JR.toString(stringBuffer), Me, "TransformInfoObjectConfigComponent(Node node)")
             End If
-            Dim objectFileNameNode As Node = DomSearchHelper.getNode(transformInfoData.f_OBJECTFILENAME, nodeList)
+            Dim objectFileNameNode As Node = DomSearchHelper.getNode(transformInfoData_.f_OBJECTFILENAME, nodeList)
             Dim objectFileName As String = DomNodeHelper.getTextNodeValue(objectFileNameNode)
-            Dim objectConfigFileNameNode As Node = DomSearchHelper.getNode(transformInfoData.f_OBJECTCONFIGFILENAME, nodeList)
+            Dim objectConfigFileNameNode As Node = DomSearchHelper.getNode(transformInfoData_.f_OBJECTCONFIGFILENAME, nodeList)
             Dim objectConfigFileName As String = DomNodeHelper.getTextNodeValue(objectConfigFileNameNode)
-            Dim templateFileNameNode As Node = DomSearchHelper.getNode(transformInfoData.f_TEMPLATEFILENAME, nodeList)
+            Dim templateFileNameNode As Node = DomSearchHelper.getNode(transformInfoData_.f_TEMPLATEFILENAME, nodeList)
             Dim templateFileName As String = DomNodeHelper.getTextNodeValue(templateFileNameNode)
-            Dim dataFileNameNode As Node = DomSearchHelper.getNode(transformInfoData.f_DATAFILENAME, nodeList)
+            Dim dataFileNameNode As Node = DomSearchHelper.getNode(transformInfoData_.f_DATAFILENAME, nodeList)
             Dim dataFileName As String = DomNodeHelper.getTextNodeValue(dataFileNameNode)
             Me.f_transformInfoInterface = CType(New TransformInfo(name, objectFileName, objectConfigFileName, templateFileName, dataFileName), TransformInfoInterface)
         Else
@@ -71,7 +71,7 @@ Namespace AllBinary
             End If
             Me.f_transformInfoInterface = CType(New TransformInfo(name), TransformInfoInterface)
         End If
-        Dim templateAttrNode As Attr = CType(attributes.getNamedItem(transformInfoData.f_MAPPED), Attr)
+        Dim templateAttrNode As Attr = CType(attributes.getNamedItem(transformInfoData_.f_MAPPED), Attr)
         If templateAttrNode IsNot Nothing Then
             Me.f_mappedName = templateAttrNode.getValue()
         Else
@@ -80,16 +80,16 @@ Namespace AllBinary
         End Sub
     
 
-        Public Sub New(ByVal transformInfoInterface As TransformInfoInterface)
+        Public Sub New(ByVal transformInfoInterface_ As TransformInfoInterface)
             Me.jfields_TransformInfoDomNode()
-        Me.f_transformInfoInterface = transformInfoInterface
-        Me.f_mappedName = transformInfoInterface.getName()
+        Me.f_transformInfoInterface = transformInfoInterface_
+        Me.f_mappedName = transformInfoInterface_.getName()
         End Sub
     
 
-        Public Sub New(ByVal transformInfoInterface As TransformInfoInterface, ByVal mappedName As String)
+        Public Sub New(ByVal transformInfoInterface_ As TransformInfoInterface, ByVal mappedName As String)
             Me.jfields_TransformInfoDomNode()
-        Me.f_transformInfoInterface = transformInfoInterface
+        Me.f_transformInfoInterface = transformInfoInterface_
         Me.f_mappedName = mappedName
         End Sub
     

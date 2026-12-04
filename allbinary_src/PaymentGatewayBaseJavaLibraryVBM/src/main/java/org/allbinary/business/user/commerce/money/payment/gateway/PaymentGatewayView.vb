@@ -32,9 +32,9 @@ Namespace AllBinary
         End Sub
     
 
-        Public Sub New(ByVal paymentGatewayInterface As PaymentGatewayInterface)
+        Public Sub New(ByVal paymentGatewayInterface_ As PaymentGatewayInterface)
             Me.jfields_PaymentGatewayView()
-        Me.f_paymentGatewayInterface = paymentGatewayInterface
+        Me.f_paymentGatewayInterface = paymentGatewayInterface_
         End Sub
     
 
@@ -49,14 +49,14 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Function toXmlNode(ByVal document As Document) As Node
+        Public Overridable Overloads Function toXmlNode(ByVal document_ As Document) As Node
         Try
             If LogConfigTypes.f_LOGGING.contains(LogConfigTypeFactory.getInstance().f_VIEW) Then
                 Me.f_logUtil.putF(Me.f_commonStrings.f_START, Me, "toXmlNode")
             End If
             Dim hashMap As HashMap = New PaymentGatewayMapping(Me.f_paymentGatewayInterface).toHashMap()
             hashMap.putAll(Me.toHashMap())
-            Dim paymentGatewayNode As Node = ModDomHelper.createNodeWithValueNodes(document, JR.toString(PaymentGatewayData.f_NAME), hashMap)
+            Dim paymentGatewayNode As Node = ModDomHelper.createNodeWithValueNodes(document_, JR.toString(PaymentGatewayData.f_NAME), hashMap)
             Return paymentGatewayNode
         Catch jex1 As System.Exception
             Dim jt1 As Object = JR.throwable(jex1)

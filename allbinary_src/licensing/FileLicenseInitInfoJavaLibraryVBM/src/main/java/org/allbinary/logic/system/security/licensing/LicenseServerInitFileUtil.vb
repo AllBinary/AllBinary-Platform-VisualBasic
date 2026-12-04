@@ -60,16 +60,16 @@ Namespace AllBinary
         Public Overloads Sub write()
         Dim fileOutputStream As OutputStream = Me.f_NULL_OUTPUT_STREAM
         Try
-            Dim resourceUtil As ResourceUtil = ResourceUtil.getInstance()
+            Dim resourceUtil_ As ResourceUtil = ResourceUtil.getInstance()
             Dim filePath As String = LicenseInitInfoUtil.getInstance().f_INITFILENAME
-            Dim inputStream As InputStream = resourceUtil.getResourceAsStream(filePath)
+            Dim inputStream_ As InputStream = resourceUtil_.getResourceAsStream(filePath)
             Me.f_logUtil.putF("Writing Default License File", Me, Me.f_commonStrings.f_INIT)
-            Dim fileStreamFactory As FileStreamFactory = FileStreamFactory.getInstance()
-            fileOutputStream = fileStreamFactory.getFileOutputStreamInstance(StringUtil.getInstance().f_EMPTY_STRING, filePath)
+            Dim fileStreamFactory_ As FileStreamFactory = FileStreamFactory.getInstance()
+            fileOutputStream = fileStreamFactory_.getFileOutputStreamInstance(StringUtil.getInstance().f_EMPTY_STRING, filePath)
             Dim b As Integer = 0
             Dim index As Integer = 0
             Do While True
-                b = inputStream.read()
+                b = inputStream_.read()
                 If b = (-1) Then
                     GoTo jbreak1
                 End If

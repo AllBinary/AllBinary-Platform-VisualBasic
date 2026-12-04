@@ -112,10 +112,6 @@ Namespace AllBinary
         Private Function jimpl_HighScoresInterface_isBestScore_4(ByVal jp0 As HighScore) As Boolean Implements HighScoresInterface.isBestScore
             Return Me.isBestScore(jp0)
         End Function
-
-        Private Sub jimpl_HighScoresInterface_add_5(ByVal jp0 As HighScore) Implements HighScoresInterface.add
-            Throw New JUnsupportedOperationException()
-        End Sub
     End Class
 
 End Namespace

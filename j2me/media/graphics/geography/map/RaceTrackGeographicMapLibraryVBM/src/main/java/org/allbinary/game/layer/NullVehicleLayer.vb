@@ -162,7 +162,7 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Sub setRotationAnimationInterface(ByVal animationInterface As RotationAnimation)
+        Public Overridable Overloads Sub setRotationAnimationInterface(ByVal animationInterface_ As RotationAnimation)
         Throw JR.toThrow(New JRuntimeException())
         End Sub
     
@@ -197,16 +197,16 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Sub setGeographicMapCellHistoryArray(ByVal geographicMapCellHistory As GeographicMapCellHistory())
+        Public Overridable Overloads Sub setGeographicMapCellHistoryArray(ByVal geographicMapCellHistory_ As GeographicMapCellHistory())
         Throw JR.toThrow(New JRuntimeException())
         End Sub
     
 
-        Public Overridable Overloads Sub paint(ByVal graphics As Graphics)
+        Public Overridable Overloads Sub paint(ByVal graphics_ As Graphics)
         End Sub
     
 
-        Public Overridable Overloads Sub paintThreed(ByVal graphics As Graphics)
+        Public Overridable Overloads Sub paintThreed(ByVal graphics_ As Graphics)
         End Sub
 
         Private Function jimpl_VehicleLayerInterface_getGameKeyEventList_1() As BasicArrayList Implements VehicleLayerInterface.getGameKeyEventList

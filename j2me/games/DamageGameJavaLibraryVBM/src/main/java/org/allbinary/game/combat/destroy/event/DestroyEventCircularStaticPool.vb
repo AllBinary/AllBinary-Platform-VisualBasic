@@ -48,10 +48,10 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Function getInstanceForLayer(ByVal layerInterface As AllBinaryLayer) As DestroyedEvent
-        Dim destroyedEvent As DestroyedEvent = CType(Me.f_EVENT_POOL.getNextInstance(), DestroyedEvent)
-        destroyedEvent.setLayerInterfaceForCircularStaticPool(layerInterface)
-        Return destroyedEvent
+        Public Overridable Overloads Function getInstanceForLayer(ByVal layerInterface_ As AllBinaryLayer) As DestroyedEvent
+        Dim destroyedEvent_ As DestroyedEvent = CType(Me.f_EVENT_POOL.getNextInstance(), DestroyedEvent)
+        destroyedEvent_.setLayerInterfaceForCircularStaticPool(layerInterface_)
+        Return destroyedEvent_
         End Function
     End Class
 

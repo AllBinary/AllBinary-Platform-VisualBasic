@@ -82,22 +82,22 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Function isCommand(ByVal command As Command) As Boolean
-        Return Me.f_commandStack.contains(command)
+        Public Overridable Overloads Function isCommand(ByVal command_ As Command) As Boolean
+        Return Me.f_commandStack.contains(command_)
         End Function
     
 
-        Public Overloads Overrides Sub addCommand(ByVal command As Command)
-        If Not (Me.f_commandStack.contains(command)) Then
-            Me.f_commandStack.push(command)
-            MyBase.addCommand(command)
+        Public Overloads Overrides Sub addCommand(ByVal command_ As Command)
+        If Not (Me.f_commandStack.contains(command_)) Then
+            Me.f_commandStack.push(command_)
+            MyBase.addCommand(command_)
         End If
         End Sub
     
 
-        Public Overloads Overrides Sub removeCommand(ByVal command As Command)
-        Me.f_commandStack.removeElement(command)
-        MyBase.removeCommand(command)
+        Public Overloads Overrides Sub removeCommand(ByVal command_ As Command)
+        Me.f_commandStack.removeElement(command_)
+        MyBase.removeCommand(command_)
         End Sub
     
 
@@ -157,16 +157,16 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overloads Overrides Sub paint(ByVal graphics As Graphics)
+        Public Overloads Overrides Sub paint(ByVal graphics_ As Graphics)
         End Sub
     
 
-        Public Overloads Overrides Sub draw(ByVal graphics As Graphics)
+        Public Overridable Overloads Sub draw(ByVal graphics_ As Graphics)
         End Sub
     
 
-        Public Overridable Overloads Function hasChild(ByVal displayable As MyCanvas) As Boolean
-        Return Me.f_childNameList.contains(displayable.f_name)
+        Public Overridable Overloads Function hasChild(ByVal displayable_ As MyCanvas) As Boolean
+        Return Me.f_childNameList.contains(displayable_.f_name)
         End Function
     
 

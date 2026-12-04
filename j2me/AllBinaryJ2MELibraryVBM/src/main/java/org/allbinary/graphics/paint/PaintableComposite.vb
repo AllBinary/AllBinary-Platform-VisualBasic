@@ -30,11 +30,11 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overloads Overrides Sub paint(ByVal graphics As Graphics)
+        Public Overloads Overrides Sub paint(ByVal graphics_ As Graphics)
         If True Then
         Dim index As Integer = Me.f_paintableArray.Length - 1
         Do While index >= 0
-            Me.f_paintableArray(index).paint(graphics)
+            Me.f_paintableArray(index).paint(graphics_)
         jcontinue1:
             index -= 1
         Loop
@@ -43,11 +43,11 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overloads Overrides Sub paintThreed(ByVal graphics As Graphics)
+        Public Overloads Overrides Sub paintThreed(ByVal graphics_ As Graphics)
         If True Then
         Dim index As Integer = Me.f_paintableArray.Length - 1
         Do While index >= 0
-            Me.f_paintableArray(index).paintThreed(graphics)
+            Me.f_paintableArray(index).paintThreed(graphics_)
         jcontinue2:
             index -= 1
         Loop

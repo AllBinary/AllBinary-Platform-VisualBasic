@@ -30,8 +30,8 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Sub add(ByVal advertisementInterface As AdvertisementInterface)
-        Me.f_advertisementsVector.add(advertisementInterface)
+        Public Overridable Overloads Sub add(ByVal advertisementInterface_ As AdvertisementInterface)
+        Me.f_advertisementsVector.add(advertisementInterface_)
         End Sub
     
 
@@ -50,7 +50,7 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Function search(ByVal advertisementSearchInterface As AdvertisementSearchInterface) As AdvertisementsInterface
+        Public Overridable Overloads Function search(ByVal advertisementSearchInterface_ As AdvertisementSearchInterface) As AdvertisementsInterface
         Return Nothing
         End Function
 

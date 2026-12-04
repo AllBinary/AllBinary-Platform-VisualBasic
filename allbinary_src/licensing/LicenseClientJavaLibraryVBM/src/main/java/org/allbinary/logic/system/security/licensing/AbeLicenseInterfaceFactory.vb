@@ -90,8 +90,8 @@ Namespace AllBinary
     
 
         Public Overloads Function isTimeToGetKey() As Boolean
-        Dim calendar As Calendar = Calendar.getInstance()
-        Dim currentTime As Long = calendar.getTimeInMillis()
+        Dim calendar_ As Calendar = Calendar.getInstance()
+        Dim currentTime As Long = calendar_.getTimeInMillis()
         If ((((Me.f_abeLicenseInterface Is Nothing) OrElse (JR.same(Me.f_abeLicenseInterface, AbeNoLicense.getInstance()))) OrElse (Not (Me.f_abeLicenseInterface.hasKey()))) OrElse Me.isCheck()) OrElse ((currentTime - Me.f_checkPeriod) > Me.f_time) Then
             Me.f_abeLicenseInterface = Nothing
             Me.f_time = currentTime

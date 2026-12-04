@@ -31,20 +31,20 @@ Namespace AllBinary
         End Sub
     
 
-        Public Sub New(ByVal transformInfoInterface As TransformInfoInterface)
-            MyBase.New(transformInfoInterface)
+        Public Sub New(ByVal transformInfoInterface_ As TransformInfoInterface)
+            MyBase.New(transformInfoInterface_)
             Me.jfields_BasketView()
         
         Me.f_request = CType(Me.getPageContext().getRequest(), HttpServletRequest)
         End Sub
     
 
-        Public Overridable Overloads Function toXmlNode(ByVal document As Document) As Node
+        Public Overridable Overloads Function toXmlNode(ByVal document_ As Document) As Node
         Try
-            Dim inventoryEntity As InventoryEntity = InventoryEntityFactory.getInstance().getInventoryEntityInstance()
-            Dim basketInterface As BasketInterface = Me.getWeblisketSession().getOrder().getBasket()
-            Dim basketNode As Node = document.createElement(BasketData.f_BASKET)
-            Dim itemsAndNumberInBasket As HashMap = basketInterface.getItems()
+            Dim inventoryEntity_ As InventoryEntity = InventoryEntityFactory.getInstance().getInventoryEntityInstance()
+            Dim basketInterface_ As BasketInterface = Me.getWeblisketSession().getOrder().getBasket()
+            Dim basketNode As Node = document_.createElement(BasketData.f_BASKET)
+            Dim itemsAndNumberInBasket As HashMap = basketInterface_.getItems()
             Dim numberOfResults As Integer = 1
             Dim items As [Set] = itemsAndNumberInBasket.keySet()
             Dim productArray As Object() = items.toArray()
@@ -53,17 +53,17 @@ Namespace AllBinary
             Dim index As Integer = 0
             Do While index < size
                 Dim product As String = JString.newString(CType(productArray(index), String))
-                Dim itemInterface As ItemInterface = inventoryEntity.getItem(product)
-                If itemInterface IsNot Nothing Then
-                    Dim basicItemView As BasicItemView = New BasicItemView(itemInterface, New BasicArrayListD())
-                    Dim node As Node = basicItemView.toXmlNode(document)
-                    Dim numberInBasket As String = JR.toString(basketInterface.getNumberOf(product))
-                    node.appendChild(ModDomHelper.createNameValueNodes(document, BasketData.f_ITEMTOTALINBASKET, numberInBasket))
-                    Dim itemPrice As Money = itemInterface.getPrice()
+                Dim itemInterface_ As ItemInterface = inventoryEntity_.getItem(product)
+                If itemInterface_ IsNot Nothing Then
+                    Dim basicItemView_ As BasicItemView = New BasicItemView(itemInterface_, New BasicArrayListD())
+                    Dim node_ As Node = basicItemView_.toXmlNode(document_)
+                    Dim numberInBasket As String = JR.toString(basketInterface_.getNumberOf(product))
+                    node_.appendChild(ModDomHelper.createNameValueNodes(document_, BasketData.f_ITEMTOTALINBASKET, numberInBasket))
+                    Dim itemPrice As Money = itemInterface_.getPrice()
                     Dim itemTotal As Money = New Money(itemPrice)
-                    itemTotal.multiply(basketInterface.getNumberOf(product).intValue())
-                    node.appendChild(ModDomHelper.createNameValueNodes(document, BasketData.f_ITEMTOTAL, JR.toString(itemTotal)))
-                    basketNode.appendChild(node)
+                    itemTotal.multiply(basketInterface_.getNumberOf(product).intValue())
+                    node_.appendChild(ModDomHelper.createNameValueNodes(document_, BasketData.f_ITEMTOTAL, JR.toString(itemTotal)))
+                    basketNode.appendChild(node_)
                 Else
                     Me.f_logUtil.putF("Product Failed: " & JR.str(product), Me, "toXmlNode")
                 End If
@@ -73,14 +73,14 @@ Namespace AllBinary
             Loop
             End If
             jbreak1:
-            Dim totalNumberNode As Node = document.createElement(SearchData.f_TOTAL_NUMBER_ITEMS)
-            Dim totalNumberTextNode As Node = document.createTextNode(JR.toString(basketInterface.getNumberOfItems()))
+            Dim totalNumberNode As Node = document_.createElement(SearchData.f_TOTAL_NUMBER_ITEMS)
+            Dim totalNumberTextNode As Node = document_.createTextNode(JR.toString(basketInterface_.getNumberOfItems()))
             totalNumberNode.appendChild(totalNumberTextNode)
-            Dim totalWeightNode As Node = document.createElement(BasketData.f_TOTALWEIGHT)
-            Dim totalWeightTextNode As Node = document.createTextNode(JString.toString(basketInterface.getTotalWeight()))
+            Dim totalWeightNode As Node = document_.createElement(BasketData.f_TOTALWEIGHT)
+            Dim totalWeightTextNode As Node = document_.createTextNode(JString.toString(basketInterface_.getTotalWeight()))
             totalWeightNode.appendChild(totalWeightTextNode)
-            Dim subTotalNode As Node = document.createElement(BasketData.f_SUBTOTAL)
-            Dim subTotalTextNode As Node = document.createTextNode(JR.toString(basketInterface.getSubTotal()))
+            Dim subTotalNode As Node = document_.createElement(BasketData.f_SUBTOTAL)
+            Dim subTotalTextNode As Node = document_.createTextNode(JR.toString(basketInterface_.getSubTotal()))
             subTotalNode.appendChild(subTotalTextNode)
             basketNode.appendChild(totalNumberNode)
             basketNode.appendChild(totalWeightNode)

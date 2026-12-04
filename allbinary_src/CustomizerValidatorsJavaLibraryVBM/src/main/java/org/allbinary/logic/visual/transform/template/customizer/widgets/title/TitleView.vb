@@ -39,9 +39,9 @@ Namespace AllBinary
         End Sub
     
 
-        Public Sub New(ByVal node As Node)
+        Public Sub New(ByVal node_ As Node)
             Me.jfields_TitleView()
-        Dim titleTextNode As Node = DomSearchHelper.getNode(TitleData.getInstance().f_TEXT, node.getChildNodes())
+        Dim titleTextNode As Node = DomSearchHelper.getNode(TitleData.getInstance().f_TEXT, node_.getChildNodes())
         Dim valueNode As Node = DomSearchHelper.getNode(DomData.f_VALUE, titleTextNode.getChildNodes())
         Me.f_title = DomNodeHelper.getTextNodeValue(valueNode)
         If StringValidationUtil.getInstance().isEmpty(Me.f_title) Then
@@ -82,12 +82,12 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Function toXmlNode(ByVal document As Document) As Node
+        Public Overridable Overloads Function toXmlNode(ByVal document_ As Document) As Node
         Dim hashMap As HashMap = Me.toHashMap()
         If LogConfigTypes.f_LOGGING.contains(LogConfigTypeFactory.getInstance().f_VIEW) Then
             Me.f_logUtil.putF("TitleView HashMap: " & JR.str(JR.toString(hashMap)), Me, "toXmlNode()")
         End If
-        Return ModDomHelper.createNameValueNodes(document, TitleData.getInstance().f_NAME, hashMap)
+        Return ModDomHelper.createNameValueNodes(document_, TitleData.getInstance().f_NAME, hashMap)
         End Function
 
         Private Function jimpl_DomNodeInterface_toXmlNode_1(ByVal jp0 As Document) As Node Implements DomNodeInterface.toXmlNode

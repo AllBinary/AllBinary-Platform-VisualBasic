@@ -15,8 +15,8 @@ Namespace AllBinary
         Public f_height As Integer
     
 
-        Public Sub New(ByVal pixelBuffer As Integer(), ByVal width As Integer, ByVal height As Integer, ByVal animationBehavior As AnimationBehavior)
-            MyBase.New(animationBehavior)
+        Public Sub New(ByVal pixelBuffer As Integer(), ByVal width As Integer, ByVal height As Integer, ByVal animationBehavior_ As AnimationBehavior)
+            MyBase.New(animationBehavior_)
         
         Me.f_width = 100
         Me.f_height = 100
@@ -24,24 +24,24 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overloads Overrides Sub setBasicColorP(ByVal basicColor As BasicColor)
+        Public Overloads Overrides Sub setBasicColorP(ByVal basicColor_ As BasicColor)
         Dim changed As Boolean = False
-        If (Me.getBasicColorP() Is Nothing) OrElse (Me.getBasicColorP().intValue() <> basicColor.intValue()) Then
+        If (Me.getBasicColorP() Is Nothing) OrElse (Me.getBasicColorP().intValue() <> basicColor_.intValue()) Then
             changed = True
         End If
-        MyBase.setBasicColorP(basicColor)
+        MyBase.setBasicColorP(basicColor_)
         If changed Then
             Me.updateModifiers()
         End If
         End Sub
     
 
-        Public Overloads Overrides Sub changeBasicColor(ByVal basicColor As BasicColor)
+        Public Overloads Overrides Sub changeBasicColor(ByVal basicColor_ As BasicColor)
         Dim changed As Boolean = False
-        If (Me.getChangeBasicColor() Is Nothing) OrElse (Me.getChangeBasicColor().intValue() <> basicColor.intValue()) Then
+        If (Me.getChangeBasicColor() Is Nothing) OrElse (Me.getChangeBasicColor().intValue() <> basicColor_.intValue()) Then
             changed = True
         End If
-        MyBase.changeBasicColor(basicColor)
+        MyBase.changeBasicColor(basicColor_)
         If changed Then
             Me.updateModifiers()
         End If

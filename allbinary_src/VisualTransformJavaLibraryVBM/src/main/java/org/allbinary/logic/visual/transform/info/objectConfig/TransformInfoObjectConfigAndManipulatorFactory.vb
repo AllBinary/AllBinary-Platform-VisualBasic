@@ -44,10 +44,10 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overloads Overrides Function getInstance(ByVal abeClientInformation As AbeClientInformationInterface, ByVal transformInfoInterface As TransformInfoInterface, ByVal objectConfigFileAbPath As AbPath) As TransformInfoObjectConfigInterface
+        Public Overloads Overrides Function getInstance(ByVal abeClientInformation As AbeClientInformationInterface, ByVal transformInfoInterface_ As TransformInfoInterface, ByVal objectConfigFileAbPath As AbPath) As TransformInfoObjectConfigInterface
         Try
             Dim data As String = New CryptFileReader(TransformInfoObjectConfigData.getInstance().f_UNCRYPTED_EXTENSION, TransformInfoObjectConfigData.getInstance().f_ENCRYPTED_EXTENSION).[get](objectConfigFileAbPath)
-            Return Me.getInstance(abeClientInformation, transformInfoInterface, DomDocumentHelper.create(data))
+            Return Me.getInstance(abeClientInformation, transformInfoInterface_, DomDocumentHelper.create(data))
         Catch jex1 As System.Exception
             Dim jt1 As Object = JR.throwable(jex1)
             If TypeOf jt1 Is JException Then
@@ -63,21 +63,21 @@ Namespace AllBinary
         End Function
     
 
-        Public Overloads Overrides Function getInstance(ByVal abeClientInformation As AbeClientInformationInterface, ByVal transformInfoInterface As TransformInfoInterface) As TransformInfoObjectConfigInterface
+        Public Overloads Overrides Function getInstance(ByVal abeClientInformation As AbeClientInformationInterface, ByVal transformInfoInterface_ As TransformInfoInterface) As TransformInfoObjectConfigInterface
         Try
-            Dim stringValidationUtil As StringValidationUtil = StringValidationUtil.getInstance()
-            If (transformInfoInterface IsNot Nothing) AndAlso (Not (stringValidationUtil.isEmpty(transformInfoInterface.getStoreName()))) Then
-                Return CType(New GenericStoreTransformInfoObjectConfig(abeClientInformation, transformInfoInterface), TransformInfoObjectConfigInterface)
+            Dim stringValidationUtil_ As StringValidationUtil = StringValidationUtil.getInstance()
+            If (transformInfoInterface_ IsNot Nothing) AndAlso (Not (stringValidationUtil_.isEmpty(transformInfoInterface_.getStoreName()))) Then
+                Return CType(New GenericStoreTransformInfoObjectConfig(abeClientInformation, transformInfoInterface_), TransformInfoObjectConfigInterface)
             Else
-                Return CType(New TransformInfoObjectConfig(transformInfoInterface), TransformInfoObjectConfigInterface)
+                Return CType(New TransformInfoObjectConfig(transformInfoInterface_), TransformInfoObjectConfigInterface)
             End If
         Catch jex2 As System.Exception
             Dim jt2 As Object = JR.throwable(jex2)
             If TypeOf jt2 Is JException Then
                 Dim e As JException = jt2
             Dim [error] As String = "Failed To Get Instance: "
-            If transformInfoInterface IsNot Nothing Then
-                [error] = JR.str([error]) & JR.str(transformInfoInterface.getName())
+            If transformInfoInterface_ IsNot Nothing Then
+                [error] = JR.str([error]) & JR.str(transformInfoInterface_.getName())
             End If
             If LogConfigTypes.f_LOGGING.contains(LogConfigTypeFactory.getInstance().f_TAGHELPERFACTORYERROR) Then
                 Me.f_logUtil.put(Me.f_commonStrings.f_EXCEPTION, TransformInfoObjectConfigAndManipulatorFactory.getInstance(), Me.f_commonStrings.f_GET_INSTANCE, e)
@@ -90,21 +90,21 @@ Namespace AllBinary
         End Function
     
 
-        Public Overloads Overrides Function getInstance(ByVal abeClientInformation As AbeClientInformationInterface, ByVal transformInfoInterface As TransformInfoInterface, ByVal document As Document) As TransformInfoObjectConfigInterface
+        Public Overloads Overrides Function getInstance(ByVal abeClientInformation As AbeClientInformationInterface, ByVal transformInfoInterface_ As TransformInfoInterface, ByVal document_ As Document) As TransformInfoObjectConfigInterface
         Try
-            Dim stringValidationUtil As StringValidationUtil = StringValidationUtil.getInstance()
-            If (transformInfoInterface IsNot Nothing) AndAlso (Not (stringValidationUtil.isEmpty(transformInfoInterface.getStoreName()))) Then
-                Return CType(New GenericStoreTransformInfoObjectConfig(abeClientInformation, transformInfoInterface, document), TransformInfoObjectConfigInterface)
+            Dim stringValidationUtil_ As StringValidationUtil = StringValidationUtil.getInstance()
+            If (transformInfoInterface_ IsNot Nothing) AndAlso (Not (stringValidationUtil_.isEmpty(transformInfoInterface_.getStoreName()))) Then
+                Return CType(New GenericStoreTransformInfoObjectConfig(abeClientInformation, transformInfoInterface_, document_), TransformInfoObjectConfigInterface)
             Else
-                Return CType(New TransformInfoObjectConfig(transformInfoInterface, document), TransformInfoObjectConfigInterface)
+                Return CType(New TransformInfoObjectConfig(transformInfoInterface_, document_), TransformInfoObjectConfigInterface)
             End If
         Catch jex3 As System.Exception
             Dim jt3 As Object = JR.throwable(jex3)
             If TypeOf jt3 Is JException Then
                 Dim e As JException = jt3
             Dim [error] As String = "Failed To Get Instance: "
-            If transformInfoInterface IsNot Nothing Then
-                [error] = JR.str([error]) & JR.str(transformInfoInterface.getName())
+            If transformInfoInterface_ IsNot Nothing Then
+                [error] = JR.str([error]) & JR.str(transformInfoInterface_.getName())
             End If
             If LogConfigTypes.f_LOGGING.contains(LogConfigTypeFactory.getInstance().f_TAGHELPERFACTORYERROR) Then
                 Me.f_logUtil.put(Me.f_commonStrings.f_EXCEPTION, TransformInfoObjectConfigAndManipulatorFactory.getInstance(), "getInstance(document)", e)

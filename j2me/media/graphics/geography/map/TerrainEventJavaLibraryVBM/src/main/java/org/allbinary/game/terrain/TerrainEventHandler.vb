@@ -54,9 +54,9 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Sub addListener(ByVal terrainEventListener As TerrainEventListener)
-        If Not (Me.f_list.contains(terrainEventListener)) Then
-            Me.f_list.add(terrainEventListener)
+        Public Overridable Overloads Sub addListener(ByVal terrainEventListener_ As TerrainEventListener)
+        If Not (Me.f_list.contains(terrainEventListener_)) Then
+            Me.f_list.add(terrainEventListener_)
         End If
         End Sub
     
@@ -67,9 +67,9 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overloads Overrides Sub removeListener(ByVal eventListenerInterface As EventListenerInterface)
-        Me.f_list.remove(eventListenerInterface)
-        MyBase.removeListener(eventListenerInterface)
+        Public Overloads Overrides Sub removeListener(ByVal eventListenerInterface_ As EventListenerInterface)
+        Me.f_list.remove(eventListenerInterface_)
+        MyBase.removeListener(eventListenerInterface_)
         End Sub
     
 
@@ -78,8 +78,8 @@ Namespace AllBinary
         Dim index As Integer = Me.f_list.size()
         Do While (JR.preDec(index)) >= 0
             Try
-                Dim terrainEventListener As TerrainEventListener = CType(Me.f_list.[get](index), TerrainEventListener)
-                terrainEventListener.onTerrainEvent(CType(eventObject, TerrainEvent))
+                Dim terrainEventListener_ As TerrainEventListener = CType(Me.f_list.[get](index), TerrainEventListener)
+                terrainEventListener_.onTerrainEvent(CType(eventObject, TerrainEvent))
             Catch jex1 As System.Exception
                 Dim jt1 As Object = JR.throwable(jex1)
                 If TypeOf jt1 Is JException Then
@@ -97,9 +97,9 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overloads Overrides Sub process(ByVal eventObject As AllBinaryEventObject, ByVal eventListenerInterface As EventListenerInterface)
-        Dim terrainEventListenerInterface As TerrainEventListenerInterface = CType(eventListenerInterface, TerrainEventListenerInterface)
-        terrainEventListenerInterface.onTerrainEvent(CType(eventObject, TerrainEvent))
+        Public Overloads Overrides Sub process(ByVal eventObject As AllBinaryEventObject, ByVal eventListenerInterface_ As EventListenerInterface)
+        Dim terrainEventListenerInterface_ As TerrainEventListenerInterface = CType(eventListenerInterface_, TerrainEventListenerInterface)
+        terrainEventListenerInterface_.onTerrainEvent(CType(eventObject, TerrainEvent))
         End Sub
     End Class
 

@@ -48,24 +48,24 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overloads Overrides Function visit(ByVal file As AbFile) As Object
-        If file.isDirectory() Then
+        Public Overloads Overrides Function visit(ByVal file_ As AbFile) As Object
+        If file_.isDirectory() Then
             Return True
         End If
-        If (Me.f_includesString Is Nothing) OrElse (JString.indexOf(file.getAbsolutePath(), Me.f_includesString) >= 0) Then
-            Return MyBase.visit(file)
+        If (Me.f_includesString Is Nothing) OrElse (JString.indexOf(file_.getAbsolutePath(), Me.f_includesString) >= 0) Then
+            Return MyBase.visit(file_)
         Else
             Return False
         End If
         End Function
     
 
-        Public Overloads Overrides Function visit(ByVal file As AbFile, ByVal fileNameString As String) As Object
-        Dim filePath As String = file.getPath()
-        If MyBase.visit(file, fileNameString) Then
+        Public Overloads Overrides Function visit(ByVal file_ As AbFile, ByVal fileNameString As String) As Object
+        Dim filePath As String = file_.getPath()
+        If MyBase.visit(file_, fileNameString) Then
             If Not (((JString.contains(filePath, Me.f_trackedStrings.f_APPLICATION) OrElse JString.contains(filePath, Me.f_trackedStrings.f_APP)) OrElse JString.contains(filePath, Me.f_trackedStrings.f_HTML_TEMP))) Then
                 If Not ((JString.contains(filePath, Me.f_trackedStrings.f_TARGET_PATH_WINDOWS) OrElse JString.contains(filePath, Me.f_trackedStrings.f_TARGET_PATH_UNIX))) Then
-                    If Me.f_gitProcessHelper.isTracked(file) Then
+                    If Me.f_gitProcessHelper.isTracked(file_) Then
                         Return True
                     Else
                     End If
@@ -80,10 +80,10 @@ Namespace AllBinary
 
         Public Shared Overloads Sub main(ByVal args As String())
         Dim commonFileStrings As CommonDataFileStrings = CommonDataFileStrings.getInstance()
-        Dim list As BasicArrayList = New BasicArrayListD()
-        list.add(commonFileStrings.f_JAVA)
+        Dim list_ As BasicArrayList = New BasicArrayListD()
+        list_.add(commonFileStrings.f_JAVA)
         Dim filePath As String = ("G:" & "\" & "mnt" & "\" & "bc" & "\" & "mydev" & "\" & "games" & "\" & "ZeptoRacer" & "\" & "platform" & "\" & "j2se" & "\" & "ZeptoRacerStaticPathsJ2SEM" & "\" & "target" & "\" & "dependency" & "\" & "org" & "\" & "allbinary" & "\" & "logic" & "\" & "system" & "\" & "security" & "\" & "licensing" & "\" & "ZeptoRacerPCClientInformation.java")
-        Dim result As Boolean = New DirectoryOrIncludeFileExtensionAndTrackedBooleanFileVisitor(list).visit(AbFile.createAbFileFromRawPath(filePath))
+        Dim result As Boolean = New DirectoryOrIncludeFileExtensionAndTrackedBooleanFileVisitor(list_).visit(AbFile.createAbFileFromRawPath(filePath))
         JSystem.f_out.println(JR.str(filePath) & " is Tracked: " & JR.str(result))
         End Sub
     End Class

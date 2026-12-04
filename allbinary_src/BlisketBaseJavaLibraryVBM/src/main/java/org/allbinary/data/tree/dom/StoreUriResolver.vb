@@ -33,18 +33,18 @@ Namespace AllBinary
         End Sub
     
 
-        Public Sub New(ByVal parentTransformInfoInterface As TransformInfoInterface, ByVal basicURIResolver As BasicUriResolver)
+        Public Sub New(ByVal parentTransformInfoInterface As TransformInfoInterface, ByVal basicURIResolver_ As BasicUriResolver)
             Me.jfields_StoreUriResolver()
         Me.f_parentTransformInfoInterface = parentTransformInfoInterface
-        Me.f_basicURIResolver = basicURIResolver
+        Me.f_basicURIResolver = basicURIResolver_
         End Sub
     
 
         Public Overridable Overloads Function resolve(ByVal href As String, ByVal base As String) As Source
         Try
             Dim stringBuffer As StringMaker = New StringMaker()
-            Dim transformInfoHttpStoreInterface As TransformInfoHttpStoreInterface = CType(Me.f_parentTransformInfoInterface, TransformInfoHttpStoreInterface)
-            stringBuffer.append(URLGLOBALS.getMainPath()).append(FREEBLISKET_PATH_GLOBALS.getInstance().f_XSLPATH).append(transformInfoHttpStoreInterface.getStoreName()).append(AbPathData.getInstance().f_SEPARATOR).append(href)
+            Dim transformInfoHttpStoreInterface_ As TransformInfoHttpStoreInterface = CType(Me.f_parentTransformInfoInterface, TransformInfoHttpStoreInterface)
+            stringBuffer.append(URLGLOBALS.getMainPath()).append(FREEBLISKET_PATH_GLOBALS.getInstance().f_XSLPATH).append(transformInfoHttpStoreInterface_.getStoreName()).append(AbPathData.getInstance().f_SEPARATOR).append(href)
             Dim fileAbPath As AbPath = CType(New AbFilePath(JR.toString(stringBuffer)), AbPath)
             If LogConfigTypes.f_LOGGING.contains(LogConfigTypeFactory.getInstance().f_XMLLOGGING) Then
                 stringBuffer.delete(0, stringBuffer.length())

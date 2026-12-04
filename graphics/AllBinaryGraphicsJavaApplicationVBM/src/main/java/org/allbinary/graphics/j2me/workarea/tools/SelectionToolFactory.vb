@@ -27,8 +27,8 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Function getInstance(ByVal canvasJPanel As CanvasJPanel) As GraphicItemInterface
-        Return New SelectionTool(canvasJPanel)
+        Public Overridable Overloads Function getInstance(ByVal canvasJPanel_ As CanvasJPanel) As GraphicItemInterface
+        Return New SelectionTool(canvasJPanel_)
         End Function
 
         Private Function jimpl_GraphicsItemInterfaceFactoryInterface_getInstance_1(ByVal jp0 As CanvasJPanel) As GraphicItemInterface Implements GraphicsItemInterfaceFactoryInterface.getInstance

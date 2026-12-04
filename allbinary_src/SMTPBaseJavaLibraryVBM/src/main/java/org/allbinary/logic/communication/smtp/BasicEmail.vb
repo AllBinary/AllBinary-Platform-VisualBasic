@@ -25,9 +25,9 @@ Namespace AllBinary
         Public f_email As AbEmail
     
 
-        Public Sub New(ByVal emailInfo As EmailInfo, ByVal [to] As String)
-        Dim basicEmailInfo As BasicEmailInfo = emailInfo.getBasicEmailInfo()
-        Me.f_email = New AbEmail(basicEmailInfo.getEmailServerConfigurationInterface().getSmtpServer(), basicEmailInfo.getEmailServerConfigurationInterface().getAccountName(), [to], basicEmailInfo.getSubject(), basicEmailInfo.getTextBody(), emailInfo.getHtmlAttachment(), emailInfo.getContentBase())
+        Public Sub New(ByVal emailInfo_ As EmailInfo, ByVal [to] As String)
+        Dim basicEmailInfo_ As BasicEmailInfo = emailInfo_.getBasicEmailInfo()
+        Me.f_email = New AbEmail(basicEmailInfo_.getEmailServerConfigurationInterface().getSmtpServer(), basicEmailInfo_.getEmailServerConfigurationInterface().getAccountName(), [to], basicEmailInfo_.getSubject(), basicEmailInfo_.getTextBody(), emailInfo_.getHtmlAttachment(), emailInfo_.getContentBase())
         End Sub
     
 
@@ -56,8 +56,8 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Function toXmlNode(ByVal document As Document) As Node
-        Return Me.f_email.toXmlNode(document)
+        Public Overridable Overloads Function toXmlNode(ByVal document_ As Document) As Node
+        Return Me.f_email.toXmlNode(document_)
         End Function
     
 

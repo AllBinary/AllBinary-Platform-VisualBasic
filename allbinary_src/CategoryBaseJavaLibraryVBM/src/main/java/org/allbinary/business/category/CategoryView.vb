@@ -30,9 +30,9 @@ Namespace AllBinary
         End Sub
     
 
-        Public Sub New(ByVal categoryInterface As CategoryInterface)
+        Public Sub New(ByVal categoryInterface_ As CategoryInterface)
             Me.jfields_CategoryView()
-        Me.f_categoryInterface = categoryInterface
+        Me.f_categoryInterface = categoryInterface_
         End Sub
     
 
@@ -41,8 +41,8 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Function toXmlNode(ByVal document As Document) As Node
-        Dim node As Node = document.createElement(CategoryData.getInstance().f_NAME)
+        Public Overridable Overloads Function toXmlNode(ByVal document_ As Document) As Node
+        Dim node_ As Node = document_.createElement(CategoryData.getInstance().f_NAME)
         Dim childCategoryVector As BasicArrayList = Me.f_categoryInterface.getChildNodes()
         If LogConfigTypes.f_LOGGING.contains(LogConfigTypeFactory.getInstance().f_CATEGORY) Then
             Me.f_logUtil.putF("Number Of Children: " & JR.str(childCategoryVector.size()), Me, "toXmlNode")
@@ -52,24 +52,24 @@ Namespace AllBinary
         Dim i As Integer = 0
         Do While i < size
             Dim anyType As Object = childCategoryVector.[get](i)
-            Dim categoryPropertiesInterface As CategoryPropertiesInterface = Nothing
+            Dim categoryPropertiesInterface_ As CategoryPropertiesInterface = Nothing
             If InterfaceUtil.isImplemented("CategoryPropertiesInterface", anyType) Then
-                categoryPropertiesInterface = CType(anyType, CategoryPropertiesInterface)
+                categoryPropertiesInterface_ = CType(anyType, CategoryPropertiesInterface)
             ElseIf InterfaceUtil.isImplemented("CategoryInterface", anyType) Then
-                Dim categoryInterface As CategoryInterface = CType(anyType, CategoryInterface)
-                categoryPropertiesInterface = categoryInterface.getProperties()
+                Dim categoryInterface_ As CategoryInterface = CType(anyType, CategoryInterface)
+                categoryPropertiesInterface_ = categoryInterface_.getProperties()
             Else
                 Dim isImpl As String = InterfaceUtil.viewAll(JR.getClass(anyType), CommonSeps.getInstance().f_NEW_LINE)
                 Throw JR.toThrow(New JException(JR.str(("CategoryView found unknown object." & ChrW(10) & "")) & "Show Testing:" & JR.str(isImpl)))
             End If
-            Dim childCategoryNode As Node = New CategoryPropertiesView(categoryPropertiesInterface).toXmlNode(document)
-            node.appendChild(childCategoryNode)
+            Dim childCategoryNode As Node = New CategoryPropertiesView(categoryPropertiesInterface_).toXmlNode(document_)
+            node_.appendChild(childCategoryNode)
         jcontinue1:
             i += 1
         Loop
         End If
         jbreak1:
-        Return node
+        Return node_
         End Function
 
         Private Function jimpl_DomNodeInterface_toXmlNode_1(ByVal jp0 As Document) As Node Implements DomNodeInterface.toXmlNode

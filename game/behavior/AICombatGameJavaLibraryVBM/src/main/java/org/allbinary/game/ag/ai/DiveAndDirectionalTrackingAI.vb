@@ -54,28 +54,28 @@ Namespace AllBinary
         End Sub
     
 
-        Public Sub New(ByVal ownerLayerInterface As AllBinaryLayer, ByVal artificialIntelligenceInterface As ArtificialIntelligenceInterface, ByVal gameInput As GameInput, ByVal visitor As Visitor)
-            MyBase.New(ownerLayerInterface, gameInput)
+        Public Sub New(ByVal ownerLayerInterface As AllBinaryLayer, ByVal artificialIntelligenceInterface_ As ArtificialIntelligenceInterface, ByVal gameInput_ As GameInput, ByVal visitor_ As Visitor)
+            MyBase.New(ownerLayerInterface, gameInput_)
             Me.jfields_DiveAndDirectionalTrackingAI()
         
-        Me.f_aiVistor = visitor
-        Me.f_artificialIntelligenceInterface = artificialIntelligenceInterface
-        Dim directionalCompositeInterface As DirectionalCompositeInterface = CType(Me.getOwnerLayerInterface(), DirectionalCompositeInterface)
-        Me.f_directionalInterface = directionalCompositeInterface.getDirectionalInterface()
-        Dim velocityInterfaceCompositeInterface As VelocityInterfaceCompositeInterface = CType(Me.getOwnerLayerInterface(), VelocityInterfaceCompositeInterface)
-        Me.f_velocityInterface = velocityInterfaceCompositeInterface.getVelocityProperties()
+        Me.f_aiVistor = visitor_
+        Me.f_artificialIntelligenceInterface = artificialIntelligenceInterface_
+        Dim directionalCompositeInterface_ As DirectionalCompositeInterface = CType(Me.getOwnerLayerInterface(), DirectionalCompositeInterface)
+        Me.f_directionalInterface = directionalCompositeInterface_.getDirectionalInterface()
+        Dim velocityInterfaceCompositeInterface_ As VelocityInterfaceCompositeInterface = CType(Me.getOwnerLayerInterface(), VelocityInterfaceCompositeInterface)
+        Me.f_velocityInterface = velocityInterfaceCompositeInterface_.getVelocityProperties()
         DestroyedEventHandler.getInstance().addListenerInterface(Me)
         Me.init()
         End Sub
     
 
-        Public Overloads Overrides Sub processAI(ByVal allBinaryLayerManager As AllBinaryLayerManager)
+        Public Overloads Overrides Sub processAI(ByVal allBinaryLayerManager_ As AllBinaryLayerManager)
         If Me.isBeyondTarget() Then
             Me.init()
             Me.f_velocityInterface.zero()
         End If
         If Not (Me.f_diveP) Then
-            Me.target(allBinaryLayerManager)
+            Me.target(allBinaryLayerManager_)
         Else
             Me.dive()
             Me.attack()
@@ -91,15 +91,15 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overloads Sub target(ByVal allBinaryLayerManager As AllBinaryLayerManager)
+        Public Overloads Sub target(ByVal allBinaryLayerManager_ As AllBinaryLayerManager)
         If Me.f_list.size() = 0 Then
             Return
         End If
         Dim lastTrackingEvent As TrackingEvent = CType(Me.f_list.removeAt(0), TrackingEvent)
         Me.f_lastTrackingLayerInterface = lastTrackingEvent.getLayerInterface()
-        Dim layerInterface As AllBinaryLayer = Me.f_lastTrackingLayerInterface
+        Dim layerInterface_ As AllBinaryLayer = Me.f_lastTrackingLayerInterface
         Dim ownerLayerInterface As AllBinaryLayer = Me.getOwnerLayerInterface()
-        Dim groupArray As Group() = layerInterface.getGroupInterface()
+        Dim groupArray As Group() = layerInterface_.getGroupInterface()
         Dim ownerGroupArray As Group() = ownerLayerInterface.getGroupInterface()
         If JR.same(groupArray, ownerGroupArray) Then
             Return
@@ -108,30 +108,30 @@ Namespace AllBinary
         Dim y As Integer = Me.f_lastTrackingLayerInterface.getYP()
         Dim yDistance As Integer = (ownerLayerInterface.getYP() - y) - ownerLayerInterface.getHeight()
         Dim xDistance As Integer = (ownerLayerInterface.getXP() - x) - ownerLayerInterface.getWidth()
-        Dim directionFactory As DirectionFactory = DirectionFactory.getInstance()
+        Dim directionFactory_ As DirectionFactory = DirectionFactory.getInstance()
         If Me.f_mathUtil.abs(yDistance) > Me.f_mathUtil.abs(xDistance) Then
             If yDistance > Me.f_MIN_DISTANCE Then
-                Me.f_directionOfTarget = directionFactory.f_UP
+                Me.f_directionOfTarget = directionFactory_.f_UP
             ElseIf yDistance < (-(Me.f_MIN_DISTANCE)) Then
-                Me.f_directionOfTarget = directionFactory.f_DOWN
+                Me.f_directionOfTarget = directionFactory_.f_DOWN
             End If
         Else
             If xDistance > Me.f_MIN_DISTANCE Then
-                Me.f_directionOfTarget = directionFactory.f_LEFT
+                Me.f_directionOfTarget = directionFactory_.f_LEFT
             ElseIf xDistance < (-(Me.f_MIN_DISTANCE)) Then
-                Me.f_directionOfTarget = directionFactory.f_RIGHT
+                Me.f_directionOfTarget = directionFactory_.f_RIGHT
             End If
         End If
-        If (Not (Me.f_initialDropped)) AndAlso (Not JR.same(Me.f_directionOfTarget, directionFactory.f_NOT_BORDERED_WITH)) Then
+        If (Not (Me.f_initialDropped)) AndAlso (Not JR.same(Me.f_directionOfTarget, directionFactory_.f_NOT_BORDERED_WITH)) Then
             Me.drop()
         End If
         If Me.f_initialDropped Then
-            If (JR.same(Me.f_directionOfTarget, directionFactory.f_UP)) OrElse (JR.same(Me.f_directionOfTarget, directionFactory.f_DOWN)) Then
+            If (JR.same(Me.f_directionOfTarget, directionFactory_.f_UP)) OrElse (JR.same(Me.f_directionOfTarget, directionFactory_.f_DOWN)) Then
                 Me.verticalTargeting(x)
-            ElseIf (JR.same(Me.f_directionOfTarget, directionFactory.f_LEFT)) OrElse (JR.same(Me.f_directionOfTarget, directionFactory.f_RIGHT)) Then
+            ElseIf (JR.same(Me.f_directionOfTarget, directionFactory_.f_LEFT)) OrElse (JR.same(Me.f_directionOfTarget, directionFactory_.f_RIGHT)) Then
                 Me.horizontalTargeting(y)
             Else
-                Me.f_artificialIntelligenceInterface.processAI(allBinaryLayerManager)
+                Me.f_artificialIntelligenceInterface.processAI(allBinaryLayerManager_)
             End If
         End If
         End Sub
@@ -255,13 +255,13 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Sub onMovement(ByVal trackingEvent As TrackingEvent)
-        Me.f_list.add(trackingEvent)
+        Public Overridable Overloads Sub onMovement(ByVal trackingEvent_ As TrackingEvent)
+        Me.f_list.add(trackingEvent_)
         End Sub
     
 
-        Public Overridable Overloads Sub onDestroyed(ByVal destroyedEvent As DestroyedEvent)
-        If JR.same(Me.getOwnerLayerInterface(), destroyedEvent.getLayerInterface()) Then
+        Public Overridable Overloads Sub onDestroyed(ByVal destroyedEvent_ As DestroyedEvent)
+        If JR.same(Me.getOwnerLayerInterface(), destroyedEvent_.getLayerInterface()) Then
             TrackingEventHandler.getInstance().removeListener(Me)
             DestroyedEventHandler.getInstance().removeListener(Me)
         End If

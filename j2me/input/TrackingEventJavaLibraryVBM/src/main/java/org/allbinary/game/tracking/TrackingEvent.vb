@@ -49,13 +49,13 @@ Namespace AllBinary
         End Function
     
 
-        Public Overloads Sub setLayerInterface(ByVal layerInterface As AllBinaryLayer)
-        Me.f_layerInterface = layerInterface
+        Public Overloads Sub setLayerInterface(ByVal layerInterface_ As AllBinaryLayer)
+        Me.f_layerInterface = layerInterface_
         End Sub
     
 
-        Public Overridable Overloads Sub setLayerInterfaceForCircularStaticPool(ByVal layerInterface As AllBinaryLayer)
-        Me.f_layerInterface = layerInterface
+        Public Overridable Overloads Sub setLayerInterfaceForCircularStaticPool(ByVal layerInterface_ As AllBinaryLayer)
+        Me.f_layerInterface = layerInterface_
         End Sub
     
 

@@ -55,8 +55,8 @@ Namespace AllBinary
             Dim jt1 As Object = JR.throwable(jex1)
             If TypeOf jt1 Is JException Then
                 Dim e As JException = jt1
-            Dim commonStrings As CommonStrings = CommonStrings.getInstance()
-            Me.f_logUtil.put(commonStrings.f_EXCEPTION, Me, commonStrings.f_CONSTRUCTOR, e)
+            Dim commonStrings_ As CommonStrings = CommonStrings.getInstance()
+            Me.f_logUtil.put(commonStrings_.f_EXCEPTION, Me, commonStrings_.f_CONSTRUCTOR, e)
             Else
                 Throw
             End If
@@ -65,33 +65,33 @@ Namespace AllBinary
     
 
         Public Overloads Function getString() As String
-        Dim graphicsFeatureFactory As GraphicsFeatureFactory = GraphicsFeatureFactory.getInstance()
-        Dim graphicsFeature As GraphicsFeature = graphicsFeatureFactory.f_NONE
-        Dim features As Features = Features.getInstance()
-        If features.isFeature(graphicsFeatureFactory.f_IMAGE_TO_ARRAY_GRAPHICS) Then
-            graphicsFeature = graphicsFeatureFactory.f_IMAGE_TO_ARRAY_GRAPHICS
-        ElseIf features.isFeature(graphicsFeatureFactory.f_SPRITE_FULL_GRAPHICS) Then
-            graphicsFeature = graphicsFeatureFactory.f_SPRITE_FULL_GRAPHICS
-        ElseIf features.isFeature(graphicsFeatureFactory.f_SPRITE_QUARTER_ROTATION_GRAPHICS) Then
-            graphicsFeature = graphicsFeatureFactory.f_SPRITE_QUARTER_ROTATION_GRAPHICS
-        ElseIf features.isFeature(graphicsFeatureFactory.f_IMAGE_ROTATION_ON_THE_FLY) Then
-            graphicsFeature = graphicsFeatureFactory.f_IMAGE_ROTATION_ON_THE_FLY
+        Dim graphicsFeatureFactory_ As GraphicsFeatureFactory = GraphicsFeatureFactory.getInstance()
+        Dim graphicsFeature_ As GraphicsFeature = graphicsFeatureFactory_.f_NONE
+        Dim features_ As Features = Features.getInstance()
+        If features_.isFeature(graphicsFeatureFactory_.f_IMAGE_TO_ARRAY_GRAPHICS) Then
+            graphicsFeature_ = graphicsFeatureFactory_.f_IMAGE_TO_ARRAY_GRAPHICS
+        ElseIf features_.isFeature(graphicsFeatureFactory_.f_SPRITE_FULL_GRAPHICS) Then
+            graphicsFeature_ = graphicsFeatureFactory_.f_SPRITE_FULL_GRAPHICS
+        ElseIf features_.isFeature(graphicsFeatureFactory_.f_SPRITE_QUARTER_ROTATION_GRAPHICS) Then
+            graphicsFeature_ = graphicsFeatureFactory_.f_SPRITE_QUARTER_ROTATION_GRAPHICS
+        ElseIf features_.isFeature(graphicsFeatureFactory_.f_IMAGE_ROTATION_ON_THE_FLY) Then
+            graphicsFeature_ = graphicsFeatureFactory_.f_IMAGE_ROTATION_ON_THE_FLY
         End If
-        Return Me.getStringForFeature(graphicsFeature)
+        Return Me.getStringForFeature(graphicsFeature_)
         End Function
     
 
-        Public Overridable Overloads Function getStringForFeature(ByVal graphicsFeature As GraphicsFeature) As String
+        Public Overridable Overloads Function getStringForFeature(ByVal graphicsFeature_ As GraphicsFeature) As String
         Dim stringBuffer As StringMaker = New StringMaker()
-        Dim graphicsFeatureFactory As GraphicsFeatureFactory = GraphicsFeatureFactory.getInstance()
+        Dim graphicsFeatureFactory_ As GraphicsFeatureFactory = GraphicsFeatureFactory.getInstance()
         stringBuffer.delete(0, stringBuffer.length())
-        Dim features As Features = Features.getInstance()
-        If features.isFeature(graphicsFeatureFactory.f_VECTOR_GRAPHICS) Then
-        ElseIf features.isFeature(graphicsFeatureFactory.f_IMAGE_GRAPHICS) Then
-            If (JR.same(graphicsFeature, graphicsFeatureFactory.f_IMAGE_TO_ARRAY_GRAPHICS)) OrElse (JR.same(graphicsFeature, graphicsFeatureFactory.f_IMAGE_ROTATION_ON_THE_FLY)) Then
-            ElseIf JR.same(graphicsFeature, graphicsFeatureFactory.f_SPRITE_FULL_GRAPHICS) Then
+        Dim features_ As Features = Features.getInstance()
+        If features_.isFeature(graphicsFeatureFactory_.f_VECTOR_GRAPHICS) Then
+        ElseIf features_.isFeature(graphicsFeatureFactory_.f_IMAGE_GRAPHICS) Then
+            If (JR.same(graphicsFeature_, graphicsFeatureFactory_.f_IMAGE_TO_ARRAY_GRAPHICS)) OrElse (JR.same(graphicsFeature_, graphicsFeatureFactory_.f_IMAGE_ROTATION_ON_THE_FLY)) Then
+            ElseIf JR.same(graphicsFeature_, graphicsFeatureFactory_.f_SPRITE_FULL_GRAPHICS) Then
                 stringBuffer.append(Me.f_SPRITE)
-            ElseIf JR.same(graphicsFeature, graphicsFeatureFactory.f_SPRITE_QUARTER_ROTATION_GRAPHICS) Then
+            ElseIf JR.same(graphicsFeature_, graphicsFeatureFactory_.f_SPRITE_QUARTER_ROTATION_GRAPHICS) Then
                 stringBuffer.append(Me.f_QUARTER)
                 stringBuffer.append(Me.f_SPRITE)
             Else

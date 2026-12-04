@@ -31,20 +31,20 @@ Namespace AllBinary
         End Sub
     
 
-        Public Sub New(ByVal source As Object, ByVal id As Integer)
+        Public Sub New(ByVal source As Object, ByVal id_ As Integer)
         Me.f_source = source
-        Me.f_id = id
+        Me.f_id = id_
         MotionEventFactory.f_index = TouchMotionGestureFactory.getInstance().f_LAST_MOTION.getId()
         End Sub
     
 
         Public Overridable Overloads Function getInstance() As AllBinaryEventObject
-        Dim inputFactory As InputFactory = InputFactory.getInstance()
-        Dim input As Input = inputFactory.getInstanceById(JR.postInc(MotionEventFactory.f_index))
-        If JR.same(input, inputFactory.f_NO_INPUT) Then
+        Dim inputFactory_ As InputFactory = InputFactory.getInstance()
+        Dim input_ As Input = inputFactory_.getInstanceById(JR.postInc(MotionEventFactory.f_index))
+        If JR.same(input_, inputFactory_.f_NO_INPUT) Then
             Return New MotionGestureEvent(Me.f_source, Me.f_id, CType(TouchMotionGestureFactory.getInstance().f_NO_MOTION, MotionGestureInput))
         Else
-            Return New MotionGestureEvent(Me.f_source, Me.f_id, CType(input, MotionGestureInput))
+            Return New MotionGestureEvent(Me.f_source, Me.f_id, CType(input_, MotionGestureInput))
         End If
         End Function
 

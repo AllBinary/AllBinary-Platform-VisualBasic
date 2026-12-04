@@ -48,11 +48,11 @@ Namespace AllBinary
         End Sub
     
 
-        Public Sub New(ByVal image As Image, ByVal bitmapFactory As PlatformBitmapBaseFactory, ByVal textureFactory As PlatformTextureBaseFactory)
-            MyBase.New(image.getName(), PostLoadImageProcessor.f_NULL_POST_LOAD_IMAGE_PROCESSOR)
+        Public Sub New(ByVal image_ As Image, ByVal bitmapFactory As PlatformBitmapBaseFactory, ByVal textureFactory As PlatformTextureBaseFactory)
+            MyBase.New(image_.getName(), PostLoadImageProcessor.f_NULL_POST_LOAD_IMAGE_PROCESSOR)
             Me.jfields_OpenGLESImage()
         
-        Me.f_openGLBitmap = bitmapFactory.createBitmap(image)
+        Me.f_openGLBitmap = bitmapFactory.createBitmap(image_)
         Me.f_textureFactory = textureFactory
         OpenGLImageCacheFactory.getInstance().init(Me)
         Me.f_platformImage = OpenGLESPostLoadPlatformImage.getInstance()
@@ -69,37 +69,37 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Sub [set](ByVal gl As GL)
+        Public Overridable Overloads Sub [set](ByVal gl_ As GL)
         Throw JR.toThrow(New JException(Me.f_commonStrings.f_NOT_IMPLEMENTED))
         End Sub
     
 
-        Public Overridable Overloads Function initTexture(ByVal gl As GL10) As Boolean
+        Public Overridable Overloads Function initTexture(ByVal gl_ As GL10) As Boolean
         If Not (OpenGLESImage.f_texture2dList.contains(Me)) Then
             OpenGLESImage.f_texture2dList.add(Me)
             Dim textures As Integer() = New Integer((1) - 1) {}
-            gl.glEnable(GL10.JStatic.f_GL_TEXTURE_2D)
+            gl_.glEnable(GL10.JStatic.f_GL_TEXTURE_2D)
             If Me.f_openGLESImageProperties.f_textureID <> (-1) Then
                 textures(0) = Me.f_openGLESImageProperties.f_textureID
-                gl.glDeleteTextures(1, textures, 0)
+                gl_.glDeleteTextures(1, textures, 0)
             End If
-            gl.glGenTextures(1, textures, 0)
+            gl_.glGenTextures(1, textures, 0)
             Me.f_openGLESImageProperties.f_textureID = textures(0)
-            gl.glBindTexture(GL10.JStatic.f_GL_TEXTURE_2D, Me.f_openGLESImageProperties.f_textureID)
-            gl.glTexParameterf(GL10.JStatic.f_GL_TEXTURE_2D, GL10.JStatic.f_GL_TEXTURE_MIN_FILTER, GL10.JStatic.f_GL_NEAREST)
-            gl.glTexParameterf(GL10.JStatic.f_GL_TEXTURE_2D, GL10.JStatic.f_GL_TEXTURE_WRAP_S, GL10.JStatic.f_GL_CLAMP_TO_EDGE)
-            gl.glTexParameterf(GL10.JStatic.f_GL_TEXTURE_2D, GL10.JStatic.f_GL_TEXTURE_WRAP_T, GL10.JStatic.f_GL_CLAMP_TO_EDGE)
+            gl_.glBindTexture(GL10.JStatic.f_GL_TEXTURE_2D, Me.f_openGLESImageProperties.f_textureID)
+            gl_.glTexParameterf(GL10.JStatic.f_GL_TEXTURE_2D, GL10.JStatic.f_GL_TEXTURE_MIN_FILTER, GL10.JStatic.f_GL_NEAREST)
+            gl_.glTexParameterf(GL10.JStatic.f_GL_TEXTURE_2D, GL10.JStatic.f_GL_TEXTURE_WRAP_S, GL10.JStatic.f_GL_CLAMP_TO_EDGE)
+            gl_.glTexParameterf(GL10.JStatic.f_GL_TEXTURE_2D, GL10.JStatic.f_GL_TEXTURE_WRAP_T, GL10.JStatic.f_GL_CLAMP_TO_EDGE)
             Return True
         End If
         Return False
         End Function
     
 
-        Public Overridable Overloads Sub drawRegion(ByVal gl As GL10, ByVal viewHeight As Integer, ByVal x_src As Single, ByVal y_src As Single, ByVal width As Single, ByVal height As Single, ByVal x As Integer, ByVal y As Integer, ByVal z As Integer)
+        Public Overridable Overloads Sub drawRegion(ByVal gl_ As GL10, ByVal viewHeight As Integer, ByVal x_src As Single, ByVal y_src As Single, ByVal width As Single, ByVal height As Single, ByVal x As Integer, ByVal y As Integer, ByVal z As Integer)
         End Sub
     
 
-        Public Overridable Overloads Sub draw(ByVal gl As GL10, ByVal x As Integer, ByVal y As Integer, ByVal z As Integer)
+        Public Overridable Overloads Sub draw(ByVal gl_ As GL10, ByVal x As Integer, ByVal y As Integer, ByVal z As Integer)
         End Sub
     
 
@@ -109,8 +109,8 @@ Namespace AllBinary
     
 
         Public Overrides Function ToString() As String
-        Dim graphicsStrings As GraphicsStrings = GraphicsStrings.getInstance()
-        Return JR.toString(New StringMaker().append(Me.getName()).append(MyBase.ToString()).append(graphicsStrings.f_OPACITY).appendfloat(Me.f_openGLESImageProperties.f_alphaf))
+        Dim graphicsStrings_ As GraphicsStrings = GraphicsStrings.getInstance()
+        Return JR.toString(New StringMaker().append(Me.getName()).append(MyBase.ToString()).append(graphicsStrings_.f_OPACITY).appendfloat(Me.f_openGLESImageProperties.f_alphaf))
         End Function
 
         Private Sub jimpl_OpenGLSurfaceChangedInterface_set_1(ByVal jp0 As GL) Implements OpenGLSurfaceChangedInterface.[set]

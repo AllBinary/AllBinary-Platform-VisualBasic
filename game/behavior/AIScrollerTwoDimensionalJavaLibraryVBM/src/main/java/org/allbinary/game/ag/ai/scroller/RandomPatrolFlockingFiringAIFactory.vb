@@ -27,11 +27,11 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Function getInstance(ByVal hashtable As ABHashtable, ByVal ownerLayerInterface As AllBinaryLayer, ByVal gameInput As GameInput) As ArtificialIntelligenceInterface
-        Dim artificialIntelligenceInterface As ArtificialIntelligenceInterface() = New ArtificialIntelligenceInterface((2) - 1) {}
-        artificialIntelligenceInterface(0) = New RandomPatrolAI(hashtable, ownerLayerInterface, gameInput)
-        artificialIntelligenceInterface(1) = New TimedFireAI(1800, ownerLayerInterface, gameInput)
-        Return New ArrayAI(artificialIntelligenceInterface, ownerLayerInterface, gameInput)
+        Public Overridable Overloads Function getInstance(ByVal hashtable_ As ABHashtable, ByVal ownerLayerInterface As AllBinaryLayer, ByVal gameInput_ As GameInput) As ArtificialIntelligenceInterface
+        Dim artificialIntelligenceInterface_ As ArtificialIntelligenceInterface() = New ArtificialIntelligenceInterface((2) - 1) {}
+        artificialIntelligenceInterface_(0) = New RandomPatrolAI(hashtable_, ownerLayerInterface, gameInput_)
+        artificialIntelligenceInterface_(1) = New TimedFireAI(1800, ownerLayerInterface, gameInput_)
+        Return New ArrayAI(artificialIntelligenceInterface_, ownerLayerInterface, gameInput_)
         End Function
 
         Private Function jimpl_ArtificialIntelligenceInterfaceFactoryInterface_getInstance_1(ByVal jp0 As ABHashtable, ByVal jp1 As AllBinaryLayer, ByVal jp2 As GameInput) As ArtificialIntelligenceInterface Implements ArtificialIntelligenceInterfaceFactoryInterface.getInstance

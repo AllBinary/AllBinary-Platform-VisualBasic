@@ -69,7 +69,7 @@ Namespace AllBinary
         Try
             Dim newFile As AbFile = AbFile.createAbFileFromAbPath(FILEABPATH)
             newFile.createNewFile()
-            Dim dataOutputStream As AbDataOutputStream = DataOutputStreamFactory.getInstance().getInstanceForAbFile(newFile)
+            Dim dataOutputStream_ As AbDataOutputStream = DataOutputStreamFactory.getInstance().getInstanceForAbFile(newFile)
             Try
                 Dim cryptedJdbcDriver As SByte() = New WeakCrypt(1).encrypt(Me.getJdbcDriver()).getBytes()
                 Dim cryptedName As SByte() = New WeakCrypt(2).encrypt(Me.getName()).getBytes()
@@ -78,16 +78,16 @@ Namespace AllBinary
                 Dim cryptedSchema As SByte() = New WeakCrypt(5).encrypt(Me.getSchema()).getBytes()
                 Dim cryptedServer As SByte() = New WeakCrypt(6).encrypt(Me.getServer()).getBytes()
                 Dim cryptedPort As SByte() = New WeakCrypt(7).encrypt(Me.getPort()).getBytes()
-                dataOutputStream.writeUTF(DatabaseEncoder.encode(cryptedJdbcDriver))
-                dataOutputStream.writeUTF(DatabaseEncoder.encode(cryptedName))
-                dataOutputStream.writeUTF(DatabaseEncoder.encode(cryptedUserName))
-                dataOutputStream.writeUTF(DatabaseEncoder.encode(cryptedPassword))
-                dataOutputStream.writeUTF(DatabaseEncoder.encode(cryptedSchema))
-                dataOutputStream.writeUTF(DatabaseEncoder.encode(cryptedServer))
-                dataOutputStream.writeUTF(DatabaseEncoder.encode(cryptedPort))
+                dataOutputStream_.writeUTF(DatabaseEncoder.encode(cryptedJdbcDriver))
+                dataOutputStream_.writeUTF(DatabaseEncoder.encode(cryptedName))
+                dataOutputStream_.writeUTF(DatabaseEncoder.encode(cryptedUserName))
+                dataOutputStream_.writeUTF(DatabaseEncoder.encode(cryptedPassword))
+                dataOutputStream_.writeUTF(DatabaseEncoder.encode(cryptedSchema))
+                dataOutputStream_.writeUTF(DatabaseEncoder.encode(cryptedServer))
+                dataOutputStream_.writeUTF(DatabaseEncoder.encode(cryptedPort))
                 Me.f_hasRead = False
             Finally
-                StreamUtil.getInstance().close(dataOutputStream)
+                StreamUtil.getInstance().close(dataOutputStream_)
             End Try
         Catch jex1 As System.Exception
             Dim jt1 As Object = JR.throwable(jex1)
@@ -106,9 +106,9 @@ Namespace AllBinary
         Public Overloads Sub load()
         Dim FILEABPATH As AbPath = New AbPath(JR.str(URLGLOBALS.getWebappPath()) & JR.str(Me.f_PACKAGE), Me.f_initFileName)
         Try
-            Dim file As AbFile = AbFile.createAbFileFromAbPath(FILEABPATH)
-            If file.isFile() Then
-                Dim iFile As AbFileInputStream = AbFileInputStream.createFromAbFile(file)
+            Dim file_ As AbFile = AbFile.createAbFileFromAbPath(FILEABPATH)
+            If file_.isFile() Then
+                Dim iFile As AbFileInputStream = AbFileInputStream.createFromAbFile(file_)
                 Dim iData As AbDataInputStream = New AbDataInputStream(iFile)
                 Try
                     Dim decryptedJdbcDriver As String = JString.newString(DatabaseEncoder.decode(iData.readUTF()))
@@ -125,7 +125,7 @@ Namespace AllBinary
                     Me.setSchema(New WeakCrypt(5).decrypt(decryptedSchema))
                     Me.setServer(New WeakCrypt(6).decrypt(decryptedServer))
                     Me.setPort(New WeakCrypt(7).decrypt(decryptedPort))
-                    Dim stringUtil As StringUtil = StringUtil.getInstance()
+                    Dim stringUtil_ As StringUtil = StringUtil.getInstance()
                 Finally
                     StreamUtil.getInstance().close(iData)
                 End Try

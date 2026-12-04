@@ -32,22 +32,22 @@ Namespace AllBinary
         End Sub
     
 
-        Public Sub New(ByVal node As Node)
+        Public Sub New(ByVal node_ As Node)
             Me.jfields_UserEmailConfigurationView()
         If LogConfigTypes.f_LOGGING.contains(LogConfigTypeFactory.getInstance().f_EMAILLOGGING) Then
             Me.f_logUtil.putF(Me.f_commonStrings.f_CONSTRUCTOR, Me, Me.f_commonStrings.f_CONSTRUCTOR)
         End If
         Me.f_userEmailConfigurationInterface = CType(New UserEmailConfiguration(), UserEmailConfigurationInterface)
-        Dim childNodeList As NodeList = node.getChildNodes()
+        Dim childNodeList As NodeList = node_.getChildNodes()
         Dim userEmailEventsConfigurationNode As Node = DomSearchHelper.getNodeNoThrow(UserEmailEventsConfigurationData.f_NAME, childNodeList)
-        Dim userEmailEventsConfigurationView As UserEmailEventsConfigurationView = New UserEmailEventsConfigurationView(userEmailEventsConfigurationNode)
-        Me.f_userEmailConfigurationInterface.setUserEmailEventsConfigurationInterface(userEmailEventsConfigurationView.getUserEmailEventsConfigurationInterface())
+        Dim userEmailEventsConfigurationView_ As UserEmailEventsConfigurationView = New UserEmailEventsConfigurationView(userEmailEventsConfigurationNode)
+        Me.f_userEmailConfigurationInterface.setUserEmailEventsConfigurationInterface(userEmailEventsConfigurationView_.getUserEmailEventsConfigurationInterface())
         End Sub
     
 
-        Public Sub New(ByVal userEmailConfigurationInterface As UserEmailConfigurationInterface)
+        Public Sub New(ByVal userEmailConfigurationInterface_ As UserEmailConfigurationInterface)
             Me.jfields_UserEmailConfigurationView()
-        Me.f_userEmailConfigurationInterface = userEmailConfigurationInterface
+        Me.f_userEmailConfigurationInterface = userEmailConfigurationInterface_
         End Sub
     
 
@@ -56,15 +56,15 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Function toXmlNode(ByVal document As Document) As Node
+        Public Overridable Overloads Function toXmlNode(ByVal document_ As Document) As Node
         Dim emailConfigurationMapping As UserEmailConfigurationMapping = New UserEmailConfigurationMapping(Me.f_userEmailConfigurationInterface)
         Dim hashMap As HashMap = emailConfigurationMapping.toHashMap()
-        Dim node As Node = ModDomHelper.createNameValueNodes(document, UserEmailConfigurationData.f_NAME, hashMap)
-        Dim userEmailConfigurationInterface As UserEmailConfigurationInterface = Me.getEmailConfigurationInterface()
-        Dim userEmailEventsConfigurationInterface As UserEmailEventsConfigurationInterface = userEmailConfigurationInterface.getUserEmailEventsConfigurationInterface()
-        Dim userEmailEventsConfigurationView As UserEmailEventsConfigurationView = New UserEmailEventsConfigurationView(userEmailEventsConfigurationInterface)
-        node.appendChild(userEmailEventsConfigurationView.toXmlNode(document))
-        Return node
+        Dim node_ As Node = ModDomHelper.createNameValueNodes(document_, UserEmailConfigurationData.f_NAME, hashMap)
+        Dim userEmailConfigurationInterface_ As UserEmailConfigurationInterface = Me.getEmailConfigurationInterface()
+        Dim userEmailEventsConfigurationInterface_ As UserEmailEventsConfigurationInterface = userEmailConfigurationInterface_.getUserEmailEventsConfigurationInterface()
+        Dim userEmailEventsConfigurationView_ As UserEmailEventsConfigurationView = New UserEmailEventsConfigurationView(userEmailEventsConfigurationInterface_)
+        node_.appendChild(userEmailEventsConfigurationView_.toXmlNode(document_))
+        Return node_
         End Function
 
         Private Function jimpl_DomNodeInterface_toXmlNode_1(ByVal jp0 As Document) As Node Implements DomNodeInterface.toXmlNode

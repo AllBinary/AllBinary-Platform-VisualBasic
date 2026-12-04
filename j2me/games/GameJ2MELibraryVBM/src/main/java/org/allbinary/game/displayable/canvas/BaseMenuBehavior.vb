@@ -36,28 +36,28 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Sub onDisplayChangeEvent(ByVal allBinaryGameCanvas As AllBinaryGameCanvas, ByVal displayChangeEvent As DisplayChangeEvent)
+        Public Overridable Overloads Sub onDisplayChangeEvent(ByVal allBinaryGameCanvas_ As AllBinaryGameCanvas, ByVal displayChangeEvent_ As DisplayChangeEvent)
         End Sub
     
 
-        Public Overridable Overloads Sub initSpecialPaint(ByVal allBinaryGameCanvas As AllBinaryGameCanvas)
-        allBinaryGameCanvas.setNonBotPaintableP(NullPaintable.getInstance())
+        Public Overridable Overloads Sub initSpecialPaint(ByVal allBinaryGameCanvas_ As AllBinaryGameCanvas)
+        allBinaryGameCanvas_.setNonBotPaintableP(NullPaintable.getInstance())
         End Sub
     
 
-        Public Overridable Overloads Sub initMenu(ByVal allBinaryGameCanvas As AllBinaryGameCanvas)
+        Public Overridable Overloads Sub initMenu(ByVal allBinaryGameCanvas_ As AllBinaryGameCanvas)
         End Sub
     
 
-        Public Overridable Overloads Sub updateMenu(ByVal allBinaryGameCanvas As AllBinaryGameCanvas)
+        Public Overridable Overloads Sub updateMenu(ByVal allBinaryGameCanvas_ As AllBinaryGameCanvas)
         End Sub
     
 
-        Public Overridable Overloads Sub popupMenu(ByVal allBinaryGameCanvas As AllBinaryGameCanvas)
+        Public Overridable Overloads Sub popupMenu(ByVal allBinaryGameCanvas_ As AllBinaryGameCanvas)
         End Sub
     
 
-        Public Overridable Overloads Sub closeMenu(ByVal allBinaryGameCanvas As AllBinaryGameCanvas)
+        Public Overridable Overloads Sub closeMenu(ByVal allBinaryGameCanvas_ As AllBinaryGameCanvas)
         End Sub
     End Class
 

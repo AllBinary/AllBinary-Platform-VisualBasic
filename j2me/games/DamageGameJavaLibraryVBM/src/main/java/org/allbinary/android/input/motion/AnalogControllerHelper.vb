@@ -43,34 +43,34 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Sub right(ByVal collidableDestroyableDamageableLayer As CollidableDestroyableDamageableLayer, ByVal xAnalogValue As Integer)
+        Public Overridable Overloads Sub right(ByVal collidableDestroyableDamageableLayer_ As CollidableDestroyableDamageableLayer, ByVal xAnalogValue As Integer)
         Me.f_rightTimeElapsedHelper.f_delay = ((Me.f_SCALE_VALUE - xAnalogValue) >> Me.f_reduceTimeFactor)
         If Me.f_rightTimeElapsedHelper.isTimeTNT() Then
-            collidableDestroyableDamageableLayer.right()
+            collidableDestroyableDamageableLayer_.right()
         End If
         End Sub
     
 
-        Public Overridable Overloads Sub left(ByVal collidableDestroyableDamageableLayer As CollidableDestroyableDamageableLayer, ByVal xAnalogValue As Integer)
+        Public Overridable Overloads Sub left(ByVal collidableDestroyableDamageableLayer_ As CollidableDestroyableDamageableLayer, ByVal xAnalogValue As Integer)
         Me.f_leftTimeElapsedHelper.f_delay = ((Me.f_SCALE_VALUE + xAnalogValue) >> Me.f_reduceTimeFactor)
         If Me.f_leftTimeElapsedHelper.isTimeTNT() Then
-            collidableDestroyableDamageableLayer.left()
+            collidableDestroyableDamageableLayer_.left()
         End If
         End Sub
     
 
-        Public Overridable Overloads Sub up(ByVal collidableDestroyableDamageableLayer As CollidableDestroyableDamageableLayer, ByVal xAnalogValue As Integer)
+        Public Overridable Overloads Sub up(ByVal collidableDestroyableDamageableLayer_ As CollidableDestroyableDamageableLayer, ByVal xAnalogValue As Integer)
         Me.f_upTimeElapsedHelper.f_delay = ((Me.f_SCALE_VALUE - xAnalogValue) >> Me.f_reduceTimeFactor)
         If Me.f_upTimeElapsedHelper.isTimeTNT() Then
-            collidableDestroyableDamageableLayer.up()
+            collidableDestroyableDamageableLayer_.up()
         End If
         End Sub
     
 
-        Public Overridable Overloads Sub down(ByVal collidableDestroyableDamageableLayer As CollidableDestroyableDamageableLayer, ByVal xAnalogValue As Integer)
+        Public Overridable Overloads Sub down(ByVal collidableDestroyableDamageableLayer_ As CollidableDestroyableDamageableLayer, ByVal xAnalogValue As Integer)
         Me.f_downTimeElapsedHelper.f_delay = ((Me.f_SCALE_VALUE + xAnalogValue) >> Me.f_reduceTimeFactor)
         If Me.f_downTimeElapsedHelper.isTimeTNT() Then
-            collidableDestroyableDamageableLayer.down()
+            collidableDestroyableDamageableLayer_.down()
         End If
         End Sub
     End Class

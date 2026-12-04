@@ -32,8 +32,8 @@ Namespace AllBinary
         End Sub
     
 
-        Public Sub New(ByVal transformInfoInterface As TransformInfoInterface)
-            MyBase.New(transformInfoInterface)
+        Public Sub New(ByVal transformInfoInterface_ As TransformInfoInterface)
+            MyBase.New(transformInfoInterface_)
             Me.jfields_BillingAddressesView()
         
         Dim httpTransformInfoInterface As TransformInfoHttpInterface = CType(Me.getTransformInfoInterface(), TransformInfoHttpInterface)
@@ -46,21 +46,21 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Function toXmlNode(ByVal document As Document) As Node
+        Public Overridable Overloads Function toXmlNode(ByVal document_ As Document) As Node
         Try
-            Dim billingAddressesNode As Node = document.createElement(BillingAddressData.f_MULTIPLE)
+            Dim billingAddressesNode As Node = document_.createElement(BillingAddressData.f_MULTIPLE)
             Dim size As Integer = Me.f_streetAddresses.size()
             If True Then
             Dim index As Integer = 0
             Do While index < size
-                Dim streetAddress As StreetAddress = CType(Me.f_streetAddresses.[get](index), StreetAddress)
-                billingAddressesNode.appendChild(streetAddress.toXmlNode(document))
+                Dim streetAddress_ As StreetAddress = CType(Me.f_streetAddresses.[get](index), StreetAddress)
+                billingAddressesNode.appendChild(streetAddress_.toXmlNode(document_))
             jcontinue1:
                 index += 1
             Loop
             End If
             jbreak1:
-            billingAddressesNode.appendChild(ModDomHelper.createNameValueNodes(document, StreetAddressData.f_NUMBEROFADDRESSES, JR.toString(JR.boxInteger(Me.f_streetAddresses.size()))))
+            billingAddressesNode.appendChild(ModDomHelper.createNameValueNodes(document_, StreetAddressData.f_NUMBEROFADDRESSES, JR.toString(JR.boxInteger(Me.f_streetAddresses.size()))))
             Return billingAddressesNode
         Catch jex1 As System.Exception
             Dim jt1 As Object = JR.throwable(jex1)

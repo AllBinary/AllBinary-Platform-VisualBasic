@@ -48,21 +48,21 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Function getBasicItemIdColumn(ByVal searchRequest As SearchRequest) As BasicArrayList
-        Dim inventoryEntityInterface As InventoryEntity = InventoryEntityFactory.getInstance().getInventoryEntityInstance()
-        Dim storeFrontInterface As StoreFrontInterface = searchRequest.getStoreFront()
-        Dim inventorySearchUtil As InventoryColumnUtil = InventoryColumnUtil.getInstance()
-        Dim column As BasicArrayList = inventorySearchUtil.getColumnWhereLike(inventoryEntityInterface, storeFrontInterface.getCategoryPath(), Me.f_basicItemData.f_ID)
+        Public Overridable Overloads Function getBasicItemIdColumn(ByVal searchRequest_ As SearchRequest) As BasicArrayList
+        Dim inventoryEntityInterface_ As InventoryEntity = InventoryEntityFactory.getInstance().getInventoryEntityInstance()
+        Dim storeFrontInterface_ As StoreFrontInterface = searchRequest_.getStoreFront()
+        Dim inventorySearchUtil_ As InventoryColumnUtil = InventoryColumnUtil.getInstance()
+        Dim column As BasicArrayList = inventorySearchUtil_.getColumnWhereLike(inventoryEntityInterface_, storeFrontInterface_.getCategoryPath(), Me.f_basicItemData.f_ID)
         If LogConfigTypes.f_LOGGING.contains(LogConfigTypeFactory.getInstance().f_PRODUCTSEARCHLOGGING) Then
             Me.f_logUtil.putF("Number Of Items Found: " & JR.str(column.size()), Me, "search")
         End If
-        Dim subStoreVector As BasicArrayList = storeFrontInterface.getSubStores()
+        Dim subStoreVector As BasicArrayList = storeFrontInterface_.getSubStores()
         Dim size As Integer = subStoreVector.size()
         If True Then
         Dim index As Integer = 0
         Do While index < size
             Dim subStore As String = CType(subStoreVector.[get](index), String)
-            Dim substoreIdColumn As BasicArrayList = inventorySearchUtil.getColumnWhereLike(inventoryEntityInterface, subStore, Me.f_basicItemData.f_ID)
+            Dim substoreIdColumn As BasicArrayList = inventorySearchUtil_.getColumnWhereLike(inventoryEntityInterface_, subStore, Me.f_basicItemData.f_ID)
             column.addAllList(substoreIdColumn)
         jcontinue1:
             index += 1
@@ -87,15 +87,15 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Function search(ByVal abeClientInformation As AbeClientInformationInterface, ByVal searchRequest As SearchRequest, ByVal column As BasicArrayList) As String()
+        Public Overridable Overloads Function search(ByVal abeClientInformation As AbeClientInformationInterface, ByVal searchRequest_ As SearchRequest, ByVal column As BasicArrayList) As String()
         Try
-            Dim inventoryEntityInterface As InventoryEntity = InventoryEntityFactory.getInstance().getInventoryEntityInstance()
-            Dim searchParams As SearchParams = searchRequest.getParams()
-            Dim startPage As Integer = searchParams.getStartPageInt().intValue()
-            Dim endPage As Integer = searchParams.getEndPageInt().intValue()
-            Dim pageLength As Integer = searchParams.getLengthInt().intValue()
+            Dim inventoryEntityInterface_ As InventoryEntity = InventoryEntityFactory.getInstance().getInventoryEntityInstance()
+            Dim searchParams_ As SearchParams = searchRequest_.getParams()
+            Dim startPage As Integer = searchParams_.getStartPageInt().intValue()
+            Dim endPage As Integer = searchParams_.getEndPageInt().intValue()
+            Dim pageLength As Integer = searchParams_.getLengthInt().intValue()
             Dim savedPagesInRange As Integer = 0
-            Dim columnValueHashMap As HashMap = searchParams.[get]()
+            Dim columnValueHashMap As HashMap = searchParams_.[get]()
             Dim keyword As String = New Replace("-", CommonSeps.getInstance().f_SPACE).all(CType(columnValueHashMap.[get](Me.f_basicItemData.f_KEYWORDS), String))
             If StringValidationUtil.getInstance().isEmpty(keyword) Then
                 Return Nothing
@@ -113,12 +113,12 @@ Namespace AllBinary
                 Dim lastPage As Integer = -1
                 Dim numberOfResultsOnCurrentPage As Integer = 0
                 Dim numberOfResults As Integer = 0
-                Dim viewDocumentInterface As TransformDocumentInterface = TransformStoreDocumentFactory.getInstance(searchRequest)
+                Dim viewDocumentInterface As TransformDocumentInterface = TransformStoreDocumentFactory.getInstance(searchRequest_)
                 Dim inventoryNode As Node = viewDocumentInterface.getDoc().createElement(InventoryData.f_INVENTORY)
                 viewDocumentInterface.getBaseNode().appendChild(inventoryNode)
                 inventoryNode.appendChild(ModDomHelper.createNameValueNodes(viewDocumentInterface.getDoc(), SearchData.f_PAGE, JR.toString(JR.boxInteger(startPage))))
-                If searchRequest.getFileBaseName() IsNot Nothing Then
-                    inventoryNode.appendChild(searchRequest.getFileBaseNameNode(viewDocumentInterface.getDoc()))
+                If searchRequest_.getFileBaseName() IsNot Nothing Then
+                    inventoryNode.appendChild(searchRequest_.getFileBaseNameNode(viewDocumentInterface.getDoc()))
                 End If
                 Dim currentPage As Integer = -1
                 Dim size As Integer = column.size()
@@ -126,12 +126,12 @@ Namespace AllBinary
                 Dim index As Integer = 0
                 Do While index < size
                     Dim product As String = JString.newString(CType(column.[get](index), String))
-                    Dim itemInterface As ItemInterface = inventoryEntityInterface.getItem(product)
-                    Dim keywords As String = itemInterface.getKeywords()
+                    Dim itemInterface_ As ItemInterface = inventoryEntityInterface_.getItem(product)
+                    Dim keywords As String = itemInterface_.getKeywords()
                     keywords = JString.toUpperCase(keywords)
                     If JString.indexOf(keywords, keyword) <> (-1) Then
                         If ((currentPage + 1) >= startPage) AndAlso ((currentPage + 1) <= endPage) Then
-                            Dim itemNode As Node = New BasicItemView(itemInterface, New BasicArrayListD()).toXmlNode(viewDocumentInterface.getDoc())
+                            Dim itemNode As Node = New BasicItemView(itemInterface_, New BasicArrayListD()).toXmlNode(viewDocumentInterface.getDoc())
                             itemNode.appendChild(ModDomHelper.createNameValueNodes(viewDocumentInterface.getDoc(), BasketData.f_ITEMTOTALINBASKET, Me.f_commonPhoneStrings.f_ONE))
                             inventoryNode.appendChild(itemNode.cloneNode(True))
                         End If
@@ -143,12 +143,12 @@ Namespace AllBinary
                                 documents(currentPage) = viewDocumentInterface.getDoc()
                                 inventoryNodes(currentPage) = inventoryNode
                                 savedPagesInRange += 1
-                                viewDocumentInterface = TransformStoreDocumentFactory.getInstance(searchRequest)
+                                viewDocumentInterface = TransformStoreDocumentFactory.getInstance(searchRequest_)
                                 inventoryNode = viewDocumentInterface.getDoc().createElement(InventoryData.f_INVENTORY)
                                 viewDocumentInterface.getBaseNode().appendChild(inventoryNode)
                                 inventoryNode.appendChild(ModDomHelper.createNameValueNodes(viewDocumentInterface.getDoc(), SearchData.f_PAGE, JR.toString(JR.boxInteger(currentPage + 1))))
-                                If searchRequest.getFileBaseName() IsNot Nothing Then
-                                    inventoryNode.appendChild(searchRequest.getFileBaseNameNode(viewDocumentInterface.getDoc()))
+                                If searchRequest_.getFileBaseName() IsNot Nothing Then
+                                    inventoryNode.appendChild(searchRequest_.getFileBaseNameNode(viewDocumentInterface.getDoc()))
                                 End If
                             End If
                             lastPage = currentPage
@@ -187,7 +187,7 @@ Namespace AllBinary
                         Dim pageIndex As Integer = 0
                         Do While pageIndex <= lastPage
                             stringBuffer.delete(0, stringBuffer.length())
-                            stringBuffer.append(searchRequest.getFileBaseName())
+                            stringBuffer.append(searchRequest_.getFileBaseName())
                             If stringBuffer.length() > 0 Then
                                 If pageIndex <> 0 Then
                                     stringBuffer.append(JInteger.toString(pageIndex))
@@ -202,7 +202,7 @@ Namespace AllBinary
                         End If
                         jbreak4:
                         Dim success As String = XmlDocumentHelper.toString(tempDocument)
-                        productListingPages(index) = New StoreTransformer(abeClientInformation, CType(New TransformInfoHttpSearch(searchRequest), TransformInfoInterface)).translate(success)
+                        productListingPages(index) = New StoreTransformer(abeClientInformation, CType(New TransformInfoHttpSearch(searchRequest_), TransformInfoInterface)).translate(success)
                     End If
                 jcontinue3:
                     index += 1
@@ -211,7 +211,7 @@ Namespace AllBinary
                 jbreak3:
                 If savedPagesInRange = 0 Then
                     Dim result As String = Me.getNoResults(viewDocumentInterface, inventoryNode)
-                    productListingPages(0) = New StoreTransformer(abeClientInformation, New TransformInfoHttpSearch(searchRequest)).translate(result)
+                    productListingPages(0) = New StoreTransformer(abeClientInformation, New TransformInfoHttpSearch(searchRequest_)).translate(result)
                 End If
                 Return productListingPages
             Else

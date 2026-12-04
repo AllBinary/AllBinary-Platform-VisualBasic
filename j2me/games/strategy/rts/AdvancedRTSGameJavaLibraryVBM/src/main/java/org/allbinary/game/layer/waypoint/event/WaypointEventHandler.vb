@@ -27,9 +27,9 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overloads Overrides Sub process(ByVal eventObject As AllBinaryEventObject, ByVal eventListenerInterface As EventListenerInterface)
-        Dim waypointEventListenerInterface As WaypointEventListenerInterface = (CType(eventListenerInterface, WaypointEventListenerInterface))
-        waypointEventListenerInterface.onWaypointEvent(CType(eventObject, RTSLayerEvent))
+        Public Overloads Overrides Sub process(ByVal eventObject As AllBinaryEventObject, ByVal eventListenerInterface_ As EventListenerInterface)
+        Dim waypointEventListenerInterface_ As WaypointEventListenerInterface = (CType(eventListenerInterface_, WaypointEventListenerInterface))
+        waypointEventListenerInterface_.onWaypointEvent(CType(eventObject, RTSLayerEvent))
         End Sub
     End Class
 

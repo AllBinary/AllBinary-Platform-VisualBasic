@@ -39,42 +39,42 @@ Namespace AllBinary
         End Sub
     
 
-        Public Sub New(ByVal searchRequest As SearchRequest)
+        Public Sub New(ByVal searchRequest_ As SearchRequest)
             Me.jfields_ProductListing()
-        Me.f_searchRequest = searchRequest
+        Me.f_searchRequest = searchRequest_
         Me.f_storeFronts = New StoreFrontsEntity()
         Me.f_staticPages = New StaticPagesEntity()
         Me.f_inventory_u0 = New InventoryEntity()
         End Sub
     
 
-        Public Overloads Function getHashSet(ByVal storeFront As StoreFrontInterface) As HashSet
-        Dim inventoryColumnUtil As InventoryColumnUtil = InventoryColumnUtil.getInstance()
-        Dim keywords As BasicArrayList = inventoryColumnUtil.getColumnWhereLike(Me.f_inventory_u0, storeFront.getCategoryPath(), Me.f_basicItemData.f_KEYWORDS)
-        Dim subStoreVector As BasicArrayList = storeFront.getSubStores()
+        Public Overloads Function getHashSet(ByVal storeFront_ As StoreFrontInterface) As HashSet
+        Dim inventoryColumnUtil_ As InventoryColumnUtil = InventoryColumnUtil.getInstance()
+        Dim keywords As BasicArrayList = inventoryColumnUtil_.getColumnWhereLike(Me.f_inventory_u0, storeFront_.getCategoryPath(), Me.f_basicItemData.f_KEYWORDS)
+        Dim subStoreVector As BasicArrayList = storeFront_.getSubStores()
         Dim size As Integer = subStoreVector.size()
         If True Then
         Dim index As Integer = 0
         Do While index < size
             Dim subStore As String = CType(subStoreVector.[get](index), String)
-            Dim substoreKeywords As BasicArrayList = inventoryColumnUtil.getColumnWhereLike(Me.f_inventory_u0, JR.str(AbPathData.getInstance().f_SEPARATOR) & JR.str(subStore), Me.f_basicItemData.f_CATEGORY)
+            Dim substoreKeywords As BasicArrayList = inventoryColumnUtil_.getColumnWhereLike(Me.f_inventory_u0, JR.str(AbPathData.getInstance().f_SEPARATOR) & JR.str(subStore), Me.f_basicItemData.f_CATEGORY)
             keywords.addAllList(substoreKeywords)
         jcontinue1:
             index += 1
         Loop
         End If
         jbreak1:
-        Dim uniqueTokens As UniqueTokens = New UniqueTokens()
-        Dim keywordHashSet As HashSet = uniqueTokens.getWhithoutDashesAndSkipNumberOnlyTokens(keywords)
+        Dim uniqueTokens_ As UniqueTokens = New UniqueTokens()
+        Dim keywordHashSet As HashSet = uniqueTokens_.getWhithoutDashesAndSkipNumberOnlyTokens(keywords)
         Return keywordHashSet
         End Function
     
 
-        Public Overloads Sub savePage(ByVal file As String, ByVal data As String)
+        Public Overloads Sub savePage(ByVal file_ As String, ByVal data As String)
         If LogConfigTypes.f_LOGGING.contains(LogConfigTypeFactory.getInstance().f_STATICPAGEGENERATIONLOGGING) Then
-            Me.f_logUtil.putF("Creating File: " & JR.str(file), Me, "generateAll()")
+            Me.f_logUtil.putF("Creating File: " & JR.str(file_), Me, "generateAll()")
         End If
-        Dim newFile As AbFile = AbFile.createAbFile(file)
+        Dim newFile As AbFile = AbFile.createAbFile(file_)
         If newFile.exists() Then
             newFile.delete()
         End If
@@ -88,24 +88,24 @@ Namespace AllBinary
                 Me.f_logUtil.putF("Wrote Total Bytes: " & JR.str(newFile.length()), Me, "generateAll()")
             End If
         Else
-            Throw JR.toThrow(New JException("Could Not Create: " & JR.str(file)))
+            Throw JR.toThrow(New JException("Could Not Create: " & JR.str(file_)))
         End If
         End Sub
     
 
-        Public Overloads Sub create(ByVal keywordData As String, ByVal keywordFilenameHashMap As HashMap, ByVal vector As BasicArrayList, ByVal staticPath As AbPath)
+        Public Overloads Sub create(ByVal keywordData As String, ByVal keywordFilenameHashMap As HashMap, ByVal vector_ As BasicArrayList, ByVal staticPath As AbPath)
         Dim stringBuffer As StringMaker = New StringMaker()
         Dim hashMap As HashMap = SpecialCharacterUtil.getHashMap()
         hashMap.put(CommonSeps.getInstance().f_SPACE, StringUtil.getInstance().f_EMPTY_STRING)
         Dim pageName As String = New Replace(hashMap).all(keywordData)
-        Dim searchParams As SearchParams = Me.f_searchRequest.getParams()
-        searchParams.add(Me.f_basicItemData.f_KEYWORDS, keywordData)
-        searchParams.setStartPage(CommonPhoneStrings.getInstance().f_ZERO)
-        Me.f_searchRequest.setParams(searchParams)
+        Dim searchParams_ As SearchParams = Me.f_searchRequest.getParams()
+        searchParams_.add(Me.f_basicItemData.f_KEYWORDS, keywordData)
+        searchParams_.setStartPage(CommonPhoneStrings.getInstance().f_ZERO)
+        Me.f_searchRequest.setParams(searchParams_)
         Me.f_searchRequest.setFileBaseName(pageName)
-        Dim abeClientInformation As AbeClientInformationInterface = ServiceClientInformationInterfaceFactory.getInstance()
-        Dim inventorySearchUtil As InventorySearchUtil = InventorySearchUtil.getInstance()
-        Dim productListingPages As String() = inventorySearchUtil.search(abeClientInformation, Me.f_searchRequest, vector)
+        Dim abeClientInformation_ As AbeClientInformationInterface = ServiceClientInformationInterfaceFactory.getInstance()
+        Dim inventorySearchUtil_ As InventorySearchUtil = InventorySearchUtil.getInstance()
+        Dim productListingPages As String() = inventorySearchUtil_.search(abeClientInformation_, Me.f_searchRequest, vector_)
         If True Then
         Dim index As Integer = 0
         Do While index < productListingPages.Length
@@ -126,11 +126,11 @@ Namespace AllBinary
             stringBuffer.append(indexStr)
             stringBuffer.append(AbPathData.getInstance().f_EXTENSION_SEP)
             stringBuffer.append(InputOutputTypeData.getInstance().f_DEFAULT)
-            Dim file As String = JR.toString(stringBuffer)
+            Dim file_ As String = JR.toString(stringBuffer)
             If Not (Me.f_directory.create(staticPath)) Then
                 Throw JR.toThrow(New JException("Could Not Create Directory: " & JR.str(staticPath)))
             End If
-            Me.savePage(file, productListingPages(index))
+            Me.savePage(file_, productListingPages(index))
         jcontinue2:
             index += 1
         Loop
@@ -139,7 +139,7 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overloads Sub addStaticPageInfoToDatabase(ByVal storeFront As StoreFrontInterface, ByVal keywordFilenameHashMap As HashMap)
+        Public Overloads Sub addStaticPageInfoToDatabase(ByVal storeFront_ As StoreFrontInterface, ByVal keywordFilenameHashMap As HashMap)
         Dim keywordHashSet As [Set] = keywordFilenameHashMap.keySet()
         Dim keywordArray As Object() = keywordHashSet.toArray()
         Dim size As Integer = keywordArray.Length
@@ -149,7 +149,7 @@ Namespace AllBinary
             Dim insertVector As BasicArrayList = New BasicArrayListD()
             Dim keywordData As String = CType(keywordArray(index), String)
             Dim fileName As String = CType(keywordFilenameHashMap.[get](keywordData), String)
-            insertVector.add(storeFront.getName())
+            insertVector.add(storeFront_.getName())
             insertVector.add(keywordData)
             insertVector.add(fileName)
             Me.f_staticPages.insert(insertVector)
@@ -163,47 +163,47 @@ Namespace AllBinary
 
         Public Overridable Overloads Function generateAll() As String
         Try
-            Dim storeFront As StoreFrontInterface = Me.f_searchRequest.getStoreFront()
+            Dim storeFront_ As StoreFrontInterface = Me.f_searchRequest.getStoreFront()
             Dim stringBuffer As StringMaker = New StringMaker()
             stringBuffer.append(URLGLOBALS.getWebappPath())
-            stringBuffer.append(storeFront.getName())
+            stringBuffer.append(storeFront_.getName())
             stringBuffer.append(AbPathData.getInstance().f_SEPARATOR)
-            stringBuffer.append(storeFront.getStaticPath())
+            stringBuffer.append(storeFront_.getStaticPath())
             Dim staticPath As AbPath = New AbPath(JR.toString(stringBuffer), StringUtil.getInstance().f_EMPTY_STRING)
             If LogConfigTypes.f_LOGGING.contains(LogConfigTypeFactory.getInstance().f_STATICPAGEGENERATIONLOGGING) Then
                 Me.f_logUtil.putF("Store Static Pages Path: " & JR.str(staticPath), Me, "generateAll()")
             End If
-            Dim keywordHashSet As HashSet = Me.getHashSet(storeFront)
+            Dim keywordHashSet As HashSet = Me.getHashSet(storeFront_)
             Dim keywordArray As Object() = keywordHashSet.toArray()
             Dim size As Integer = keywordArray.Length
             Dim keywordFilenameHashMap As HashMap = StdUtil.getInstance().createHashMap()
             If size = 0 Then
                 stringBuffer.delete(0, stringBuffer.length())
                 stringBuffer.append("Products For ")
-                stringBuffer.append(storeFront.getName())
+                stringBuffer.append(storeFront_.getName())
                 stringBuffer.append(" Store Not Found")
                 Return JR.toString(stringBuffer)
             End If
-            Dim inventorySearchUtil As InventorySearchUtil = InventorySearchUtil.getInstance()
-            Dim vector As BasicArrayList = inventorySearchUtil.getBasicItemIdColumn(Me.f_searchRequest)
+            Dim inventorySearchUtil_ As InventorySearchUtil = InventorySearchUtil.getInstance()
+            Dim vector_ As BasicArrayList = inventorySearchUtil_.getBasicItemIdColumn(Me.f_searchRequest)
             If True Then
             Dim index As Integer = 0
             Do While index < size
                 Dim keywordData As String = CType(keywordArray(index), String)
                 If JString.length(keywordData) > 1 Then
-                    Me.create(keywordData, keywordFilenameHashMap, vector, staticPath)
+                    Me.create(keywordData, keywordFilenameHashMap, vector_, staticPath)
                 End If
             jcontinue4:
                 index += 1
             Loop
             End If
             jbreak4:
-            Me.addStaticPageInfoToDatabase(storeFront, keywordFilenameHashMap)
+            Me.addStaticPageInfoToDatabase(storeFront_, keywordFilenameHashMap)
             stringBuffer.delete(0, stringBuffer.length())
             stringBuffer.append("Static Files Generated Successfully For ")
-            stringBuffer.append(storeFront.getName())
+            stringBuffer.append(storeFront_.getName())
             stringBuffer.append(" it used packages ")
-            stringBuffer.append(storeFront.getPackageLocation())
+            stringBuffer.append(storeFront_.getPackageLocation())
             stringBuffer.append(Me.f_INVENTORY_u9)
             Return JR.toString(stringBuffer)
         Catch jex1 As System.Exception

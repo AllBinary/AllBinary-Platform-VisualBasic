@@ -34,19 +34,19 @@ Namespace AllBinary
         End Sub
     
 
-        Public Sub New(ByVal name As String, ByVal motionGestureInput As MotionGestureInput)
-            MyBase.New(motionGestureInput)
+        Public Sub New(ByVal name As String, ByVal motionGestureInput_ As MotionGestureInput)
+            MyBase.New(motionGestureInput_)
             Me.jfields_CompleteMotionGestureInputEvent()
         
         Me.setName(name)
         Try
-            Me.setMotionGestureInput(motionGestureInput)
+            Me.setMotionGestureInput(motionGestureInput_)
         Catch jex1 As System.Exception
             Dim jt1 As Object = JR.throwable(jex1)
             If TypeOf jt1 Is JException Then
                 Dim e As JException = jt1
-            Dim commonStrings As CommonStrings = CommonStrings.getInstance()
-            Me.f_logUtil.put(commonStrings.f_EXCEPTION, Me, "InputToGameKeyEventAction", e)
+            Dim commonStrings_ As CommonStrings = CommonStrings.getInstance()
+            Me.f_logUtil.put(commonStrings_.f_EXCEPTION, Me, "InputToGameKeyEventAction", e)
             Else
                 Throw
             End If
@@ -64,8 +64,8 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Sub setMotionGestureInput(ByVal motionGestureInput As MotionGestureInput)
-        Me.f_motionGestureInput = motionGestureInput
+        Public Overridable Overloads Sub setMotionGestureInput(ByVal motionGestureInput_ As MotionGestureInput)
+        Me.f_motionGestureInput = motionGestureInput_
         End Sub
     
 

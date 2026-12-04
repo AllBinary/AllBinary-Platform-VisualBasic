@@ -36,11 +36,11 @@ Namespace AllBinary
         End Sub
     
 
-        Public Sub New(ByVal turnSpeed As Object, ByVal trackPathSelectionSkill As Object, ByVal aggression As Aggression)
+        Public Sub New(ByVal turnSpeed As Object, ByVal trackPathSelectionSkill As Object, ByVal aggression_ As Aggression)
             Me.jfields_Driver()
         Me.setTurnSpeed(turnSpeed)
         Me.setTrackPathSelectionSkill(trackPathSelectionSkill)
-        Me.f_aggression = aggression
+        Me.f_aggression = aggression_
         End Sub
     
 
@@ -69,8 +69,8 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Sub setAggression(ByVal aggression As Aggression)
-        Me.f_aggression = aggression
+        Public Overridable Overloads Sub setAggression(ByVal aggression_ As Aggression)
+        Me.f_aggression = aggression_
         End Sub
     End Class
 

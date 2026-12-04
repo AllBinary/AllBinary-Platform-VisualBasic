@@ -67,7 +67,7 @@ Namespace AllBinary
         
         Me.f_progressTimeDelayHelper = New TimeDelayHelper(5000)
         Me.f_wanderPathsList = New BasicArrayListD()
-        Dim features As Features = Features.getInstance()
+        Dim features_ As Features = Features.getInstance()
         Me.f_waypointPathRunnable = If(J2MEUtil.isHTML(), New MultipassWaypointPathRunnable(), New WaypointPathRunnable())
         End Sub
     
@@ -94,7 +94,7 @@ Namespace AllBinary
         End Function
     
 
-        Public Overloads Overrides Sub processTick(ByVal allBinaryLayerManager As AllBinaryLayerManager)
+        Public Overloads Overrides Sub processTick(ByVal allBinaryLayerManager_ As AllBinaryLayerManager)
         If Me.f_waypointPathRunnable.isRunning() Then
             If Not JR.same(Me.f_waypointPathsListP, UnitWaypointBehavior2.f_runningWaypointPathList) Then
                 Me.f_waypointPathRunnable.setRunning(False)
@@ -128,26 +128,26 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overloads Sub onEnemyMovement(ByVal layerInterface As AdvancedRTSGameLayer)
-        Dim anotherTargetDistance As Integer = Me.f_layerDistanceUtil.getDistance(Me.f_associatedAdvancedRTSGameLayer, layerInterface)
-        If JR.same(layerInterface, Me.f_currentTargetLayerInterfaceP) Then
+        Public Overloads Sub onEnemyMovement(ByVal layerInterface_ As AdvancedRTSGameLayer)
+        Dim anotherTargetDistance As Integer = Me.f_layerDistanceUtil.getDistance(Me.f_associatedAdvancedRTSGameLayer, layerInterface_)
+        If JR.same(layerInterface_, Me.f_currentTargetLayerInterfaceP) Then
             Me.setCurrentTargetDistance(anotherTargetDistance)
         Else
-            Me.processPossibleTarget(layerInterface, anotherTargetDistance)
+            Me.processPossibleTarget(layerInterface_, anotherTargetDistance)
         End If
         End Sub
     
 
-        Public Overloads Sub processPossibleTarget(ByVal layerInterface As AdvancedRTSGameLayer, ByVal anotherTargetDistance As Integer)
+        Public Overloads Sub processPossibleTarget(ByVal layerInterface_ As AdvancedRTSGameLayer, ByVal anotherTargetDistance As Integer)
         Dim isShorterThanCurrentTargetDistance As Boolean = Me.getCurrentTargetDistance() > anotherTargetDistance
         Dim isCurrentTargetDestroyed As Boolean = (Not JR.same(Me.f_currentTargetLayerInterfaceP, CollidableDestroyableDamageableLayer.getNullInstance())) AndAlso Me.f_currentTargetLayerInterfaceP.isDestroyed()
-        Me.f_associatedAdvancedRTSGameLayer.f_waypoint2LogHelperP.processPossibleTarget(Me.f_associatedAdvancedRTSGameLayer, Me, layerInterface, anotherTargetDistance, isShorterThanCurrentTargetDistance, isCurrentTargetDestroyed)
-        If (Me.isWaypointListEmptyOrOnlyTargets() AndAlso Me.isInSensorRange(layerInterface, anotherTargetDistance)) AndAlso (isShorterThanCurrentTargetDistance OrElse isCurrentTargetDestroyed) Then
-            Me.f_associatedAdvancedRTSGameLayer.f_waypoint2LogHelperP.processSetTarget(Me.f_associatedAdvancedRTSGameLayer, Me, layerInterface, anotherTargetDistance)
-            Me.setTarget(layerInterface, anotherTargetDistance)
-        ElseIf Me.isCloseRange(layerInterface, anotherTargetDistance) AndAlso (isShorterThanCurrentTargetDistance OrElse isCurrentTargetDestroyed) Then
-            Me.f_associatedAdvancedRTSGameLayer.f_waypoint2LogHelperP.processPossibleTargetCloser(Me.f_associatedAdvancedRTSGameLayer, Me, layerInterface, anotherTargetDistance)
-            Me.setTarget(layerInterface, anotherTargetDistance)
+        Me.f_associatedAdvancedRTSGameLayer.f_waypoint2LogHelperP.processPossibleTarget(Me.f_associatedAdvancedRTSGameLayer, Me, layerInterface_, anotherTargetDistance, isShorterThanCurrentTargetDistance, isCurrentTargetDestroyed)
+        If (Me.isWaypointListEmptyOrOnlyTargets() AndAlso Me.isInSensorRange(layerInterface_, anotherTargetDistance)) AndAlso (isShorterThanCurrentTargetDistance OrElse isCurrentTargetDestroyed) Then
+            Me.f_associatedAdvancedRTSGameLayer.f_waypoint2LogHelperP.processSetTarget(Me.f_associatedAdvancedRTSGameLayer, Me, layerInterface_, anotherTargetDistance)
+            Me.setTarget(layerInterface_, anotherTargetDistance)
+        ElseIf Me.isCloseRange(layerInterface_, anotherTargetDistance) AndAlso (isShorterThanCurrentTargetDistance OrElse isCurrentTargetDestroyed) Then
+            Me.f_associatedAdvancedRTSGameLayer.f_waypoint2LogHelperP.processPossibleTargetCloser(Me.f_associatedAdvancedRTSGameLayer, Me, layerInterface_, anotherTargetDistance)
+            Me.setTarget(layerInterface_, anotherTargetDistance)
         End If
         End Sub
     
@@ -158,26 +158,26 @@ Namespace AllBinary
                 Me.f_associatedAdvancedRTSGameLayer.teleportTo(Me.f_nextUnvisitedPathGeographicMapCellPosition)
             End If
             If Me.getCompleteTimeDelayHelper().isTimeTNT() Then
-                Dim geographicMapCellPosition As GeographicMapCellPosition = CType(Me.f_currentGeographicMapCellHistoryP.getTracked().[get](Me.f_currentGeographicMapCellHistoryP.getSize() - 1), GeographicMapCellPosition)
-                Me.f_associatedAdvancedRTSGameLayer.teleportTo(geographicMapCellPosition)
+                Dim geographicMapCellPosition_ As GeographicMapCellPosition = CType(Me.f_currentGeographicMapCellHistoryP.getTracked().[get](Me.f_currentGeographicMapCellHistoryP.getSize() - 1), GeographicMapCellPosition)
+                Me.f_associatedAdvancedRTSGameLayer.teleportTo(geographicMapCellPosition_)
             End If
         End If
         End Sub
     
 
-        Public Overloads Sub setTarget(ByVal layerInterface As AdvancedRTSGameLayer, ByVal anotherTargetDistance As Integer)
-        Me.f_associatedAdvancedRTSGameLayer.f_waypoint2LogHelperP.setTarget(Me.f_associatedAdvancedRTSGameLayer, Me, layerInterface, anotherTargetDistance)
+        Public Overloads Sub setTarget(ByVal layerInterface_ As AdvancedRTSGameLayer, ByVal anotherTargetDistance As Integer)
+        Me.f_associatedAdvancedRTSGameLayer.f_waypoint2LogHelperP.setTarget(Me.f_associatedAdvancedRTSGameLayer, Me, layerInterface_, anotherTargetDistance)
         Me.f_associatedAdvancedRTSGameLayer.getCaptionAnimationHelper().update(Me.f_unitWaypointStrings.f_TARGET, BasicColorFactory.getInstance().f_GREEN)
         Me.f_associatedAdvancedRTSGameLayer.setLoad(0)
         Me.setCurrentTargetDistance(anotherTargetDistance)
-        Me.setCurrentTargetLayerInterface(layerInterface)
+        Me.setCurrentTargetLayerInterface(layerInterface_)
         Me.setTrackingWaypoint(False)
         Me.f_targetList.clear()
-        If (Not (Me.isCloseRange(layerInterface, anotherTargetDistance))) AndAlso Me.canInsertWaypoint(0, Me.f_currentTargetLayerInterfaceP) Then
-            Dim geographicMapCellPosition As GeographicMapCellPosition = Me.f_associatedAdvancedRTSGameLayer.getCurrentGeographicMapCellPosition()
-            Dim pathFindingLayerInterface As PathFindingLayerInterface = (CType(Me.f_currentTargetLayerInterfaceP, PathFindingLayerInterface))
-            Dim waypoint As WaypointBase = pathFindingLayerInterface.getWaypointBehavior().getWaypoint()
-            Dim list As BasicArrayList = waypoint.getPathsListFromCacheOnly(geographicMapCellPosition)
+        If (Not (Me.isCloseRange(layerInterface_, anotherTargetDistance))) AndAlso Me.canInsertWaypoint(0, Me.f_currentTargetLayerInterfaceP) Then
+            Dim geographicMapCellPosition_ As GeographicMapCellPosition = Me.f_associatedAdvancedRTSGameLayer.getCurrentGeographicMapCellPosition()
+            Dim pathFindingLayerInterface_ As PathFindingLayerInterface = (CType(Me.f_currentTargetLayerInterfaceP, PathFindingLayerInterface))
+            Dim waypoint As WaypointBase = pathFindingLayerInterface_.getWaypointBehavior().getWaypoint()
+            Dim list As BasicArrayList = waypoint.getPathsListFromCacheOnly(geographicMapCellPosition_)
             Me.setWaypointPathsList(list)
             If Me.f_waypointPathsListP Is Nothing Then
                 Me.f_targetWithoutCachedPathLayerInterface = Me.f_currentTargetLayerInterfaceP
@@ -221,11 +221,11 @@ Namespace AllBinary
                 Me.f_associatedAdvancedRTSGameLayer.getCaptionAnimationHelper().update(Me.f_unitWaypointStrings.f_WAYPOINT_DESTROYED_SHORT, Me.f_basicColorFactory.f_YELLOW)
                 Me.removeWaypoint(targetLayer, Me.f_unitWaypointStrings.f_WAYPOINT_DESTROYED)
             Else
-                Dim geographicMapCellPosition As GeographicMapCellPosition = Me.f_associatedAdvancedRTSGameLayer.getCurrentGeographicMapCellPosition()
+                Dim geographicMapCellPosition_ As GeographicMapCellPosition = Me.f_associatedAdvancedRTSGameLayer.getCurrentGeographicMapCellPosition()
                 If Me.isTrackingWaypoint() Then
                     Me.f_associatedAdvancedRTSGameLayer.f_waypoint2LogHelperP.processWaypointTracked(Me.f_associatedAdvancedRTSGameLayer, Me)
-                    If Me.visitIfAtMidPoint(geographicMapCellPosition) Then
-                        Me.f_associatedAdvancedRTSGameLayer.f_waypoint2LogHelperP.processWaypointTrackedVisit(Me.f_associatedAdvancedRTSGameLayer, geographicMapCellPosition)
+                    If Me.visitIfAtMidPoint(geographicMapCellPosition_) Then
+                        Me.f_associatedAdvancedRTSGameLayer.f_waypoint2LogHelperP.processWaypointTrackedVisit(Me.f_associatedAdvancedRTSGameLayer, geographicMapCellPosition_)
                     End If
                     If Me.f_currentGeographicMapCellHistoryP.isAllVisited2() AndAlso (Not JR.same(Me.f_currentTargetLayerInterfaceP, CollidableDestroyableDamageableLayer.getNullInstance())) Then
                         Dim oldWaypointLayer As AdvancedRTSGameLayer = CType(Me.f_currentTargetLayerInterfaceP, AdvancedRTSGameLayer)
@@ -234,7 +234,7 @@ Namespace AllBinary
                         Me.removeWaypoint(CType(Me.f_currentTargetLayerInterfaceP, AdvancedRTSGameLayer), Me.f_unitWaypointStrings.f_ALL_VISITED)
                     End If
                 ElseIf (Me.f_currentTargetLayerInterfaceP Is Nothing) OrElse Me.f_waypointOverridesAttacking Then
-                    Dim list As BasicArrayList = targetLayer.getWaypointBehavior().getWaypoint().getPathsListFromCacheOnly(geographicMapCellPosition)
+                    Dim list As BasicArrayList = targetLayer.getWaypointBehavior().getWaypoint().getPathsListFromCacheOnly(geographicMapCellPosition_)
                     Me.setWaypointPathsList(list)
                     If Me.f_waypointPathsListP Is Nothing Then
                         Me.f_waitingOnWaypointPath = True
@@ -263,34 +263,34 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overloads Function visitIfAtMidPoint(ByVal geographicMapCellPosition As GeographicMapCellPosition) As Boolean
-        Dim unitLayer As UnitLayer = Me.f_associatedAdvancedRTSGameLayer
-        If (Not JR.same(geographicMapCellPosition, SimpleGeographicMapCellPositionFactory.f_NULL_GEOGRAPHIC_MAP_CELL_POSITION)) AndAlso (JR.same(Me.f_nextUnvisitedPathGeographicMapCellPosition, geographicMapCellPosition)) Then
-            Dim point As GPoint = geographicMapCellPosition.getMidPoint()
+        Public Overloads Function visitIfAtMidPoint(ByVal geographicMapCellPosition_ As GeographicMapCellPosition) As Boolean
+        Dim unitLayer_ As UnitLayer = Me.f_associatedAdvancedRTSGameLayer
+        If (Not JR.same(geographicMapCellPosition_, SimpleGeographicMapCellPositionFactory.f_NULL_GEOGRAPHIC_MAP_CELL_POSITION)) AndAlso (JR.same(Me.f_nextUnvisitedPathGeographicMapCellPosition, geographicMapCellPosition_)) Then
+            Dim point As GPoint = geographicMapCellPosition_.getMidPoint()
             Dim afterNextPoint As GPoint = Me.f_afterNextUnvisitedPathGeographicMapCellPosition.getMidPoint()
             Dim beyondMidPoint As Boolean = True
-            If geographicMapCellPosition.getColumn() = Me.f_afterNextUnvisitedPathGeographicMapCellPosition.getColumn() Then
+            If geographicMapCellPosition_.getColumn() = Me.f_afterNextUnvisitedPathGeographicMapCellPosition.getColumn() Then
             ElseIf point.getX() < afterNextPoint.getX() Then
-                If (unitLayer.getXP() + unitLayer.getHalfWidth()) < point.getX() Then
+                If (unitLayer_.getXP() + unitLayer_.getHalfWidth()) < point.getX() Then
                     beyondMidPoint = False
                 End If
             Else
-                If (unitLayer.getXP() + unitLayer.getHalfWidth()) > point.getX() Then
+                If (unitLayer_.getXP() + unitLayer_.getHalfWidth()) > point.getX() Then
                     beyondMidPoint = False
                 End If
             End If
-            If geographicMapCellPosition.getRow() = Me.f_afterNextUnvisitedPathGeographicMapCellPosition.getRow() Then
+            If geographicMapCellPosition_.getRow() = Me.f_afterNextUnvisitedPathGeographicMapCellPosition.getRow() Then
             ElseIf point.getY() < afterNextPoint.getY() Then
-                If (unitLayer.getYP() + unitLayer.getHalfHeight()) < point.getY() Then
+                If (unitLayer_.getYP() + unitLayer_.getHalfHeight()) < point.getY() Then
                     beyondMidPoint = False
                 End If
             Else
-                If (unitLayer.getYP() + unitLayer.getHalfHeight()) > point.getY() Then
+                If (unitLayer_.getYP() + unitLayer_.getHalfHeight()) > point.getY() Then
                     beyondMidPoint = False
                 End If
             End If
             If beyondMidPoint Then
-                Return Me.f_currentGeographicMapCellHistoryP.visit(geographicMapCellPosition)
+                Return Me.f_currentGeographicMapCellHistoryP.visit(geographicMapCellPosition_)
             End If
         End If
         Return False
@@ -302,11 +302,11 @@ Namespace AllBinary
         If True Then
         Dim index As Integer = Me.getPossibleTargetList().size() - 1
         Do While index >= 0
-            Dim layerInterface As AdvancedRTSGameLayer = CType(Me.getPossibleTargetList().[get](index), AdvancedRTSGameLayer)
-            If layerInterface.isDestroyed() Then
-                Me.getPossibleTargetList().remove(layerInterface)
+            Dim layerInterface_ As AdvancedRTSGameLayer = CType(Me.getPossibleTargetList().[get](index), AdvancedRTSGameLayer)
+            If layerInterface_.isDestroyed() Then
+                Me.getPossibleTargetList().remove(layerInterface_)
             Else
-                Me.onEnemyMovement(layerInterface)
+                Me.onEnemyMovement(layerInterface_)
             End If
         jcontinue1:
             index -= 1
@@ -423,8 +423,8 @@ Namespace AllBinary
         If True Then
         Dim index As Integer = list.size() - 1
         Do While index >= 0
-            Dim layerInterface As AdvancedRTSGameLayer = CType(list.[get](index), AdvancedRTSGameLayer)
-            If layerInterface.isWaypointListEmptyOrOnlyTargets() Then
+            Dim layerInterface_ As AdvancedRTSGameLayer = CType(list.[get](index), AdvancedRTSGameLayer)
+            If layerInterface_.isWaypointListEmptyOrOnlyTargets() Then
                 Return False
             End If
         jcontinue2:
@@ -436,13 +436,13 @@ Namespace AllBinary
         End Function
     
 
-        Public Overloads Function isCloseRange(ByVal layerInterface As AdvancedRTSGameLayer, ByVal targetDistance As Integer) As Boolean
-        Return targetDistance < (Me.f_closeRange + layerInterface.getHalfHeight())
+        Public Overloads Function isCloseRange(ByVal layerInterface_ As AdvancedRTSGameLayer, ByVal targetDistance As Integer) As Boolean
+        Return targetDistance < (Me.f_closeRange + layerInterface_.getHalfHeight())
         End Function
     
 
-        Public Overloads Overrides Function isInSensorRange(ByVal layerInterface As CollidableDestroyableDamageableLayer, ByVal targetDistance As Integer) As Boolean
-        Return targetDistance < (Me.f_sensorRange + layerInterface.getHalfHeight())
+        Public Overloads Overrides Function isInSensorRange(ByVal layerInterface_ As CollidableDestroyableDamageableLayer, ByVal targetDistance As Integer) As Boolean
+        Return targetDistance < (Me.f_sensorRange + layerInterface_.getHalfHeight())
         End Function
     
 
@@ -461,21 +461,21 @@ Namespace AllBinary
         End Function
     
 
-        Public Overloads Overrides Sub addWaypointFromUser(ByVal advancedRTSGameLayer As AdvancedRTSGameLayer)
-        If advancedRTSGameLayer.isDestroyed() Then
-            Throw JR.toThrow(New JException("Trying to add a dead: " & JR.str(advancedRTSGameLayer)))
+        Public Overloads Overrides Sub addWaypointFromUser(ByVal advancedRTSGameLayer_ As AdvancedRTSGameLayer)
+        If advancedRTSGameLayer_.isDestroyed() Then
+            Throw JR.toThrow(New JException("Trying to add a dead: " & JR.str(advancedRTSGameLayer_)))
         End If
-        Me.f_associatedAdvancedRTSGameLayer.f_waypoint2LogHelperP.addWaypointFromUser(Me.f_associatedAdvancedRTSGameLayer, advancedRTSGameLayer)
+        Me.f_associatedAdvancedRTSGameLayer.f_waypoint2LogHelperP.addWaypointFromUser(Me.f_associatedAdvancedRTSGameLayer, advancedRTSGameLayer_)
         Me.f_targetList.clear()
-        Me.f_targetList.add(advancedRTSGameLayer)
+        Me.f_targetList.add(advancedRTSGameLayer_)
         Me.clearTarget()
         End Sub
     
 
-        Public Overloads Overrides Sub addBuildingChase(ByVal allbinaryLayer As AllBinaryLayer, ByVal cellPosition As GeographicMapCellPosition)
-        If Not (Me.f_buildingSteeringVisitor.getList().contains(allbinaryLayer)) Then
-            Me.f_buildingSteeringVisitor.getList().add(allbinaryLayer)
-            Me.f_buildingSteeringVisitor.getPositionList().add(cellPosition)
+        Public Overloads Overrides Sub addBuildingChase(ByVal allbinaryLayer_ As AllBinaryLayer, ByVal cellPosition_ As GeographicMapCellPosition)
+        If Not (Me.f_buildingSteeringVisitor.getList().contains(allbinaryLayer_)) Then
+            Me.f_buildingSteeringVisitor.getList().add(allbinaryLayer_)
+            Me.f_buildingSteeringVisitor.getPositionList().add(cellPosition_)
         End If
         If Not (Me.getSteeringVisitorList().contains(Me.f_buildingSteeringVisitor)) Then
             Me.getSteeringVisitorList().add(Me.f_buildingSteeringVisitor)
@@ -483,8 +483,8 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overloads Function buildingChase(ByVal allbinaryLayer As AllBinaryLayer, ByVal cellPosition As GeographicMapCellPosition) As Boolean
-        Return Me.f_associatedAdvancedRTSGameLayer.buildingChase(allbinaryLayer, cellPosition)
+        Public Overloads Function buildingChase(ByVal allbinaryLayer_ As AllBinaryLayer, ByVal cellPosition_ As GeographicMapCellPosition) As Boolean
+        Return Me.f_associatedAdvancedRTSGameLayer.buildingChase(allbinaryLayer_, cellPosition_)
         End Function
     End Class
 
@@ -502,12 +502,12 @@ Namespace AllBinary
         
 
         Public Overridable Overloads Function visit(ByVal anyType As Object) As Object
-            Dim logUtil As LogUtil = LogUtil.getInstance()
+            Dim logUtil_ As LogUtil = LogUtil.getInstance()
             Try
                 If Me.getList().size() > 0 Then
-                    Dim allbinaryLayer As AllBinaryLayer = CType(Me.getList().[get](0), AllBinaryLayer)
-                    Dim cellPosition As GeographicMapCellPosition = CType(Me.getPositionList().[get](0), GeographicMapCellPosition)
-                    Dim clear As Boolean = Me.buildingChase(allbinaryLayer, cellPosition)
+                    Dim allbinaryLayer_ As AllBinaryLayer = CType(Me.getList().[get](0), AllBinaryLayer)
+                    Dim cellPosition_ As GeographicMapCellPosition = CType(Me.getPositionList().[get](0), GeographicMapCellPosition)
+                    Dim clear As Boolean = Me.buildingChase(allbinaryLayer_, cellPosition_)
                     If clear Then
                         Me.getList().clear()
                         Me.f_positionList.clear()
@@ -520,8 +520,8 @@ Namespace AllBinary
                 Dim jt1 As Object = JR.throwable(jex1)
                 If TypeOf jt1 Is JException Then
                     Dim e As JException = jt1
-                Dim commonStrings As CommonStrings = CommonStrings.getInstance()
-                logUtil.put(commonStrings.f_EXCEPTION, Me, "visit", e)
+                Dim commonStrings_ As CommonStrings = CommonStrings.getInstance()
+                logUtil_.put(commonStrings_.f_EXCEPTION, Me, "visit", e)
                 Return NullUtil.getInstance().f_NULL_OBJECT
                 Else
                     Throw

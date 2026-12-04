@@ -76,8 +76,8 @@ Namespace AllBinary
 
         Public Overridable Overloads Function translateTemplate(ByVal templates As Templates, ByVal xmlStreamSource As StreamSource) As String
         Try
-            Dim outputStream As ByteArrayOutputStream = New ByteArrayOutputStream()
-            Dim streamResult As StreamResult = New StreamResult(outputStream)
+            Dim outputStream_ As ByteArrayOutputStream = New ByteArrayOutputStream()
+            Dim streamResult As StreamResult = New StreamResult(outputStream_)
             templates.newTransformer().transform(xmlStreamSource, streamResult)
             Return JR.toString(streamResult.getOutputStream())
         Catch jex3 As System.Exception
@@ -94,8 +94,8 @@ Namespace AllBinary
 
         Public Overridable Overloads Function translate(ByVal xsltStreamSource As StreamSource, ByVal xmlDocument As Document) As String
         Try
-            Dim outputStream As ByteArrayOutputStream = New ByteArrayOutputStream()
-            Return JR.toString(Me.translate(xsltStreamSource, New StreamSource(New StringBufferInputStream(XmlDocumentHelper.toString(xmlDocument))), New StreamResult(outputStream)))
+            Dim outputStream_ As ByteArrayOutputStream = New ByteArrayOutputStream()
+            Return JR.toString(Me.translate(xsltStreamSource, New StreamSource(New StringBufferInputStream(XmlDocumentHelper.toString(xmlDocument))), New StreamResult(outputStream_)))
         Catch jex4 As System.Exception
             Dim jt4 As Object = JR.throwable(jex4)
             If TypeOf jt4 Is JException Then
@@ -110,8 +110,8 @@ Namespace AllBinary
 
         Public Overridable Overloads Function translate(ByVal xsltStreamSource As StreamSource, ByVal xmlStreamSource As StreamSource) As String
         Try
-            Dim outputStream As ByteArrayOutputStream = New ByteArrayOutputStream()
-            Return JR.toString(Me.translate(xsltStreamSource, xmlStreamSource, New StreamResult(outputStream)))
+            Dim outputStream_ As ByteArrayOutputStream = New ByteArrayOutputStream()
+            Return JR.toString(Me.translate(xsltStreamSource, xmlStreamSource, New StreamResult(outputStream_)))
         Catch jex5 As System.Exception
             Dim jt5 As Object = JR.throwable(jex5)
             If TypeOf jt5 Is JException Then
@@ -126,8 +126,8 @@ Namespace AllBinary
 
         Public Overridable Overloads Function translate(ByVal resolver As URIResolver, ByVal xsltStreamSource As StreamSource, ByVal xmlStreamSource As StreamSource) As String
         Try
-            Dim outputStream As ByteArrayOutputStream = New ByteArrayOutputStream()
-            Return JR.toString(Me.translate(resolver, xsltStreamSource, xmlStreamSource, New StreamResult(outputStream)))
+            Dim outputStream_ As ByteArrayOutputStream = New ByteArrayOutputStream()
+            Return JR.toString(Me.translate(resolver, xsltStreamSource, xmlStreamSource, New StreamResult(outputStream_)))
         Catch jex6 As System.Exception
             Dim jt6 As Object = JR.throwable(jex6)
             If TypeOf jt6 Is JException Then

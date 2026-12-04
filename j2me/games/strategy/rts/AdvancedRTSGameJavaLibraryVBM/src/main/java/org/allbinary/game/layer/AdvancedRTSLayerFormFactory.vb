@@ -32,25 +32,25 @@ Namespace AllBinary
 
         Public Sub New(ByVal label As String, ByVal itemArrayFactoryInterface As ItemArraySingletonFactoryInterface)
             Me.jfields_AdvancedRTSLayerFormFactory()
-        Dim scrollSelectionForm As ScrollSelectionForm = ScrollSelectionForm.getNullScrollSelectionForm()
+        Dim scrollSelectionForm_ As ScrollSelectionForm = ScrollSelectionForm.getNullScrollSelectionForm()
         Try
             Dim items As ABCustomItem() = itemArrayFactoryInterface.getItems()
-            scrollSelectionForm = RTSScrollSelectionFormFactory.getInstance(label, items)
+            scrollSelectionForm_ = RTSScrollSelectionFormFactory.getInstance(label, items)
         Catch jex1 As System.Exception
             Dim jt1 As Object = JR.throwable(jex1)
             If TypeOf jt1 Is JException Then
                 Dim e As JException = jt1
-            Dim commonStrings As CommonStrings = CommonStrings.getInstance()
-            Me.f_logUtil.put(commonStrings.f_EXCEPTION, Me, commonStrings.f_CONSTRUCTOR, e)
+            Dim commonStrings_ As CommonStrings = CommonStrings.getInstance()
+            Me.f_logUtil.put(commonStrings_.f_EXCEPTION, Me, commonStrings_.f_CONSTRUCTOR, e)
             Else
                 Throw
             End If
         End Try
-        Me.f_scrollSelectionForm = scrollSelectionForm
+        Me.f_scrollSelectionForm = scrollSelectionForm_
         End Sub
     
 
-        Public Overloads Overrides Function getInstance(ByVal rtsLayer As RTSLayer) As ScrollSelectionForm
+        Public Overloads Overrides Function getInstance(ByVal rtsLayer_ As RTSLayer) As ScrollSelectionForm
         Return Me.f_scrollSelectionForm
         End Function
     End Class

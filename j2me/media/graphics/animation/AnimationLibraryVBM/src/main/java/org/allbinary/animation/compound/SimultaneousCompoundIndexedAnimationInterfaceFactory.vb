@@ -24,8 +24,8 @@ Namespace AllBinary
         Inherits CompoundAnimationInterfaceFactory
     
 
-        Public Sub New(ByVal basicAnimationInterfaceFactoryInterfaceArray As AnimationInterfaceFactoryInterface(), ByVal animationBehaviorFactory As AnimationBehaviorFactory)
-            MyBase.New(basicAnimationInterfaceFactoryInterfaceArray, animationBehaviorFactory)
+        Public Sub New(ByVal basicAnimationInterfaceFactoryInterfaceArray As AnimationInterfaceFactoryInterface(), ByVal animationBehaviorFactory_ As AnimationBehaviorFactory)
+            MyBase.New(basicAnimationInterfaceFactoryInterfaceArray, animationBehaviorFactory_)
         
         End Sub
     

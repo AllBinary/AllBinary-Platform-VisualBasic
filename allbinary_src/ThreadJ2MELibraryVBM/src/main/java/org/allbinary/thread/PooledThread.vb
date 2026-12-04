@@ -36,12 +36,12 @@ Namespace AllBinary
         End Sub
     
 
-        Public Sub New(ByVal threadPool As ThreadPool)
-            MyBase.New(threadPool.createName())
+        Public Sub New(ByVal threadPool_ As ThreadPool)
+            MyBase.New(threadPool_.createName())
             Me.jfields_PooledThread()
         
         Me.f_logUtil.putF(Me.f_commonStrings.f_CONSTRUCTOR, Me, Me.f_commonStrings.f_CONSTRUCTOR)
-        Me.f_threadPool = threadPool
+        Me.f_threadPool = threadPool_
         End Sub
     
 
@@ -57,8 +57,8 @@ Namespace AllBinary
                 Dim jt1 As Object = JR.throwable(jex1)
                 If TypeOf jt1 Is JInterruptedException Then
                     Dim ex As JInterruptedException = jt1
-                Dim logUtil As LogUtil = LogUtil.getInstance()
-                logUtil.putF(Me.f_INTERRUPT_EXCEPTION, Me, Me.f_commonStrings.f_RUN)
+                Dim logUtil_ As LogUtil = LogUtil.getInstance()
+                logUtil_.putF(Me.f_INTERRUPT_EXCEPTION, Me, Me.f_commonStrings.f_RUN)
                 GoTo jbreak1
                 Else
                     Throw
@@ -75,8 +75,8 @@ Namespace AllBinary
                 Dim jt2 As Object = JR.throwable(jex2)
                 If TypeOf jt2 Is JException Then
                     Dim e As JException = jt2
-                Dim logUtil As LogUtil = LogUtil.getInstance()
-                logUtil.put(JR.toString(New StringMaker().append(Me.f_commonStrings.f_EXCEPTION_LABEL).append(StringUtil.getInstance().toString(task2))), Me, Me.f_commonStrings.f_RUN, e)
+                Dim logUtil_ As LogUtil = LogUtil.getInstance()
+                logUtil_.put(JR.toString(New StringMaker().append(Me.f_commonStrings.f_EXCEPTION_LABEL).append(StringUtil.getInstance().toString(task2))), Me, Me.f_commonStrings.f_RUN, e)
                 Else
                     Throw
                 End If

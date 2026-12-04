@@ -33,10 +33,10 @@ Namespace AllBinary
         End Sub
     
 
-        Public Sub New(ByVal path As String, ByVal basicURIResolver As BasicUriResolver)
+        Public Sub New(ByVal path As String, ByVal basicURIResolver_ As BasicUriResolver)
             Me.jfields_CustomUriResolver()
         Me.f_path = path
-        Me.f_basicURIResolver = basicURIResolver
+        Me.f_basicURIResolver = basicURIResolver_
         End Sub
     
 

@@ -37,18 +37,18 @@ Namespace AllBinary
         If LogConfigTypes.f_LOGGING.contains(LogConfigTypeFactory.getInstance().f_VIEW) Then
             Me.f_logUtil.putF(Me.f_commonStrings.f_START, Me, Me.f_commonStrings.f_CONSTRUCTOR)
         End If
-        Dim stringUtil As StringUtil = StringUtil.getInstance()
-        Me.f_body = stringUtil.f_EMPTY_STRING
+        Dim stringUtil_ As StringUtil = StringUtil.getInstance()
+        Me.f_body = stringUtil_.f_EMPTY_STRING
         Me.f_titleValidation = New TitleNotRequiredValidation()
         End Sub
     
 
-        Public Sub New(ByVal document As Document)
+        Public Sub New(ByVal document_ As Document)
             Me.jfields_TitleBodyValidation()
         If LogConfigTypes.f_LOGGING.contains(LogConfigTypeFactory.getInstance().f_VIEW) Then
             Me.f_logUtil.putF(Me.f_commonStrings.f_CONSTRUCTOR, Me, "Constructor(document)")
         End If
-        Dim nodeList As NodeList = document.getElementsByTagName(BodyData.getInstance().f_NAME)
+        Dim nodeList As NodeList = document_.getElementsByTagName(BodyData.getInstance().f_NAME)
         If True Then
         Dim index As Integer = 0
         Do While index < nodeList.getLength()
@@ -146,18 +146,18 @@ Namespace AllBinary
         End Function
     
 
-        Public Overloads Overrides Function toValidationInfoNode(ByVal document As Document) As Node
+        Public Overloads Overrides Function toValidationInfoNode(ByVal document_ As Document) As Node
         Return Nothing
         End Function
     
 
-        Public Overridable Overloads Function toXmlNode(ByVal document As Document) As Node
+        Public Overridable Overloads Function toXmlNode(ByVal document_ As Document) As Node
         If LogConfigTypes.f_LOGGING.contains(LogConfigTypeFactory.getInstance().f_VIEW) Then
             Me.f_logUtil.putF("Title Body: " & JR.str(Me.f_body), Me, "toXmlNode(document)")
         End If
-        Dim node As Node = ModDomHelper.createNameValueNodes(document, BodyData.getInstance().f_NAME, Me.f_body)
-        node.appendChild(Me.f_titleValidation.toXmlNode(document))
-        Return node
+        Dim node_ As Node = ModDomHelper.createNameValueNodes(document_, BodyData.getInstance().f_NAME, Me.f_body)
+        node_.appendChild(Me.f_titleValidation.toXmlNode(document_))
+        Return node_
         End Function
 
         Private Function jimpl_DomNodeInterface_toXmlNode_1(ByVal jp0 As Document) As Node Implements DomNodeInterface.toXmlNode

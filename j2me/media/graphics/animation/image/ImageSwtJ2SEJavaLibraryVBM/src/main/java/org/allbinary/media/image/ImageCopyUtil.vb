@@ -65,9 +65,9 @@ Namespace AllBinary
 
         Public Overridable Overloads Function createImageForRotation(ByVal originalImage As Image) As Image
         If Me.f_features.isFeature(Me.f_openGLFeatureFactory.f_OPENGL) Then
-            Dim image As Image = originalImage
-            image = SwtOpenGLESImageBridge.addImage(Me.f_openGLUtil, image)
-            Return image
+            Dim image_ As Image = originalImage
+            image_ = SwtOpenGLESImageBridge.addImage(Me.f_openGLUtil, image_)
+            Return image_
         Else
             Return Me.createImage(originalImage)
         End If
@@ -82,20 +82,20 @@ Namespace AllBinary
         Dim originalImage2 As Image = originalImage
         If Me.f_features.isFeature(Me.f_openGLFeatureFactory.f_OPENGL) Then
             If originalImage.[getType]() >= OpenGLESImage.f_TYPE Then
-                Dim openGLESImage As OpenGLESImage = SwtOpenGLESImageBridge.getOpenGLESImage(originalImage)
-                originalImage2 = SwtOpenGLESImageBridge.getBitmapImage(openGLESImage)
+                Dim openGLESImage_ As OpenGLESImage = SwtOpenGLESImageBridge.getOpenGLESImage(originalImage)
+                originalImage2 = SwtOpenGLESImageBridge.getBitmapImage(openGLESImage_)
             End If
         End If
-        Dim image As Image = Nothing
+        Dim image_ As Image = Nothing
         If originalImage2.isMutable() Then
             Dim originalMutableImage As SwtMutableImage = CType(originalImage2, SwtMutableImage)
-            image = New SwtMutableImage(SwtDeviceComponent.createImage(originalMutableImage.f_image.getImageData()))
+            image_ = New SwtMutableImage(SwtDeviceComponent.createImage(originalMutableImage.f_image.getImageData()))
         Else
             Dim originalImmutableImage As SwtImmutableImage = CType(originalImage2, SwtImmutableImage)
-            image = New SwtMutableImage(SwtDeviceComponent.createImage(originalImmutableImage.f_image.getImageData()))
+            image_ = New SwtMutableImage(SwtDeviceComponent.createImage(originalImmutableImage.f_image.getImageData()))
         End If
-        image = SwtOpenGLESImageBridge.addImage(Me.f_openGLUtil, image)
-        Return image
+        image_ = SwtOpenGLESImageBridge.addImage(Me.f_openGLUtil, image_)
+        Return image_
         End Function
     
 
@@ -110,37 +110,37 @@ Namespace AllBinary
                 Return Me.createImage2(originalImage, width, height, mutable)
             End If
             If originalImage.[getType]() >= OpenGLESImage.f_TYPE Then
-                Dim openGLESImage As OpenGLESImage = SwtOpenGLESImageBridge.getOpenGLESImage(originalImage)
-                originalImage2 = SwtOpenGLESImageBridge.getBitmapImage(openGLESImage)
+                Dim openGLESImage_ As OpenGLESImage = SwtOpenGLESImageBridge.getOpenGLESImage(originalImage)
+                originalImage2 = SwtOpenGLESImageBridge.getBitmapImage(openGLESImage_)
             End If
         End If
-        Dim image As Image = Nothing
+        Dim image_ As Image = Nothing
         If originalImage2.isMutable() AndAlso mutable Then
             Dim originalMutableImage As SwtMutableImage = CType(originalImage2, SwtMutableImage)
             If originalMutableImage.getImage() IsNot Nothing Then
                 Dim imageData2 As ImageData = originalMutableImage.f_image.getImageData()
-                Dim imageData As ImageData = imageData2.scaledTo(width, height)
-                image = New SwtMutableImage(SwtDeviceComponent.createImage(imageData))
+                Dim imageData_ As ImageData = imageData2.scaledTo(width, height)
+                image_ = New SwtMutableImage(SwtDeviceComponent.createImage(imageData_))
             Else
-                image = New SwtMutableImage(originalMutableImage.getName(), New PostLoadSwtMutableImageProcessor(originalMutableImage))
+                image_ = New SwtMutableImage(originalMutableImage.getName(), New PostLoadSwtMutableImageProcessor(originalMutableImage))
             End If
         Else
             Dim originalImmutableImage As SwtImmutableImage = CType(originalImage2, SwtImmutableImage)
             If originalImmutableImage.getImage() IsNot Nothing Then
                 Dim imageData2 As ImageData = originalImmutableImage.f_image.getImageData()
                 If (width > 0) AndAlso (height > 0) Then
-                    Dim imageData As ImageData = imageData2.scaledTo(width, height)
-                    image = New SwtImmutableImage(originalImage.getName(), SwtDeviceComponent.createImage(imageData))
+                    Dim imageData_ As ImageData = imageData2.scaledTo(width, height)
+                    image_ = New SwtImmutableImage(originalImage.getName(), SwtDeviceComponent.createImage(imageData_))
                 Else
                     Me.f_logUtil.putF(Me.f_UNABLE, Me, Me.f_commonStrings.f_CONSTRUCTOR)
-                    image = New SwtImmutableImage(originalImmutableImage.getName(), New PostLoadSwtImmutableImageProcessor(originalImmutableImage))
+                    image_ = New SwtImmutableImage(originalImmutableImage.getName(), New PostLoadSwtImmutableImageProcessor(originalImmutableImage))
                 End If
             Else
-                image = New SwtImmutableImage(originalImmutableImage.getName(), New PostLoadSwtImmutableImageProcessor(originalImmutableImage))
+                image_ = New SwtImmutableImage(originalImmutableImage.getName(), New PostLoadSwtImmutableImageProcessor(originalImmutableImage))
             End If
         End If
-        image = SwtOpenGLESImageBridge.addImage(Me.f_openGLUtil, image)
-        Return image
+        image_ = SwtOpenGLESImageBridge.addImage(Me.f_openGLUtil, image_)
+        Return image_
         End Function
     
 
@@ -150,79 +150,79 @@ Namespace AllBinary
             Me.f_logUtil.putF(Me.f_NO_COPY, Me, Me.f_commonStrings.f_CONSTRUCTOR)
             Return originalImage
         End If
-        Dim image As Image = Nothing
+        Dim image_ As Image = Nothing
         If Me.f_features.isFeature(Me.f_openGLFeatureFactory.f_OPENGL) Then
-            Dim displayInfoSingleton As DisplayInfoSingleton = DisplayInfoSingleton.getInstance()
+            Dim displayInfoSingleton_ As DisplayInfoSingleton = DisplayInfoSingleton.getInstance()
             If originalImage.[getType]() >= OpenGLESImage.f_TYPE Then
-                Dim openGLESImage As OpenGLESImage = SwtOpenGLESImageBridge.getOpenGLESImage(originalImage)
-                Dim openGLESImageProperties As OpenGLESImageProperties = openGLESImage.f_openGLESImageProperties
-                Dim openGLWidth As Integer = openGLESImage.f_openGLBitmap.getWidth()
-                Dim openGLHeight As Integer = openGLESImage.f_openGLBitmap.getHeight()
-                openGLESImageProperties.f_scaleX2 = ((CSng(width)) / openGLWidth)
-                openGLESImageProperties.f_scaleX = openGLESImageProperties.f_scaleX2
-                openGLESImageProperties.f_scaleY2 = ((CSng(height)) / openGLHeight)
-                openGLESImageProperties.f_scaleY = openGLESImageProperties.f_scaleY2
-                openGLESImageProperties.f_scaleX = openGLESImageProperties.f_scaleX * 0.75F
-                openGLESImageProperties.f_scaleY = openGLESImageProperties.f_scaleY * 0.75F
+                Dim openGLESImage_ As OpenGLESImage = SwtOpenGLESImageBridge.getOpenGLESImage(originalImage)
+                Dim openGLESImageProperties_ As OpenGLESImageProperties = openGLESImage_.f_openGLESImageProperties
+                Dim openGLWidth As Integer = openGLESImage_.f_openGLBitmap.getWidth()
+                Dim openGLHeight As Integer = openGLESImage_.f_openGLBitmap.getHeight()
+                openGLESImageProperties_.f_scaleX2 = ((CSng(width)) / openGLWidth)
+                openGLESImageProperties_.f_scaleX = openGLESImageProperties_.f_scaleX2
+                openGLESImageProperties_.f_scaleY2 = ((CSng(height)) / openGLHeight)
+                openGLESImageProperties_.f_scaleY = openGLESImageProperties_.f_scaleY2
+                openGLESImageProperties_.f_scaleX = openGLESImageProperties_.f_scaleX * 0.75F
+                openGLESImageProperties_.f_scaleY = openGLESImageProperties_.f_scaleY * 0.75F
                 If (originalImage.getHeight() Mod 2) <> 0 Then
-                    openGLESImageProperties.f_scaleX2 = openGLESImageProperties.f_scaleX2 + (1.0F / openGLWidth)
-                    openGLESImageProperties.f_scaleY2 = openGLESImageProperties.f_scaleY2 + (1.0F / openGLHeight)
+                    openGLESImageProperties_.f_scaleX2 = openGLESImageProperties_.f_scaleX2 + (1.0F / openGLWidth)
+                    openGLESImageProperties_.f_scaleY2 = openGLESImageProperties_.f_scaleY2 + (1.0F / openGLHeight)
                 End If
-                image = SwtOpenGLESImageBridge.asImage(openGLESImage)
+                image_ = SwtOpenGLESImageBridge.asImage(openGLESImage_)
             Else
-                image = originalImage
-                Dim openGLESImage As OpenGLESImage = SwtOpenGLESImageBridge.getOpenGLESImage(SwtOpenGLESImageBridge.addImage(Me.f_openGLUtil, image))
-                Dim openGLESImageProperties As OpenGLESImageProperties = openGLESImage.f_openGLESImageProperties
-                openGLESImageProperties.f_scaleX2 = ((CSng(width)) / openGLESImage.getWidth())
-                openGLESImageProperties.f_scaleX = openGLESImageProperties.f_scaleX2
-                openGLESImageProperties.f_scaleY2 = ((CSng(height)) / openGLESImage.getHeight())
-                openGLESImageProperties.f_scaleY = openGLESImageProperties.f_scaleY2
-                If JString.startsWith(image.getName(), Me.f_INFORMATION) Then
-                    openGLESImage.f_openGLESImageTranslate = New OpenGLESDeviceImageTranslate()
-                    Dim openGLESDeviceImageTranslate As OpenGLESDeviceImageTranslate = CType(openGLESImage.f_openGLESImageTranslate, OpenGLESDeviceImageTranslate)
-                    openGLESDeviceImageTranslate.f_translateX = (displayInfoSingleton.getLastWidth() / 1.4F) / openGLESImageProperties.f_scaleX
-                    openGLESDeviceImageTranslate.f_translateY = (displayInfoSingleton.getLastHeight() \ 4) / openGLESImageProperties.f_scaleY
-                    openGLESImageProperties.f_scaleX = openGLESImageProperties.f_scaleX * 0.25F
-                    openGLESImageProperties.f_scaleY = openGLESImageProperties.f_scaleY * 0.25F
+                image_ = originalImage
+                Dim openGLESImage_ As OpenGLESImage = SwtOpenGLESImageBridge.getOpenGLESImage(SwtOpenGLESImageBridge.addImage(Me.f_openGLUtil, image_))
+                Dim openGLESImageProperties_ As OpenGLESImageProperties = openGLESImage_.f_openGLESImageProperties
+                openGLESImageProperties_.f_scaleX2 = ((CSng(width)) / openGLESImage_.getWidth())
+                openGLESImageProperties_.f_scaleX = openGLESImageProperties_.f_scaleX2
+                openGLESImageProperties_.f_scaleY2 = ((CSng(height)) / openGLESImage_.getHeight())
+                openGLESImageProperties_.f_scaleY = openGLESImageProperties_.f_scaleY2
+                If JString.startsWith(image_.getName(), Me.f_INFORMATION) Then
+                    openGLESImage_.f_openGLESImageTranslate = New OpenGLESDeviceImageTranslate()
+                    Dim openGLESDeviceImageTranslate_ As OpenGLESDeviceImageTranslate = CType(openGLESImage_.f_openGLESImageTranslate, OpenGLESDeviceImageTranslate)
+                    openGLESDeviceImageTranslate_.f_translateX = (displayInfoSingleton_.getLastWidth() / 1.4F) / openGLESImageProperties_.f_scaleX
+                    openGLESDeviceImageTranslate_.f_translateY = (displayInfoSingleton_.getLastHeight() \ 4) / openGLESImageProperties_.f_scaleY
+                    openGLESImageProperties_.f_scaleX = openGLESImageProperties_.f_scaleX * 0.25F
+                    openGLESImageProperties_.f_scaleY = openGLESImageProperties_.f_scaleY * 0.25F
                 Else
-                    openGLESImageProperties.f_scaleX = openGLESImageProperties.f_scaleX * 0.75F
-                    openGLESImageProperties.f_scaleY = openGLESImageProperties.f_scaleY * 0.75F
-                    If JString.startsWith(image.getName(), Me.f_LEADERBOARD) Then
-                        openGLESImage.f_openGLESImageTranslate = New OpenGLESDeviceImageTranslate()
-                        Dim openGLESDeviceImageTranslate As OpenGLESDeviceImageTranslate = CType(openGLESImage.f_openGLESImageTranslate, OpenGLESDeviceImageTranslate)
-                        openGLESDeviceImageTranslate.f_translateX = ((-(displayInfoSingleton.getLastWidth())) \ 40) / openGLESImageProperties.f_scaleX
+                    openGLESImageProperties_.f_scaleX = openGLESImageProperties_.f_scaleX * 0.75F
+                    openGLESImageProperties_.f_scaleY = openGLESImageProperties_.f_scaleY * 0.75F
+                    If JString.startsWith(image_.getName(), Me.f_LEADERBOARD) Then
+                        openGLESImage_.f_openGLESImageTranslate = New OpenGLESDeviceImageTranslate()
+                        Dim openGLESDeviceImageTranslate_ As OpenGLESDeviceImageTranslate = CType(openGLESImage_.f_openGLESImageTranslate, OpenGLESDeviceImageTranslate)
+                        openGLESDeviceImageTranslate_.f_translateX = ((-(displayInfoSingleton_.getLastWidth())) \ 40) / openGLESImageProperties_.f_scaleX
                     End If
-                    If JString.startsWith(image.getName(), Me.f_LEADERBOARD) Then
+                    If JString.startsWith(image_.getName(), Me.f_LEADERBOARD) Then
                     Else
-                        openGLESImageProperties.f_scaleX = 1.0F
-                        openGLESImageProperties.f_scaleY = 1.0F
+                        openGLESImageProperties_.f_scaleX = 1.0F
+                        openGLESImageProperties_.f_scaleY = 1.0F
                     End If
                 End If
-                image = SwtOpenGLESImageBridge.asImage(openGLESImage)
+                image_ = SwtOpenGLESImageBridge.asImage(openGLESImage_)
             End If
         Else
             If originalImage2.isMutable() AndAlso mutable Then
                 Dim originalMutableImage As SwtMutableImage = CType(originalImage2, SwtMutableImage)
                 If originalMutableImage.getImage() IsNot Nothing Then
                     Dim imageData2 As ImageData = originalMutableImage.f_image.getImageData()
-                    Dim imageData As ImageData = imageData2.scaledTo(width, height)
-                    image = New SwtMutableImage(SwtDeviceComponent.createImage(imageData))
+                    Dim imageData_ As ImageData = imageData2.scaledTo(width, height)
+                    image_ = New SwtMutableImage(SwtDeviceComponent.createImage(imageData_))
                 Else
-                    image = New SwtMutableImage(originalMutableImage.getName(), New PostLoadSwtMutableImageProcessor(originalMutableImage))
+                    image_ = New SwtMutableImage(originalMutableImage.getName(), New PostLoadSwtMutableImageProcessor(originalMutableImage))
                 End If
             Else
                 Dim originalImmutableImage As SwtImmutableImage = CType(originalImage2, SwtImmutableImage)
                 If originalImmutableImage.getImage() IsNot Nothing Then
                     Dim imageData2 As ImageData = originalImmutableImage.f_image.getImageData()
-                    Dim imageData As ImageData = imageData2.scaledTo(width, height)
-                    image = New SwtImmutableImage(originalImage.getName(), SwtDeviceComponent.createImage(imageData))
+                    Dim imageData_ As ImageData = imageData2.scaledTo(width, height)
+                    image_ = New SwtImmutableImage(originalImage.getName(), SwtDeviceComponent.createImage(imageData_))
                 Else
-                    image = New SwtImmutableImage(originalImmutableImage.getName(), New PostLoadSwtImmutableImageProcessor(originalImmutableImage))
+                    image_ = New SwtImmutableImage(originalImmutableImage.getName(), New PostLoadSwtImmutableImageProcessor(originalImmutableImage))
                 End If
             End If
-            image = SwtOpenGLESImageBridge.addImage(Me.f_openGLUtil, image)
+            image_ = SwtOpenGLESImageBridge.addImage(Me.f_openGLUtil, image_)
         End If
-        Return image
+        Return image_
         End Function
     
 
@@ -241,14 +241,14 @@ Namespace AllBinary
                 newHeight = newWidth
             End If
         End If
-        Dim image As Image = Me.createImageWH(originalImage, newWidth, newHeight, True)
-        If image.isMutable() Then
+        Dim image_ As Image = Me.createImageWH(originalImage, newWidth, newHeight, True)
+        If image_.isMutable() Then
             Dim originalImageData As ImageData = (CType(originalImage.getImage(), Image)).getImageData()
-            Dim mutableImage2 As SwtMutableImage = CType(image, SwtMutableImage)
+            Dim mutableImage2 As SwtMutableImage = CType(image_, SwtMutableImage)
             Dim halfWidthDelta As Integer = (newWidth - originalImage.getWidth()) \ 2
             Dim halfHeightDelta As Integer = (newHeight - originalImage.getHeight()) \ 2
             Dim originalPixelArray As Integer() = New Integer((originalImage.getWidth() * originalImage.getHeight()) - 1) {}
-            Dim newPixelArray As Integer() = New Integer((image.getWidth() * image.getHeight()) - 1) {}
+            Dim newPixelArray As Integer() = New Integer((image_.getWidth() * image_.getHeight()) - 1) {}
             Dim width As Integer = originalImage.getWidth()
             Dim height As Integer = originalImage.getHeight()
             If True Then
@@ -277,15 +277,15 @@ Namespace AllBinary
             Loop
             End If
             jbreak5:
-            Call (CType(mutableImage2.getImage(), Image)).getImageData().setPixels(0, 0, image.getWidth(), newPixelArray, 0)
-            Return image
+            Call (CType(mutableImage2.getImage(), Image)).getImageData().setPixels(0, 0, image_.getWidth(), newPixelArray, 0)
+            Return image_
         Else
-            Dim originalImmutableImage As SwtImmutableImage = CType(image, SwtImmutableImage)
+            Dim originalImmutableImage As SwtImmutableImage = CType(image_, SwtImmutableImage)
             Dim originalImageData As ImageData = (CType(originalImage.getImage(), Image)).getImageData()
             Dim halfWidthDelta As Integer = (newWidth - originalImage.getWidth()) \ 2
             Dim halfHeightDelta As Integer = (newHeight - originalImage.getHeight()) \ 2
             Dim originalPixelArray As Integer() = New Integer((originalImage.getWidth() * originalImage.getHeight()) - 1) {}
-            Dim newPixelArray As Integer() = New Integer((image.getWidth() * image.getHeight()) - 1) {}
+            Dim newPixelArray As Integer() = New Integer((image_.getWidth() * image_.getHeight()) - 1) {}
             Dim width As Integer = originalImage.getWidth()
             Dim height As Integer = originalImage.getHeight()
             If True Then
@@ -314,8 +314,8 @@ Namespace AllBinary
             Loop
             End If
             jbreak2:
-            Call (CType(originalImmutableImage.getImage(), Image)).getImageData().setPixels(0, 0, image.getWidth(), newPixelArray, 0)
-            Return image
+            Call (CType(originalImmutableImage.getImage(), Image)).getImageData().setPixels(0, 0, image_.getWidth(), newPixelArray, 0)
+            Return image_
         End If
         End Function
     End Class

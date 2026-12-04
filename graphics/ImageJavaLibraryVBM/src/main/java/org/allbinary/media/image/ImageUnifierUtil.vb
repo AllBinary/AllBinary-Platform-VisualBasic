@@ -52,21 +52,21 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Function getImage(ByVal bufferedImageArray As BufferedImage(), ByVal imageUnifierProperties As ImageUnifierProperties) As BufferedImage
-        Dim newBufferedImage As BufferedImage = Me.f_imageUtil.create(imageUnifierProperties.getWidth(), imageUnifierProperties.getHeight())
-        Dim commonLabels As CommonLabels = CommonLabels.getInstance()
-        Me.f_logUtil.putF("Setting Image - " & JR.str(commonLabels.f_WIDTH_LABEL) & JR.str(newBufferedImage.getWidth()) & JR.str(commonLabels.f_HEIGHT_LABEL) & JR.str(newBufferedImage.getHeight()), Me, "getImage")
+        Public Overridable Overloads Function getImage(ByVal bufferedImageArray As BufferedImage(), ByVal imageUnifierProperties_ As ImageUnifierProperties) As BufferedImage
+        Dim newBufferedImage As BufferedImage = Me.f_imageUtil.create(imageUnifierProperties_.getWidth(), imageUnifierProperties_.getHeight())
+        Dim commonLabels_ As CommonLabels = CommonLabels.getInstance()
+        Me.f_logUtil.putF("Setting Image - " & JR.str(commonLabels_.f_WIDTH_LABEL) & JR.str(newBufferedImage.getWidth()) & JR.str(commonLabels_.f_HEIGHT_LABEL) & JR.str(newBufferedImage.getHeight()), Me, "getImage")
         Dim g As Graphics2D = newBufferedImage.createGraphics()
         Dim columnIndex As Integer = 0
         Dim rowIndex As Integer = 0
         If True Then
         Dim index As Integer = 0
         Do While index < bufferedImageArray.Length
-            Dim x As Integer = imageUnifierProperties.getImageUnifierCell().getWidth().intValue() * (JR.postInc(columnIndex))
-            Dim y As Integer = imageUnifierProperties.getImageUnifierCell().getHeight().intValue() * rowIndex
+            Dim x As Integer = imageUnifierProperties_.getImageUnifierCell().getWidth().intValue() * (JR.postInc(columnIndex))
+            Dim y As Integer = imageUnifierProperties_.getImageUnifierCell().getHeight().intValue() * rowIndex
             Me.f_logUtil.putF("Adding Image: " & JR.str(index) & " x: " & JR.str(x) & " y: " & JR.str(y), Me, "getImage")
-            g.drawImage(bufferedImageArray(index), x, y, imageUnifierProperties.getImageUnifierCell().getWidth().intValue(), imageUnifierProperties.getImageUnifierCell().getHeight().intValue(), Nothing)
-            Dim totalColumnsMinusOne As Integer = (imageUnifierProperties.getColumns().intValue() - 1)
+            g.drawImage(bufferedImageArray(index), x, y, imageUnifierProperties_.getImageUnifierCell().getWidth().intValue(), imageUnifierProperties_.getImageUnifierCell().getHeight().intValue(), Nothing)
+            Dim totalColumnsMinusOne As Integer = (imageUnifierProperties_.getColumns().intValue() - 1)
             If columnIndex > totalColumnsMinusOne Then
                 rowIndex += 1
                 columnIndex = 0

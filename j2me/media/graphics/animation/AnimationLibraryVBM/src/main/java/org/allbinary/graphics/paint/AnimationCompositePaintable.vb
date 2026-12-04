@@ -25,18 +25,18 @@ Namespace AllBinary
         Public f_animationInterface As Animation
     
 
-        Public Sub New(ByVal animationInterface As Animation)
-        Me.f_animationInterface = animationInterface
+        Public Sub New(ByVal animationInterface_ As Animation)
+        Me.f_animationInterface = animationInterface_
         End Sub
     
 
-        Public Overloads Overrides Sub paint(ByVal graphics As Graphics)
-        Me.f_animationInterface.paintXY(graphics, 0, 0)
+        Public Overloads Overrides Sub paint(ByVal graphics_ As Graphics)
+        Me.f_animationInterface.paintXY(graphics_, 0, 0)
         End Sub
     
 
-        Public Overloads Overrides Sub paintThreed(ByVal graphics As Graphics)
-        Me.f_animationInterface.paintThreedXYZ(graphics, 0, 0, 0)
+        Public Overloads Overrides Sub paintThreed(ByVal graphics_ As Graphics)
+        Me.f_animationInterface.paintThreedXYZ(graphics_, 0, 0, 0)
         End Sub
     End Class
 

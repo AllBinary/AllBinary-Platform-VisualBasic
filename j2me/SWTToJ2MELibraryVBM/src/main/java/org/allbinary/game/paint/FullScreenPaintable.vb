@@ -48,19 +48,19 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Sub updateMeasurement(ByVal graphics As Graphics)
-        Dim font As Font = graphics.getFont()
-        Me.f_Y = 4 * font.getHeight()
-        Me.f_beginWidth = (font.stringWidth(Me.f_FULLSCREEN_TEXT) >> 1)
+        Public Overridable Overloads Sub updateMeasurement(ByVal graphics_ As Graphics)
+        Dim font_ As Font = graphics_.getFont()
+        Me.f_Y = 4 * font_.getHeight()
+        Me.f_beginWidth = (font_.stringWidth(Me.f_FULLSCREEN_TEXT) >> 1)
         Me.f_myFontProcessor = MyFontProcessor.getInstance()
         End Sub
     
 
-        Public Overloads Overrides Sub paint(ByVal graphics As Graphics)
-        Me.f_myFontProcessor.process(graphics)
+        Public Overloads Overrides Sub paint(ByVal graphics_ As Graphics)
+        Me.f_myFontProcessor.process(graphics_)
         Dim halfWidth As Integer = Me.f_displayInfo.getLastHalfWidth()
         Dim height As Integer = Me.f_displayInfo.getLastHeight()
-        graphics.drawString(Me.f_FULLSCREEN_TEXT, halfWidth - Me.f_beginWidth, height - Me.f_Y, Me.f_anchor)
+        graphics_.drawString(Me.f_FULLSCREEN_TEXT, halfWidth - Me.f_beginWidth, height - Me.f_Y, Me.f_anchor)
         End Sub
 
         Private Sub jimpl_UpdateMyFontInterface_updateMeasurement_1(ByVal jp0 As Graphics) Implements UpdateMyFontInterface.updateMeasurement

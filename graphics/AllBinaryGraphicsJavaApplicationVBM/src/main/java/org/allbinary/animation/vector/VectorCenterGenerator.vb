@@ -72,8 +72,8 @@ Namespace AllBinary
             max = Me.getHeight()
         End If
         Dim middle As Integer = max \ 2
-        Dim commonLabels As CommonLabels = CommonLabels.getInstance()
-        Dim s As String = JR.toString(New StringMaker().append(commonLabels.f_WIDTH_LABEL).appendint(Me.getWidth()).append(commonLabels.f_HEIGHT_LABEL).appendint(Me.getHeight()).append(" max: ").appendint(max).append(" middle: ").appendint(middle))
+        Dim commonLabels_ As CommonLabels = CommonLabels.getInstance()
+        Dim s As String = JR.toString(New StringMaker().append(commonLabels_.f_WIDTH_LABEL).appendint(Me.getWidth()).append(commonLabels_.f_HEIGHT_LABEL).appendint(Me.getHeight()).append(" max: ").appendint(max).append(" middle: ").appendint(middle))
         Me.f_logUtil.putF(s, Me, Me.f_commonStrings.f_GET_INSTANCE)
         Dim currentMiddleX As Integer = Me.f_minX + (Me.getWidth() \ 2)
         Dim currentMiddleY As Integer = Me.f_minY + (Me.getHeight() \ 2)

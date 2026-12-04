@@ -30,8 +30,8 @@ Namespace AllBinary
         End Sub
     
 
-        Public Sub New(ByVal gameInputMappingArray As GameInputMapping(), ByVal basicColor As BasicColor)
-            MyBase.New("Help Screen", BasicColorFactory.getInstance().f_BLACK, basicColor)
+        Public Sub New(ByVal gameInputMappingArray As GameInputMapping(), ByVal basicColor_ As BasicColor)
+            MyBase.New("Help Screen", BasicColorFactory.getInstance().f_BLACK, basicColor_)
             Me.jfields_BasicInputMappingHelpPaintable()
         
         Me.f_gameInputMappingArray = gameInputMappingArray
@@ -42,20 +42,20 @@ Namespace AllBinary
         Public Overridable Overloads Sub update(ByVal selectedGameKey As GameKey, ByVal selectedInput As Input)
         Dim gameKeyMapping As PersistentInputMapping = PlatformInputMappingFactory.getInstance().getPersistentInputMappingInstance()
         Dim EQUAL As String = " = "
-        Dim stringMaker As StringMaker = New StringMaker()
+        Dim stringMaker_ As StringMaker = New StringMaker()
         Dim size As Integer = Me.f_gameInputMappingArray.Length
         Dim keyInfo As String() = New String((size) - 1) {}
-        Dim gameInputMapping As GameInputMapping = Nothing
-        Dim gameKey As GameKey = Nothing
+        Dim gameInputMapping_ As GameInputMapping = Nothing
+        Dim gameKey_ As GameKey = Nothing
         Dim list As BasicArrayList = Nothing
         If True Then
         Dim index As Integer = 0
         Do While index < size
-            gameInputMapping = Me.f_gameInputMappingArray(index)
-            gameKey = gameInputMapping.getGameKey()
-            list = gameKeyMapping.getInputMapping().getMappedInput(gameKey)
-            stringMaker.delete(0, stringMaker.length())
-            keyInfo(index) = JR.toString(stringMaker.append(gameInputMapping.getName()).append(EQUAL).append(Me.[get](list)))
+            gameInputMapping_ = Me.f_gameInputMappingArray(index)
+            gameKey_ = gameInputMapping_.getGameKey()
+            list = gameKeyMapping.getInputMapping().getMappedInput(gameKey_)
+            stringMaker_.delete(0, stringMaker_.length())
+            keyInfo(index) = JR.toString(stringMaker_.append(gameInputMapping_.getName()).append(EQUAL).append(Me.[get](list)))
         jcontinue1:
             index += 1
         Loop
@@ -66,7 +66,7 @@ Namespace AllBinary
     
 
         Public Overloads Function [get](ByVal keyList As BasicArrayList) As String
-        Dim commonSeps As CommonSeps = CommonSeps.getInstance()
+        Dim commonSeps_ As CommonSeps = CommonSeps.getInstance()
         Dim stringBuffer As StringMaker = New StringMaker()
         Dim [AND] As String = "and "
         Dim key As Input = Nothing
@@ -78,13 +78,13 @@ Namespace AllBinary
             stringBuffer.append(key.getName())
             If (index + 1) < keyList.size() Then
                 If keyList.size() = 2 Then
-                    stringBuffer.append(commonSeps.f_SPACE).append([AND])
+                    stringBuffer.append(commonSeps_.f_SPACE).append([AND])
                 Else
                     If (index + 2) = keyList.size() Then
-                        stringBuffer.append(commonSeps.f_COMMA_SEP)
+                        stringBuffer.append(commonSeps_.f_COMMA_SEP)
                         stringBuffer.append([AND])
                     Else
-                        stringBuffer.append(commonSeps.f_COMMA_SEP)
+                        stringBuffer.append(commonSeps_.f_COMMA_SEP)
                     End If
                 End If
             End If

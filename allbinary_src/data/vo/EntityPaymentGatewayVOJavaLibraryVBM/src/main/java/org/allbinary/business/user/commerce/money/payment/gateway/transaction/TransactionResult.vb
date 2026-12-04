@@ -37,11 +37,11 @@ Namespace AllBinary
             Me.jfields_TransactionResult()
         Try
             Me.f_result = result
-            Dim tokenizer As Tokenizer = New Tokenizer(CommonSeps.getInstance().f_AMPERSAND)
-            Dim tokens As BasicArrayList = tokenizer.getTokensFromString(result, New BasicArrayListD())
+            Dim tokenizer_ As Tokenizer = New Tokenizer(CommonSeps.getInstance().f_AMPERSAND)
+            Dim tokens As BasicArrayList = tokenizer_.getTokensFromString(result, New BasicArrayListD())
             Dim tokenizer2 As Tokenizer = New Tokenizer(CommonSeps.getInstance().f_EQUALS)
-            Dim hashtable As ABHashtable = tokenizer2.getTokens(tokens)
-            Me.f_keyValuePairs.putAll(hashtable)
+            Dim hashtable_ As ABHashtable = tokenizer2.getTokens(tokens)
+            Me.f_keyValuePairs.putAll(hashtable_)
         Catch jex1 As System.Exception
             Dim jt1 As Object = JR.throwable(jex1)
             If TypeOf jt1 Is JException Then
@@ -73,30 +73,30 @@ Namespace AllBinary
     
 
         Public Overloads Function getAllPossibleKeys() As BasicArrayList
-        Dim paymentTransactionKeysFactory As PaymentTransactionKeysFactory = PaymentTransactionKeysFactory.getInstance()
+        Dim paymentTransactionKeysFactory_ As PaymentTransactionKeysFactory = PaymentTransactionKeysFactory.getInstance()
         Dim verisignResponseKeys As BasicArrayList = New BasicArrayListD()
-        verisignResponseKeys.add(JR.toString(paymentTransactionKeysFactory.f_RESULT))
-        verisignResponseKeys.add(JR.toString(paymentTransactionKeysFactory.f_PNREF))
-        verisignResponseKeys.add(JR.toString(paymentTransactionKeysFactory.f_RESPMSG))
-        verisignResponseKeys.add(JR.toString(paymentTransactionKeysFactory.f_AUTHCODE))
-        verisignResponseKeys.add(JR.toString(paymentTransactionKeysFactory.f_AVSADDR))
-        verisignResponseKeys.add(JR.toString(paymentTransactionKeysFactory.f_AVSZIP))
-        verisignResponseKeys.add(JR.toString(paymentTransactionKeysFactory.f_ORIGRESULT))
-        verisignResponseKeys.add(JR.toString(paymentTransactionKeysFactory.f_STATUS))
-        verisignResponseKeys.add(JR.toString(paymentTransactionKeysFactory.f_FRAUDCODE))
-        verisignResponseKeys.add(JR.toString(paymentTransactionKeysFactory.f_FRAUDMSG))
-        verisignResponseKeys.add(JR.toString(paymentTransactionKeysFactory.f_ERRCODE))
-        verisignResponseKeys.add(JR.toString(paymentTransactionKeysFactory.f_SCORE))
-        verisignResponseKeys.add(JR.toString(paymentTransactionKeysFactory.f_REASON1))
-        verisignResponseKeys.add(JR.toString(paymentTransactionKeysFactory.f_REASON2))
-        verisignResponseKeys.add(JR.toString(paymentTransactionKeysFactory.f_REASON3))
-        verisignResponseKeys.add(JR.toString(paymentTransactionKeysFactory.f_EXCEPTION1))
-        verisignResponseKeys.add(JR.toString(paymentTransactionKeysFactory.f_EXCEPTION2))
-        verisignResponseKeys.add(JR.toString(paymentTransactionKeysFactory.f_EXCEPTION3))
-        verisignResponseKeys.add(JR.toString(paymentTransactionKeysFactory.f_EXCEPTION4))
-        verisignResponseKeys.add(JR.toString(paymentTransactionKeysFactory.f_EXCEPTION5))
-        verisignResponseKeys.add(JR.toString(paymentTransactionKeysFactory.f_EXCEPTION6))
-        verisignResponseKeys.add(JR.toString(paymentTransactionKeysFactory.f_EXCEPTION7))
+        verisignResponseKeys.add(JR.toString(paymentTransactionKeysFactory_.f_RESULT))
+        verisignResponseKeys.add(JR.toString(paymentTransactionKeysFactory_.f_PNREF))
+        verisignResponseKeys.add(JR.toString(paymentTransactionKeysFactory_.f_RESPMSG))
+        verisignResponseKeys.add(JR.toString(paymentTransactionKeysFactory_.f_AUTHCODE))
+        verisignResponseKeys.add(JR.toString(paymentTransactionKeysFactory_.f_AVSADDR))
+        verisignResponseKeys.add(JR.toString(paymentTransactionKeysFactory_.f_AVSZIP))
+        verisignResponseKeys.add(JR.toString(paymentTransactionKeysFactory_.f_ORIGRESULT))
+        verisignResponseKeys.add(JR.toString(paymentTransactionKeysFactory_.f_STATUS))
+        verisignResponseKeys.add(JR.toString(paymentTransactionKeysFactory_.f_FRAUDCODE))
+        verisignResponseKeys.add(JR.toString(paymentTransactionKeysFactory_.f_FRAUDMSG))
+        verisignResponseKeys.add(JR.toString(paymentTransactionKeysFactory_.f_ERRCODE))
+        verisignResponseKeys.add(JR.toString(paymentTransactionKeysFactory_.f_SCORE))
+        verisignResponseKeys.add(JR.toString(paymentTransactionKeysFactory_.f_REASON1))
+        verisignResponseKeys.add(JR.toString(paymentTransactionKeysFactory_.f_REASON2))
+        verisignResponseKeys.add(JR.toString(paymentTransactionKeysFactory_.f_REASON3))
+        verisignResponseKeys.add(JR.toString(paymentTransactionKeysFactory_.f_EXCEPTION1))
+        verisignResponseKeys.add(JR.toString(paymentTransactionKeysFactory_.f_EXCEPTION2))
+        verisignResponseKeys.add(JR.toString(paymentTransactionKeysFactory_.f_EXCEPTION3))
+        verisignResponseKeys.add(JR.toString(paymentTransactionKeysFactory_.f_EXCEPTION4))
+        verisignResponseKeys.add(JR.toString(paymentTransactionKeysFactory_.f_EXCEPTION5))
+        verisignResponseKeys.add(JR.toString(paymentTransactionKeysFactory_.f_EXCEPTION6))
+        verisignResponseKeys.add(JR.toString(paymentTransactionKeysFactory_.f_EXCEPTION7))
         Return verisignResponseKeys
         End Function
     
@@ -112,8 +112,8 @@ Namespace AllBinary
             If Me.f_keyValuePairs.containsKey(key) Then
                 valueVector.add(Me.f_keyValuePairs.[get](key))
             Else
-                Dim stringUtil As StringUtil = StringUtil.getInstance()
-                valueVector.add(stringUtil.f_EMPTY_STRING)
+                Dim stringUtil_ As StringUtil = StringUtil.getInstance()
+                valueVector.add(stringUtil_.f_EMPTY_STRING)
             End If
         jcontinue1:
             i += 1

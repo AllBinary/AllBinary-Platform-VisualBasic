@@ -93,18 +93,18 @@ Namespace AllBinary
     
 
         Public Overrides Function ToString() As String
-        Dim stringMaker As StringMaker = New StringMaker()
+        Dim stringMaker_ As StringMaker = New StringMaker()
         Dim size As Integer = Me.f_types.Length
         If True Then
         Dim index As Integer = 0
         Do While index < size
-            stringMaker.appendint(Me.f_types(index)).append(CommonSeps.getInstance().f_COMMA)
+            stringMaker_.appendint(Me.f_types(index)).append(CommonSeps.getInstance().f_COMMA)
         jcontinue3:
             index += 1
         Loop
         End If
         jbreak3:
-        Return JR.toString(stringMaker)
+        Return JR.toString(stringMaker_)
         End Function
     End Class
 

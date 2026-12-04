@@ -42,7 +42,7 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Function visit(ByVal file As AbFile) As Object
+        Public Overridable Overloads Function visit(ByVal file_ As AbFile) As Object
         Dim list As BasicArrayList = Me.getFilterStringBasicArrayList()
         Dim size As Integer = list.size()
         Dim nextFileFilterString As String = Nothing
@@ -50,7 +50,7 @@ Namespace AllBinary
         Dim index As Integer = 0
         Do While index < size
             nextFileFilterString = CType(list.[get](index), String)
-            If Me.visit(file, nextFileFilterString).booleanValue() Then
+            If Me.visit(file_, nextFileFilterString).booleanValue() Then
                 Return True
             End If
         jcontinue1:
@@ -72,7 +72,7 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Function visit(ByVal file As AbFile, ByVal fileNameString As String) As Object
+        Public Overridable Overloads Function visit(ByVal file_ As AbFile, ByVal fileNameString As String) As Object
         Return False
         End Function
 

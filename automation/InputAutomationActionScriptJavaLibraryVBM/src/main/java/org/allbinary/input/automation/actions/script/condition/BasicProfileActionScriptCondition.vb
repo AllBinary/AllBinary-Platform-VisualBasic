@@ -32,17 +32,17 @@ Namespace AllBinary
         End Sub
     
 
-        Public Sub New(ByVal label As String, ByVal node As Node)
-            MyBase.New(label, node)
+        Public Sub New(ByVal label As String, ByVal node_ As Node)
+            MyBase.New(label, node_)
             Me.jfields_BasicProfileActionScriptCondition()
         
         Me.init()
-        Dim nodeList As NodeList = node.getChildNodes()
+        Dim nodeList As NodeList = node_.getChildNodes()
         If True Then
         Dim index As Integer = 0
         Do While index < nodeList.getLength()
             Dim actionItemNode As Node = nodeList.item(index)
-            If actionItemNode.getNodeType() = Node.f_ELEMENT_NODE Then
+            If JR.same(actionItemNode.getNodeType(), Node.f_ELEMENT_NODE) Then
                 If actionItemNode.getNodeName().compareTo(GenericProfileActionScriptConditionData.f_NAME) = 0 Then
                     Me.addCondition(ProfileActionScriptConditionFactory.getInstance(actionItemNode))
                 ElseIf actionItemNode.getNodeName().compareTo(GenericProfileActionScriptInputData.f_NAME) = 0 Then
@@ -59,8 +59,8 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Sub addProcessorNodes(ByVal node As Node)
-        Dim nodeList As NodeList = node.getChildNodes()
+        Public Overridable Overloads Sub addProcessorNodes(ByVal node_ As Node)
+        Dim nodeList As NodeList = node_.getChildNodes()
         If True Then
         Dim index As Integer = 0
         Do While index < nodeList.getLength()
@@ -148,29 +148,29 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Sub removeCondition(ByVal profileActionScriptNodeInterface As ProfileActionScriptNodeInterface)
+        Public Overridable Overloads Sub removeCondition(ByVal profileActionScriptNodeInterface_ As ProfileActionScriptNodeInterface)
         Me.f_logUtil.putF(Me.f_commonStrings.f_START, Me, "removeCondition")
-        Me.getProfileActionConditionInterfaceVector().remove(profileActionScriptNodeInterface)
-        Me.remove(profileActionScriptNodeInterface)
+        Me.getProfileActionConditionInterfaceVector().remove(profileActionScriptNodeInterface_)
+        Me.remove(profileActionScriptNodeInterface_)
         End Sub
     
 
-        Public Overridable Overloads Sub addCondition(ByVal profileActionScriptNodeInterface As ProfileActionScriptNodeInterface)
+        Public Overridable Overloads Sub addCondition(ByVal profileActionScriptNodeInterface_ As ProfileActionScriptNodeInterface)
         Me.f_logUtil.putF(Me.f_commonStrings.f_START, Me, "addCondition")
-        Me.getProfileActionConditionInterfaceVector().add(profileActionScriptNodeInterface)
-        Me.add(profileActionScriptNodeInterface)
+        Me.getProfileActionConditionInterfaceVector().add(profileActionScriptNodeInterface_)
+        Me.add(profileActionScriptNodeInterface_)
         End Sub
     
 
-        Public Overridable Overloads Function toXmlNode(ByVal document As Document) As Node
-        Dim node As Node = document.createElement(GenericProfileActionScriptConditionData.f_NAME)
+        Public Overridable Overloads Function toXmlNode(ByVal document_ As Document) As Node
+        Dim node_ As Node = document_.createElement(GenericProfileActionScriptConditionData.f_NAME)
         Dim profileActionConditionInterfaceVector As BasicArrayList = Me.getProfileActionConditionInterfaceVector()
         Dim size As Integer = profileActionConditionInterfaceVector.size()
         If True Then
         Dim index As Integer = 0
         Do While index < size
             Dim profileActionConditionInterface As ProfileActionScriptConditionInterface = CType(profileActionConditionInterfaceVector.[get](index), ProfileActionScriptConditionInterface)
-            node.appendChild(profileActionConditionInterface.toXmlNode(document))
+            node_.appendChild(profileActionConditionInterface.toXmlNode(document_))
         jcontinue3:
             index += 1
         Loop
@@ -182,13 +182,13 @@ Namespace AllBinary
         Dim index As Integer = 0
         Do While index < size2
             Dim profileActionProcessorInterface As ProfileActionScriptProcessorInterface = CType(profileActionProcessorInterfaceVector.[get](index), ProfileActionScriptProcessorInterface)
-            node.appendChild(profileActionProcessorInterface.toXmlNode(document))
+            node_.appendChild(profileActionProcessorInterface.toXmlNode(document_))
         jcontinue4:
             index += 1
         Loop
         End If
         jbreak4:
-        Return node
+        Return node_
         End Function
     
 
@@ -207,8 +207,8 @@ Namespace AllBinary
             MyBase.actionPerformed(actionEvent)
             If actionEvent.getActionCommand().compareTo(ProfileActionScriptItem.f_DELETE) = 0 Then
                 If TypeOf Me.getParent() Is ProfileActionScriptNodeInterface Then
-                    Dim profileActionScriptNodeInterface As ProfileActionScriptNodeInterface = CType(Me.getParent(), ProfileActionScriptNodeInterface)
-                    profileActionScriptNodeInterface.removeCondition(Me)
+                    Dim profileActionScriptNodeInterface_ As ProfileActionScriptNodeInterface = CType(Me.getParent(), ProfileActionScriptNodeInterface)
+                    profileActionScriptNodeInterface_.removeCondition(Me)
                     JTreeInterfaceFactory.getInstance().getJTreeInterface().updateJTree()
                 End If
             ElseIf actionEvent.getActionCommand().compareTo(ProfileActionScriptItem.f_NEW_COLOR_AT) = 0 Then
@@ -265,8 +265,8 @@ Namespace AllBinary
         If True Then
         Dim index As Integer = 0
         Do While index < size
-            Dim profileActionScriptConditionInterface As ProfileActionScriptConditionInterface = CType(profileActionConditionInterfaceVector.[get](index), ProfileActionScriptConditionInterface)
-            If Not (profileActionScriptConditionInterface.shouldProcess(frame)) Then
+            Dim profileActionScriptConditionInterface_ As ProfileActionScriptConditionInterface = CType(profileActionConditionInterfaceVector.[get](index), ProfileActionScriptConditionInterface)
+            If Not (profileActionScriptConditionInterface_.shouldProcess(frame)) Then
                 Return False
             End If
         jcontinue5:
@@ -285,8 +285,8 @@ Namespace AllBinary
         If True Then
         Dim index As Integer = 0
         Do While index < size
-            Dim profileActionScriptProcessorInterface As ProfileActionScriptProcessorInterface = CType(profileActionProcessorInterfaceVector.[get](index), ProfileActionScriptProcessorInterface)
-            profileActionScriptProcessorInterface.process(frame)
+            Dim profileActionScriptProcessorInterface_ As ProfileActionScriptProcessorInterface = CType(profileActionProcessorInterfaceVector.[get](index), ProfileActionScriptProcessorInterface)
+            profileActionScriptProcessorInterface_.process(frame)
         jcontinue6:
             index += 1
         Loop

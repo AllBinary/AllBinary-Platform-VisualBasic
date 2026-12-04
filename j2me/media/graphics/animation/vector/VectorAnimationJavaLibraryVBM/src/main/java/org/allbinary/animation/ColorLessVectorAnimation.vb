@@ -24,14 +24,14 @@ Namespace AllBinary
         Inherits VectorAnimation
     
 
-        Public Sub New(ByVal currentPoints As Integer()()(), ByVal animationBehavior As AnimationBehavior)
-            MyBase.New(currentPoints, BasicColorFactory.getInstance().f_WHITE, animationBehavior)
+        Public Sub New(ByVal currentPoints As Integer()()(), ByVal animationBehavior_ As AnimationBehavior)
+            MyBase.New(currentPoints, BasicColorFactory.getInstance().f_WHITE, animationBehavior_)
         
         End Sub
     
 
-        Public Overloads Overrides Sub paintXY(ByVal graphics As Graphics, ByVal x As Integer, ByVal y As Integer)
-        Me.paintVectors(graphics, x, y)
+        Public Overloads Overrides Sub paintXY(ByVal graphics_ As Graphics, ByVal x As Integer, ByVal y As Integer)
+        Me.paintVectors(graphics_, x, y)
         End Sub
     End Class
 

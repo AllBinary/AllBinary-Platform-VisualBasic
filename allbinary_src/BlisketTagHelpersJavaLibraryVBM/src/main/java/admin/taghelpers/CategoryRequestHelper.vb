@@ -64,9 +64,9 @@ Namespace AllBinary
 
         Public Overridable Overloads Sub getXmlData()
         Try
-            Dim map As Map = Me.f_request.getParameterMap()
-            Dim categoryData As CategoryData = CategoryData.getInstance()
-            Dim keys As [Set] = map.keySet()
+            Dim map_ As Map = Me.f_request.getParameterMap()
+            Dim categoryData_ As CategoryData = CategoryData.getInstance()
+            Dim keys As [Set] = map_.keySet()
             Dim keyArray As Object() = keys.toArray()
             Dim size As Integer = keyArray.Length
             If size > 0 Then
@@ -83,21 +83,21 @@ Namespace AllBinary
                 If LogConfigTypes.f_LOGGING.contains(LogConfigTypeFactory.getInstance().f_TAGHELPER) Then
                     Me.f_logUtil.putF(xmlRequest, Me, "getXmlData()")
                 End If
-                Dim document As Document = DomDocumentHelper.create(xmlRequest)
-                Dim requestNode As Node = DomSearchHelper.getNode(categoryData.f_REQUEST, document.getChildNodes())
+                Dim document_ As Document = DomDocumentHelper.create(xmlRequest)
+                Dim requestNode As Node = DomSearchHelper.getNode(categoryData_.f_REQUEST, document_.getChildNodes())
                 If LogConfigTypes.f_LOGGING.contains(LogConfigTypeFactory.getInstance().f_TAGHELPER) Then
-                    Me.f_logUtil.putF(XmlDocumentHelper.toString(document), Me, "getXmlData()")
+                    Me.f_logUtil.putF(XmlDocumentHelper.toString(document_), Me, "getXmlData()")
                 End If
                 Me.setCategoryLoader(requestNode)
-                Dim parentCategoryNode As Node = DomSearchHelper.getNode(categoryData.f_PARENT, requestNode.getChildNodes())
-                Dim categoryNode As Node = DomSearchHelper.getNode(categoryData.f_NAME, parentCategoryNode.getChildNodes())
+                Dim parentCategoryNode As Node = DomSearchHelper.getNode(categoryData_.f_PARENT, requestNode.getChildNodes())
+                Dim categoryNode As Node = DomSearchHelper.getNode(categoryData_.f_NAME, parentCategoryNode.getChildNodes())
                 Me.f_categoryInterface = CType(New StoreCategoryFactory(Me.f_transformInfoInterface).getRootInstanceFromNode(categoryNode), CategoryInterface)
                 Me.f_categoryInterface = Me.f_categoryLoaderInterface.[get](Me.f_categoryInterface)
                 If LogConfigTypes.f_LOGGING.contains(LogConfigTypeFactory.getInstance().f_TAGHELPER) Then
                     Me.f_categoryInterface.log()
                     Me.f_logUtil.putF("Loaded Parent Category", Me, "getXmlData()")
                 End If
-                Dim childCategoryNode As Node = DomSearchHelper.getNodeNoThrow(categoryData.f_NAME, requestNode.getChildNodes())
+                Dim childCategoryNode As Node = DomSearchHelper.getNodeNoThrow(categoryData_.f_NAME, requestNode.getChildNodes())
                 If childCategoryNode IsNot Nothing Then
                     If LogConfigTypes.f_LOGGING.contains(LogConfigTypeFactory.getInstance().f_TAGHELPER) Then
                         Me.f_logUtil.putF("Loading Child Category", Me, "getXmlData()")
@@ -130,13 +130,13 @@ Namespace AllBinary
         If storeNameNode IsNot Nothing Then
             Dim storeName As String = DomNodeHelper.getTextNodeValue(storeNameNode)
             If storeName IsNot Nothing Then
-                Dim storeFrontInterface As StoreFrontInterface = StoreFrontFactory.getInstance(storeName)
-                Me.f_transformInfoInterface = CType(New TransformInfoBasic(storeFrontInterface, Me.f_hashMap, Me.f_pageContext), TransformInfoInterface)
+                Dim storeFrontInterface_ As StoreFrontInterface = StoreFrontFactory.getInstance(storeName)
+                Me.f_transformInfoInterface = CType(New TransformInfoBasic(storeFrontInterface_, Me.f_hashMap, Me.f_pageContext), TransformInfoInterface)
                 If Me.f_transformInfoInterface Is Nothing Then
                     Throw JR.toThrow(New JException("TransformInfo null"))
                 End If
-                Dim storeCategoryFactory As StoreCategoryFactory = New StoreCategoryFactory(Me.f_transformInfoInterface)
-                Me.f_categoryLoaderInterface = CategoryLoaderFactory.getInstance(storeCategoryFactory)
+                Dim storeCategoryFactory_ As StoreCategoryFactory = New StoreCategoryFactory(Me.f_transformInfoInterface)
+                Me.f_categoryLoaderInterface = CategoryLoaderFactory.getInstance(storeCategoryFactory_)
             Else
                 Throw JR.toThrow(New JException("Store Name Error: " & JR.str(storeName)))
             End If
@@ -214,8 +214,8 @@ Namespace AllBinary
 
         Public Overridable Overloads Function viewCategory() As String
         Try
-            Dim document As Document = New CategoryComponent(Me.f_childCategoryInterface).toXmlDoc()
-            Dim xmlString As String = XmlDocumentHelper.toString(document)
+            Dim document_ As Document = New CategoryComponent(Me.f_childCategoryInterface).toXmlDoc()
+            Dim xmlString As String = XmlDocumentHelper.toString(document_)
             If LogConfigTypes.f_LOGGING.contains(LogConfigTypeFactory.getInstance().f_SQLTAGS) Then
                 Me.f_logUtil.putF(xmlString, Me, "viewCategory()")
             End If

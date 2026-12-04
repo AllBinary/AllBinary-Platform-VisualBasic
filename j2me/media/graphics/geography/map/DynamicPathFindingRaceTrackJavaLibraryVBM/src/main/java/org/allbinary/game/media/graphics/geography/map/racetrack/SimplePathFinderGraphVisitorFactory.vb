@@ -34,8 +34,8 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overloads Overrides Function getInstance(ByVal geographicMapInterface As BasicGeographicMap) As PathFinderGraphVisitorBase
-        Return New BasePathFinderGraphVisitor(geographicMapInterface, Me.f_edgeMinimum, Me.f_minPathWeight, Me.f_maxPathWeight)
+        Public Overloads Overrides Function getInstance(ByVal geographicMapInterface_ As BasicGeographicMap) As PathFinderGraphVisitorBase
+        Return New BasePathFinderGraphVisitor(geographicMapInterface_, Me.f_edgeMinimum, Me.f_minPathWeight, Me.f_maxPathWeight)
         End Function
     End Class
 

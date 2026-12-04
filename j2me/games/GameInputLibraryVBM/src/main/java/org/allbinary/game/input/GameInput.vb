@@ -41,25 +41,25 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Sub add(ByVal gameKeyEvent As GameKeyEvent)
-        If Me.f_isRemoveDuplicateKeyPresses AndAlso Me.f_gameKeyEventList.contains(gameKeyEvent) Then
+        Public Overridable Overloads Sub add(ByVal gameKeyEvent_ As GameKeyEvent)
+        If Me.f_isRemoveDuplicateKeyPresses AndAlso Me.f_gameKeyEventList.contains(gameKeyEvent_) Then
             Return
         End If
-        If gameKeyEvent IsNot Nothing Then
-            Me.f_gameKeyEventList.add(gameKeyEvent)
+        If gameKeyEvent_ IsNot Nothing Then
+            Me.f_gameKeyEventList.add(gameKeyEvent_)
         Else
             Me.f_logUtil.putF("Danger Passed Null GameKeyEvent", Me, Me.f_commonStrings.f_ADD)
         End If
         End Sub
     
 
-        Public Overridable Overloads Sub addForRemoval(ByVal gameKeyEvent As GameKeyEvent)
-        Me.f_removalGameKeyEventList.add(gameKeyEvent)
+        Public Overridable Overloads Sub addForRemoval(ByVal gameKeyEvent_ As GameKeyEvent)
+        Me.f_removalGameKeyEventList.add(gameKeyEvent_)
         End Sub
     
 
-        Public Overridable Overloads Function isForRemoval(ByVal gameKeyEvent As GameKeyEvent) As Boolean
-        Return Me.f_removalGameKeyEventList.contains(gameKeyEvent)
+        Public Overridable Overloads Function isForRemoval(ByVal gameKeyEvent_ As GameKeyEvent) As Boolean
+        Return Me.f_removalGameKeyEventList.contains(gameKeyEvent_)
         End Function
     
 
@@ -70,12 +70,12 @@ Namespace AllBinary
 
         Public Overridable Overloads Sub removeNonAIInputGameKeyEvents()
         Dim list As BasicArrayList = Me.f_gameKeyEventList
-        Dim gameKeyEvent As GameKeyEvent = Nothing
+        Dim gameKeyEvent_ As GameKeyEvent = Nothing
         If True Then
         Dim index As Integer = list.size()
         Do While (JR.preDec(index)) >= 0
-            gameKeyEvent = CType(list.f_objectArray(index), GameKeyEvent)
-            If gameKeyEvent.getSourceId() <> 1 Then
+            gameKeyEvent_ = CType(list.f_objectArray(index), GameKeyEvent)
+            If gameKeyEvent_.getSourceId() <> 1 Then
                 list.removeAt(index)
             End If
         jcontinue1:

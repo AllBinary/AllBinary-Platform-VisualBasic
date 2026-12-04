@@ -36,11 +36,11 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Sub start(ByVal pathFindingLayerInterface As PathFindingLayerInterface)
+        Public Overridable Overloads Sub start(ByVal pathFindingLayerInterface_ As PathFindingLayerInterface)
         End Sub
     
 
-        Public Overridable Overloads Sub [end](ByVal pathFindingLayerInterface As PathFindingLayerInterface)
+        Public Overridable Overloads Sub [end](ByVal pathFindingLayerInterface_ As PathFindingLayerInterface)
         End Sub
     End Class
 

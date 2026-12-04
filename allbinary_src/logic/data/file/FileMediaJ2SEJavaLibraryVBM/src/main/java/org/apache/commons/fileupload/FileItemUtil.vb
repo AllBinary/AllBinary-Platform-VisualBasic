@@ -43,12 +43,12 @@ Namespace AllBinary
     
 
         Public Overridable Overloads Function getBytes(ByVal fileItem As FileItemStream) As SByte()
-        Dim streamUtil As StreamUtil = StreamUtil.getInstance()
-        Dim inputStream As InputStream = Nothing
-        Dim outputStream As ByteArrayOutputStream = Nothing
+        Dim streamUtil_ As StreamUtil = StreamUtil.getInstance()
+        Dim inputStream_ As InputStream = Nothing
+        Dim outputStream_ As ByteArrayOutputStream = Nothing
         Try
-            inputStream = fileItem.openStream()
-            outputStream = New ByteArrayOutputStream()
+            inputStream_ = fileItem.openStream()
+            outputStream_ = New ByteArrayOutputStream()
             If fileItem.isFormField() Then
                 Me.f_logUtil.putF("FileItemStream FieldName: " & JR.str(fileItem.getFieldName()), Me, "write()")
             Else
@@ -59,17 +59,17 @@ Namespace AllBinary
                 stringBuffer.append(fileItem.getName())
                 Me.f_logUtil.putF(JR.toString(stringBuffer), Me, "write()")
             End If
-            outputStream = CType(streamUtil.[get](inputStream, outputStream, New SByte((16384) - 1) {}), ByteArrayOutputStream)
-            Return outputStream.toByteArray()
+            outputStream_ = CType(streamUtil_.[get](inputStream_, outputStream_, New SByte((16384) - 1) {}), ByteArrayOutputStream)
+            Return outputStream_.toByteArray()
         Finally
-            streamUtil.close(outputStream)
-            streamUtil.close(inputStream)
+            streamUtil_.close(outputStream_)
+            streamUtil_.close(inputStream_)
         End Try
         End Function
     
 
-        Public Overridable Overloads Sub write(ByVal fileItem As FileItem, ByVal file As AbFile)
-        fileItem.write(AbFileNativeUtil.[get](file))
+        Public Overridable Overloads Sub write(ByVal fileItem As FileItem, ByVal file_ As AbFile)
+        fileItem.write(AbFileNativeUtil.[get](file_))
         End Sub
     End Class
 

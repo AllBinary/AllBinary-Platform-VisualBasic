@@ -32,12 +32,12 @@ Namespace AllBinary
         End Sub
     
 
-        Public Shared Overloads Sub putOE(ByVal specialMessage As String, ByVal anyType As Object, ByVal functionName As String, ByVal exception As Object)
+        Public Shared Overloads Sub putOE(ByVal specialMessage As String, ByVal anyType As Object, ByVal functionName As String, ByVal exception_ As Object)
         Throw JR.toThrow(New JRuntimeException())
         End Sub
     
 
-        Public Shared Overloads Sub putSE(ByVal specialMessage As String, ByVal className As String, ByVal functionName As String, ByVal exception As Object)
+        Public Shared Overloads Sub putSE(ByVal specialMessage As String, ByVal className As String, ByVal functionName As String, ByVal exception_ As Object)
         Throw JR.toThrow(New JRuntimeException())
         End Sub
     End Class

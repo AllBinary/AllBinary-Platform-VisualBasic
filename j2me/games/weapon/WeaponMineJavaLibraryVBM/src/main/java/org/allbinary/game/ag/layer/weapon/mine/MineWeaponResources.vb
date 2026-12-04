@@ -54,8 +54,8 @@ Namespace AllBinary
         Dim SIZE_FOUR As String = SMALL
         Dim SIZE_FIVE As String = SMALL
         Dim SIZE_SIX As String = SMALL
-        Dim SIZE As String() = New String() {SMALL, MEDIUM, SIZE_FOUR, SIZE_FIVE, SIZE_SIX}
-        MyBase.init(ROOT, SIZE)
+        Dim SIZE_ As String() = New String() {SMALL, MEDIUM, SIZE_FOUR, SIZE_FIVE, SIZE_SIX}
+        MyBase.init(ROOT, SIZE_)
         End Sub
     End Class
 

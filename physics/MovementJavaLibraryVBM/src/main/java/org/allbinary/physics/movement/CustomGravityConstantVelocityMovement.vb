@@ -38,11 +38,11 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overloads Overrides Sub process(ByVal layer As AllBinaryGameLayer)
-        MyBase.process(layer)
+        Public Overloads Overrides Sub process(ByVal layer_ As AllBinaryGameLayer)
+        MyBase.process(layer_)
         Me.f_gravityUtil.process(Me.getVelocityProperties(), Me.f_customGravity)
-        Dim velocityProperties As VelocityProperties = CType(Me.getVelocityProperties(), VelocityProperties)
-        velocityProperties.limitMaxYForwardVelocity()
+        Dim velocityProperties_ As VelocityProperties = CType(Me.getVelocityProperties(), VelocityProperties)
+        velocityProperties_.limitMaxYForwardVelocity()
         End Sub
     End Class
 

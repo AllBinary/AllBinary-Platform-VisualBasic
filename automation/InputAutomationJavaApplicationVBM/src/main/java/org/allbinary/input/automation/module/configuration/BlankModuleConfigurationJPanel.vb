@@ -33,10 +33,10 @@ Namespace AllBinary
         Public Overloads Sub initComponents()
         Me.f_jLabel1 = New JLabel()
         Me.f_jLabel1.setText("No Configuration Available")
-        Dim layout As GroupLayout = New GroupLayout(Me)
-        Me.setLayout(layout)
-        layout.setHorizontalGroup(layout.createParallelGroup(GroupLayout.f_Alignment.f_LEADING).addGroup(GroupLayout.f_Alignment.f_TRAILING, layout.createSequentialGroup().addContainerGap(231, JShort.f_MAX_VALUE).addComponent(Me.f_jLabel1).addGap(225, 225, 225)))
-        layout.setVerticalGroup(layout.createParallelGroup(GroupLayout.f_Alignment.f_LEADING).addGroup(layout.createSequentialGroup().addContainerGap().addComponent(Me.f_jLabel1).addContainerGap(362, JShort.f_MAX_VALUE)))
+        Dim layout_ As GroupLayout = New GroupLayout(Me)
+        Me.setLayout(layout_)
+        layout_.setHorizontalGroup(layout_.createParallelGroup(GroupLayout.f_Alignment.f_LEADING).addGroup(GroupLayout.f_Alignment.f_TRAILING, layout_.createSequentialGroup().addContainerGap(231, JShort.f_MAX_VALUE).addComponent(Me.f_jLabel1).addGap(225, 225, 225)))
+        layout_.setVerticalGroup(layout_.createParallelGroup(GroupLayout.f_Alignment.f_LEADING).addGroup(layout_.createSequentialGroup().addContainerGap().addComponent(Me.f_jLabel1).addContainerGap(362, JShort.f_MAX_VALUE)))
         End Sub
     End Class
 

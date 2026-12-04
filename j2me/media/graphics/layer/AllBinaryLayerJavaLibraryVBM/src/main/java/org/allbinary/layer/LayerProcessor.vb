@@ -30,18 +30,18 @@ Namespace AllBinary
         End Sub
     
 
-        Public Sub New(ByVal layerManager As LayerManager)
+        Public Sub New(ByVal layerManager_ As LayerManager)
             Me.jfields_LayerProcessor()
-        Me.f_layerManager = layerManager
+        Me.f_layerManager = layerManager_
         End Sub
     
 
-        Public Overridable Overloads Sub processAt(ByVal allBinaryLayerManager As AllBinaryLayerManager, ByVal layerInterface As AllBinaryLayer, ByVal index As Integer)
+        Public Overridable Overloads Sub processAt(ByVal allBinaryLayerManager_ As AllBinaryLayerManager, ByVal layerInterface_ As AllBinaryLayer, ByVal index As Integer)
         Throw JR.toThrow(New JException(Me.f_commonStrings.f_NOT_IMPLEMENTED))
         End Sub
     
 
-        Public Overridable Overloads Function isProcessorLayer(ByVal layerInterface As AllBinaryLayer) As Boolean
+        Public Overridable Overloads Function isProcessorLayer(ByVal layerInterface_ As AllBinaryLayer) As Boolean
         Throw JR.toThrow(New JException(Me.f_commonStrings.f_NOT_IMPLEMENTED))
         End Function
     
@@ -51,13 +51,13 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Sub process(ByVal allBinaryLayerManager As AllBinaryLayerManager)
-        Dim layerManager As LayerManager = Me.getLayerManager()
-        Dim size As Integer = layerManager.getSize()
+        Public Overridable Overloads Sub process(ByVal allBinaryLayerManager_ As AllBinaryLayerManager)
+        Dim layerManager_ As LayerManager = Me.getLayerManager()
+        Dim size As Integer = layerManager_.getSize()
         If True Then
         Dim index As Integer = 0
         Do While index < size
-            Me.processAt(allBinaryLayerManager, CType(layerManager.getLayerAt(index), AllBinaryLayer), index)
+            Me.processAt(allBinaryLayerManager_, CType(layerManager_.getLayerAt(index), AllBinaryLayer), index)
         jcontinue1:
             index += 1
         Loop

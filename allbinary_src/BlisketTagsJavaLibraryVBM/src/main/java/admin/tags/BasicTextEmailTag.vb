@@ -52,8 +52,8 @@ Namespace AllBinary
             propertiesHashMap.put("Subject", Me.f_subject)
             propertiesHashMap.put("Body", Me.f_body)
             Dim anyType As Object = New BasicTextEmailHelperFactory().getInstance(propertiesHashMap, Me.f_pageContext)
-            Dim method As Method = JR.getClass(anyType).getMethod("send", Nothing)
-            method.invoke(anyType, Nothing)
+            Dim method_ As Method = JR.getClass(anyType).getMethod("send", Nothing)
+            method_.invoke(anyType, Nothing)
             Return "Email Sent"
         Catch jex1 As System.Exception
             Dim jt1 As Object = JR.throwable(jex1)

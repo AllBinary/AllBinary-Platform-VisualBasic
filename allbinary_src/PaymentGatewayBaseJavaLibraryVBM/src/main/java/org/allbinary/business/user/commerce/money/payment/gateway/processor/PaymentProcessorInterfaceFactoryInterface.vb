@@ -21,7 +21,7 @@ Imports Microsoft.VisualBasic
 Namespace AllBinary
 
     Public Interface PaymentProcessorInterfaceFactoryInterface
-        Overloads Function getInstance(ByVal transformInfoInterface As TransformInfoInterface, ByVal paymentTransactionInterface As PaymentTransactionInterface) As PaymentProcessorInterface
+        Overloads Function getInstance(ByVal transformInfoInterface_ As TransformInfoInterface, ByVal paymentTransactionInterface_ As PaymentTransactionInterface) As PaymentProcessorInterface
     End Interface
 
 End Namespace

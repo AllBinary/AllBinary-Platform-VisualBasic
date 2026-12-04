@@ -25,8 +25,8 @@ Namespace AllBinary
         Implements ValidationInterface
     
 
-        Public Sub New(ByVal categoryInterface As StoreThemeCategoryInterface)
-            MyBase.New(CType(categoryInterface, StoreThemeCategoryInterface))
+        Public Sub New(ByVal categoryInterface_ As StoreThemeCategoryInterface)
+            MyBase.New(CType(categoryInterface_, StoreThemeCategoryInterface))
         
         End Sub
     
@@ -41,7 +41,7 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Function toValidationInfoNode(ByVal document As Document) As Node
+        Public Overridable Overloads Function toValidationInfoNode(ByVal document_ As Document) As Node
         Return Nothing
         End Function
     

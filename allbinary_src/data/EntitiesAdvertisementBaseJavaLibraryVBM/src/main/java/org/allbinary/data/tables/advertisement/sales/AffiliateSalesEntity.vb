@@ -61,12 +61,12 @@ Namespace AllBinary
     
 
         Public Overloads Function createTableStatement() As String
-        Dim entryData As EntryData = EntryData.getInstance()
+        Dim entryData_ As EntryData = EntryData.getInstance()
         Dim stringBuffer As StringMaker = New StringMaker()
         stringBuffer.append(Me.f_sqlStrings.f_CREATE_TABLE)
         stringBuffer.append(Me.getTableName())
         stringBuffer.append(Me.f_sqlStrings.f_START)
-        stringBuffer.append(entryData.f_ID).append(Me.f_sqlTypeStrings.f_MAX_BIG_INT_UNSIGNED_NOT_NULL).append(StoreFrontData.getInstance().f_NAME).append(Me.f_sqlTypeStrings.f_MAX_CHAR_COLUMN_NOT_NULL).append(GroupData.f_NAME).append(Me.f_sqlTypeStrings.f_MAX_CHAR_COLUMN_NOT_NULL).append(DynamicObjectData.f_NAME).append(Me.f_sqlTypeStrings.f_MAX_CHAR_COLUMN_NOT_NULL).append(entryData.f_TIMECREATED).append(Me.f_sqlTypeStrings.f_MAX_BIG_INT_UNSIGNED_NOT_NULL).append(entryData.f_LASTMODIFIED).append(Me.f_sqlTypeStrings.f_MAX_BIG_INT_UNSIGNED_NOT_NULL).append(Me.f_sqlStrings.f_PRIMARY_KEY).append(entryData.f_ID).append(Me.f_sqlStrings.f_END)
+        stringBuffer.append(entryData_.f_ID).append(Me.f_sqlTypeStrings.f_MAX_BIG_INT_UNSIGNED_NOT_NULL).append(StoreFrontData.getInstance().f_NAME).append(Me.f_sqlTypeStrings.f_MAX_CHAR_COLUMN_NOT_NULL).append(GroupData.f_NAME).append(Me.f_sqlTypeStrings.f_MAX_CHAR_COLUMN_NOT_NULL).append(DynamicObjectData.f_NAME).append(Me.f_sqlTypeStrings.f_MAX_CHAR_COLUMN_NOT_NULL).append(entryData_.f_TIMECREATED).append(Me.f_sqlTypeStrings.f_MAX_BIG_INT_UNSIGNED_NOT_NULL).append(entryData_.f_LASTMODIFIED).append(Me.f_sqlTypeStrings.f_MAX_BIG_INT_UNSIGNED_NOT_NULL).append(Me.f_sqlStrings.f_PRIMARY_KEY).append(entryData_.f_ID).append(Me.f_sqlStrings.f_END)
         Return JR.toString(stringBuffer)
         End Function
     

@@ -23,14 +23,14 @@ Namespace AllBinary
     Public Interface CategoryInterface
         Inherits TableMappingInterface, ValidationInterface
         Overloads Function getChildNodes() As BasicArrayList
-        Overloads Function addChildProperty(ByVal categoryPropertiesInterface As CategoryPropertiesInterface) As Boolean
-        Overloads Function addChild(ByVal categoryInterface As CategoryInterface) As Boolean
-        Overloads Function removeChild(ByVal categoryInterface As CategoryInterface) As Boolean
+        Overloads Function addChildProperty(ByVal categoryPropertiesInterface_ As CategoryPropertiesInterface) As Boolean
+        Overloads Function addChild(ByVal categoryInterface_ As CategoryInterface) As Boolean
+        Overloads Function removeChild(ByVal categoryInterface_ As CategoryInterface) As Boolean
         Overloads Function isLeaf() As Boolean
         Overloads Function getProperties() As CategoryPropertiesInterface
-        Overloads Sub setProperties(ByVal categoryPropertiesInterface As CategoryPropertiesInterface)
+        Overloads Sub setProperties(ByVal categoryPropertiesInterface_ As CategoryPropertiesInterface)
         Overloads Function getHierarchy() As CategoryHierarchyInterface
-        Overloads Sub setHierarchy(ByVal categoryHierarchyInterface As CategoryHierarchyInterface)
+        Overloads Sub setHierarchy(ByVal categoryHierarchyInterface_ As CategoryHierarchyInterface)
         Overloads Function getPath() As AbPath
         Overloads Function getFilePath() As AbPath
         Overloads Function getWebAppPath() As AbPath

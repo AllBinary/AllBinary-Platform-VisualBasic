@@ -27,13 +27,13 @@ Namespace AllBinary
         End Sub
     
 
-        Public Shared Overloads Function getInstance(ByVal pageContext As PageContext, ByVal weblisketSession As WeblisketSession) As TransformDocumentInterface
-        Return CType(New TransformStoreDocument(pageContext, weblisketSession), TransformDocumentInterface)
+        Public Shared Overloads Function getInstance(ByVal pageContext As PageContext, ByVal weblisketSession_ As WeblisketSession) As TransformDocumentInterface
+        Return CType(New TransformStoreDocument(pageContext, weblisketSession_), TransformDocumentInterface)
         End Function
     
 
-        Public Shared Overloads Function getInstance(ByVal searchRequest As SearchRequest) As TransformDocumentInterface
-        Return CType(New TransformStoreDocument(searchRequest), TransformDocumentInterface)
+        Public Shared Overloads Function getInstance(ByVal searchRequest_ As SearchRequest) As TransformDocumentInterface
+        Return CType(New TransformStoreDocument(searchRequest_), TransformDocumentInterface)
         End Function
     End Class
 

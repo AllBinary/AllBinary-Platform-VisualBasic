@@ -26,15 +26,15 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Function getInstance(ByVal raceTrackData As RaceTrackData) As TiledLayer
-        Dim mapArray As Integer()() = raceTrackData.getMapArray()
-        Return New TiledLayer(mapArray(0).Length, mapArray.Length, raceTrackData.getTileSetImage(), raceTrackData.getCellWidth(), raceTrackData.getCellHeight())
+        Public Overridable Overloads Function getInstance(ByVal raceTrackData_ As RaceTrackData) As TiledLayer
+        Dim mapArray As Integer()() = raceTrackData_.getMapArray()
+        Return New TiledLayer(mapArray(0).Length, mapArray.Length, raceTrackData_.getTileSetImage(), raceTrackData_.getCellWidth(), raceTrackData_.getCellHeight())
         End Function
     
 
-        Public Overridable Overloads Function getMiniInstance(ByVal raceTrackData As RaceTrackData) As TiledLayer
-        Dim mapArray As Integer()() = raceTrackData.getMapArray()
-        Return New TiledLayer(mapArray(0).Length, mapArray.Length, raceTrackData.getMiniTileSetImage(), raceTrackData.getMiniCellWidth(), raceTrackData.getMiniCellHeight())
+        Public Overridable Overloads Function getMiniInstance(ByVal raceTrackData_ As RaceTrackData) As TiledLayer
+        Dim mapArray As Integer()() = raceTrackData_.getMapArray()
+        Return New TiledLayer(mapArray(0).Length, mapArray.Length, raceTrackData_.getMiniTileSetImage(), raceTrackData_.getMiniCellWidth(), raceTrackData_.getMiniCellHeight())
         End Function
     End Class
 

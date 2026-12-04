@@ -54,18 +54,18 @@ Namespace AllBinary
             If JR.same(formPaintableFactory, ItemPaintableFactory.getInstance()) Then
                 Return New ScrollSelectionForm(title, items, formPaintableFactory, border, -3, backgroundBasicColor, foregroundBasicColor)
             Else
-                Dim commonStrings As CommonStrings = CommonStrings.getInstance()
-                Dim logUtil As LogUtil = LogUtil.getInstance()
-                logUtil.putF(commonStrings.f_EXCEPTION, logUtil, commonStrings.f_EXCEPTION)
+                Dim commonStrings_ As CommonStrings = CommonStrings.getInstance()
+                Dim logUtil_ As LogUtil = LogUtil.getInstance()
+                logUtil_.putF(commonStrings_.f_EXCEPTION, logUtil_, commonStrings_.f_EXCEPTION)
                 Return PaintableForm.getNullPaintableForm()
             End If
         Catch jex1 As System.Exception
             Dim jt1 As Object = JR.throwable(jex1)
             If TypeOf jt1 Is JException Then
                 Dim e As JException = jt1
-            Dim commonStrings As CommonStrings = CommonStrings.getInstance()
-            Dim logUtil As LogUtil = LogUtil.getInstance()
-            logUtil.put(commonStrings.f_EXCEPTION, logUtil, commonStrings.f_EXCEPTION, e)
+            Dim commonStrings_ As CommonStrings = CommonStrings.getInstance()
+            Dim logUtil_ As LogUtil = LogUtil.getInstance()
+            logUtil_.put(commonStrings_.f_EXCEPTION, logUtil_, commonStrings_.f_EXCEPTION, e)
             Return PaintableForm.getNullPaintableForm()
             Else
                 Throw
@@ -102,38 +102,38 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overloads Overrides Sub init(ByVal rectangle As Rectangle, ByVal formType As FormType)
-        MyBase.init(rectangle, formType)
-        Dim formTypeFactory As FormTypeFactory = FormTypeFactory.getInstance()
-        If JR.same(formType, formTypeFactory.f_HORIZONTAL_FORM) Then
+        Public Overloads Overrides Sub init(ByVal rectangle_ As Rectangle, ByVal formType_ As FormType)
+        MyBase.init(rectangle_, formType_)
+        Dim formTypeFactory_ As FormTypeFactory = FormTypeFactory.getInstance()
+        If JR.same(formType_, formTypeFactory_.f_HORIZONTAL_FORM) Then
             Me.f_scrollSelectionFormFormTypeItemIndexPaintable = New ScrollSelectionFormHorizontalPaintable(Me)
             Me.f_formTypeItemIndexDx = New ScrollSelectionFormHorizontalDx(Me)
-        ElseIf JR.same(formType, formTypeFactory.f_VERTICAL_CENTER_FORM) Then
+        ElseIf JR.same(formType_, formTypeFactory_.f_VERTICAL_CENTER_FORM) Then
             Me.f_scrollSelectionFormFormTypeItemIndexPaintable = New ScrollSelectionFormVerticalPaintable(Me)
             Me.f_formTypeItemIndexDx = New ScrollSelectionFormVericalDx(Me)
-        ElseIf JR.same(formType, formTypeFactory.f_TEMP_HORIZONTAL_FORM) Then
+        ElseIf JR.same(formType_, formTypeFactory_.f_TEMP_HORIZONTAL_FORM) Then
             Me.f_scrollSelectionFormFormTypeItemIndexPaintable = New ScrollSelectionFormTempHorizontalPaintable(Me)
             Me.f_formTypeItemIndexDx = New ScrollSelectionFormTempHorizontalDx(Me)
-        ElseIf JR.same(formType, formTypeFactory.f_NULL_FORM_TYPE) Then
+        ElseIf JR.same(formType_, formTypeFactory_.f_NULL_FORM_TYPE) Then
         Else
-            Throw JR.toThrow(New JException(formTypeFactory.f_UNK))
+            Throw JR.toThrow(New JException(formTypeFactory_.f_UNK))
         End If
         End Sub
     
 
-        Public Overridable Overloads Function paintItemHorizontal(ByVal graphics As Graphics, ByVal index As Integer, ByVal item As ABCustomItem, ByVal x As Integer, ByVal y As Integer) As Integer
+        Public Overridable Overloads Function paintItemHorizontal(ByVal graphics_ As Graphics, ByVal index As Integer, ByVal item As ABCustomItem, ByVal x As Integer, ByVal y As Integer) As Integer
         Dim width As Integer = item.getMinimumWidth()
         Return (x + width) + Me.f_border
         End Function
     
 
-        Public Overridable Overloads Function paintItemVertical(ByVal graphics As Graphics, ByVal index As Integer, ByVal item As ABCustomItem, ByVal x As Integer, ByVal y As Integer) As Integer
+        Public Overridable Overloads Function paintItemVertical(ByVal graphics_ As Graphics, ByVal index As Integer, ByVal item As ABCustomItem, ByVal x As Integer, ByVal y As Integer) As Integer
         Dim height As Integer = item.getMinimumHeight()
         Return (y + height) + Me.f_border
         End Function
     
 
-        Public Overridable Overloads Function paintItemTempHorizontal(ByVal graphics As Graphics, ByVal index As Integer, ByVal item As ABCustomItem, ByVal x As Integer, ByVal y As Integer) As Integer
+        Public Overridable Overloads Function paintItemTempHorizontal(ByVal graphics_ As Graphics, ByVal index As Integer, ByVal item As ABCustomItem, ByVal x As Integer, ByVal y As Integer) As Integer
         Return 0
         End Function
     
@@ -197,13 +197,13 @@ Namespace AllBinary
         Dim size As Integer = Me.size()
         Dim dx As Integer = Me.getDx()
         Dim dy As Integer = Me.getDy()
-        Dim formTypeFactory As FormTypeFactory = FormTypeFactory.getInstance()
-        Dim commonLabels As CommonLabels = CommonLabels.getInstance()
+        Dim formTypeFactory_ As FormTypeFactory = FormTypeFactory.getInstance()
+        Dim commonLabels_ As CommonLabels = CommonLabels.getInstance()
         Dim stringBuffer As StringMaker = New StringMaker()
-        stringBuffer.append(commonLabels.f_START_LABEL)
+        stringBuffer.append(commonLabels_.f_START_LABEL)
         stringBuffer.appendint(start)
         stringBuffer.append(CommonSeps.getInstance().f_SPACE)
-        stringBuffer.append(commonLabels.f_TOTAL_LABEL)
+        stringBuffer.append(commonLabels_.f_TOTAL_LABEL)
         stringBuffer.appendint(size)
         Me.f_logUtil.putF(JR.toString(stringBuffer), Me, ScrollSelectionForm.f_GET_SELECTED_INDEX)
         Dim item As ABCustomItem = Nothing
@@ -219,27 +219,27 @@ Namespace AllBinary
             diffX = Me.f_formTypeItemIndexDx.getDx(index, item, dx, dy)
             If Me.f_rectangleCollisionUtil.isInside(diffX, dy - Me.f_halfBorder, (diffX + width) + Me.f_border, ((dy + height) + Me.f_halfBorder) + 1, point.getX(), point.getY()) Then
                 stringBuffer.delete(0, stringBuffer.length())
-                stringBuffer.append(commonLabels.f_ITEM_LABEL)
+                stringBuffer.append(commonLabels_.f_ITEM_LABEL)
                 stringBuffer.append(item.getLabel())
                 stringBuffer.append(CommonSeps.getInstance().f_SPACE)
-                stringBuffer.append(commonLabels.f_INDEX_LABEL)
+                stringBuffer.append(commonLabels_.f_INDEX_LABEL)
                 stringBuffer.appendint(index)
                 Me.f_logUtil.putF(JR.toString(stringBuffer), Me, ScrollSelectionForm.f_GET_SELECTED_INDEX)
                 Return index
             End If
-            If JR.same(Me.f_formType, formTypeFactory.f_HORIZONTAL_FORM) Then
+            If JR.same(Me.f_formType, formTypeFactory_.f_HORIZONTAL_FORM) Then
                 dx = (dx + width) + Me.f_border
                 If dx > Me.f_rectangle.getMaxX() Then
                     GoTo jbreak2
                 End If
-            ElseIf JR.same(Me.f_formType, formTypeFactory.f_VERTICAL_CENTER_FORM) Then
+            ElseIf JR.same(Me.f_formType, formTypeFactory_.f_VERTICAL_CENTER_FORM) Then
                 dy = (dy + height) + Me.f_border
                 If dy > Me.f_rectangle.getMaxY() Then
                     GoTo jbreak2
                 End If
-            ElseIf JR.same(Me.f_formType, formTypeFactory.f_NULL_FORM_TYPE) Then
+            ElseIf JR.same(Me.f_formType, formTypeFactory_.f_NULL_FORM_TYPE) Then
             Else
-                Throw JR.toThrow(New JException(formTypeFactory.f_UNK))
+                Throw JR.toThrow(New JException(formTypeFactory_.f_UNK))
             End If
         jcontinue2:
             index += 1
@@ -251,26 +251,26 @@ Namespace AllBinary
     
 
         Public Overridable Overloads Function processInputKey(ByVal gameKeyCode As Integer) As Integer
-        Dim formTypeFactory As FormTypeFactory = FormTypeFactory.getInstance()
+        Dim formTypeFactory_ As FormTypeFactory = FormTypeFactory.getInstance()
         If Me.size() = 0 Then
             Return -1
         End If
         Dim index As Integer = Me.getSelectedIndex()
-        If (JR.same(Me.f_formType, formTypeFactory.f_HORIZONTAL_FORM)) OrElse (JR.same(Me.f_formType, formTypeFactory.f_TEMP_HORIZONTAL_FORM)) Then
+        If (JR.same(Me.f_formType, formTypeFactory_.f_HORIZONTAL_FORM)) OrElse (JR.same(Me.f_formType, formTypeFactory_.f_TEMP_HORIZONTAL_FORM)) Then
             If gameKeyCode = Canvas.f_RIGHT Then
                 index += 1
             ElseIf gameKeyCode = Canvas.f_LEFT Then
                 index -= 1
             End If
-        ElseIf JR.same(Me.f_formType, formTypeFactory.f_VERTICAL_CENTER_FORM) Then
+        ElseIf JR.same(Me.f_formType, formTypeFactory_.f_VERTICAL_CENTER_FORM) Then
             If gameKeyCode = Canvas.f_DOWN Then
                 index += 1
             ElseIf gameKeyCode = Canvas.f_UP Then
                 index -= 1
             End If
-        ElseIf JR.same(Me.f_formType, formTypeFactory.f_NULL_FORM_TYPE) Then
+        ElseIf JR.same(Me.f_formType, formTypeFactory_.f_NULL_FORM_TYPE) Then
         Else
-            Throw JR.toThrow(New JException(formTypeFactory.f_UNK))
+            Throw JR.toThrow(New JException(formTypeFactory_.f_UNK))
         End If
         Dim max As Integer = Me.size() - 1
         If index < 0 Then
@@ -293,21 +293,21 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Function paintItem(ByVal graphics As Graphics, ByVal index As Integer, ByVal item As ABCustomItem, ByVal x As Integer, ByVal y As Integer) As Integer
-        item.paintXY(graphics, x, y)
+        Public Overridable Overloads Function paintItem(ByVal graphics_ As Graphics, ByVal index As Integer, ByVal item As ABCustomItem, ByVal x As Integer, ByVal y As Integer) As Integer
+        item.paintXY(graphics_, x, y)
         Dim width As Integer = item.getMinimumWidth()
         Dim height As Integer = item.getMinimumHeight()
-        graphics.setColor(Me.getButtonBasicColor().intValue())
+        graphics_.setColor(Me.getButtonBasicColor().intValue())
         Dim adjustedBorder As Integer = 3
-        graphics.drawRect((x - Me.f_halfBorder) - adjustedBorder, (y - Me.f_halfBorder) - adjustedBorder, (width + Me.f_border) + Me.f_adjustedExtraBorder, (height + Me.f_border) + Me.f_adjustedExtraBorder)
-        Return Me.f_scrollSelectionFormFormTypeItemIndexPaintable.paint(graphics, index, item, x, y)
+        graphics_.drawRect((x - Me.f_halfBorder) - adjustedBorder, (y - Me.f_halfBorder) - adjustedBorder, (width + Me.f_border) + Me.f_adjustedExtraBorder, (height + Me.f_border) + Me.f_adjustedExtraBorder)
+        Return Me.f_scrollSelectionFormFormTypeItemIndexPaintable.paint(graphics_, index, item, x, y)
         End Function
     
 
-        Public Overridable Overloads Function paintUnselectedItem(ByVal graphics As Graphics, ByVal index As Integer, ByVal item As ABCustomItem, ByVal x As Integer, ByVal y As Integer) As Integer
-        graphics.setColor(Me.getButtonBasicColor().intValue())
-        item.paintUnselected(graphics, x, y)
-        Return Me.f_scrollSelectionFormFormTypeItemIndexPaintable.paint(graphics, index, item, x, y)
+        Public Overridable Overloads Function paintUnselectedItem(ByVal graphics_ As Graphics, ByVal index As Integer, ByVal item As ABCustomItem, ByVal x As Integer, ByVal y As Integer) As Integer
+        graphics_.setColor(Me.getButtonBasicColor().intValue())
+        item.paintUnselected(graphics_, x, y)
+        Return Me.f_scrollSelectionFormFormTypeItemIndexPaintable.paint(graphics_, index, item, x, y)
         End Function
     
 

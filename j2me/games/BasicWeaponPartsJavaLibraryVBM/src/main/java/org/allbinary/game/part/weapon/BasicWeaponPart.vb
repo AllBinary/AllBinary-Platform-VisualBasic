@@ -42,32 +42,32 @@ Namespace AllBinary
         End Sub
     
 
-        Public Shared Overloads Function createBasicWeaponPart(ByVal animationInterface As Animation) As BasicWeaponPart
-        Return New BasicWeaponPart(animationInterface, AllBinaryLayer.f_NULL_ALLBINARY_LAYER, WeaponProperties.f_NULL_WEAPON_PROPERTIES, NoScoreable.getInstance(), RelativeRelationship.f_NULL_RELATIVE_RELATIONSHIP)
+        Public Shared Overloads Function createBasicWeaponPart(ByVal animationInterface_ As Animation) As BasicWeaponPart
+        Return New BasicWeaponPart(animationInterface_, AllBinaryLayer.f_NULL_ALLBINARY_LAYER, WeaponProperties.f_NULL_WEAPON_PROPERTIES, NoScoreable.getInstance(), RelativeRelationship.f_NULL_RELATIVE_RELATIONSHIP)
         End Function
     
 
-        Public Sub New(ByVal animationInterface As Animation, ByVal sourceLayerInterface As AllBinaryLayer, ByVal weaponProperties As WeaponProperties, ByVal scoreableInterface As ScoreableInterface, ByVal relativeRelationship As RelativeRelationship)
+        Public Sub New(ByVal animationInterface_ As Animation, ByVal sourceLayerInterface As AllBinaryLayer, ByVal weaponProperties_ As WeaponProperties, ByVal scoreableInterface_ As ScoreableInterface, ByVal relativeRelationship_ As RelativeRelationship)
             Me.jfields_BasicWeaponPart()
-        Me.init(sourceLayerInterface, weaponProperties, scoreableInterface, relativeRelationship)
-        Me.setAnimationInterface(animationInterface)
+        Me.init(sourceLayerInterface, weaponProperties_, scoreableInterface_, relativeRelationship_)
+        Me.setAnimationInterface(animationInterface_)
         End Sub
     
 
-        Public Overridable Overloads Sub init(ByVal sourceLayerInterface As AllBinaryLayer, ByVal weaponProperties As WeaponProperties, ByVal scoreableInterface As ScoreableInterface, ByVal relativeRelationship As RelativeRelationship)
+        Public Overridable Overloads Sub init(ByVal sourceLayerInterface As AllBinaryLayer, ByVal weaponProperties_ As WeaponProperties, ByVal scoreableInterface_ As ScoreableInterface, ByVal relativeRelationship_ As RelativeRelationship)
         Me.setOwnerLayerInterface(sourceLayerInterface)
-        Me.setWeaponProperties(weaponProperties)
-        Me.f_scoreableInterface = scoreableInterface
-        Me.f_relativeRelationship = relativeRelationship
+        Me.setWeaponProperties(weaponProperties_)
+        Me.f_scoreableInterface = scoreableInterface_
+        Me.f_relativeRelationship = relativeRelationship_
         End Sub
     
 
-        Public Overridable Overloads Sub process(ByVal allbinaryLayerManager As AllBinaryLayerManager, ByVal angle As Short, ByVal otherAngle As Short)
-        Me.processScore(allbinaryLayerManager, angle, otherAngle, Me.getWeaponProperties(), Me.f_scoreableInterface)
+        Public Overridable Overloads Sub process(ByVal allbinaryLayerManager_ As AllBinaryLayerManager, ByVal angle As Short, ByVal otherAngle As Short)
+        Me.processScore(allbinaryLayerManager_, angle, otherAngle, Me.getWeaponProperties(), Me.f_scoreableInterface)
         End Sub
     
 
-        Public Overridable Overloads Sub processScore(ByVal allbinaryLayerManager As AllBinaryLayerManager, ByVal angle As Short, ByVal otherAngle As Short, ByVal weaponProperties As WeaponProperties, ByVal scoreableInterface As ScoreableInterface)
+        Public Overridable Overloads Sub processScore(ByVal allbinaryLayerManager_ As AllBinaryLayerManager, ByVal angle As Short, ByVal otherAngle As Short, ByVal weaponProperties_ As WeaponProperties, ByVal scoreableInterface_ As ScoreableInterface)
         Throw JR.toThrow(New JException(CommonStrings.getInstance().f_NOT_IMPLEMENTED))
         End Sub
     
@@ -87,20 +87,20 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Sub setAnimationInterface(ByVal animationInterface As Animation)
-        Me.f_animationInterface = animationInterface
+        Public Overridable Overloads Sub setAnimationInterface(ByVal animationInterface_ As Animation)
+        Me.f_animationInterface = animationInterface_
         End Sub
     
 
-        Public Overridable Overloads Sub paint(ByVal graphics As Graphics)
+        Public Overridable Overloads Sub paint(ByVal graphics_ As Graphics)
         Dim viewPosition As ViewPositionBase = Me.getOwnerLayerInterface().getViewPosition()
         Dim viewX As Integer = viewPosition.getX()
         Dim viewY As Integer = viewPosition.getY()
-        Me.f_animationInterface.paintXY(graphics, viewX, viewY)
+        Me.f_animationInterface.paintXY(graphics_, viewX, viewY)
         End Sub
     
 
-        Public Overridable Overloads Sub paintThreed(ByVal graphics As Graphics)
+        Public Overridable Overloads Sub paintThreed(ByVal graphics_ As Graphics)
         End Sub
     
 
@@ -109,8 +109,8 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Sub setWeaponProperties(ByVal weaponProperties As WeaponProperties)
-        Me.f_weaponProperties = weaponProperties
+        Public Overridable Overloads Sub setWeaponProperties(ByVal weaponProperties_ As WeaponProperties)
+        Me.f_weaponProperties = weaponProperties_
         End Sub
 
         Private Sub jimpl_SalvoInterface_process_1(ByVal jp0 As AllBinaryLayerManager, ByVal jp1 As Short, ByVal jp2 As Short) Implements SalvoInterface.process

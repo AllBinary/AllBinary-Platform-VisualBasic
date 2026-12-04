@@ -65,8 +65,8 @@ Namespace AllBinary
     
 
         Public Overridable Overloads Sub fire(ByVal message As String)
-        Dim gameNotificationEvent As GameNotificationEvent = New GameNotificationEvent(Me, message, Me.f_TWO, BasicColorFactory.getInstance().f_RED, Me.f_FALSE)
-        Me.f_gameNotificationEventHandler.fireEvent(gameNotificationEvent)
+        Dim gameNotificationEvent_ As GameNotificationEvent = New GameNotificationEvent(Me, message, Me.f_TWO, BasicColorFactory.getInstance().f_RED, Me.f_FALSE)
+        Me.f_gameNotificationEventHandler.fireEvent(gameNotificationEvent_)
         End Sub
     End Class
 

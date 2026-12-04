@@ -87,56 +87,56 @@ Namespace AllBinary
         End Sub
     
 
-        Public Shared Overloads Function createSimulatedInstance(ByVal remoteInfo As RemoteInfo) As RTSLayer
+        Public Shared Overloads Function createSimulatedInstance(ByVal remoteInfo_ As RemoteInfo) As RTSLayer
         Dim nullAnimationInterfaceFactoryInterface As AnimationInterfaceFactoryInterface = NullAnimationFactory.getFactoryInstance()
         Dim nullIndexedAnimationInterfaceFactoryInterface As AnimationInterfaceFactoryInterface = NullIndexedAnimationFactory.getFactoryInstance()
         Return New RTSLayer(RemoteInfo.f_REMOTE_INFO, GroupFactory.getInstance().f_NULL_GROUP_ARRAY, StringUtil.getInstance().f_EMPTY_STRING, StringUtil.getInstance().f_EMPTY_STRING, Health.f_NULL_HEALTH, NullRTSFormInputFactory.getInstance(), nullAnimationInterfaceFactoryInterface, nullIndexedAnimationInterfaceFactoryInterface, nullAnimationInterfaceFactoryInterface, nullAnimationInterfaceFactoryInterface, nullIndexedAnimationInterfaceFactoryInterface, NullIndexedAnimationFactory.getFactoryInstance(), RectangleFactory.f_SINGLETON, 0, 0, New TileLayerPositionIntoViewPosition())
         End Function
     
 
-        Public Sub New(ByVal remoteInfo As RemoteInfo, ByVal groupInterface As Group(), ByVal rootName As String, ByVal name As String, ByVal healthInterface As Health, ByVal rtsFormInput As RTSFormInput, ByVal animationInterfaceFactoryInterface As AnimationInterfaceFactoryInterface, ByVal emptyAnimationInterfaceFactoryInterface As AnimationInterfaceFactoryInterface, ByVal baseAnimationInterfaceFactoryInterface As AnimationInterfaceFactoryInterface, ByVal buildAnimationInterfaceFactoryInterface As AnimationInterfaceFactoryInterface, ByVal verticleBuildAnimationInterfaceFactoryInterface As AnimationInterfaceFactoryInterface, ByVal proceduralAnimationInterfaceFactoryInterface As ProceduralAnimationInterfaceFactoryInterface, ByVal rectangle As Rectangle, ByVal x As Integer, ByVal y As Integer, ByVal viewPosition As ViewPositionBase)
-            MyBase.New(remoteInfo, groupInterface, name, rectangle, viewPosition)
+        Public Sub New(ByVal remoteInfo_ As RemoteInfo, ByVal groupInterface_ As Group(), ByVal rootName As String, ByVal name As String, ByVal healthInterface_ As Health, ByVal rtsFormInput_ As RTSFormInput, ByVal animationInterfaceFactoryInterface_ As AnimationInterfaceFactoryInterface, ByVal emptyAnimationInterfaceFactoryInterface As AnimationInterfaceFactoryInterface, ByVal baseAnimationInterfaceFactoryInterface As AnimationInterfaceFactoryInterface, ByVal buildAnimationInterfaceFactoryInterface As AnimationInterfaceFactoryInterface, ByVal verticleBuildAnimationInterfaceFactoryInterface As AnimationInterfaceFactoryInterface, ByVal proceduralAnimationInterfaceFactoryInterface_ As ProceduralAnimationInterfaceFactoryInterface, ByVal rectangle_ As Rectangle, ByVal x As Integer, ByVal y As Integer, ByVal viewPosition_ As ViewPositionBase)
+            MyBase.New(remoteInfo_, groupInterface_, name, rectangle_, viewPosition_)
             Me.jfields_RTSLayer()
         
         Me.initInputProcessors()
         Me.f_rootName = rootName
-        Me.f_healthInterface = healthInterface
-        Me.f_rtsFormInput = rtsFormInput
+        Me.f_healthInterface = healthInterface_
+        Me.f_rtsFormInput = rtsFormInput_
         Me.setPosition(x, y, Me.f_z)
         Me.f_verticleBuildAnimationInterface = CType(verticleBuildAnimationInterfaceFactoryInterface.getInstance(0), IndexedAnimation)
         Me.f_buildAnimationInterface = buildAnimationInterfaceFactoryInterface.getInstance(0)
         Me.f_baseAnimationInterface = baseAnimationInterfaceFactoryInterface.getInstance(0)
         Me.f_emptyAnimationInterface = CType(emptyAnimationInterfaceFactoryInterface.getInstance(0), IndexedAnimation)
-        Me.f_indexedButShouldBeRotationAnimationInterface = CType(animationInterfaceFactoryInterface.getInstance(0), IndexedAnimation)
+        Me.f_indexedButShouldBeRotationAnimationInterface = CType(animationInterfaceFactoryInterface_.getInstance(0), IndexedAnimation)
         Me.f_initAnimationInterface = Me.f_indexedButShouldBeRotationAnimationInterface
-        Me.f_destroyAnimationInterface = CType(proceduralAnimationInterfaceFactoryInterface.getInstanceAnimation(Me.f_indexedButShouldBeRotationAnimationInterface), IndexedAnimation)
-        Dim animation As Animation = NullAnimationFactory.getFactoryInstance().getInstance(0)
-        Me.f_rangeAnimation = animation
-        Me.f_initRangeAnimation = animation
-        Me.f_sensorRangeAnimation = animation
-        Me.f_initSensorRangeAnimation = animation
+        Me.f_destroyAnimationInterface = CType(proceduralAnimationInterfaceFactoryInterface_.getInstanceAnimation(Me.f_indexedButShouldBeRotationAnimationInterface), IndexedAnimation)
+        Dim animation_ As Animation = NullAnimationFactory.getFactoryInstance().getInstance(0)
+        Me.f_rangeAnimation = animation_
+        Me.f_initRangeAnimation = animation_
+        Me.f_sensorRangeAnimation = animation_
+        Me.f_initSensorRangeAnimation = animation_
         Me.f_animationInterface = Me.f_initAnimationInterface
         Me.f_geographicMapCellPositionAreaBase = New GeographicMapCellPositionArea(Me)
         End Sub
     
 
-        Public Overloads Overrides Sub setAllBinaryGameLayerManager(ByVal allBinaryGameLayerManager As AllBinaryGameLayerManager)
-        MyBase.setAllBinaryGameLayerManager(allBinaryGameLayerManager)
-        Dim geographicMapCompositeInterface As GeographicMapCompositeInterface = CType(Me.f_allBinaryGameLayerManagerP, GeographicMapCompositeInterface)
-        Dim geographicMapInterface As BasicGeographicMap = geographicMapCompositeInterface.getGeographicMapInterface()(0)
-        Dim tiledLayer As AllBinaryTiledLayer = geographicMapInterface.getAllBinaryTiledLayer()
+        Public Overloads Overrides Sub setAllBinaryGameLayerManager(ByVal allBinaryGameLayerManager_ As AllBinaryGameLayerManager)
+        MyBase.setAllBinaryGameLayerManager(allBinaryGameLayerManager_)
+        Dim geographicMapCompositeInterface_ As GeographicMapCompositeInterface = CType(Me.f_allBinaryGameLayerManagerP, GeographicMapCompositeInterface)
+        Dim geographicMapInterface_ As BasicGeographicMap = geographicMapCompositeInterface_.getGeographicMapInterface()(0)
+        Dim tiledLayer As AllBinaryTiledLayer = geographicMapInterface_.getAllBinaryTiledLayer()
         Dim viewPosition2 As TileLayerPositionIntoViewPosition = CType(Me.getViewPosition(), TileLayerPositionIntoViewPosition)
         viewPosition2.setTiledLayer(tiledLayer)
-        Me.updateWaypointBehavior(geographicMapInterface)
+        Me.updateWaypointBehavior(geographicMapInterface_)
         End Sub
     
 
-        Public Overridable Overloads Sub updateWaypointBehavior(ByVal geographicMapInterface As BasicGeographicMap)
-        Me.f_geographicMapCellPositionAreaBase.update(geographicMapInterface)
+        Public Overridable Overloads Sub updateWaypointBehavior(ByVal geographicMapInterface_ As BasicGeographicMap)
+        Me.f_geographicMapCellPositionAreaBase.update(geographicMapInterface_)
         End Sub
     
 
-        Public Overridable Overloads Sub construct(ByVal rtsPlayerLayerInterface As RTSPlayerLayerInterface)
+        Public Overridable Overloads Sub construct(ByVal rtsPlayerLayerInterface_ As RTSPlayerLayerInterface)
         ViewPositionEventHandler.getInstance().addListener(CType(Me, AllBinaryLayer))
         Me.f_animationInterface = Me.f_buildAnimationInterface
         Me.f_hackVerticleBuild = 0
@@ -151,9 +151,9 @@ Namespace AllBinary
     
 
         Public Overridable Overloads Sub deselect()
-        Dim animation As Animation = NullAnimationFactory.getFactoryInstance().getInstance(0)
-        Me.f_rangeAnimation = animation
-        Me.f_sensorRangeAnimation = animation
+        Dim animation_ As Animation = NullAnimationFactory.getFactoryInstance().getInstance(0)
+        Me.f_rangeAnimation = animation_
+        Me.f_sensorRangeAnimation = animation_
         Me.setSelected(False)
         End Sub
     
@@ -183,15 +183,15 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Sub processBuiltTick(ByVal allBinaryLayerManager As AllBinaryLayerManager)
+        Public Overridable Overloads Sub processBuiltTick(ByVal allBinaryLayerManager_ As AllBinaryLayerManager)
         Me.f_animationInterface = Me.f_indexedButShouldBeRotationAnimationInterface
         End Sub
     
 
-        Public Overloads Overrides Sub processTick(ByVal allBinaryLayerManager As AllBinaryLayerManager)
+        Public Overloads Overrides Sub processTick(ByVal allBinaryLayerManager_ As AllBinaryLayerManager)
         Try
             If Me.isCompleted() Then
-                Me.processBuiltTick(allBinaryLayerManager)
+                Me.processBuiltTick(allBinaryLayerManager_)
             Else
                 Me.build()
             End If
@@ -207,7 +207,7 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overloads Overrides Sub processInput(ByVal layerManager As AllBinaryLayerManager)
+        Public Overloads Overrides Sub processInput(ByVal layerManager_ As AllBinaryLayerManager)
         End Sub
     
 
@@ -215,20 +215,20 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Sub onMovement(ByVal trackingEvent As TrackingEvent)
+        Public Overridable Overloads Sub onMovement(ByVal trackingEvent_ As TrackingEvent)
         End Sub
     
 
-        Public Overridable Overloads Sub onMovementFound(ByVal trackingEvent As TrackingEvent)
+        Public Overridable Overloads Sub onMovementFound(ByVal trackingEvent_ As TrackingEvent)
         End Sub
     
 
-        Public Overloads Overrides Sub paint(ByVal graphics As Graphics)
-        MyBase.paintFirst(graphics)
-        Dim viewPosition As ViewPositionBase = Me.getViewPosition()
-        Dim viewX As Integer = viewPosition.getX()
-        Dim viewY As Integer = viewPosition.getY()
-        Me.getAnimationInterface().paintXY(graphics, viewX, viewY)
+        Public Overloads Overrides Sub paint(ByVal graphics_ As Graphics)
+        MyBase.paintFirst(graphics_)
+        Dim viewPosition_ As ViewPositionBase = Me.getViewPosition()
+        Dim viewX As Integer = viewPosition_.getX()
+        Dim viewY As Integer = viewPosition_.getY()
+        Me.getAnimationInterface().paintXY(graphics_, viewX, viewY)
         End Sub
     
 
@@ -329,15 +329,15 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Sub setAnimationInterface(ByVal animationInterface As Animation)
-        Me.f_animationInterface = animationInterface
+        Public Overridable Overloads Sub setAnimationInterface(ByVal animationInterface_ As Animation)
+        Me.f_animationInterface = animationInterface_
         End Sub
     
 
         Public Overridable Overloads Sub setTarget(ByVal targetGameLayer As PathFindingLayerInterface)
         Dim anotherTargetDistance As Integer = Me.f_layerDistanceUtil.getDistance(CType(Me, AllBinaryLayer), CType(targetGameLayer, AllBinaryLayer))
-        Dim waypointBehaviorBase As WaypointBehaviorBase = Me.getWaypointBehavior()
-        waypointBehaviorBase.setTargetWithDistance(CType(targetGameLayer, PathFindingLayerInterface), anotherTargetDistance)
+        Dim waypointBehaviorBase_ As WaypointBehaviorBase = Me.getWaypointBehavior()
+        waypointBehaviorBase_.setTargetWithDistance(CType(targetGameLayer, PathFindingLayerInterface), anotherTargetDistance)
         End Sub
     
 
@@ -366,8 +366,8 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Sub setHealthInterface(ByVal healthInterface As Health)
-        Me.f_healthInterface = healthInterface
+        Public Overridable Overloads Sub setHealthInterface(ByVal healthInterface_ As Health)
+        Me.f_healthInterface = healthInterface_
         End Sub
     
 
@@ -454,7 +454,7 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Sub init(ByVal geographicMapCellHistory As GeographicMapCellHistory, ByVal geographicMapCellPositionBasicArrayList As BasicArrayList)
+        Public Overridable Overloads Sub init(ByVal geographicMapCellHistory_ As GeographicMapCellHistory, ByVal geographicMapCellPositionBasicArrayList As BasicArrayList)
         End Sub
     
 
@@ -468,7 +468,7 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Function getMoveOutOfBuildAreaPath(ByVal geographicMapCellPosition As GeographicMapCellPosition) As BasicArrayList
+        Public Overridable Overloads Function getMoveOutOfBuildAreaPath(ByVal geographicMapCellPosition_ As GeographicMapCellPosition) As BasicArrayList
         Throw JR.toThrow(New JRuntimeException())
         End Function
     
@@ -477,7 +477,7 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Sub teleportTo(ByVal geographicMapCellPosition As GeographicMapCellPosition)
+        Public Overridable Overloads Sub teleportTo(ByVal geographicMapCellPosition_ As GeographicMapCellPosition)
         End Sub
     
 
@@ -508,7 +508,7 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Function buildingChase(ByVal allbinaryLayer As AllBinaryLayer, ByVal cellPosition As GeographicMapCellPosition) As Boolean
+        Public Overridable Overloads Function buildingChase(ByVal allbinaryLayer_ As AllBinaryLayer, ByVal cellPosition_ As GeographicMapCellPosition) As Boolean
         Return False
         End Function
     
@@ -527,8 +527,8 @@ Namespace AllBinary
         End Function
     
 
-        Public Shared Overloads Function isRTSLayer(ByVal layerInterface As AllBinaryLayer) As Boolean
-        If (layerInterface.[getType]() >= RTSLayer.getMinStaticType()) AndAlso (layerInterface.[getType]() <= RTSLayer.getMaxStaticType()) Then
+        Public Shared Overloads Function isRTSLayer(ByVal layerInterface_ As AllBinaryLayer) As Boolean
+        If (layerInterface_.[getType]() >= RTSLayer.getMinStaticType()) AndAlso (layerInterface_.[getType]() <= RTSLayer.getMaxStaticType()) Then
             Return True
         End If
         Return False
@@ -560,8 +560,8 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Sub setRotationAnimationInterface(ByVal rotationAnimationInterface As RotationAnimation)
-        Me.f_indexedButShouldBeRotationAnimationInterface = rotationAnimationInterface
+        Public Overridable Overloads Sub setRotationAnimationInterface(ByVal rotationAnimationInterface_ As RotationAnimation)
+        Me.f_indexedButShouldBeRotationAnimationInterface = rotationAnimationInterface_
         End Sub
 
         Private Sub jimpl_TickableInterface_processTick_1(ByVal jp0 As AllBinaryLayerManager) Implements TickableInterface.processTick

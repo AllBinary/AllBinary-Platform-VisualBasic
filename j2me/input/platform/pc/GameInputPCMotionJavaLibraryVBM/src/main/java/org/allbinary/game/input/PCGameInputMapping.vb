@@ -44,8 +44,8 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overloads Overrides Function isDelete(ByVal input As Input) As Boolean
-        If JR.same(input, PCKeyFactory.getInstance().f_DEL) Then
+        Public Overloads Overrides Function isDelete(ByVal input_ As Input) As Boolean
+        If JR.same(input_, PCKeyFactory.getInstance().f_DEL) Then
             Return True
         Else
             Return False
@@ -53,7 +53,7 @@ Namespace AllBinary
         End Function
     
 
-        Public Overloads Overrides Function isSystemInput(ByVal input As Input) As Boolean
+        Public Overloads Overrides Function isSystemInput(ByVal input_ As Input) As Boolean
         Return False
         End Function
     End Class

@@ -38,9 +38,9 @@ Namespace AllBinary
         End Function
     
 
-        Public Overloads Overrides Sub process(ByVal eventObject As AllBinaryEventObject, ByVal eventListenerInterface As EventListenerInterface)
-        Dim gameMidletEventListener As GameMidletEventListener = CType(eventListenerInterface, GameMidletEventListener)
-        gameMidletEventListener.onGameEnd(eventObject)
+        Public Overloads Overrides Sub process(ByVal eventObject As AllBinaryEventObject, ByVal eventListenerInterface_ As EventListenerInterface)
+        Dim gameMidletEventListener_ As GameMidletEventListener = CType(eventListenerInterface_, GameMidletEventListener)
+        gameMidletEventListener_.onGameEnd(eventObject)
         End Sub
     End Class
 

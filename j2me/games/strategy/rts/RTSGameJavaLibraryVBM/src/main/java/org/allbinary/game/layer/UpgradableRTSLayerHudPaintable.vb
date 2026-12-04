@@ -57,22 +57,22 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overloads Overrides Sub updateMeasurement(ByVal graphics As Graphics)
-        MyBase.updateMeasurement(graphics)
-        Dim font As Font = graphics.getFont()
-        Me.f_charHeight = font.getHeight()
-        Me.f_charWidth = MyFontProcessor.defaultCharWidth(font)
+        Public Overloads Overrides Sub updateMeasurement(ByVal graphics_ As Graphics)
+        MyBase.updateMeasurement(graphics_)
+        Dim font_ As Font = graphics_.getFont()
+        Me.f_charHeight = font_.getHeight()
+        Me.f_charWidth = MyFontProcessor.defaultCharWidth(font_)
         End Sub
     
 
         Public Overloads Overrides Sub update()
         MyBase.update()
-        Dim commonButtons As CommonButtons = CommonButtons.getInstance()
-        Me.f_costY = (Me.f_y + commonButtons.f_STANDARD_BUTTON_SIZE)
-        Me.f_costY1 = ((Me.f_y + commonButtons.f_STANDARD_BUTTON_SIZE) - Me.f_charHeight)
-        Me.f_percentCompleteX2 = (Me.f_imageX + commonButtons.f_STANDARD_BUTTON_SIZE) - Me.f_charWidth
-        Dim displayInfoSingleton As DisplayInfoSingleton = DisplayInfoSingleton.getInstance()
-        If displayInfoSingleton.getLastWidth() > 320 Then
+        Dim commonButtons_ As CommonButtons = CommonButtons.getInstance()
+        Me.f_costY = (Me.f_y + commonButtons_.f_STANDARD_BUTTON_SIZE)
+        Me.f_costY1 = ((Me.f_y + commonButtons_.f_STANDARD_BUTTON_SIZE) - Me.f_charHeight)
+        Me.f_percentCompleteX2 = (Me.f_imageX + commonButtons_.f_STANDARD_BUTTON_SIZE) - Me.f_charWidth
+        Dim displayInfoSingleton_ As DisplayInfoSingleton = DisplayInfoSingleton.getInstance()
+        If displayInfoSingleton_.getLastWidth() > 320 Then
             Me.f_rtsLayerCompositePaintableLateInit = New UpgradableWideRTSLayerPaintable(Me)
         Else
             Me.f_rtsLayerCompositePaintableLateInit = New RTSLayerCompositePaintable(Me)
@@ -81,16 +81,16 @@ Namespace AllBinary
     
 
         Public Overloads Overrides Sub updateSelectionInfo()
-        Dim rtsLayer As RTSLayer = CType(Me.getRtsLayer(), RTSLayer)
-        Me.f_rtsLayerCompositePaintableLateInit.update(rtsLayer)
-        Me.setAnimationInterface(rtsLayer.getVerticleBuildAnimationInterface())
-        Me.setName(rtsLayer.getName())
+        Dim rtsLayer_ As RTSLayer = CType(Me.getRtsLayer(), RTSLayer)
+        Me.f_rtsLayerCompositePaintableLateInit.update(rtsLayer_)
+        Me.setAnimationInterface(rtsLayer_.getVerticleBuildAnimationInterface())
+        Me.setName(rtsLayer_.getName())
         End Sub
     
 
         Public Overloads Overrides Sub updateInfo()
-        Dim rtsLayer As RTSLayer = CType(Me.getRtsLayer(), RTSLayer)
-        Me.f_percentComplete = rtsLayer.getPercentComplete()
+        Dim rtsLayer_ As RTSLayer = CType(Me.getRtsLayer(), RTSLayer)
+        Me.f_percentComplete = rtsLayer_.getPercentComplete()
         If Me.f_percentComplete < 10 Then
             Me.f_percentCompleteX = 32
         ElseIf Me.f_percentComplete < 100 Then
@@ -103,17 +103,17 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overloads Overrides Sub paint(ByVal graphics As Graphics)
-        MyBase.paint(graphics)
-        Me.f_rtsLayerCompositePaintableLateInit.paint(graphics)
-        graphics.drawChars(Me.f_percentCompleteArray, 0, Me.f_currentTotalDigits, Me.f_imageX + Me.f_percentCompleteX, Me.f_costY, 0)
-        graphics.drawString(Me.f_PERCENT, Me.f_percentCompleteX2, Me.f_costY, 0)
-        Me.getAnimationInterface().paintXY(graphics, Me.f_imageX, Me.f_y)
+        Public Overloads Overrides Sub paint(ByVal graphics_ As Graphics)
+        MyBase.paint(graphics_)
+        Me.f_rtsLayerCompositePaintableLateInit.paint(graphics_)
+        graphics_.drawChars(Me.f_percentCompleteArray, 0, Me.f_currentTotalDigits, Me.f_imageX + Me.f_percentCompleteX, Me.f_costY, 0)
+        graphics_.drawString(Me.f_PERCENT, Me.f_percentCompleteX2, Me.f_costY, 0)
+        Me.getAnimationInterface().paintXY(graphics_, Me.f_imageX, Me.f_y)
         End Sub
     
 
-        Public Overridable Overloads Sub setRtsLayer(ByVal rtsLayer As RTSLayer)
-        Me.f_rtsLayer = rtsLayer
+        Public Overridable Overloads Sub setRtsLayer(ByVal rtsLayer_ As RTSLayer)
+        Me.f_rtsLayer = rtsLayer_
         End Sub
     
 

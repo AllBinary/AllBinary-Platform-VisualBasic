@@ -42,16 +42,16 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Sub putAll(ByVal fromHashtable As ABHashtable, ByVal hashtable As ABHashtable)
-        Dim enumeration As Enumeration = fromHashtable.keys()
+        Public Overridable Overloads Sub putAll(ByVal fromHashtable As ABHashtable, ByVal hashtable_ As ABHashtable)
+        Dim enumeration_ As Enumeration = fromHashtable.keys()
         Dim keyCanBeNull As Object = Nothing
         Dim valueCanBeNull As Object = Nothing
-        Do While Me.f_enumerationUtil.hasMoreElements(enumeration)
-            keyCanBeNull = Me.f_enumerationUtil.nextElement(enumeration)
-            valueCanBeNull = hashtable.[get](keyCanBeNull)
+        Do While Me.f_enumerationUtil.hasMoreElements(enumeration_)
+            keyCanBeNull = Me.f_enumerationUtil.nextElement(enumeration_)
+            valueCanBeNull = hashtable_.[get](keyCanBeNull)
             If valueCanBeNull Is Nothing Then
             Else
-                hashtable.put(keyCanBeNull, valueCanBeNull)
+                hashtable_.put(keyCanBeNull, valueCanBeNull)
             End If
         jcontinue1:
         Loop
@@ -59,12 +59,12 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Function getKeysAsArray(ByVal hashtable As ABHashtable) As Object()
-        Dim objectArray As Object() = New Object((hashtable.size()) - 1) {}
+        Public Overridable Overloads Function getKeysAsArray(ByVal hashtable_ As ABHashtable) As Object()
+        Dim objectArray As Object() = New Object((hashtable_.size()) - 1) {}
         Dim index As Integer = 0
-        Dim enumeration As Enumeration = hashtable.keys()
-        Do While Me.f_enumerationUtil.hasMoreElements(enumeration)
-            objectArray(JR.postInc(index)) = Me.f_enumerationUtil.nextElement(enumeration)
+        Dim enumeration_ As Enumeration = hashtable_.keys()
+        Do While Me.f_enumerationUtil.hasMoreElements(enumeration_)
+            objectArray(JR.postInc(index)) = Me.f_enumerationUtil.nextElement(enumeration_)
         jcontinue2:
         Loop
         jbreak2:
@@ -72,11 +72,11 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Function getKeysAsList(ByVal hashtable As ABHashtable) As BasicArrayList
-        Dim list As BasicArrayList = New BasicArrayListS(hashtable.size())
-        Dim enumeration As Enumeration = hashtable.keys()
-        Do While Me.f_enumerationUtil.hasMoreElements(enumeration)
-            list.add(Me.f_enumerationUtil.nextElement(enumeration))
+        Public Overridable Overloads Function getKeysAsList(ByVal hashtable_ As ABHashtable) As BasicArrayList
+        Dim list As BasicArrayList = New BasicArrayListS(hashtable_.size())
+        Dim enumeration_ As Enumeration = hashtable_.keys()
+        Do While Me.f_enumerationUtil.hasMoreElements(enumeration_)
+            list.add(Me.f_enumerationUtil.nextElement(enumeration_))
         jcontinue3:
         Loop
         jbreak3:

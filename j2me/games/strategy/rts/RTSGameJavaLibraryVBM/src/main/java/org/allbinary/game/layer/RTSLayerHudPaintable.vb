@@ -50,10 +50,10 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overloads Overrides Sub updateMeasurement(ByVal graphics As Graphics)
-        MyBase.updateMeasurement(graphics)
-        Dim font As Font = graphics.getFont()
-        Me.f_fontHeight = font.getHeight()
+        Public Overloads Overrides Sub updateMeasurement(ByVal graphics_ As Graphics)
+        MyBase.updateMeasurement(graphics_)
+        Dim font_ As Font = graphics_.getFont()
+        Me.f_fontHeight = font_.getHeight()
         Me.f_costY1 = (Me.f_y + ((Me.f_weaponProperties.Length + 1) * Me.f_fontHeight))
         If Not (AndroidUtil.isAndroid()) Then
             Me.f_costY = Me.f_costY1
@@ -65,19 +65,19 @@ Namespace AllBinary
 
         Public Overloads Overrides Sub updateSelectionInfo()
         Me.setName(Me.getRtsLayer().getName())
-        Dim partInterface As BasicWeaponPart = CType(Me.getRtsLayer().getPartInterfaceArray()(0), BasicWeaponPart)
-        Me.f_weaponProperties = partInterface.getWeaponProperties().toStringArray()
+        Dim partInterface_ As BasicWeaponPart = CType(Me.getRtsLayer().getPartInterfaceArray()(0), BasicWeaponPart)
+        Me.f_weaponProperties = partInterface_.getWeaponProperties().toStringArray()
         Me.f_myFontProcessor = Me.f_updateMyFontProcessor
         End Sub
     
 
-        Public Overloads Overrides Sub paint(ByVal graphics As Graphics)
-        MyBase.paint(graphics)
+        Public Overloads Overrides Sub paint(ByVal graphics_ As Graphics)
+        MyBase.paint(graphics_)
         Dim size As Integer = Me.f_weaponProperties.Length
         If True Then
         Dim index As Integer = 0
         Do While index < size
-            graphics.drawString(Me.f_weaponProperties(index), Me.f_textX, Me.f_y + ((index + 1) * Me.f_fontHeight), 0)
+            graphics_.drawString(Me.f_weaponProperties(index), Me.f_textX, Me.f_y + ((index + 1) * Me.f_fontHeight), 0)
         jcontinue1:
             index += 1
         Loop
@@ -86,8 +86,8 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Sub setRtsLayer(ByVal rtsLayer As RTSLayer)
-        Me.f_rtsLayer = rtsLayer
+        Public Overridable Overloads Sub setRtsLayer(ByVal rtsLayer_ As RTSLayer)
+        Me.f_rtsLayer = rtsLayer_
         End Sub
     
 

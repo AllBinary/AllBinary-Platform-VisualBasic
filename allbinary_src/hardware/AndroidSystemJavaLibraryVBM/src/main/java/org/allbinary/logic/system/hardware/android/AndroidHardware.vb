@@ -109,12 +109,12 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Function compareTo(ByVal hardwareInterface As HardwareInterface) As Boolean
+        Public Overridable Overloads Function compareTo(ByVal hardwareInterface_ As HardwareInterface) As Boolean
         Return True
         End Function
     
 
-        Public Overridable Overloads Function difference(ByVal hardwareInterface As HardwareInterface) As ABHashtable
+        Public Overridable Overloads Function difference(ByVal hardwareInterface_ As HardwareInterface) As ABHashtable
         Return StdUtil.getInstance().f_NULL_TABLE
         End Function
 

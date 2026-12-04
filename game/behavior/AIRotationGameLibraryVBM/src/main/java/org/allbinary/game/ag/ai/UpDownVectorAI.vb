@@ -30,31 +30,31 @@ Namespace AllBinary
         End Sub
     
 
-        Public Sub New(ByVal ownerLayerInterface As AllBinaryLayer, ByVal gameInput As GameInput)
-            MyBase.New(ownerLayerInterface, gameInput)
+        Public Sub New(ByVal ownerLayerInterface As AllBinaryLayer, ByVal gameInput_ As GameInput)
+            MyBase.New(ownerLayerInterface, gameInput_)
             Me.jfields_UpDownVectorAI()
         
-        Dim velocityInterfaceCompositeInterface As VelocityInterfaceCompositeInterface = CType(Me.getOwnerLayerInterface(), VelocityInterfaceCompositeInterface)
-        Me.f_velocityInterface = velocityInterfaceCompositeInterface.getVelocityProperties()
+        Dim velocityInterfaceCompositeInterface_ As VelocityInterfaceCompositeInterface = CType(Me.getOwnerLayerInterface(), VelocityInterfaceCompositeInterface)
+        Me.f_velocityInterface = velocityInterfaceCompositeInterface_.getVelocityProperties()
         Me.f_velocityInterface.getVelocityYBasicDecimalP().setint(0)
         End Sub
     
 
-        Public Overloads Overrides Sub processAI(ByVal allBinaryLayerManager As AllBinaryLayerManager)
+        Public Overloads Overrides Sub processAI(ByVal allBinaryLayerManager_ As AllBinaryLayerManager)
         Dim y As Integer = Me.getOwnerLayerInterface().getHeight() * 270
         If Me.f_index < 5 Then
-            Dim basicDecimal As BasicDecimal = Me.f_velocityInterface.getVelocityYBasicDecimalP()
-            basicDecimal.setint(0)
-            basicDecimal.addint(y)
+            Dim basicDecimal_ As BasicDecimal = Me.f_velocityInterface.getVelocityYBasicDecimalP()
+            basicDecimal_.setint(0)
+            basicDecimal_.addint(y)
             Me.f_index += 1
         ElseIf Me.f_index < 10 Then
-            Dim basicDecimal As BasicDecimal = Me.f_velocityInterface.getVelocityYBasicDecimalP()
-            basicDecimal.setint(0)
-            basicDecimal.subtractint(y)
+            Dim basicDecimal_ As BasicDecimal = Me.f_velocityInterface.getVelocityYBasicDecimalP()
+            basicDecimal_.setint(0)
+            basicDecimal_.subtractint(y)
             Me.f_index += 1
         Else
             Me.f_index = 0
-            Me.processAI(allBinaryLayerManager)
+            Me.processAI(allBinaryLayerManager_)
         End If
         End Sub
     End Class

@@ -64,21 +64,21 @@ Namespace AllBinary
         Dim keysAndValues As HashMap = StdUtil.getInstance().createHashMap()
         keysAndValues.put(StoreFrontData.getInstance().f_NAME, storeName)
         Dim hashMapVector As BasicArrayList = MyBase.getRows(keysAndValues)
-        Dim vector As BasicArrayList = New BasicArrayListD()
+        Dim vector_ As BasicArrayList = New BasicArrayListD()
         Dim size As Integer = hashMapVector.size()
         If True Then
         Dim index As Integer = 0
         Do While index < size
             Dim hashMap As HashMap = CType(hashMapVector.[get](index), HashMap)
             If hashMap IsNot Nothing Then
-                vector.add(CType(New AdvertisementArea(hashMap), AdvertisementAreaInterface))
+                vector_.add(CType(New AdvertisementArea(hashMap), AdvertisementAreaInterface))
             End If
         jcontinue1:
             index += 1
         Loop
         End If
         jbreak1:
-        Return vector
+        Return vector_
         End Function
     
 
@@ -96,12 +96,12 @@ Namespace AllBinary
     
 
         Public Overloads Function createTableStatement() As String
-        Dim advertisementAreaData As AdvertisementAreaData = AdvertisementAreaData.getInstance()
+        Dim advertisementAreaData_ As AdvertisementAreaData = AdvertisementAreaData.getInstance()
         Dim stringBuffer As StringMaker = New StringMaker()
         stringBuffer.append(Me.f_sqlStrings.f_CREATE_TABLE)
         stringBuffer.append(Me.getTableName())
         stringBuffer.append(Me.f_sqlStrings.f_START)
-        stringBuffer.append(advertisementAreaData.f_NAME).append(Me.f_sqlTypeStrings.f_MAX_CHAR_COLUMN_NOT_NULL).append(StoreFrontData.getInstance().f_NAME).append(Me.f_sqlTypeStrings.f_MAX_CHAR_COLUMN_NOT_NULL).append(advertisementAreaData.f_DESCRIPTION).append(Me.f_sqlTypeStrings.f_MAX_CHAR_COLUMN_NOT_NULL).append(advertisementAreaData.f_CONSTRAINTS).append(Me.f_sqlTypeStrings.f_BLOB_NOT_NULL).append(AdvertisementCampaignData.getInstance().f_NAME).append(Me.f_sqlTypeStrings.f_MAX_CHAR_COLUMN_NOT_NULL).append(EntryData.getInstance().f_TIMECREATED).append(Me.f_sqlTypeStrings.f_MAX_BIG_INT_UNSIGNED_NOT_NULL).append(EntryData.getInstance().f_LASTMODIFIED).append(Me.f_sqlTypeStrings.f_MAX_BIG_INT_UNSIGNED_NOT_NULL).append(Me.f_sqlStrings.f_PRIMARY_KEY).append(advertisementAreaData.f_NAME).append(Me.f_sqlStrings.f_END)
+        stringBuffer.append(advertisementAreaData_.f_NAME).append(Me.f_sqlTypeStrings.f_MAX_CHAR_COLUMN_NOT_NULL).append(StoreFrontData.getInstance().f_NAME).append(Me.f_sqlTypeStrings.f_MAX_CHAR_COLUMN_NOT_NULL).append(advertisementAreaData_.f_DESCRIPTION).append(Me.f_sqlTypeStrings.f_MAX_CHAR_COLUMN_NOT_NULL).append(advertisementAreaData_.f_CONSTRAINTS).append(Me.f_sqlTypeStrings.f_BLOB_NOT_NULL).append(AdvertisementCampaignData.getInstance().f_NAME).append(Me.f_sqlTypeStrings.f_MAX_CHAR_COLUMN_NOT_NULL).append(EntryData.getInstance().f_TIMECREATED).append(Me.f_sqlTypeStrings.f_MAX_BIG_INT_UNSIGNED_NOT_NULL).append(EntryData.getInstance().f_LASTMODIFIED).append(Me.f_sqlTypeStrings.f_MAX_BIG_INT_UNSIGNED_NOT_NULL).append(Me.f_sqlStrings.f_PRIMARY_KEY).append(advertisementAreaData_.f_NAME).append(Me.f_sqlStrings.f_END)
         Return JR.toString(stringBuffer)
         End Function
     

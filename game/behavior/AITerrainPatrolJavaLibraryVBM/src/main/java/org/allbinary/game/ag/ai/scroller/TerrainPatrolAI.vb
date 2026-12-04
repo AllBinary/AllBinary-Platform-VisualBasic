@@ -33,8 +33,8 @@ Namespace AllBinary
         End Sub
     
 
-        Public Sub New(ByVal hashtable As ABHashtable, ByVal ownerLayerInterface As AllBinaryLayer, ByVal gameInput As GameInput)
-            MyBase.New(hashtable, ownerLayerInterface, gameInput)
+        Public Sub New(ByVal hashtable_ As ABHashtable, ByVal ownerLayerInterface As AllBinaryLayer, ByVal gameInput_ As GameInput)
+            MyBase.New(hashtable_, ownerLayerInterface, gameInput_)
             Me.jfields_TerrainPatrolAI()
         
         TerrainEventHandler.getInstance(ownerLayerInterface).addListener(Me.f_terrainEventListener)
@@ -54,10 +54,10 @@ Namespace AllBinary
         If True Then
         Dim index As Integer = 0
         Do While index < size
-            Dim terrainEvent As TerrainEvent = CType(list.removeAt(index), TerrainEvent)
-            Dim basicTerrainInfo As BasicTerrainInfo = terrainEvent.getBasicTerrainInfo()
-            Dim angle As Angle = basicTerrainInfo.getAngle()
-            If JR.same(angle, Me.f_DOWN) Then
+            Dim terrainEvent_ As TerrainEvent = CType(list.removeAt(index), TerrainEvent)
+            Dim basicTerrainInfo_ As BasicTerrainInfo = terrainEvent_.getBasicTerrainInfo()
+            Dim angle_ As Angle = basicTerrainInfo_.getAngle()
+            If JR.same(angle_, Me.f_DOWN) Then
                 Me.nextDirection()
                 If Not (Me.f_isFollowLimitedByTerrain) Then
                     Me.f_logUtil.putF("Following Limited", Me, "onTerrainEvent")

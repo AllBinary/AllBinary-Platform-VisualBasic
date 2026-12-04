@@ -31,11 +31,11 @@ Namespace AllBinary
         Public f_animationInterface As CircleFilledAnimation
     
 
-        Public Sub New(ByVal geographicMapInterface As BasicGeographicMap, ByVal viewPosition As ViewPositionBase)
-            MyBase.New(StringUtil.getInstance().f_EMPTY_STRING, New Rectangle(PointFactory.getInstance().createXY(0, viewPosition.getY()), geographicMapInterface.getAllBinaryTiledLayer().getWidth(), geographicMapInterface.getAllBinaryTiledLayer().getHeight()), viewPosition)
+        Public Sub New(ByVal geographicMapInterface_ As BasicGeographicMap, ByVal viewPosition As ViewPositionBase)
+            MyBase.New(StringUtil.getInstance().f_EMPTY_STRING, New Rectangle(PointFactory.getInstance().createXY(0, viewPosition.getY()), geographicMapInterface_.getAllBinaryTiledLayer().getWidth(), geographicMapInterface_.getAllBinaryTiledLayer().getHeight()), viewPosition)
         
-        Me.f_allBinaryTiledLayer = geographicMapInterface.getAllBinaryTiledLayer()
-        Me.f_geographicMapCellPositionFactory = geographicMapInterface.getGeographicMapCellPositionFactory()
+        Me.f_allBinaryTiledLayer = geographicMapInterface_.getAllBinaryTiledLayer()
+        Me.f_geographicMapCellPositionFactory = geographicMapInterface_.getGeographicMapCellPositionFactory()
         Me.f_animationInterface = New CircleFilledAnimation(Me.f_allBinaryTiledLayer.getCellWidth(), Me.f_allBinaryTiledLayer.getCellHeight(), BasicColorFactory.getInstance().f_WHITE)
         Me.f_list = New BasicArrayListD()
         Me.f_basicColorList = New BasicArrayListD()
@@ -55,9 +55,9 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Sub onRemoveGeographicMapCellPositionEvent(ByVal geographicMapCellPositionEvent As GeographicMapCellPositionEvent)
-        Dim colorCompositeInterface As ColorCompositeInterface = CType(geographicMapCellPositionEvent.getSource(), ColorCompositeInterface)
-        Dim index As Integer = Me.f_list.indexOf(colorCompositeInterface)
+        Public Overridable Overloads Sub onRemoveGeographicMapCellPositionEvent(ByVal geographicMapCellPositionEvent_ As GeographicMapCellPositionEvent)
+        Dim colorCompositeInterface_ As ColorCompositeInterface = CType(geographicMapCellPositionEvent_.getSource(), ColorCompositeInterface)
+        Dim index As Integer = Me.f_list.indexOf(colorCompositeInterface_)
         If index >= 0 Then
             Me.f_list.removeAt(index)
             Me.f_basicColorList.removeAt(index)
@@ -66,8 +66,8 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Sub onGeographicMapCellPositionEvent(ByVal geographicMapCellPositionEvent As GeographicMapCellPositionEvent)
-        Dim colorCompositeInterface As ColorCompositeInterface = CType(geographicMapCellPositionEvent.getSource(), ColorCompositeInterface)
+        Public Overridable Overloads Sub onGeographicMapCellPositionEvent(ByVal geographicMapCellPositionEvent_ As GeographicMapCellPositionEvent)
+        Dim colorCompositeInterface_ As ColorCompositeInterface = CType(geographicMapCellPositionEvent_.getSource(), ColorCompositeInterface)
         Dim layerIndex As Integer = -1
         Dim size As Integer = Me.f_list.size()
         Dim nextColorCompositeInterface As ColorCompositeInterface = Nothing
@@ -75,7 +75,7 @@ Namespace AllBinary
         Dim index As Integer = 0
         Do While index < size
             nextColorCompositeInterface = CType(Me.f_list.[get](index), ColorCompositeInterface)
-            If JR.same(nextColorCompositeInterface, colorCompositeInterface) Then
+            If JR.same(nextColorCompositeInterface, colorCompositeInterface_) Then
                 layerIndex = index
                 GoTo jbreak1
             End If
@@ -84,34 +84,34 @@ Namespace AllBinary
         Loop
         End If
         jbreak1:
-        Dim geographicMapCellPosition As GeographicMapCellPosition = Me.f_geographicMapCellPositionFactory.getInstance(geographicMapCellPositionEvent.getGeographicMapCellPosition())
-        Dim point As GPoint = geographicMapCellPosition.getPoint()
+        Dim geographicMapCellPosition_ As GeographicMapCellPosition = Me.f_geographicMapCellPositionFactory.getInstance(geographicMapCellPositionEvent_.getGeographicMapCellPosition())
+        Dim point_ As GPoint = geographicMapCellPosition_.getPoint()
         If layerIndex = (-1) Then
-            Me.f_list.add(colorCompositeInterface)
-            Dim basicColor As BasicColor = colorCompositeInterface.getBasicColorP()
-            Me.f_basicColorList.add(basicColor)
-            Me.f_positionList.add(point)
+            Me.f_list.add(colorCompositeInterface_)
+            Dim basicColor_ As BasicColor = colorCompositeInterface_.getBasicColorP()
+            Me.f_basicColorList.add(basicColor_)
+            Me.f_positionList.add(point_)
             layerIndex = Me.f_basicColorList.size() - 1
         Else
-            Me.f_positionList.[set](layerIndex, point)
+            Me.f_positionList.[set](layerIndex, point_)
         End If
         End Sub
     
 
-        Public Overridable Overloads Sub paintDots(ByVal graphics As Graphics)
+        Public Overridable Overloads Sub paintDots(ByVal graphics_ As Graphics)
         Dim localPositionList As BasicArrayList = Me.f_positionList
         Dim localBasicColorList As BasicArrayList = Me.f_basicColorList
         Dim length As Integer = localPositionList.size()
-        Dim point As GPoint = Nothing
-        Dim basicColor As BasicColor = Nothing
+        Dim point_ As GPoint = Nothing
+        Dim basicColor_ As BasicColor = Nothing
         If True Then
         Dim index As Integer = length
         Do While (JR.preDec(index)) >= 0
-            point = CType(localPositionList.[get](index), GPoint)
-            basicColor = CType(localBasicColorList.[get](index), BasicColor)
-            graphics.setColor(basicColor.intValue())
-            Me.f_animationInterface.setBasicColorP(basicColor)
-            Me.f_animationInterface.paintXY(graphics, point.getX() + Me.f_x, point.getY() + Me.f_y)
+            point_ = CType(localPositionList.[get](index), GPoint)
+            basicColor_ = CType(localBasicColorList.[get](index), BasicColor)
+            graphics_.setColor(basicColor_.intValue())
+            Me.f_animationInterface.setBasicColorP(basicColor_)
+            Me.f_animationInterface.paintXY(graphics_, point_.getX() + Me.f_x, point_.getY() + Me.f_y)
         jcontinue2:
         Loop
         End If
@@ -119,9 +119,9 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overloads Overrides Sub paint(ByVal graphics As Graphics)
-        Me.f_allBinaryTiledLayer.paint(graphics)
-        Me.paintDots(graphics)
+        Public Overloads Overrides Sub paint(ByVal graphics_ As Graphics)
+        Me.f_allBinaryTiledLayer.paint(graphics_)
+        Me.paintDots(graphics_)
         End Sub
 
         Private Sub jimpl_GeographicMapCellPositionEventListenerInterface_onGeographicMapCellPositionEvent_1(ByVal jp0 As GeographicMapCellPositionEvent) Implements GeographicMapCellPositionEventListenerInterface.onGeographicMapCellPositionEvent

@@ -47,10 +47,10 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Function getInstance(ByVal operatingSystemInterface As GenericOperatingSystem) As HardwareInterface
+        Public Overridable Overloads Function getInstance(ByVal operatingSystemInterface_ As GenericOperatingSystem) As HardwareInterface
         Try
             If JR.same(Me.f_hardwareInterface, NoHardware.getInstance()) Then
-                Me.f_hardwareInterface = HardwareFactory.getInstance().getInstance(operatingSystemInterface)
+                Me.f_hardwareInterface = HardwareFactory.getInstance().getInstance(operatingSystemInterface_)
             End If
             Me.f_logUtil.putF("Found Hardware", Me, Me.f_commonStrings.f_CONSTRUCTOR)
         Catch jex1 As System.Exception
@@ -67,11 +67,11 @@ Namespace AllBinary
     
 
         Public Shared Overloads Function static_toString() As String
-        Dim systemHardwareFactory As SystemHardwareFactory = SystemHardwareFactory.getInstance()
+        Dim systemHardwareFactory_ As SystemHardwareFactory = SystemHardwareFactory.getInstance()
         Dim osBuffer As StringMaker = New StringMaker()
         osBuffer.append(("Hardware Info: " & ChrW(10) & ""))
-        If systemHardwareFactory.f_hardwareInterface IsNot Nothing Then
-            osBuffer.append(JR.toString(systemHardwareFactory.f_hardwareInterface))
+        If systemHardwareFactory_.f_hardwareInterface IsNot Nothing Then
+            osBuffer.append(JR.toString(systemHardwareFactory_.f_hardwareInterface))
         Else
             osBuffer.append(StringUtil.getInstance().f_NULL_STRING)
         End If

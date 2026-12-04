@@ -36,8 +36,8 @@ Namespace AllBinary
         End Sub
     
 
-        Public Sub New(ByVal transformInfoInterface As TransformInfoInterface)
-            MyBase.New(transformInfoInterface)
+        Public Sub New(ByVal transformInfoInterface_ As TransformInfoInterface)
+            MyBase.New(transformInfoInterface_)
             Me.jfields_OrderHistoryView()
         
         Me.f_request = CType(Me.getPageContext().getRequest(), HttpServletRequest)
@@ -49,19 +49,19 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Function toXmlNode(ByVal document As Document) As Node
+        Public Overridable Overloads Function toXmlNode(ByVal document_ As Document) As Node
         Try
-            Dim node As Node = document.createElement(OrderData.f_ORDERS)
-            Dim orderHistoryEntity As OrderHistoryEntity = New OrderHistoryEntity()
-            Dim orderReviewVector As BasicArrayList = orderHistoryEntity.getOrders(Me.getWeblisketSession().getUserName())
+            Dim node_ As Node = document_.createElement(OrderData.f_ORDERS)
+            Dim orderHistoryEntity_ As OrderHistoryEntity = New OrderHistoryEntity()
+            Dim orderReviewVector As BasicArrayList = orderHistoryEntity_.getOrders(Me.getWeblisketSession().getUserName())
             Dim size As Integer = orderReviewVector.size()
             If True Then
             Dim index As Integer = 0
             Do While index < size
-                Dim orderHistory As OrderHistory = CType(orderReviewVector.[get](index), OrderHistory)
-                Dim orderHistoryNode As Node = orderHistory.toXmlNode(document)
-                Dim orderNode As Node = document.createElement(orderHistory.getPaymentMethod())
-                node.appendChild(orderHistory.toXmlNode(document))
+                Dim orderHistory_ As OrderHistory = CType(orderReviewVector.[get](index), OrderHistory)
+                Dim orderHistoryNode As Node = orderHistory_.toXmlNode(document_)
+                Dim orderNode As Node = document_.createElement(orderHistory_.getPaymentMethod())
+                node_.appendChild(orderHistory_.toXmlNode(document_))
             jcontinue1:
                 index += 1
             Loop
@@ -70,13 +70,13 @@ Namespace AllBinary
             If LogConfigTypes.f_LOGGING.contains(LogConfigTypeFactory.getInstance().f_VIEW) Then
                 Me.f_logUtil.putF("Attempt to View a users order history", Me, "view")
             End If
-            node.appendChild(ModDomHelper.createNameValueNodes(document, OrderHistoryData.f_PREPROCESSINGNAME, OrderHistoryData.f_PREPROCESSING))
-            node.appendChild(ModDomHelper.createNameValueNodes(document, OrderHistoryData.f_PROCESSINGNAME, OrderHistoryData.f_PROCESSING))
-            node.appendChild(ModDomHelper.createNameValueNodes(document, OrderHistoryData.f_CANCELLEDNAME, OrderHistoryData.f_CANCELLED))
-            node.appendChild(ModDomHelper.createNameValueNodes(document, OrderHistoryData.f_PARTIALLYSHIPPEDNAME, OrderHistoryData.f_PARTIALLYSHIPPED))
-            node.appendChild(ModDomHelper.createNameValueNodes(document, OrderHistoryData.f_SHIPPEDNAME, OrderHistoryData.f_SHIPPED))
-            node.appendChild(ModDomHelper.createNameValueNodes(document, GLOBALS2.f_VIEWNAME, GLOBALS2.f_VIEW))
-            Return node
+            node_.appendChild(ModDomHelper.createNameValueNodes(document_, OrderHistoryData.f_PREPROCESSINGNAME, OrderHistoryData.f_PREPROCESSING))
+            node_.appendChild(ModDomHelper.createNameValueNodes(document_, OrderHistoryData.f_PROCESSINGNAME, OrderHistoryData.f_PROCESSING))
+            node_.appendChild(ModDomHelper.createNameValueNodes(document_, OrderHistoryData.f_CANCELLEDNAME, OrderHistoryData.f_CANCELLED))
+            node_.appendChild(ModDomHelper.createNameValueNodes(document_, OrderHistoryData.f_PARTIALLYSHIPPEDNAME, OrderHistoryData.f_PARTIALLYSHIPPED))
+            node_.appendChild(ModDomHelper.createNameValueNodes(document_, OrderHistoryData.f_SHIPPEDNAME, OrderHistoryData.f_SHIPPED))
+            node_.appendChild(ModDomHelper.createNameValueNodes(document_, GLOBALS2.f_VIEWNAME, GLOBALS2.f_VIEW))
+            Return node_
         Catch jex1 As System.Exception
             Dim jt1 As Object = JR.throwable(jex1)
             If TypeOf jt1 Is JException Then

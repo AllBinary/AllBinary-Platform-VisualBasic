@@ -26,8 +26,8 @@ Namespace AllBinary
         End Sub
     
 
-        Public Shared Overloads Function [get](ByVal file As AbFile) As File
-        Return file.getFile()
+        Public Shared Overloads Function [get](ByVal file_ As AbFile) As File
+        Return file_.getFile()
         End Function
     End Class
 

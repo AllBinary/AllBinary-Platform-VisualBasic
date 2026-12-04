@@ -43,22 +43,22 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Function generate(ByVal abeClientInformation As AbeClientInformationInterface, ByVal transformInfoInterface As TransformInfoInterface) As String
+        Public Overridable Overloads Function generate(ByVal abeClientInformation As AbeClientInformationInterface, ByVal transformInfoInterface_ As TransformInfoInterface) As String
         If LogConfigTypes.f_LOGGING.contains(LogConfigTypeFactory.getInstance().f_VIEW) Then
-            Me.f_logUtil.putF("Generating Modified Views For: " & JR.str(transformInfoInterface.getName()), Me, "generateModifiedViews()")
+            Me.f_logUtil.putF("Generating Modified Views For: " & JR.str(transformInfoInterface_.getName()), Me, "generateModifiedViews()")
         End If
-        Dim customizerUtil As CustomizerUtil = CustomizerUtil.getInstance()
-        Dim allCustomizedViews As BasicArrayList = customizerUtil.getTransformInfoObjectConfigGroupComponentNodes(transformInfoInterface)
+        Dim customizerUtil_ As CustomizerUtil = CustomizerUtil.getInstance()
+        Dim allCustomizedViews As BasicArrayList = customizerUtil_.getTransformInfoObjectConfigGroupComponentNodes(transformInfoInterface_)
         Dim size As Integer = allCustomizedViews.size()
         If True Then
         Dim index As Integer = 0
         Do While index < size
             Dim nextTransformInfoInterface As TransformInfo = CType(allCustomizedViews.[get](index), TransformInfo)
-            Dim allViewsToBeModified As BasicArrayList = customizerUtil.getTransformInfoObjectConfigComponentNodesToCustomize(transformInfoInterface, nextTransformInfoInterface)
+            Dim allViewsToBeModified As BasicArrayList = customizerUtil_.getTransformInfoObjectConfigComponentNodesToCustomize(transformInfoInterface_, nextTransformInfoInterface)
             If LogConfigTypes.f_LOGGING.contains(LogConfigTypeFactory.getInstance().f_VIEW) Then
                 Me.f_logUtil.putF("View or component that was modified by a Customizer: " & JR.str(nextTransformInfoInterface.getName()), Me, "generateModifiedViews()")
             End If
-            Me.generate(abeClientInformation, transformInfoInterface, allViewsToBeModified)
+            Me.generate(abeClientInformation, transformInfoInterface_, allViewsToBeModified)
         jcontinue1:
             index += 1
         Loop
@@ -68,14 +68,14 @@ Namespace AllBinary
         End Function
     
 
-        Public Overloads Sub generate(ByVal abeClientInformation As AbeClientInformationInterface, ByVal transformInfoInterface As TransformInfoInterface, ByVal allViewsToBeModifiedVector As BasicArrayList)
-        Dim customizerUtil As CustomizerUtil = CustomizerUtil.getInstance()
+        Public Overloads Sub generate(ByVal abeClientInformation As AbeClientInformationInterface, ByVal transformInfoInterface_ As TransformInfoInterface, ByVal allViewsToBeModifiedVector As BasicArrayList)
+        Dim customizerUtil_ As CustomizerUtil = CustomizerUtil.getInstance()
         Dim size As Integer = allViewsToBeModifiedVector.size()
         If True Then
         Dim index As Integer = 0
         Do While index < size
             Dim nextTransformInfoInterface As TransformInfo = CType(allViewsToBeModifiedVector.[get](index), TransformInfo)
-            Dim specifiedTransformInfoInterface As TransformInfoInterface = customizerUtil.getTransformInfoInterfaceToCustomize(transformInfoInterface, nextTransformInfoInterface)
+            Dim specifiedTransformInfoInterface As TransformInfoInterface = customizerUtil_.getTransformInfoInterfaceToCustomize(transformInfoInterface_, nextTransformInfoInterface)
             If LogConfigTypes.f_LOGGING.contains(LogConfigTypeFactory.getInstance().f_VIEW) Then
                 Me.f_logUtil.putF("Retrieved: " & JR.str(specifiedTransformInfoInterface.getName()), Me, "generateModifiedViews()")
             End If

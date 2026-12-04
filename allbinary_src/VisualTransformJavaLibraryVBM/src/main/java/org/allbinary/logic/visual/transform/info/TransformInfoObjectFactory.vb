@@ -43,24 +43,24 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Function getInstance(ByVal abeClientInformation As AbeClientInformationInterface, ByVal transformInfoInterface As TransformInfoInterface) As TransformInterface
+        Public Overridable Overloads Function getInstance(ByVal abeClientInformation As AbeClientInformationInterface, ByVal transformInfoInterface_ As TransformInfoInterface) As TransformInterface
         Try
             If LogConfigTypes.f_LOGGING.contains(LogConfigTypeFactory.getInstance().f_TAGHELPERFACTORY) Then
-                Dim commonStrings As CommonStrings = CommonStrings.getInstance()
-                Me.f_logUtil.putF("Creating View: " & JR.str(transformInfoInterface.getName()), Me, commonStrings.f_GET_INSTANCE)
+                Dim commonStrings_ As CommonStrings = CommonStrings.getInstance()
+                Me.f_logUtil.putF("Creating View: " & JR.str(transformInfoInterface_.getName()), Me, commonStrings_.f_GET_INSTANCE)
             End If
             Dim params As Object() = New Object((1) - 1) {}
             Dim classes As String() = New String((1) - 1) {}
             classes(0) = "TransformInfoInterface"
-            params(0) = CObj(transformInfoInterface)
-            Dim anyType As TransformInterface = CType(AbeFactory.getInstance().getInstance(abeClientInformation, transformInfoInterface.getObjectFile(), classes, params), TransformInterface)
+            params(0) = CObj(transformInfoInterface_)
+            Dim anyType As TransformInterface = CType(AbeFactory.getInstance().getInstance(abeClientInformation, transformInfoInterface_.getObjectFile(), classes, params), TransformInterface)
             If anyType Is Nothing Then
-                If transformInfoInterface IsNot Nothing Then
+                If transformInfoInterface_ IsNot Nothing Then
                     Dim stringBuffer As StringMaker = New StringMaker()
                     stringBuffer.append(("" & ChrW(10) & "No Such View Name: "))
-                    stringBuffer.append(transformInfoInterface.getName())
+                    stringBuffer.append(transformInfoInterface_.getName())
                     stringBuffer.append(("" & ChrW(10) & "No Such View Object: "))
-                    stringBuffer.append(transformInfoInterface.getObjectFile())
+                    stringBuffer.append(transformInfoInterface_.getObjectFile())
                     Throw JR.toThrow(New JException(JR.toString(stringBuffer)))
                 Else
                     Throw JR.toThrow(New JException("No Such View Object since transformInfo is null"))
@@ -72,23 +72,23 @@ Namespace AllBinary
             If TypeOf jt1 Is LicensingException Then
                 Dim e As LicensingException = jt1
             Dim [error] As String = "Failed To Get Instance: "
-            If transformInfoInterface IsNot Nothing Then
-                [error] = JR.str([error]) & JR.str(transformInfoInterface.getName())
+            If transformInfoInterface_ IsNot Nothing Then
+                [error] = JR.str([error]) & JR.str(transformInfoInterface_.getName())
             End If
             If LogConfigTypes.f_LOGGING.contains(LogConfigTypeFactory.getInstance().f_TAGHELPERFACTORYERROR) Then
-                Dim commonStrings As CommonStrings = CommonStrings.getInstance()
-                Me.f_logUtil.put([error], Me, commonStrings.f_GET_INSTANCE, e)
+                Dim commonStrings_ As CommonStrings = CommonStrings.getInstance()
+                Me.f_logUtil.put([error], Me, commonStrings_.f_GET_INSTANCE, e)
             End If
             Throw JR.toThrow(e)
             ElseIf TypeOf jt1 Is JException Then
                 Dim e As JException = jt1
             Dim [error] As String = "Failed To Get Instance: "
-            If transformInfoInterface IsNot Nothing Then
-                [error] = JR.str([error]) & JR.str(transformInfoInterface.getName())
+            If transformInfoInterface_ IsNot Nothing Then
+                [error] = JR.str([error]) & JR.str(transformInfoInterface_.getName())
             End If
             If LogConfigTypes.f_LOGGING.contains(LogConfigTypeFactory.getInstance().f_TAGHELPERFACTORYERROR) Then
-                Dim commonStrings As CommonStrings = CommonStrings.getInstance()
-                Me.f_logUtil.put([error], Me, commonStrings.f_GET_INSTANCE, e)
+                Dim commonStrings_ As CommonStrings = CommonStrings.getInstance()
+                Me.f_logUtil.put([error], Me, commonStrings_.f_GET_INSTANCE, e)
             End If
             Throw JR.toThrow(e)
             Else

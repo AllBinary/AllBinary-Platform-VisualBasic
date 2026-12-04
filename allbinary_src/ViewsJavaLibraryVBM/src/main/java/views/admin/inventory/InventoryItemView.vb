@@ -43,8 +43,8 @@ Namespace AllBinary
         End Sub
     
 
-        Public Sub New(ByVal transformInfoInterface As TransformInfoInterface)
-            MyBase.New(transformInfoInterface)
+        Public Sub New(ByVal transformInfoInterface_ As TransformInfoInterface)
+            MyBase.New(transformInfoInterface_)
             Me.jfields_InventoryItemView()
         
         Me.f_request = CType(Me.getPageContext().getRequest(), HttpServletRequest)
@@ -52,8 +52,8 @@ Namespace AllBinary
         End Sub
     
 
-        Public Sub New(ByVal transformInfoInterface As TransformInfoInterface, ByVal empty As String)
-            MyBase.New(transformInfoInterface)
+        Public Sub New(ByVal transformInfoInterface_ As TransformInfoInterface, ByVal empty As String)
+            MyBase.New(transformInfoInterface_)
             Me.jfields_InventoryItemView()
         
         Me.f_request = CType(Me.getPageContext().getRequest(), HttpServletRequest)
@@ -73,9 +73,9 @@ Namespace AllBinary
             If (fileItem IsNot Nothing) AndAlso (fileItem.getSize() > 1) Then
                 Me.f_imageFileName = HttpRequestUtil.getInstance().generateFileName(fileItem.getName())
                 Dim pathData As AbPathData = AbPathData.getInstance()
-                Dim pathUtil As PathUtil = PathUtil.getInstance()
+                Dim pathUtil_ As PathUtil = PathUtil.getInstance()
                 Me.f_mediaData = MediaData.[get](pathData.getExtension(Me.f_imageFileName))
-                Me.f_imageFileName = pathUtil.getWithoutExtension(Me.f_imageFileName)
+                Me.f_imageFileName = pathUtil_.getWithoutExtension(Me.f_imageFileName)
                 If LogConfigTypes.f_LOGGING.contains(LogConfigTypeFactory.getInstance().f_VIEWERROR) Then
                     Dim stringBuffer As StringMaker = New StringMaker()
                     stringBuffer.append("Uploaded File Data: ")
@@ -91,20 +91,20 @@ Namespace AllBinary
     
 
         Public Overridable Overloads Sub addDomNodeInterfaces()
-        Dim vector As BasicArrayList = New BasicArrayListD()
-        Dim downloadableItem As DownloadableItem = Nothing
+        Dim vector_ As BasicArrayList = New BasicArrayListD()
+        Dim downloadableItem_ As DownloadableItem = Nothing
         Dim size As Integer = Me.f_downloadableItemVector.size()
         If True Then
         Dim index As Integer = 0
         Do While index < size
-            downloadableItem = CType(Me.f_downloadableItemVector.[get](index), DownloadableItem)
-            vector.add(New DownloadableItemView(downloadableItem))
+            downloadableItem_ = CType(Me.f_downloadableItemVector.[get](index), DownloadableItem)
+            vector_.add(New DownloadableItemView(downloadableItem_))
         jcontinue1:
             index += 1
         Loop
         End If
         jbreak1:
-        Me.addDomNodeInterface(New BasicItemView(Me.f_itemInterface, vector))
+        Me.addDomNodeInterface(New BasicItemView(Me.f_itemInterface, vector_))
         End Sub
     
 
@@ -141,10 +141,10 @@ Namespace AllBinary
         Do While index < size
             Dim fieldName As String = CType(fieldNameArray(index), String)
             If JString.compareTo(fieldName, Me.f_basicItemData.f_IMAGE) = 0 Then
-                Dim storeFrontInterface As StoreFrontInterface = StoreFrontFactory.getInstance(Me.getWeblisketSession().getStoreName())
-                Dim inventoryUploadMediaUtil As InventoryUploadMediaUtil = New InventoryUploadMediaUtil(storeFrontInterface, Me.f_itemInterface)
+                Dim storeFrontInterface_ As StoreFrontInterface = StoreFrontFactory.getInstance(Me.getWeblisketSession().getStoreName())
+                Dim inventoryUploadMediaUtil_ As InventoryUploadMediaUtil = New InventoryUploadMediaUtil(storeFrontInterface_, Me.f_itemInterface)
                 Dim fileItem As FileItem = CType(Me.getRequestHashMap().[get](Me.f_basicItemData.f_IMAGE), FileItem)
-                Me.f_itemInterface = inventoryUploadMediaUtil.saveFiles(fileItem.[get](), Me.f_imageFileName, Me.f_mediaData)
+                Me.f_itemInterface = inventoryUploadMediaUtil_.saveFiles(fileItem.[get](), Me.f_imageFileName, Me.f_mediaData)
             End If
         jcontinue2:
             index += 1

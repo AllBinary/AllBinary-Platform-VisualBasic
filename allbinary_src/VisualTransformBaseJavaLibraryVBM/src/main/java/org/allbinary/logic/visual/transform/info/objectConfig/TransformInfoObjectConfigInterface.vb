@@ -22,7 +22,7 @@ Namespace AllBinary
 
     Public Interface TransformInfoObjectConfigInterface
         Inherits DomDocumentMappingInterface
-        Overloads Function containsView(ByVal transformInfoInterface As TransformInfoInterface) As Boolean
+        Overloads Function containsView(ByVal transformInfoInterface_ As TransformInfoInterface) As Boolean
         Overloads Function getName() As String
         Overloads Function getTransformsGroup(ByVal group As String) As BasicArrayList
         Overloads Function getTransforms() As BasicArrayList

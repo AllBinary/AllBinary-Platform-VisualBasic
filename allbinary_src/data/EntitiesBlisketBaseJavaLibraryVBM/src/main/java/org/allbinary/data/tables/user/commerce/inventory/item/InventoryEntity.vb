@@ -82,9 +82,9 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Function getItems(ByVal storeFrontInterface As StoreFrontInterface) As BasicArrayList
+        Public Overridable Overloads Function getItems(ByVal storeFrontInterface_ As StoreFrontInterface) As BasicArrayList
         If LogConfigTypes.f_LOGGING.contains(LogConfigTypeFactory.getInstance().f_SQLLOGGING) Then
-            Me.f_logUtil.putF("Getting Items For: " & JR.str(storeFrontInterface.getName()), Me, "getItems")
+            Me.f_logUtil.putF("Getting Items For: " & JR.str(storeFrontInterface_.getName()), Me, "getItems")
         End If
         Dim itemVector As BasicArrayList = New BasicArrayListD()
         Dim keysAndValues As HashMap = StdUtil.getInstance().createHashMap()
@@ -96,7 +96,7 @@ Namespace AllBinary
             Dim itemHashMap As HashMap = CType(itemHashMapVector.[get](i), HashMap)
             If itemHashMap IsNot Nothing Then
                 Dim category As String = CType(itemHashMap.[get](Me.f_basicItemData.f_CATEGORY), String)
-                If (Not (StringValidationUtil.getInstance().isEmpty(category))) AndAlso JString.startsWith(category, storeFrontInterface.getCategoryPath()) Then
+                If (Not (StringValidationUtil.getInstance().isEmpty(category))) AndAlso JString.startsWith(category, storeFrontInterface_.getCategoryPath()) Then
                     itemVector.add(New BasicItem(itemHashMap))
                 End If
             End If
@@ -109,9 +109,9 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Function getItem(ByVal id As String) As ItemInterface
+        Public Overridable Overloads Function getItem(ByVal id_ As String) As ItemInterface
         Dim keysAndValues As HashMap = StdUtil.getInstance().createHashMap()
-        keysAndValues.put(Me.f_basicItemData.f_ID, id)
+        keysAndValues.put(Me.f_basicItemData.f_ID, id_)
         Dim itemHashMap As HashMap = MyBase.getRow(keysAndValues)
         If itemHashMap IsNot Nothing Then
             Return New BasicItem(itemHashMap)
@@ -121,8 +121,8 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Function getWeight(ByVal id As String) As String
-        Return MyBase.getField(Me.f_basicItemData.f_ID, id, Me.f_basicItemData.f_WEIGHT)
+        Public Overridable Overloads Function getWeight(ByVal id_ As String) As String
+        Return MyBase.getField(Me.f_basicItemData.f_ID, id_, Me.f_basicItemData.f_WEIGHT)
         End Function
     
 

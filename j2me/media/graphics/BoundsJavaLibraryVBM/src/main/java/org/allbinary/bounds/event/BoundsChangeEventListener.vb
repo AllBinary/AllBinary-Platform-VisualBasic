@@ -22,7 +22,7 @@ Namespace AllBinary
 
     Public Interface BoundsChangeEventListener
         Inherits EventListenerInterface
-        Overloads Sub onBoundsChangeEvent(ByVal boundsChangeEvent As BoundsChangeEvent)
+        Overloads Sub onBoundsChangeEvent(ByVal boundsChangeEvent_ As BoundsChangeEvent)
     End Interface
 
 End Namespace

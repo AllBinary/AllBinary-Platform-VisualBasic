@@ -22,7 +22,7 @@ Namespace AllBinary
 
     Public Interface ProceduralAnimationInterfaceFactoryInterface
         Inherits BasicAnimationInterfaceFactoryInterface
-        Overloads Function getInstanceAnimation(ByVal animationInterface As Animation) As Animation
+        Overloads Function getInstanceAnimation(ByVal animationInterface_ As Animation) As Animation
     End Interface
 
 End Namespace

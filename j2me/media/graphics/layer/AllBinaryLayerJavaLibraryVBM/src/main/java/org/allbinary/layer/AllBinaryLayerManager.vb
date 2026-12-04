@@ -57,7 +57,7 @@ Namespace AllBinary
         If True Then
         Dim index As Integer = 0
         Do While index < size
-            Dim layerProcessorInterface As LayerProcessor = Me.f_basicLayerProcessorArray(index)
+            Dim layerProcessorInterface_ As LayerProcessor = Me.f_basicLayerProcessorArray(index)
         jcontinue1:
             index += 1
         Loop
@@ -66,32 +66,32 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overloads Overrides Sub append(ByVal layerInterface As AllBinaryLayer)
-        If Not (Me.contains(layerInterface)) Then
-            Me.appendProcessors(layerInterface)
-            MyBase.append(layerInterface)
+        Public Overloads Overrides Sub append(ByVal layerInterface_ As AllBinaryLayer)
+        If Not (Me.contains(layerInterface_)) Then
+            Me.appendProcessors(layerInterface_)
+            MyBase.append(layerInterface_)
         End If
         End Sub
     
 
-        Public Overloads Overrides Sub appendAt(ByVal layerInterface As AllBinaryLayer, ByVal index As Integer)
-        If Not (Me.contains(layerInterface)) Then
-            Me.appendProcessors(layerInterface)
-            MyBase.appendAt(layerInterface, index)
+        Public Overloads Overrides Sub appendAt(ByVal layerInterface_ As AllBinaryLayer, ByVal index As Integer)
+        If Not (Me.contains(layerInterface_)) Then
+            Me.appendProcessors(layerInterface_)
+            MyBase.appendAt(layerInterface_, index)
         End If
         End Sub
     
 
-        Public Overloads Sub appendProcessors(ByVal layerInterface As AllBinaryLayer)
-        Me.f_createLayerManagerEvent.setLayerInterface(layerInterface)
+        Public Overloads Sub appendProcessors(ByVal layerInterface_ As AllBinaryLayer)
+        Me.f_createLayerManagerEvent.setLayerInterface(layerInterface_)
         Me.f_layerManagerEventHandler.fireEvent(Me.f_createLayerManagerEvent)
-        Dim layerProcessorInterface As LayerProcessor = Nothing
+        Dim layerProcessorInterface_ As LayerProcessor = Nothing
         If True Then
         Dim index As Integer = Me.f_basicLayerProcessorArray.Length
         Do While (JR.preDec(index)) >= 0
-            layerProcessorInterface = Me.f_basicLayerProcessorArray(index)
-            If layerProcessorInterface.isProcessorLayer(layerInterface) Then
-                layerProcessorInterface.getLayerManager().append(layerInterface)
+            layerProcessorInterface_ = Me.f_basicLayerProcessorArray(index)
+            If layerProcessorInterface_.isProcessorLayer(layerInterface_) Then
+                layerProcessorInterface_.getLayerManager().append(layerInterface_)
             End If
         jcontinue2:
         Loop
@@ -100,31 +100,31 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overloads Overrides Sub remove(ByVal layerInterface As AllBinaryLayer)
-        Me.f_deleteLayerManagerEvent.setLayerInterface(layerInterface)
+        Public Overloads Overrides Sub remove(ByVal layerInterface_ As AllBinaryLayer)
+        Me.f_deleteLayerManagerEvent.setLayerInterface(layerInterface_)
         Me.f_layerManagerEventHandler.fireDeleteEvent(Me.f_deleteLayerManagerEvent)
-        Dim layerProcessorInterface As LayerProcessor = Nothing
+        Dim layerProcessorInterface_ As LayerProcessor = Nothing
         If True Then
         Dim index As Integer = Me.f_basicLayerProcessorArray.Length
         Do While (JR.preDec(index)) >= 0
-            layerProcessorInterface = Me.f_basicLayerProcessorArray(index)
-            layerProcessorInterface.getLayerManager().remove(layerInterface)
+            layerProcessorInterface_ = Me.f_basicLayerProcessorArray(index)
+            layerProcessorInterface_.getLayerManager().remove(layerInterface_)
         jcontinue3:
         Loop
         End If
         jbreak3:
-        MyBase.remove(layerInterface)
+        MyBase.remove(layerInterface_)
         End Sub
     
 
         Public Overridable Overloads Sub process()
-        Dim layerProcessorInterface As LayerProcessor = Nothing
+        Dim layerProcessorInterface_ As LayerProcessor = Nothing
         Dim size As Integer = Me.f_basicLayerProcessorArray.Length
         If True Then
         Dim index As Integer = 0
         Do While index < size
-            layerProcessorInterface = Me.f_basicLayerProcessorArray(index)
-            layerProcessorInterface.process(Me)
+            layerProcessorInterface_ = Me.f_basicLayerProcessorArray(index)
+            layerProcessorInterface_.process(Me)
         jcontinue4:
             index += 1
         Loop
@@ -134,13 +134,13 @@ Namespace AllBinary
     
 
         Public Overloads Overrides Sub cleanup()
-        Dim layerProcessorInterface As LayerProcessor = Nothing
+        Dim layerProcessorInterface_ As LayerProcessor = Nothing
         Dim size As Integer = Me.f_basicLayerProcessorArray.Length
         If True Then
         Dim index As Integer = 0
         Do While index < size
-            layerProcessorInterface = Me.f_basicLayerProcessorArray(index)
-            layerProcessorInterface.getLayerManager().cleanup()
+            layerProcessorInterface_ = Me.f_basicLayerProcessorArray(index)
+            layerProcessorInterface_.getLayerManager().cleanup()
         jcontinue5:
             index += 1
         Loop

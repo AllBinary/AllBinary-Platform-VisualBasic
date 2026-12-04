@@ -27,7 +27,7 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Function getInstance(ByVal canvasJPanel As CanvasJPanel) As GraphicItemInterface
+        Public Overridable Overloads Function getInstance(ByVal canvasJPanel_ As CanvasJPanel) As GraphicItemInterface
         Return New LinesGraphicItem()
         End Function
 

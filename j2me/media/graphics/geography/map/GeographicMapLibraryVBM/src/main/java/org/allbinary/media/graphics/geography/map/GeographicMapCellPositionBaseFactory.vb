@@ -26,8 +26,8 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Function getInstance(ByVal geographicMapInterface As BasicGeographicMap) As BasicGeographicMapCellPositionFactory
-        Return New BasicGeographicMapCellPositionFactory(geographicMapInterface)
+        Public Overridable Overloads Function getInstance(ByVal geographicMapInterface_ As BasicGeographicMap) As BasicGeographicMapCellPositionFactory
+        Return New BasicGeographicMapCellPositionFactory(geographicMapInterface_)
         End Function
     End Class
 

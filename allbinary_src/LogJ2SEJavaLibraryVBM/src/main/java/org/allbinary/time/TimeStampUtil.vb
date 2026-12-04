@@ -44,9 +44,9 @@ Namespace AllBinary
     
 
         Public Overridable Overloads Function getAsString() As String
-        Dim calendar As Calendar = Calendar.getInstance()
-        Dim [date] As [Date] = calendar.getTime()
-        Return Me.f_simpleDataFormat.format([date])
+        Dim calendar_ As Calendar = Calendar.getInstance()
+        Dim date_ As [Date] = calendar_.getTime()
+        Return Me.f_simpleDataFormat.format(date_)
         End Function
     End Class
 

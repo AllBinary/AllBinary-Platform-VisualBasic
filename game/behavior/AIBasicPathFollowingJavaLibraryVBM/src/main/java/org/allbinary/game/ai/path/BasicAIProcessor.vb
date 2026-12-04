@@ -33,20 +33,20 @@ Namespace AllBinary
         End Sub
     
 
-        Public Sub New(ByVal name As String, ByVal geographicMapCellHistory As GeographicMapCellHistory, ByVal geographicMapCellPathHistoryInfo As GeographicMapCellPathHistoryInfo, ByVal chosenPathList As BasicArrayList, ByVal angleInfo As AngleInfo, ByVal seed As Integer)
+        Public Sub New(ByVal name As String, ByVal geographicMapCellHistory_ As GeographicMapCellHistory, ByVal geographicMapCellPathHistoryInfo_ As GeographicMapCellPathHistoryInfo, ByVal chosenPathList As BasicArrayList, ByVal angleInfo_ As AngleInfo, ByVal seed As Integer)
             Me.jfields_BasicAIProcessor()
         Me.f_name = name
-        Me.f_geographicMapCellHistory = geographicMapCellHistory
+        Me.f_geographicMapCellHistory = geographicMapCellHistory_
         Me.f_geographicMapCellPositionBasicArrayList = chosenPathList
-        Me.f_geographicMapCellPathHistoryInfo = geographicMapCellPathHistoryInfo
+        Me.f_geographicMapCellPathHistoryInfo = geographicMapCellPathHistoryInfo_
         Me.setName(name)
-        Me.setNewPath(geographicMapCellHistory, chosenPathList)
-        Me.f_basicAI = New BasicDirectionAIHelper(Me.getName(), angleInfo)
+        Me.setNewPath(geographicMapCellHistory_, chosenPathList)
+        Me.f_basicAI = New BasicDirectionAIHelper(Me.getName(), angleInfo_)
         End Sub
     
 
-        Public Overloads Sub setNewPath(ByVal geographicMapCellHistory As GeographicMapCellHistory, ByVal chosenPathList As BasicArrayList)
-        Me.setGeographicMapCellHistory(geographicMapCellHistory)
+        Public Overloads Sub setNewPath(ByVal geographicMapCellHistory_ As GeographicMapCellHistory, ByVal chosenPathList As BasicArrayList)
+        Me.setGeographicMapCellHistory(geographicMapCellHistory_)
         Me.f_geographicMapCellPositionBasicArrayList = chosenPathList
         Me.init()
         End Sub
@@ -106,8 +106,8 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Sub setGeographicMapCellPathHistoryInfo(ByVal geographicMapCellPathHistoryInfo As GeographicMapCellPathHistoryInfo)
-        Me.f_geographicMapCellPathHistoryInfo = geographicMapCellPathHistoryInfo
+        Public Overridable Overloads Sub setGeographicMapCellPathHistoryInfo(ByVal geographicMapCellPathHistoryInfo_ As GeographicMapCellPathHistoryInfo)
+        Me.f_geographicMapCellPathHistoryInfo = geographicMapCellPathHistoryInfo_
         End Sub
     
 
@@ -116,8 +116,8 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Sub setGeographicMapCellHistory(ByVal geographicMapCellHistory As GeographicMapCellHistory)
-        Me.f_geographicMapCellHistory = geographicMapCellHistory
+        Public Overridable Overloads Sub setGeographicMapCellHistory(ByVal geographicMapCellHistory_ As GeographicMapCellHistory)
+        Me.f_geographicMapCellHistory = geographicMapCellHistory_
         End Sub
     End Class
 

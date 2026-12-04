@@ -63,10 +63,10 @@ Namespace AllBinary
 
         Public Overridable Overloads Sub registerAsService()
         Dim properties As ABHashtable = StdUtil.getInstance().createHashtable()
-        Dim serviceRegistration As ServiceRegistration = AllBinaryPreloaderActivator.f_context.registerService(AllBinaryPreloaderActivator.f_CRYPT_REGISTRY_NAME, New CryptServiceFactory(), properties)
-        Dim serviceReference As ServiceReference = serviceRegistration.getReference()
-        serviceReference = AllBinaryPreloaderActivator.f_context.getServiceReference(AllBinaryPreloaderActivator.f_CRYPT_REGISTRY_NAME)
-        If serviceReference Is Nothing Then
+        Dim serviceRegistration_ As ServiceRegistration = AllBinaryPreloaderActivator.f_context.registerService(AllBinaryPreloaderActivator.f_CRYPT_REGISTRY_NAME, New CryptServiceFactory(), properties)
+        Dim serviceReference_ As ServiceReference = serviceRegistration_.getReference()
+        serviceReference_ = AllBinaryPreloaderActivator.f_context.getServiceReference(AllBinaryPreloaderActivator.f_CRYPT_REGISTRY_NAME)
+        If serviceReference_ Is Nothing Then
         Throw JR.toThrow(New JException("No Such Service Reference"))
         End If
         End Sub

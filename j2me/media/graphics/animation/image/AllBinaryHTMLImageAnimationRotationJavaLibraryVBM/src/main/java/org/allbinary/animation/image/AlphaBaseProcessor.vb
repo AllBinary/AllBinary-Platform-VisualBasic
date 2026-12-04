@@ -36,7 +36,7 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Sub setAlpha(ByVal imageModifierUtil As ImageModifierUtil, ByVal originalImage As Image, ByVal imageToShow As Image, ByVal alpha As Integer)
+        Public Overridable Overloads Sub setAlpha(ByVal imageModifierUtil_ As ImageModifierUtil, ByVal originalImage As Image, ByVal imageToShow As Image, ByVal alpha As Integer)
         End Sub
     End Class
 

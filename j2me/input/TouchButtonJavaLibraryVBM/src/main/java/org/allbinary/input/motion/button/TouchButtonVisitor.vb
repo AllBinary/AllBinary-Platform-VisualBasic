@@ -26,7 +26,7 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Sub process(ByVal touchButtonInput As TouchButtonInput, ByVal [string] As String)
+        Public Overridable Overloads Sub process(ByVal touchButtonInput_ As TouchButtonInput, ByVal string_ As String)
         End Sub
     End Class
 

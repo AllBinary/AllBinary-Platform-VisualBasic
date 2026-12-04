@@ -36,9 +36,9 @@ Namespace AllBinary
         End Sub
     
 
-        Public Sub New(ByVal name As String, ByVal hashtable As ABHashtable, ByVal rectangleHashtable As ABHashtable, ByVal rectangleArrayHashtable As ABHashtable)
+        Public Sub New(ByVal name As String, ByVal hashtable_ As ABHashtable, ByVal rectangleHashtable As ABHashtable, ByVal rectangleArrayHashtable As ABHashtable)
             Me.jfields_BaseResourceAnimationInterfaceFactoryInterfaceFactory()
-        Me.f_hashtable = hashtable
+        Me.f_hashtable = hashtable_
         Me.f_rectangleHashtable = rectangleHashtable
         Me.f_rectangleArrayOfArraysHashtable = rectangleArrayHashtable
         Me.f_name = name
@@ -51,21 +51,21 @@ Namespace AllBinary
     
 
         Public Overridable Overloads Sub init(ByVal level As Integer)
-        Dim commonStrings As CommonStrings = CommonStrings.getInstance()
-        Me.f_logUtil.putF(JR.toString(New StringMaker().append("Available List of Animations: ").append(JR.toString(Me.f_hashtable))), Me, commonStrings.f_INIT)
+        Dim commonStrings_ As CommonStrings = CommonStrings.getInstance()
+        Me.f_logUtil.putF(JR.toString(New StringMaker().append("Available List of Animations: ").append(JR.toString(Me.f_hashtable))), Me, commonStrings_.f_INIT)
         Me.setInitialized(True)
         End Sub
     
 
-        Public Overridable Overloads Sub initImageCache(ByVal imageCache As ImageCache, ByVal level As Integer)
+        Public Overridable Overloads Sub initImageCache(ByVal imageCache_ As ImageCache, ByVal level As Integer)
         End Sub
     
 
-        Public Overridable Overloads Sub add(ByVal resource As String, ByVal animationInterfaceFactoryInterface As BasicAnimationInterfaceFactoryInterface)
+        Public Overridable Overloads Sub add(ByVal resource As String, ByVal animationInterfaceFactoryInterface_ As BasicAnimationInterfaceFactoryInterface)
         If Me.f_hashtable.containsKey(CObj(resource)) Then
             Throw JR.toThrow(New JException(JR.toString(New StringMaker().append("Resource Already Created: ").append(resource))))
         End If
-        Me.f_hashtable.put(resource, animationInterfaceFactoryInterface)
+        Me.f_hashtable.put(resource, animationInterfaceFactoryInterface_)
         End Sub
     
 
@@ -87,8 +87,8 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Sub addRectangle(ByVal resource As String, ByVal rectangle As Rectangle)
-        Me.f_rectangleHashtable.put(resource, rectangle)
+        Public Overridable Overloads Sub addRectangle(ByVal resource As String, ByVal rectangle_ As Rectangle)
+        Me.f_rectangleHashtable.put(resource, rectangle_)
         End Sub
     
 
@@ -114,8 +114,8 @@ Namespace AllBinary
     
 
         Public Overridable Overloads Function isLoadingLevel(ByVal level As Integer) As Boolean
-        Dim resourceLoadingLevelFactory As ResourceLoadingLevelFactory = ResourceLoadingLevelFactory.getInstance()
-        If level = resourceLoadingLevelFactory.f_LOAD_ALL.getLevel() Then
+        Dim resourceLoadingLevelFactory_ As ResourceLoadingLevelFactory = ResourceLoadingLevelFactory.getInstance()
+        If level = resourceLoadingLevelFactory_.f_LOAD_ALL.getLevel() Then
             Return True
         Else
             Return False

@@ -73,9 +73,9 @@ Namespace AllBinary
             If newName Is Nothing Then
             Throw JR.toThrow(New GraphicsException("No Name", Me, "disposeNewDialog"))
             End If
-            Dim workAreaJPanel As WorkAreaJPanel = New WorkAreaJPanel(newName, Me.f_dimension, JR.intValue(canvasWidth), JR.intValue(canvasHeight))
-            workAreaJPanel.setLayout(New GridLayout(1, 1))
-            Me.f_parent.add(CType(workAreaJPanel, WorkAreaJPanelInterface))
+            Dim workAreaJPanel_ As WorkAreaJPanel = New WorkAreaJPanel(newName, Me.f_dimension, JR.intValue(canvasWidth), JR.intValue(canvasHeight))
+            workAreaJPanel_.setLayout(New GridLayout(1, 1))
+            Me.f_parent.add(CType(workAreaJPanel_, WorkAreaJPanelInterface))
             Me.dispose()
         Catch jex3 As System.Exception
             Dim jt3 As Object = JR.throwable(jex3)

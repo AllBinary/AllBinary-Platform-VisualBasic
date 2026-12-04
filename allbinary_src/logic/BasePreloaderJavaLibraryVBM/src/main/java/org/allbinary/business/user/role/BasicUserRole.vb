@@ -65,8 +65,8 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Function equals(ByVal basicUserRole As BasicUserRole) As Boolean
-        If Me.getRoleId() = basicUserRole.getRoleId() Then
+        Public Overridable Overloads Function equals(ByVal basicUserRole_ As BasicUserRole) As Boolean
+        If Me.getRoleId() = basicUserRole_.getRoleId() Then
             Return True
         End If
         Return False

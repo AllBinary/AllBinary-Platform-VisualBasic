@@ -27,14 +27,14 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overloads Overrides Sub process(ByVal allbinaryLayerManager As AllBinaryLayerManager, ByVal analogLocationInputProcessor As AnalogLocationInputProcessor)
+        Public Overloads Overrides Sub process(ByVal allbinaryLayerManager_ As AllBinaryLayerManager, ByVal analogLocationInputProcessor_ As AnalogLocationInputProcessor)
         Dim analogLocationInputList As BasicArrayList = AnalogLocationInputFactory.getInstance().getList()
-        Dim analogLocationInput As AnalogLocationInput = Nothing
+        Dim analogLocationInput_ As AnalogLocationInput = Nothing
         If True Then
         Dim index As Integer = analogLocationInputList.size() - 1
         Do While index >= 0
-            analogLocationInput = CType(analogLocationInputList.[get](index), AnalogLocationInput)
-            analogLocationInputProcessor.process(allbinaryLayerManager, analogLocationInput)
+            analogLocationInput_ = CType(analogLocationInputList.[get](index), AnalogLocationInput)
+            analogLocationInputProcessor_.process(allbinaryLayerManager_, analogLocationInput_)
         jcontinue1:
             index -= 1
         Loop

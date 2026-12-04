@@ -27,7 +27,7 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Sub visit(ByVal tiledLayer As AllBinaryTiledLayer, ByVal cellPosition As GeographicMapCellPosition)
+        Public Overridable Overloads Sub visit(ByVal tiledLayer As AllBinaryTiledLayer, ByVal cellPosition_ As GeographicMapCellPosition)
         End Sub
 
         Private Sub jimpl_GeographicMapCellPositionFactoryInitVisitorInterface_visit_1(ByVal jp0 As AllBinaryTiledLayer, ByVal jp1 As GeographicMapCellPosition) Implements GeographicMapCellPositionFactoryInitVisitorInterface.visit

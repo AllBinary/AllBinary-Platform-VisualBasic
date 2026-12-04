@@ -36,12 +36,12 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Function getInstance(ByVal basicColor As BasicColor, ByVal forThreedCanvas As Boolean) As ColorFillBasePaintable
+        Public Overridable Overloads Function getInstance(ByVal basicColor_ As BasicColor, ByVal forThreedCanvas As Boolean) As ColorFillBasePaintable
         Dim operatingSystem As GenericOperatingSystem = OperatingSystemFactory.getInstance().getOperatingSystemInstance()
         If operatingSystem.isOverScan() Then
-            Return New OverScanColorFillPaintable(basicColor)
+            Return New OverScanColorFillPaintable(basicColor_)
         Else
-            Return New ColorFillPaintable(basicColor)
+            Return New ColorFillPaintable(basicColor_)
         End If
         End Function
     End Class

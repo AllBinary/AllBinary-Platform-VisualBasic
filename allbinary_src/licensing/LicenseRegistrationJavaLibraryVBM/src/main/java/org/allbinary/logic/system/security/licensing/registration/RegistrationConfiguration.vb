@@ -51,8 +51,8 @@ Namespace AllBinary
             Dim jt1 As Object = JR.throwable(jex1)
             If TypeOf jt1 Is JException Then
                 Dim e As JException = jt1
-            Dim commonStrings As CommonStrings = CommonStrings.getInstance()
-            Me.f_logUtil.put(commonStrings.f_EXCEPTION, Me, commonStrings.f_CONSTRUCTOR, e)
+            Dim commonStrings_ As CommonStrings = CommonStrings.getInstance()
+            Me.f_logUtil.put(commonStrings_.f_EXCEPTION, Me, commonStrings_.f_CONSTRUCTOR, e)
             Else
                 Throw
             End If
@@ -68,23 +68,23 @@ Namespace AllBinary
         Public Overloads Sub read()
         Dim fileInputStreamFactory As FileStreamFactory = FileStreamFactory.getInstance()
         Dim fileInputStream As InputStream = fileInputStreamFactory.getFileInputStreamInstance(StringUtil.getInstance().f_EMPTY_STRING, Me.f_FILE)
-        Dim dataInputStream As DataInputStream = New DataInputStream(fileInputStream)
-        Me.setRegistrationCode(dataInputStream.readUTF())
+        Dim dataInputStream_ As DataInputStream = New DataInputStream(fileInputStream)
+        Me.setRegistrationCode(dataInputStream_.readUTF())
         PreLogUtil.put(JR.toString(New StringMaker().append("Read Configuration: ").append(JR.toString(Me))), Me, "read")
         End Sub
     
 
         Public Overridable Overloads Sub write()
-        Dim dataOutputStream As AbDataOutputStream = Nothing
+        Dim dataOutputStream_ As AbDataOutputStream = Nothing
         Try
             Me.f_logUtil.putF(JR.toString(New StringMaker().append("Write Configuration: ").append(JR.toString(Me))), Me, "write")
             Dim fileInputStreamFactory As FileStreamFactory = FileStreamFactory.getInstance()
             Dim fileOutputStream As OutputStream = fileInputStreamFactory.getFileOutputStreamInstance(StringUtil.getInstance().f_EMPTY_STRING, Me.f_FILE)
-            dataOutputStream = New AbDataOutputStream(fileOutputStream)
-            dataOutputStream.writeUTF(Me.getRegistrationCode())
-            dataOutputStream.flush()
+            dataOutputStream_ = New AbDataOutputStream(fileOutputStream)
+            dataOutputStream_.writeUTF(Me.getRegistrationCode())
+            dataOutputStream_.flush()
         Finally
-            StreamUtil.getInstance().close(dataOutputStream)
+            StreamUtil.getInstance().close(dataOutputStream_)
         End Try
         End Sub
     

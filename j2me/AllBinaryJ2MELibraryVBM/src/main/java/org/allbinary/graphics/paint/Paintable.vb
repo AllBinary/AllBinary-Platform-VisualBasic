@@ -27,15 +27,15 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Sub setBasicColorP(ByVal basicColor As BasicColor)
+        Public Overridable Overloads Sub setBasicColorP(ByVal basicColor_ As BasicColor)
         End Sub
     
 
-        Public Overridable Overloads Sub paint(ByVal graphics As Graphics)
+        Public Overridable Overloads Sub paint(ByVal graphics_ As Graphics)
         End Sub
     
 
-        Public Overridable Overloads Sub paintThreed(ByVal graphics As Graphics)
+        Public Overridable Overloads Sub paintThreed(ByVal graphics_ As Graphics)
         End Sub
 
         Private Sub jimpl_PaintableInterface_paint_1(ByVal jp0 As Graphics) Implements PaintableInterface.paint

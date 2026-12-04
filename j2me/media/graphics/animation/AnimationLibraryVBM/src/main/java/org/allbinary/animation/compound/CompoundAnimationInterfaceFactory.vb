@@ -26,9 +26,9 @@ Namespace AllBinary
         Public f_animationBehaviorFactory As AnimationBehaviorFactory
     
 
-        Public Sub New(ByVal basicAnimationInterfaceFactoryInterfaceArray As AnimationInterfaceFactoryInterface(), ByVal animationBehaviorFactory As AnimationBehaviorFactory)
+        Public Sub New(ByVal basicAnimationInterfaceFactoryInterfaceArray As AnimationInterfaceFactoryInterface(), ByVal animationBehaviorFactory_ As AnimationBehaviorFactory)
         Me.f_basicAnimationInterfaceFactoryInterfaceArrayP = basicAnimationInterfaceFactoryInterfaceArray
-        Me.f_animationBehaviorFactory = animationBehaviorFactory
+        Me.f_animationBehaviorFactory = animationBehaviorFactory_
         End Sub
     
 
@@ -63,12 +63,12 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Sub setInitialScale(ByVal scaleProperties As ScaleProperties)
+        Public Overridable Overloads Sub setInitialScale(ByVal scaleProperties_ As ScaleProperties)
         Dim size As Integer = Me.f_basicAnimationInterfaceFactoryInterfaceArrayP.Length
         If True Then
         Dim index As Integer = 0
         Do While index < size
-            Me.f_basicAnimationInterfaceFactoryInterfaceArrayP(index).setInitialScale(scaleProperties)
+            Me.f_basicAnimationInterfaceFactoryInterfaceArrayP(index).setInitialScale(scaleProperties_)
         jcontinue2:
             index += 1
         Loop

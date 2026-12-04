@@ -54,8 +54,8 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Function isConvertableTo(ByVal mediaData As MediaData) As Boolean
-        If (JR.same(Me, MediaDataFactory.getInstance().f_GIF)) AndAlso (JR.same(mediaData, MediaDataFactory.getInstance().f_JPG)) Then
+        Public Overridable Overloads Function isConvertableTo(ByVal mediaData_ As MediaData) As Boolean
+        If (JR.same(Me, MediaDataFactory.getInstance().f_GIF)) AndAlso (JR.same(mediaData_, MediaDataFactory.getInstance().f_JPG)) Then
             Return True
         End If
         Return False
@@ -68,9 +68,9 @@ Namespace AllBinary
     
 
         Public Shared Overloads Function [get](ByVal a_Name As String) As MediaData
-        Dim mediaData As MediaData = CType(MediaData.f_hashMap.[get](a_Name), MediaData)
-        If mediaData IsNot Nothing Then
-            Return mediaData
+        Dim mediaData_ As MediaData = CType(MediaData.f_hashMap.[get](a_Name), MediaData)
+        If mediaData_ IsNot Nothing Then
+            Return mediaData_
         Else
             Throw JR.toThrow(New JException("No Such MediaData"))
         End If

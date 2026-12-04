@@ -41,8 +41,8 @@ Namespace AllBinary
         If True Then
         Dim index As Integer = 0
         Do While index < images.Length
-            Dim image As Image = images(index)
-            images(index) = ImageScaleUtil.getInstance().createImage2(GameFeatureImageCacheFactory.getInstance(), image, (CSng(width)) / 2, CSng(image.getWidth()), CSng(height), CSng(image.getHeight()), False)
+            Dim image_ As Image = images(index)
+            images(index) = ImageScaleUtil.getInstance().createImage2(GameFeatureImageCacheFactory.getInstance(), image_, (CSng(width)) / 2, CSng(image_.getWidth()), CSng(height), CSng(image_.getHeight()), False)
         jcontinue1:
             index += 1
         Loop
@@ -52,8 +52,8 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Function scale(ByVal image As Image, ByVal width As Integer, ByVal height As Integer) As Image
-        Return ImageScaleUtil.getInstance().createImage2(GameFeatureImageCacheFactory.getInstance(), image, CSng(width), CSng(image.getWidth()), CSng(height), CSng(image.getHeight()), False)
+        Public Overridable Overloads Function scale(ByVal image_ As Image, ByVal width As Integer, ByVal height As Integer) As Image
+        Return ImageScaleUtil.getInstance().createImage2(GameFeatureImageCacheFactory.getInstance(), image_, CSng(width), CSng(image_.getWidth()), CSng(height), CSng(image_.getHeight()), False)
         End Function
     End Class
 

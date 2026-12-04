@@ -49,8 +49,8 @@ Namespace AllBinary
             Dim jt1 As Object = JR.throwable(jex1)
             If TypeOf jt1 Is JException Then
                 Dim e As JException = jt1
-            Dim commonStrings As CommonStrings = CommonStrings.getInstance()
-            Me.f_logUtil.put(commonStrings.f_EXCEPTION, Me, commonStrings.f_CONSTRUCTOR, e)
+            Dim commonStrings_ As CommonStrings = CommonStrings.getInstance()
+            Me.f_logUtil.put(commonStrings_.f_EXCEPTION, Me, commonStrings_.f_CONSTRUCTOR, e)
             Else
                 Throw
             End If
@@ -61,8 +61,8 @@ Namespace AllBinary
         Public Overloads Sub read()
         Dim fileInputStreamFactory As FileStreamFactory = FileStreamFactory.getInstance()
         Dim fileInputStream As InputStream = fileInputStreamFactory.getFileInputStreamInstance(StringUtil.getInstance().f_EMPTY_STRING, Me.f_FILE)
-        Dim dataInputStream As AbDataInputStream = New AbDataInputStream(fileInputStream)
-        Dim fullScreen As Integer = dataInputStream.readInt()
+        Dim dataInputStream_ As AbDataInputStream = New AbDataInputStream(fileInputStream)
+        Dim fullScreen As Integer = dataInputStream_.readInt()
         If fullScreen = 0 Then
             Me.setFullscreen(False)
         ElseIf fullScreen = 1 Then
@@ -70,7 +70,7 @@ Namespace AllBinary
         Else
             Throw JR.toThrow(New JException("Invalid FullScreen ActivityConfiguration"))
         End If
-        Dim progressBarView As Integer = dataInputStream.readInt()
+        Dim progressBarView As Integer = dataInputStream_.readInt()
         If progressBarView = 0 Then
             Me.setProgressBarView(False)
         ElseIf progressBarView = 1 Then
@@ -78,7 +78,7 @@ Namespace AllBinary
         Else
             Throw JR.toThrow(New JException("Invalid ProgressBarView ActivityConfiguration"))
         End If
-        Dim showTitleBar As Integer = dataInputStream.readInt()
+        Dim showTitleBar As Integer = dataInputStream_.readInt()
         If showTitleBar = 0 Then
             Me.setShowTitleBar(False)
         ElseIf showTitleBar = 1 Then
@@ -91,29 +91,29 @@ Namespace AllBinary
     
 
         Public Overridable Overloads Sub write()
-        Dim closeable As Closeable = NullCloseable.f_NULL_CLOSEABLE
+        Dim closeable_ As Closeable = NullCloseable.f_NULL_CLOSEABLE
         Try
             Me.f_logUtil.putF("Write Configuration: " & JR.str(JR.toString(Me)), Me, "write")
             Dim fileInputStreamFactory As FileStreamFactory = FileStreamFactory.getInstance()
             Dim fileOutputStream As OutputStream = fileInputStreamFactory.getFileOutputStreamInstance(StringUtil.getInstance().f_EMPTY_STRING, Me.f_FILE)
-            Dim dataOutputStream As AbDataOutputStream = New AbDataOutputStream(fileOutputStream)
-            closeable = dataOutputStream
+            Dim dataOutputStream_ As AbDataOutputStream = New AbDataOutputStream(fileOutputStream)
+            closeable_ = dataOutputStream_
             If Me.isFullscreen() Then
-                dataOutputStream.writeInt(1)
+                dataOutputStream_.writeInt(1)
             Else
-                dataOutputStream.writeInt(0)
+                dataOutputStream_.writeInt(0)
             End If
             If Me.isProgressBarView() Then
-                dataOutputStream.writeInt(1)
+                dataOutputStream_.writeInt(1)
             Else
-                dataOutputStream.writeInt(0)
+                dataOutputStream_.writeInt(0)
             End If
             If Me.isShowTitleBar() Then
-                dataOutputStream.writeInt(1)
+                dataOutputStream_.writeInt(1)
             Else
-                dataOutputStream.writeInt(0)
+                dataOutputStream_.writeInt(0)
             End If
-            dataOutputStream.flush()
+            dataOutputStream_.flush()
         Catch jex2 As System.Exception
             Dim jt2 As Object = JR.throwable(jex2)
             If TypeOf jt2 Is JException Then
@@ -123,15 +123,15 @@ Namespace AllBinary
                 Throw
             End If
         Finally
-            StreamUtil.getInstance().close(closeable)
+            StreamUtil.getInstance().close(closeable_)
         End Try
         End Sub
     
 
         Public Overridable Overloads Sub update(ByVal gameFeature As Feature)
         If JR.same(gameFeature, MainFeatureFactory.getInstance().f_FULL_SCREEN) Then
-            Dim features As Features = Features.getInstance()
-            If features.isFeature(gameFeature) Then
+            Dim features_ As Features = Features.getInstance()
+            If features_.isFeature(gameFeature) Then
                 If Not (Me.isFullscreen()) Then
                     Me.setFullscreen(True)
                     Me.write()

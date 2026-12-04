@@ -50,13 +50,13 @@ Namespace AllBinary
     
 
         Public Overridable Overloads Sub init(ByVal columns As Integer, ByVal rows As Integer)
-        Dim commonStrings As CommonStrings = CommonStrings.getInstance()
+        Dim commonStrings_ As CommonStrings = CommonStrings.getInstance()
         Dim stringBuffer As StringMaker = New StringMaker()
         stringBuffer.append("Init: columns: ")
         stringBuffer.appendint(columns)
         stringBuffer.append(" rows: ")
         stringBuffer.appendint(rows)
-        Me.f_logUtil.putF(JR.toString(stringBuffer), Me, commonStrings.f_INIT)
+        Me.f_logUtil.putF(JR.toString(stringBuffer), Me, commonStrings_.f_INIT)
         Me.f_cellPositionArray = JR.newArray2(Of CellPosition)(columns, rows)
         Me.f_columns = columns
         Me.f_rows = rows
@@ -87,8 +87,8 @@ Namespace AllBinary
             Dim jt1 As Object = JR.throwable(jex1)
             If TypeOf jt1 Is JException Then
                 Dim e As JException = jt1
-            Dim commonStrings As CommonStrings = CommonStrings.getInstance()
-            Me.f_logUtil.put(JR.toString(New StringMaker().append("columns: ").appendint(Me.getColumns()).append(" rows: ").appendint(Me.getRows()).append(" col: ").appendint(i_column).append(" row: ").appendint(i_row)), Me, commonStrings.f_GET_INSTANCE, e)
+            Dim commonStrings_ As CommonStrings = CommonStrings.getInstance()
+            Me.f_logUtil.put(JR.toString(New StringMaker().append("columns: ").appendint(Me.getColumns()).append(" rows: ").appendint(Me.getRows()).append(" col: ").appendint(i_column).append(" row: ").appendint(i_row)), Me, commonStrings_.f_GET_INSTANCE, e)
             Return Me.f_NONE
             Else
                 Throw

@@ -30,10 +30,10 @@ Namespace AllBinary
         End Sub
     
 
-        Public Sub New(ByVal parent As Object, ByVal geographicMapCellPosition As GeographicMapCellPosition)
+        Public Sub New(ByVal parent As Object, ByVal geographicMapCellPosition_ As GeographicMapCellPosition)
             Me.jfields_PathFindingNode()
         Me.f_parent = parent
-        Me.setGeographicMapCellPositionP(geographicMapCellPosition)
+        Me.setGeographicMapCellPositionP(geographicMapCellPosition_)
         If JR.same(Me.f_geographicMapCellPosition, SimpleGeographicMapCellPositionFactory.f_NULL_GEOGRAPHIC_MAP_CELL_POSITION) Then
             Throw JR.toThrow(New JException("No GeographicMapCellPosition"))
         End If
@@ -45,8 +45,8 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Sub setGeographicMapCellPositionP(ByVal geographicMapCellPosition As GeographicMapCellPosition)
-        Me.f_geographicMapCellPosition = geographicMapCellPosition
+        Public Overridable Overloads Sub setGeographicMapCellPositionP(ByVal geographicMapCellPosition_ As GeographicMapCellPosition)
+        Me.f_geographicMapCellPosition = geographicMapCellPosition_
         End Sub
     
 
@@ -56,11 +56,11 @@ Namespace AllBinary
         stringBuffer.append(CommonLabels.getInstance().f_COLON_SEP)
         stringBuffer.append(" Path: ")
         stringBuffer.append(JR.toString(Me.f_geographicMapCellPosition))
-        Dim pathFindingNode As PathFindingNode = Me.getParentP()
-        Do While pathFindingNode IsNot Nothing
-            stringBuffer.append(JR.toString(pathFindingNode.f_geographicMapCellPosition))
+        Dim pathFindingNode_ As PathFindingNode = Me.getParentP()
+        Do While pathFindingNode_ IsNot Nothing
+            stringBuffer.append(JR.toString(pathFindingNode_.f_geographicMapCellPosition))
             stringBuffer.append(CommonSeps.getInstance().f_SPACE)
-            pathFindingNode = pathFindingNode.getParentP()
+            pathFindingNode_ = pathFindingNode_.getParentP()
         jcontinue1:
         Loop
         jbreak1:

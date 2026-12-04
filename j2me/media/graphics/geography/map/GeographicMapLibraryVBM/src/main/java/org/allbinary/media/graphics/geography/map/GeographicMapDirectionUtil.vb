@@ -52,21 +52,21 @@ Namespace AllBinary
         Dim fromRow As Integer = fromGeographicMapCellPosition.getRow()
         Dim goColumn As Integer = toGeographicMapCellPosition.getColumn()
         Dim goRow As Integer = toGeographicMapCellPosition.getRow()
-        Dim directionFactory As DirectionFactory = DirectionFactory.getInstance()
+        Dim directionFactory_ As DirectionFactory = DirectionFactory.getInstance()
         If (fromColumn - 1) = goColumn Then
-            Return directionFactory.f_LEFT
+            Return directionFactory_.f_LEFT
         ElseIf (fromColumn + 1) = goColumn Then
-            Return directionFactory.f_RIGHT
+            Return directionFactory_.f_RIGHT
         ElseIf (fromRow - 1) = goRow Then
-            Return directionFactory.f_UP
+            Return directionFactory_.f_UP
         ElseIf (fromRow + 1) = goRow Then
-            Return directionFactory.f_DOWN
+            Return directionFactory_.f_DOWN
         ElseIf JR.same(fromGeographicMapCellPosition, toGeographicMapCellPosition) Then
-            Return directionFactory.f_NO_DIRECTION
+            Return directionFactory_.f_NO_DIRECTION
         ElseIf (fromRow = goRow) AndAlso (fromColumn = goColumn) Then
             Throw JR.toThrow(New JException(Me.f_MESSAGE))
         End If
-        Return directionFactory.f_NOT_BORDERED_WITH
+        Return directionFactory_.f_NOT_BORDERED_WITH
         End Function
     
 
@@ -75,37 +75,37 @@ Namespace AllBinary
         Dim fromRow As Integer = fromGeographicMapCellPosition.getRow()
         Dim goColumn As Integer = toGeographicMapCellPosition.getColumn()
         Dim goRow As Integer = toGeographicMapCellPosition.getRow()
-        Dim directionFactory As DirectionFactory = DirectionFactory.getInstance()
+        Dim directionFactory_ As DirectionFactory = DirectionFactory.getInstance()
         If fromRow = goRow Then
             If (fromColumn - 1) = goColumn Then
-                Return directionFactory.f_LEFT
+                Return directionFactory_.f_LEFT
             ElseIf (fromColumn + 1) = goColumn Then
-                Return directionFactory.f_RIGHT
+                Return directionFactory_.f_RIGHT
             End If
         ElseIf (fromRow - 1) = goRow Then
             If fromColumn = goColumn Then
-                Return directionFactory.f_UP
+                Return directionFactory_.f_UP
             End If
             If (fromColumn - 1) = goColumn Then
-                Return directionFactory.f_UP_LEFT
+                Return directionFactory_.f_UP_LEFT
             ElseIf (fromColumn + 1) = goColumn Then
-                Return directionFactory.f_UP_RIGHT
+                Return directionFactory_.f_UP_RIGHT
             End If
         ElseIf (fromRow + 1) = goRow Then
             If fromColumn = goColumn Then
-                Return directionFactory.f_DOWN
+                Return directionFactory_.f_DOWN
             End If
             If (fromColumn - 1) = goColumn Then
-                Return directionFactory.f_DOWN_LEFT
+                Return directionFactory_.f_DOWN_LEFT
             ElseIf (fromColumn + 1) = goColumn Then
-                Return directionFactory.f_DOWN_RIGHT
+                Return directionFactory_.f_DOWN_RIGHT
             End If
         ElseIf JR.same(fromGeographicMapCellPosition, toGeographicMapCellPosition) Then
-            Return directionFactory.f_NO_DIRECTION
+            Return directionFactory_.f_NO_DIRECTION
         ElseIf (fromRow = goRow) AndAlso (fromColumn = goColumn) Then
             Throw JR.toThrow(New JException(Me.f_MESSAGE))
         End If
-        Return directionFactory.f_NOT_BORDERED_WITH
+        Return directionFactory_.f_NOT_BORDERED_WITH
         End Function
     
 
@@ -114,20 +114,20 @@ Namespace AllBinary
         Dim fromRow As Integer = fromGeographicMapCellPosition.getRow()
         Dim goColumn As Integer = toGeographicMapCellPosition.getColumn()
         Dim goRow As Integer = toGeographicMapCellPosition.getRow()
-        Dim directionFactory As DirectionFactory = DirectionFactory.getInstance()
+        Dim directionFactory_ As DirectionFactory = DirectionFactory.getInstance()
         If fromColumn > goColumn Then
-            Return directionFactory.f_LEFT
+            Return directionFactory_.f_LEFT
         ElseIf fromColumn < goColumn Then
-            Return directionFactory.f_RIGHT
+            Return directionFactory_.f_RIGHT
         ElseIf fromRow > goRow Then
-            Return directionFactory.f_UP
+            Return directionFactory_.f_UP
         ElseIf fromRow < goRow Then
-            Return directionFactory.f_DOWN
+            Return directionFactory_.f_DOWN
         End If
-        Dim stringMaker As StringMaker = New StringMaker()
-        Dim [string] As String = JR.toString(stringMaker.append(CellPosition.toStringCellPosition(fromGeographicMapCellPosition)).append(" == ").append(CellPosition.toStringCellPosition(toGeographicMapCellPosition)))
-        stringMaker.delete(0, stringMaker.length())
-        Throw JR.toThrow(New JException(JR.toString(stringMaker.append("Error: ").append([string]))))
+        Dim stringMaker_ As StringMaker = New StringMaker()
+        Dim string_ As String = JR.toString(stringMaker_.append(CellPosition.toStringCellPosition(fromGeographicMapCellPosition)).append(" == ").append(CellPosition.toStringCellPosition(toGeographicMapCellPosition)))
+        stringMaker_.delete(0, stringMaker_.length())
+        Throw JR.toThrow(New JException(JR.toString(stringMaker_.append("Error: ").append(string_))))
         End Function
     
 
@@ -136,30 +136,30 @@ Namespace AllBinary
         Dim fromRow As Integer = fromGeographicMapCellPosition.getRow()
         Dim goColumn As Integer = toGeographicMapCellPosition.getColumn()
         Dim goRow As Integer = toGeographicMapCellPosition.getRow()
-        Dim directionFactory As DirectionFactory = DirectionFactory.getInstance()
+        Dim directionFactory_ As DirectionFactory = DirectionFactory.getInstance()
         If JR.same(fromGeographicMapCellPosition, toGeographicMapCellPosition) Then
-            Return directionFactory.f_NO_DIRECTION
+            Return directionFactory_.f_NO_DIRECTION
         ElseIf fromRow = goRow Then
             If fromColumn > goColumn Then
-                Return directionFactory.f_LEFT
+                Return directionFactory_.f_LEFT
             ElseIf fromColumn < goColumn Then
-                Return directionFactory.f_RIGHT
+                Return directionFactory_.f_RIGHT
             End If
         ElseIf fromRow > goRow Then
             If fromColumn > goColumn Then
-                Return directionFactory.f_UP_LEFT
+                Return directionFactory_.f_UP_LEFT
             ElseIf fromColumn < goColumn Then
-                Return directionFactory.f_UP_RIGHT
+                Return directionFactory_.f_UP_RIGHT
             ElseIf fromColumn = goColumn Then
-                Return directionFactory.f_UP
+                Return directionFactory_.f_UP
             End If
         ElseIf fromRow < goRow Then
             If fromColumn > goColumn Then
-                Return directionFactory.f_DOWN_LEFT
+                Return directionFactory_.f_DOWN_LEFT
             ElseIf fromColumn < goColumn Then
-                Return directionFactory.f_DOWN_RIGHT
+                Return directionFactory_.f_DOWN_RIGHT
             ElseIf fromColumn = goColumn Then
-                Return directionFactory.f_DOWN
+                Return directionFactory_.f_DOWN
             End If
         End If
         Dim stringBuffer As StringMaker = New StringMaker()

@@ -36,23 +36,23 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Sub disable(ByVal inputProcessorArray As GameInputProcessor(), ByVal collidableDestroyableDamageableLayer As CollidableDestroyableDamageableLayer)
-        inputProcessorArray(Canvas.f_UP) = New SpecialUpGameInputProcessor(collidableDestroyableDamageableLayer)
-        inputProcessorArray(Canvas.f_DOWN) = New SpecialDownGameInputProcessor(collidableDestroyableDamageableLayer)
-        inputProcessorArray(Canvas.f_RIGHT) = New SpecialRightGameInputProcessor(collidableDestroyableDamageableLayer)
-        inputProcessorArray(Canvas.f_LEFT) = New SpecialLeftGameInputProcessor(collidableDestroyableDamageableLayer)
-        inputProcessorArray(Canvas.f_KEY_NUM0) = New Special1GameInputProcessor(collidableDestroyableDamageableLayer)
-        inputProcessorArray(Canvas.f_KEY_NUM5) = New Special3GameInputProcessor(collidableDestroyableDamageableLayer)
+        Public Overridable Overloads Sub disable(ByVal inputProcessorArray As GameInputProcessor(), ByVal collidableDestroyableDamageableLayer_ As CollidableDestroyableDamageableLayer)
+        inputProcessorArray(Canvas.f_UP) = New SpecialUpGameInputProcessor(collidableDestroyableDamageableLayer_)
+        inputProcessorArray(Canvas.f_DOWN) = New SpecialDownGameInputProcessor(collidableDestroyableDamageableLayer_)
+        inputProcessorArray(Canvas.f_RIGHT) = New SpecialRightGameInputProcessor(collidableDestroyableDamageableLayer_)
+        inputProcessorArray(Canvas.f_LEFT) = New SpecialLeftGameInputProcessor(collidableDestroyableDamageableLayer_)
+        inputProcessorArray(Canvas.f_KEY_NUM0) = New Special1GameInputProcessor(collidableDestroyableDamageableLayer_)
+        inputProcessorArray(Canvas.f_KEY_NUM5) = New Special3GameInputProcessor(collidableDestroyableDamageableLayer_)
         End Sub
     
 
-        Public Overridable Overloads Sub enable(ByVal inputProcessorArray As GameInputProcessor(), ByVal collidableDestroyableDamageableLayer As CollidableDestroyableDamageableLayer)
-        inputProcessorArray(Canvas.f_UP) = New SpecialAnalogUpGameInputProcessor(collidableDestroyableDamageableLayer)
-        inputProcessorArray(Canvas.f_DOWN) = New SpecialAnalogDownGameInputProcessor(collidableDestroyableDamageableLayer)
-        inputProcessorArray(Canvas.f_RIGHT) = New SpecialAnalogRightGameInputProcessor(collidableDestroyableDamageableLayer)
-        inputProcessorArray(Canvas.f_LEFT) = New SpecialAnalogLeftGameInputProcessor(collidableDestroyableDamageableLayer)
-        inputProcessorArray(Canvas.f_KEY_NUM0) = New SpecialAnalogLeftTriggerGameInputProcessor(collidableDestroyableDamageableLayer)
-        inputProcessorArray(Canvas.f_KEY_NUM5) = New SpecialAnalogRightTriggerGameInputProcessor(collidableDestroyableDamageableLayer)
+        Public Overridable Overloads Sub enable(ByVal inputProcessorArray As GameInputProcessor(), ByVal collidableDestroyableDamageableLayer_ As CollidableDestroyableDamageableLayer)
+        inputProcessorArray(Canvas.f_UP) = New SpecialAnalogUpGameInputProcessor(collidableDestroyableDamageableLayer_)
+        inputProcessorArray(Canvas.f_DOWN) = New SpecialAnalogDownGameInputProcessor(collidableDestroyableDamageableLayer_)
+        inputProcessorArray(Canvas.f_RIGHT) = New SpecialAnalogRightGameInputProcessor(collidableDestroyableDamageableLayer_)
+        inputProcessorArray(Canvas.f_LEFT) = New SpecialAnalogLeftGameInputProcessor(collidableDestroyableDamageableLayer_)
+        inputProcessorArray(Canvas.f_KEY_NUM0) = New SpecialAnalogLeftTriggerGameInputProcessor(collidableDestroyableDamageableLayer_)
+        inputProcessorArray(Canvas.f_KEY_NUM5) = New SpecialAnalogRightTriggerGameInputProcessor(collidableDestroyableDamageableLayer_)
         End Sub
     End Class
 

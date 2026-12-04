@@ -42,34 +42,34 @@ Namespace AllBinary
         End Function
     
 
-        Public Shared Overloads Sub init(ByVal soundsFactoryInterface As SoundsFactoryInterface)
-        Dim logUtil As LogUtil = LogUtil.getInstance()
+        Public Shared Overloads Sub init(ByVal soundsFactoryInterface_ As SoundsFactoryInterface)
+        Dim logUtil_ As LogUtil = LogUtil.getInstance()
         Dim commonString As CommonStrings = CommonStrings.getInstance()
-        logUtil.putF(commonString.f_START, AllBinaryMediaManager.f_THIS, commonString.f_INIT)
+        logUtil_.putF(commonString.f_START, AllBinaryMediaManager.f_THIS, commonString.f_INIT)
         ProgressCanvasFactory.getInstance().addNormalPortion(50, "Media Manager")
-        Call New Sounds(soundsFactoryInterface).init()
+        Call New Sounds(soundsFactoryInterface_).init()
         End Sub
     
 
-        Public Shared Overloads Sub shutdown(ByVal soundsFactoryInterface As SoundsFactoryInterface)
-        Call New Sounds(soundsFactoryInterface).stopAll()
-        Call New Sounds(soundsFactoryInterface).closeAll()
+        Public Shared Overloads Sub shutdown(ByVal soundsFactoryInterface_ As SoundsFactoryInterface)
+        Call New Sounds(soundsFactoryInterface_).stopAll()
+        Call New Sounds(soundsFactoryInterface_).closeAll()
         TsUtil.getInstance().gc()
         End Sub
     
 
         Public Shared Overloads Function createPlayerFromInputStream(ByVal stream As InputStream, ByVal type As String) As Player
-        Dim logUtil As LogUtil = LogUtil.getInstance()
+        Dim logUtil_ As LogUtil = LogUtil.getInstance()
         Dim commonString As CommonStrings = CommonStrings.getInstance()
-        logUtil.putF(commonString.f_START, AllBinaryMediaManager.f_THIS, "creatPlayer(InputStream)")
+        logUtil_.putF(commonString.f_START, AllBinaryMediaManager.f_THIS, "creatPlayer(InputStream)")
         Return CType(NoPlayer.f_NO_PLAYER, Player)
         End Function
     
 
         Public Shared Overloads Function createPlayer(ByVal locator As String) As Player
-        Dim logUtil As LogUtil = LogUtil.getInstance()
+        Dim logUtil_ As LogUtil = LogUtil.getInstance()
         Dim commonString As CommonStrings = CommonStrings.getInstance()
-        logUtil.putF(commonString.f_START, AllBinaryMediaManager.f_THIS, "creatPlayer(locator)")
+        logUtil_.putF(commonString.f_START, AllBinaryMediaManager.f_THIS, "creatPlayer(locator)")
         Return CType(NoPlayer.f_NO_PLAYER, Player)
         End Function
     

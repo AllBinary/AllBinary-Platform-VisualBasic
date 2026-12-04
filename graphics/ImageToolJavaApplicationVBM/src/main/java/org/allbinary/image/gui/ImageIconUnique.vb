@@ -37,8 +37,8 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Sub setId(ByVal id As Integer)
-        Me.f_id = id
+        Public Overridable Overloads Sub setId(ByVal id_ As Integer)
+        Me.f_id = id_
         End Sub
     End Class
 

@@ -31,12 +31,12 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overloads Function getAll(ByVal geographicMapInterface As BasicGeographicMap, ByVal layerInterface As AllBinaryLayer, ByVal reusableList As BasicArrayList) As BasicArrayList
+        Public Overloads Function getAll(ByVal geographicMapInterface_ As BasicGeographicMap, ByVal layerInterface_ As AllBinaryLayer, ByVal reusableList As BasicArrayList) As BasicArrayList
         reusableList.clear()
-        Dim topLeftGeographicMapCellPosition As GeographicMapCellPosition = geographicMapInterface.getCellPositionAtXYNoThrow(layerInterface.getXP(), layerInterface.getYP())
-        Dim topRightGeographicMapCellPosition As GeographicMapCellPosition = geographicMapInterface.getCellPositionAtXYNoThrow(layerInterface.getXP() + layerInterface.getWidth(), layerInterface.getYP())
-        Dim bottomLeftGeographicMapCellPosition As GeographicMapCellPosition = geographicMapInterface.getCellPositionAtXYNoThrow(layerInterface.getXP(), layerInterface.getYP() + layerInterface.getHeight())
-        Dim bottomRightGeographicMapCellPosition As GeographicMapCellPosition = geographicMapInterface.getCellPositionAtXYNoThrow(layerInterface.getXP() + layerInterface.getWidth(), layerInterface.getYP() + layerInterface.getHeight())
+        Dim topLeftGeographicMapCellPosition As GeographicMapCellPosition = geographicMapInterface_.getCellPositionAtXYNoThrow(layerInterface_.getXP(), layerInterface_.getYP())
+        Dim topRightGeographicMapCellPosition As GeographicMapCellPosition = geographicMapInterface_.getCellPositionAtXYNoThrow(layerInterface_.getXP() + layerInterface_.getWidth(), layerInterface_.getYP())
+        Dim bottomLeftGeographicMapCellPosition As GeographicMapCellPosition = geographicMapInterface_.getCellPositionAtXYNoThrow(layerInterface_.getXP(), layerInterface_.getYP() + layerInterface_.getHeight())
+        Dim bottomRightGeographicMapCellPosition As GeographicMapCellPosition = geographicMapInterface_.getCellPositionAtXYNoThrow(layerInterface_.getXP() + layerInterface_.getWidth(), layerInterface_.getYP() + layerInterface_.getHeight())
         If Not JR.same(topLeftGeographicMapCellPosition, SimpleGeographicMapCellPositionFactory.f_NULL_GEOGRAPHIC_MAP_CELL_POSITION) Then
             reusableList.add(topLeftGeographicMapCellPosition)
         End If
@@ -53,12 +53,12 @@ Namespace AllBinary
         End Function
     
 
-        Public Overloads Function getAllDXY(ByVal geographicMapInterface As BasicGeographicMap, ByVal layerInterface As AllBinaryLayer, ByVal dx As Integer, ByVal dy As Integer, ByVal reusableList As BasicArrayList) As BasicArrayList
+        Public Overloads Function getAllDXY(ByVal geographicMapInterface_ As BasicGeographicMap, ByVal layerInterface_ As AllBinaryLayer, ByVal dx As Integer, ByVal dy As Integer, ByVal reusableList As BasicArrayList) As BasicArrayList
         reusableList.clear()
-        Dim topLeftGeographicMapCellPosition As GeographicMapCellPosition = geographicMapInterface.getCellPositionAtXYNoThrow(layerInterface.getXP() + dx, layerInterface.getYP() + dy)
-        Dim topRightGeographicMapCellPosition As GeographicMapCellPosition = geographicMapInterface.getCellPositionAtXYNoThrow((layerInterface.getXP() + layerInterface.getWidth()) + dx, layerInterface.getYP() + dy)
-        Dim bottomLeftGeographicMapCellPosition As GeographicMapCellPosition = geographicMapInterface.getCellPositionAtXYNoThrow(layerInterface.getXP() + dx, (layerInterface.getYP() + layerInterface.getHeight()) + dy)
-        Dim bottomRightGeographicMapCellPosition As GeographicMapCellPosition = geographicMapInterface.getCellPositionAtXYNoThrow((layerInterface.getXP() + layerInterface.getWidth()) + dx, (layerInterface.getYP() + layerInterface.getHeight()) + dy)
+        Dim topLeftGeographicMapCellPosition As GeographicMapCellPosition = geographicMapInterface_.getCellPositionAtXYNoThrow(layerInterface_.getXP() + dx, layerInterface_.getYP() + dy)
+        Dim topRightGeographicMapCellPosition As GeographicMapCellPosition = geographicMapInterface_.getCellPositionAtXYNoThrow((layerInterface_.getXP() + layerInterface_.getWidth()) + dx, layerInterface_.getYP() + dy)
+        Dim bottomLeftGeographicMapCellPosition As GeographicMapCellPosition = geographicMapInterface_.getCellPositionAtXYNoThrow(layerInterface_.getXP() + dx, (layerInterface_.getYP() + layerInterface_.getHeight()) + dy)
+        Dim bottomRightGeographicMapCellPosition As GeographicMapCellPosition = geographicMapInterface_.getCellPositionAtXYNoThrow((layerInterface_.getXP() + layerInterface_.getWidth()) + dx, (layerInterface_.getYP() + layerInterface_.getHeight()) + dy)
         If Not JR.same(topLeftGeographicMapCellPosition, SimpleGeographicMapCellPositionFactory.f_NULL_GEOGRAPHIC_MAP_CELL_POSITION) Then
             reusableList.add(topLeftGeographicMapCellPosition)
         End If

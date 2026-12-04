@@ -45,12 +45,12 @@ Namespace AllBinary
         End Sub
     
 
-        Public Sub New(ByVal imageProcessorInput As ImageProcessorInput)
+        Public Sub New(ByVal imageProcessorInput_ As ImageProcessorInput)
             MyBase.New()
             Me.jfields_RotationImageJPanel()
         
         Me.initComponents()
-        Me.f_imageProcessorInput = imageProcessorInput
+        Me.f_imageProcessorInput = imageProcessorInput_
         End Sub
     
 
@@ -88,10 +88,10 @@ Namespace AllBinary
         Me.f_jPanel3.setLayout(jPanel3Layout)
         jPanel3Layout.setHorizontalGroup(jPanel3Layout.createParallelGroup(org.f_jdesktop.f_layout.f_GroupLayout.f_LEADING).add(jPanel3Layout.createSequentialGroup().add(Me.f_jLabel2).addContainerGap(377, JShort.f_MAX_VALUE)))
         jPanel3Layout.setVerticalGroup(jPanel3Layout.createParallelGroup(org.f_jdesktop.f_layout.f_GroupLayout.f_LEADING).add(Me.f_jLabel2))
-        Dim layout As GroupLayout = New GroupLayout(Me)
-        Me.setLayout(layout)
-        layout.setHorizontalGroup(layout.createParallelGroup(org.f_jdesktop.f_layout.f_GroupLayout.f_LEADING).add(org.f_jdesktop.f_layout.f_GroupLayout.f_TRAILING, Me.f_jPanel2, org.f_jdesktop.f_layout.f_GroupLayout.f_DEFAULT_SIZE, org.f_jdesktop.f_layout.f_GroupLayout.f_DEFAULT_SIZE, JShort.f_MAX_VALUE).add(layout.createSequentialGroup().addContainerGap().add(Me.f_jPanel3, org.f_jdesktop.f_layout.f_GroupLayout.f_DEFAULT_SIZE, org.f_jdesktop.f_layout.f_GroupLayout.f_DEFAULT_SIZE, JShort.f_MAX_VALUE).addContainerGap()).add(Me.f_jPanel1, org.f_jdesktop.f_layout.f_GroupLayout.f_DEFAULT_SIZE, org.f_jdesktop.f_layout.f_GroupLayout.f_DEFAULT_SIZE, JShort.f_MAX_VALUE))
-        layout.setVerticalGroup(layout.createParallelGroup(org.f_jdesktop.f_layout.f_GroupLayout.f_LEADING).add(layout.createSequentialGroup().add(Me.f_jPanel2, org.f_jdesktop.f_layout.f_GroupLayout.f_PREFERRED_SIZE, org.f_jdesktop.f_layout.f_GroupLayout.f_DEFAULT_SIZE, org.f_jdesktop.f_layout.f_GroupLayout.f_PREFERRED_SIZE).addPreferredGap(org.f_jdesktop.f_layout.f_LayoutStyle.f_UNRELATED).add(Me.f_jPanel3, org.f_jdesktop.f_layout.f_GroupLayout.f_PREFERRED_SIZE, org.f_jdesktop.f_layout.f_GroupLayout.f_DEFAULT_SIZE, org.f_jdesktop.f_layout.f_GroupLayout.f_PREFERRED_SIZE).addPreferredGap(org.f_jdesktop.f_layout.f_LayoutStyle.f_RELATED).add(Me.f_jPanel1, org.f_jdesktop.f_layout.f_GroupLayout.f_DEFAULT_SIZE, org.f_jdesktop.f_layout.f_GroupLayout.f_DEFAULT_SIZE, JShort.f_MAX_VALUE)))
+        Dim layout_ As GroupLayout = New GroupLayout(Me)
+        Me.setLayout(layout_)
+        layout_.setHorizontalGroup(layout_.createParallelGroup(org.f_jdesktop.f_layout.f_GroupLayout.f_LEADING).add(org.f_jdesktop.f_layout.f_GroupLayout.f_TRAILING, Me.f_jPanel2, org.f_jdesktop.f_layout.f_GroupLayout.f_DEFAULT_SIZE, org.f_jdesktop.f_layout.f_GroupLayout.f_DEFAULT_SIZE, JShort.f_MAX_VALUE).add(layout_.createSequentialGroup().addContainerGap().add(Me.f_jPanel3, org.f_jdesktop.f_layout.f_GroupLayout.f_DEFAULT_SIZE, org.f_jdesktop.f_layout.f_GroupLayout.f_DEFAULT_SIZE, JShort.f_MAX_VALUE).addContainerGap()).add(Me.f_jPanel1, org.f_jdesktop.f_layout.f_GroupLayout.f_DEFAULT_SIZE, org.f_jdesktop.f_layout.f_GroupLayout.f_DEFAULT_SIZE, JShort.f_MAX_VALUE))
+        layout_.setVerticalGroup(layout_.createParallelGroup(org.f_jdesktop.f_layout.f_GroupLayout.f_LEADING).add(layout_.createSequentialGroup().add(Me.f_jPanel2, org.f_jdesktop.f_layout.f_GroupLayout.f_PREFERRED_SIZE, org.f_jdesktop.f_layout.f_GroupLayout.f_DEFAULT_SIZE, org.f_jdesktop.f_layout.f_GroupLayout.f_PREFERRED_SIZE).addPreferredGap(org.f_jdesktop.f_layout.f_LayoutStyle.f_UNRELATED).add(Me.f_jPanel3, org.f_jdesktop.f_layout.f_GroupLayout.f_PREFERRED_SIZE, org.f_jdesktop.f_layout.f_GroupLayout.f_DEFAULT_SIZE, org.f_jdesktop.f_layout.f_GroupLayout.f_PREFERRED_SIZE).addPreferredGap(org.f_jdesktop.f_layout.f_LayoutStyle.f_RELATED).add(Me.f_jPanel1, org.f_jdesktop.f_layout.f_GroupLayout.f_DEFAULT_SIZE, org.f_jdesktop.f_layout.f_GroupLayout.f_DEFAULT_SIZE, JShort.f_MAX_VALUE)))
         End Sub
     
 
@@ -109,23 +109,23 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Sub setImageProcessorInput(ByVal imageProcessorInput As ImageProcessorInput)
-        Me.f_imageProcessorInput = imageProcessorInput
+        Public Overridable Overloads Sub setImageProcessorInput(ByVal imageProcessorInput_ As ImageProcessorInput)
+        Me.f_imageProcessorInput = imageProcessorInput_
         End Sub
     
 
         Public Overridable Overloads Sub visit(ByVal generatedBufferedImage As BufferedImage, ByVal name As String, ByVal index As Integer)
         Me.f_result = generatedBufferedImage
         Me.getParent().repaint()
-        Dim file As File = Me.f_imageProcessorInput.getFiles()(index)
+        Dim file_ As File = Me.f_imageProcessorInput.getFiles()(index)
         If Not (Me.f_writeOverOriginalJCheckBox.isSelected()) Then
-            Dim filePath As String = file.getAbsolutePath()
+            Dim filePath As String = file_.getAbsolutePath()
             Dim extensionIndex As Integer = JString.indexOf(filePath, Me.f_imageStrings.f_PNG_EXTENSION)
             filePath = JR.toString(New StringMaker().append(JString.substring(filePath, 0, extensionIndex)).append(CommonSeps.getInstance().f_UNDERSCORE).append(name).append(Me.f_imageStrings.f_PNG_EXTENSION))
-            file = New File(filePath)
+            file_ = New File(filePath)
         End If
-        Dim isWritten As Boolean = ImageIO.write(CType(Me.f_result, RenderedImage), Me.f_imageStrings.f_PNG, file)
-        Me.f_logUtil.putF("File: " & JR.str(file) & " Wrote: " & JR.str(isWritten), Me, Me.f_commonStrings.f_RUN)
+        Dim isWritten As Boolean = ImageIO.write(CType(Me.f_result, RenderedImage), Me.f_imageStrings.f_PNG, file_)
+        Me.f_logUtil.putF("File: " & JR.str(file_) & " Wrote: " & JR.str(isWritten), Me, Me.f_commonStrings.f_RUN)
         End Sub
 
         Private Sub jimpl_ImageProcessedVisitor_visit_1(ByVal jp0 As BufferedImage, ByVal jp1 As String, ByVal jp2 As Integer) Implements ImageProcessedVisitor.visit
@@ -151,7 +151,7 @@ Namespace AllBinary
         End Sub
 
         Public Overloads Overrides Sub run()
-                Dim logUtil As LogUtil = LogUtil.getInstance()
+                Dim logUtil_ As LogUtil = LogUtil.getInstance()
                 Try
                     Dim angleAsString As String = CType(Me.jouter.f_totalAngleJComboBox.getSelectedItem(), String)
                     ImageArrayRotationUtil.getInstance().process(Me.jouter.getImageProcessorInput(), angleAsString, Me.jouter)
@@ -159,7 +159,7 @@ Namespace AllBinary
                     Dim jt1 As Object = JR.throwable(jex1)
                     If TypeOf jt1 Is JException Then
                         Dim e As JException = jt1
-                    logUtil.put(Me.jouter.f_commonStrings.f_EXCEPTION, Me, Me.jouter.f_commonStrings.f_RUN, e)
+                    logUtil_.put(Me.jouter.f_commonStrings.f_EXCEPTION, Me, Me.jouter.f_commonStrings.f_RUN, e)
                     Else
                         Throw
                     End If
@@ -176,9 +176,9 @@ Namespace AllBinary
             Me.jouter = jouter
         End Sub
 
-        Public Overloads Sub paint(ByVal graphics As Graphics)
+        Public Overloads Sub paint(ByVal graphics_ As Graphics)
                 If Me.jouter.f_result IsNot Nothing Then
-                    graphics.drawImage(Me.jouter.f_result, 0, 0, Me.jouter.f_result.getWidth(Nothing), Me.jouter.f_result.getHeight(Nothing), Nothing)
+                    graphics_.drawImage(Me.jouter.f_result, 0, 0, Me.jouter.f_result.getWidth(Nothing), Me.jouter.f_result.getHeight(Nothing), Nothing)
                 End If
         End Sub
     End Class

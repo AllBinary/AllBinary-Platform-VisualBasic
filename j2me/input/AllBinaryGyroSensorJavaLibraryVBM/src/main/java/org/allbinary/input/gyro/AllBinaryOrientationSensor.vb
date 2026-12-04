@@ -36,8 +36,8 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Sub setCompleteMotionGestureInputEventListener(ByVal completeMotionGestureInputEventListenerInterface As CompleteMotionGestureInputEventListenerInterface)
-        Me.f_listener = completeMotionGestureInputEventListenerInterface
+        Public Overridable Overloads Sub setCompleteMotionGestureInputEventListener(ByVal completeMotionGestureInputEventListenerInterface_ As CompleteMotionGestureInputEventListenerInterface)
+        Me.f_listener = completeMotionGestureInputEventListenerInterface_
         End Sub
     
 

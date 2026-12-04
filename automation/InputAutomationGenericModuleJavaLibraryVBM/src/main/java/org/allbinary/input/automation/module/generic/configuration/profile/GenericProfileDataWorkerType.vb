@@ -54,9 +54,9 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Function toXmlNode(ByVal document As Document) As Node
-        Dim node As Node = ModDomHelper.createTextNode(document, GenericProfileDataWorkerData.f_NAME, Me.f_name)
-        Return node
+        Public Overridable Overloads Function toXmlNode(ByVal document_ As Document) As Node
+        Dim node_ As Node = ModDomHelper.createTextNode(document_, GenericProfileDataWorkerData.f_NAME, Me.f_name)
+        Return node_
         End Function
     
 
@@ -65,8 +65,8 @@ Namespace AllBinary
         End Function
     
 
-        Public Shared Overloads Function getInstance(ByVal node As Node) As GenericProfileDataWorkerType
-        Dim name As String = DomNodeHelper.getTextNodeValue(node)
+        Public Shared Overloads Function getInstance(ByVal node_ As Node) As GenericProfileDataWorkerType
+        Dim name As String = DomNodeHelper.getTextNodeValue(node_)
         Return CType(GenericProfileDataWorkerType.f_hashMap.[get](name), GenericProfileDataWorkerType)
         End Function
 

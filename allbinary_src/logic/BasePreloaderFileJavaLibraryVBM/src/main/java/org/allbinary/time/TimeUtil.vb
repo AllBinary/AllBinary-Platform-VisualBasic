@@ -38,34 +38,34 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Sub setCalendar(ByVal calendar As Calendar, ByVal yearString As String, ByVal monthString As String, ByVal dayString As String, ByVal hourString As String)
+        Public Overridable Overloads Sub setCalendar(ByVal calendar_ As Calendar, ByVal yearString As String, ByVal monthString As String, ByVal dayString As String, ByVal hourString As String)
         Dim year As Integer = JR.intValue(JR.boxInteger(yearString))
         Dim month As Integer = JR.intValue(JR.boxInteger(monthString))
         Dim day As Integer = JR.intValue(JR.boxInteger(dayString))
         Dim hour As Integer = JR.intValue(JR.boxInteger(hourString))
-        calendar.[set](year, month, day, hour, 0)
+        calendar_.[set](year, month, day, hour, 0)
         End Sub
     
 
-        Public Overridable Overloads Sub setCalendarWithTime(ByVal calendar As Calendar, ByVal yearString As String, ByVal monthString As String, ByVal dayString As String, ByVal hourString As String, ByVal minuteString As String, ByVal secondString As String)
+        Public Overridable Overloads Sub setCalendarWithTime(ByVal calendar_ As Calendar, ByVal yearString As String, ByVal monthString As String, ByVal dayString As String, ByVal hourString As String, ByVal minuteString As String, ByVal secondString As String)
         Dim year As Integer = JR.intValue(JR.boxInteger(yearString))
         Dim month As Integer = JR.intValue(JR.boxInteger(monthString))
         Dim day As Integer = JR.intValue(JR.boxInteger(dayString))
         Dim hour As Integer = JR.intValue(JR.boxInteger(hourString))
         Dim minute As Integer = JR.intValue(JR.boxInteger(minuteString))
         Dim second As Integer = JR.intValue(JR.boxInteger(secondString))
-        calendar.[set](year, month, day, hour, minute, second)
+        calendar_.[set](year, month, day, hour, minute, second)
         End Sub
     
 
-        Public Overridable Overloads Sub setExpirationCalendar(ByVal calendar As Calendar, ByVal yearsString As String, ByVal monthsString As String, ByVal daysString As String, ByVal hoursString As String, ByVal minutesString As String, ByVal secondsString As String)
-        Dim year As Integer = calendar.[get](Calendar.f_YEAR) + JR.intValue(JR.boxInteger(yearsString))
-        Dim month As Integer = calendar.[get](Calendar.f_MONTH) + JR.intValue(JR.boxInteger(monthsString))
-        Dim day As Integer = calendar.[get](Calendar.f_DAY_OF_MONTH) + JR.intValue(JR.boxInteger(daysString))
-        Dim hour As Integer = calendar.[get](Calendar.f_HOUR) + JR.intValue(JR.boxInteger(hoursString))
-        Dim minute As Integer = calendar.[get](Calendar.f_MINUTE) + JR.intValue(JR.boxInteger(minutesString))
-        Dim second As Integer = calendar.[get](Calendar.f_SECOND) + JR.intValue(JR.boxInteger(secondsString))
-        calendar.[set](year, month, day, hour, minute, second)
+        Public Overridable Overloads Sub setExpirationCalendar(ByVal calendar_ As Calendar, ByVal yearsString As String, ByVal monthsString As String, ByVal daysString As String, ByVal hoursString As String, ByVal minutesString As String, ByVal secondsString As String)
+        Dim year As Integer = calendar_.[get](Calendar.f_YEAR) + JR.intValue(JR.boxInteger(yearsString))
+        Dim month As Integer = calendar_.[get](Calendar.f_MONTH) + JR.intValue(JR.boxInteger(monthsString))
+        Dim day As Integer = calendar_.[get](Calendar.f_DAY_OF_MONTH) + JR.intValue(JR.boxInteger(daysString))
+        Dim hour As Integer = calendar_.[get](Calendar.f_HOUR) + JR.intValue(JR.boxInteger(hoursString))
+        Dim minute As Integer = calendar_.[get](Calendar.f_MINUTE) + JR.intValue(JR.boxInteger(minutesString))
+        Dim second As Integer = calendar_.[get](Calendar.f_SECOND) + JR.intValue(JR.boxInteger(secondsString))
+        calendar_.[set](year, month, day, hour, minute, second)
         End Sub
     
 

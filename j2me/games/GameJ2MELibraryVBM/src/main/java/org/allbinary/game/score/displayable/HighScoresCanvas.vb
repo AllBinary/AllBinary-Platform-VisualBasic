@@ -46,18 +46,18 @@ Namespace AllBinary
         End Sub
     
 
-        Public Sub New(ByVal commandListener As CommandListener, ByVal allBinaryGameLayerManager As AllBinaryGameLayerManager, ByVal gameInfo As GameInfo, ByVal paintable As HighScoresPaintable, ByVal highScoresFactoryInterface As HighScoresFactoryInterface, ByVal highScoresCanvasInputProcessorFactoryInterface As HighScoresCanvasInputProcessorFactoryInterface)
-            MyBase.New(commandListener, HighScoresCanvas.f_NAME, allBinaryGameLayerManager.getBackgroundBasicColor(), allBinaryGameLayerManager.getForegroundBasicColor())
+        Public Sub New(ByVal commandListener_ As CommandListener, ByVal allBinaryGameLayerManager_ As AllBinaryGameLayerManager, ByVal gameInfo_ As GameInfo, ByVal paintable_ As HighScoresPaintable, ByVal highScoresFactoryInterface_ As HighScoresFactoryInterface, ByVal highScoresCanvasInputProcessorFactoryInterface_ As HighScoresCanvasInputProcessorFactoryInterface)
+            MyBase.New(commandListener_, HighScoresCanvas.f_NAME, allBinaryGameLayerManager_.getBackgroundBasicColor(), allBinaryGameLayerManager_.getForegroundBasicColor())
             Me.jfields_HighScoresCanvas()
         
         Me.f_logUtil.putF(Me.f_commonStrings.f_START, Me, Me.f_commonStrings.f_CONSTRUCTOR)
-        Me.f_highScoresPaintable = paintable
-        Me.f_highScoresFactoryInterface = highScoresFactoryInterface
-        Me.f_highScoresCanvasInputProcessor = highScoresCanvasInputProcessorFactoryInterface.getInstance(Me)
-        Me.f_gameInfo = gameInfo
-        Me.f_waitPaintable.setBasicColorP(allBinaryGameLayerManager.getForegroundBasicColor())
-        Me.getHighScoresPaintable().setBasicColorP(allBinaryGameLayerManager.getForegroundBasicColor())
-        Me.f_colorFillPaintable = ColorFillPaintableFactory.getInstance().getInstance(allBinaryGameLayerManager.getBackgroundBasicColor(), False)
+        Me.f_highScoresPaintable = paintable_
+        Me.f_highScoresFactoryInterface = highScoresFactoryInterface_
+        Me.f_highScoresCanvasInputProcessor = highScoresCanvasInputProcessorFactoryInterface_.getInstance(Me)
+        Me.f_gameInfo = gameInfo_
+        Me.f_waitPaintable.setBasicColorP(allBinaryGameLayerManager_.getForegroundBasicColor())
+        Me.getHighScoresPaintable().setBasicColorP(allBinaryGameLayerManager_.getForegroundBasicColor())
+        Me.f_colorFillPaintable = ColorFillPaintableFactory.getInstance().getInstance(allBinaryGameLayerManager_.getBackgroundBasicColor(), False)
         If Me.f_highScoresHelper.getHighScoresArray().Length = NoHighScoresFactory.getInstance().f_NO_HIGH_SCORES.Length Then
             Me.setPaintable(Me.f_waitPaintable)
         Else
@@ -88,13 +88,13 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overloads Overrides Sub paint(ByVal graphics As Graphics)
-        Me.f_colorFillPaintable.paint(graphics)
-        Me.f_paintable.paint(graphics)
+        Public Overloads Overrides Sub paint(ByVal graphics_ As Graphics)
+        Me.f_colorFillPaintable.paint(graphics_)
+        Me.f_paintable.paint(graphics_)
         If Not JR.same(Me.f_waitPaintable, Me.f_paintable) Then
-            Me.f_highScoresCanvasInputProcessor.paint(graphics)
+            Me.f_highScoresCanvasInputProcessor.paint(graphics_)
         End If
-        MyBase.paint(graphics)
+        MyBase.paint(graphics_)
         Me.f_hasPainted = True
         End Sub
     
@@ -141,11 +141,11 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Sub updateCommand(ByVal command As Command)
-        Me.f_logUtil.putF(JR.toString(New StringMaker().append(Me.f_commonStrings.f_START).append(Me.f_stringUtil.toString(command))), Me, Me.f_commonStrings.f_UPDATE)
-        Dim gameCommandsFactory As GameCommandsFactory = GameCommandsFactory.getInstance()
-        If Me.f_highScoreCommandsFactory.isHighScoreCommand(command) Then
-            Dim index As Integer = Me.f_highScoreCommandsFactory.getIndex(command)
+        Public Overridable Overloads Sub updateCommand(ByVal command_ As Command)
+        Me.f_logUtil.putF(JR.toString(New StringMaker().append(Me.f_commonStrings.f_START).append(Me.f_stringUtil.toString(command_))), Me, Me.f_commonStrings.f_UPDATE)
+        Dim gameCommandsFactory_ As GameCommandsFactory = GameCommandsFactory.getInstance()
+        If Me.f_highScoreCommandsFactory.isHighScoreCommand(command_) Then
+            Dim index As Integer = Me.f_highScoreCommandsFactory.getIndex(command_)
             Dim nextIndex As Integer = index + 1
             Dim highScoresArray As HighScores() = Me.f_highScoresHelper.getHighScoresArray()
             If nextIndex >= highScoresArray.Length Then
@@ -158,11 +158,11 @@ Namespace AllBinary
             End If
             If index <> nextIndex Then
                 Me.removeAllCommands()
-                Me.addCommand(gameCommandsFactory.f_CLOSE_AND_SHOW_GAME_CANVAS)
+                Me.addCommand(gameCommandsFactory_.f_CLOSE_AND_SHOW_GAME_CANVAS)
                 Me.addCommand(Me.f_highScoreCommandsFactory.f_HIGH_SCORE_COMMANDS(nextIndex))
             End If
         End If
-        Me.f_currentCommand = command
+        Me.f_currentCommand = command_
         Me.close()
         MyBase.initMenu()
         Me.open()
@@ -175,8 +175,8 @@ Namespace AllBinary
         End Function
     
 
-        Public Overloads Sub setPaintable(ByVal paintable As Paintable)
-        Me.f_paintable = paintable
+        Public Overloads Sub setPaintable(ByVal paintable_ As Paintable)
+        Me.f_paintable = paintable_
         Me.f_repaintBehavior.onChangeRepaint(Me)
         End Sub
 

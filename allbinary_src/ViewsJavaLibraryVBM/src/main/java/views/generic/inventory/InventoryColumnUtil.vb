@@ -44,10 +44,10 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Function getColumnWhereLike(ByVal inventoryEntity As InventoryEntity, ByVal category As String, ByVal column As String) As BasicArrayList
+        Public Overridable Overloads Function getColumnWhereLike(ByVal inventoryEntity_ As InventoryEntity, ByVal category As String, ByVal column As String) As BasicArrayList
         Me.f_logUtil.putF("Start Category: " & JR.str(category), Me, "getKeywords")
         Dim keywords As BasicArrayList = New BasicArrayListD()
-        Dim vectorOfHashMaps As BasicArrayList = inventoryEntity.getAllRows()
+        Dim vectorOfHashMaps As BasicArrayList = inventoryEntity_.getAllRows()
         Dim size As Integer = vectorOfHashMaps.size()
         If True Then
         Dim index As Integer = 0

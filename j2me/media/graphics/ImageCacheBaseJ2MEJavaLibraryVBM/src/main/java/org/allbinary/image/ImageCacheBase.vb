@@ -95,10 +95,10 @@ Namespace AllBinary
 
         Public Overridable Overloads Function getIndexWH(ByVal width As Integer, ByVal height As Integer) As Integer
         Dim foundIndex As Integer = -1
-        Dim size As Integer = Me.f_widths.Length
+        Dim size_ As Integer = Me.f_widths.Length
         If True Then
         Dim index As Integer = 0
-        Do While index < size
+        Do While index < size_
             If (Me.f_widths(index) = width) AndAlso (Me.f_heights(index) = height) Then
                 foundIndex = index
                 Return foundIndex
@@ -138,8 +138,8 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Function createImageFromInputStream(ByVal key As Object, ByVal inputStream As InputStream) As Image
-        Return Me.f_imageFactory.createImageFromInputStream(key, inputStream)
+        Public Overridable Overloads Function createImageFromInputStream(ByVal key As Object, ByVal inputStream_ As InputStream) As Image
+        Return Me.f_imageFactory.createImageFromInputStream(key, inputStream_)
         End Function
     
 
@@ -175,7 +175,7 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Sub init(ByVal image As Image)
+        Public Overridable Overloads Sub init(ByVal image_ As Image)
         End Sub
     
 

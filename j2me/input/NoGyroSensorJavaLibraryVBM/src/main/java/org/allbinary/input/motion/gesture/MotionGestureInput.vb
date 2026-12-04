@@ -24,11 +24,11 @@ Namespace AllBinary
         Inherits Input
     
 
-        Public Sub New(ByVal id As Integer, ByVal name As String)
-            MyBase.New(id, name)
+        Public Sub New(ByVal id_ As Integer, ByVal name As String)
+            MyBase.New(id_, name)
         
-        Dim inputFactory As InputFactory = InputFactory.getInstance()
-        inputFactory.add(Me.getId(), Me)
+        Dim inputFactory_ As InputFactory = InputFactory.getInstance()
+        inputFactory_.add(Me.getId(), Me)
         End Sub
     End Class
 

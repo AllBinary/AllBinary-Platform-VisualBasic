@@ -51,17 +51,17 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Sub waitFor(ByVal any As Object, ByVal timeoutMillis As Long)
+        Public Overridable Overloads Sub waitFor(ByVal any_ As Object, ByVal timeoutMillis As Long)
         Throw JR.toThrow(New JRuntimeException())
         End Sub
     
 
         Public Overridable Overloads Function getRecord(ByVal anyType As Object, ByVal recordId As Integer) As SByte()
-        Dim recordStore As RecordStore = CType(anyType, RecordStore)
+        Dim recordStore_ As RecordStore = CType(anyType, RecordStore)
         Dim data As SByte() = Nothing
         If True Then
-            data = New SByte((recordStore.getRecordSize(recordId)) - 1) {}
-            recordStore.getRecord(recordId, data, 0)
+            data = New SByte((recordStore_.getRecordSize(recordId)) - 1) {}
+            recordStore_.getRecord(recordId, data, 0)
         End If
         Return If(data.Length < 1, NullUtil.getInstance().f_NULL_BYTE_ARRAY, data)
         End Function
@@ -92,8 +92,8 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Function getByteArray(ByVal [string] As String) As SByte()
-        Return JString.getBytes([string])
+        Public Overridable Overloads Function getByteArray(ByVal string_ As String) As SByte()
+        Return JString.getBytes(string_)
         End Function
     
 

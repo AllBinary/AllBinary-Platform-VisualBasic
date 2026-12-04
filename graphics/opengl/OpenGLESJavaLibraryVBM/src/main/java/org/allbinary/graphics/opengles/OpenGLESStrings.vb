@@ -26,37 +26,37 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Sub [set](ByVal gl As GL10)
+        Public Overridable Overloads Sub [set](ByVal gl_ As GL10)
         Throw JR.toThrow(New JRuntimeException())
         End Sub
     
 
-        Public Overridable Overloads Sub initFont(ByVal gl As GL10, ByVal width As Integer, ByVal height As Integer)
+        Public Overridable Overloads Sub initFont(ByVal gl_ As GL10, ByVal width As Integer, ByVal height As Integer)
         Throw JR.toThrow(New JRuntimeException())
         End Sub
     
 
-        Public Overridable Overloads Sub update(ByVal gl As GL10, ByVal width As Integer, ByVal height As Integer)
+        Public Overridable Overloads Sub update(ByVal gl_ As GL10, ByVal width As Integer, ByVal height As Integer)
         Throw JR.toThrow(New JRuntimeException())
         End Sub
     
 
-        Public Overridable Overloads Sub drawChar(ByVal gl As GL10, ByVal graphics As Graphics, ByVal character As Char, ByVal x As Integer, ByVal y As Integer, ByVal anchor As Integer)
+        Public Overridable Overloads Sub drawChar(ByVal gl_ As GL10, ByVal graphics_ As Graphics, ByVal character As Char, ByVal x As Integer, ByVal y As Integer, ByVal anchor As Integer)
         Throw JR.toThrow(New JRuntimeException())
         End Sub
     
 
-        Public Overridable Overloads Sub drawChars(ByVal gl As GL10, ByVal graphics As Graphics, ByVal data As Char(), ByVal offset As Integer, ByVal length As Integer, ByVal x As Integer, ByVal y As Integer, ByVal anchor As Integer)
+        Public Overridable Overloads Sub drawChars(ByVal gl_ As GL10, ByVal graphics_ As Graphics, ByVal data As Char(), ByVal offset As Integer, ByVal length As Integer, ByVal x As Integer, ByVal y As Integer, ByVal anchor As Integer)
         Throw JR.toThrow(New JRuntimeException())
         End Sub
     
 
-        Public Overridable Overloads Sub drawString(ByVal gl As GL10, ByVal graphics As Graphics, ByVal [string] As String, ByVal x As Integer, ByVal y As Integer, ByVal anchor As Integer)
+        Public Overridable Overloads Sub drawString(ByVal gl_ As GL10, ByVal graphics_ As Graphics, ByVal string_ As String, ByVal x As Integer, ByVal y As Integer, ByVal anchor As Integer)
         Throw JR.toThrow(New JRuntimeException())
         End Sub
     
 
-        Public Overridable Overloads Sub drawSubstring(ByVal gl As GL10, ByVal graphics As Graphics, ByVal [string] As String, ByVal offset As Integer, ByVal len As Integer, ByVal x As Integer, ByVal y As Integer, ByVal anchor As Integer)
+        Public Overridable Overloads Sub drawSubstring(ByVal gl_ As GL10, ByVal graphics_ As Graphics, ByVal string_ As String, ByVal offset As Integer, ByVal len As Integer, ByVal x As Integer, ByVal y As Integer, ByVal anchor As Integer)
         Throw JR.toThrow(New JRuntimeException())
         End Sub
     
@@ -71,12 +71,12 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Function stringWidth(ByVal [string] As String) As Integer
+        Public Overridable Overloads Function stringWidth(ByVal string_ As String) As Integer
         Throw JR.toThrow(New JRuntimeException())
         End Function
     
 
-        Public Overridable Overloads Function stringWidth(ByVal [string] As String, ByVal offset As Integer, ByVal len As Integer) As Integer
+        Public Overridable Overloads Function stringWidth(ByVal string_ As String, ByVal offset As Integer, ByVal len As Integer) As Integer
         Throw JR.toThrow(New JRuntimeException())
         End Function
     End Class

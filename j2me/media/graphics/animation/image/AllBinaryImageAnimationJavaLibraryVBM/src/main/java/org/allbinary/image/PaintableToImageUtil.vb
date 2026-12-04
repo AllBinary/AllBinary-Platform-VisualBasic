@@ -31,11 +31,11 @@ Namespace AllBinary
         End Sub
     
 
-        Public Shared Overloads Function getImage(ByVal paintableInterface As PaintableInterface, ByVal width As Integer, ByVal height As Integer) As Image
-        Dim image As Image = GameFeatureImageCacheFactory.getInstance().[get](JR.getClass(PaintableToImageUtil.f_instance), width, height)
-        Dim graphics As Graphics = image.getGraphics()
-        paintableInterface.paint(graphics)
-        Return image
+        Public Shared Overloads Function getImage(ByVal paintableInterface_ As PaintableInterface, ByVal width As Integer, ByVal height As Integer) As Image
+        Dim image_ As Image = GameFeatureImageCacheFactory.getInstance().[get](JR.getClass(PaintableToImageUtil.f_instance), width, height)
+        Dim graphics_ As Graphics = image_.getGraphics()
+        paintableInterface_.paint(graphics_)
+        Return image_
         End Function
     End Class
 

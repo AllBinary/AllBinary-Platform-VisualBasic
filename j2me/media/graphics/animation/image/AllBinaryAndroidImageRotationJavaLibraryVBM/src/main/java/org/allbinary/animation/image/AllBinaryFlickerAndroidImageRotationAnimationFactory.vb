@@ -31,17 +31,17 @@ Namespace AllBinary
         End Sub
     
 
-        Public Sub New(ByVal image As Image, ByVal width As Integer, ByVal height As Integer, ByVal angleIncrement As Short, ByVal animationBehaviorFactory As AnimationBehaviorFactory)
+        Public Sub New(ByVal image_ As Image, ByVal width As Integer, ByVal height As Integer, ByVal angleIncrement As Short, ByVal animationBehaviorFactory_ As AnimationBehaviorFactory)
             Me.jfields_AllBinaryFlickerAndroidImageRotationAnimationFactory()
-        Me.setImage(image)
+        Me.setImage(image_)
         Me.f_angleIncrement = angleIncrement
-        Me.f_animationBehaviorFactory = animationBehaviorFactory
+        Me.f_animationBehaviorFactory = animationBehaviorFactory_
         End Sub
     
 
         Public Overridable Overloads Function getInstance(ByVal instanceId As Integer) As Animation
-        Dim image As Image = ImageCopyUtil.getInstance().createImage(Me.getImage())
-        Return New AllBinaryFlickerAndroidImageRotationAnimation(Me.getImage(), image, AngleInfo.getInstance(Me.f_angleIncrement), AngleFactory.getInstance().f_TOTAL_ANGLE, Me.f_animationBehaviorFactory.getOrCreateInstance())
+        Dim image_ As Image = ImageCopyUtil.getInstance().createImage(Me.getImage())
+        Return New AllBinaryFlickerAndroidImageRotationAnimation(Me.getImage(), image_, AngleInfo.getInstance(Me.f_angleIncrement), AngleFactory.getInstance().f_TOTAL_ANGLE, Me.f_animationBehaviorFactory.getOrCreateInstance())
         End Function
     
 
@@ -50,8 +50,8 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Sub setImage(ByVal image As Image)
-        Me.f_image = image
+        Public Overridable Overloads Sub setImage(ByVal image_ As Image)
+        Me.f_image = image_
         End Sub
     
 
@@ -60,7 +60,7 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Sub setInitialScale(ByVal scaleProperties As ScaleProperties)
+        Public Overridable Overloads Sub setInitialScale(ByVal scaleProperties_ As ScaleProperties)
         End Sub
 
         Private Function jimpl_AnimationInterfaceFactoryInterface_getInstance_1(ByVal jp0 As Integer) As Animation Implements AnimationInterfaceFactoryInterface.getInstance

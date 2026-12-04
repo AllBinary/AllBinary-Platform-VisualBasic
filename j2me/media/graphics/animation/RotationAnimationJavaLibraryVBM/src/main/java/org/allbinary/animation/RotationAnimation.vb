@@ -34,12 +34,12 @@ Namespace AllBinary
         End Sub
     
 
-        Public Sub New(ByVal angleInfo As AngleInfo, ByVal circularIndexUtil As CircularIndexUtil, ByVal animationBehavior As AnimationBehavior)
-            MyBase.New(animationBehavior)
+        Public Sub New(ByVal angleInfo_ As AngleInfo, ByVal circularIndexUtil_ As CircularIndexUtil, ByVal animationBehavior_ As AnimationBehavior)
+            MyBase.New(animationBehavior_)
             Me.jfields_RotationAnimation()
         
-        Me.f_angleInfo = angleInfo
-        Me.f_circularIndexUtil = circularIndexUtil
+        Me.f_angleInfo = angleInfo_
+        Me.f_circularIndexUtil = circularIndexUtil_
         End Sub
     
 
@@ -76,24 +76,24 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Sub setFrameByDirection(ByVal direction As Direction)
-        Dim angle As Angle = Me.f_directionUtil.getFrameAngle(direction)
-        Me.adjustFrameToAngle(angle)
+        Public Overridable Overloads Sub setFrameByDirection(ByVal direction_ As Direction)
+        Dim angle_ As Angle = Me.f_directionUtil.getFrameAngle(direction_)
+        Me.adjustFrameToAngle(angle_)
         End Sub
     
 
-        Public Overridable Overloads Sub setFrameToAngle(ByVal angle As Angle)
-        Me.adjustFrameToAngle(angle)
+        Public Overridable Overloads Sub setFrameToAngle(ByVal angle_ As Angle)
+        Me.adjustFrameToAngle(angle_)
         End Sub
     
 
-        Public Overridable Overloads Sub adjustFrameToAngle(ByVal angle As Angle)
-        Me.adjustFrame(angle.getValue())
+        Public Overridable Overloads Sub adjustFrameToAngle(ByVal angle_ As Angle)
+        Me.adjustFrame(angle_.getValue())
         End Sub
     
 
-        Public Overridable Overloads Sub adjustFrame(ByVal angle As Short)
-        Me.setFrame(Me.f_frameUtil.getFrameForAngle(angle, CInt(Me.f_angleInfo.getAngleIncrementInfo().getAngleIncrement())))
+        Public Overridable Overloads Sub adjustFrame(ByVal angle_ As Short)
+        Me.setFrame(Me.f_frameUtil.getFrameForAngle(angle_, CInt(Me.f_angleInfo.getAngleIncrementInfo().getAngleIncrement())))
         End Sub
     
 

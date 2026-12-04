@@ -37,17 +37,17 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overloads Sub initDemo(ByVal abeClientInformation As AbeClientInformationInterface, ByVal canvas As MyCanvas, ByVal gameInitializationInterfaceFactoryInterface As BasicBuildGameInitializerFactory)
-        Dim mainFeatureFactory As MainFeatureFactory = MainFeatureFactory.getInstance()
-        If ChangedGameFeatureListener.getInstance().isChangedFeature(mainFeatureFactory.f_STATIC) Then
-            Dim gameInitializationInterface As GameInitializationInterface = gameInitializationInterfaceFactoryInterface.getInstance()
-            Dim features As Features = Features.getInstance()
-            If features.isFeature(mainFeatureFactory.f_LOAD_ALL) Then
-                Me.initGame(abeClientInformation, canvas, gameInitializationInterfaceFactoryInterface)
-            ElseIf features.isFeature(mainFeatureFactory.f_LOAD_ONDEMAND) Then
-                Dim resourceLoadingLevelFactory As ResourceLoadingLevelFactory = ResourceLoadingLevelFactory.getInstance()
-                gameInitializationInterface.init(abeClientInformation, canvas.getCustomCommandListener(), resourceLoadingLevelFactory.f_LOAD_EARLY.getLevel())
-                Me.f_EVENT.setResourceLoadingLevel(resourceLoadingLevelFactory.f_LOAD_EARLY)
+        Public Overloads Sub initDemo(ByVal abeClientInformation As AbeClientInformationInterface, ByVal canvas_ As MyCanvas, ByVal gameInitializationInterfaceFactoryInterface_ As BasicBuildGameInitializerFactory)
+        Dim mainFeatureFactory_ As MainFeatureFactory = MainFeatureFactory.getInstance()
+        If ChangedGameFeatureListener.getInstance().isChangedFeature(mainFeatureFactory_.f_STATIC) Then
+            Dim gameInitializationInterface_ As GameInitializationInterface = gameInitializationInterfaceFactoryInterface_.getInstance()
+            Dim features_ As Features = Features.getInstance()
+            If features_.isFeature(mainFeatureFactory_.f_LOAD_ALL) Then
+                Me.initGame(abeClientInformation, canvas_, gameInitializationInterfaceFactoryInterface_)
+            ElseIf features_.isFeature(mainFeatureFactory_.f_LOAD_ONDEMAND) Then
+                Dim resourceLoadingLevelFactory_ As ResourceLoadingLevelFactory = ResourceLoadingLevelFactory.getInstance()
+                gameInitializationInterface_.init(abeClientInformation, canvas_.getCustomCommandListener(), resourceLoadingLevelFactory_.f_LOAD_EARLY.getLevel())
+                Me.f_EVENT.setResourceLoadingLevel(resourceLoadingLevelFactory_.f_LOAD_EARLY)
             Else
                 Throw JR.toThrow(New JException("No Loading Feature Available"))
             End If
@@ -56,12 +56,12 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overloads Sub initGame(ByVal abeClientInformation As AbeClientInformationInterface, ByVal canvas As MyCanvas, ByVal gameInitializationInterfaceFactoryInterface As BasicBuildGameInitializerFactory)
+        Public Overloads Sub initGame(ByVal abeClientInformation As AbeClientInformationInterface, ByVal canvas_ As MyCanvas, ByVal gameInitializationInterfaceFactoryInterface_ As BasicBuildGameInitializerFactory)
         If ChangedGameFeatureListener.getInstance().isChangedFeature(MainFeatureFactory.getInstance().f_STATIC) Then
-            Dim gameInitializationInterface As GameInitializationInterface = gameInitializationInterfaceFactoryInterface.getInstance()
-            Dim resourceLoadingLevelFactory As ResourceLoadingLevelFactory = ResourceLoadingLevelFactory.getInstance()
-            gameInitializationInterface.init(abeClientInformation, canvas.getCustomCommandListener(), resourceLoadingLevelFactory.f_LOAD_ALL.getLevel())
-            Me.f_EVENT.setResourceLoadingLevel(resourceLoadingLevelFactory.f_LOAD_ALL)
+            Dim gameInitializationInterface_ As GameInitializationInterface = gameInitializationInterfaceFactoryInterface_.getInstance()
+            Dim resourceLoadingLevelFactory_ As ResourceLoadingLevelFactory = ResourceLoadingLevelFactory.getInstance()
+            gameInitializationInterface_.init(abeClientInformation, canvas_.getCustomCommandListener(), resourceLoadingLevelFactory_.f_LOAD_ALL.getLevel())
+            Me.f_EVENT.setResourceLoadingLevel(resourceLoadingLevelFactory_.f_LOAD_ALL)
             GameInitializedEventHandler.getInstance().fireEvent(Me.f_EVENT)
             ChangedGameFeatureListener.getInstance().remove(MainFeatureFactory.getInstance().f_STATIC)
         End If

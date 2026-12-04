@@ -34,16 +34,16 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Function isCommand(ByVal command As Command) As Boolean
+        Public Overridable Overloads Function isCommand(ByVal command_ As Command) As Boolean
         Throw JR.toThrow(New JRuntimeException())
         End Function
     
 
-        Public Overloads Overrides Sub addCommand(ByVal command As Command)
+        Public Overloads Overrides Sub addCommand(ByVal command_ As Command)
         End Sub
     
 
-        Public Overloads Overrides Sub removeCommand(ByVal command As Command)
+        Public Overloads Overrides Sub removeCommand(ByVal command_ As Command)
         End Sub
     
 
@@ -81,7 +81,7 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overloads Overrides Sub paint(ByVal graphics As Graphics)
+        Public Overloads Overrides Sub paint(ByVal graphics_ As Graphics)
         End Sub
     
 

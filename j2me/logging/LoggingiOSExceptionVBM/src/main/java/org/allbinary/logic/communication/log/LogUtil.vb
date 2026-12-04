@@ -45,17 +45,17 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Sub putL(ByVal log As Log)
-        If JR.same(log, LogFactory.f_LOG) Then
+        Public Overridable Overloads Sub putL(ByVal log_ As Log)
+        If JR.same(log_, LogFactory.f_LOG) Then
             Return
         End If
-        Dim exception As Object = log.getThrowable()
+        Dim exception As Object = log_.getThrowable()
         If exception Is Nothing Then
             Return
         End If
-        Dim specialMessage As String = log.getSpecialMessage()
-        Dim anyType As Object = log.getObject()
-        Dim functionName As String = log.getFunctionName()
+        Dim specialMessage As String = log_.getSpecialMessage()
+        Dim anyType As Object = log_.getObject()
+        Dim functionName As String = log_.getFunctionName()
         Me.put(specialMessage, anyType, functionName, exception)
         End Sub
     

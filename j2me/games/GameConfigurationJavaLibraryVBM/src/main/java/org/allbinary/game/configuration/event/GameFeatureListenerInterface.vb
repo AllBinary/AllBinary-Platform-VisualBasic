@@ -22,7 +22,7 @@ Namespace AllBinary
 
     Public Interface GameFeatureListenerInterface
         Inherits EventListenerInterface
-        Overloads Sub onGameFeatureChange(ByVal gameFeatureEvent As GameFeatureEvent)
+        Overloads Sub onGameFeatureChange(ByVal gameFeatureEvent_ As GameFeatureEvent)
     End Interface
 
 End Namespace

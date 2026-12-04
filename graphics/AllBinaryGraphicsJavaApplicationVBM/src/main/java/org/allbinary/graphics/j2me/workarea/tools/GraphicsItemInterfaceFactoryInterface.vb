@@ -21,7 +21,7 @@ Imports Microsoft.VisualBasic
 Namespace AllBinary
 
     Public Interface GraphicsItemInterfaceFactoryInterface
-        Overloads Function getInstance(ByVal canvasJPanel As CanvasJPanel) As GraphicItemInterface
+        Overloads Function getInstance(ByVal canvasJPanel_ As CanvasJPanel) As GraphicItemInterface
     End Interface
 
 End Namespace

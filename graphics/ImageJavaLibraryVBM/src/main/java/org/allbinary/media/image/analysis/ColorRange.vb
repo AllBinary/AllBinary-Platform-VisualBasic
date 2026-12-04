@@ -100,8 +100,8 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Function isInRange(ByVal color As Color) As Boolean
-        If (((((color.getRed() >= Me.getMinRed()) AndAlso (color.getRed() <= Me.getMaxRed())) AndAlso (color.getGreen() >= Me.getMinGreen())) AndAlso (color.getGreen() <= Me.getMaxGreen())) AndAlso (color.getBlue() >= Me.getMinBlue())) AndAlso (color.getBlue() <= Me.getMaxBlue()) Then
+        Public Overridable Overloads Function isInRange(ByVal color_ As Color) As Boolean
+        If (((((color_.getRed() >= Me.getMinRed()) AndAlso (color_.getRed() <= Me.getMaxRed())) AndAlso (color_.getGreen() >= Me.getMinGreen())) AndAlso (color_.getGreen() <= Me.getMaxGreen())) AndAlso (color_.getBlue() >= Me.getMinBlue())) AndAlso (color_.getBlue() <= Me.getMaxBlue()) Then
             Return True
         Else
             Return False

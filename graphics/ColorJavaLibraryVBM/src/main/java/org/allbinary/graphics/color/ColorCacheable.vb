@@ -42,8 +42,8 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Sub setColor(ByVal color As Color)
-        Me.f_color = color
+        Public Overridable Overloads Sub setColor(ByVal color_ As Color)
+        Me.f_color = color_
         End Sub
 
         Private Function jimpl_CacheableInterface_getKey_1() As Object Implements CacheableInterface.getKey

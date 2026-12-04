@@ -31,7 +31,7 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Sub saveImageFile(ByVal originalImageFile As AbFile, ByVal newImageFileName As String, ByVal category As String, ByVal mediaData As MediaData, ByVal newWidth As Integer, ByVal newHeight As Integer)
+        Public Overridable Overloads Sub saveImageFile(ByVal originalImageFile As AbFile, ByVal newImageFileName As String, ByVal category As String, ByVal mediaData_ As MediaData, ByVal newWidth As Integer, ByVal newHeight As Integer)
         If (originalImageFile Is Nothing) OrElse (Not (originalImageFile.isFile())) Then
             Throw JR.toThrow(New JException("Original Image File Does Not Exist."))
         End If
@@ -45,14 +45,14 @@ Namespace AllBinary
         End If
         Dim imageFile As AbFile = AbFile.createAbFile(JR.str(category) & JR.str(newImageFileName))
         imageFile.createNewFile()
-        Dim imageUtil As ImageUtil = ImageUtil.getInstance()
-        Dim newBufferedImage As BufferedImage = imageUtil.createBufferedImageForSave(bufferedImage, newWidth, newHeight)
-        Dim isWritten As Boolean = ImageIOUtil.write(CType(newBufferedImage, RenderedImage), mediaData.getName(), imageFile)
+        Dim imageUtil_ As ImageUtil = ImageUtil.getInstance()
+        Dim newBufferedImage As BufferedImage = imageUtil_.createBufferedImageForSave(bufferedImage, newWidth, newHeight)
+        Dim isWritten As Boolean = ImageIOUtil.write(CType(newBufferedImage, RenderedImage), mediaData_.getName(), imageFile)
         If Not (isWritten) Then
             Throw JR.toThrow(New JException("Unable to write."))
         End If
         If LogConfigTypes.f_LOGGING.contains(LogConfigTypeFactory.getInstance().f_VIEW) Then
-            Dim commonLabels As CommonLabels = CommonLabels.getInstance()
+            Dim commonLabels_ As CommonLabels = CommonLabels.getInstance()
             Dim stringBuffer As StringMaker = New StringMaker()
             stringBuffer.append("Get Path: ")
             stringBuffer.append(originalImageFile.getPath())
@@ -61,10 +61,10 @@ Namespace AllBinary
             stringBuffer.append(("" & ChrW(10) & "Category: "))
             stringBuffer.append(category)
             stringBuffer.append(("" & ChrW(10) & "Save File Type: "))
-            stringBuffer.append(mediaData.getName())
-            stringBuffer.append(("" & ChrW(10) & "New")).append(commonLabels.f_WIDTH_LABEL)
+            stringBuffer.append(mediaData_.getName())
+            stringBuffer.append(("" & ChrW(10) & "New")).append(commonLabels_.f_WIDTH_LABEL)
             stringBuffer.appendint(newWidth)
-            stringBuffer.append(("" & ChrW(10) & "New")).append(commonLabels.f_HEIGHT_LABEL)
+            stringBuffer.append(("" & ChrW(10) & "New")).append(commonLabels_.f_HEIGHT_LABEL)
             stringBuffer.appendint(newHeight)
             stringBuffer.append(("" & ChrW(10) & "File Length: "))
             stringBuffer.appendlong(originalImageFile.length())

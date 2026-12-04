@@ -53,10 +53,10 @@ Namespace AllBinary
         End Sub
     
 
-        Public Sub New(ByVal before As String, ByVal size As String, ByVal name As String, ByVal after As String)
+        Public Sub New(ByVal before As String, ByVal size_ As String, ByVal name As String, ByVal after As String)
             Me.jfields_HtmlSelect()
         Me.f_before = before
-        Me.f_size_u0 = size
+        Me.f_size_u0 = size_
         Me.f_name_u0 = name
         Me.f_after = after
         Me.f_options = New BasicArrayListD()
@@ -70,9 +70,9 @@ Namespace AllBinary
 
         Public Overridable Overloads Sub addOptions(ByVal fileName As String)
         Try
-            Dim lineReader As LineReader = New LineReader(fileName)
-            Do While lineReader.hasNext()
-                Dim [option] As String = lineReader.[next]()
+            Dim lineReader_ As LineReader = New LineReader(fileName)
+            Do While lineReader_.hasNext()
+                Dim [option] As String = lineReader_.[next]()
                 Me.addOption([option])
             jcontinue1:
             Loop
@@ -105,15 +105,15 @@ Namespace AllBinary
     
 
         Public Overloads Function getOptions() As String
-        Dim stringUtil As StringUtil = StringUtil.getInstance()
-        Dim result As String = stringUtil.f_EMPTY_STRING
+        Dim stringUtil_ As StringUtil = StringUtil.getInstance()
+        Dim result As String = stringUtil_.f_EMPTY_STRING
         Dim optionsArray As Object() = Me.f_options.toArray()
         Dim optionsSize As Integer = optionsArray.Length
         If True Then
         Dim i As Integer = 0
         Do While i < optionsSize
             Dim value As String = CType(optionsArray(i), String)
-            If (value IsNot Nothing) AndAlso (JString.compareTo(value, stringUtil.f_EMPTY_STRING) <> 0) Then
+            If (value IsNot Nothing) AndAlso (JString.compareTo(value, stringUtil_.f_EMPTY_STRING) <> 0) Then
                 result = JR.str(result) & JR.str(Me.f_STARTOPTION)
                 result = JR.str(result) & JR.str(Me.f_END)
                 result = JR.str(result) & JR.str(value)
@@ -129,8 +129,8 @@ Namespace AllBinary
     
 
         Public Overrides Function ToString() As String
-        Dim stringUtil As StringUtil = StringUtil.getInstance()
-        Dim result As String = stringUtil.f_EMPTY_STRING
+        Dim stringUtil_ As StringUtil = StringUtil.getInstance()
+        Dim result As String = stringUtil_.f_EMPTY_STRING
         Dim attributeKeys As Object() = Me.f_otherAttributes.keySet().toArray()
         Dim attributeSize As Integer = attributeKeys.Length
         result = Me.f_before
@@ -146,7 +146,7 @@ Namespace AllBinary
         Do While i < attributeSize
             Dim key As String = CType(attributeKeys(i), String)
             Dim value As String = CType(Me.f_otherAttributes.[get](key), String)
-            If (value IsNot Nothing) AndAlso (JString.compareTo(value, stringUtil.f_EMPTY_STRING) <> 0) Then
+            If (value IsNot Nothing) AndAlso (JString.compareTo(value, stringUtil_.f_EMPTY_STRING) <> 0) Then
                 result = JR.str(result) & JR.str(key)
                 result = JR.str(result) & JR.str(("=" & """" & ""))
                 result = JR.str(result) & JR.str(value)

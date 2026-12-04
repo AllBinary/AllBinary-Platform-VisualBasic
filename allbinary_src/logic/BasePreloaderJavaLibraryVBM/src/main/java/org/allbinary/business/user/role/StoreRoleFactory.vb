@@ -44,12 +44,12 @@ Namespace AllBinary
 
         Public Sub New()
             Me.jfields_StoreRoleFactory()
-        Dim basicUserRoleFactory As BasicUserRoleFactory = BasicUserRoleFactory.getInstance()
-        Me.f_roles.add(basicUserRoleFactory.f_CUSTOMER)
-        Me.f_roles.add(basicUserRoleFactory.f_SUBSCRIBERCUSTOMER)
-        Me.f_roles.add(basicUserRoleFactory.f_WHOLESALECUSTOMER)
-        Me.f_subscriberRoles.add(basicUserRoleFactory.f_SUBSCRIBERCUSTOMER)
-        Me.f_wholesaleRoles.add(basicUserRoleFactory.f_WHOLESALECUSTOMER)
+        Dim basicUserRoleFactory_ As BasicUserRoleFactory = BasicUserRoleFactory.getInstance()
+        Me.f_roles.add(basicUserRoleFactory_.f_CUSTOMER)
+        Me.f_roles.add(basicUserRoleFactory_.f_SUBSCRIBERCUSTOMER)
+        Me.f_roles.add(basicUserRoleFactory_.f_WHOLESALECUSTOMER)
+        Me.f_subscriberRoles.add(basicUserRoleFactory_.f_SUBSCRIBERCUSTOMER)
+        Me.f_wholesaleRoles.add(basicUserRoleFactory_.f_WHOLESALECUSTOMER)
         End Sub
     
 

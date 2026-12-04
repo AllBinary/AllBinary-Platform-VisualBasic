@@ -26,8 +26,8 @@ Namespace AllBinary
         Public f_imageComparisonResult As ImageComparisonResult
     
 
-        Public Sub New(ByVal imageComparisonResult As ImageComparisonResult, ByVal frame As Object)
-        Me.setImageComparisonResult(imageComparisonResult)
+        Public Sub New(ByVal imageComparisonResult_ As ImageComparisonResult, ByVal frame As Object)
+        Me.setImageComparisonResult(imageComparisonResult_)
         Me.f_frame = frame
         End Sub
     
@@ -52,8 +52,8 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Sub setImageComparisonResult(ByVal imageComparisonResult As ImageComparisonResult)
-        Me.f_imageComparisonResult = imageComparisonResult
+        Public Overridable Overloads Sub setImageComparisonResult(ByVal imageComparisonResult_ As ImageComparisonResult)
+        Me.f_imageComparisonResult = imageComparisonResult_
         End Sub
     
 

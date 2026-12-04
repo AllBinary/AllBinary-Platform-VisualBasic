@@ -35,14 +35,14 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Sub update(ByVal geographicMapCellPositionTracking As GeographicMapCellPositionTracking)
-        Me.f_geographicMapCellPositionEvent.setGeographicMapCellPosition(geographicMapCellPositionTracking.getCurrentGeographicMapCellPosition())
+        Public Overridable Overloads Sub update(ByVal geographicMapCellPositionTracking_ As GeographicMapCellPositionTracking)
+        Me.f_geographicMapCellPositionEvent.setGeographicMapCellPosition(geographicMapCellPositionTracking_.getCurrentGeographicMapCellPosition())
         Me.f_geographicMapCellPositionEventHandler.fireEvent(Me.f_geographicMapCellPositionEvent)
         End Sub
     
 
-        Public Overridable Overloads Sub remove(ByVal geographicMapCellPositionTracking As GeographicMapCellPositionTracking)
-        Me.f_geographicMapCellPositionEvent.setGeographicMapCellPosition(geographicMapCellPositionTracking.getCurrentGeographicMapCellPosition())
+        Public Overridable Overloads Sub remove(ByVal geographicMapCellPositionTracking_ As GeographicMapCellPositionTracking)
+        Me.f_geographicMapCellPositionEvent.setGeographicMapCellPosition(geographicMapCellPositionTracking_.getCurrentGeographicMapCellPosition())
         Me.f_geographicMapCellPositionEventHandler.fireRemoveEvent(Me.f_geographicMapCellPositionEvent)
         End Sub
     End Class

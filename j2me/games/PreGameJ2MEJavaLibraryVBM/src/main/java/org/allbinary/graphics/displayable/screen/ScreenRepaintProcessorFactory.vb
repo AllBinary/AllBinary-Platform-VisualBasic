@@ -37,9 +37,9 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Function create(ByVal displayable As Displayable) As Processor
+        Public Overridable Overloads Function create(ByVal displayable_ As Displayable) As Processor
         If Not (J2MEUtil.isJ2ME()) Then
-            Return New ScreenRepaintProcessor(displayable)
+            Return New ScreenRepaintProcessor(displayable_)
         Else
             Return Processor.getInstance()
         End If

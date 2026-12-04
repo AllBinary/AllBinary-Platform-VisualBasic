@@ -21,7 +21,7 @@ Imports Microsoft.VisualBasic
 Namespace AllBinary
 
     Public Interface HighScoresCanvasInputProcessorFactoryInterface
-        Overloads Function getInstance(ByVal highScoresCanvas As HighScoresCanvas) As HighScoresCanvasInputProcessor
+        Overloads Function getInstance(ByVal highScoresCanvas_ As HighScoresCanvas) As HighScoresCanvasInputProcessor
     End Interface
 
 End Namespace

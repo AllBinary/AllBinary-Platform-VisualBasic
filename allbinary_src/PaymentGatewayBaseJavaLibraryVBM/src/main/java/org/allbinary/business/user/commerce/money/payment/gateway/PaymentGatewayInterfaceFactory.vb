@@ -35,10 +35,10 @@ Namespace AllBinary
     
 
         Public Overridable Overloads Function getInstance(ByVal httpServletRequest As HttpServletRequest) As PaymentGatewayInterface
-        Dim commonStrings As CommonStrings = CommonStrings.getInstance()
+        Dim commonStrings_ As CommonStrings = CommonStrings.getInstance()
         Try
             If LogConfigTypes.f_LOGGING.contains(LogConfigTypeFactory.getInstance().f_PAYMENT) Then
-                Me.f_logUtil.putF("Getting", Me, commonStrings.f_GET_INSTANCE)
+                Me.f_logUtil.putF("Getting", Me, commonStrings_.f_GET_INSTANCE)
             End If
             Return Me.getInstance(New RequestParams(httpServletRequest).toHashMap())
         Catch jex1 As System.Exception
@@ -46,7 +46,7 @@ Namespace AllBinary
             If TypeOf jt1 Is JException Then
                 Dim e As JException = jt1
             If LogConfigTypes.f_LOGGING.contains(LogConfigTypeFactory.getInstance().f_PAYMENTERROR) Then
-                Me.f_logUtil.put(commonStrings.f_EXCEPTION, Me, "getInstance(HttpServletRequest)", e)
+                Me.f_logUtil.put(commonStrings_.f_EXCEPTION, Me, "getInstance(HttpServletRequest)", e)
             End If
             Throw JR.toThrow(e)
             Else
@@ -64,21 +64,21 @@ Namespace AllBinary
     
 
         Public Overridable Overloads Function getInstance(ByVal hashMap As HashMap) As PaymentGatewayInterface
-        Dim commonStrings As CommonStrings = CommonStrings.getInstance()
+        Dim commonStrings_ As CommonStrings = CommonStrings.getInstance()
         Try
             Dim gatewayName As String = CType(hashMap.[get](JR.toString(PaymentGatewayData.f_NAME)), String)
             Dim paymentType As BasicPaymentType = BasicPaymentTypeUtil.getInstance().[get](gatewayName)
             If LogConfigTypes.f_LOGGING.contains(LogConfigTypeFactory.getInstance().f_PAYMENT) Then
-                Me.f_logUtil.putF("Getting PaymentGatewayInterface for PaymentType: " & JR.str(paymentType.getName()) & " with: " & JR.str(hashMap), Me, commonStrings.f_GET_INSTANCE)
+                Me.f_logUtil.putF("Getting PaymentGatewayInterface for PaymentType: " & JR.str(paymentType.getName()) & " with: " & JR.str(hashMap), Me, commonStrings_.f_GET_INSTANCE)
             End If
-            Dim paymentGatewayInterfaceFactoryInterface As PaymentGatewayInterfaceFactoryInterface = paymentType.getPaymentGatewayInterfaceFactoryInterface()
-            Return paymentGatewayInterfaceFactoryInterface.getInstance(hashMap)
+            Dim paymentGatewayInterfaceFactoryInterface_ As PaymentGatewayInterfaceFactoryInterface = paymentType.getPaymentGatewayInterfaceFactoryInterface()
+            Return paymentGatewayInterfaceFactoryInterface_.getInstance(hashMap)
         Catch jex2 As System.Exception
             Dim jt2 As Object = JR.throwable(jex2)
             If TypeOf jt2 Is JException Then
                 Dim e As JException = jt2
             If LogConfigTypes.f_LOGGING.contains(LogConfigTypeFactory.getInstance().f_PAYMENTERROR) Then
-                Me.f_logUtil.put(commonStrings.f_EXCEPTION, Me, commonStrings.f_GET_INSTANCE, e)
+                Me.f_logUtil.put(commonStrings_.f_EXCEPTION, Me, commonStrings_.f_GET_INSTANCE, e)
             End If
             Throw JR.toThrow(e)
             Else

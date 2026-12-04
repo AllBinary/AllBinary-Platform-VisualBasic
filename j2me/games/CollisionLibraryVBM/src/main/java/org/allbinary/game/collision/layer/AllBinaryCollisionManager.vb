@@ -37,13 +37,13 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Sub process(ByVal layerManager As LayerManager, ByVal collidableInterfaceCompositeInterface As CollidableInterfaceCompositeInterface, ByVal startIndex As Integer)
-        Dim size As Integer = layerManager.getSize()
+        Public Overridable Overloads Sub process(ByVal layerManager_ As LayerManager, ByVal collidableInterfaceCompositeInterface_ As CollidableInterfaceCompositeInterface, ByVal startIndex As Integer)
+        Dim size As Integer = layerManager_.getSize()
         If True Then
         Dim index As Integer = startIndex + 1
         Do While index < size
-            Dim collidableInterfaceCompositeInterface2 As CollidableInterfaceCompositeInterface = CType(layerManager.getLayerAt(index), CollidableInterfaceCompositeInterface)
-            Me.collide(layerManager, collidableInterfaceCompositeInterface, collidableInterfaceCompositeInterface2)
+            Dim collidableInterfaceCompositeInterface2 As CollidableInterfaceCompositeInterface = CType(layerManager_.getLayerAt(index), CollidableInterfaceCompositeInterface)
+            Me.collide(layerManager_, collidableInterfaceCompositeInterface_, collidableInterfaceCompositeInterface2)
         jcontinue1:
             index += 1
         Loop
@@ -52,13 +52,13 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overloads Sub collide(ByVal layerManager As LayerManager, ByVal collidableInterfaceCompositeInterface As CollidableInterfaceCompositeInterface, ByVal collidableInterfaceCompositeInterface2 As CollidableInterfaceCompositeInterface)
+        Public Overloads Sub collide(ByVal layerManager_ As LayerManager, ByVal collidableInterfaceCompositeInterface_ As CollidableInterfaceCompositeInterface, ByVal collidableInterfaceCompositeInterface2 As CollidableInterfaceCompositeInterface)
         Dim collidableBase2 As CollidableBaseBehavior = collidableInterfaceCompositeInterface2.getCollidableInferface()
-        Dim collidableBase As CollidableBaseBehavior = collidableInterfaceCompositeInterface.getCollidableInferface()
-        If collidableBase2.isCollidable(CType(collidableInterfaceCompositeInterface, CollidableCompositeLayer)) Then
-            If collidableBase.isCollisionInterface(CType(collidableInterfaceCompositeInterface, CollidableCompositeLayer), collidableInterfaceCompositeInterface2) Then
-                collidableBase.collideInterface(CType(collidableInterfaceCompositeInterface, CollidableCompositeLayer), collidableInterfaceCompositeInterface2)
-                collidableBase2.collideInterface(CType(collidableInterfaceCompositeInterface, CollidableCompositeLayer), collidableInterfaceCompositeInterface)
+        Dim collidableBase As CollidableBaseBehavior = collidableInterfaceCompositeInterface_.getCollidableInferface()
+        If collidableBase2.isCollidable(CType(collidableInterfaceCompositeInterface_, CollidableCompositeLayer)) Then
+            If collidableBase.isCollisionInterface(CType(collidableInterfaceCompositeInterface_, CollidableCompositeLayer), collidableInterfaceCompositeInterface2) Then
+                collidableBase.collideInterface(CType(collidableInterfaceCompositeInterface_, CollidableCompositeLayer), collidableInterfaceCompositeInterface2)
+                collidableBase2.collideInterface(CType(collidableInterfaceCompositeInterface_, CollidableCompositeLayer), collidableInterfaceCompositeInterface_)
             End If
         End If
         End Sub

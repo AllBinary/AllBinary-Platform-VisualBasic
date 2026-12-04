@@ -24,15 +24,15 @@ Namespace AllBinary
         Inherits AllBinaryLayerCircularPool
     
 
-        Public Sub New(ByVal allbinaryLayerFactoryInterface As AllBinaryLayerFactoryInterface, ByVal total As Integer)
-        MyBase.initAllBinaryLayerCircularPool(allbinaryLayerFactoryInterface, total)
+        Public Sub New(ByVal allbinaryLayerFactoryInterface_ As AllBinaryLayerFactoryInterface, ByVal total As Integer)
+        MyBase.initAllBinaryLayerCircularPool(allbinaryLayerFactoryInterface_, total)
         End Sub
     
 
         Public Overridable Overloads Sub visit(ByVal sourceLayerInterface As AllBinaryLayer)
-        Dim pointsLayer As PointsLayer = CType(Me.getNextInstance(), PointsLayer)
-        Dim scoreableInterface As ScoreableInterface = CType(sourceLayerInterface, ScoreableInterface)
-        pointsLayer.visit(scoreableInterface)
+        Dim pointsLayer_ As PointsLayer = CType(Me.getNextInstance(), PointsLayer)
+        Dim scoreableInterface_ As ScoreableInterface = CType(sourceLayerInterface, ScoreableInterface)
+        pointsLayer_.visit(scoreableInterface_)
         End Sub
     End Class
 

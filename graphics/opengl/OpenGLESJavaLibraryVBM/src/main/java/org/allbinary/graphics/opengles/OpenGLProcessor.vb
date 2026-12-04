@@ -22,7 +22,7 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Sub process(ByVal gl As GL10)
+        Public Overridable Overloads Sub process(ByVal gl_ As GL10)
         End Sub
     End Class
 

@@ -31,8 +31,8 @@ Namespace AllBinary
 
         Public Sub New()
             Me.jfields_ResolveCompleteMotionGestureListener()
-        Dim commonStrings As CommonStrings = CommonStrings.getInstance()
-        Me.f_logUtil.putF("MotionGesture to CompleteMotionGesture Reciever", Me, commonStrings.f_CONSTRUCTOR)
+        Dim commonStrings_ As CommonStrings = CommonStrings.getInstance()
+        Me.f_logUtil.putF("MotionGesture to CompleteMotionGesture Reciever", Me, commonStrings_.f_CONSTRUCTOR)
         CompleteMotionGestureInputEventHandler.getInstance().addListener(New GameKeyFromMotionGestureEventListener())
         End Sub
     
@@ -46,8 +46,8 @@ Namespace AllBinary
         Do While index >= 0
             Dim association As MotionGestureToMotionGestureActionAssociation = CType(commandActionsList.f_objectArray(index), MotionGestureToMotionGestureActionAssociation)
             If association.isMotionGestureArrayEquals(list) = True Then
-                Dim completeMotionGestureInputEvent As GameKeyCompleteMotionGestureInputEvent = CType(association.getCommandAction(), GameKeyCompleteMotionGestureInputEvent)
-                CompleteMotionGestureInputEventHandler.getInstance().fireEvent(completeMotionGestureInputEvent)
+                Dim completeMotionGestureInputEvent_ As GameKeyCompleteMotionGestureInputEvent = CType(association.getCommandAction(), GameKeyCompleteMotionGestureInputEvent)
+                CompleteMotionGestureInputEventHandler.getInstance().fireEvent(completeMotionGestureInputEvent_)
                 GoTo jbreak1
             End If
         jcontinue1:

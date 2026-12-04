@@ -46,15 +46,15 @@ Namespace AllBinary
 
         Public Overridable Overloads Function [get]() As String
         Try
-            Dim resourceUtil As ResourceUtil = ResourceUtil.getInstance()
+            Dim resourceUtil_ As ResourceUtil = ResourceUtil.getInstance()
             Dim partnerString As String = StringUtil.getInstance().f_EMPTY_STRING
             Return partnerString
         Catch jex1 As System.Exception
             Dim jt1 As Object = JR.throwable(jex1)
             If TypeOf jt1 Is JException Then
                 Dim e As JException = jt1
-            Dim commonStrings As CommonStrings = CommonStrings.getInstance()
-            Me.f_logUtil.put(commonStrings.f_EXCEPTION, Me, commonStrings.f_GET, e)
+            Dim commonStrings_ As CommonStrings = CommonStrings.getInstance()
+            Me.f_logUtil.put(commonStrings_.f_EXCEPTION, Me, commonStrings_.f_GET, e)
             Return StringUtil.getInstance().f_NULL_STRING
             Else
                 Throw

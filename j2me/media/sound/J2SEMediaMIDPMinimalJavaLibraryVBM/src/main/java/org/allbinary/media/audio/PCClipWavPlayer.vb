@@ -32,12 +32,12 @@ Namespace AllBinary
         End Sub
     
 
-        Public Sub New(ByVal inputStream As InputStream)
+        Public Sub New(ByVal inputStream_ As InputStream)
             Me.jfields_PCClipWavPlayer()
         Dim audioInputStream As AudioInputStream = New AudioInputStream(New ByteArrayInputStream(NullUtil.getInstance().f_NULL_BYTE_ARRAY), NullAudioFormat.f_NULL_AUDIO_FORMAT, 0)
         Dim clip As Clip = New NullClip()
         Try
-            audioInputStream = AudioSystem.getAudioInputStream(inputStream)
+            audioInputStream = AudioSystem.getAudioInputStream(inputStream_)
             clip = Me.create(audioInputStream)
             If clip Is Nothing Then
                 Me.f_logUtil.put("Clip was null", Me, Me.f_commonStrings.f_CONSTRUCTOR, New JException())

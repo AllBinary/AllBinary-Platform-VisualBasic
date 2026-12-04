@@ -57,20 +57,20 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Function scale(ByVal image As Image, ByVal width As Integer, ByVal height As Integer) As Image
+        Public Overridable Overloads Function scale(ByVal image_ As Image, ByVal width As Integer, ByVal height As Integer) As Image
         Dim originalPlayNImage As Image = Nothing
-        If image.isMutable() Then
-            Dim originalHTMLImage As PlaynMutableImage = CType(image, PlaynMutableImage)
+        If image_.isMutable() Then
+            Dim originalHTMLImage As PlaynMutableImage = CType(image_, PlaynMutableImage)
             originalPlayNImage = CType(originalHTMLImage.getImage(), Image)
         Else
-            Dim originalHTMLImage As PlaynImmutableImage = CType(image, PlaynImmutableImage)
+            Dim originalHTMLImage As PlaynImmutableImage = CType(image_, PlaynImmutableImage)
             originalPlayNImage = CType(originalHTMLImage.getImage(), Image)
         End If
         Dim scaledImage As Image = Image.createImageWH(width, height)
         Dim htmlImage As PlaynMutableImage = CType(scaledImage, PlaynMutableImage)
         Dim canvasImage As CanvasImage = CType(htmlImage.getImage(), CanvasImage)
         Dim canvasSurface As CanvasSurface = htmlImage.getCanvasSurface(canvasImage)
-        canvasSurface.drawImage(originalPlayNImage, 0, 0, scaledImage.getWidth(), scaledImage.getHeight(), 0, 0, image.getWidth(), image.getHeight())
+        canvasSurface.drawImage(originalPlayNImage, 0, 0, scaledImage.getWidth(), scaledImage.getHeight(), 0, 0, image_.getWidth(), image_.getHeight())
         Return scaledImage
         End Function
     End Class

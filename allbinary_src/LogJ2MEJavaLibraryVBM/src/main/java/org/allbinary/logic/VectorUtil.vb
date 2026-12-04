@@ -37,14 +37,14 @@ Namespace AllBinary
     
 
         Public Overridable Overloads Function getSize(ByVal anyType As Object) As Integer
-        Dim vector As Vector = CType(anyType, Vector)
-        Return vector.size()
+        Dim vector_ As Vector = CType(anyType, Vector)
+        Return vector_.size()
         End Function
     
 
         Public Overridable Overloads Function elementAt(ByVal anyType As Object, ByVal index As Integer) As Object
-        Dim vector As Vector = CType(anyType, Vector)
-        Return vector.elementAt(index)
+        Dim vector_ As Vector = CType(anyType, Vector)
+        Return vector_.elementAt(index)
         End Function
     End Class
 

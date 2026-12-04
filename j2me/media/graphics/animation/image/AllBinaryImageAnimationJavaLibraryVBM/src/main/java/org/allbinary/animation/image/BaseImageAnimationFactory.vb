@@ -35,18 +35,18 @@ Namespace AllBinary
         End Sub
     
 
-        Public Shared Overloads Function createFactoryBase(ByVal image As Image, ByVal sequenceArray As Integer(), ByVal width As Integer, ByVal height As Integer, ByVal animationBehaviorFactory As AnimationBehaviorFactory) As BaseImageAnimationFactory
-        Return New BaseImageAnimationFactory(image, sequenceArray, width, height, 0, 0, animationBehaviorFactory)
+        Public Shared Overloads Function createFactoryBase(ByVal image_ As Image, ByVal sequenceArray As Integer(), ByVal width As Integer, ByVal height As Integer, ByVal animationBehaviorFactory_ As AnimationBehaviorFactory) As BaseImageAnimationFactory
+        Return New BaseImageAnimationFactory(image_, sequenceArray, width, height, 0, 0, animationBehaviorFactory_)
         End Function
     
 
-        Public Sub New(ByVal image As Image, ByVal sequenceArray As Integer(), ByVal width As Integer, ByVal height As Integer, ByVal dx As Integer, ByVal dy As Integer, ByVal animationBehaviorFactory As AnimationBehaviorFactory)
+        Public Sub New(ByVal image_ As Image, ByVal sequenceArray As Integer(), ByVal width As Integer, ByVal height As Integer, ByVal dx As Integer, ByVal dy As Integer, ByVal animationBehaviorFactory_ As AnimationBehaviorFactory)
             Me.jfields_BaseImageAnimationFactory()
         Me.f_animationFactoryInitializationVisitor = New AnimationFactoryInitializationVisitor()
-        Me.f_image = image
+        Me.f_image = image_
         Me.f_animationFactoryInitializationVisitor.f_width = width
         Me.f_animationFactoryInitializationVisitor.f_height = height
-        Me.f_animationBehaviorFactory = animationBehaviorFactory
+        Me.f_animationBehaviorFactory = animationBehaviorFactory_
         Me.f_sequenceArray = sequenceArray
         Me.f_animationFactoryInitializationVisitor.f_dx = dx
         Me.f_animationFactoryInitializationVisitor.f_dy = dy
@@ -68,8 +68,8 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Sub setInitialScale(ByVal scaleProperties As ScaleProperties)
-        Me.f_scaleProperties = scaleProperties
+        Public Overridable Overloads Sub setInitialScale(ByVal scaleProperties_ As ScaleProperties)
+        Me.f_scaleProperties = scaleProperties_
         If Me.f_scaleProperties.f_shouldScale Then
             Me.f_scaleProperties.f_scaleWidth = JR.d2i((Me.f_animationFactoryInitializationVisitor.f_width * Me.f_scaleProperties.f_scaleX))
             Me.f_scaleProperties.f_scaleHeight = JR.d2i((Me.f_animationFactoryInitializationVisitor.f_height * Me.f_scaleProperties.f_scaleY))
@@ -89,13 +89,13 @@ Namespace AllBinary
     
 
         Public Overrides Function ToString() As String
-        Dim commonSeps As CommonSeps = CommonSeps.getInstance()
-        Dim commonLabels As CommonLabels = CommonLabels.getInstance()
+        Dim commonSeps_ As CommonSeps = CommonSeps.getInstance()
+        Dim commonLabels_ As CommonLabels = CommonLabels.getInstance()
         Dim stringBuffer As StringMaker = New StringMaker()
         stringBuffer.append(JR.objectToString(Me))
-        stringBuffer.append(commonLabels.f_HEIGHT_LABEL)
+        stringBuffer.append(commonLabels_.f_HEIGHT_LABEL)
         stringBuffer.appendint(Me.f_image.getHeight())
-        stringBuffer.append(commonSeps.f_SPACE)
+        stringBuffer.append(commonSeps_.f_SPACE)
         stringBuffer.append(JR.toString(Me.f_animationFactoryInitializationVisitor))
         Return JR.toString(stringBuffer)
         End Function

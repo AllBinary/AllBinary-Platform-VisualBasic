@@ -24,8 +24,8 @@ Namespace AllBinary
         Inherits AbFileInputStream
     
 
-        Public Sub New(ByVal file As AbFile)
-            MyBase.New(AbFileNativeUtil.[get](file).getPath())
+        Public Sub New(ByVal file_ As AbFile)
+            MyBase.New(AbFileNativeUtil.[get](file_).getPath())
         
         End Sub
     End Class

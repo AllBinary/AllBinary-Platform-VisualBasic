@@ -42,38 +42,38 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Function getInstanceGameCanvasRunnable(ByVal runnable As GameCanvasRunnableInterface) As Thread
-        Return Me.getInstanceType(runnable, runnable.[getType]())
+        Public Overridable Overloads Function getInstanceGameCanvasRunnable(ByVal runnable_ As GameCanvasRunnableInterface) As Thread
+        Return Me.getInstanceType(runnable_, runnable_.[getType]())
         End Function
     
 
-        Public Overridable Overloads Function getInstanceForRunnable(ByVal runnable As ABRunnable) As Thread
-        Return Me.getInstanceType(runnable, runnable.[getType]())
+        Public Overridable Overloads Function getInstanceForRunnable(ByVal runnable_ As ABRunnable) As Thread
+        Return Me.getInstanceType(runnable_, runnable_.[getType]())
         End Function
     
 
-        Public Overloads Function getInstanceType(ByVal runnable As Runnable, ByVal type As Integer) As Thread
-        Dim commonStrings As CommonStrings = CommonStrings.getInstance()
+        Public Overloads Function getInstanceType(ByVal runnable_ As Runnable, ByVal type As Integer) As Thread
+        Dim commonStrings_ As CommonStrings = CommonStrings.getInstance()
         If J2MEUtil.isHTML() Then
             If (type = DemoCanvas.f_TYPE) OrElse (type = AllBinaryGameCanvas.f_TYPE) Then
-                Dim demoGameSingleThreadStartRunnable As RunnableCanvasSingleThreadStartRunnable = New RunnableCanvasSingleThreadStartRunnable(CType(runnable, RunnableCanvas))
-                PreLogUtil.put(JR.toString(New StringMaker().append("Using Pseudo Thread for DemoCanvas/AllBinaryGameCanvas under PlayN/HTML5: ").append(StringUtil.getInstance().toString(runnable))), Me, commonStrings.f_CONSTRUCTOR)
-                Dim primaryThreadPool As ThreadPool = PrimaryThreadPool.getInstance()
-                primaryThreadPool.runTask(demoGameSingleThreadStartRunnable)
+                Dim demoGameSingleThreadStartRunnable As RunnableCanvasSingleThreadStartRunnable = New RunnableCanvasSingleThreadStartRunnable(CType(runnable_, RunnableCanvas))
+                PreLogUtil.put(JR.toString(New StringMaker().append("Using Pseudo Thread for DemoCanvas/AllBinaryGameCanvas under PlayN/HTML5: ").append(StringUtil.getInstance().toString(runnable_))), Me, commonStrings_.f_CONSTRUCTOR)
+                Dim primaryThreadPool_ As ThreadPool = PrimaryThreadPool.getInstance()
+                primaryThreadPool_.runTask(demoGameSingleThreadStartRunnable)
             Else
-                PreLogUtil.put(JR.toString(New StringMaker().append("Using Pseudo Thread for Runnable under PlayN/HTML5: ").append(StringUtil.getInstance().toString(runnable))), Me, commonStrings.f_CONSTRUCTOR)
-                Dim primaryThreadPool As ThreadPool = PrimaryThreadPool.getInstance()
-                primaryThreadPool.runTask(runnable)
+                PreLogUtil.put(JR.toString(New StringMaker().append("Using Pseudo Thread for Runnable under PlayN/HTML5: ").append(StringUtil.getInstance().toString(runnable_))), Me, commonStrings_.f_CONSTRUCTOR)
+                Dim primaryThreadPool_ As ThreadPool = PrimaryThreadPool.getInstance()
+                primaryThreadPool_.runTask(runnable_)
             End If
         End If
-        Dim thread As Thread = New Thread(runnable, JR.toString(runnable))
-        Me.f_logUtil.putF(JR.toString(thread), Me, commonStrings.f_CONSTRUCTOR)
-        Return thread
+        Dim thread_ As Thread = New Thread(runnable_, JR.toString(runnable_))
+        Me.f_logUtil.putF(JR.toString(thread_), Me, commonStrings_.f_CONSTRUCTOR)
+        Return thread_
         End Function
     
 
-        Public Overridable Overloads Sub start(ByVal thread As Thread)
-        thread.start()
+        Public Overridable Overloads Sub start(ByVal thread_ As Thread)
+        thread_.start()
         End Sub
     End Class
 

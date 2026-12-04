@@ -24,43 +24,43 @@ Namespace AllBinary
         Inherits RootStoreCategoryProperties
     
 
-        Public Sub New(ByVal transformInfoInterface As TransformInfoInterface)
-            MyBase.New(transformInfoInterface)
+        Public Sub New(ByVal transformInfoInterface_ As TransformInfoInterface)
+            MyBase.New(transformInfoInterface_)
         
         End Sub
     
 
-        Public Sub New(ByVal transformInfoInterface As TransformInfoInterface, ByVal abPath As AbPath)
-            MyBase.New(transformInfoInterface, abPath)
+        Public Sub New(ByVal transformInfoInterface_ As TransformInfoInterface, ByVal abPath_ As AbPath)
+            MyBase.New(transformInfoInterface_, abPath_)
         
         End Sub
     
 
-        Public Sub New(ByVal transformInfoInterface As TransformInfoInterface, ByVal node As Node)
-            MyBase.New(transformInfoInterface, node)
+        Public Sub New(ByVal transformInfoInterface_ As TransformInfoInterface, ByVal node_ As Node)
+            MyBase.New(transformInfoInterface_, node_)
         
         End Sub
     
 
-        Public Sub New(ByVal transformInfoInterface As TransformInfoInterface, ByVal categoryPropertiesHashMap As HashMap)
-            MyBase.New(transformInfoInterface, categoryPropertiesHashMap)
+        Public Sub New(ByVal transformInfoInterface_ As TransformInfoInterface, ByVal categoryPropertiesHashMap As HashMap)
+            MyBase.New(transformInfoInterface_, categoryPropertiesHashMap)
         
         End Sub
     
 
         Public Overloads Overrides Sub initPath()
-        Dim transformInfoHttpStoreInterface As TransformInfoHttpStoreInterface = CType(Me.f_transformInfoInterface, TransformInfoHttpStoreInterface)
-        Dim storeFrontInterface As StoreFrontInterface = StoreFrontFactory.getInstance(transformInfoHttpStoreInterface.getStoreName())
+        Dim transformInfoHttpStoreInterface_ As TransformInfoHttpStoreInterface = CType(Me.f_transformInfoInterface, TransformInfoHttpStoreInterface)
+        Dim storeFrontInterface_ As StoreFrontInterface = StoreFrontFactory.getInstance(transformInfoHttpStoreInterface_.getStoreName())
         Dim stringBuffer As StringMaker = New StringMaker()
         stringBuffer.append(AbPathData.getInstance().f_SEPARATOR)
         stringBuffer.append(FREEBLISKET_PATH_GLOBALS.getInstance().f_XSLPATH)
-        stringBuffer.append(storeFrontInterface.getName())
+        stringBuffer.append(storeFrontInterface_.getName())
         stringBuffer.append(AbPathData.getInstance().f_SEPARATOR)
         stringBuffer.append(FREEBLISKET_PATH_GLOBALS.getInstance().f_THEMEPATH)
-        Dim abPath As AbPath = New AbPath(JR.toString(stringBuffer), StringUtil.getInstance().f_EMPTY_STRING)
-        Dim httpServletRequest As HttpServletRequest = CType(transformInfoHttpStoreInterface.getPageContext().getRequest(), HttpServletRequest)
-        Me.f_webAppAbPath = New AbPath(JR.str(httpServletRequest.getContextPath()) & JR.str(JR.toString(abPath)), StringUtil.getInstance().f_EMPTY_STRING)
-        Me.setRootFilePath(New AbPath(JR.str(URLGLOBALS.getMainPath()) & JR.str(JR.toString(abPath)), StringUtil.getInstance().f_EMPTY_STRING))
+        Dim abPath_ As AbPath = New AbPath(JR.toString(stringBuffer), StringUtil.getInstance().f_EMPTY_STRING)
+        Dim httpServletRequest As HttpServletRequest = CType(transformInfoHttpStoreInterface_.getPageContext().getRequest(), HttpServletRequest)
+        Me.f_webAppAbPath = New AbPath(JR.str(httpServletRequest.getContextPath()) & JR.str(JR.toString(abPath_)), StringUtil.getInstance().f_EMPTY_STRING)
+        Me.setRootFilePath(New AbPath(JR.str(URLGLOBALS.getMainPath()) & JR.str(JR.toString(abPath_)), StringUtil.getInstance().f_EMPTY_STRING))
         End Sub
     End Class
 

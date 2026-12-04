@@ -22,9 +22,9 @@ Namespace AllBinary
 
     Public Interface DropCellPositionGeneratorInterface
         Overloads Function getName() As String
-        Overloads Sub update(ByVal allBinaryGameLayerManager As AllBinaryGameLayerManager, ByVal geographicMapInterface As BasicGeographicMap)
-        Overloads Sub processTick(ByVal allBinaryLayerManager As AllBinaryLayerManager)
-        Overloads Function isDropAllowedAt(ByVal geographicMapCellPosition As GeographicMapCellPosition) As Boolean
+        Overloads Sub update(ByVal allBinaryGameLayerManager_ As AllBinaryGameLayerManager, ByVal geographicMapInterface_ As BasicGeographicMap)
+        Overloads Sub processTick(ByVal allBinaryLayerManager_ As AllBinaryLayerManager)
+        Overloads Function isDropAllowedAt(ByVal geographicMapCellPosition_ As GeographicMapCellPosition) As Boolean
     End Interface
 
 End Namespace

@@ -40,8 +40,8 @@ Namespace AllBinary
             Me.jfields_GeographicMapCellType()
         Me.f_type = type
         If type <> JInteger.f_MIN_VALUE Then
-            Dim geographicMapCellTypeFactory As GeographicMapCellTypeFactory = GeographicMapCellTypeFactory.getInstance()
-            Dim geographicMapCellTypeArray As GeographicMapCellType() = geographicMapCellTypeFactory.getGeographicMapCellTypeArray()
+            Dim geographicMapCellTypeFactory_ As GeographicMapCellTypeFactory = GeographicMapCellTypeFactory.getInstance()
+            Dim geographicMapCellTypeArray As GeographicMapCellType() = geographicMapCellTypeFactory_.getGeographicMapCellTypeArray()
             If (geographicMapCellTypeArray(type) Is Nothing) OrElse (reset = 1) Then
                 geographicMapCellTypeArray(type) = Me
             Else

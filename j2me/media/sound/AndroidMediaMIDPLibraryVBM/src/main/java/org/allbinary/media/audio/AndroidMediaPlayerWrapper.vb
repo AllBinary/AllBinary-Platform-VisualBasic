@@ -56,10 +56,10 @@ Namespace AllBinary
         Try
             If JR.sameString(resource, StringUtil.getInstance().f_EMPTY_STRING) Then
             Else
-                Dim resourceUtil As ResourceUtil = ResourceUtil.getInstance()
-                Dim mediaPlayer As MediaPlayer = MediaPlayer.create(resourceUtil.getContext(), resourceUtil.getResourceId(resource).intValue())
+                Dim resourceUtil_ As ResourceUtil = ResourceUtil.getInstance()
+                Dim mediaPlayer As MediaPlayer = MediaPlayer.create(resourceUtil_.getContext(), resourceUtil_.getResourceId(resource).intValue())
                 If mediaPlayer Is Nothing Then
-                    Throw JR.toThrow(New JException(JR.toString(New StringMaker().append("Failed to create media player for: ").append(resource).append(" with id: ").append(JR.toString(resourceUtil.getResourceId(resource))))))
+                    Throw JR.toThrow(New JException(JR.toString(New StringMaker().append("Failed to create media player for: ").append(resource).append(" with id: ").append(JR.toString(resourceUtil_.getResourceId(resource))))))
                 End If
                 Me.setMediaPlayer(mediaPlayer)
                 Me.f_mediaPlayer.setLooping(False)
@@ -88,13 +88,13 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overloads Overrides Sub addPlayerListener(ByVal playerListener As PlayerListener)
-        MyBase.addPlayerListener(playerListener)
+        Public Overloads Overrides Sub addPlayerListener(ByVal playerListener_ As PlayerListener)
+        MyBase.addPlayerListener(playerListener_)
         End Sub
     
 
-        Public Overloads Overrides Sub removePlayerListener(ByVal playerListener As PlayerListener)
-        MyBase.removePlayerListener(playerListener)
+        Public Overloads Overrides Sub removePlayerListener(ByVal playerListener_ As PlayerListener)
+        MyBase.removePlayerListener(playerListener_)
         End Sub
     
 

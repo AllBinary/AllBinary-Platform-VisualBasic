@@ -28,12 +28,12 @@ Namespace AllBinary
     
 
         Public Overloads Overrides Sub process()
-        Dim sensorFeatureFactory As SensorFeatureFactory = SensorFeatureFactory.getInstance()
-        If Features.getInstance().isFeature(sensorFeatureFactory.f_ORIENTATION_SENSORS) Then
+        Dim sensorFeatureFactory_ As SensorFeatureFactory = SensorFeatureFactory.getInstance()
+        If Features.getInstance().isFeature(sensorFeatureFactory_.f_ORIENTATION_SENSORS) Then
             AccelerometerSensorFactory.getInstance().setCompleteMotionGestureInputEventListener(New SingleKeyPressGameKeyFromMotionGestureEventListener())
-        ElseIf Features.getInstance().isFeature(sensorFeatureFactory.f_SIMULATED_ORIENTATION_SENSORS) Then
+        ElseIf Features.getInstance().isFeature(sensorFeatureFactory_.f_SIMULATED_ORIENTATION_SENSORS) Then
             AccelerometerSensorFactory.getInstance().setCompleteMotionGestureInputEventListener(New SingleKeyPressGameKeyFromMotionGestureEventListener())
-        ElseIf Features.getInstance().isFeature(sensorFeatureFactory.f_NO_ORIENTATION) Then
+        ElseIf Features.getInstance().isFeature(sensorFeatureFactory_.f_NO_ORIENTATION) Then
             AccelerometerSensorFactory.getInstance().setCompleteMotionGestureInputEventListener(NoCompleteMotionGestureInputEventListener.getInstance())
         Else
             Throw JR.toThrow(New JException("Sensor Feature Not Set"))

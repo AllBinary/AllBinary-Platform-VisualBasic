@@ -30,13 +30,13 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Sub initAllBinaryEventCircularPool(ByVal allBinaryEventObjectFactoryInterface As AllBinaryEventObjectFactoryInterface)
+        Public Overridable Overloads Sub initAllBinaryEventCircularPool(ByVal allBinaryEventObjectFactoryInterface_ As AllBinaryEventObjectFactoryInterface)
         Me.f_circularIndexUtil.setIndex(0)
         Dim size As Integer = Me.f_circularIndexUtil.getSize()
         If True Then
         Dim index As Integer = 0
         Do While index < size
-            Me.f_OBJECT_ARRAY(index) = allBinaryEventObjectFactoryInterface.getInstance()
+            Me.f_OBJECT_ARRAY(index) = allBinaryEventObjectFactoryInterface_.getInstance()
         jcontinue1:
             index += 1
         Loop

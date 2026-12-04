@@ -21,7 +21,7 @@ Imports Microsoft.VisualBasic
 Namespace AllBinary
 
     Public Interface VectorAnimationFactoryInterface
-        Overloads Function getInstance(ByVal points As Integer()()(), ByVal basicColor As BasicColor) As VectorAnimation
+        Overloads Function getInstance(ByVal points As Integer()()(), ByVal basicColor_ As BasicColor) As VectorAnimation
     End Interface
 
 End Namespace

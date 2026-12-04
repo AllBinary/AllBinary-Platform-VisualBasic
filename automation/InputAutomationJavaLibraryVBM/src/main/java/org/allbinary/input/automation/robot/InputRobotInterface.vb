@@ -38,9 +38,9 @@ Namespace AllBinary
         Overloads Sub setAutoDelay(ByVal ms As Object)
         Overloads Sub setAutoWaitForIdle(ByVal isOn As Boolean)
         Overloads Sub waitForIdle()
-        Overloads Sub mouseMove(ByVal point As Point)
-        Overloads Sub mouseMoveToTarget(ByVal rectangle As Rectangle)
-        Overloads Sub mouseMoveToTarget(ByVal rectangle As Rectangle, ByVal x As Object, ByVal y As Object)
+        Overloads Sub mouseMove(ByVal point_ As Point)
+        Overloads Sub mouseMoveToTarget(ByVal rectangle_ As Rectangle)
+        Overloads Sub mouseMoveToTarget(ByVal rectangle_ As Rectangle, ByVal x As Object, ByVal y As Object)
     End Interface
 
 End Namespace

@@ -22,7 +22,7 @@ Namespace AllBinary
 
     Public Interface ContextConfigurationInterface
         Overloads Function getEmailServerConfigurationInterface() As EmailServerConfigurationInterface
-        Overloads Sub setEmailServerConfigurationInterface(ByVal emailServerConfigurationInterface As EmailServerConfigurationInterface)
+        Overloads Sub setEmailServerConfigurationInterface(ByVal emailServerConfigurationInterface_ As EmailServerConfigurationInterface)
     End Interface
 
 End Namespace

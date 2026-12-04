@@ -57,68 +57,68 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Sub write(ByVal inputStream As InputStream, ByVal file As AbFile)
-        Dim dataOutputStream As AbDataOutputStream = DataOutputStreamFactory.getInstance().getInstanceForAbFile(file)
-        Me.write(inputStream, dataOutputStream)
+        Public Overridable Overloads Sub write(ByVal inputStream_ As InputStream, ByVal file_ As AbFile)
+        Dim dataOutputStream_ As AbDataOutputStream = DataOutputStreamFactory.getInstance().getInstanceForAbFile(file_)
+        Me.write(inputStream_, dataOutputStream_)
         End Sub
     
 
-        Public Overridable Overloads Sub write(ByVal inputStream As InputStream, ByVal dataOutputStream As AbDataOutputStream)
+        Public Overridable Overloads Sub write(ByVal inputStream_ As InputStream, ByVal dataOutputStream_ As AbDataOutputStream)
         Try
-            dataOutputStream = CType(StreamUtil.getInstance().[get](inputStream, dataOutputStream, New SByte((16384) - 1) {}), AbDataOutputStream)
-            dataOutputStream.flush()
+            dataOutputStream_ = CType(StreamUtil.getInstance().[get](inputStream_, dataOutputStream_, New SByte((16384) - 1) {}), AbDataOutputStream)
+            dataOutputStream_.flush()
         Finally
-            StreamUtil.getInstance().close(dataOutputStream)
+            StreamUtil.getInstance().close(dataOutputStream_)
         End Try
         End Sub
     
 
-        Public Overridable Overloads Sub write(ByVal inputStream As InputStream, ByVal dataOutputStream As AbDataOutputStream, ByVal buffer As SByte())
+        Public Overridable Overloads Sub write(ByVal inputStream_ As InputStream, ByVal dataOutputStream_ As AbDataOutputStream, ByVal buffer As SByte())
         Try
-            dataOutputStream = CType(StreamUtil.getInstance().[get](inputStream, dataOutputStream, buffer), AbDataOutputStream)
-            dataOutputStream.flush()
+            dataOutputStream_ = CType(StreamUtil.getInstance().[get](inputStream_, dataOutputStream_, buffer), AbDataOutputStream)
+            dataOutputStream_.flush()
         Finally
-            StreamUtil.getInstance().close(dataOutputStream)
+            StreamUtil.getInstance().close(dataOutputStream_)
         End Try
         End Sub
     
 
-        Public Overloads Sub copy(ByVal dataInputStream As AbFileInputStream, ByVal dataOutputStream As AbDataOutputStream)
+        Public Overloads Sub copy(ByVal dataInputStream As AbFileInputStream, ByVal dataOutputStream_ As AbDataOutputStream)
         Try
-            dataOutputStream = CType(StreamUtil.getInstance().[get](dataInputStream, dataOutputStream, New SByte((16384) - 1) {}), AbDataOutputStream)
-            dataOutputStream.flush()
+            dataOutputStream_ = CType(StreamUtil.getInstance().[get](dataInputStream, dataOutputStream_, New SByte((16384) - 1) {}), AbDataOutputStream)
+            dataOutputStream_.flush()
         Finally
-            StreamUtil.getInstance().close(dataOutputStream)
+            StreamUtil.getInstance().close(dataOutputStream_)
             StreamUtil.getInstance().close(dataInputStream)
         End Try
         End Sub
     
 
-        Public Overloads Function fixPath(ByVal file As AbFile, ByVal path As AbPath, ByVal realPath As AbPath, ByVal cloud As String) As AbPath
-        Dim beginIndex As Integer = JString.indexOf(file.getPath(), cloud) + JString.length(cloud)
-        Dim endIndex As Integer = JString.indexOf(file.getPath(), file.getName())
-        Dim fixedPathString As String = JR.str(realPath.toFileSystemString()) & JR.str(JString.substring(file.getPath(), beginIndex, endIndex))
+        Public Overloads Function fixPath(ByVal file_ As AbFile, ByVal path As AbPath, ByVal realPath As AbPath, ByVal cloud As String) As AbPath
+        Dim beginIndex As Integer = JString.indexOf(file_.getPath(), cloud) + JString.length(cloud)
+        Dim endIndex As Integer = JString.indexOf(file_.getPath(), file_.getName())
+        Dim fixedPathString As String = JR.str(realPath.toFileSystemString()) & JR.str(JString.substring(file_.getPath(), beginIndex, endIndex))
         Dim fixedPath As AbPath = New AbPath(fixedPathString, StringUtil.getInstance().f_EMPTY_STRING)
         Me.f_directory.create(fixedPath)
-        Dim [string] As String = fixedPath.toFileSystemString()
+        Dim string_ As String = fixedPath.toFileSystemString()
         If LogConfigTypes.f_LOGGING.contains(Me.f_logConfigTypeFactory.f_FILE) Then
-            Me.f_logUtil.putF([string], Me, "fixPath")
+            Me.f_logUtil.putF(string_, Me, "fixPath")
         End If
-        Dim outPath As AbPath = New AbPath([string], file.getName())
+        Dim outPath As AbPath = New AbPath(string_, file_.getName())
         Return outPath
         End Function
     
 
-        Public Overridable Overloads Sub copyToCloud(ByVal file As AbFile, ByVal path As AbPath, ByVal realPath As AbPath, ByVal cloud As String)
-        Me.copyToCloud(file, path, realPath, cloud, False, False)
+        Public Overridable Overloads Sub copyToCloud(ByVal file_ As AbFile, ByVal path As AbPath, ByVal realPath As AbPath, ByVal cloud As String)
+        Me.copyToCloud(file_, path, realPath, cloud, False, False)
         End Sub
     
 
-        Public Overridable Overloads Sub copyToCloud(ByVal file As AbFile, ByVal path As AbPath, ByVal realPath As AbPath, ByVal cloud As String, ByVal overwriteNewer As Boolean, ByVal overwriteAll As Boolean)
+        Public Overridable Overloads Sub copyToCloud(ByVal file_ As AbFile, ByVal path As AbPath, ByVal realPath As AbPath, ByVal cloud As String, ByVal overwriteNewer As Boolean, ByVal overwriteAll As Boolean)
         Try
-            Dim outPath As AbPath = Me.fixPath(file, path, realPath, cloud)
+            Dim outPath As AbPath = Me.fixPath(file_, path, realPath, cloud)
             Dim outFile As AbFile = AbFile.createAbFileFromAbPath(outPath)
-            If Not (Me.copyPrepare(file, outFile, overwriteNewer, overwriteAll)) Then
+            If Not (Me.copyPrepare(file_, outFile, overwriteNewer, overwriteAll)) Then
                 Return
             Else
                 If LogConfigTypes.f_LOGGING.contains(Me.f_logConfigTypeFactory.f_FILE) Then
@@ -126,14 +126,14 @@ Namespace AllBinary
                     stringBuffer.append("Out File: ")
                     stringBuffer.append(outFile.getPath())
                     stringBuffer.append(" In File: ")
-                    stringBuffer.append(file.getPath())
+                    stringBuffer.append(file_.getPath())
                     stringBuffer.append(" to cloud.")
                     Me.f_logUtil.putF(JR.toString(stringBuffer), FileUtil.getInstance(), "copyToCloud")
                 End If
             End If
-            Dim dataOutputStream As AbDataOutputStream = DataOutputStreamFactory.getInstance().getInstanceForAbFile(outFile)
-            Dim fileInputStream As AbFileInputStream = New AbFileLocalInputStream(file)
-            Me.copy(fileInputStream, dataOutputStream)
+            Dim dataOutputStream_ As AbDataOutputStream = DataOutputStreamFactory.getInstance().getInstanceForAbFile(outFile)
+            Dim fileInputStream As AbFileInputStream = New AbFileLocalInputStream(file_)
+            Me.copy(fileInputStream, dataOutputStream_)
         Catch jex4 As System.Exception
             Dim jt4 As Object = JR.throwable(jex4)
             If TypeOf jt4 Is JException Then
@@ -141,7 +141,7 @@ Namespace AllBinary
             If LogConfigTypes.f_LOGGING.contains(Me.f_logConfigTypeFactory.f_FILEERROR) Then
                 Dim stringBuffer As StringMaker = New StringMaker()
                 stringBuffer.append("Error Copying File File: ")
-                stringBuffer.append(JR.toString(file))
+                stringBuffer.append(JR.toString(file_))
                 stringBuffer.append(" to cloud.")
                 Me.f_logUtil.put(JR.toString(stringBuffer), FileUtil.getInstance(), "copyToCloud", e)
             End If
@@ -153,15 +153,15 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Sub copyToCloud(ByVal file As AbFile, ByVal outFile As AbFile)
-        Me.copyToCloud(file, outFile, False, False)
+        Public Overridable Overloads Sub copyToCloud(ByVal file_ As AbFile, ByVal outFile As AbFile)
+        Me.copyToCloud(file_, outFile, False, False)
         End Sub
     
 
-        Public Overridable Overloads Sub copyToCloud(ByVal file As AbFile, ByVal outFile As AbFile, ByVal overwriteNewer As Boolean, ByVal overwriteAll As Boolean)
+        Public Overridable Overloads Sub copyToCloud(ByVal file_ As AbFile, ByVal outFile As AbFile, ByVal overwriteNewer As Boolean, ByVal overwriteAll As Boolean)
         Try
             Dim stringBuffer As StringMaker = New StringMaker()
-            If Not (Me.copyPrepare(file, outFile, overwriteNewer, overwriteAll)) Then
+            If Not (Me.copyPrepare(file_, outFile, overwriteNewer, overwriteAll)) Then
                 Return
             Else
                 If LogConfigTypes.f_LOGGING.contains(Me.f_logConfigTypeFactory.f_FILE) Then
@@ -169,14 +169,14 @@ Namespace AllBinary
                     stringBuffer.append("Out File: ")
                     stringBuffer.append(outFile.getPath())
                     stringBuffer.append(" In File: ")
-                    stringBuffer.append(file.getPath())
+                    stringBuffer.append(file_.getPath())
                     stringBuffer.append(" to cloud.")
                     Me.f_logUtil.putF(JR.toString(stringBuffer), FileUtil.getInstance(), "copyToCloud")
                 End If
             End If
-            Dim dataOutputStream As AbDataOutputStream = DataOutputStreamFactory.getInstance().getInstanceForAbFile(outFile)
-            Dim fileInputStream As AbFileInputStream = New AbFileLocalInputStream(file)
-            Me.copy(fileInputStream, dataOutputStream)
+            Dim dataOutputStream_ As AbDataOutputStream = DataOutputStreamFactory.getInstance().getInstanceForAbFile(outFile)
+            Dim fileInputStream As AbFileInputStream = New AbFileLocalInputStream(file_)
+            Me.copy(fileInputStream, dataOutputStream_)
         Catch jex5 As System.Exception
             Dim jt5 As Object = JR.throwable(jex5)
             If TypeOf jt5 Is JException Then
@@ -184,7 +184,7 @@ Namespace AllBinary
             If LogConfigTypes.f_LOGGING.contains(Me.f_logConfigTypeFactory.f_FILEERROR) Then
                 Dim stringBuffer As StringMaker = New StringMaker()
                 stringBuffer.append("Error Copying File File: ")
-                stringBuffer.append(JR.toString(file))
+                stringBuffer.append(JR.toString(file_))
                 stringBuffer.append(" to cloud.")
                 Me.f_logUtil.put(JR.toString(stringBuffer), FileUtil.getInstance(), "copyToCloud", e)
             End If
@@ -262,9 +262,9 @@ Namespace AllBinary
             If Not (Me.copyPrepare(fromFile, toFile, overwriteNewer, overwriteAll)) Then
                 Return
             End If
-            Dim dataOutputStream As AbDataOutputStream = DataOutputStreamFactory.getInstance().getInstanceForAbFile(toFile)
+            Dim dataOutputStream_ As AbDataOutputStream = DataOutputStreamFactory.getInstance().getInstanceForAbFile(toFile)
             Dim fileInputStream As AbFileInputStream = AbFileInputStream.createFromAbFile(fromFile)
-            Me.copy(fileInputStream, dataOutputStream)
+            Me.copy(fileInputStream, dataOutputStream_)
         Catch jex6 As System.Exception
             Dim jt6 As Object = JR.throwable(jex6)
             If TypeOf jt6 Is JException Then
@@ -301,15 +301,15 @@ Namespace AllBinary
     
 
         Public Overridable Overloads Sub copyDirectoryPortion(ByVal fromDirectoryAbPath As AbPath, ByVal toDirectoryAbPath As AbPath, ByVal overwriteNewer As Boolean, ByVal overwriteAll As Boolean, ByVal current As Integer, ByVal total As Integer)
-        Dim file As AbFile = AbFile.createAbFileFromAbPath(fromDirectoryAbPath)
-        If Not (file.isDirectory()) Then
-            Throw JR.toThrow(New JException("Not a directory: " & JR.str(file.getPath())))
+        Dim file_ As AbFile = AbFile.createAbFileFromAbPath(fromDirectoryAbPath)
+        If Not (file_.isDirectory()) Then
+            Throw JR.toThrow(New JException("Not a directory: " & JR.str(file_.getPath())))
         End If
-        Dim fileList As BasicArrayList = Me.f_directory.search(file, True)
+        Dim fileList As BasicArrayList = Me.f_directory.search(file_, True)
         Dim size As Integer = fileList.size()
         Dim stringBuffer As StringMaker = New StringMaker()
         stringBuffer.append("Searched: ")
-        stringBuffer.append(file.getPath())
+        stringBuffer.append(file_.getPath())
         stringBuffer.append(" Total: ")
         stringBuffer.appendint(size)
         Dim portion As Integer = (size \ total) + 1
@@ -376,15 +376,15 @@ Namespace AllBinary
                 stringBuffer.append([to].getPath())
                 Me.f_logUtil.putF(JR.toString(stringBuffer), FileUtil.getInstance(), "copyDirectory")
             End If
-            Dim file As AbFile = Nothing
+            Dim file_ As AbFile = Nothing
             If True Then
             Dim index As Integer = 0
             Do While index < size
-                file = fileArray(index)
-                If file.isFile() Then
-                    Me.copyFile(file, AbFile.createAbFilePathAndName(JR.toString(newDirectoryAbPath), file.getName()))
-                ElseIf file.isDirectory() Then
-                    Me.copyDirectory(file, AbFile.createAbFileFromAbPath(newDirectoryAbPath))
+                file_ = fileArray(index)
+                If file_.isFile() Then
+                    Me.copyFile(file_, AbFile.createAbFilePathAndName(JR.toString(newDirectoryAbPath), file_.getName()))
+                ElseIf file_.isDirectory() Then
+                    Me.copyDirectory(file_, AbFile.createAbFileFromAbPath(newDirectoryAbPath))
                 Else
                     Throw JR.toThrow(New JException("File Copy Error"))
                 End If
@@ -434,8 +434,8 @@ Namespace AllBinary
             Dim toLocationFile As AbFile = AbFile.createAbFileFromAbPath([to])
             If fromLocationFile.isFile() Then
                 If toLocationFile.isDirectory() Then
-                    Dim file As AbFile = AbFile.createAbFileWithChild(toLocationFile, fromLocationFile.getName())
-                    Me.copyFile(fromLocationFile, file)
+                    Dim file_ As AbFile = AbFile.createAbFileWithChild(toLocationFile, fromLocationFile.getName())
+                    Me.copyFile(fromLocationFile, file_)
                     If LogConfigTypes.f_LOGGING.contains(Me.f_logConfigTypeFactory.f_FILE) Then
                         Dim stringBuffer As StringMaker = New StringMaker()
                         stringBuffer.append("Copied file=")
@@ -467,12 +467,12 @@ Namespace AllBinary
                     If True Then
                     Dim index As Integer = 0
                     Do While index < fileArray.Length
-                        Dim file As AbFile = fileArray(index)
-                        If file.isFile() Then
-                            Dim aFile As AbFile = AbFile.createAbFileWithChild(toLocationFile, file.getName())
-                            Me.copyFile(file, aFile)
-                        ElseIf file.isDirectory() Then
-                            Me.copyDirectory(file, toLocationFile)
+                        Dim file_ As AbFile = fileArray(index)
+                        If file_.isFile() Then
+                            Dim aFile As AbFile = AbFile.createAbFileWithChild(toLocationFile, file_.getName())
+                            Me.copyFile(file_, aFile)
+                        ElseIf file_.isDirectory() Then
+                            Me.copyDirectory(file_, toLocationFile)
                         Else
                             Throw JR.toThrow(New JException("File Copy Error"))
                         End If
@@ -515,14 +515,14 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Function shouldSkip(ByVal file As AbFile, ByVal skipFiles As String()) As Boolean
+        Public Overridable Overloads Function shouldSkip(ByVal file_ As AbFile, ByVal skipFiles As String()) As Boolean
         Dim size As Integer = skipFiles.Length
         Dim skipFile As String = Nothing
         If True Then
         Dim index As Integer = 0
         Do While index < size
             skipFile = skipFiles(index)
-            If JString.compareTo(file.getPath(), skipFile) = 0 Then
+            If JString.compareTo(file_.getPath(), skipFile) = 0 Then
                 Return True
             End If
         jcontinue4:
@@ -534,23 +534,23 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Sub write(ByVal filePath As String, ByVal [string] As String)
-        Dim dataOutputStream As AbDataOutputStream = Nothing
+        Public Overridable Overloads Sub write(ByVal filePath As String, ByVal string_ As String)
+        Dim dataOutputStream_ As AbDataOutputStream = Nothing
         Try
-            PreLogUtil.put(JR.toString(New StringMaker().append(Me.f_WRITE_LABEL).append(filePath).append(Me.f_DATA_LABEL).append([string])), Me, Me.f_WRITE_METHOD)
+            PreLogUtil.put(JR.toString(New StringMaker().append(Me.f_WRITE_LABEL).append(filePath).append(Me.f_DATA_LABEL).append(string_)), Me, Me.f_WRITE_METHOD)
             Dim fileInputStreamFactory As FileStreamFactory = FileStreamFactory.getInstance()
             Dim fileOutputStream As OutputStream = fileInputStreamFactory.getFileOutputStreamInstance(StringUtil.getInstance().f_EMPTY_STRING, filePath)
-            dataOutputStream = New AbDataOutputStream(fileOutputStream)
-            dataOutputStream.write(JString.getBytes([string]), 0, JString.length([string]))
-            dataOutputStream.flush()
+            dataOutputStream_ = New AbDataOutputStream(fileOutputStream)
+            dataOutputStream_.write(JString.getBytes(string_), 0, JString.length(string_))
+            dataOutputStream_.flush()
         Finally
-            StreamUtil.getInstance().close(dataOutputStream)
+            StreamUtil.getInstance().close(dataOutputStream_)
         End Try
         End Sub
     
 
-        Public Overridable Overloads Function loadFileAsList(ByVal file As AbFile, ByVal max As Integer, ByVal byteArray1 As SByte()) As BasicArrayList
-        Return FileUtil2.getInstance().loadFileAsList(file, max, byteArray1)
+        Public Overridable Overloads Function loadFileAsList(ByVal file_ As AbFile, ByVal max As Integer, ByVal byteArray1 As SByte()) As BasicArrayList
+        Return FileUtil2.getInstance().loadFileAsList(file_, max, byteArray1)
         End Function
     End Class
 

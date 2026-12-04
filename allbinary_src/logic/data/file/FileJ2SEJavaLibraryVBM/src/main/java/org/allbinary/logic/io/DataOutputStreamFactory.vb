@@ -36,16 +36,16 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Function getInstanceForAbFile(ByVal file As AbFile) As AbDataOutputStream
-        Dim idFileOutputStream As AbFileOutputStream = AbFileOutputStream.createFromAbFile(file)
+        Public Overridable Overloads Function getInstanceForAbFile(ByVal file_ As AbFile) As AbDataOutputStream
+        Dim idFileOutputStream As AbFileOutputStream = AbFileOutputStream.createFromAbFile(file_)
         Dim idOutData As AbDataOutputStream = New AbDataOutputStream(idFileOutputStream)
         Return idOutData
         End Function
     
 
         Public Overridable Overloads Function getInstance(ByVal filePath As String, ByVal fileName As String) As AbDataOutputStream
-        Dim fileStreamFactory As FileStreamFactory = FileStreamFactory.getInstance()
-        Dim fileOutputStream As AbFileOutputStream = fileStreamFactory.getFileOutputStreamInstance(filePath, fileName)
+        Dim fileStreamFactory_ As FileStreamFactory = FileStreamFactory.getInstance()
+        Dim fileOutputStream As AbFileOutputStream = fileStreamFactory_.getFileOutputStreamInstance(filePath, fileName)
         Dim idOutData As AbDataOutputStream = New AbDataOutputStream(fileOutputStream)
         Return idOutData
         End Function

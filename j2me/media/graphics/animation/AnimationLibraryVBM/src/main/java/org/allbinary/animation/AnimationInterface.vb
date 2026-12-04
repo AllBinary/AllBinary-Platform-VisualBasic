@@ -23,7 +23,7 @@ Namespace AllBinary
     Public Interface AnimationInterface
         Inherits LocationPaintableInterface
         Overloads Sub nextFrame()
-        Overloads Sub paintThreedXYZ(ByVal graphics As Graphics, ByVal x As Integer, ByVal y As Integer, ByVal z As Integer)
+        Overloads Sub paintThreedXYZ(ByVal graphics_ As Graphics, ByVal x As Integer, ByVal y As Integer, ByVal z As Integer)
     End Interface
 
 End Namespace

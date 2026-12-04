@@ -40,17 +40,17 @@ Namespace AllBinary
 
         Public Overridable Overloads Sub initialize(ByVal value As Integer)
         Try
-            Dim vector As BasicArrayList = New BasicArrayListD()
-            vector.add(Me.f_name)
-            vector.add(JString.toString(JLong.valueOf(value)))
-            Me.f_idGeneratorEntity.insert(vector)
+            Dim vector_ As BasicArrayList = New BasicArrayListD()
+            vector_.add(Me.f_name)
+            vector_.add(JString.toString(JLong.valueOf(value)))
+            Me.f_idGeneratorEntity.insert(vector_)
         Catch jex1 As System.Exception
             Dim jt1 As Object = JR.throwable(jex1)
             If TypeOf jt1 Is JException Then
                 Dim e As JException = jt1
             If LogConfigTypes.f_LOGGING.contains(LogConfigTypeFactory.getInstance().f_IDLOGGING) Then
-                Dim commonStrings As CommonStrings = CommonStrings.getInstance()
-                Me.f_logUtil.put(commonStrings.f_EXCEPTION, Me, "initialize", e)
+                Dim commonStrings_ As CommonStrings = CommonStrings.getInstance()
+                Me.f_logUtil.put(commonStrings_.f_EXCEPTION, Me, "initialize", e)
             End If
             Else
                 Throw
@@ -75,8 +75,8 @@ Namespace AllBinary
             If TypeOf jt2 Is JException Then
                 Dim e As JException = jt2
             If LogConfigTypes.f_LOGGING.contains(LogConfigTypeFactory.getInstance().f_IDLOGGING) Then
-                Dim commonStrings As CommonStrings = CommonStrings.getInstance()
-                Me.f_logUtil.put(commonStrings.f_EXCEPTION, Me, "getNext", e)
+                Dim commonStrings_ As CommonStrings = CommonStrings.getInstance()
+                Me.f_logUtil.put(commonStrings_.f_EXCEPTION, Me, "getNext", e)
             End If
             Return "Error"
             Else

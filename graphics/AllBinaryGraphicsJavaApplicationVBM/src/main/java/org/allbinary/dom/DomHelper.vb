@@ -47,8 +47,8 @@ Namespace AllBinary
         Try
             Dim factory As DocumentBuilderFactory = DocumentBuilderFactory.newInstance()
             Dim builder As DocumentBuilder = factory.newDocumentBuilder()
-            Dim document As Document = builder.newDocument()
-            Return document
+            Dim document_ As Document = builder.newDocument()
+            Return document_
         Catch jex1 As System.Exception
             Dim jt1 As Object = JR.throwable(jex1)
             If TypeOf jt1 Is JException Then
@@ -65,8 +65,8 @@ Namespace AllBinary
         Try
             Dim factory As DocumentBuilderFactory = DocumentBuilderFactory.newInstance()
             Dim builder As DocumentBuilder = factory.newDocumentBuilder()
-            Dim document As Document = builder.parse(xmlFile)
-            Return document
+            Dim document_ As Document = builder.parse(xmlFile)
+            Return document_
         Catch jex2 As System.Exception
             Dim jt2 As Object = JR.throwable(jex2)
             If TypeOf jt2 Is JException Then
@@ -79,15 +79,15 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Function toString(ByVal document As Document) As String
+        Public Overridable Overloads Function toString(ByVal document_ As Document) As String
         Try
-            Dim domSource As DOMSource = New DOMSource(document)
-            Dim byteArrayOutputStream As ByteArrayOutputStream = New ByteArrayOutputStream()
-            Dim streamResult As StreamResult = New StreamResult(byteArrayOutputStream)
+            Dim domSource As DOMSource = New DOMSource(document_)
+            Dim byteArrayOutputStream_ As ByteArrayOutputStream = New ByteArrayOutputStream()
+            Dim streamResult As StreamResult = New StreamResult(byteArrayOutputStream_)
             Dim copyTransformerFactory As TransformerFactory = TransformerFactory.newInstance()
             Dim copyTransformer As Transformer = copyTransformerFactory.newTransformer()
             copyTransformer.transform(domSource, streamResult)
-            Return JR.toString(byteArrayOutputStream)
+            Return JR.toString(byteArrayOutputStream_)
         Catch jex3 As System.Exception
             Dim jt3 As Object = JR.throwable(jex3)
             If TypeOf jt3 Is JException Then
@@ -100,13 +100,13 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Sub save(ByVal file As File, ByVal document As Document)
+        Public Overridable Overloads Sub save(ByVal file_ As File, ByVal document_ As Document)
         Try
             Dim copyTransformerFactory As TransformerFactory = TransformerFactory.newInstance()
             Dim copyTransformer As Transformer = copyTransformerFactory.newTransformer()
-            Dim domSource As DOMSource = New DOMSource(document)
-            file.createNewFile()
-            Dim streamResult As StreamResult = New StreamResult(file)
+            Dim domSource As DOMSource = New DOMSource(document_)
+            file_.createNewFile()
+            Dim streamResult As StreamResult = New StreamResult(file_)
             copyTransformer.transform(domSource, streamResult)
         Catch jex4 As System.Exception
             Dim jt4 As Object = JR.throwable(jex4)
@@ -125,9 +125,9 @@ Namespace AllBinary
         If True Then
         Dim index As Integer = 0
         Do While index < numberOfNodes
-            Dim node As Node = nodeList.item(index)
-            If node.getNodeName().compareTo(nodeName) = 0 Then
-                Return node.getChildNodes()
+            Dim node_ As Node = nodeList.item(index)
+            If node_.getNodeName().compareTo(nodeName) = 0 Then
+                Return node_.getChildNodes()
             End If
         jcontinue1:
             index += 1
@@ -145,9 +145,9 @@ Namespace AllBinary
         If True Then
         Dim index As Integer = 0
         Do While index < numberOfChildren
-            Dim node As Node = childNodeList.item(index)
-            If node.getNodeType() <> Node.f_TEXT_NODE Then
-                list.add(node)
+            Dim node_ As Node = childNodeList.item(index)
+            If Not JR.same(node_.getNodeType(), Node.f_TEXT_NODE) Then
+                list.add(node_)
             End If
         jcontinue2:
             index += 1
@@ -164,9 +164,9 @@ Namespace AllBinary
         If True Then
         Dim index As Integer = 0
         Do While index < numberOfChildren
-            Dim node As Node = nodeList.item(index)
-            If node.getNodeType() <> Node.f_TEXT_NODE Then
-                list.add(node)
+            Dim node_ As Node = nodeList.item(index)
+            If Not JR.same(node_.getNodeType(), Node.f_TEXT_NODE) Then
+                list.add(node_)
             End If
         jcontinue3:
             index += 1
@@ -182,10 +182,10 @@ Namespace AllBinary
         If True Then
         Dim index As Integer = 0
         Do While index < numberOfNodes
-            Dim node As Node = nodeList.item(index)
-            Me.f_logUtil.putF("NodeName: " & JR.str(node.getNodeName()), Me, "searchNodeList")
-            If node.getNodeName().compareTo(nodeName) = 0 Then
-                Return node
+            Dim node_ As Node = nodeList.item(index)
+            Me.f_logUtil.putF("NodeName: " & JR.str(node_.getNodeName()), Me, "searchNodeList")
+            If node_.getNodeName().compareTo(nodeName) = 0 Then
+                Return node_
             End If
         jcontinue4:
             index += 1
@@ -201,10 +201,10 @@ Namespace AllBinary
         If True Then
         Dim index As Integer = 0
         Do While index < numberOfNodes
-            Dim node As Node = CType(nodeList.[get](index), Node)
-            Me.f_logUtil.putF("NodeName: " & JR.str(node.getNodeName()), Me, "searchNodeList")
-            If node.getNodeName().compareTo(nodeName) = 0 Then
-                Return node
+            Dim node_ As Node = CType(nodeList.[get](index), Node)
+            Me.f_logUtil.putF("NodeName: " & JR.str(node_.getNodeName()), Me, "searchNodeList")
+            If node_.getNodeName().compareTo(nodeName) = 0 Then
+                Return node_
             End If
         jcontinue5:
             index += 1

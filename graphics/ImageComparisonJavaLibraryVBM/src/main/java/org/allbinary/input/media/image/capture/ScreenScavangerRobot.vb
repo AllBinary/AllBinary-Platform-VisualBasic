@@ -42,8 +42,8 @@ Namespace AllBinary
         Dim robotHashtable As ABHashtable = InputRobotFactory.getInstance().[get]()
         Dim bufferedImageArray As BufferedImage() = New BufferedImage((1) - 1) {}
         Dim index As Integer = 0
-        Dim inputRobotInterface As InputRobotInterface = CType(robotHashtable.[get]("Java Robot"), InputRobotInterface)
-        bufferedImageArray(index) = inputRobotInterface.createScreenCapture(rectScreenSize)
+        Dim inputRobotInterface_ As InputRobotInterface = CType(robotHashtable.[get]("Java Robot"), InputRobotInterface)
+        bufferedImageArray(index) = inputRobotInterface_.createScreenCapture(rectScreenSize)
         Me.f_logUtil.putF("Finish", Me, "getScreenAsBufferedImages")
         Return bufferedImageArray
         End Function

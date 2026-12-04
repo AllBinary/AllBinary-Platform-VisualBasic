@@ -31,9 +31,9 @@ Namespace AllBinary
         
         Dim x As Integer = Me.getColumn() * width
         Dim y As Integer = Me.getRow() * height
-        Dim pointFactory As PointFactory = PointFactory.getInstance()
-        Me.f_point = pointFactory.createXY(x, y)
-        Me.f_midPoint = pointFactory.createXY(x + (width >> 1), y + (height >> 1))
+        Dim pointFactory_ As PointFactory = PointFactory.getInstance()
+        Me.f_point = pointFactory_.createXY(x, y)
+        Me.f_midPoint = pointFactory_.createXY(x + (width >> 1), y + (height >> 1))
         End Sub
     
 

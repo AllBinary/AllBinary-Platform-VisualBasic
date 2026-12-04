@@ -43,12 +43,12 @@ Namespace AllBinary
         End Function
     
 
-        Public Sub New(ByVal name As String, ByVal layerInfo As Rectangle, ByVal viewPosition As ViewPositionBase, ByVal collidableBaseBehaviorFactory As CollidableBaseBehaviorFactory)
+        Public Sub New(ByVal name As String, ByVal layerInfo As Rectangle, ByVal viewPosition As ViewPositionBase, ByVal collidableBaseBehaviorFactory_ As CollidableBaseBehaviorFactory)
             MyBase.New(name, layerInfo, viewPosition)
             Me.jfields_CollidableCompositeLayer()
         
-        If Not JR.same(collidableBaseBehaviorFactory, CollidableNeverCollideBehaviorFactory.getInstance()) Then
-            Me.setCollidableInferface(collidableBaseBehaviorFactory.createBehavior())
+        If Not JR.same(collidableBaseBehaviorFactory_, CollidableNeverCollideBehaviorFactory.getInstance()) Then
+            Me.setCollidableInferface(collidableBaseBehaviorFactory_.createBehavior())
         End If
         End Sub
     
@@ -75,9 +75,9 @@ Namespace AllBinary
     
 
         Public Overloads Overrides Sub toStringAppend(ByVal stringBuffer As StringMaker)
-        Dim commonSeps As CommonSeps = CommonSeps.getInstance()
+        Dim commonSeps_ As CommonSeps = CommonSeps.getInstance()
         MyBase.toStringAppend(stringBuffer)
-        stringBuffer.append(commonSeps.f_NEW_LINE)
+        stringBuffer.append(commonSeps_.f_NEW_LINE)
         stringBuffer.append(JR.toString(Me.getCollidableInferface()))
         End Sub
     

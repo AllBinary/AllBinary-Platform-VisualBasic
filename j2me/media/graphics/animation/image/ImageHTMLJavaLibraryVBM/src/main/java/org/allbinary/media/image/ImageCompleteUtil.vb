@@ -44,16 +44,16 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Sub waitForImage(ByVal image As Image, ByVal name As String)
+        Public Overridable Overloads Sub waitForImage(ByVal image_ As Image, ByVal name As String)
         Me.f_timeDelayHelper.setStartTime()
-        Me.waitForATime(image, name, Me.f_timeDelayHelper)
+        Me.waitForATime(image_, name, Me.f_timeDelayHelper)
         End Sub
     
 
-        Public Overridable Overloads Function isReady(ByVal image As Image, ByVal name As String, ByVal timeDelayHelper As TimeDelayHelper) As Boolean
-        Dim playnImage As PlaynImage = CType(image, PlaynImage)
-        If (Not (playnImage.getImage().isReady())) AndAlso ((playnImage.getImage().width() + playnImage.getImage().height()) = 0) Then
-            If timeDelayHelper.isTime() Then
+        Public Overridable Overloads Function isReady(ByVal image_ As Image, ByVal name As String, ByVal timeDelayHelper_ As TimeDelayHelper) As Boolean
+        Dim playnImage_ As PlaynImage = CType(image_, PlaynImage)
+        If (Not (playnImage_.getImage().isReady())) AndAlso ((playnImage_.getImage().width() + playnImage_.getImage().height()) = 0) Then
+            If timeDelayHelper_.isTime() Then
                 Throw JR.toThrow(New JException("isReady: Timeout Waiting or GameHtmlHasLoadedResourcesProcessor does not have this Image: " & JR.str(name)))
             End If
             Return False
@@ -62,10 +62,10 @@ Namespace AllBinary
         End Function
     
 
-        Public Overloads Sub waitForATime(ByVal image As Image, ByVal name As String, ByVal timeDelayHelper As TimeDelayHelper)
-        Dim playnImage As PlaynImage = CType(image, PlaynImage)
-        Do While (Not (playnImage.getImage().isReady())) AndAlso ((playnImage.getImage().width() + playnImage.getImage().height()) = 0)
-            If timeDelayHelper.isTime() Then
+        Public Overloads Sub waitForATime(ByVal image_ As Image, ByVal name As String, ByVal timeDelayHelper_ As TimeDelayHelper)
+        Dim playnImage_ As PlaynImage = CType(image_, PlaynImage)
+        Do While (Not (playnImage_.getImage().isReady())) AndAlso ((playnImage_.getImage().width() + playnImage_.getImage().height()) = 0)
+            If timeDelayHelper_.isTime() Then
                 Throw JR.toThrow(New JException("waitFor: Timeout Waiting or GameHtmlHasLoadedResourcesProcessor does not have this Image: " & JR.str(name)))
             End If
         jcontinue1:
@@ -76,14 +76,14 @@ Namespace AllBinary
 
         Public Overridable Overloads Sub waitForAll()
         Me.f_allTimeDelayHelper.setStartTime()
-        Dim hashtable As Hashtable = GameFeatureImageCacheFactory.getInstance().getHashtable()
-        Dim objectArray As Object() = HashtableUtil.getInstance().getKeysAsArray(hashtable)
+        Dim hashtable_ As Hashtable = GameFeatureImageCacheFactory.getInstance().getHashtable()
+        Dim objectArray As Object() = HashtableUtil.getInstance().getKeysAsArray(hashtable_)
         Dim size As Integer = objectArray.Length
         PreLogUtil.put("Total: " & JR.str(size), Me, "waitForAll")
         If True Then
         Dim index As Integer = 0
         Do While index < size
-            Me.waitForATime(CType(hashtable.[get](objectArray(index)), Image), CType(objectArray(index), String), Me.f_allTimeDelayHelper)
+            Me.waitForATime(CType(hashtable_.[get](objectArray(index)), Image), CType(objectArray(index), String), Me.f_allTimeDelayHelper)
         jcontinue2:
             index += 1
         Loop

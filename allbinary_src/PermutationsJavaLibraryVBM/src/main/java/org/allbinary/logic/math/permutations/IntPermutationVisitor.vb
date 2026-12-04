@@ -38,13 +38,13 @@ Namespace AllBinary
     
 
         Public Overridable Overloads Sub print(ByVal data As Integer(), ByVal stringBuilder As StringMaker)
-        Dim commonSeps As CommonSeps = CommonSeps.getInstance()
+        Dim commonSeps_ As CommonSeps = CommonSeps.getInstance()
         Dim size As Integer = data.Length
         If True Then
         Dim i As Integer = 0
         Do While i < size
             stringBuilder.appendint(data(i))
-            stringBuilder.append(commonSeps.f_SPACE)
+            stringBuilder.append(commonSeps_.f_SPACE)
         jcontinue1:
             i += 1
         Loop

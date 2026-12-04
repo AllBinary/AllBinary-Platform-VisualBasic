@@ -28,11 +28,11 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Function toXmlNode(ByVal document As Document) As Node
+        Public Overridable Overloads Function toXmlNode(ByVal document_ As Document) As Node
         Dim hashMap As HashMap = StdUtil.getInstance().createHashMap()
         hashMap.put(UrlGlobalsData.f_WEBAPPPATH, UrlGlobalsView.f_URLGLOBALS.getWebappPath())
-        Dim node As Node = ModDomHelper.createNameValueNodes(document, UrlGlobalsData.f_NAME, hashMap)
-        Return node
+        Dim node_ As Node = ModDomHelper.createNameValueNodes(document_, UrlGlobalsData.f_NAME, hashMap)
+        Return node_
         End Function
 
         Private Function jimpl_DomNodeInterface_toXmlNode_1(ByVal jp0 As Document) As Node Implements DomNodeInterface.toXmlNode

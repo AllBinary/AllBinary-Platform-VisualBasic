@@ -42,8 +42,8 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Function isTooSmall(ByVal rectangle As Rectangle) As Boolean
-        If (rectangle.f_width < Me.getMinDimension().f_width) OrElse (rectangle.f_height < Me.getMinDimension().f_height) Then
+        Public Overridable Overloads Function isTooSmall(ByVal rectangle_ As Rectangle) As Boolean
+        If (rectangle_.f_width < Me.getMinDimension().f_width) OrElse (rectangle_.f_height < Me.getMinDimension().f_height) Then
             Return True
         Else
             Return False
@@ -51,8 +51,8 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Function isAreaTooSmall(ByVal rectangle As Rectangle) As Boolean
-        If (rectangle.f_width * rectangle.f_height) < Me.getMinArea() Then
+        Public Overridable Overloads Function isAreaTooSmall(ByVal rectangle_ As Rectangle) As Boolean
+        If (rectangle_.f_width * rectangle_.f_height) < Me.getMinArea() Then
             Return True
         Else
             Return False
@@ -60,8 +60,8 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Function isTooBig(ByVal rectangle As Rectangle) As Boolean
-        If (rectangle.f_width > Me.getMaxDimension().f_width) OrElse (rectangle.f_height > Me.getMaxDimension().f_height) Then
+        Public Overridable Overloads Function isTooBig(ByVal rectangle_ As Rectangle) As Boolean
+        If (rectangle_.f_width > Me.getMaxDimension().f_width) OrElse (rectangle_.f_height > Me.getMaxDimension().f_height) Then
             Return True
         Else
             Return False
@@ -69,7 +69,7 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Function isValid(ByVal frame As Object, ByVal bufferedImage As BufferedImage, ByVal rectangle As Rectangle) As Boolean
+        Public Overridable Overloads Function isValid(ByVal frame As Object, ByVal bufferedImage As BufferedImage, ByVal rectangle_ As Rectangle) As Boolean
         Throw JR.toThrow(New JRuntimeException())
         End Function
     

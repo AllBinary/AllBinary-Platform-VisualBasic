@@ -32,8 +32,8 @@ Namespace AllBinary
         End Sub
     
 
-        Public Sub New(ByVal transformInfoInterface As TransformInfoInterface)
-            MyBase.New(transformInfoInterface)
+        Public Sub New(ByVal transformInfoInterface_ As TransformInfoInterface)
+            MyBase.New(transformInfoInterface_)
             Me.jfields_GenericBodyCustomizerView()
         
         End Sub
@@ -45,12 +45,12 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Function toXmlNode(ByVal document As Document) As Node
+        Public Overridable Overloads Function toXmlNode(ByVal document_ As Document) As Node
         Dim pageName As String = TransformTemplateCustomizerUtil.getInstance().getPageNameHack(Me.getTransformInfoInterface().getName(), Me.getWeblisketSession().getStoreName())
         If StringValidationUtil.getInstance().isEmpty(pageName) Then
             pageName = GenericBodyCustomizerView.f_NAME
         End If
-        Return ModDomHelper.createNameValueNodes(document, PageData.getInstance().f_NAME, pageName)
+        Return ModDomHelper.createNameValueNodes(document_, PageData.getInstance().f_NAME, pageName)
         End Function
     
 

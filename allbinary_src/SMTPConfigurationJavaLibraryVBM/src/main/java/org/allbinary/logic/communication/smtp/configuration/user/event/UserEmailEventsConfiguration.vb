@@ -57,17 +57,17 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Sub addUserEmailEventConfiguration(ByVal userEmailEventConfigurationInterface As UserEmailEventConfigurationInterface)
+        Public Overridable Overloads Sub addUserEmailEventConfiguration(ByVal userEmailEventConfigurationInterface_ As UserEmailEventConfigurationInterface)
         If LogConfigTypes.f_LOGGING.contains(LogConfigTypeFactory.getInstance().f_EMAILLOGGING) Then
-            Me.f_logUtil.putF("Adding: " & JR.str(userEmailEventConfigurationInterface.log()), Me, "addUserEmailEventConfiguration")
+            Me.f_logUtil.putF("Adding: " & JR.str(userEmailEventConfigurationInterface_.log()), Me, "addUserEmailEventConfiguration")
         End If
-        Me.f_emailEventHashMap.put(userEmailEventConfigurationInterface.getName(), userEmailEventConfigurationInterface)
+        Me.f_emailEventHashMap.put(userEmailEventConfigurationInterface_.getName(), userEmailEventConfigurationInterface_)
         End Sub
     
 
-        Public Overridable Overloads Function getEventListener(ByVal abeClientInformation As AbeClientInformationInterface, ByVal userEmailEventNameData As UserEmailEventNameData, ByVal userInterface As UserInterface) As UserEmailEventListenerInterface
-        Dim userEmailEventConfigurationInterface As UserEmailEventConfigurationInterface = CType(Me.f_emailEventHashMap.[get](JR.toString(userEmailEventNameData)), UserEmailEventConfigurationInterface)
-        Return UserEmailEventListenerFactory.getInstance(abeClientInformation, userEmailEventConfigurationInterface, userInterface)
+        Public Overridable Overloads Function getEventListener(ByVal abeClientInformation As AbeClientInformationInterface, ByVal userEmailEventNameData_ As UserEmailEventNameData, ByVal userInterface_ As UserInterface) As UserEmailEventListenerInterface
+        Dim userEmailEventConfigurationInterface_ As UserEmailEventConfigurationInterface = CType(Me.f_emailEventHashMap.[get](JR.toString(userEmailEventNameData_)), UserEmailEventConfigurationInterface)
+        Return UserEmailEventListenerFactory.getInstance(abeClientInformation, userEmailEventConfigurationInterface_, userInterface_)
         End Function
 
         Private Function jimpl_UserEmailEventsConfigurationInterface_getEventConfigurationHashMap_1() As HashMap Implements UserEmailEventsConfigurationInterface.getEventConfigurationHashMap

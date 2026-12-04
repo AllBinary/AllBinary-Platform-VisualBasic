@@ -37,8 +37,8 @@ Namespace AllBinary
         End Function
     
 
-        Public Overloads Overrides Sub updateColor(ByVal imageModifierUtil As ImageModifierUtil, ByVal originalImage As Image, ByVal imageToShow As Image, ByVal index As Integer, ByVal basicColor As BasicColor)
-        imageModifierUtil.setColor(originalImage, imageToShow, index, basicColor)
+        Public Overloads Overrides Sub updateColor(ByVal imageModifierUtil_ As ImageModifierUtil, ByVal originalImage As Image, ByVal imageToShow As Image, ByVal index As Integer, ByVal basicColor_ As BasicColor)
+        imageModifierUtil_.setColor(originalImage, imageToShow, index, basicColor_)
         End Sub
     End Class
 

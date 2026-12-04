@@ -27,8 +27,8 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Function getInstance(ByVal points As Integer()()(), ByVal basicColor As BasicColor) As VectorAnimation
-        Return New TimedVectorAnimation(points, basicColor, AnimationBehavior.getInstance())
+        Public Overridable Overloads Function getInstance(ByVal points As Integer()()(), ByVal basicColor_ As BasicColor) As VectorAnimation
+        Return New TimedVectorAnimation(points, basicColor_, AnimationBehavior.getInstance())
         End Function
 
         Private Function jimpl_VectorAnimationFactoryInterface_getInstance_1(ByVal jp0 As Integer()()(), ByVal jp1 As BasicColor) As VectorAnimation Implements VectorAnimationFactoryInterface.getInstance

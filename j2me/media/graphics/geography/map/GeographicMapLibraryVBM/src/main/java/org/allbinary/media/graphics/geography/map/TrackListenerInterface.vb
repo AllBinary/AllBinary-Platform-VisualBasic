@@ -21,7 +21,7 @@ Imports Microsoft.VisualBasic
 Namespace AllBinary
 
     Public Interface TrackListenerInterface
-        Overloads Sub finished(ByVal layerInterface As AllBinaryLayer)
+        Overloads Sub finished(ByVal layerInterface_ As AllBinaryLayer)
     End Interface
 
 End Namespace

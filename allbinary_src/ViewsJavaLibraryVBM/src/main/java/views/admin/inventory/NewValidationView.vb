@@ -25,8 +25,8 @@ Namespace AllBinary
         Implements ValidationComponentInterface
     
 
-        Public Sub New(ByVal transformInfoInterface As TransformInfoInterface)
-            MyBase.New(transformInfoInterface, StringUtil.getInstance().f_EMPTY_STRING)
+        Public Sub New(ByVal transformInfoInterface_ As TransformInfoInterface)
+            MyBase.New(transformInfoInterface_, StringUtil.getInstance().f_EMPTY_STRING)
         
         Me.f_itemInterface = CType(New BasicItem(), ItemInterface)
         End Sub
@@ -52,7 +52,7 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Function toValidationInfoNode(ByVal document As Document) As Node
+        Public Overridable Overloads Function toValidationInfoNode(ByVal document_ As Document) As Node
         Return Nothing
         End Function
     

@@ -46,9 +46,9 @@ Namespace AllBinary
         Try
             response.setContentType("text/html")
             Dim out As PrintWriter = response.getWriter()
-            Dim workflowInterface As WorkFlowInterface = RequestWorkFlowFactory.getInstance(CType(request, ServletRequest), CType(response, ServletResponse), Me.getServletConfig(), Me.getServletContext())
-            If workflowInterface IsNot Nothing Then
-                out.print(workflowInterface.process())
+            Dim workflowInterface_ As WorkFlowInterface = RequestWorkFlowFactory.getInstance(CType(request, ServletRequest), CType(response, ServletResponse), Me.getServletConfig(), Me.getServletContext())
+            If workflowInterface_ IsNot Nothing Then
+                out.print(workflowInterface_.process())
             End If
             out.flush()
             out.close()

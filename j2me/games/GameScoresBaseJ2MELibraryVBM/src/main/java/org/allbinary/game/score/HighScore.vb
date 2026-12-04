@@ -28,10 +28,10 @@ Namespace AllBinary
         Public f_scoreString As String
     
 
-        Public Sub New(ByVal id As Integer, ByVal name As String, ByVal gameInfo As GameInfo, ByVal score As Long)
-        Me.f_id = id
+        Public Sub New(ByVal id_ As Integer, ByVal name As String, ByVal gameInfo_ As GameInfo, ByVal score As Long)
+        Me.f_id = id_
         Me.f_name = name
-        Me.f_gameInfo = gameInfo
+        Me.f_gameInfo = gameInfo_
         Me.f_score = score
         Me.f_scoreString = JLong.toString(Me.f_score)
         End Sub
@@ -53,11 +53,11 @@ Namespace AllBinary
     
 
         Public Overridable Overloads Function getAsBytes() As SByte()
-        Dim byteArrayOutputStream As ByteArrayOutputStream = New ByteArrayOutputStream()
-        Dim outputStream As DataOutputStream = New DataOutputStream(byteArrayOutputStream)
+        Dim byteArrayOutputStream_ As ByteArrayOutputStream = New ByteArrayOutputStream()
+        Dim outputStream As DataOutputStream = New DataOutputStream(byteArrayOutputStream_)
         outputStream.writeUTF(Me.getName())
         outputStream.writeLong(Me.getScore())
-        Return byteArrayOutputStream.toByteArray()
+        Return byteArrayOutputStream_.toByteArray()
         End Function
     
 
@@ -77,8 +77,8 @@ Namespace AllBinary
     
 
         Public Overrides Function ToString() As String
-        Dim commonSeps As CommonSeps = CommonSeps.getInstance()
-        Return JR.toString(New StringMaker().append(Me.f_name).append(commonSeps.f_COLON).appendlong(Me.f_score).append(commonSeps.f_FORWARD_SLASH).append(Me.f_scoreString))
+        Dim commonSeps_ As CommonSeps = CommonSeps.getInstance()
+        Return JR.toString(New StringMaker().append(Me.f_name).append(commonSeps_.f_COLON).appendlong(Me.f_score).append(commonSeps_.f_FORWARD_SLASH).append(Me.f_scoreString))
         End Function
     End Class
 

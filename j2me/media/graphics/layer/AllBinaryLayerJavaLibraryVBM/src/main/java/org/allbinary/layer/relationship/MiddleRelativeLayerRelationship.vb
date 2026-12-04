@@ -24,8 +24,8 @@ Namespace AllBinary
         Inherits RelativeLayerRelationship
     
 
-        Public Sub New(ByVal layer As AllBinaryLayer)
-            MyBase.New(layer, PointFactory.getInstance().createXY(layer.getHalfWidth(), layer.getHalfHeight()), BasicArrayListUtil.getInstance().getImmutableInstance())
+        Public Sub New(ByVal layer_ As AllBinaryLayer)
+            MyBase.New(layer_, PointFactory.getInstance().createXY(layer_.getHalfWidth(), layer_.getHalfHeight()), BasicArrayListUtil.getInstance().getImmutableInstance())
         
         End Sub
     End Class

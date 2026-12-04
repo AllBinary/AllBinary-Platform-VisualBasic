@@ -50,7 +50,7 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Function search(ByVal advertisementSearchInterface As AdvertisementSearchInterface) As AdvertisementsInterface
+        Public Overridable Overloads Function search(ByVal advertisementSearchInterface_ As AdvertisementSearchInterface) As AdvertisementsInterface
         Return Nothing
         End Function
 

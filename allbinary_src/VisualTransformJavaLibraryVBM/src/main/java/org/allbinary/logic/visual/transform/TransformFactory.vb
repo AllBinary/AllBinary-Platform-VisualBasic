@@ -51,13 +51,13 @@ Namespace AllBinary
                 Me.f_logUtil.putF("Creating Transform: " & JR.str(viewName), Me, Me.f_commonStrings.f_GET_INSTANCE)
             End If
             Dim ownerTransformInfoHttpInterface As TransformInfoHttpInterface = CType(ownerTransformInfoInterface, TransformInfoHttpInterface)
-            Dim transformInfoEntity As TransformInfoEntity = TransformInfoEntityBuilder.getInstance()
-            Dim transformInfoInterface As TransformInfoInterface = transformInfoEntity.[get](viewName, ownerTransformInfoHttpInterface.getPropertiesHashMap(), ownerTransformInfoHttpInterface.getPageContext())
-            If transformInfoInterface Is Nothing Then
+            Dim transformInfoEntity_ As TransformInfoEntity = TransformInfoEntityBuilder.getInstance()
+            Dim transformInfoInterface_ As TransformInfoInterface = transformInfoEntity_.[get](viewName, ownerTransformInfoHttpInterface.getPropertiesHashMap(), ownerTransformInfoHttpInterface.getPageContext())
+            If transformInfoInterface_ Is Nothing Then
                 Throw JR.toThrow(New JException("No Such View In DB: " & JR.str(viewName)))
             End If
-            transformInfoInterface.setChild()
-            Dim anyType As Object = TransformInfoObjectFactory.getInstance().getInstance(abeClientInformation, transformInfoInterface)
+            transformInfoInterface_.setChild()
+            Dim anyType As Object = TransformInfoObjectFactory.getInstance().getInstance(abeClientInformation, transformInfoInterface_)
             If LogConfigTypes.f_LOGGING.contains(LogConfigTypeFactory.getInstance().f_TAGHELPERFACTORY) Then
                 Me.f_logUtil.putF("Created Transform: " & JR.str(viewName), Me, Me.f_commonStrings.f_GET_INSTANCE)
             End If
@@ -79,20 +79,20 @@ Namespace AllBinary
 
         Public Overridable Overloads Function getInstance(ByVal abeClientInformation As AbeClientInformationInterface, ByVal propertiesHashMap As HashMap, ByVal pageContext As PageContext) As TransformInterface
         Try
-            Dim transformInfoData As TransformInfoData = TransformInfoData.getInstance()
+            Dim transformInfoData_ As TransformInfoData = TransformInfoData.getInstance()
             If LogConfigTypes.f_LOGGING.contains(LogConfigTypeFactory.getInstance().f_TAGHELPERFACTORY) Then
-                Me.f_logUtil.putF("Creating Transform: " & JR.str(propertiesHashMap.[get](transformInfoData.f_NAME)), Me, Me.f_commonStrings.f_GET_INSTANCE)
+                Me.f_logUtil.putF("Creating Transform: " & JR.str(propertiesHashMap.[get](transformInfoData_.f_NAME)), Me, Me.f_commonStrings.f_GET_INSTANCE)
             End If
-            Dim transformInfoEntity As TransformInfoEntity = TransformInfoEntityBuilder.getInstance()
-            Dim transformInfoInterface As TransformInfoInterface = transformInfoEntity.[get](CType(propertiesHashMap.[get](transformInfoData.f_NAME), String), propertiesHashMap, pageContext)
-            If transformInfoInterface IsNot Nothing Then
-                transformInfoInterface.override(propertiesHashMap)
+            Dim transformInfoEntity_ As TransformInfoEntity = TransformInfoEntityBuilder.getInstance()
+            Dim transformInfoInterface_ As TransformInfoInterface = transformInfoEntity_.[get](CType(propertiesHashMap.[get](transformInfoData_.f_NAME), String), propertiesHashMap, pageContext)
+            If transformInfoInterface_ IsNot Nothing Then
+                transformInfoInterface_.override(propertiesHashMap)
             Else
-                transformInfoInterface = CType(TransformInfoHttpFactory.getInstance(propertiesHashMap, pageContext), TransformInfoInterface)
+                transformInfoInterface_ = CType(TransformInfoHttpFactory.getInstance(propertiesHashMap, pageContext), TransformInfoInterface)
             End If
-            Dim anyType As Object = TransformInfoObjectFactory.getInstance().getInstance(abeClientInformation, transformInfoInterface)
+            Dim anyType As Object = TransformInfoObjectFactory.getInstance().getInstance(abeClientInformation, transformInfoInterface_)
             If LogConfigTypes.f_LOGGING.contains(LogConfigTypeFactory.getInstance().f_TAGHELPERFACTORY) Then
-                Me.f_logUtil.putF("Created Transform: " & JR.str(propertiesHashMap.[get](transformInfoData.f_NAME)), Me, Me.f_commonStrings.f_GET_INSTANCE)
+                Me.f_logUtil.putF("Created Transform: " & JR.str(propertiesHashMap.[get](transformInfoData_.f_NAME)), Me, Me.f_commonStrings.f_GET_INSTANCE)
             End If
             Return CType(anyType, TransformInterface)
         Catch jex2 As System.Exception
@@ -114,14 +114,14 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Function getInstance(ByVal abeClientInformation As AbeClientInformationInterface, ByVal transformInfoInterface As TransformInfoInterface) As TransformInterface
+        Public Overridable Overloads Function getInstance(ByVal abeClientInformation As AbeClientInformationInterface, ByVal transformInfoInterface_ As TransformInfoInterface) As TransformInterface
         Try
             If LogConfigTypes.f_LOGGING.contains(LogConfigTypeFactory.getInstance().f_TAGHELPERFACTORY) Then
-                Me.f_logUtil.putF("Creating Transform: " & JR.str(transformInfoInterface.getName()), Me, "getInstance(TransformInfoInterface)")
+                Me.f_logUtil.putF("Creating Transform: " & JR.str(transformInfoInterface_.getName()), Me, "getInstance(TransformInfoInterface)")
             End If
-            Dim anyType As Object = TransformInfoObjectFactory.getInstance().getInstance(abeClientInformation, transformInfoInterface)
+            Dim anyType As Object = TransformInfoObjectFactory.getInstance().getInstance(abeClientInformation, transformInfoInterface_)
             If LogConfigTypes.f_LOGGING.contains(LogConfigTypeFactory.getInstance().f_TAGHELPERFACTORY) Then
-                Me.f_logUtil.putF("Created Transform: " & JR.str(transformInfoInterface.getName()), Me, "getInstance(TransformInfoInterface)")
+                Me.f_logUtil.putF("Created Transform: " & JR.str(transformInfoInterface_.getName()), Me, "getInstance(TransformInfoInterface)")
             End If
             Return CType(anyType, TransformInterface)
         Catch jex3 As System.Exception

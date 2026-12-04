@@ -25,14 +25,14 @@ Namespace AllBinary
         Implements DomNodeInterface
     
 
-        Public Sub New(ByVal transformInfoInterface As TransformInfoInterface, ByVal mapping As String)
-            MyBase.New(transformInfoInterface, mapping)
+        Public Sub New(ByVal transformInfoInterface_ As TransformInfoInterface, ByVal mapping As String)
+            MyBase.New(transformInfoInterface_, mapping)
         
         End Sub
     
 
-        Public Sub New(ByVal transformInfoInterface As TransformInfoInterface)
-            MyBase.New(transformInfoInterface)
+        Public Sub New(ByVal transformInfoInterface_ As TransformInfoInterface)
+            MyBase.New(transformInfoInterface_)
         
         End Sub
     
@@ -49,15 +49,15 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Function toXmlNode(ByVal document As Document) As Node
-        Dim transformInfoData As TransformInfoData = TransformInfoData.getInstance()
-        Dim subViewNode As Node = document.createElement(transformInfoData.f_NAME)
-        Dim viewNameAttr As Attr = document.createAttribute(transformInfoData.f_NAME)
+        Public Overridable Overloads Function toXmlNode(ByVal document_ As Document) As Node
+        Dim transformInfoData_ As TransformInfoData = TransformInfoData.getInstance()
+        Dim subViewNode As Node = document_.createElement(transformInfoData_.f_NAME)
+        Dim viewNameAttr As Attr = document_.createAttribute(transformInfoData_.f_NAME)
         viewNameAttr.setValue(Me.getTransformInfoInterface().getName())
         Dim componentNodeAttributes As NamedNodeMap = subViewNode.getAttributes()
         componentNodeAttributes.setNamedItem(viewNameAttr)
         If Me.getMappedName() IsNot Nothing Then
-            Dim mappedNameAttr As Attr = document.createAttribute(transformInfoData.f_MAPPED)
+            Dim mappedNameAttr As Attr = document_.createAttribute(transformInfoData_.f_MAPPED)
             mappedNameAttr.setValue(Me.getMappedName())
             componentNodeAttributes.setNamedItem(mappedNameAttr)
         End If

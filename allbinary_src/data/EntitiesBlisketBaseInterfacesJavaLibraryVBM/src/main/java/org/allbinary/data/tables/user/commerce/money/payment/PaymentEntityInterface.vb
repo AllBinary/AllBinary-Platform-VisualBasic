@@ -26,7 +26,7 @@ Namespace AllBinary
         Overloads Sub setDefault(ByVal userName As String, ByVal index As Object)
         Overloads Function getDefault(ByVal userName As String) As PaymentInterface
         Overloads Function [get](ByVal userName As String) As BasicArrayList
-        Overloads Sub add(ByVal userName As String, ByVal paymentInterface As PaymentInterface)
+        Overloads Sub add(ByVal userName As String, ByVal paymentInterface_ As PaymentInterface)
         Overloads Sub remove(ByVal userName As String, ByVal index As Object)
         Overloads Sub insert(ByVal values As BasicArrayList)
     End Interface

@@ -22,7 +22,7 @@ Namespace AllBinary
 
     Public Interface CapturedImageWorkerResultsListener
         Inherits BasicEventListenerInterface
-        Overloads Sub onCaptureEvent(ByVal capturedimageworkerresultsevent As CapturedImageWorkerResultsEvent)
+        Overloads Sub onCaptureEvent(ByVal capturedimageworkerresultsevent_ As CapturedImageWorkerResultsEvent)
     End Interface
 
 End Namespace

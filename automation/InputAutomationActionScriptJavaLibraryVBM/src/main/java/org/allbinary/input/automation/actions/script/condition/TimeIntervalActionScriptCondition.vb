@@ -33,11 +33,11 @@ Namespace AllBinary
         End Sub
     
 
-        Public Sub New(ByVal node As Node)
-            MyBase.New(TimeIntervalActionScriptCondition.f_NAME, node)
+        Public Sub New(ByVal node_ As Node)
+            MyBase.New(TimeIntervalActionScriptCondition.f_NAME, node_)
             Me.jfields_TimeIntervalActionScriptCondition()
         
-        Dim actionNode As Node = DomSearchHelper.getNode(TimeIntervalActionScriptConditionData.f_NAME, node.getChildNodes())
+        Dim actionNode As Node = DomSearchHelper.getNode(TimeIntervalActionScriptConditionData.f_NAME, node_.getChildNodes())
         If actionNode IsNot Nothing Then
             Dim nodeList As NodeList = actionNode.getChildNodes()
             If True Then
@@ -89,10 +89,10 @@ Namespace AllBinary
         End Function
     
 
-        Public Overloads Overrides Function toXmlNode(ByVal document As Document) As Node
-        Dim node As Node = MyBase.toXmlNode(document)
-        node.appendChild(ModDomHelper.createNodeWithValueNodes(document, TimeIntervalActionScriptConditionData.f_NAME, Me.toHashMap()))
-        Return node
+        Public Overloads Overrides Function toXmlNode(ByVal document_ As Document) As Node
+        Dim node_ As Node = MyBase.toXmlNode(document_)
+        node_.appendChild(ModDomHelper.createNodeWithValueNodes(document_, TimeIntervalActionScriptConditionData.f_NAME, Me.toHashMap()))
+        Return node_
         End Function
     
 

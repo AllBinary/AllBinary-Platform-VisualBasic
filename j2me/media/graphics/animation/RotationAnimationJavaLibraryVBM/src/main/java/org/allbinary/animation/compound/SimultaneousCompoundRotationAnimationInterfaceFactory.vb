@@ -24,10 +24,10 @@ Namespace AllBinary
         Inherits CompoundAnimationInterfaceFactory
     
 
-        Public Sub New(ByVal basicAnimationInterfaceFactoryInterfaceArray As AnimationInterfaceFactoryInterface(), ByVal animationBehaviorFactory As AnimationBehaviorFactory)
-            MyBase.New(basicAnimationInterfaceFactoryInterfaceArray, animationBehaviorFactory)
+        Public Sub New(ByVal basicAnimationInterfaceFactoryInterfaceArray As AnimationInterfaceFactoryInterface(), ByVal animationBehaviorFactory_ As AnimationBehaviorFactory)
+            MyBase.New(basicAnimationInterfaceFactoryInterfaceArray, animationBehaviorFactory_)
         
-        If JR.same(animationBehaviorFactory, AnimationBehaviorFactory.getInstance()) Then
+        If JR.same(animationBehaviorFactory_, AnimationBehaviorFactory.getInstance()) Then
             ForcedLogUtil.log("Using default AnimationBehaviorFactory with IndexedAnimationFactory", Me)
         End If
         End Sub

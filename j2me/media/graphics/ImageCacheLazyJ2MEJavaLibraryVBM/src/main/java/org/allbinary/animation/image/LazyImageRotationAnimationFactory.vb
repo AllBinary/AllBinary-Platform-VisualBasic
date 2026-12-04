@@ -31,10 +31,10 @@ Namespace AllBinary
         End Sub
     
 
-        Public Sub New(ByVal layoutIndex As Integer, ByVal associatedLazyAnimationId As Integer, ByVal animationInterfaceFactoryInterface As BaseImageAnimationFactory)
+        Public Sub New(ByVal layoutIndex As Integer, ByVal associatedLazyAnimationId As Integer, ByVal animationInterfaceFactoryInterface_ As BaseImageAnimationFactory)
             Me.jfields_LazyImageRotationAnimationFactory()
         Me.f_layoutIndex = layoutIndex
-        Me.f_animationInterfaceFactoryInterface = animationInterfaceFactoryInterface
+        Me.f_animationInterfaceFactoryInterface = animationInterfaceFactoryInterface_
         ImageCacheFactory.getInstance().f_hasAnyLazyAnimationFactories = True
         If JR.same(Me.f_animationInterfaceFactoryInterface.f_animationBehaviorFactory, AnimationBehaviorFactory.getInstance()) Then
             ForcedLogUtil.log("Using default AnimationBehaviorFactory with IndexedAnimationFactory", Me)
@@ -52,8 +52,8 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Sub setInitialScale(ByVal scaleProperties As ScaleProperties)
-        Me.f_scaleProperties = scaleProperties
+        Public Overridable Overloads Sub setInitialScale(ByVal scaleProperties_ As ScaleProperties)
+        Me.f_scaleProperties = scaleProperties_
         End Sub
 
         Private Function jimpl_AnimationInterfaceFactoryInterface_getInstance_1(ByVal jp0 As Integer) As Animation Implements AnimationInterfaceFactoryInterface.getInstance

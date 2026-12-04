@@ -93,7 +93,7 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Sub setLoadStateHashtable(ByVal hashtable As ABHashtable)
+        Public Overridable Overloads Sub setLoadStateHashtable(ByVal hashtable_ As ABHashtable)
         End Sub
     
 
@@ -102,7 +102,7 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Sub setGameState(ByVal gameState As GameState)
+        Public Overridable Overloads Sub setGameState(ByVal gameState_ As GameState)
         End Sub
     
 
@@ -115,11 +115,11 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Sub paint(ByVal graphics As Graphics)
+        Public Overridable Overloads Sub paint(ByVal graphics_ As Graphics)
         End Sub
     
 
-        Public Overridable Overloads Sub paintThreed(ByVal graphics As Graphics)
+        Public Overridable Overloads Sub paintThreed(ByVal graphics_ As Graphics)
         End Sub
     
 
@@ -132,7 +132,7 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Sub setThread(ByVal thread As Thread)
+        Public Overridable Overloads Sub setThread(ByVal thread_ As Thread)
         End Sub
     
 

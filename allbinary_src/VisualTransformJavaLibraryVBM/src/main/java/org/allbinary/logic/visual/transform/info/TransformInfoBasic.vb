@@ -26,10 +26,10 @@ Namespace AllBinary
         Public f_storeFrontInterface As StoreFrontInterface
     
 
-        Public Sub New(ByVal storeFrontInterface As StoreFrontInterface, ByVal propertiesHashMap As HashMap, ByVal pageContext As PageContext)
+        Public Sub New(ByVal storeFrontInterface_ As StoreFrontInterface, ByVal propertiesHashMap As HashMap, ByVal pageContext As PageContext)
             MyBase.New(propertiesHashMap, pageContext)
         
-        Me.f_storeFrontInterface = storeFrontInterface
+        Me.f_storeFrontInterface = storeFrontInterface_
         End Sub
     
 
@@ -67,7 +67,7 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Sub setObjectConfigInterface(ByVal transformInfoObjectConfigInterface As TransformInfoObjectConfigInterface)
+        Public Overridable Overloads Sub setObjectConfigInterface(ByVal transformInfoObjectConfigInterface_ As TransformInfoObjectConfigInterface)
         End Sub
     
 

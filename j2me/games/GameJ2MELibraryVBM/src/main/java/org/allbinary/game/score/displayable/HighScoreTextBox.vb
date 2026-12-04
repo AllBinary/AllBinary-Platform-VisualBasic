@@ -36,13 +36,13 @@ Namespace AllBinary
         End Sub
     
 
-        Public Sub New(ByVal highScoresFactoryInterface As HighScoresFactoryInterface, ByVal highScoresHelper As HighScoresHelperBaseInterface, ByVal abeClientInformation As AbeClientInformationInterface, ByVal gameInfo As GameInfo, ByVal cmdListener As CommandListener, ByVal name As String, ByVal highScore As HighScore, ByVal backgrounBasicColor As BasicColor, ByVal foregroundBasicColor As BasicColor)
+        Public Sub New(ByVal highScoresFactoryInterface_ As HighScoresFactoryInterface, ByVal highScoresHelper As HighScoresHelperBaseInterface, ByVal abeClientInformation As AbeClientInformationInterface, ByVal gameInfo_ As GameInfo, ByVal cmdListener As CommandListener, ByVal name As String, ByVal highScore_ As HighScore, ByVal backgrounBasicColor As BasicColor, ByVal foregroundBasicColor As BasicColor)
             MyBase.New(cmdListener, "New High Score Enter Name:", name, 12, TextField.f_ANY, Font.getDefaultFont(), backgrounBasicColor, foregroundBasicColor)
             Me.jfields_HighScoreTextBox()
         
-        Me.f_highScoreUtil = New HighScoreUtil(highScoresFactoryInterface, highScoresHelper, abeClientInformation, gameInfo, cmdListener, name, highScore)
-        Dim operatingSystemInterface As GenericOperatingSystem = OperatingSystemFactory.getInstance().getOperatingSystemInstance()
-        If operatingSystemInterface.isOverScan() Then
+        Me.f_highScoreUtil = New HighScoreUtil(highScoresFactoryInterface_, highScoresHelper, abeClientInformation, gameInfo_, cmdListener, name, highScore_)
+        Dim operatingSystemInterface_ As GenericOperatingSystem = OperatingSystemFactory.getInstance().getOperatingSystemInstance()
+        If operatingSystemInterface_.isOverScan() Then
             Dim username As String = InApplicationPurchaseFactory.getInstance().getUserName()
             Me.getTextFieldItem().setString(username)
         End If
@@ -87,9 +87,9 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overloads Overrides Sub paint(ByVal graphics As Graphics)
-        MyBase.paint(graphics)
-        Me.f_paintable.paint(graphics)
+        Public Overloads Overrides Sub paint(ByVal graphics_ As Graphics)
+        MyBase.paint(graphics_)
+        Me.f_paintable.paint(graphics_)
         End Sub
     
 

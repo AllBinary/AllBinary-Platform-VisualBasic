@@ -26,12 +26,12 @@ Namespace AllBinary
         End Sub
     
 
-        Public Shared Overloads Sub add(ByVal canvas As MyCanvas)
-        Dim gameCommandsFactory As GameCommandsFactory = GameCommandsFactory.getInstance()
-        If AppletUtil.isAppletLoader(canvas) Then
+        Public Shared Overloads Sub add(ByVal canvas_ As MyCanvas)
+        Dim gameCommandsFactory_ As GameCommandsFactory = GameCommandsFactory.getInstance()
+        If AppletUtil.isAppletLoader(canvas_) Then
         ElseIf J2MEUtil.isHTML() Then
         Else
-            canvas.addCommand(gameCommandsFactory.f_EXIT_COMMAND)
+            canvas_.addCommand(gameCommandsFactory_.f_EXIT_COMMAND)
         End If
         End Sub
     End Class

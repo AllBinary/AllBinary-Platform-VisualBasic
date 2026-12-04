@@ -44,7 +44,7 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Sub turnTo(ByVal associatedAdvancedRTSGameLayer As PathFindingLayerInterface, ByVal dx As Integer, ByVal dy As Integer, ByVal angleInfo As AngleInfo, ByVal angle As Integer, ByVal movementAngle As NamedAngle, ByVal evading As Boolean, ByVal targetAngle As Integer)
+        Public Overridable Overloads Sub turnTo(ByVal associatedAdvancedRTSGameLayer As PathFindingLayerInterface, ByVal dx As Integer, ByVal dy As Integer, ByVal angleInfo_ As AngleInfo, ByVal angle_ As Integer, ByVal movementAngle As NamedAngle, ByVal evading As Boolean, ByVal targetAngle As Integer)
         End Sub
     
 
@@ -96,7 +96,7 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Sub notOnPath(ByVal associatedAdvancedRTSGameLayer As PathFindingLayerInterface, ByVal geographicMapCellHistory As GeographicMapCellHistory, ByVal currentGeographicMapCellPosition As GeographicMapCellPosition, ByVal pathList As BasicArrayList)
+        Public Overridable Overloads Sub notOnPath(ByVal associatedAdvancedRTSGameLayer As PathFindingLayerInterface, ByVal geographicMapCellHistory_ As GeographicMapCellHistory, ByVal currentGeographicMapCellPosition As GeographicMapCellPosition, ByVal pathList As BasicArrayList)
         End Sub
     End Class
 

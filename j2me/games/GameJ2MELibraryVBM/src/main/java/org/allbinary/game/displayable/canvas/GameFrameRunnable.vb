@@ -34,27 +34,27 @@ Namespace AllBinary
         End Sub
     
 
-        Public Sub New(ByVal allBinaryGameCanvas As AllBinaryGameCanvas)
+        Public Sub New(ByVal allBinaryGameCanvas_ As AllBinaryGameCanvas)
             Me.jfields_GameFrameRunnable()
-        Me.f_allBinaryGameCanvas = allBinaryGameCanvas
+        Me.f_allBinaryGameCanvas = allBinaryGameCanvas_
         End Sub
     
 
         Public Overloads Overrides Sub run()
         Try
-            Dim allBinaryGameCanvas As AllBinaryGameCanvas = Me.f_allBinaryGameCanvas
-            allBinaryGameCanvas.getLoopTimeHelperP().setStartTime(Me.f_gameTickTimeDelayHelper.setStartTime())
+            Dim allBinaryGameCanvas_ As AllBinaryGameCanvas = Me.f_allBinaryGameCanvas
+            allBinaryGameCanvas_.getLoopTimeHelperP().setStartTime(Me.f_gameTickTimeDelayHelper.setStartTime())
             Me.f_gameTickDisplayInfoSingleton.update()
-            allBinaryGameCanvas.processGame()
-            If (Not (allBinaryGameCanvas.isRunning())) OrElse allBinaryGameCanvas.isPaused() Then
-                allBinaryGameCanvas.notifyDonePainting()
+            allBinaryGameCanvas_.processGame()
+            If (Not (allBinaryGameCanvas_.isRunning())) OrElse allBinaryGameCanvas_.isPaused() Then
+                allBinaryGameCanvas_.notifyDonePainting()
             End If
         Catch jex1 As System.Exception
             Dim jt1 As Object = JR.throwable(jex1)
             If TypeOf jt1 Is JException Then
                 Dim e As JException = jt1
-            Dim commonStrings As CommonStrings = CommonStrings.getInstance()
-            Me.f_logUtil.put(commonStrings.f_EXCEPTION, Me, commonStrings.f_RUN, e)
+            Dim commonStrings_ As CommonStrings = CommonStrings.getInstance()
+            Me.f_logUtil.put(commonStrings_.f_EXCEPTION, Me, commonStrings_.f_RUN, e)
             Else
                 Throw
             End If

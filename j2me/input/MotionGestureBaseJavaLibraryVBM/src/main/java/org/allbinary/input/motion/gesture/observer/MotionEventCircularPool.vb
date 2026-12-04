@@ -30,19 +30,19 @@ Namespace AllBinary
         End Sub
     
 
-        Public Shared Overloads Function createPool(ByVal id As Integer) As MotionEventCircularPool
-        Return New MotionEventCircularPool(id)
+        Public Shared Overloads Function createPool(ByVal id_ As Integer) As MotionEventCircularPool
+        Return New MotionEventCircularPool(id_)
         End Function
     
 
-        Public Sub New(ByVal id As Integer)
+        Public Sub New(ByVal id_ As Integer)
             Me.jfields_MotionEventCircularPool()
-        Me.f_eventPool.initAllBinaryEventCircularPool(New MotionEventFactory(Me.f_eventPool, id))
+        Me.f_eventPool.initAllBinaryEventCircularPool(New MotionEventFactory(Me.f_eventPool, id_))
         End Sub
     
 
-        Public Overridable Overloads Function getInstance(ByVal motionGestureInput As MotionGestureInput) As MotionGestureEvent
-        Return CType(Me.f_eventPool.getInstance(motionGestureInput.getId() - Me.f_MIN), MotionGestureEvent)
+        Public Overridable Overloads Function getInstance(ByVal motionGestureInput_ As MotionGestureInput) As MotionGestureEvent
+        Return CType(Me.f_eventPool.getInstance(motionGestureInput_.getId() - Me.f_MIN), MotionGestureEvent)
         End Function
     End Class
 

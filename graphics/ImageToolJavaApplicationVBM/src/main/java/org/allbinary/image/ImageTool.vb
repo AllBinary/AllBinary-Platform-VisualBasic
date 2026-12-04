@@ -46,16 +46,16 @@ Namespace AllBinary
         End Sub
 
         Public Overloads Overrides Sub run()
-                Dim logUtil As LogUtil = LogUtil.getInstance()
-                Dim commonStrings As CommonStrings = CommonStrings.getInstance()
+                Dim logUtil_ As LogUtil = LogUtil.getInstance()
+                Dim commonStrings_ As CommonStrings = CommonStrings.getInstance()
                 Try
-                    logUtil.putF(commonStrings.f_START, Me, commonStrings.f_RUN)
+                    logUtil_.putF(commonStrings_.f_START, Me, commonStrings_.f_RUN)
                     Call New ImageToolJFrame().setVisible(True)
                 Catch jex1 As System.Exception
                     Dim jt1 As Object = JR.throwable(jex1)
                     If TypeOf jt1 Is JException Then
                         Dim e As JException = jt1
-                    logUtil.put(commonStrings.f_EXCEPTION, Me, commonStrings.f_RUN, e)
+                    logUtil_.put(commonStrings_.f_EXCEPTION, Me, commonStrings_.f_RUN, e)
                     Else
                         Throw
                     End If

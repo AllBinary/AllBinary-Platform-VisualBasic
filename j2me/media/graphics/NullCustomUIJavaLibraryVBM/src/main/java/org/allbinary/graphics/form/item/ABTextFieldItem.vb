@@ -13,10 +13,10 @@ Namespace AllBinary
         Public f_font As Font
     
 
-        Public Sub New(ByVal canvas As Canvas, ByVal visitor As Visitor, ByVal label As String, ByVal value As String, ByVal maxSize As Integer, ByVal layout As Integer, ByVal altText As String, ByVal font As Font, ByVal backgroundBasicColor As BasicColor, ByVal foregroundBasicColor As BasicColor)
-            MyBase.New(label, layout, altText, backgroundBasicColor, foregroundBasicColor)
+        Public Sub New(ByVal canvas_ As Canvas, ByVal visitor_ As Visitor, ByVal label As String, ByVal value As String, ByVal maxSize As Integer, ByVal layout_ As Integer, ByVal altText As String, ByVal font_ As Font, ByVal backgroundBasicColor As BasicColor, ByVal foregroundBasicColor As BasicColor)
+            MyBase.New(label, layout_, altText, backgroundBasicColor, foregroundBasicColor)
         
-        Me.f_font = font
+        Me.f_font = font_
         End Sub
     
 
@@ -34,11 +34,11 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Sub setString(ByVal [string] As String)
+        Public Overridable Overloads Sub setString(ByVal string_ As String)
         End Sub
     
 
-        Public Overloads Overrides Sub setFocus(ByVal state As Boolean)
+        Public Overridable Overloads Sub setFocus(ByVal state As Boolean)
         End Sub
     
 
@@ -47,11 +47,11 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Sub setBackgroundBasicColorP(ByVal basicColor As BasicColor)
+        Public Overridable Overloads Sub setBackgroundBasicColorP(ByVal basicColor_ As BasicColor)
         End Sub
     
 
-        Public Overridable Overloads Sub setForegroundBasicColorP(ByVal basicColor As BasicColor)
+        Public Overridable Overloads Sub setForegroundBasicColorP(ByVal basicColor_ As BasicColor)
         End Sub
     End Class
 

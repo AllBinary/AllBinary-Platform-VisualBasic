@@ -22,7 +22,7 @@ Namespace AllBinary
 
     Public Interface VirtualKeyboardEventListenerInterface
         Inherits EventListenerInterface
-        Overloads Sub onVirtualKeyboardEvent(ByVal virtualKeyboardEvent As VirtualKeyboardEvent)
+        Overloads Sub onVirtualKeyboardEvent(ByVal virtualKeyboardEvent_ As VirtualKeyboardEvent)
     End Interface
 
 End Namespace

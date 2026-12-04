@@ -34,8 +34,8 @@ Namespace AllBinary
         End Sub
     
 
-        Public Sub New(ByVal transformInfoInterface As TransformInfoInterface)
-            MyBase.New(transformInfoInterface)
+        Public Sub New(ByVal transformInfoInterface_ As TransformInfoInterface)
+            MyBase.New(transformInfoInterface_)
             Me.jfields_OrderView()
         
         Me.f_request = CType(Me.getPageContext().getRequest(), HttpServletRequest)
@@ -44,22 +44,22 @@ Namespace AllBinary
     
 
         Public Overloads Sub getFormData()
-        Dim id As String = Me.f_request.getParameter(OrderData.f_ID)
-        If id Is Nothing Then
-            id = Me.getWeblisketSession().getOrder().getId()
+        Dim id_ As String = Me.f_request.getParameter(OrderData.f_ID)
+        If id_ Is Nothing Then
+            id_ = Me.getWeblisketSession().getOrder().getId()
         End If
         Me.f_order = New Order(New Basket())
-        Me.f_order.setId(id)
+        Me.f_order.setId(id_)
         End Sub
     
 
-        Public Overridable Overloads Function toXmlNode(ByVal document As Document) As Node
+        Public Overridable Overloads Function toXmlNode(ByVal document_ As Document) As Node
         Try
-            Dim orderHistoryNode As Node = Me.f_orderHistory.toXmlNode(document)
-            Dim node As Node = document.createElement(Me.f_orderHistory.getPaymentMethod())
-            orderHistoryNode.appendChild(Me.f_basketReview.toXmlNode(document))
-            node.appendChild(orderHistoryNode)
-            Return node
+            Dim orderHistoryNode As Node = Me.f_orderHistory.toXmlNode(document_)
+            Dim node_ As Node = document_.createElement(Me.f_orderHistory.getPaymentMethod())
+            orderHistoryNode.appendChild(Me.f_basketReview.toXmlNode(document_))
+            node_.appendChild(orderHistoryNode)
+            Return node_
         Catch jex1 As System.Exception
             Dim jt1 As Object = JR.throwable(jex1)
             If TypeOf jt1 Is JException Then

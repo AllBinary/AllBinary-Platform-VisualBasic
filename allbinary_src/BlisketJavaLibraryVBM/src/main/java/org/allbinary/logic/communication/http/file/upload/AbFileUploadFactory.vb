@@ -62,8 +62,8 @@ Namespace AllBinary
             If TypeOf jt1 Is JException Then
                 Dim e As JException = jt1
             If LogConfigTypes.f_LOGGING.contains(LogConfigTypeFactory.getInstance().f_HTTPERROR) Then
-                Dim commonStrings As CommonStrings = CommonStrings.getInstance()
-                Me.f_logUtil.put(commonStrings.f_EXCEPTION, Me, "get()", e)
+                Dim commonStrings_ As CommonStrings = CommonStrings.getInstance()
+                Me.f_logUtil.put(commonStrings_.f_EXCEPTION, Me, "get()", e)
             End If
             Throw JR.toThrow(e)
             Else
@@ -75,15 +75,15 @@ Namespace AllBinary
 
         Public Overridable Overloads Function getFileItemList(ByVal httpServletRequest As HttpServletRequest) As List
         Try
-            Dim abFileUpload As AbFileUpload = New AbFileUpload(New AbFileItemFactory())
-            Return abFileUpload.parseRequest(httpServletRequest)
+            Dim abFileUpload_ As AbFileUpload = New AbFileUpload(New AbFileItemFactory())
+            Return abFileUpload_.parseRequest(httpServletRequest)
         Catch jex2 As System.Exception
             Dim jt2 As Object = JR.throwable(jex2)
             If TypeOf jt2 Is JException Then
                 Dim e As JException = jt2
-            Dim commonStrings As CommonStrings = CommonStrings.getInstance()
+            Dim commonStrings_ As CommonStrings = CommonStrings.getInstance()
             If LogConfigTypes.f_LOGGING.contains(LogConfigTypeFactory.getInstance().f_HTTPERROR) Then
-                Me.f_logUtil.put(commonStrings.f_EXCEPTION, Me, "get()", e)
+                Me.f_logUtil.put(commonStrings_.f_EXCEPTION, Me, "get()", e)
             End If
             Throw JR.toThrow(e)
             Else

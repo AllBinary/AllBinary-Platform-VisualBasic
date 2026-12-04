@@ -37,13 +37,13 @@ Namespace AllBinary
         End Sub
     
 
-        Public Shared Overloads Function getInstance(ByVal location As Integer, ByVal direction As Integer, ByVal basicColor As BasicColor, ByVal timer As HudTimer) As TimeHudWidget
-        Return New TimeHudWidget(location, direction, 2, basicColor, timer)
+        Public Shared Overloads Function getInstance(ByVal location As Integer, ByVal direction As Integer, ByVal basicColor_ As BasicColor, ByVal timer As HudTimer) As TimeHudWidget
+        Return New TimeHudWidget(location, direction, 2, basicColor_, timer)
         End Function
     
 
-        Public Sub New(ByVal location As Integer, ByVal direction As Integer, ByVal bufferZone As Integer, ByVal basicColor As BasicColor, ByVal timer As HudTimer)
-            MyBase.New(location, direction, bufferZone, basicColor)
+        Public Sub New(ByVal location As Integer, ByVal direction As Integer, ByVal bufferZone As Integer, ByVal basicColor_ As BasicColor, ByVal timer As HudTimer)
+            MyBase.New(location, direction, bufferZone, basicColor_)
             Me.jfields_TimeHudWidget()
         
         Me.f_timer = timer
@@ -52,11 +52,11 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overloads Overrides Sub updateMeasurement(ByVal graphics As Graphics)
-        Dim font As Font = graphics.getFont()
-        Me.f_updateMaxWidth = font.getSize() * 5
-        Me.f_offset = font.stringWidth(Me.f_TIME_STRING) + MyFontProcessor.defaultStringWidth(font, 3)
-        MyBase.updateMeasurement(graphics)
+        Public Overloads Overrides Sub updateMeasurement(ByVal graphics_ As Graphics)
+        Dim font_ As Font = graphics_.getFont()
+        Me.f_updateMaxWidth = font_.getSize() * 5
+        Me.f_offset = font_.stringWidth(Me.f_TIME_STRING) + MyFontProcessor.defaultStringWidth(font_, 3)
+        MyBase.updateMeasurement(graphics_)
         End Sub
     
 
@@ -77,8 +77,8 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Sub paint(ByVal graphics As Graphics)
-        MyBase.paintDX(graphics, Me.f_TIME_CHAR_ARRAY, 0, Me.f_TIME_CHAR_ARRAY.Length, Me.f_string, 0, Me.f_totalDigits, Me.f_offset)
+        Public Overridable Overloads Sub paint(ByVal graphics_ As Graphics)
+        MyBase.paintDX(graphics_, Me.f_TIME_CHAR_ARRAY, 0, Me.f_TIME_CHAR_ARRAY.Length, Me.f_string, 0, Me.f_totalDigits, Me.f_offset)
         End Sub
     End Class
 

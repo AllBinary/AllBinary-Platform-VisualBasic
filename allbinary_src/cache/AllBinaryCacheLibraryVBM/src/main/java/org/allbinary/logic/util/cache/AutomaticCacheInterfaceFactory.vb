@@ -27,8 +27,8 @@ Namespace AllBinary
         End Sub
     
 
-        Public Shared Overloads Function getInstance(ByVal cacheableInterfaceFactoryInterface As CacheableInterfaceFactoryInterface, ByVal cacheType As CacheType, ByVal cachePolicy As CachePolicy) As AutomaticCacheInterface
-        Throw JR.toThrow(New JException("No such " & JR.str(JR.toString(cacheType))))
+        Public Shared Overloads Function getInstance(ByVal cacheableInterfaceFactoryInterface_ As CacheableInterfaceFactoryInterface, ByVal cacheType_ As CacheType, ByVal cachePolicy_ As CachePolicy) As AutomaticCacheInterface
+        Throw JR.toThrow(New JException("No such " & JR.str(JR.toString(cacheType_))))
         End Function
     End Class
 

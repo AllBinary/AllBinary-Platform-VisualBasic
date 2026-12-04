@@ -113,10 +113,10 @@ Namespace AllBinary
 
         Public Overridable Overloads Sub translate(ByVal x As Integer, ByVal y As Integer)
         StatusFactory.getInstance().setStatus("Translating: " & JR.str(Me.f_points.getPoints()))
-        Dim basicGraphicsPipeline As BasicGraphicsPipeline = New BasicGraphicsPipeline(Me.f_points.getPoints())
-        basicGraphicsPipeline.translate(x, y)
+        Dim basicGraphicsPipeline_ As BasicGraphicsPipeline = New BasicGraphicsPipeline(Me.f_points.getPoints())
+        basicGraphicsPipeline_.translate(x, y)
         Me.f_points = New Points()
-        Me.f_points.addPoints(basicGraphicsPipeline.getMatrix())
+        Me.f_points.addPoints(basicGraphicsPipeline_.getMatrix())
         End Sub
     
 
@@ -173,31 +173,31 @@ Namespace AllBinary
         Dim yNode As Node = DomHelper.getInstance().searchNodeList(PositionStrings.getInstance().f_Y, list)
         Dim yTextNode As Node = yNode.getFirstChild()
         Dim yInteger As Object = JR.boxInteger(yTextNode.getNodeValue())
-        Dim point As GPoint = PointFactory.getInstance().createXY(JR.intValue(xInteger), JR.intValue(yInteger))
-        Me.addPoint(point)
+        Dim point_ As GPoint = PointFactory.getInstance().createXY(JR.intValue(xInteger), JR.intValue(yInteger))
+        Me.addPoint(point_)
         End Sub
     
 
-        Public Overridable Overloads Sub addPoint(ByVal point As GPoint)
-        Me.f_points.getPoints().add(point)
-        Me.f_logUtil.putF(JR.toString(point), Me, "addPoint")
-        Me.f_pointTreeNodeVector.add(New DefaultMutableTreeNode(JR.toString(point)))
+        Public Overridable Overloads Sub addPoint(ByVal point_ As GPoint)
+        Me.f_points.getPoints().add(point_)
+        Me.f_logUtil.putF(JR.toString(point_), Me, "addPoint")
+        Me.f_pointTreeNodeVector.add(New DefaultMutableTreeNode(JR.toString(point_)))
         Me.f_treeNode.add(CType(Me.f_pointTreeNodeVector.[get](Me.f_pointTreeNodeVector.size() - 1), DefaultMutableTreeNode))
         End Sub
     
 
         Public Overridable Overloads Function removePoint() As GPoint
-        Dim point As GPoint = Nothing
+        Dim point_ As GPoint = Nothing
         If Me.f_points.getSize() > 0 Then
             Dim lastPoint As Integer = Me.f_points.getSize() - 1
-            point = CType(Me.f_points.getPoints().removeAt(lastPoint), GPoint)
+            point_ = CType(Me.f_points.getPoints().removeAt(lastPoint), GPoint)
             Dim index As Integer = Me.f_pointTreeNodeVector.size() - 1
             If index > 0 Then
                 Me.f_treeNode.remove(CType(Me.f_pointTreeNodeVector.[get](index), DefaultMutableTreeNode))
                 Me.f_pointTreeNodeVector.remove(index)
             End If
         End If
-        Return point
+        Return point_
         End Function
     
 
@@ -221,10 +221,10 @@ Namespace AllBinary
         If True Then
         Dim index As Integer = 0
         Do While index < size
-            Dim point As GPoint = CType(list.[get](index), GPoint)
-            If point IsNot Nothing Then
-                Me.f_points.getPoints().add(PointFactory.getInstance().createXY(point.getX(), point.getY()))
-                Me.f_pointTreeNodeVector.add(New DefaultMutableTreeNode(JR.toString(point)))
+            Dim point_ As GPoint = CType(list.[get](index), GPoint)
+            If point_ IsNot Nothing Then
+                Me.f_points.getPoints().add(PointFactory.getInstance().createXY(point_.getX(), point_.getY()))
+                Me.f_pointTreeNodeVector.add(New DefaultMutableTreeNode(JR.toString(point_)))
                 Me.f_treeNode.add(CType(Me.f_pointTreeNodeVector.[get](Me.f_pointTreeNodeVector.size() - 1), DefaultMutableTreeNode))
             End If
         jcontinue4:
@@ -236,10 +236,10 @@ Namespace AllBinary
     
 
         Public Overridable Overloads Function duplicate() As GraphicItemInterface
-        Dim linesGraphicItem As LinesGraphicItem = New LinesGraphicItem()
-        linesGraphicItem.duplicatePoints(Me.f_points.getPoints())
-        linesGraphicItem.deactivate()
-        Return linesGraphicItem
+        Dim linesGraphicItem_ As LinesGraphicItem = New LinesGraphicItem()
+        linesGraphicItem_.duplicatePoints(Me.f_points.getPoints())
+        linesGraphicItem_.deactivate()
+        Return linesGraphicItem_
         End Function
     
 
@@ -248,16 +248,16 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Sub setFulcrumPoint(ByVal point As GPoint)
-        Me.f_fulcrumPoint = point
+        Public Overridable Overloads Sub setFulcrumPoint(ByVal point_ As GPoint)
+        Me.f_fulcrumPoint = point_
         End Sub
     
 
         Public Overridable Overloads Sub paint(ByVal g As Graphics, ByVal canvasAngle As Object, ByVal dimension As IntegerDimension, ByVal x As Integer, ByVal y As Integer)
         Try
-            Dim graphics As Graphics2D = CType(g, Graphics2D)
-            graphics.setColor(Me.getColor())
-            graphics.setStroke(New BasicStroke(x))
+            Dim graphics_ As Graphics2D = CType(g, Graphics2D)
+            graphics_.setColor(Me.getColor())
+            graphics_.setStroke(New BasicStroke(x))
             If Me.isActive() AndAlso (Me.f_currentMousePoint IsNot Nothing) Then
                 Me.f_points.getPoints().add(Me.f_currentMousePoint)
             End If
@@ -274,7 +274,7 @@ Namespace AllBinary
             Dim index As Integer = 1
             Do While index < size
                 Dim secondPoint As GPoint = CType(tempPointVector.[get](index), GPoint)
-                graphics.drawLine((firstPoint.getX() * x) - (x \ 4), (firstPoint.getY() * y) - (y \ 4), (secondPoint.getX() * x) - (x \ 4), (secondPoint.getY() * y) - (y \ 4))
+                graphics_.drawLine((firstPoint.getX() * x) - (x \ 4), (firstPoint.getY() * y) - (y \ 4), (secondPoint.getX() * x) - (x \ 4), (secondPoint.getY() * y) - (y \ 4))
                 firstPoint = secondPoint
             jcontinue5:
                 index += 1
@@ -293,8 +293,8 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Function toDom(ByVal canvasDom As CanvasDom) As Node
-        Return PointsDomUtil.getInstance().toDom(canvasDom, Me.f_points.getPoints())
+        Public Overridable Overloads Function toDom(ByVal canvasDom_ As CanvasDom) As Node
+        Return PointsDomUtil.getInstance().toDom(canvasDom_, Me.f_points.getPoints())
         End Function
     
 
@@ -308,8 +308,8 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Sub setPointsInterface(ByVal points As Points)
-        Me.f_points = points
+        Public Overridable Overloads Sub setPointsInterface(ByVal points_ As Points)
+        Me.f_points = points_
         End Sub
     
 
@@ -318,19 +318,19 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Sub setColor(ByVal color As Color)
-        Me.f_color = color
+        Public Overridable Overloads Sub setColor(ByVal color_ As Color)
+        Me.f_color = color_
         End Sub
     
 
-        Public Overridable Overloads Sub mouseClicked(ByVal mouseEvent As MouseEvent, ByVal x As Integer, ByVal y As Integer)
+        Public Overridable Overloads Sub mouseClicked(ByVal mouseEvent_ As MouseEvent, ByVal x As Integer, ByVal y As Integer)
         Try
-            Dim mousePoint As GPoint = PointFactory.getInstance().createXY(mouseEvent.getPoint().f_x, mouseEvent.getPoint().f_y)
-            If (mouseEvent.getModifiers() And mouseEvent.f_BUTTON1_MASK) = mouseEvent.f_BUTTON1_MASK Then
-                Dim point As GPoint = PointFactory.getInstance().createXY(mousePoint.getX() \ x, mousePoint.getY() \ y)
-                StatusFactory.getInstance().setStatus("Line Point Added: " & JR.str(JR.toString(point)))
-                Me.addPoint(point)
-            ElseIf (mouseEvent.getModifiers() And mouseEvent.f_BUTTON3_MASK) = mouseEvent.f_BUTTON3_MASK Then
+            Dim mousePoint As GPoint = PointFactory.getInstance().createXY(mouseEvent_.getPoint().f_x, mouseEvent_.getPoint().f_y)
+            If JR.same((mouseEvent_.getModifiers() And mouseEvent_.f_BUTTON1_MASK), mouseEvent_.f_BUTTON1_MASK) Then
+                Dim point_ As GPoint = PointFactory.getInstance().createXY(mousePoint.getX() \ x, mousePoint.getY() \ y)
+                StatusFactory.getInstance().setStatus("Line Point Added: " & JR.str(JR.toString(point_)))
+                Me.addPoint(point_)
+            ElseIf JR.same((mouseEvent_.getModifiers() And mouseEvent_.f_BUTTON3_MASK), mouseEvent_.f_BUTTON3_MASK) Then
                 StatusFactory.getInstance().setStatus("Line Point Removed")
                 Me.removePoint()
             End If
@@ -347,31 +347,31 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Sub mouseEntered(ByVal mouseEvent As MouseEvent)
+        Public Overridable Overloads Sub mouseEntered(ByVal mouseEvent_ As MouseEvent)
         End Sub
     
 
-        Public Overridable Overloads Sub mouseExited(ByVal mouseEvent As MouseEvent)
+        Public Overridable Overloads Sub mouseExited(ByVal mouseEvent_ As MouseEvent)
         End Sub
     
 
-        Public Overridable Overloads Sub mousePressed(ByVal mouseEvent As MouseEvent, ByVal xPixelsPerCell As Integer, ByVal yPixelsPerCell As Integer)
+        Public Overridable Overloads Sub mousePressed(ByVal mouseEvent_ As MouseEvent, ByVal xPixelsPerCell As Integer, ByVal yPixelsPerCell As Integer)
         End Sub
     
 
-        Public Overridable Overloads Sub mouseReleased(ByVal mouseEvent As MouseEvent, ByVal xPixelsPerCell As Integer, ByVal yPixelsPerCell As Integer)
+        Public Overridable Overloads Sub mouseReleased(ByVal mouseEvent_ As MouseEvent, ByVal xPixelsPerCell As Integer, ByVal yPixelsPerCell As Integer)
         End Sub
     
 
-        Public Overridable Overloads Sub mouseDragged(ByVal mouseEvent As MouseEvent, ByVal xPixelsPerCell As Integer, ByVal yPixelsPerCell As Integer)
+        Public Overridable Overloads Sub mouseDragged(ByVal mouseEvent_ As MouseEvent, ByVal xPixelsPerCell As Integer, ByVal yPixelsPerCell As Integer)
         End Sub
     
 
-        Public Overridable Overloads Sub mouseMoved(ByVal mouseEvent As MouseEvent, ByVal x As Integer, ByVal y As Integer)
+        Public Overridable Overloads Sub mouseMoved(ByVal mouseEvent_ As MouseEvent, ByVal x As Integer, ByVal y As Integer)
         Try
-            Dim mousePoint As GPoint = PointFactory.getInstance().createXY(mouseEvent.getPoint().f_x, mouseEvent.getPoint().f_y)
-            Dim point As GPoint = PointFactory.getInstance().createXY(mousePoint.getX() \ x, mousePoint.getY() \ y)
-            Me.f_currentMousePoint = point
+            Dim mousePoint As GPoint = PointFactory.getInstance().createXY(mouseEvent_.getPoint().f_x, mouseEvent_.getPoint().f_y)
+            Dim point_ As GPoint = PointFactory.getInstance().createXY(mousePoint.getX() \ x, mousePoint.getY() \ y)
+            Me.f_currentMousePoint = point_
         Catch jex4 As System.Exception
             Dim jt4 As Object = JR.throwable(jex4)
             If TypeOf jt4 Is JException Then
@@ -384,19 +384,19 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Sub keyPressed(ByVal keyEvent As KeyEvent)
+        Public Overridable Overloads Sub keyPressed(ByVal keyEvent_ As KeyEvent)
         Try
-            Dim keyCode As Integer = keyEvent.getKeyCode()
-            If keyCode = keyEvent.f_VK_ESCAPE Then
+            Dim keyCode As Integer = keyEvent_.getKeyCode()
+            If keyCode = keyEvent_.f_VK_ESCAPE Then
                 StatusFactory.getInstance().setStatus("Deactivated")
                 Me.deactivate()
-            ElseIf keyCode = keyEvent.f_VK_UP Then
+            ElseIf keyCode = keyEvent_.f_VK_UP Then
                 Me.translate(0, -1)
-            ElseIf keyCode = keyEvent.f_VK_DOWN Then
+            ElseIf keyCode = keyEvent_.f_VK_DOWN Then
                 Me.translate(0, 1)
-            ElseIf keyCode = keyEvent.f_VK_LEFT Then
+            ElseIf keyCode = keyEvent_.f_VK_LEFT Then
                 Me.translate(-1, 0)
-            ElseIf keyCode = keyEvent.f_VK_RIGHT Then
+            ElseIf keyCode = keyEvent_.f_VK_RIGHT Then
                 Me.translate(1, 0)
             End If
         Catch jex5 As System.Exception
@@ -411,11 +411,11 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Sub keyReleased(ByVal keyEvent As KeyEvent)
+        Public Overridable Overloads Sub keyReleased(ByVal keyEvent_ As KeyEvent)
         End Sub
     
 
-        Public Overridable Overloads Sub keyTyped(ByVal keyEvent As KeyEvent)
+        Public Overridable Overloads Sub keyTyped(ByVal keyEvent_ As KeyEvent)
         End Sub
 
         Private Function jimpl_GraphicItemInterface_getName_1() As String Implements GraphicItemInterface.getName

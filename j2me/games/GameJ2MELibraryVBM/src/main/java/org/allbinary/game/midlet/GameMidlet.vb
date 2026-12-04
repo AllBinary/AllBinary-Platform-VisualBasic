@@ -80,14 +80,14 @@ Namespace AllBinary
         End Sub
     
 
-        Public Sub New(ByVal clientInformationFactory As ClientInformationFactory)
-            MyBase.New(clientInformationFactory)
+        Public Sub New(ByVal clientInformationFactory_ As ClientInformationFactory)
+            MyBase.New(clientInformationFactory_)
             Me.jfields_GameMidlet()
         
         SmallIntegerSingletonFactory.getInstance().initWithRange(&H291, 6)
         Me.f_loadGameForm = CommandForm.getNullCommandForm()
-        Dim progressCanvas As ProgressCanvas = ProgressCanvasFactory.getInstance()
-        progressCanvas.init(Me)
+        Dim progressCanvas_ As ProgressCanvas = ProgressCanvasFactory.getInstance()
+        progressCanvas_.init(Me)
         GameFeatureEventHandler.getInstance().addListenerInterface(ChangedGameFeatureListener.getInstance())
         GamePersistanceSingleton.getInstance().clear()
         Me.f_debugInterface = DebugFactory.getInstance()
@@ -120,8 +120,8 @@ Namespace AllBinary
 
         Public Overloads Overrides Sub pauseApp()
         Me.pauseAppBackground(True)
-        Dim gameAdState As GameAdState = Me.f_gameAdStateFactory.getCurrentInstance()
-        gameAdState.getAdvertisements().stopAll()
+        Dim gameAdState_ As GameAdState = Me.f_gameAdStateFactory.getCurrentInstance()
+        gameAdState_.getAdvertisements().stopAll()
         End Sub
     
 
@@ -138,17 +138,17 @@ Namespace AllBinary
 
         Public Overridable Overloads Sub unPauseApp()
         Me.unPauseAppBackground(True)
-        Dim gameAdState As GameAdState = Me.f_gameAdStateFactory.getCurrentInstance()
-        gameAdState.getAdvertisements().startAll()
+        Dim gameAdState_ As GameAdState = Me.f_gameAdStateFactory.getCurrentInstance()
+        gameAdState_.getAdvertisements().startAll()
         End Sub
     
 
         Public Overridable Overloads Sub unPauseAppBackground(ByVal background As Boolean)
         Me.f_logUtil.putF(Me.f_commonStrings.f_START, Me, Me.f_UN_PAUSE_APP_BACKGROUND)
         AllBinarySensorManager.getInstance().init()
-        Dim gameCanvasRunnableInterface As GameCanvasRunnableInterface = Me.f_allbinaryGameCanvasRunnableInterface
-        If Not JR.same(gameCanvasRunnableInterface, NullGameCanvasRunnable.f_NULL_GAME_CANVAS_RUNNABLE) Then
-            gameCanvasRunnableInterface.unPause()
+        Dim gameCanvasRunnableInterface_ As GameCanvasRunnableInterface = Me.f_allbinaryGameCanvasRunnableInterface
+        If Not JR.same(gameCanvasRunnableInterface_, NullGameCanvasRunnable.f_NULL_GAME_CANVAS_RUNNABLE) Then
+            gameCanvasRunnableInterface_.unPause()
         Else
             Me.f_logUtil.putF("<<<<<< Null", Me, Me.f_UN_PAUSE_APP_BACKGROUND)
         End If
@@ -156,14 +156,14 @@ Namespace AllBinary
     
 
         Public Overloads Overrides Sub destroyAppInRunnable(ByVal unconditional As Boolean, ByVal isProgress As Boolean)
-        Dim progressCanvas As ProgressCanvas = ProgressCanvasFactory.getInstance()
+        Dim progressCanvas_ As ProgressCanvas = ProgressCanvasFactory.getInstance()
         If isProgress Then
-            progressCanvas.start()
-            Me.commandAction(Me.f_myCommandsFactory.f_SET_DISPLAYABLE, progressCanvas)
+            progressCanvas_.start()
+            Me.commandAction(Me.f_myCommandsFactory.f_SET_DISPLAYABLE, progressCanvas_)
         End If
         Me.destroyApp(unconditional)
         If isProgress Then
-            progressCanvas.[end]()
+            progressCanvas_.[end]()
         End If
         End Sub
     
@@ -172,8 +172,8 @@ Namespace AllBinary
         Dim METHOD_NAME As String = "GameMidlet::destroyApp"
         Try
             PreLogUtil.put(JR.toString(GameStatisticsFactory.getInstance()), Me, METHOD_NAME)
-            Dim gameAdState As GameAdState = Me.f_gameAdStateFactory.getCurrentInstance()
-            gameAdState.getAdvertisements().stopAll()
+            Dim gameAdState_ As GameAdState = Me.f_gameAdStateFactory.getCurrentInstance()
+            gameAdState_.getAdvertisements().stopAll()
             If Not (Me.isDestroyed()) Then
                 Me.stopGameCanvasRunnableInterface()
                 Me.setGameCanvasRunnableInterface(NullGameCanvasRunnable.f_NULL_GAME_CANVAS_RUNNABLE)
@@ -198,17 +198,17 @@ Namespace AllBinary
 
         Public Overloads Overrides Sub startApp()
         Try
-            Dim gameAdState As GameAdState = Me.f_gameAdStateFactory.getCurrentInstance()
-            gameAdState.getAdvertisements().startAll()
+            Dim gameAdState_ As GameAdState = Me.f_gameAdStateFactory.getCurrentInstance()
+            gameAdState_.getAdvertisements().startAll()
             Dim START_APP As String = "startApp"
             Me.f_logUtil.putF(Me.f_commonStrings.f_START, Me, START_APP)
-            Dim gameCanvasRunnableInterface As Object = Me.f_allbinaryGameCanvasRunnableInterface
-            If JR.same(gameCanvasRunnableInterface, NullGameCanvasRunnable.f_NULL_GAME_CANVAS_RUNNABLE) Then
+            Dim gameCanvasRunnableInterface_ As Object = Me.f_allbinaryGameCanvasRunnableInterface
+            If JR.same(gameCanvasRunnableInterface_, NullGameCanvasRunnable.f_NULL_GAME_CANVAS_RUNNABLE) Then
                 Me.f_gameMidletStateFactory.setCurrentGameState(Me.f_gameStateFactory.f_NO_GAME_STATE)
                 Me.setDemo()
             Else
                 Me.f_logUtil.putF("GameCanvasRunnableInterface is available", Me, START_APP)
-                If JR.same(gameCanvasRunnableInterface, Me.getCurrentDisplayable()) Then
+                If JR.same(gameCanvasRunnableInterface_, Me.getCurrentDisplayable()) Then
                     Me.unPauseAppBackground(False)
                 Else
                     Me.f_logUtil.putF("GameCanvasRunnableInterface is not current displayable", Me, START_APP)
@@ -228,41 +228,41 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overloads Overrides Sub commandAction(ByVal command As Command, ByVal displayable As Displayable)
+        Public Overloads Overrides Sub commandAction(ByVal command_ As Command, ByVal displayable_ As Displayable)
         Try
             Dim displayableAsString As String = Me.f_NO_DISPLAYABLE
-            If displayable IsNot Nothing Then
-                displayableAsString = JR.toString(displayable)
+            If displayable_ IsNot Nothing Then
+                displayableAsString = JR.toString(displayable_)
             End If
             Dim label As String = Me.f_NO_COMMAND
-            If command IsNot Nothing Then
-                label = command.getLabel()
+            If command_ IsNot Nothing Then
+                label = command_.getLabel()
             End If
             PreLogUtil.put(JR.toString(New StringMaker().append(Me.f_COMMAND_NAME).append(label).append(Me.f_DISPLAYABLE).append(displayableAsString)), Me, Me.f_COMMAND_ACTION)
-            Dim gameCommandsFactory As GameCommandsFactory = GameCommandsFactory.getInstance()
+            Dim gameCommandsFactory_ As GameCommandsFactory = GameCommandsFactory.getInstance()
             Dim allbinaryGameCanvasRunnableInterface As GameCanvasRunnableInterface = Me.f_allbinaryGameCanvasRunnableInterface
-            Dim gameCanvasRunnableInterface As Object = allbinaryGameCanvasRunnableInterface
-            If JR.same(command, gameCommandsFactory.f_SHOW_GAME_CANVAS) Then
-                If (Not JR.same(Me.getDisplay().getCurrent(), gameCanvasRunnableInterface)) AndAlso (allbinaryGameCanvasRunnableInterface.[getType]() <> NullGameCanvasRunnable.f_NULL_GAME_CANVAS_RUNNABLE.[getType]()) Then
-                    Me.setDisplay(CType(gameCanvasRunnableInterface, Displayable))
+            Dim gameCanvasRunnableInterface_ As Object = allbinaryGameCanvasRunnableInterface
+            If JR.same(command_, gameCommandsFactory_.f_SHOW_GAME_CANVAS) Then
+                If (Not JR.same(Me.getDisplay().getCurrent(), gameCanvasRunnableInterface_)) AndAlso (allbinaryGameCanvasRunnableInterface.[getType]() <> NullGameCanvasRunnable.f_NULL_GAME_CANVAS_RUNNABLE.[getType]()) Then
+                    Me.setDisplay(CType(gameCanvasRunnableInterface_, Displayable))
                 End If
                 Me.unPauseAppBackground(False)
-            ElseIf JR.same(command, gameCommandsFactory.f_CLOSE_AND_SHOW_GAME_CANVAS) Then
-                Dim menuListener As MenuListener = CType(displayable, MenuListener)
-                menuListener.close()
-                Me.setDisplay(CType(gameCanvasRunnableInterface, Displayable))
+            ElseIf JR.same(command_, gameCommandsFactory_.f_CLOSE_AND_SHOW_GAME_CANVAS) Then
+                Dim menuListener_ As MenuListener = CType(displayable_, MenuListener)
+                menuListener_.close()
+                Me.setDisplay(CType(gameCanvasRunnableInterface_, Displayable))
                 Me.unPauseAppBackground(False)
-            ElseIf JR.same(command, gameCommandsFactory.f_EXIT_COMMAND) Then
+            ElseIf JR.same(command_, gameCommandsFactory_.f_EXIT_COMMAND) Then
                 If GameMidletEventHandler.getInstance().getEventListenerInterfaceListP().size() = 0 Then
                     Me.exitProgress(True)
                 End If
                 GameMidletEventHandler.getInstance().fireEvent(New DemoGameMidletEvent(Me, DemoGameMidletStateFactory.getInstance().f_NONE))
-            ElseIf JR.same(command, gameCommandsFactory.f_EXIT_WITHOUT_PROGRESS_COMMAND) Then
+            ElseIf JR.same(command_, gameCommandsFactory_.f_EXIT_WITHOUT_PROGRESS_COMMAND) Then
                 Me.exitProgress(False)
-            ElseIf ((JR.same(command, gameCommandsFactory.f_START_COMMAND)) OrElse (JR.same(command, gameCommandsFactory.f_RESTART_COMMAND))) OrElse (JR.same(command, gameCommandsFactory.f_CONTINUE_COMMAND)) Then
-                If (Not JR.same(Me.f_gameMidletStateFactory.getCurrentGameState(), Me.f_gameStateFactory.f_PLAYING_GAME_STATE)) OrElse (JR.same(command, gameCommandsFactory.f_RESTART_COMMAND)) Then
+            ElseIf ((JR.same(command_, gameCommandsFactory_.f_START_COMMAND)) OrElse (JR.same(command_, gameCommandsFactory_.f_RESTART_COMMAND))) OrElse (JR.same(command_, gameCommandsFactory_.f_CONTINUE_COMMAND)) Then
+                If (Not JR.same(Me.f_gameMidletStateFactory.getCurrentGameState(), Me.f_gameStateFactory.f_PLAYING_GAME_STATE)) OrElse (JR.same(command_, gameCommandsFactory_.f_RESTART_COMMAND)) Then
                     If Me.f_gameStartTimeHelper.isTimeTNT() Then
-                        If (JR.same(command, gameCommandsFactory.f_START_COMMAND)) AndAlso Me.isDemoLoading() Then
+                        If (JR.same(command_, gameCommandsFactory_.f_START_COMMAND)) AndAlso Me.isDemoLoading() Then
                             Me.f_logUtil.putF("Trying to Start Game Before Loading Complete", Me, Me.f_midletStrings.f_COMMAND_ACTION)
                         Else
                             Me.f_startedBefore = True
@@ -275,108 +275,108 @@ Namespace AllBinary
                 Else
                     Me.f_logUtil.putF("Already in playing state", Me, Me.f_COMMAND_ACTION)
                 End If
-            ElseIf JR.same(command, gameCommandsFactory.f_BUY_COMMAND) Then
-                Dim inApplicationPurchaseFactory As InApplicationPurchaseFactory = InApplicationPurchaseFactory.getInstance()
-                Dim list As BasicArrayList = LockableFeatureFactory.getInstance().getList()
-                Dim lockableFeature As LockableFeature = CType(list.[get](0), LockableFeature)
-                If (list.size() > 0) AndAlso (Not (inApplicationPurchaseFactory.isPurchased(lockableFeature))) Then
-                    inApplicationPurchaseFactory.purchase(lockableFeature)
+            ElseIf JR.same(command_, gameCommandsFactory_.f_BUY_COMMAND) Then
+                Dim inApplicationPurchaseFactory_ As InApplicationPurchaseFactory = InApplicationPurchaseFactory.getInstance()
+                Dim list_ As BasicArrayList = LockableFeatureFactory.getInstance().getList()
+                Dim lockableFeature_ As LockableFeature = CType(list_.[get](0), LockableFeature)
+                If (list_.size() > 0) AndAlso (Not (inApplicationPurchaseFactory_.isPurchased(lockableFeature_))) Then
+                    inApplicationPurchaseFactory_.purchase(lockableFeature_)
                 Else
                     TextNotificationUtil.getInstance().fireSuccess("Already Purchased")
                 End If
-            ElseIf JR.same(command, gameCommandsFactory.f_QUIT_COMMAND) Then
+            ElseIf JR.same(command_, gameCommandsFactory_.f_QUIT_COMMAND) Then
                 If Me.f_gameStartTimeHelper.isTimeTNT() Then
-                    If TypeOf displayable Is HighScoreTextBox Then
-                        Dim menuListener As MenuListener = CType(displayable, MenuListener)
-                        menuListener.close()
+                    If TypeOf displayable_ Is HighScoreTextBox Then
+                        Dim menuListener_ As MenuListener = CType(displayable_, MenuListener)
+                        menuListener_.close()
                     End If
                     Me.stopGameCanvasRunnableInterface()
                     Me.f_gameMidletStateFactory.setCurrentGameState(Me.f_gameStateFactory.f_NO_GAME_STATE)
                     Me.setDemo()
                 End If
-            ElseIf JR.same(command, Me.f_myCommandsFactory.f_RESUME_COMMAND) Then
+            ElseIf JR.same(command_, Me.f_myCommandsFactory.f_RESUME_COMMAND) Then
                 Me.unPauseAppBackground(False)
-            ElseIf JR.same(command, Me.f_myCommandsFactory.f_PAUSE_COMMAND) Then
+            ElseIf JR.same(command_, Me.f_myCommandsFactory.f_PAUSE_COMMAND) Then
                 Me.pauseAppBackground(False)
-            ElseIf JR.same(command, Me.f_myCommandsFactory.f_SET_DISPLAYABLE) Then
+            ElseIf JR.same(command_, Me.f_myCommandsFactory.f_SET_DISPLAYABLE) Then
                 Me.pauseAppBackground(False)
-                Me.setDisplay(displayable)
-            ElseIf JR.same(command, gameCommandsFactory.f_SET_MENU_DISPLAYABLE) Then
+                Me.setDisplay(displayable_)
+            ElseIf JR.same(command_, gameCommandsFactory_.f_SET_MENU_DISPLAYABLE) Then
                 Me.pauseAppBackground(False)
-                Dim menuListener As MenuListener = CType(displayable, MenuListener)
-                menuListener.open()
-                Me.setDisplay(displayable)
-            ElseIf JR.same(command, gameCommandsFactory.f_START_TRACE) Then
+                Dim menuListener_ As MenuListener = CType(displayable_, MenuListener)
+                menuListener_.open()
+                Me.setDisplay(displayable_)
+            ElseIf JR.same(command_, gameCommandsFactory_.f_START_TRACE) Then
                 Me.f_debugInterface.start()
                 Dim gameCanvas As AllBinaryGameCanvas = CType(allbinaryGameCanvasRunnableInterface, AllBinaryGameCanvas)
-                gameCanvas.addCommand(gameCommandsFactory.f_STOP_TRACE)
-                gameCanvas.removeCommand(gameCommandsFactory.f_START_TRACE)
-            ElseIf JR.same(command, gameCommandsFactory.f_STOP_TRACE) Then
+                gameCanvas.addCommand(gameCommandsFactory_.f_STOP_TRACE)
+                gameCanvas.removeCommand(gameCommandsFactory_.f_START_TRACE)
+            ElseIf JR.same(command_, gameCommandsFactory_.f_STOP_TRACE) Then
                 Me.pauseAppBackground(False)
                 Me.f_debugInterface.[stop]()
                 Me.unPauseAppBackground(False)
                 Dim gameCanvas As AllBinaryGameCanvas = CType(allbinaryGameCanvasRunnableInterface, AllBinaryGameCanvas)
-                gameCanvas.addCommand(gameCommandsFactory.f_START_TRACE)
-                gameCanvas.removeCommand(gameCommandsFactory.f_STOP_TRACE)
-            ElseIf JR.same(command, gameCommandsFactory.f_DEFAULT_OPTIONS) Then
-                Dim tempDisplayable As Displayable = displayable
+                gameCanvas.addCommand(gameCommandsFactory_.f_START_TRACE)
+                gameCanvas.removeCommand(gameCommandsFactory_.f_STOP_TRACE)
+            ElseIf JR.same(command_, gameCommandsFactory_.f_DEFAULT_OPTIONS) Then
+                Dim tempDisplayable As Displayable = displayable_
                 If TypeOf tempDisplayable Is GameOptionsForm Then
                     GameFeatureFormUtil.getInstance().setDefault(CType(tempDisplayable, CommandForm))
                 End If
-            ElseIf JR.same(command, GameInputMappingInstructionsCanvas.f_DISPLAY) Then
-                Dim tempDisplayable As Displayable = displayable
+            ElseIf JR.same(command_, GameInputMappingInstructionsCanvas.f_DISPLAY) Then
+                Dim tempDisplayable As Displayable = displayable_
                 If TypeOf tempDisplayable Is GameInputMappingCanvas Then
-                    Dim gameInputMappingCanvas As GameInputMappingCanvas = CType(tempDisplayable, GameInputMappingCanvas)
-                    gameInputMappingCanvas.update()
+                    Dim gameInputMappingCanvas_ As GameInputMappingCanvas = CType(tempDisplayable, GameInputMappingCanvas)
+                    gameInputMappingCanvas_.update()
                 End If
-                Me.commandAction(gameCommandsFactory.f_SET_MENU_DISPLAYABLE, Me.getInputMappingInstructionsCanvas())
-            ElseIf HighScoreCommandsFactory.getInstance().isHighScoreCommand(command) Then
-                Dim tempDisplayable As Displayable = displayable
+                Me.commandAction(gameCommandsFactory_.f_SET_MENU_DISPLAYABLE, Me.getInputMappingInstructionsCanvas())
+            ElseIf HighScoreCommandsFactory.getInstance().isHighScoreCommand(command_) Then
+                Dim tempDisplayable As Displayable = displayable_
                 If TypeOf tempDisplayable Is HighScoresCanvas Then
-                    Dim highScoresCanvas As HighScoresCanvas = CType(tempDisplayable, HighScoresCanvas)
-                    highScoresCanvas.updateCommand(command)
+                    Dim highScoresCanvas_ As HighScoresCanvas = CType(tempDisplayable, HighScoresCanvas)
+                    highScoresCanvas_.updateCommand(command_)
                 End If
-            ElseIf JR.same(command, HighScoreCommands.getInstance().f_DISPLAY) Then
-                Me.commandAction(gameCommandsFactory.f_SET_MENU_DISPLAYABLE, Me.createHighScoresCanvas())
-            ElseIf JR.same(command, GameInputMappingInstructionsCanvas.f_CLOSE) Then
-                Dim menuListener As MenuListener = CType(displayable, MenuListener)
-                menuListener.close()
+            ElseIf JR.same(command_, HighScoreCommands.getInstance().f_DISPLAY) Then
+                Me.commandAction(gameCommandsFactory_.f_SET_MENU_DISPLAYABLE, Me.createHighScoresCanvas())
+            ElseIf JR.same(command_, GameInputMappingInstructionsCanvas.f_CLOSE) Then
+                Dim menuListener_ As MenuListener = CType(displayable_, MenuListener)
+                menuListener_.close()
                 Me.commandAction(GameInputMappingCanvas.f_DISPLAY, NullCanvas.f_NULL_CANVAS)
-            ElseIf JR.same(command, GameInputMappingCanvas.f_DISPLAY) Then
+            ElseIf JR.same(command_, GameInputMappingCanvas.f_DISPLAY) Then
                 If J2MEUtil.isHTML() Then
                     Me.pauseAppBackground(False)
                 End If
-                Me.commandAction(gameCommandsFactory.f_SET_MENU_DISPLAYABLE, Me.getInputMappingCanvas())
-            ElseIf JR.same(command, GameInputMappingCanvas.f_DEFAULT) Then
-                Dim tempDisplayable As Displayable = displayable
+                Me.commandAction(gameCommandsFactory_.f_SET_MENU_DISPLAYABLE, Me.getInputMappingCanvas())
+            ElseIf JR.same(command_, GameInputMappingCanvas.f_DEFAULT) Then
+                Dim tempDisplayable As Displayable = displayable_
                 If TypeOf tempDisplayable Is GameInputMappingCanvas Then
-                    Dim gameInputMappingCanvas As GameInputMappingCanvas = CType(tempDisplayable, GameInputMappingCanvas)
-                    gameInputMappingCanvas.setDefault()
+                    Dim gameInputMappingCanvas_ As GameInputMappingCanvas = CType(tempDisplayable, GameInputMappingCanvas)
+                    gameInputMappingCanvas_.setDefault()
                 End If
-            ElseIf JR.same(command, InGameOptionsForm.f_DISPLAY) Then
+            ElseIf JR.same(command_, InGameOptionsForm.f_DISPLAY) Then
                 Me.pauseAppBackground(False)
-                Dim progressCanvas As ProgressCanvas = ProgressCanvasFactory.getInstance()
-                progressCanvas.addNormalPortion(50, "In Game Options")
-                Dim layerManager As AllBinaryGameLayerManager = Me.createGameLayerManager()
-                Dim inGameOptionsFormFactory As InGameOptionsFormFactory = InGameOptionsFormFactory.getInstance()
-                inGameOptionsFormFactory.init(Me, New InGameFeatures(), "Options In Game", layerManager.getBackgroundBasicColor(), layerManager.getForegroundBasicColor())
-                Dim inGameOptionsForm As CommandForm = inGameOptionsFormFactory.[get]()
-                inGameOptionsForm.setItemStateListener(allbinaryGameCanvasRunnableInterface)
-                Me.commandAction(gameCommandsFactory.f_SET_MENU_DISPLAYABLE, inGameOptionsForm)
-            ElseIf JR.same(command, InGameOptionsForm.f_DEFAULT) Then
-                Dim inGameOptionsForm As InGameOptionsForm = CType(InGameOptionsFormFactory.getInstance().[get](), InGameOptionsForm)
-                GameFeatureFormUtil.getInstance().setDefault(inGameOptionsForm)
-            ElseIf JR.same(command, gameCommandsFactory.f_DISPLAY_OPTIONS) Then
+                Dim progressCanvas_ As ProgressCanvas = ProgressCanvasFactory.getInstance()
+                progressCanvas_.addNormalPortion(50, "In Game Options")
+                Dim layerManager_ As AllBinaryGameLayerManager = Me.createGameLayerManager()
+                Dim inGameOptionsFormFactory_ As InGameOptionsFormFactory = InGameOptionsFormFactory.getInstance()
+                inGameOptionsFormFactory_.init(Me, New InGameFeatures(), "Options In Game", layerManager_.getBackgroundBasicColor(), layerManager_.getForegroundBasicColor())
+                Dim inGameOptionsForm_ As CommandForm = inGameOptionsFormFactory_.[get]()
+                inGameOptionsForm_.setItemStateListener(allbinaryGameCanvasRunnableInterface)
+                Me.commandAction(gameCommandsFactory_.f_SET_MENU_DISPLAYABLE, inGameOptionsForm_)
+            ElseIf JR.same(command_, InGameOptionsForm.f_DEFAULT) Then
+                Dim inGameOptionsForm_ As InGameOptionsForm = CType(InGameOptionsFormFactory.getInstance().[get](), InGameOptionsForm)
+                GameFeatureFormUtil.getInstance().setDefault(inGameOptionsForm_)
+            ElseIf JR.same(command_, gameCommandsFactory_.f_DISPLAY_OPTIONS) Then
                 AllBinaryMediaManager.setMuted(True)
                 Me.stopAll()
-                Dim mainFeatureFactory As MainFeatureFactory = MainFeatureFactory.getInstance()
-                Me.f_isFullScreen = Me.f_features.isFeature(mainFeatureFactory.f_FULL_SCREEN)
+                Dim mainFeatureFactory_ As MainFeatureFactory = MainFeatureFactory.getInstance()
+                Me.f_isFullScreen = Me.f_features.isFeature(mainFeatureFactory_.f_FULL_SCREEN)
                 ResizableListenerHandler.getInstance().fireEvent(True)
                 Me.setResized(False)
-                Me.commandAction(gameCommandsFactory.f_SET_MENU_DISPLAYABLE, Me.getGameOptionsForm())
-            ElseIf JR.same(command, gameCommandsFactory.f_CLOSE_OPTIONS) Then
+                Me.commandAction(gameCommandsFactory_.f_SET_MENU_DISPLAYABLE, Me.getGameOptionsForm())
+            ElseIf JR.same(command_, gameCommandsFactory_.f_CLOSE_OPTIONS) Then
                 ResizableListenerHandler.getInstance().fireEvent(False)
-                Me.commandAction(gameCommandsFactory.f_CLOSE_AND_SHOW_GAME_CANVAS, displayable)
+                Me.commandAction(gameCommandsFactory_.f_CLOSE_AND_SHOW_GAME_CANVAS, displayable_)
                 Dim stringBuffer As StringMaker = New StringMaker()
                 stringBuffer.append("Close isFullScreen/change: ")
                 stringBuffer.appendboolean(Me.f_isFullScreen)
@@ -388,67 +388,67 @@ Namespace AllBinary
                     Me.updateFullScreen()
                 End If
                 AllBinaryMediaManager.setMuted(False)
-            ElseIf JR.same(command, gameCommandsFactory.f_DISPLAY_LOAD_FORM) Then
+            ElseIf JR.same(command_, gameCommandsFactory_.f_DISPLAY_LOAD_FORM) Then
                 Me.pauseAppBackground(False)
-                Dim keyValuePersistance As KeyValuePersistance = GamePersistanceSingleton.getInstance()
-                keyValuePersistance.clear()
-                keyValuePersistance.loadAll(Me.f_abeClientInformation)
+                Dim keyValuePersistance_ As KeyValuePersistance = GamePersistanceSingleton.getInstance()
+                keyValuePersistance_.clear()
+                keyValuePersistance_.loadAll(Me.f_abeClientInformation)
                 If JR.same(Me.getLoadGameForm(), CommandForm.getNullCommandForm()) Then
-                    Dim layerManager As AllBinaryGameLayerManager = Me.createGameLayerManager()
-                    Me.setLoadGameForm(New LoadGameForm(Me, "Load Game", layerManager.getBackgroundBasicColor(), layerManager.getForegroundBasicColor()))
+                    Dim layerManager_ As AllBinaryGameLayerManager = Me.createGameLayerManager()
+                    Me.setLoadGameForm(New LoadGameForm(Me, "Load Game", layerManager_.getBackgroundBasicColor(), layerManager_.getForegroundBasicColor()))
                 Else
                     Me.getLoadGameForm().update()
                 End If
-                Me.commandAction(gameCommandsFactory.f_SET_MENU_DISPLAYABLE, Me.getLoadGameForm())
-            ElseIf JR.same(command, gameCommandsFactory.f_LOAD_FILE) Then
-                Dim loadGameForm As LoadGameForm = CType(Me.getLoadGameForm(), LoadGameForm)
-                Dim index As Integer = loadGameForm.getSelectedId()
+                Me.commandAction(gameCommandsFactory_.f_SET_MENU_DISPLAYABLE, Me.getLoadGameForm())
+            ElseIf JR.same(command_, gameCommandsFactory_.f_LOAD_FILE) Then
+                Dim loadGameForm_ As LoadGameForm = CType(Me.getLoadGameForm(), LoadGameForm)
+                Dim index As Integer = loadGameForm_.getSelectedId()
                 If index <> (-1) Then
-                    Dim keyValuePersistance As KeyValuePersistance = GamePersistanceSingleton.getInstance()
-                    Me.setStartStateHashtable(keyValuePersistance.[get](index))
-                    Dim menuListener As MenuListener = Me.getLoadGameForm()
-                    menuListener.close()
+                    Dim keyValuePersistance_ As KeyValuePersistance = GamePersistanceSingleton.getInstance()
+                    Me.setStartStateHashtable(keyValuePersistance_.[get](index))
+                    Dim menuListener_ As MenuListener = Me.getLoadGameForm()
+                    menuListener_.close()
                     PreLogUtil.put(JR.toString(BasicMotionGesturesHandler.getInstance()), Me, Me.f_COMMAND_ACTION)
-                    Me.commandAction(gameCommandsFactory.f_START_COMMAND, NullCanvas.f_NULL_CANVAS)
+                    Me.commandAction(gameCommandsFactory_.f_START_COMMAND, NullCanvas.f_NULL_CANVAS)
                     PreLogUtil.put(JR.toString(BasicMotionGesturesHandler.getInstance()), Me, Me.f_COMMAND_ACTION)
                 End If
-            ElseIf JR.same(command, gameCommandsFactory.f_DELETE_FILE) Then
-                Dim loadGameForm As LoadGameForm = CType(Me.getLoadGameForm(), LoadGameForm)
-                Dim index As Integer = loadGameForm.getSelectedText()
+            ElseIf JR.same(command_, gameCommandsFactory_.f_DELETE_FILE) Then
+                Dim loadGameForm_ As LoadGameForm = CType(Me.getLoadGameForm(), LoadGameForm)
+                Dim index As Integer = loadGameForm_.getSelectedText()
                 If index <> (-1) Then
-                    Dim keyValuePersistance As KeyValuePersistance = GamePersistanceSingleton.getInstance()
-                    keyValuePersistance.delete(Me.f_abeClientInformation, index)
-                    keyValuePersistance.clear()
-                    keyValuePersistance.loadAllSize(Me.f_abeClientInformation, 1)
+                    Dim keyValuePersistance_ As KeyValuePersistance = GamePersistanceSingleton.getInstance()
+                    keyValuePersistance_.delete(Me.f_abeClientInformation, index)
+                    keyValuePersistance_.clear()
+                    keyValuePersistance_.loadAllSize(Me.f_abeClientInformation, 1)
                     Me.getLoadGameForm().update()
                 End If
-            ElseIf JR.same(command, gameCommandsFactory.f_SAVE) Then
-                Dim keyValuePersistance As KeyValuePersistance = GamePersistanceSingleton.getInstance()
+            ElseIf JR.same(command_, gameCommandsFactory_.f_SAVE) Then
+                Dim keyValuePersistance_ As KeyValuePersistance = GamePersistanceSingleton.getInstance()
                 Me.pauseAppBackground(False)
-                keyValuePersistance.save(Me.f_abeClientInformation, Me.getCurrentStateHashtable())
+                keyValuePersistance_.save(Me.f_abeClientInformation, Me.getCurrentStateHashtable())
                 Me.unPauseAppBackground(False)
-            ElseIf JR.same(command, HighScoreUtil.f_SUBMIT_TEXTBOX_COMMAND) Then
+            ElseIf JR.same(command_, HighScoreUtil.f_SUBMIT_TEXTBOX_COMMAND) Then
                 Me.f_logUtil.putF("Submitted Score", Me, Me.f_COMMAND_ACTION)
-                If TypeOf displayable Is HighScoreTextBox Then
-                    Dim highScoreTextBox As HighScoreTextBox = CType(displayable, HighScoreTextBox)
-                    highScoreTextBox.f_submitted = True
+                If TypeOf displayable_ Is HighScoreTextBox Then
+                    Dim highScoreTextBox_ As HighScoreTextBox = CType(displayable_, HighScoreTextBox)
+                    highScoreTextBox_.f_submitted = True
                 End If
                 allbinaryGameCanvasRunnableInterface.setHighScoreSubmitted(True)
-                Me.commandAction(gameCommandsFactory.f_CLOSE_AND_SHOW_GAME_CANVAS, displayable)
-            ElseIf JR.same(command, gameCommandsFactory.f_DISPLAY_ABOUT) Then
-                Me.f_aboutCommandProcessor.process(Me, gameCommandsFactory.f_SET_MENU_DISPLAYABLE, Me.getAboutCanvas())
-            ElseIf JR.same(command, gameCommandsFactory.f_OPEN_WEB_URL) Then
-                Me.f_webCommandProcessor.process(Me, gameCommandsFactory.f_OPEN_WEB_URL, NullCanvas.f_NULL_CANVAS)
-            ElseIf JR.same(command, gameCommandsFactory.f_TOGGLE_KEYBOARD) Then
-                Dim virtualKeyboardEventHandler As VirtualKeyboardEventHandler = VirtualKeyboardEventHandler.getInstance()
-                virtualKeyboardEventHandler.fireEvent(virtualKeyboardEventHandler.f_SHOW_EVENT)
-            ElseIf Me.f_tsUtil.compareTo(command.getLabel(), gameCommandsFactory.f_TOGGLE_FULLSCREEN.getLabel()) = 0 Then
-                Dim mainFeatureFactory As MainFeatureFactory = MainFeatureFactory.getInstance()
-                Dim isFullScreen As Boolean = Me.f_features.isFeature(mainFeatureFactory.f_FULL_SCREEN)
+                Me.commandAction(gameCommandsFactory_.f_CLOSE_AND_SHOW_GAME_CANVAS, displayable_)
+            ElseIf JR.same(command_, gameCommandsFactory_.f_DISPLAY_ABOUT) Then
+                Me.f_aboutCommandProcessor.process(Me, gameCommandsFactory_.f_SET_MENU_DISPLAYABLE, Me.getAboutCanvas())
+            ElseIf JR.same(command_, gameCommandsFactory_.f_OPEN_WEB_URL) Then
+                Me.f_webCommandProcessor.process(Me, gameCommandsFactory_.f_OPEN_WEB_URL, NullCanvas.f_NULL_CANVAS)
+            ElseIf JR.same(command_, gameCommandsFactory_.f_TOGGLE_KEYBOARD) Then
+                Dim virtualKeyboardEventHandler_ As VirtualKeyboardEventHandler = VirtualKeyboardEventHandler.getInstance()
+                virtualKeyboardEventHandler_.fireEvent(virtualKeyboardEventHandler_.f_SHOW_EVENT)
+            ElseIf Me.f_tsUtil.compareTo(command_.getLabel(), gameCommandsFactory_.f_TOGGLE_FULLSCREEN.getLabel()) = 0 Then
+                Dim mainFeatureFactory_ As MainFeatureFactory = MainFeatureFactory.getInstance()
+                Dim isFullScreen As Boolean = Me.f_features.isFeature(mainFeatureFactory_.f_FULL_SCREEN)
                 If isFullScreen Then
-                    Me.f_features.removeDefault(mainFeatureFactory.f_FULL_SCREEN)
+                    Me.f_features.removeDefault(mainFeatureFactory_.f_FULL_SCREEN)
                 Else
-                    Me.f_features.addDefault(mainFeatureFactory.f_FULL_SCREEN)
+                    Me.f_features.addDefault(mainFeatureFactory_.f_FULL_SCREEN)
                 End If
                 Me.updateFullScreen()
             End If
@@ -456,8 +456,8 @@ Namespace AllBinary
             Dim jt3 As Object = JR.throwable(jex3)
             If TypeOf jt3 Is JException Then
                 Dim e As JException = jt3
-            Me.f_logUtil.put(JR.toString(New StringMaker().append(Me.f_commonStrings.f_EXCEPTION_LABEL).append(command.getLabel())), Me, Me.f_midletStrings.f_COMMAND_ACTION, e)
-            If Not JR.same(command, GameCommandsFactory.getInstance().f_EXIT_COMMAND) Then
+            Me.f_logUtil.put(JR.toString(New StringMaker().append(Me.f_commonStrings.f_EXCEPTION_LABEL).append(command_.getLabel())), Me, Me.f_midletStrings.f_COMMAND_ACTION, e)
+            If Not JR.same(command_, GameCommandsFactory.getInstance().f_EXIT_COMMAND) Then
                 Me.exitProgress(False)
             End If
             Else
@@ -468,12 +468,12 @@ Namespace AllBinary
     
 
         Public Overloads Sub updateFullScreen()
-        Dim mainFeatureFactory As MainFeatureFactory = MainFeatureFactory.getInstance()
-        Dim isFullScreen As Boolean = Me.f_features.isFeature(mainFeatureFactory.f_FULL_SCREEN)
-        Dim displayable As Displayable = Me.getDisplay().getCurrent()
-        If TypeOf displayable Is Canvas Then
-            Dim canvas As Canvas = CType(displayable, Canvas)
-            canvas.setFullScreenMode(isFullScreen)
+        Dim mainFeatureFactory_ As MainFeatureFactory = MainFeatureFactory.getInstance()
+        Dim isFullScreen As Boolean = Me.f_features.isFeature(mainFeatureFactory_.f_FULL_SCREEN)
+        Dim displayable_ As Displayable = Me.getDisplay().getCurrent()
+        If TypeOf displayable_ Is Canvas Then
+            Dim canvas_ As Canvas = CType(displayable_, Canvas)
+            canvas_.setFullScreenMode(isFullScreen)
         End If
         End Sub
     
@@ -509,11 +509,11 @@ Namespace AllBinary
     
 
         Public Overridable Overloads Sub startGameCanvasRunnableInterface()
-        Dim threadFactoryUtil As ThreadFactoryUtil = ThreadFactoryUtil.getInstance()
-        Me.f_thread = threadFactoryUtil.getInstanceGameCanvasRunnable(Me.f_allbinaryGameCanvasRunnableInterface)
+        Dim threadFactoryUtil_ As ThreadFactoryUtil = ThreadFactoryUtil.getInstance()
+        Me.f_thread = threadFactoryUtil_.getInstanceGameCanvasRunnable(Me.f_allbinaryGameCanvasRunnableInterface)
         Me.f_logUtil.putF(JR.toString(New StringMaker().append("Thread Priority: ").appendint(Me.f_thread.getPriority())), Me, "startGameCanvasRunnableInterface")
         Me.f_allbinaryGameCanvasRunnableInterface.setThread(Me.f_thread)
-        threadFactoryUtil.start(Me.f_thread)
+        threadFactoryUtil_.start(Me.f_thread)
         End Sub
     
 
@@ -522,19 +522,19 @@ Namespace AllBinary
         GameNotificationEventHandler.getInstance().removeAllListeners()
         ColorChangeEventHandler.getInstance().removeAllListeners()
         GameEventHandlerUtil.removeAllListeners()
-        Dim gameCanvasRunnableInterface As GameCanvasRunnableInterface = Me.f_allbinaryGameCanvasRunnableInterface
-        If Not JR.same(gameCanvasRunnableInterface, NullGameCanvasRunnable.f_NULL_GAME_CANVAS_RUNNABLE) Then
-            Me.f_logUtil.putF(JR.toString(New StringMaker().append("Set Running False: ").append(JR.toString(gameCanvasRunnableInterface))), Me, Me.f_gameStrings.f_STOP_GAME_CANVAS_RUNNABLE_INTERFACE)
-            gameCanvasRunnableInterface.setRunning(False)
+        Dim gameCanvasRunnableInterface_ As GameCanvasRunnableInterface = Me.f_allbinaryGameCanvasRunnableInterface
+        If Not JR.same(gameCanvasRunnableInterface_, NullGameCanvasRunnable.f_NULL_GAME_CANVAS_RUNNABLE) Then
+            Me.f_logUtil.putF(JR.toString(New StringMaker().append("Set Running False: ").append(JR.toString(gameCanvasRunnableInterface_))), Me, Me.f_gameStrings.f_STOP_GAME_CANVAS_RUNNABLE_INTERFACE)
+            gameCanvasRunnableInterface_.setRunning(False)
         Else
             Me.f_logUtil.putF("StopGame - Could Not Stop", Me, Me.f_gameStrings.f_STOP_GAME_CANVAS_RUNNABLE_INTERFACE)
         End If
         ThreadUtil.getInstance().join(Me.f_thread)
-        Dim progressCanvas As ProgressCanvas = ProgressCanvasFactory.getInstance()
+        Dim progressCanvas_ As ProgressCanvas = ProgressCanvasFactory.getInstance()
         If Me.f_features.isFeature(MainFeatureFactory.getInstance().f_LOAD_ALL) Then
-            progressCanvas.addNormalPortion(50, "Stopped Game Runnable")
+            progressCanvas_.addNormalPortion(50, "Stopped Game Runnable")
         Else
-            progressCanvas.addNormalPortion(50, "Stopped Main Runnable")
+            progressCanvas_.addNormalPortion(50, "Stopped Main Runnable")
         End If
         Me.f_logUtil.putF(Me.f_commonStrings.f_END, Me, Me.f_gameStrings.f_STOP_GAME_CANVAS_RUNNABLE_INTERFACE)
         End Sub
@@ -545,50 +545,50 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Sub setGameCanvasRunnableInterface(ByVal gameCanvasRunnableInterface As GameCanvasRunnableInterface)
-        Me.f_allbinaryGameCanvasRunnableInterface = gameCanvasRunnableInterface
+        Public Overridable Overloads Sub setGameCanvasRunnableInterface(ByVal gameCanvasRunnableInterface_ As GameCanvasRunnableInterface)
+        Me.f_allbinaryGameCanvasRunnableInterface = gameCanvasRunnableInterface_
         End Sub
     
 
         Public Overridable Overloads Function createGameLayerManager() As AllBinaryGameLayerManager
-        Dim gameInfo As GameInfo = New GameInfo(GameTypeFactory.getInstance().f_SINGLE_PLAYER, GameMode.f_SERVER, PlayerTypesFactory.getInstance().f_PLAYER_TYPE_ONE, 1, 1)
-        Return New AllBinaryGameLayerManager(Me.f_basicColorFactory.f_BLACK, Me.f_basicColorFactory.f_WHITE, gameInfo)
+        Dim gameInfo_ As GameInfo = New GameInfo(GameTypeFactory.getInstance().f_SINGLE_PLAYER, GameMode.f_SERVER, PlayerTypesFactory.getInstance().f_PLAYER_TYPE_ONE, 1, 1)
+        Return New AllBinaryGameLayerManager(Me.f_basicColorFactory.f_BLACK, Me.f_basicColorFactory.f_WHITE, gameInfo_)
         End Function
     
 
         Public Overridable Overloads Function getGameOptionsForm() As CommandForm
-        Dim layerManager As AllBinaryGameLayerManager = Me.createGameLayerManager()
-        Return GameOptionsFormFactory.getInstance().init(Me, "Game Options", layerManager.getBackgroundBasicColor(), layerManager.getForegroundBasicColor())
+        Dim layerManager_ As AllBinaryGameLayerManager = Me.createGameLayerManager()
+        Return GameOptionsFormFactory.getInstance().init(Me, "Game Options", layerManager_.getBackgroundBasicColor(), layerManager_.getForegroundBasicColor())
         End Function
     
 
         Public Overridable Overloads Sub save()
         Me.f_logUtil.putF(Me.f_commonStrings.f_START, Me, Me.f_commonStrings.f_SAVE)
-        Dim hashtable As ABHashtable = Me.getCurrentStateHashtable()
-        GamePersistanceSingleton.getInstance().save(Me.f_abeClientInformation, hashtable)
+        Dim hashtable_ As ABHashtable = Me.getCurrentStateHashtable()
+        GamePersistanceSingleton.getInstance().save(Me.f_abeClientInformation, hashtable_)
         End Sub
     
 
         Public Overloads Overrides Function getCurrentStateHashtable() As ABHashtable
         Me.f_logUtil.putF(Me.f_commonStrings.f_START, Me, "getCurrentStateHashtable")
-        Dim hashtable As ABHashtable = StdUtil.getInstance().createHashtable()
+        Dim hashtable_ As ABHashtable = StdUtil.getInstance().createHashtable()
         If Not JR.same(Me.f_allbinaryGameCanvasRunnableInterface, NullGameCanvasRunnable.f_NULL_GAME_CANVAS_RUNNABLE) Then
             Dim currentHashtable As ABHashtable = Me.f_allbinaryGameCanvasRunnableInterface.getCurrentStateHashtable()
-            Dim enumeration As Enumeration = currentHashtable.keys()
+            Dim enumeration_ As Enumeration = currentHashtable.keys()
             Dim key As Object = Nothing
-            Do While Me.f_enumerationUtil.hasMoreElements(enumeration)
-                key = Me.f_enumerationUtil.nextElement(enumeration)
-                hashtable.put(key, currentHashtable.[get](key))
+            Do While Me.f_enumerationUtil.hasMoreElements(enumeration_)
+                key = Me.f_enumerationUtil.nextElement(enumeration_)
+                hashtable_.put(key, currentHashtable.[get](key))
             jcontinue1:
             Loop
             jbreak1:
         End If
-        Return hashtable
+        Return hashtable_
         End Function
     
 
-        Public Overridable Overloads Sub setLoadGameForm(ByVal loadGameForm As LoadGameForm)
-        Me.f_loadGameForm = loadGameForm
+        Public Overridable Overloads Sub setLoadGameForm(ByVal loadGameForm_ As LoadGameForm)
+        Me.f_loadGameForm = loadGameForm_
         End Sub
     
 
@@ -597,12 +597,12 @@ Namespace AllBinary
         End Function
     
 
-        Public Overloads Overrides Sub setResized(ByVal resized As Boolean)
+        Public Overridable Overloads Sub setResized(ByVal resized As Boolean)
         Me.f_resized = resized
         End Sub
     
 
-        Public Overloads Overrides Function isResized() As Boolean
+        Public Overridable Overloads Function isResized() As Boolean
         Return Me.f_resized
         End Function
     
@@ -611,10 +611,10 @@ Namespace AllBinary
         If Me.f_startedBefore Then
             Return False
         End If
-        Dim displayable As Displayable = Me.getDisplay().getCurrent()
-        If TypeOf displayable Is DemoCanvas Then
-            Dim demoCanvas As DemoCanvas = CType(displayable, DemoCanvas)
-            If demoCanvas.isDemoLoading() Then
+        Dim displayable_ As Displayable = Me.getDisplay().getCurrent()
+        If TypeOf displayable_ Is DemoCanvas Then
+            Dim demoCanvas_ As DemoCanvas = CType(displayable_, DemoCanvas)
+            If demoCanvas_.isDemoLoading() Then
                 Return True
             End If
         End If

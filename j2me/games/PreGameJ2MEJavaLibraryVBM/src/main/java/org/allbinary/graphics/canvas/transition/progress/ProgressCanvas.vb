@@ -75,9 +75,9 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Sub updateMeasurement(ByVal graphics As Graphics)
-        Dim font As Font = graphics.getFont()
-        Me.f_gauge.setHeight(font.getHeight() + 2)
+        Public Overridable Overloads Sub updateMeasurement(ByVal graphics_ As Graphics)
+        Dim font_ As Font = graphics_.getFont()
+        Me.f_gauge.setHeight(font_.getHeight() + 2)
         Me.f_myFontProcessor = MyFontProcessor.getInstance()
         End Sub
     
@@ -87,7 +87,7 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Sub update(ByVal graphics As Graphics)
+        Public Overridable Overloads Sub update(ByVal graphics_ As Graphics)
         End Sub
     
 
@@ -193,21 +193,21 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overloads Overrides Sub paint(ByVal graphics As Graphics)
-        Me.f_paintable.paint(graphics)
+        Public Overloads Overrides Sub paint(ByVal graphics_ As Graphics)
+        Me.f_paintable.paint(graphics_)
         End Sub
     
 
-        Public Overridable Overloads Sub paint2(ByVal graphics As Graphics)
-        Me.f_myFontProcessor.process(graphics)
-        graphics.setColor(Me.f_backgroundBasicColor.intValue())
-        graphics.fillRect(0, 0, Me.f_displayInfo.getLastWidth(), Me.f_displayInfo.getLastHeight())
-        Me.f_gauge.paintXY(graphics, 0, 0)
+        Public Overridable Overloads Sub paint2(ByVal graphics_ As Graphics)
+        Me.f_myFontProcessor.process(graphics_)
+        graphics_.setColor(Me.f_backgroundBasicColor.intValue())
+        graphics_.fillRect(0, 0, Me.f_displayInfo.getLastWidth(), Me.f_displayInfo.getLastHeight())
+        Me.f_gauge.paintXY(graphics_, 0, 0)
         Me.f_hasPainted = True
         End Sub
     
 
-        Public Overloads Overrides Sub paintThreed(ByVal graphics As Graphics)
+        Public Overridable Overloads Sub paintThreed(ByVal graphics_ As Graphics)
         End Sub
     
 

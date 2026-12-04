@@ -44,15 +44,15 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Sub drawCenterString(ByVal graphics As Graphics, ByVal [string] As String, ByVal offset As Integer, ByVal length As Integer, ByVal x As Integer, ByVal y As Integer)
-        Dim width As Integer = (graphics.getFont().substringWidth([string], offset, length) >> 1)
+        Public Overridable Overloads Sub drawCenterString(ByVal graphics_ As Graphics, ByVal string_ As String, ByVal offset As Integer, ByVal length As Integer, ByVal x As Integer, ByVal y As Integer)
+        Dim width As Integer = (graphics_.getFont().substringWidth(string_, offset, length) >> 1)
         Try
-            graphics.drawSubstring([string], offset, length, x - width, y, Me.f_anchor)
+            graphics_.drawSubstring(string_, offset, length, x - width, y, Me.f_anchor)
         Catch jex1 As System.Exception
             Dim jt1 As Object = JR.throwable(jex1)
             If TypeOf jt1 Is JException Then
                 Dim e As JException = jt1
-            PreLogUtil.put(JR.toString(New StringMaker().append("Exception: stringLength: ").appendint(JString.length([string])).append(" offset: ").appendint(offset).append(" currentLength: ").appendint(length)), Me, "drawCenterString")
+            PreLogUtil.put(JR.toString(New StringMaker().append("Exception: stringLength: ").appendint(JString.length(string_)).append(" offset: ").appendint(offset).append(" currentLength: ").appendint(length)), Me, "drawCenterString")
             Else
                 Throw
             End If
@@ -60,22 +60,22 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Sub drawCenterStrings(ByVal graphics As Graphics, ByVal stringArray As String(), ByVal maxWidth As Integer, ByVal charHeight As Integer, ByVal x As Integer, ByVal y As Integer)
+        Public Overridable Overloads Sub drawCenterStrings(ByVal graphics_ As Graphics, ByVal stringArray As String(), ByVal maxWidth As Integer, ByVal charHeight As Integer, ByVal x As Integer, ByVal y As Integer)
         Dim extraLines As Integer = 0
         If True Then
         Dim index As Integer = 0
         Do While index < stringArray.Length
-            Dim [string] As String = stringArray(index)
-            If Not JR.sameString([string], Me.f_EMPTY_STRING) Then
-                Dim width As Integer = graphics.getFont().stringWidth([string])
+            Dim string_ As String = stringArray(index)
+            If Not JR.sameString(string_, Me.f_EMPTY_STRING) Then
+                Dim width As Integer = graphics_.getFont().stringWidth(string_)
                 Dim minTotalLines As Integer = 1
                 If width > maxWidth Then
                     minTotalLines = (width \ maxWidth) + 1
                 End If
-                Dim linePortion As Integer = JString.length([string]) \ minTotalLines
+                Dim linePortion As Integer = JString.length(string_) \ minTotalLines
                 Dim offset As Integer = 0
                 Dim currentLength As Integer = linePortion
-                Dim size As Integer = JString.length([string])
+                Dim size As Integer = JString.length(string_)
                 Do While offset < size
                     If (offset + currentLength) > size Then
                         currentLength = size - offset
@@ -90,7 +90,7 @@ Namespace AllBinary
                             currentLength = linePortion
                         End If
                     End If
-                    Me.drawCenterString(graphics, [string], offset, currentLength, x, y + ((index + (JR.postInc(extraLines))) * charHeight))
+                    Me.drawCenterString(graphics_, string_, offset, currentLength, x, y + ((index + (JR.postInc(extraLines))) * charHeight))
                     offset = offset + currentLength
                     currentLength = linePortion
                 jcontinue2:

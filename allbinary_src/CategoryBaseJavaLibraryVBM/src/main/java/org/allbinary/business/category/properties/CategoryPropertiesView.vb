@@ -25,13 +25,13 @@ Namespace AllBinary
         Public f_categoryPropertiesInterface As CategoryPropertiesInterface
     
 
-        Public Sub New(ByVal categoryPropertiesInterface As CategoryPropertiesInterface)
-        Me.f_categoryPropertiesInterface = categoryPropertiesInterface
+        Public Sub New(ByVal categoryPropertiesInterface_ As CategoryPropertiesInterface)
+        Me.f_categoryPropertiesInterface = categoryPropertiesInterface_
         End Sub
     
 
-        Public Overridable Overloads Function toXmlNode(ByVal document As Document) As Node
-        Dim categoryNode As Node = document.createElement(CategoryData.getInstance().f_NAME)
+        Public Overridable Overloads Function toXmlNode(ByVal document_ As Document) As Node
+        Dim categoryNode As Node = document_.createElement(CategoryData.getInstance().f_NAME)
         Dim newCategoryNode As Element = CType(categoryNode, Element)
         newCategoryNode.setAttribute(CategoryData.getInstance().f_LABEL, Me.f_categoryPropertiesInterface.getValue())
         Return categoryNode

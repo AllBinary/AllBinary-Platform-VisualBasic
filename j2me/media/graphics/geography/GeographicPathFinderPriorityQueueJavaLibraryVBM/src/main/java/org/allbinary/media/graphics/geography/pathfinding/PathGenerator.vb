@@ -38,40 +38,40 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Sub init(ByVal geographicMapInterface As Object, ByVal totalPaths As Integer)
+        Public Overridable Overloads Sub init(ByVal geographicMapInterface_ As Object, ByVal totalPaths As Integer)
         End Sub
     
 
-        Public Overridable Overloads Function getInstanceNoCache(ByVal geographicMapInterface As BasicGeographicMap, ByVal pathFindingInfo As PathFindingInfo, ByVal totalPaths As Integer) As BasicArrayList
-        Dim geographicMapCellPositionBasicArrayList As BasicArrayList = Me.create(geographicMapInterface, pathFindingInfo, totalPaths)
+        Public Overridable Overloads Function getInstanceNoCache(ByVal geographicMapInterface_ As BasicGeographicMap, ByVal pathFindingInfo_ As PathFindingInfo, ByVal totalPaths As Integer) As BasicArrayList
+        Dim geographicMapCellPositionBasicArrayList As BasicArrayList = Me.create(geographicMapInterface_, pathFindingInfo_, totalPaths)
         Return geographicMapCellPositionBasicArrayList
         End Function
     
 
-        Public Overridable Overloads Function createList(ByVal geographicMapInterface As BasicGeographicMap, ByVal geographicMapCellHistory As GeographicMapCellHistory, ByVal pathFindingInfo As PathFindingInfo, ByVal totalPaths As Integer) As BasicArrayList
+        Public Overridable Overloads Function createList(ByVal geographicMapInterface_ As BasicGeographicMap, ByVal geographicMapCellHistory_ As GeographicMapCellHistory, ByVal pathFindingInfo_ As PathFindingInfo, ByVal totalPaths As Integer) As BasicArrayList
         Throw JR.toThrow(New JRuntimeException())
         End Function
     
 
-        Public Overloads Function create(ByVal geographicMapInterface As BasicGeographicMap, ByVal pathFindingInfo As PathFindingInfo, ByVal totalPaths As Integer) As BasicArrayList
-        Dim startPathFindingNodeList As BasicArrayList = pathFindingInfo.getStartPathFindingNodeList()
-        Dim endPathFindingNodeList As BasicArrayList = pathFindingInfo.getEndPathFindingNodeList()
-        Dim geographicPathFinderInterface As GeographicPathFinderBase = pathFindingInfo.getPathFinder()
+        Public Overloads Function create(ByVal geographicMapInterface_ As BasicGeographicMap, ByVal pathFindingInfo_ As PathFindingInfo, ByVal totalPaths As Integer) As BasicArrayList
+        Dim startPathFindingNodeList As BasicArrayList = pathFindingInfo_.getStartPathFindingNodeList()
+        Dim endPathFindingNodeList As BasicArrayList = pathFindingInfo_.getEndPathFindingNodeList()
+        Dim geographicPathFinderInterface As GeographicPathFinderBase = pathFindingInfo_.getPathFinder()
         Dim geographicMapCellPositionBasicArrayList As BasicArrayList = geographicPathFinderInterface.searchTotalPath(startPathFindingNodeList, endPathFindingNodeList, totalPaths)
         Return geographicMapCellPositionBasicArrayList
         End Function
     
 
-        Public Overridable Overloads Function createN(ByVal geographicMapInterface As BasicGeographicMap, ByVal pathFindingInfo As PathFindingInfo, ByVal totalPaths As Integer, ByVal multipassState As MultipassState) As BasicArrayList
-        Dim startPathFindingNodeList As BasicArrayList = pathFindingInfo.getStartPathFindingNodeList()
-        Dim endPathFindingNodeList As BasicArrayList = pathFindingInfo.getEndPathFindingNodeList()
-        Dim geographicPathFinderInterface As GeographicPathFinderBase = pathFindingInfo.getPathFinder()
-        Dim geographicMapCellPositionBasicArrayList As BasicArrayList = geographicPathFinderInterface.searchTotalPathN(startPathFindingNodeList, endPathFindingNodeList, totalPaths, multipassState)
+        Public Overridable Overloads Function createN(ByVal geographicMapInterface_ As BasicGeographicMap, ByVal pathFindingInfo_ As PathFindingInfo, ByVal totalPaths As Integer, ByVal multipassState_ As MultipassState) As BasicArrayList
+        Dim startPathFindingNodeList As BasicArrayList = pathFindingInfo_.getStartPathFindingNodeList()
+        Dim endPathFindingNodeList As BasicArrayList = pathFindingInfo_.getEndPathFindingNodeList()
+        Dim geographicPathFinderInterface As GeographicPathFinderBase = pathFindingInfo_.getPathFinder()
+        Dim geographicMapCellPositionBasicArrayList As BasicArrayList = geographicPathFinderInterface.searchTotalPathN(startPathFindingNodeList, endPathFindingNodeList, totalPaths, multipassState_)
         Return geographicMapCellPositionBasicArrayList
         End Function
     
 
-        Public Overloads Function isValid(ByVal pathList As BasicArrayList, ByVal geographicMapCellHistory As GeographicMapCellHistory) As Boolean
+        Public Overloads Function isValid(ByVal pathList As BasicArrayList, ByVal geographicMapCellHistory_ As GeographicMapCellHistory) As Boolean
         Throw JR.toThrow(New JRuntimeException())
         End Function
 

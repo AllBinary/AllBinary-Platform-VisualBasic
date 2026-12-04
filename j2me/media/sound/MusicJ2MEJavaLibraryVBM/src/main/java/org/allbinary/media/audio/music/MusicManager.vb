@@ -193,12 +193,12 @@ Namespace AllBinary
         Public f_musicManager As MusicManager
         
 
-        Public Sub New(ByVal musicManager As MusicManager)
-            Me.f_musicManager = musicManager
+        Public Sub New(ByVal musicManager_ As MusicManager)
+            Me.f_musicManager = musicManager_
         End Sub
         
 
-        Public Overridable Overloads Sub playerUpdate(ByVal player As Player, ByVal [event] As String, ByVal eventData As Object)
+        Public Overridable Overloads Sub playerUpdate(ByVal player_ As Player, ByVal [event] As String, ByVal eventData As Object)
             PreLogUtil.put([event], Me, Me.f_musicManager.f_commonStrings.f_PROCESS)
             If ((JR.sameString([event], PlayerListener.JStatic.f_END_OF_MEDIA)) OrElse (JR.sameString([event], PlayerListener.JStatic.f_STOPPED))) OrElse (JR.same([event], PlayerListener.JStatic.f_CLOSED)) Then
                 Me.f_musicManager.reset()

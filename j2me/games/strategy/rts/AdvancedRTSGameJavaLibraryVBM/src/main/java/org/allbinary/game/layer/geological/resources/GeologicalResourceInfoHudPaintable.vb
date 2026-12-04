@@ -37,23 +37,23 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overloads Overrides Sub updateMeasurement(ByVal graphics As Graphics)
-        MyBase.updateMeasurement(graphics)
-        Dim font As Font = graphics.getFont()
-        Me.f_fontHeight = (2 * font.getHeight())
+        Public Overloads Overrides Sub updateMeasurement(ByVal graphics_ As Graphics)
+        MyBase.updateMeasurement(graphics_)
+        Dim font_ As Font = graphics_.getFont()
+        Me.f_fontHeight = (2 * font_.getHeight())
         End Sub
     
 
         Public Overloads Overrides Sub updateSelectionInfo()
         MyBase.updateSelectionInfo()
-        Dim rtsLayer As RTSLayer = CType(Me.f_rtsLayerP, RTSLayer)
-        Dim list As BasicArrayList = rtsLayer.f_geographicMapCellPositionAreaBase.getOccupyingGeographicMapCellPositionList()
+        Dim rtsLayer_ As RTSLayer = CType(Me.f_rtsLayerP, RTSLayer)
+        Dim list As BasicArrayList = rtsLayer_.f_geographicMapCellPositionAreaBase.getOccupyingGeographicMapCellPositionList()
         Dim total As Integer = 0
         If True Then
         Dim index As Integer = list.size()
         Do While (JR.preDec(index)) >= 0
-            Dim geographicMapCellPosition As GeologicalGeographicMapCellPosition = CType(list.[get](index), GeologicalGeographicMapCellPosition)
-            total = total + geographicMapCellPosition.getGeologicalResource().getTotal()
+            Dim geographicMapCellPosition_ As GeologicalGeographicMapCellPosition = CType(list.[get](index), GeologicalGeographicMapCellPosition)
+            total = total + geographicMapCellPosition_.getGeologicalResource().getTotal()
         jcontinue1:
         Loop
         End If
@@ -62,9 +62,9 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overloads Overrides Sub paint(ByVal graphics As Graphics)
-        MyBase.paint(graphics)
-        Me.f_keyvalueDrawString.paint(graphics, (Me.f_y + Me.f_fontHeight))
+        Public Overloads Overrides Sub paint(ByVal graphics_ As Graphics)
+        MyBase.paint(graphics_)
+        Me.f_keyvalueDrawString.paint(graphics_, (Me.f_y + Me.f_fontHeight))
         End Sub
     End Class
 

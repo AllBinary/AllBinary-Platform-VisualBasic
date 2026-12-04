@@ -28,9 +28,9 @@ Namespace AllBinary
     
 
         Public Shared Overloads Function getChangeEvent(ByVal inputAutomationModuleInterface As InputAutomationModuleFactoryInterface) As InputAutomationConfigurationModuleChangeEvent
-        Dim inputAutomationModuleConfiguration As InputAutomationModuleConfiguration = New InputAutomationModuleConfiguration(inputAutomationModuleInterface)
-        Dim inputAutomationConfigurationModuleChangeEvent As InputAutomationConfigurationModuleChangeEvent = New InputAutomationConfigurationModuleChangeEvent(inputAutomationModuleConfiguration)
-        Return inputAutomationConfigurationModuleChangeEvent
+        Dim inputAutomationModuleConfiguration_ As InputAutomationModuleConfiguration = New InputAutomationModuleConfiguration(inputAutomationModuleInterface)
+        Dim inputAutomationConfigurationModuleChangeEvent_ As InputAutomationConfigurationModuleChangeEvent = New InputAutomationConfigurationModuleChangeEvent(inputAutomationModuleConfiguration_)
+        Return inputAutomationConfigurationModuleChangeEvent_
         End Function
     End Class
 

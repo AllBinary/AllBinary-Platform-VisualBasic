@@ -39,23 +39,23 @@ Namespace AllBinary
         Public Overloads Overrides Sub init()
         Try
             Me.setOperatingSystemInterface(OperatingSystemFactory.getInstance().getOperatingSystemInstance())
-            Dim licenseInitInfo As LicenseInitInfo = LicenseInitInfoUtil.getInstance().read()
-            Me.setLicenseId(licenseInitInfo.getLicenseId())
-            Me.setLicenseServers(licenseInitInfo.getServerList())
-            Dim stringValidationUtil As StringValidationUtil = StringValidationUtil.getInstance()
-            If stringValidationUtil.isEmpty(Me.getLicenseId()) Then
+            Dim licenseInitInfo_ As LicenseInitInfo = LicenseInitInfoUtil.getInstance().read()
+            Me.setLicenseId(licenseInitInfo_.getLicenseId())
+            Me.setLicenseServers(licenseInitInfo_.getServerList())
+            Dim stringValidationUtil_ As StringValidationUtil = StringValidationUtil.getInstance()
+            If stringValidationUtil_.isEmpty(Me.getLicenseId()) Then
                 Dim NONE As String = "No License Id"
                 Me.setLicenseId(NONE)
             End If
-            Dim commonStrings As CommonStrings = CommonStrings.getInstance()
-            PreLogUtil.put(JR.toString(New StringMaker().append("Special Name: ").append(Me.getSpecialName())), Me, commonStrings.f_CONSTRUCTOR)
+            Dim commonStrings_ As CommonStrings = CommonStrings.getInstance()
+            PreLogUtil.put(JR.toString(New StringMaker().append("Special Name: ").append(Me.getSpecialName())), Me, commonStrings_.f_CONSTRUCTOR)
         Catch jex1 As System.Exception
             Dim jt1 As Object = JR.throwable(jex1)
             If TypeOf jt1 Is JException Then
                 Dim e As JException = jt1
-            Dim logUtil As LogUtil = LogUtil.getInstance()
-            Dim commonStrings As CommonStrings = CommonStrings.getInstance()
-            logUtil.put(commonStrings.f_EXCEPTION, Me, commonStrings.f_CONSTRUCTOR, e)
+            Dim logUtil_ As LogUtil = LogUtil.getInstance()
+            Dim commonStrings_ As CommonStrings = CommonStrings.getInstance()
+            logUtil_.put(commonStrings_.f_EXCEPTION, Me, commonStrings_.f_CONSTRUCTOR, e)
             Else
                 Throw
             End If

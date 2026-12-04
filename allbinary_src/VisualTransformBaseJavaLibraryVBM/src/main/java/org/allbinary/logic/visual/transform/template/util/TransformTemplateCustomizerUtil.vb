@@ -48,16 +48,16 @@ Namespace AllBinary
 
         Public Sub New()
             Me.jfields_TransformTemplateCustomizerUtil()
-        Dim commonStrings As CommonStrings = CommonStrings.getInstance()
+        Dim commonStrings_ As CommonStrings = CommonStrings.getInstance()
         Dim SPACE As String = CommonSeps.getInstance().f_SPACE
         Me.f_CUSTOMIZER_NAME = JR.str(SPACE) & JR.str(CustomizerTransformInfoData.f_NAME)
         Me.f_BODY_VIEWNAMEKEY = JR.str(SPACE) & JR.str(BodyData.getInstance().f_VIEWNAMEKEY)
         Me.f_TITLE_VIEWNAMEKEY = JR.str(SPACE) & JR.str(TitleData.getInstance().f_VIEWNAMEKEY)
         Me.f_GLOBALS_NEW = JR.str(GLOBALS2.f_NEW) & JR.str(SPACE)
-        Me.f_GLOBALS_INSERT = JR.str(commonStrings.f_INSERT) & JR.str(SPACE)
-        Me.f_GLOBALS_DELETE = JR.str(commonStrings.f_DELETE_u6) & JR.str(SPACE)
+        Me.f_GLOBALS_INSERT = JR.str(commonStrings_.f_INSERT) & JR.str(SPACE)
+        Me.f_GLOBALS_DELETE = JR.str(commonStrings_.f_DELETE_u6) & JR.str(SPACE)
         Me.f_GLOBALS_EDIT = JR.str(GLOBALS2.f_EDIT) & JR.str(SPACE)
-        Me.f_GLOBALS_UPDATE = JR.str(commonStrings.f_UPDATE) & JR.str(SPACE)
+        Me.f_GLOBALS_UPDATE = JR.str(commonStrings_.f_UPDATE) & JR.str(SPACE)
         End Sub
     
 
@@ -75,8 +75,8 @@ Namespace AllBinary
         hashMap.put(New String() {Me.f_GLOBALS_DELETE}, ONE_EMPTY_STRING_ARRAY)
         hashMap.put(New String() {Me.f_GLOBALS_EDIT}, ONE_EMPTY_STRING_ARRAY)
         hashMap.put(New String() {Me.f_GLOBALS_UPDATE}, ONE_EMPTY_STRING_ARRAY)
-        Dim replace As Replace = Nothing
-        Dim rootViewName As String = replace.all(viewName)
+        Dim replace_ As Replace = Nothing
+        Dim rootViewName As String = replace_.all(viewName)
         If LogConfigTypes.f_LOGGING.contains(LogConfigTypeFactory.getInstance().f_VIEW) Then
             Me.f_logUtil.putF("RootViewName for ObjectConfig: " & JR.str(rootViewName), Me, "getPageNameHack")
         End If

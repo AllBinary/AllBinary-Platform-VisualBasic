@@ -57,20 +57,20 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Function scale(ByVal image As Image, ByVal width As Integer, ByVal height As Integer) As Image
+        Public Overridable Overloads Function scale(ByVal image_ As Image, ByVal width As Integer, ByVal height As Integer) As Image
         Dim originalPlayNImage As CoreImage = Nothing
-        If image.isMutable() Then
-            Dim originalHTMLImage As PlaynMutableImage = CType(image, PlaynMutableImage)
+        If image_.isMutable() Then
+            Dim originalHTMLImage As PlaynMutableImage = CType(image_, PlaynMutableImage)
             originalPlayNImage = CType(originalHTMLImage.getImage(), CoreImage)
         Else
-            Dim originalHTMLImage As PlaynImmutableImage = CType(image, PlaynImmutableImage)
+            Dim originalHTMLImage As PlaynImmutableImage = CType(image_, PlaynImmutableImage)
             originalPlayNImage = CType(originalHTMLImage.getImage(), CoreImage)
         End If
         Dim scaledImage As Image = Image.createImageWH(width, height)
         Dim htmlImage As PlaynMutableImage = CType(scaledImage, PlaynMutableImage)
         Dim scaledPlayNImage As ImageImpl = CType(htmlImage.getImage(), ImageImpl)
-        Dim canvas As Canvas = (CType(PlayN.getInstance().graphics(), HtmlGraphics)).[get](CType(scaledPlayNImage, HtmlImage))
-        canvas.drawScale(originalPlayNImage, 0, 0, scaledImage.getWidth(), scaledImage.getHeight(), 0, 0, image.getWidth(), image.getHeight())
+        Dim canvas_ As Canvas = (CType(PlayN.getInstance().graphics(), HtmlGraphics)).[get](CType(scaledPlayNImage, HtmlImage))
+        canvas_.drawScale(originalPlayNImage, 0, 0, scaledImage.getWidth(), scaledImage.getHeight(), 0, 0, image_.getWidth(), image_.getHeight())
         Return scaledImage
         End Function
     End Class

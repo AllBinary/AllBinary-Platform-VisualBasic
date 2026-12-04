@@ -42,19 +42,19 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Function getAsCamelCase(ByVal [string] As String, ByVal stringBuilder As StringMaker) As String
-        Dim stringValidationUtil As StringValidationUtil = StringValidationUtil.getInstance()
+        Public Overridable Overloads Function getAsCamelCase(ByVal string_ As String, ByVal stringBuilder As StringMaker) As String
+        Dim stringValidationUtil_ As StringValidationUtil = StringValidationUtil.getInstance()
         stringBuilder.delete(0, stringBuilder.length())
         Dim list As BasicArrayList = New BasicArrayListD()
-        Dim tokenizer As Tokenizer = New Tokenizer(Me.f_commonSeps.f_UNDERSCORE)
-        tokenizer.getTokensFromString([string], list)
+        Dim tokenizer_ As Tokenizer = New Tokenizer(Me.f_commonSeps.f_UNDERSCORE)
+        tokenizer_.getTokensFromString(string_, list)
         Dim size As Integer = list.size()
         Dim word As String = Nothing
         If True Then
         Dim i As Integer = 0
         Do While i < size
             word = CType(list.[get](i), String)
-            word = If(stringValidationUtil.isEmpty(word), word, JR.toString(New StringMaker().appendchar(JCharacter.toUpperCase(JString.charAt(word, 0))).append(JString.toLowerCase(JString.substring(word, 1)))))
+            word = If(stringValidationUtil_.isEmpty(word), word, JR.toString(New StringMaker().appendchar(JCharacter.toUpperCase(JString.charAt(word, 0))).append(JString.toLowerCase(JString.substring(word, 1)))))
             stringBuilder.append(word)
         jcontinue1:
             i += 1

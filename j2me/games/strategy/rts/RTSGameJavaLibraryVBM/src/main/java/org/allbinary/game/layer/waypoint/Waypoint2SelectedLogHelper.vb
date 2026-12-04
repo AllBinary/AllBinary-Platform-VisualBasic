@@ -76,60 +76,60 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overloads Overrides Sub processPossibleTarget(ByVal associatedAdvancedRTSGameLayer As PathFindingLayerInterface, ByVal waypointBehaviorBase As WaypointBehaviorBase, ByVal layerInterface As PathFindingLayerInterface, ByVal anotherTargetDistance As Integer, ByVal isShorterThanCurrentTargetDistance As Boolean, ByVal isCurrentTargetDestroyed As Boolean)
-        If waypointBehaviorBase.isWaypointListEmptyOrOnlyTargets() AndAlso waypointBehaviorBase.isInSensorRange(CType(layerInterface, CollidableDestroyableDamageableLayer), anotherTargetDistance) Then
+        Public Overloads Overrides Sub processPossibleTarget(ByVal associatedAdvancedRTSGameLayer As PathFindingLayerInterface, ByVal waypointBehaviorBase_ As WaypointBehaviorBase, ByVal layerInterface_ As PathFindingLayerInterface, ByVal anotherTargetDistance As Integer, ByVal isShorterThanCurrentTargetDistance As Boolean, ByVal isCurrentTargetDestroyed As Boolean)
+        If waypointBehaviorBase_.isWaypointListEmptyOrOnlyTargets() AndAlso waypointBehaviorBase_.isInSensorRange(CType(layerInterface_, CollidableDestroyableDamageableLayer), anotherTargetDistance) Then
             Dim stringBuffer As StringMaker = New StringMaker()
             stringBuffer.append(associatedAdvancedRTSGameLayer.getName())
             stringBuffer.append(Me.f_ONLY_TARGETS)
-            stringBuffer.appendboolean(waypointBehaviorBase.isWaypointListEmptyOrOnlyTargets())
+            stringBuffer.appendboolean(waypointBehaviorBase_.isWaypointListEmptyOrOnlyTargets())
             stringBuffer.append(Me.f_SHORTER_THAN_CURRENT_TARGET_DISTANCE)
             stringBuffer.appendboolean(isShorterThanCurrentTargetDistance)
             stringBuffer.append(Me.f_CURRENT_TARGET_DESTROYED)
             stringBuffer.appendboolean(isCurrentTargetDestroyed)
             stringBuffer.append(Me.f_CURRENT_TARGET_NOT_AVAILABLE)
-            stringBuffer.appendboolean((waypointBehaviorBase.getCurrentTargetLayerInterface() Is Nothing))
+            stringBuffer.appendboolean((waypointBehaviorBase_.getCurrentTargetLayerInterface() Is Nothing))
             Me.f_logUtil.putF(JR.toString(stringBuffer), Me, Me.f_PROCESS_POSSIBLE_TARGET)
         End If
         End Sub
     
 
-        Public Overloads Overrides Sub processSetTarget(ByVal associatedAdvancedRTSGameLayer As PathFindingLayerInterface, ByVal waypointBehaviorBase As WaypointBehaviorBase, ByVal layerInterface As PathFindingLayerInterface, ByVal anotherTargetDistance As Integer)
+        Public Overloads Overrides Sub processSetTarget(ByVal associatedAdvancedRTSGameLayer As PathFindingLayerInterface, ByVal waypointBehaviorBase_ As WaypointBehaviorBase, ByVal layerInterface_ As PathFindingLayerInterface, ByVal anotherTargetDistance As Integer)
         Dim stringBuffer As StringMaker = New StringMaker()
         stringBuffer.append(associatedAdvancedRTSGameLayer.getName())
         stringBuffer.append(Me.f_commonSeps.f_SPACE)
-        stringBuffer.append(waypointBehaviorBase.getCurrentTargetingStateString())
+        stringBuffer.append(waypointBehaviorBase_.getCurrentTargetingStateString())
         stringBuffer.append(Me.f_ENEMY_POSSIBLE_TARGET)
-        stringBuffer.append(layerInterface.getName())
+        stringBuffer.append(layerInterface_.getName())
         stringBuffer.append(" anotherTargetDistance: ")
         stringBuffer.appendint(anotherTargetDistance)
         Me.f_logUtil.putF(JR.toString(stringBuffer), Me, "selected: processPossibleTarget2")
         End Sub
     
 
-        Public Overloads Overrides Sub processPossibleTargetCloser(ByVal associatedAdvancedRTSGameLayer As PathFindingLayerInterface, ByVal waypointBehaviorBase As WaypointBehaviorBase, ByVal layerInterface As PathFindingLayerInterface, ByVal anotherTargetDistance As Integer)
+        Public Overloads Overrides Sub processPossibleTargetCloser(ByVal associatedAdvancedRTSGameLayer As PathFindingLayerInterface, ByVal waypointBehaviorBase_ As WaypointBehaviorBase, ByVal layerInterface_ As PathFindingLayerInterface, ByVal anotherTargetDistance As Integer)
         Dim stringBuffer As StringMaker = New StringMaker()
         stringBuffer.append(associatedAdvancedRTSGameLayer.getName())
         stringBuffer.append(Me.f_commonSeps.f_SPACE)
-        stringBuffer.append(waypointBehaviorBase.getCurrentTargetingStateString())
+        stringBuffer.append(waypointBehaviorBase_.getCurrentTargetingStateString())
         stringBuffer.append(Me.f_ENEMY_POSSIBLE_TARGET)
-        stringBuffer.append(layerInterface.getName())
+        stringBuffer.append(layerInterface_.getName())
         stringBuffer.append(" anotherTargetDistance: ")
         stringBuffer.appendint(anotherTargetDistance)
         Me.f_logUtil.putF(JR.toString(stringBuffer), Me, "selected: processPossibleTarget3")
         End Sub
     
 
-        Public Overloads Overrides Sub setTarget(ByVal associatedAdvancedRTSGameLayer As PathFindingLayerInterface, ByVal waypointBehaviorBase As WaypointBehaviorBase, ByVal layerInterface As PathFindingLayerInterface, ByVal anotherTargetDistance As Integer)
+        Public Overloads Overrides Sub setTarget(ByVal associatedAdvancedRTSGameLayer As PathFindingLayerInterface, ByVal waypointBehaviorBase_ As WaypointBehaviorBase, ByVal layerInterface_ As PathFindingLayerInterface, ByVal anotherTargetDistance As Integer)
         Dim stringBuffer As StringMaker = New StringMaker()
         stringBuffer.append(associatedAdvancedRTSGameLayer.getName())
         stringBuffer.append(Me.f_commonSeps.f_SPACE)
-        stringBuffer.append(waypointBehaviorBase.getName())
+        stringBuffer.append(waypointBehaviorBase_.getName())
         stringBuffer.append(" targeting: ")
-        stringBuffer.append(layerInterface.getName())
+        stringBuffer.append(layerInterface_.getName())
         stringBuffer.append(" at: ")
         stringBuffer.appendint(anotherTargetDistance)
         stringBuffer.append(" instead of: ")
-        stringBuffer.append(waypointBehaviorBase.getCurrentTargetingStateString())
+        stringBuffer.append(waypointBehaviorBase_.getCurrentTargetingStateString())
         Me.f_logUtil.putF(JR.toString(stringBuffer), Me, "selected: setTarget")
         End Sub
     
@@ -139,18 +139,18 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overloads Overrides Sub setTargetPathIgnoreNewPath(ByVal associatedAdvancedRTSGameLayer As PathFindingLayerInterface, ByVal waypointBehaviorBase As WaypointBehaviorBase)
+        Public Overloads Overrides Sub setTargetPathIgnoreNewPath(ByVal associatedAdvancedRTSGameLayer As PathFindingLayerInterface, ByVal waypointBehaviorBase_ As WaypointBehaviorBase)
         Dim stringBuffer As StringMaker = New StringMaker()
         stringBuffer.append(associatedAdvancedRTSGameLayer.getName())
         stringBuffer.append(" Set Path To Target: ")
-        stringBuffer.append(waypointBehaviorBase.getCurrentTargetLayerInterface().getName())
+        stringBuffer.append(waypointBehaviorBase_.getCurrentTargetLayerInterface().getName())
         stringBuffer.append(Me.f_commonSeps.f_SPACE)
-        stringBuffer.append(Me.f_stringUtil.toString(waypointBehaviorBase.getCurrentTargetLayerInterface()))
+        stringBuffer.append(Me.f_stringUtil.toString(waypointBehaviorBase_.getCurrentTargetLayerInterface()))
         Me.f_logUtil.putF(JR.toString(stringBuffer), Me, "selected: setTargetPath")
         End Sub
     
 
-        Public Overloads Overrides Sub processWaypoint(ByVal associatedAdvancedRTSGameLayer As PathFindingLayerInterface, ByVal waypointBehaviorBase As WaypointBehaviorBase, ByVal targetLayer As PathFindingLayerInterface, ByVal size As Integer)
+        Public Overloads Overrides Sub processWaypoint(ByVal associatedAdvancedRTSGameLayer As PathFindingLayerInterface, ByVal waypointBehaviorBase_ As WaypointBehaviorBase, ByVal targetLayer As PathFindingLayerInterface, ByVal size As Integer)
         Dim stringBuffer As StringMaker = New StringMaker()
         stringBuffer.append(associatedAdvancedRTSGameLayer.getName())
         stringBuffer.append(" Size: ")
@@ -158,33 +158,33 @@ Namespace AllBinary
         stringBuffer.append(" Waypoint: ")
         stringBuffer.append(targetLayer.getName())
         stringBuffer.append(" Target: ")
-        stringBuffer.append(Me.f_stringUtil.toString(waypointBehaviorBase.getCurrentTargetLayerInterface()))
+        stringBuffer.append(Me.f_stringUtil.toString(waypointBehaviorBase_.getCurrentTargetLayerInterface()))
         stringBuffer.append(" isTrackingWaypoint: ")
-        stringBuffer.appendboolean(waypointBehaviorBase.isTrackingWaypoint())
+        stringBuffer.appendboolean(waypointBehaviorBase_.isTrackingWaypoint())
         stringBuffer.append(" WaypointOverridesAttacking: ")
-        stringBuffer.appendboolean(waypointBehaviorBase.isWaypointOverridesAttacking())
+        stringBuffer.appendboolean(waypointBehaviorBase_.isWaypointOverridesAttacking())
         Me.f_logUtil.putF(JR.toString(stringBuffer), Me, "selected: processWaypoint")
         End Sub
     
 
-        Public Overloads Overrides Sub processWaypointTracked(ByVal associatedAdvancedRTSGameLayer As PathFindingLayerInterface, ByVal waypointBehaviorBase As WaypointBehaviorBase)
+        Public Overloads Overrides Sub processWaypointTracked(ByVal associatedAdvancedRTSGameLayer As PathFindingLayerInterface, ByVal waypointBehaviorBase_ As WaypointBehaviorBase)
         Dim stringBuffer As StringMaker = New StringMaker()
         stringBuffer.append(associatedAdvancedRTSGameLayer.getName())
         stringBuffer.append(" currentPathGeographicMapCellPosition: ")
-        stringBuffer.append(Me.f_stringUtil.toString(waypointBehaviorBase.getCurrentPathGeographicMapCellPosition()))
+        stringBuffer.append(Me.f_stringUtil.toString(waypointBehaviorBase_.getCurrentPathGeographicMapCellPosition()))
         stringBuffer.append(" nextUnvisitedPathGeographicMapCellPosition: ")
-        stringBuffer.append(Me.f_stringUtil.toString(waypointBehaviorBase.getNextUnvisitedPathGeographicMapCellPosition()))
+        stringBuffer.append(Me.f_stringUtil.toString(waypointBehaviorBase_.getNextUnvisitedPathGeographicMapCellPosition()))
         stringBuffer.append(" Tracked: ")
-        stringBuffer.append(Me.f_stringUtil.toString(waypointBehaviorBase.getCurrentGeographicMapCellHistory().getTracked()))
+        stringBuffer.append(Me.f_stringUtil.toString(waypointBehaviorBase_.getCurrentGeographicMapCellHistory().getTracked()))
         Me.f_logUtil.putF(JR.toString(stringBuffer), Me, "selected: processWaypoint")
         End Sub
     
 
-        Public Overloads Overrides Sub processWaypointTrackedVisit(ByVal associatedAdvancedRTSGameLayer As PathFindingLayerInterface, ByVal geographicMapCellPosition As GeographicMapCellPosition)
+        Public Overloads Overrides Sub processWaypointTrackedVisit(ByVal associatedAdvancedRTSGameLayer As PathFindingLayerInterface, ByVal geographicMapCellPosition_ As GeographicMapCellPosition)
         Dim stringBuffer As StringMaker = New StringMaker()
         stringBuffer.append(associatedAdvancedRTSGameLayer.getName())
         stringBuffer.append(" Visited: ")
-        stringBuffer.append(Me.f_stringUtil.toString(geographicMapCellPosition))
+        stringBuffer.append(Me.f_stringUtil.toString(geographicMapCellPosition_))
         Me.f_logUtil.putF(JR.toString(stringBuffer), Me, "selected: processWaypoint")
         End Sub
     

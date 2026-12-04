@@ -28,13 +28,13 @@ Namespace AllBinary
     
 
         Public Shared Overloads Function allPointsInside(ByVal rectX1 As Integer, ByVal rectY1 As Integer, ByVal rectX2 As Integer, ByVal rectY2 As Integer, ByVal list As BasicArrayList) As Boolean
-        Dim rectangleCollisionUtil As RectangleCollisionUtil = RectangleCollisionUtil.getInstance()
+        Dim rectangleCollisionUtil_ As RectangleCollisionUtil = RectangleCollisionUtil.getInstance()
         Dim point As GPoint = Nothing
         If True Then
         Dim index As Integer = list.size()
         Do While (JR.preDec(index)) >= 0
             point = CType(list.f_objectArray(index), GPoint)
-            If Not (rectangleCollisionUtil.isInside(rectX1, rectY1, rectX2, rectY2, point.getX(), point.getY())) Then
+            If Not (rectangleCollisionUtil_.isInside(rectX1, rectY1, rectX2, rectY2, point.getX(), point.getY())) Then
                 Return False
             End If
         jcontinue1:
@@ -46,13 +46,13 @@ Namespace AllBinary
     
 
         Public Shared Overloads Function allPointsInsideCell(ByVal rectX1 As Integer, ByVal rectY1 As Integer, ByVal rectX2 As Integer, ByVal rectY2 As Integer, ByVal list As BasicArrayList, ByVal xCellSize As Integer, ByVal yCellSize As Integer) As Boolean
-        Dim rectangleCollisionUtil As RectangleCollisionUtil = RectangleCollisionUtil.getInstance()
+        Dim rectangleCollisionUtil_ As RectangleCollisionUtil = RectangleCollisionUtil.getInstance()
         Dim point As GPoint = Nothing
         If True Then
         Dim index As Integer = list.size()
         Do While (JR.preDec(index)) >= 0
             point = CType(list.f_objectArray(index), GPoint)
-            If Not (rectangleCollisionUtil.isInside(rectX1, rectY1, rectX2, rectY2, point.getX() * xCellSize, point.getY() * yCellSize)) Then
+            If Not (rectangleCollisionUtil_.isInside(rectX1, rectY1, rectX2, rectY2, point.getX() * xCellSize, point.getY() * yCellSize)) Then
                 Return False
             End If
         jcontinue2:

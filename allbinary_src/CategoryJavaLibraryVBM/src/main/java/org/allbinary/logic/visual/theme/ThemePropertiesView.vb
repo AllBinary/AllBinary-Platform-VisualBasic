@@ -25,14 +25,14 @@ Namespace AllBinary
         Public f_themeInterface As ThemeInterface
     
 
-        Public Sub New(ByVal themeInterface As ThemeInterface)
-        Me.f_themeInterface = themeInterface
+        Public Sub New(ByVal themeInterface_ As ThemeInterface)
+        Me.f_themeInterface = themeInterface_
         End Sub
     
 
-        Public Overridable Overloads Function toXmlNode(ByVal document As Document) As Node
-        Dim node As Node = ModDomHelper.createNameValueNodes(document, ThemeData.getInstance().f_NAME, Me.f_themeInterface.toHashMap())
-        Return node
+        Public Overridable Overloads Function toXmlNode(ByVal document_ As Document) As Node
+        Dim node_ As Node = ModDomHelper.createNameValueNodes(document_, ThemeData.getInstance().f_NAME, Me.f_themeInterface.toHashMap())
+        Return node_
         End Function
 
         Private Function jimpl_DomNodeInterface_toXmlNode_1(ByVal jp0 As Document) As Node Implements DomNodeInterface.toXmlNode

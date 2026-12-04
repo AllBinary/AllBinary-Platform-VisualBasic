@@ -29,23 +29,23 @@ Namespace AllBinary
         End Sub
     
 
-        Public Sub New(ByVal transformInfoInterface As TransformInfoInterface)
-            MyBase.New(transformInfoInterface)
+        Public Sub New(ByVal transformInfoInterface_ As TransformInfoInterface)
+            MyBase.New(transformInfoInterface_)
             Me.jfields_NoTemplateTransformInfoObjectConfig()
         
         End Sub
     
 
-        Public Sub New(ByVal transformInfoInterface As TransformInfoInterface, ByVal document As Document)
-            MyBase.New(transformInfoInterface, document)
+        Public Sub New(ByVal transformInfoInterface_ As TransformInfoInterface, ByVal document_ As Document)
+            MyBase.New(transformInfoInterface_, document_)
             Me.jfields_NoTemplateTransformInfoObjectConfig()
         
         Me.setDocument(Me.generate(Me.toXmlDoc()))
         End Sub
     
 
-        Public Sub New(ByVal transformInfoInterface As TransformInfoInterface, ByVal name As String, ByVal type As String)
-            MyBase.New(transformInfoInterface, name, type)
+        Public Sub New(ByVal transformInfoInterface_ As TransformInfoInterface, ByVal name As String, ByVal type As String)
+            MyBase.New(transformInfoInterface_, name, type)
             Me.jfields_NoTemplateTransformInfoObjectConfig()
         
         Me.setDocument(Me.generate(Me.toXmlDoc()))
@@ -65,8 +65,8 @@ Namespace AllBinary
         hashMap.put(JR.str(VARKEY) & JR.str(TransformInfoData.getInstance().f_OWNER), viewName)
         Dim pageName As String = TransformTemplateCustomizerUtil.getInstance().getPageNameHack(Me.getTransformInfoInterface().getName(), Me.getTransformInfoInterface().getStoreName())
         hashMap.put(JR.str(VARKEY) & JR.str(TransformInfoData.getInstance().f_PARTIAL), pageName)
-        Dim replace As Replace = New Replace(hashMap)
-        Dim newObjectConfigDocument As Document = DomDocumentHelper.create(replace.all(docString))
+        Dim replace_ As Replace = New Replace(hashMap)
+        Dim newObjectConfigDocument As Document = DomDocumentHelper.create(replace_.all(docString))
         If LogConfigTypes.f_LOGGING.contains(LogConfigTypeFactory.getInstance().f_VIEW) Then
             Me.f_logUtil.putF("Final ObjectConfig: " & JR.str(XmlDocumentHelper.toString(newObjectConfigDocument)), Me, "generate()")
         End If

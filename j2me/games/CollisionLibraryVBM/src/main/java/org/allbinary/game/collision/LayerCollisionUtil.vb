@@ -35,9 +35,9 @@ Namespace AllBinary
     
 
         Public Sub New()
-        Dim features As Features = Features.getInstance()
-        Dim gameFeatureFactory As GameFeatureFactory = GameFeatureFactory.getInstance()
-        If OpenGLFeatureUtil.getInstance().isAnyThreed() AndAlso (Not (features.isFeature(gameFeatureFactory.f_COLLISIONS_FORCED_TWO_DIMENSIONAL))) Then
+        Dim features_ As Features = Features.getInstance()
+        Dim gameFeatureFactory_ As GameFeatureFactory = GameFeatureFactory.getInstance()
+        If OpenGLFeatureUtil.getInstance().isAnyThreed() AndAlso (Not (features_.isFeature(gameFeatureFactory_.f_COLLISIONS_FORCED_TWO_DIMENSIONAL))) Then
             Me.f_collisionProcessor = New CollisionThreedProcessor()
         Else
             Me.f_collisionProcessor = New Collision2DProcessor()

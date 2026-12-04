@@ -47,48 +47,48 @@ Namespace AllBinary
         Public Overridable Overloads Function makeFloatBuffer3(ByVal p_a As Single, ByVal p_b As Single, ByVal p_c As Single) As FloatBuffer
         Dim b As ByteBuffer = ByteBuffer.allocateDirect(3 * Me.f_BYTES_PER_FLOAT)
         b.order(ByteOrder.nativeOrder())
-        Dim buffer As FloatBuffer = b.asFloatBuffer()
-        buffer.put(p_a)
-        buffer.put(p_b)
-        buffer.put(p_c)
-        Me.position(buffer, 0)
-        Return buffer
+        Dim buffer_ As FloatBuffer = b.asFloatBuffer()
+        buffer_.put(p_a)
+        buffer_.put(p_b)
+        buffer_.put(p_c)
+        Me.position(buffer_, 0)
+        Return buffer_
         End Function
     
 
         Public Overridable Overloads Function makeFloatBuffer4(ByVal p_a As Single, ByVal p_b As Single, ByVal p_c As Single, ByVal p_d As Single) As FloatBuffer
         Dim b As ByteBuffer = ByteBuffer.allocateDirect(4 * Me.f_BYTES_PER_FLOAT)
         b.order(ByteOrder.nativeOrder())
-        Dim buffer As FloatBuffer = b.asFloatBuffer()
-        buffer.put(p_a)
-        buffer.put(p_b)
-        buffer.put(p_c)
-        buffer.put(p_d)
-        Me.position(buffer, 0)
-        Return buffer
+        Dim buffer_ As FloatBuffer = b.asFloatBuffer()
+        buffer_.put(p_a)
+        buffer_.put(p_b)
+        buffer_.put(p_c)
+        buffer_.put(p_d)
+        Me.position(buffer_, 0)
+        Return buffer_
         End Function
     
 
         Public Overridable Overloads Function makeFloatBuffer(ByVal byteBuffer As ByteBuffer) As FloatBuffer
         Dim b As ByteBuffer = ByteBuffer.allocateDirect(byteBuffer.limit() * Me.f_BYTES_PER_FLOAT)
         b.order(ByteOrder.nativeOrder())
-        Dim buffer As FloatBuffer = b.asFloatBuffer()
+        Dim buffer_ As FloatBuffer = b.asFloatBuffer()
         Dim unsigned As Integer = 0
         Dim v As Single = 0.0F
         Do While byteBuffer.hasRemaining()
             unsigned = (CInt(byteBuffer.[get]())) And &HFF
             v = (CSng(unsigned)) / 255.0F
-            buffer.put(v)
+            buffer_.put(v)
         jcontinue1:
         Loop
         jbreak1:
-        Me.position(buffer, 0)
-        Return buffer
+        Me.position(buffer_, 0)
+        Return buffer_
         End Function
     
 
-        Public Overridable Overloads Function position(ByVal buffer As Buffer, ByVal newPosition As Integer) As Buffer
-        Return buffer.position(newPosition)
+        Public Overridable Overloads Function position(ByVal buffer_ As Buffer, ByVal newPosition As Integer) As Buffer
+        Return buffer_.position(newPosition)
         End Function
     
 

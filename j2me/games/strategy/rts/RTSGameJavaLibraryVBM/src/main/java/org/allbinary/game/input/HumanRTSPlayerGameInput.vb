@@ -60,49 +60,49 @@ Namespace AllBinary
         End Sub
     
 
-        Public Sub New(ByVal gameCanvas As AllBinaryGameCanvas, ByVal inputList As BasicArrayList, ByVal playerInputId As Integer, ByVal towerInfoPaintable As RTSLayerInfoPaintable, ByVal rtsPlayerLayerInterface As RTSPlayerLayerInterface, ByVal layerPositionFinderInterface As LayerPositionFinderInterface, ByVal selectRTSLayerVisitorFactoryInterface As SelectRTSLayerVisitorFactoryInterface, ByVal touchButtonsBuilderFactory As TouchButtonsBuilderFactory)
-            MyBase.New(gameCanvas, inputList, playerInputId, towerInfoPaintable, rtsPlayerLayerInterface, layerPositionFinderInterface, selectRTSLayerVisitorFactoryInterface)
+        Public Sub New(ByVal gameCanvas As AllBinaryGameCanvas, ByVal inputList As BasicArrayList, ByVal playerInputId As Integer, ByVal towerInfoPaintable As RTSLayerInfoPaintable, ByVal rtsPlayerLayerInterface_ As RTSPlayerLayerInterface, ByVal layerPositionFinderInterface_ As LayerPositionFinderInterface, ByVal selectRTSLayerVisitorFactoryInterface_ As SelectRTSLayerVisitorFactoryInterface, ByVal touchButtonsBuilderFactory_ As TouchButtonsBuilderFactory)
+            MyBase.New(gameCanvas, inputList, playerInputId, towerInfoPaintable, rtsPlayerLayerInterface_, layerPositionFinderInterface_, selectRTSLayerVisitorFactoryInterface_)
             Me.jfields_HumanRTSPlayerGameInput()
         
-        Me.f_touchButtonsBuilderFactory = touchButtonsBuilderFactory
-        Dim basicColorFactory As BasicColorFactory = BasicColorFactory.getInstance()
-        Me.f_notYoursGameNotificationEvent = New GameNotificationEvent(Me, RTSGameStrings.getInstance().f_NOT_YOURS, SmallIntegerSingletonFactory.getInstance().getAt(2), basicColorFactory.f_PINK, BooleanFactory.getInstance().f_FALSE)
+        Me.f_touchButtonsBuilderFactory = touchButtonsBuilderFactory_
+        Dim basicColorFactory_ As BasicColorFactory = BasicColorFactory.getInstance()
+        Me.f_notYoursGameNotificationEvent = New GameNotificationEvent(Me, RTSGameStrings.getInstance().f_NOT_YOURS, SmallIntegerSingletonFactory.getInstance().getAt(2), basicColorFactory_.f_PINK, BooleanFactory.getInstance().f_FALSE)
         BasicMotionGesturesHandler.getInstance().addListenerInterface(Me)
         End Sub
     
 
-        Public Overloads Overrides Sub setAllBinaryGameLayerManager(ByVal allBinaryGameLayerManager As AllBinaryGameLayerManager)
-        Dim geographicMapCompositeInterface As GeographicMapCompositeInterface = CType(allBinaryGameLayerManager, GeographicMapCompositeInterface)
-        Dim geographicMapInterface As BasicGeographicMap = geographicMapCompositeInterface.getGeographicMapInterface()(0)
-        Me.f_notYoursGameNotificationEvent.setBasicColorP(geographicMapInterface.getForegroundBasicColor())
+        Public Overloads Overrides Sub setAllBinaryGameLayerManager(ByVal allBinaryGameLayerManager_ As AllBinaryGameLayerManager)
+        Dim geographicMapCompositeInterface_ As GeographicMapCompositeInterface = CType(allBinaryGameLayerManager_, GeographicMapCompositeInterface)
+        Dim geographicMapInterface_ As BasicGeographicMap = geographicMapCompositeInterface_.getGeographicMapInterface()(0)
+        Me.f_notYoursGameNotificationEvent.setBasicColorP(geographicMapInterface_.getForegroundBasicColor())
         End Sub
     
 
-        Public Overloads Function processDraggingMotionInput(ByVal layerManager As AllBinaryLayerManager) As Boolean
-        Dim motionGestureEvent As MotionGestureEvent = CType(Me.getMotionGestureInputList().[get](Me.getMotionGestureInputList().size() - 1), MotionGestureEvent)
-        Dim motionGestureInput As MotionGestureInput = motionGestureEvent.getMotionGesture()
-        Dim rtsFormInput As RTSFormInput = Me.getSelectedRtsFormInput()
-        If JR.same(motionGestureInput, Me.f_PRESSED) Then
-            Dim point As GPoint = motionGestureEvent.getCurrentPoint()
-            If Me.getRtsPlayerLayerInterface().getCurrentScrollSelectionForm().isInForm(point) Then
-                Me.f_isDragging = rtsFormInput.processSticky(Me.getSelectedRtsLayer(), Me.getRtsPlayerLayerInterface(), layerManager, point)
+        Public Overloads Function processDraggingMotionInput(ByVal layerManager_ As AllBinaryLayerManager) As Boolean
+        Dim motionGestureEvent_ As MotionGestureEvent = CType(Me.getMotionGestureInputList().[get](Me.getMotionGestureInputList().size() - 1), MotionGestureEvent)
+        Dim motionGestureInput_ As MotionGestureInput = motionGestureEvent_.getMotionGesture()
+        Dim rtsFormInput_ As RTSFormInput = Me.getSelectedRtsFormInput()
+        If JR.same(motionGestureInput_, Me.f_PRESSED) Then
+            Dim point_ As GPoint = motionGestureEvent_.getCurrentPoint()
+            If Me.getRtsPlayerLayerInterface().getCurrentScrollSelectionForm().isInForm(point_) Then
+                Me.f_isDragging = rtsFormInput_.processSticky(Me.getSelectedRtsLayer(), Me.getRtsPlayerLayerInterface(), layerManager_, point_)
             End If
-        ElseIf JR.same(motionGestureInput, Me.f_RELEASED) Then
-            Dim point As GPoint = motionGestureEvent.getCurrentPoint()
-            If Me.getRtsPlayerLayerInterface().getCurrentScrollSelectionForm().isInForm(point) Then
-                rtsFormInput.processAtPoint(Me.getSelectedRtsLayer(), Me.getRtsPlayerLayerInterface(), layerManager, point)
-            ElseIf rtsFormInput.isStickyItemSelected() Then
-                Dim previousRtsFormInput As RTSFormInput = rtsFormInput
-                Me.[select](motionGestureEvent)
+        ElseIf JR.same(motionGestureInput_, Me.f_RELEASED) Then
+            Dim point_ As GPoint = motionGestureEvent_.getCurrentPoint()
+            If Me.getRtsPlayerLayerInterface().getCurrentScrollSelectionForm().isInForm(point_) Then
+                rtsFormInput_.processAtPoint(Me.getSelectedRtsLayer(), Me.getRtsPlayerLayerInterface(), layerManager_, point_)
+            ElseIf rtsFormInput_.isStickyItemSelected() Then
+                Dim previousRtsFormInput As RTSFormInput = rtsFormInput_
+                Me.[select](motionGestureEvent_)
                 Me.getSelectedBuildingPlayerGameInput().selectAllPreselected()
-                previousRtsFormInput.processAtPoint(Me.getSelectedRtsLayer(), Me.getRtsPlayerLayerInterface(), layerManager, point)
+                previousRtsFormInput.processAtPoint(Me.getSelectedRtsLayer(), Me.getRtsPlayerLayerInterface(), layerManager_, point_)
                 Me.getSelectedBuildingPlayerGameInput().deselectAllPreselected()
             Else
-                Me.[select](motionGestureEvent)
+                Me.[select](motionGestureEvent_)
             End If
-            rtsFormInput.setStickyItemSelected(False)
-            rtsFormInput.setSelectedStickyItem(ABCustomItem.getNullInstance())
-            rtsFormInput.setSelectedStickyItemIndex(-1)
+            rtsFormInput_.setStickyItemSelected(False)
+            rtsFormInput_.setSelectedStickyItem(ABCustomItem.getNullInstance())
+            rtsFormInput_.setSelectedStickyItemIndex(-1)
             Return True
         End If
         Return False
@@ -133,25 +133,25 @@ Namespace AllBinary
         stringBuffer.append(Me.f_SPACE)
         stringBuffer.appendint(rectY2)
         Me.f_logUtil.putF(JR.toString(stringBuffer), Me, Me.f_METHOD)
-        Dim rtsLayer As RTSLayer = Nothing
+        Dim rtsLayer_ As RTSLayer = Nothing
         If True Then
         Dim index As Integer = rtsLayerList.size() - 1
         Do While index >= 0
-            rtsLayer = CType(rtsLayerList.[get](index), RTSLayer)
+            rtsLayer_ = CType(rtsLayerList.[get](index), RTSLayer)
             stringBuffer.delete(0, stringBuffer.length())
-            Dim viewPosition As ViewPositionBase = rtsLayer.getViewPosition()
+            Dim viewPosition As ViewPositionBase = rtsLayer_.getViewPosition()
             stringBuffer.append(Me.f_POSSIBLE)
-            stringBuffer.append(rtsLayer.getName())
+            stringBuffer.append(rtsLayer_.getName())
             stringBuffer.append(Me.f_SPACE)
             stringBuffer.append(Me.f_AT)
-            stringBuffer.appendint((viewPosition.getX() + rtsLayer.getHalfWidth()))
+            stringBuffer.appendint((viewPosition.getX() + rtsLayer_.getHalfWidth()))
             stringBuffer.append(Me.f_SPACE)
-            stringBuffer.appendint((viewPosition.getY() + rtsLayer.getHalfHeight()))
+            stringBuffer.appendint((viewPosition.getY() + rtsLayer_.getHalfHeight()))
             Me.f_logUtil.putF(JR.toString(stringBuffer), Me, Me.f_METHOD)
-            If Me.f_rectangleCollisionUtil.isInside(rectX1, rectY1, rectX2, rectY2, viewPosition.getX() + rtsLayer.getHalfWidth(), viewPosition.getY() + rtsLayer.getHalfHeight()) Then
-                Me.f_logUtil.putF(JR.toString(New StringMaker().append(Me.f_ADDING).append(rtsLayer.getName())), Me, Me.f_METHOD)
-                rtsLayer.[select]()
-                Me.getSelectedBuildingPlayerGameInput().addSelectedRTSLayer(rtsLayer)
+            If Me.f_rectangleCollisionUtil.isInside(rectX1, rectY1, rectX2, rectY2, viewPosition.getX() + rtsLayer_.getHalfWidth(), viewPosition.getY() + rtsLayer_.getHalfHeight()) Then
+                Me.f_logUtil.putF(JR.toString(New StringMaker().append(Me.f_ADDING).append(rtsLayer_.getName())), Me, Me.f_METHOD)
+                rtsLayer_.[select]()
+                Me.getSelectedBuildingPlayerGameInput().addSelectedRTSLayer(rtsLayer_)
             End If
         jcontinue1:
             index -= 1
@@ -170,23 +170,23 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overloads Sub processSelectionBoxMotionInput(ByVal layerManager As AllBinaryLayerManager)
+        Public Overloads Sub processSelectionBoxMotionInput(ByVal layerManager_ As AllBinaryLayerManager)
         If True Then
         Dim index As Integer = Me.getMotionGestureInputList().size() - 1
         Do While index >= 0
-            Dim motionGestureEvent As MotionGestureEvent = CType(Me.getMotionGestureInputList().[get](index), MotionGestureEvent)
-            Dim motionGestureInput As MotionGestureInput = motionGestureEvent.getMotionGesture()
-            Dim point As GPoint = motionGestureEvent.getCurrentPoint()
-            If JR.same(motionGestureInput, Me.f_touchMotionGestureFactory.f_PRESSED) Then
-                Me.f_startPoint = point
-                Me.f_endPoint = point
-            ElseIf JR.same(motionGestureInput, Me.f_touchMotionGestureFactory.f_RELEASED) Then
-                Me.f_endPoint = point
+            Dim motionGestureEvent_ As MotionGestureEvent = CType(Me.getMotionGestureInputList().[get](index), MotionGestureEvent)
+            Dim motionGestureInput_ As MotionGestureInput = motionGestureEvent_.getMotionGesture()
+            Dim point_ As GPoint = motionGestureEvent_.getCurrentPoint()
+            If JR.same(motionGestureInput_, Me.f_touchMotionGestureFactory.f_PRESSED) Then
+                Me.f_startPoint = point_
+                Me.f_endPoint = point_
+            ElseIf JR.same(motionGestureInput_, Me.f_touchMotionGestureFactory.f_RELEASED) Then
+                Me.f_endPoint = point_
                 Me.makeSelection()
                 Me.f_startPoint = PointFactory.getInstance().f_ZERO_ZERO
                 Me.f_endPoint = PointFactory.getInstance().f_ZERO_ZERO
             Else
-                Me.f_endPoint = point
+                Me.f_endPoint = point_
             End If
         jcontinue2:
             index -= 1
@@ -196,11 +196,11 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overloads Overrides Sub processMotionInput(ByVal layerManager As AllBinaryLayerManager)
+        Public Overloads Overrides Sub processMotionInput(ByVal layerManager_ As AllBinaryLayerManager)
         If Me.getMotionGestureInputList().size() > 0 Then
-            Dim endDrag As Boolean = Me.processDraggingMotionInput(layerManager)
+            Dim endDrag As Boolean = Me.processDraggingMotionInput(layerManager_)
             If Not (Me.f_isDragging) Then
-                Me.processSelectionBoxMotionInput(layerManager)
+                Me.processSelectionBoxMotionInput(layerManager_)
             End If
             If endDrag Then
                 Me.f_isDragging = False
@@ -211,19 +211,19 @@ Namespace AllBinary
     
 
         Public Overloads Overrides Sub setSelectedRtsFormInput(ByVal selectedRtsFormInput As RTSFormInput)
-        Dim logUtil As LogUtil = LogUtil.getInstance()
+        Dim logUtil_ As LogUtil = LogUtil.getInstance()
         Me.f_logUtil.putF(JR.toString(New StringMaker().append(CommonLabels.getInstance().f_START).append(StringUtil.getInstance().toString(selectedRtsFormInput))), Me, "setSelectedRtsFormInput")
         MyBase.setSelectedRtsFormInput(selectedRtsFormInput)
         Me.setSelectedRtsLayer(CollidableDestroyableDamageableLayer.getNullInstance())
         End Sub
     
 
-        Public Overloads Sub updateFormForLayer(ByVal rtsLayer As RTSLayer)
-        Dim scrollSelectionForm As ScrollSelectionForm = rtsLayer.getScrollSelectionForm()
-        If (Not JR.same(scrollSelectionForm, ScrollSelectionForm.getNullScrollSelectionForm())) AndAlso (Me.getRtsPlayerLayerInterface().getGroupInterface()(0) = rtsLayer.getGroupInterface()(0)) Then
-            Me.updateForm(scrollSelectionForm, rtsLayer.getRTSFormInput())
+        Public Overloads Sub updateFormForLayer(ByVal rtsLayer_ As RTSLayer)
+        Dim scrollSelectionForm_ As ScrollSelectionForm = rtsLayer_.getScrollSelectionForm()
+        If (Not JR.same(scrollSelectionForm_, ScrollSelectionForm.getNullScrollSelectionForm())) AndAlso (JR.same(Me.getRtsPlayerLayerInterface().getGroupInterface()(0), rtsLayer_.getGroupInterface()(0))) Then
+            Me.updateForm(scrollSelectionForm_, rtsLayer_.getRTSFormInput())
             Me.getSelectedBuildingPlayerGameInput().setSelectedRTSLayer(CollidableDestroyableDamageableLayer.getNullInstance())
-            Me.setSelectedRtsLayer(rtsLayer)
+            Me.setSelectedRtsLayer(rtsLayer_)
         Else
             Me.getRtsPlayerLayerInterface().setCurrentScrollSelectionForm(Me.getRtsPlayerLayerInterface().getBuildingScrollSelectionForm())
             Me.setSelectedRtsFormInput(Me.getRtsPlayerLayerInterface().getRTSFormInput())
@@ -232,36 +232,36 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overloads Sub updateForm(ByVal scrollSelectionForm As ScrollSelectionForm, ByVal rtfFormInput As RTSFormInput)
-        Me.getRtsPlayerLayerInterface().setCurrentScrollSelectionForm(scrollSelectionForm)
+        Public Overloads Sub updateForm(ByVal scrollSelectionForm_ As ScrollSelectionForm, ByVal rtfFormInput As RTSFormInput)
+        Me.getRtsPlayerLayerInterface().setCurrentScrollSelectionForm(scrollSelectionForm_)
         Me.setSelectedRtsFormInput(rtfFormInput)
         End Sub
     
 
-        Public Overloads Overrides Sub setSelectedRTSLayer(ByVal rtSLayer As CollidableDestroyableDamageableLayer, ByVal geographicMapCellPosition As GeographicMapCellPosition)
-        If (Not JR.same(rtSLayer, CollidableDestroyableDamageableLayer.getNullInstance())) AndAlso (Me.getRtsPlayerLayerInterface().getGroupInterface()(0) <> rtSLayer.getGroupInterface()(0)) Then
+        Public Overloads Overrides Sub setSelectedRTSLayer(ByVal rtSLayer_u2_ As CollidableDestroyableDamageableLayer, ByVal geographicMapCellPosition_ As GeographicMapCellPosition)
+        If (Not JR.same(rtSLayer_u2_, CollidableDestroyableDamageableLayer.getNullInstance())) AndAlso (Not JR.same(Me.getRtsPlayerLayerInterface().getGroupInterface()(0), rtSLayer_u2_.getGroupInterface()(0))) Then
             Me.getRtsPlayerLayerInterface().add(ErrorSound.getInstance())
             GameNotificationEventHandler.getInstance().fireEvent(Me.f_notYoursGameNotificationEvent)
             Return
         End If
         Dim gameCanvas As AllBinaryGameCanvas = Me.getGameCanvas()
-        If Not JR.same(rtSLayer, CollidableDestroyableDamageableLayer.getNullInstance()) Then
+        If Not JR.same(rtSLayer_u2_, CollidableDestroyableDamageableLayer.getNullInstance()) Then
             Me.getRtsPlayerLayerInterface().add(SelectBuildingSound.getInstance())
-            Dim rtsLayer As RTSLayer = CType(rtSLayer, RTSLayer)
-            rtsLayer.[select]()
-            Me.updateFormForLayer(rtsLayer)
+            Dim rtsLayer_u1_ As RTSLayer = CType(rtSLayer_u2_, RTSLayer)
+            rtsLayer_u1_.[select]()
+            Me.updateFormForLayer(rtsLayer_u1_)
             If JR.same(gameCanvas.getGameState(), Me.f_gameStateFactory.f_PLAYING_GAME_STATE) Then
-                If rtsLayer.isSelfUpgradeable() Then
+                If rtsLayer_u1_.isSelfUpgradeable() Then
                     gameCanvas.updateCurrentTouchInputFactory(New RTSTouchButtonsBuilder())
                 Else
                     gameCanvas.updateCurrentTouchInputFactory(New NoBuildingSelectedTouchButtonsBuilder())
                 End If
             Else
-                Dim endLevelTouchButtonsBuilder As EndLevelTouchButtonsBuilder = New EndLevelTouchButtonsBuilder()
+                Dim endLevelTouchButtonsBuilder_ As EndLevelTouchButtonsBuilder = New EndLevelTouchButtonsBuilder()
                 If Me.f_touchButtonsBuilderFactory IsNot Nothing Then
-                    endLevelTouchButtonsBuilder.add(Me.f_touchButtonsBuilderFactory.getInstance())
+                    endLevelTouchButtonsBuilder_.add(Me.f_touchButtonsBuilderFactory.getInstance())
                 End If
-                gameCanvas.updateCurrentTouchInputFactory(endLevelTouchButtonsBuilder)
+                gameCanvas.updateCurrentTouchInputFactory(endLevelTouchButtonsBuilder_)
             End If
         Else
             Me.f_logUtil.putF("Set Player Default Form", Me, "setSelectedRTSLayer")
@@ -271,15 +271,15 @@ Namespace AllBinary
             If JR.same(gameCanvas.getGameState(), Me.f_gameStateFactory.f_PLAYING_GAME_STATE) Then
                 gameCanvas.updateCurrentTouchInputFactory(New NoBuildingSelectedTouchButtonsBuilder())
             Else
-                Dim endLevelNoBuildingSelectedTouchButtonsBuilder As EndLevelNoBuildingSelectedTouchButtonsBuilder = New EndLevelNoBuildingSelectedTouchButtonsBuilder()
+                Dim endLevelNoBuildingSelectedTouchButtonsBuilder_ As EndLevelNoBuildingSelectedTouchButtonsBuilder = New EndLevelNoBuildingSelectedTouchButtonsBuilder()
                 If Me.f_touchButtonsBuilderFactory IsNot Nothing Then
-                    endLevelNoBuildingSelectedTouchButtonsBuilder.add(Me.f_touchButtonsBuilderFactory.getInstance())
+                    endLevelNoBuildingSelectedTouchButtonsBuilder_.add(Me.f_touchButtonsBuilderFactory.getInstance())
                 End If
-                gameCanvas.updateCurrentTouchInputFactory(endLevelNoBuildingSelectedTouchButtonsBuilder)
+                gameCanvas.updateCurrentTouchInputFactory(endLevelNoBuildingSelectedTouchButtonsBuilder_)
             End If
         End If
-        Me.getSelectedRtsFormInput().setSelectedGeographicCellPosition(geographicMapCellPosition)
-        Me.getSelectedBuildingPlayerGameInput().setSelectedRTSLayer(rtSLayer)
+        Me.getSelectedRtsFormInput().setSelectedGeographicCellPosition(geographicMapCellPosition_)
+        Me.getSelectedBuildingPlayerGameInput().setSelectedRTSLayer(rtSLayer_u2_)
         Me.updatePaintable()
         End Sub
     
@@ -287,24 +287,24 @@ Namespace AllBinary
         Public Overloads Overrides Sub updatePaintable()
         Dim list As BasicArrayList = Me.getSelectedBuildingPlayerGameInput().getSelectedBasicArrayList()
         If list.size() > 1 Then
-            Dim geographicMapCompositeInterface As GeographicMapCompositeInterface = CType(Me.getGameCanvas(), GeographicMapCompositeInterface)
-            Dim geographicMapInterface As BasicGeographicMap = geographicMapCompositeInterface.getGeographicMapInterface()(0)
-            Me.f_multiSelectPaintable.setBasicColorP(geographicMapInterface.getForegroundBasicColor())
+            Dim geographicMapCompositeInterface_ As GeographicMapCompositeInterface = CType(Me.getGameCanvas(), GeographicMapCompositeInterface)
+            Dim geographicMapInterface_ As BasicGeographicMap = geographicMapCompositeInterface_.getGeographicMapInterface()(0)
+            Me.f_multiSelectPaintable.setBasicColorP(geographicMapInterface_.getForegroundBasicColor())
             Me.f_multiSelectPaintable.update(list)
             Me.getRTSLayerInfoPaintable().updateRTSLayerInfoSelection(Me.f_multiSelectPaintable)
         ElseIf list.size() = 1 Then
-            Dim rtsLayer As RTSLayer = CType(list.[get](0), RTSLayer)
-            Me.getRTSLayerInfoPaintable().updateRTSLayerInfoSelection(rtsLayer.createHudPaintable())
+            Dim rtsLayer_ As RTSLayer = CType(list.[get](0), RTSLayer)
+            Me.getRTSLayerInfoPaintable().updateRTSLayerInfoSelection(rtsLayer_.createHudPaintable())
         Else
             Me.getRTSLayerInfoPaintable().updateRTSLayerInfoInit(NullInitUpdatePaintable.getInstance())
         End If
         End Sub
     
 
-        Public Overloads Overrides Sub paint(ByVal graphics As Graphics)
-        MyBase.paint(graphics)
+        Public Overloads Overrides Sub paint(ByVal graphics_ As Graphics)
+        MyBase.paint(graphics_)
         If (Not JR.same(Me.f_startPoint, PointFactory.getInstance().f_ZERO_ZERO)) AndAlso (Not JR.same(Me.f_endPoint, PointFactory.getInstance().f_ZERO_ZERO)) Then
-            graphics.setColor(BasicColorFactory.getInstance().f_RED.intValue())
+            graphics_.setColor(BasicColorFactory.getInstance().f_RED.intValue())
             Dim rectX1 As Integer = Me.f_startPoint.getX()
             Dim rectY1 As Integer = Me.f_startPoint.getY()
             Dim rectX2 As Integer = Me.f_endPoint.getX()
@@ -317,17 +317,17 @@ Namespace AllBinary
                 rectY2 = rectY1
                 rectY1 = Me.f_endPoint.getY()
             End If
-            graphics.drawRect(rectX1, rectY1, rectX2 - rectX1, rectY2 - rectY1)
+            graphics_.drawRect(rectX1, rectY1, rectX2 - rectX1, rectY2 - rectY1)
         End If
         End Sub
     
 
-        Public Overridable Overloads Sub onMotionGestureEvent(ByVal motionGestureEvent As MotionGestureEvent)
-        Me.getMotionGestureInputList().add(motionGestureEvent)
+        Public Overridable Overloads Sub onMotionGestureEvent(ByVal motionGestureEvent_ As MotionGestureEvent)
+        Me.getMotionGestureInputList().add(motionGestureEvent_)
         End Sub
     
 
-        Public Overridable Overloads Sub onScrolledMotionGestureEvent(ByVal motionGestureEvent As MotionGestureEvent)
+        Public Overridable Overloads Sub onScrolledMotionGestureEvent(ByVal motionGestureEvent_ As MotionGestureEvent)
         End Sub
     
 

@@ -38,20 +38,20 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Function toXmlNode(ByVal document As Document) As Node
+        Public Overridable Overloads Function toXmlNode(ByVal document_ As Document) As Node
         Try
             If LogConfigTypes.f_LOGGING.contains(LogConfigTypeFactory.getInstance().f_PAYMENT) Then
                 Me.f_logUtil.putF(Me.f_commonStrings.f_START, Me, "toXmlNode")
             End If
-            Dim node As Node = document.createElement(EmailData.f_NAME)
+            Dim node_ As Node = document_.createElement(EmailData.f_NAME)
             Dim size As Integer = Me.f_emailInfoVector.size()
             If True Then
             Dim index As Integer = 0
             Do While index < size
-                Dim email As Email = CType(Me.f_emailInfoVector.[get](index), Email)
-                Dim emailNode As Node = email.toXmlNode(document)
+                Dim email_ As Email = CType(Me.f_emailInfoVector.[get](index), Email)
+                Dim emailNode As Node = email_.toXmlNode(document_)
                 If emailNode IsNot Nothing Then
-                    node.appendChild(emailNode)
+                    node_.appendChild(emailNode)
                 End If
             jcontinue1:
                 index += 1
@@ -61,7 +61,7 @@ Namespace AllBinary
             If LogConfigTypes.f_LOGGING.contains(LogConfigTypeFactory.getInstance().f_PAYMENT) Then
                 Me.f_logUtil.putF(Me.f_commonStrings.f_END, Me, "toXmlNode()")
             End If
-            Return node
+            Return node_
         Catch jex1 As System.Exception
             Dim jt1 As Object = JR.throwable(jex1)
             If TypeOf jt1 Is JException Then
@@ -70,7 +70,7 @@ Namespace AllBinary
                 Me.f_logUtil.put(Me.f_commonStrings.f_EXCEPTION, Me, "toXmlNode()", e)
             End If
             Dim [error] As String = "Error Processing Order.  Please contact us if error persists.<p/>"
-            Return BasicErrorNodeUtil.[get](document, [error])
+            Return BasicErrorNodeUtil.[get](document_, [error])
             Else
                 Throw
             End If

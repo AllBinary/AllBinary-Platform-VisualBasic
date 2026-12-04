@@ -47,11 +47,11 @@ Namespace AllBinary
             Me.f_name = name
             Me.initMyComponents(dimension)
             Me.f_workAreaJTreeJPanel = New WorkAreaJTreeJPanel(Me.f_name)
-            Dim canvasJPanel As CanvasJPanel = New CanvasJPanel(Me.f_workAreaJTreeJPanel, Me.getSize(), x, y)
-            Me.f_canvasJPanelList.add(canvasJPanel)
+            Dim canvasJPanel_ As CanvasJPanel = New CanvasJPanel(Me.f_workAreaJTreeJPanel, Me.getSize(), x, y)
+            Me.f_canvasJPanelList.add(canvasJPanel_)
             Me.f_selectedFrame = 0
             Me.f_propertiesJPanel.[set](Me.f_workAreaJTreeJPanel)
-            Me.f_canvasHolderJPanel.add(CType(canvasJPanel, Component))
+            Me.f_canvasHolderJPanel.add(CType(canvasJPanel_, Component))
         Catch jex1 As System.Exception
             Dim jt1 As Object = JR.throwable(jex1)
             If TypeOf jt1 Is JException Then
@@ -64,20 +64,20 @@ Namespace AllBinary
         End Sub
     
 
-        Public Sub New(ByVal workAreaDom As WorkAreaDom, ByVal dimension As Dimension)
+        Public Sub New(ByVal workAreaDom_ As WorkAreaDom, ByVal dimension As Dimension)
             Me.jfields_WorkAreaJPanel()
         Try
             Me.initComponents()
-            Me.f_name = workAreaDom.getName()
+            Me.f_name = workAreaDom_.getName()
             Me.initMyComponents(dimension)
-            Dim canvasNodeList As BasicArrayList = workAreaDom.getCanvasNodes()
+            Dim canvasNodeList As BasicArrayList = workAreaDom_.getCanvasNodes()
             Dim numberOfFrames As Integer = canvasNodeList.size()
             If True Then
             Dim index As Integer = 0
             Do While index < numberOfFrames
-                Dim node As Node = CType(canvasNodeList.[get](index), Node)
-                Dim canvasJPanel As CanvasJPanel = New CanvasJPanel(Me.f_workAreaJTreeJPanel, Me.getSize(), New CanvasDom(node))
-                Me.f_canvasJPanelList.add(canvasJPanel)
+                Dim node_ As Node = CType(canvasNodeList.[get](index), Node)
+                Dim canvasJPanel_ As CanvasJPanel = New CanvasJPanel(Me.f_workAreaJTreeJPanel, Me.getSize(), New CanvasDom(node_))
+                Me.f_canvasJPanelList.add(canvasJPanel_)
             jcontinue1:
                 index += 1
             Loop
@@ -117,9 +117,9 @@ Namespace AllBinary
         gridBagConstraints.f_fill = GridBagConstraints.f_BOTH
         gridBagConstraints.f_weightx = 0.05R
         gridBagConstraints.f_weighty = 0.05R
-        Dim toolJPanel As ToolJPanel = New ToolJPanel()
-        gridBagLayout.setConstraints(toolJPanel, gridBagConstraints)
-        Me.f_innerJPanel.add(toolJPanel)
+        Dim toolJPanel_ As ToolJPanel = New ToolJPanel()
+        gridBagLayout.setConstraints(toolJPanel_, gridBagConstraints)
+        Me.f_innerJPanel.add(toolJPanel_)
         gridBagConstraints = New GridBagConstraints()
         gridBagConstraints.f_gridx = 1
         gridBagConstraints.f_gridy = 0
@@ -149,8 +149,8 @@ Namespace AllBinary
         If True Then
         Dim index As Integer = 0
         Do While index < size
-            Dim canvasJPanel As CanvasJPanel = CType(Me.f_canvasJPanelList.[get](index), CanvasJPanel)
-            canvasJPanelHashMap.put(canvasJPanel.getTreeNode(), JR.boxInteger(index))
+            Dim canvasJPanel_ As CanvasJPanel = CType(Me.f_canvasJPanelList.[get](index), CanvasJPanel)
+            canvasJPanelHashMap.put(canvasJPanel_.getTreeNode(), JR.boxInteger(index))
         jcontinue2:
             index += 1
         Loop
@@ -203,9 +203,9 @@ Namespace AllBinary
         Public Overridable Overloads Sub [select]()
         MyBase.setVisible(True)
         If Me.f_canvasHolderJPanel.getComponentCount() = 1 Then
-            Dim component As Component = Me.f_canvasHolderJPanel.getComponent(0)
-            If component IsNot Nothing Then
-                component.repaint()
+            Dim component_ As Component = Me.f_canvasHolderJPanel.getComponent(0)
+            If component_ IsNot Nothing Then
+                component_.repaint()
             End If
         End If
         End Sub
@@ -216,8 +216,8 @@ Namespace AllBinary
         If True Then
         Dim index As Integer = 0
         Do While index < size
-            Dim canvasJPanel As CanvasJPanel = CType(Me.f_canvasJPanelList.[get](index), CanvasJPanel)
-            canvasJPanel.getGrid().setZoom(canvasJPanel.getGrid().getZoom() + factor)
+            Dim canvasJPanel_ As CanvasJPanel = CType(Me.f_canvasJPanelList.[get](index), CanvasJPanel)
+            canvasJPanel_.getGrid().setZoom(canvasJPanel_.getGrid().getZoom() + factor)
         jcontinue3:
             index += 1
         Loop
@@ -243,8 +243,8 @@ Namespace AllBinary
         Dim canvasJPanelHashMap As HashMap = Me.getCanvasHashMap()
         If canvasJPanelHashMap.containsKey(treeNode) Then
             Dim frameInteger As Object = CObj(canvasJPanelHashMap.[get](treeNode))
-            Dim canvasJPanel As CanvasJPanel = CType(Me.f_canvasJPanelList.[get](JR.intValue(frameInteger)), CanvasJPanel)
-            Me.initDuplicate(canvasJPanel.duplicate())
+            Dim canvasJPanel_ As CanvasJPanel = CType(Me.f_canvasJPanelList.[get](JR.intValue(frameInteger)), CanvasJPanel)
+            Me.initDuplicate(canvasJPanel_.duplicate())
         End If
         End Sub
     
@@ -254,8 +254,8 @@ Namespace AllBinary
         If True Then
         Dim index As Integer = 1
         Do While index < increments
-            Dim canvasJPanel As CanvasJPanel = CType(Me.getCurrentFrame(), CanvasJPanel)
-            Dim newCanvasJPanel As CanvasJPanel = canvasJPanel.duplicate()
+            Dim canvasJPanel_ As CanvasJPanel = CType(Me.getCurrentFrame(), CanvasJPanel)
+            Dim newCanvasJPanel As CanvasJPanel = canvasJPanel_.duplicate()
             newCanvasJPanel.setAngle(incrementAngle * index)
             Me.initDuplicate(newCanvasJPanel)
         jcontinue4:
@@ -267,8 +267,8 @@ Namespace AllBinary
     
 
         Public Overridable Overloads Sub explodeAll()
-        Dim canvasJPanel As CanvasJPanel = CType(Me.getCurrentFrame(), CanvasJPanel)
-        canvasJPanel.explodeAll()
+        Dim canvasJPanel_ As CanvasJPanel = CType(Me.getCurrentFrame(), CanvasJPanel)
+        canvasJPanel_.explodeAll()
         End Sub
     
 
@@ -276,8 +276,8 @@ Namespace AllBinary
         If True Then
         Dim index As Integer = 1
         Do While index < numberOfFrames
-            Dim canvasJPanel As CanvasJPanel = CType(Me.getCurrentFrame(), CanvasJPanel)
-            Dim newCanvasJPanel As CanvasJPanel = canvasJPanel.duplicate()
+            Dim canvasJPanel_ As CanvasJPanel = CType(Me.getCurrentFrame(), CanvasJPanel)
+            Dim newCanvasJPanel As CanvasJPanel = canvasJPanel_.duplicate()
             newCanvasJPanel.explode(index + 1, explodeType)
             Me.initDuplicate(newCanvasJPanel)
         jcontinue5:
@@ -289,8 +289,8 @@ Namespace AllBinary
     
 
         Public Overridable Overloads Sub autoMirror()
-        Dim canvasJPanel As CanvasJPanel = CType(Me.getCurrentFrame(), CanvasJPanel)
-        Dim newCanvasJPanel As CanvasJPanel = canvasJPanel.duplicate()
+        Dim canvasJPanel_ As CanvasJPanel = CType(Me.getCurrentFrame(), CanvasJPanel)
+        Dim newCanvasJPanel As CanvasJPanel = canvasJPanel_.duplicate()
         newCanvasJPanel.mirror()
         Me.initDuplicate(newCanvasJPanel)
         End Sub
@@ -298,14 +298,14 @@ Namespace AllBinary
 
         Public Overloads Sub [select](ByVal index As Integer)
         If index < Me.f_canvasJPanelList.size() Then
-            Dim canvasJPanel As CanvasJPanel = CType(Me.f_canvasJPanelList.[get](index), CanvasJPanel)
-            If canvasJPanel IsNot Nothing Then
+            Dim canvasJPanel_ As CanvasJPanel = CType(Me.f_canvasJPanelList.[get](index), CanvasJPanel)
+            If canvasJPanel_ IsNot Nothing Then
                 Me.f_canvasHolderJPanel.removeAll()
-                Me.f_canvasHolderJPanel.add(canvasJPanel)
+                Me.f_canvasHolderJPanel.add(canvasJPanel_)
                 Me.f_selectedFrame = index
-                canvasJPanel.changed()
+                canvasJPanel_.changed()
                 Me.f_canvasHolderJPanel.repaint()
-                canvasJPanel.repaint()
+                canvasJPanel_.repaint()
             End If
         End If
         End Sub
@@ -336,8 +336,8 @@ Namespace AllBinary
         If True Then
         Dim index As Integer = 0
         Do While index < size
-            Dim canvasJPanel As CanvasJPanel = CType(Me.f_canvasJPanelList.[get](index), CanvasJPanel)
-            framesNode.appendChild(canvasJPanel.toDom())
+            Dim canvasJPanel_ As CanvasJPanel = CType(Me.f_canvasJPanelList.[get](index), CanvasJPanel)
+            framesNode.appendChild(canvasJPanel_.toDom())
         jcontinue6:
             index += 1
         Loop
@@ -373,16 +373,16 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Sub keyPressed(ByVal keyEvent As KeyEvent)
-        Me.getCurrentFrame().keyPressed(keyEvent)
+        Public Overridable Overloads Sub keyPressed(ByVal keyEvent_ As KeyEvent)
+        Me.getCurrentFrame().keyPressed(keyEvent_)
         End Sub
     
 
-        Public Overridable Overloads Sub keyReleased(ByVal keyEvent As KeyEvent)
+        Public Overridable Overloads Sub keyReleased(ByVal keyEvent_ As KeyEvent)
         End Sub
     
 
-        Public Overridable Overloads Sub keyTyped(ByVal keyEvent As KeyEvent)
+        Public Overridable Overloads Sub keyTyped(ByVal keyEvent_ As KeyEvent)
         End Sub
     
 
@@ -412,9 +412,9 @@ Namespace AllBinary
         Dim canvasJPanelHashMap As HashMap = Me.getCanvasHashMap()
         Dim treeNode As MutableTreeNode = evt.getTreeNode()
         Dim frameInt As Object = CObj(canvasJPanelHashMap.[get](evt.getTreeNode()))
-        Dim canvasJPanel As CanvasJPanel = CType(Me.f_canvasJPanelList.[get](JR.intValue(frameInt)), CanvasJPanel)
-        If canvasJPanel IsNot Nothing Then
-            canvasJPanel.addAngle(evt.getAngle())
+        Dim canvasJPanel_ As CanvasJPanel = CType(Me.f_canvasJPanelList.[get](JR.intValue(frameInt)), CanvasJPanel)
+        If canvasJPanel_ IsNot Nothing Then
+            canvasJPanel_.addAngle(evt.getAngle())
             Me.[select](JR.intValue(frameInt))
         End If
         StatusFactory.getInstance().setStatus("Canvas Rotated")
@@ -432,8 +432,8 @@ Namespace AllBinary
     
 
         Public Overridable Overloads Sub center()
-        Dim canvasJPanel As CanvasJPanel = CType(Me.getCurrentFrame(), CanvasJPanel)
-        canvasJPanel.center()
+        Dim canvasJPanel_ As CanvasJPanel = CType(Me.getCurrentFrame(), CanvasJPanel)
+        canvasJPanel_.center()
         End Sub
     
 

@@ -32,9 +32,9 @@ Namespace AllBinary
         End Sub
     
 
-        Public Sub New(ByVal basicURIResolver As BasicUriResolver)
+        Public Sub New(ByVal basicURIResolver_ As BasicUriResolver)
             Me.jfields_ContextUriResolver()
-        Me.f_basicURIResolver = basicURIResolver
+        Me.f_basicURIResolver = basicURIResolver_
         End Sub
     
 

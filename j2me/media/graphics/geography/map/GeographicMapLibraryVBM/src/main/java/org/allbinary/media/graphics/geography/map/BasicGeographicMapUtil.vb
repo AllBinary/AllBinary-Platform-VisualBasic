@@ -118,14 +118,14 @@ Namespace AllBinary
     
 
         Public Overridable Overloads Function getAllBinaryTiledLayerArray(ByVal geographicMapInterfaceArray As BasicGeographicMap(), ByVal tiledLayerArray As Layer(), ByVal startIndex As Integer) As Layer()
-        Dim geographicMapInterface As BasicGeographicMap = Nothing
+        Dim geographicMapInterface_ As BasicGeographicMap = Nothing
         Dim size As Integer = geographicMapInterfaceArray.Length
         Dim count As Integer = 0
         If True Then
         Dim index As Integer = size + startIndex
         Do While (JR.preDec(index)) >= startIndex
-            geographicMapInterface = geographicMapInterfaceArray(index)
-            tiledLayerArray(JR.postInc(count)) = geographicMapInterface.getAllBinaryTiledLayer()
+            geographicMapInterface_ = geographicMapInterfaceArray(index)
+            tiledLayerArray(JR.postInc(count)) = geographicMapInterface_.getAllBinaryTiledLayer()
         jcontinue3:
         Loop
         End If
@@ -135,13 +135,13 @@ Namespace AllBinary
     
 
         Public Overridable Overloads Sub move(ByVal geographicMapInterfaceArray As BasicGeographicMap(), ByVal dx As Integer, ByVal dy As Integer)
-        Dim geographicMapInterface As BasicGeographicMap = Nothing
+        Dim geographicMapInterface_ As BasicGeographicMap = Nothing
         Dim size As Integer = geographicMapInterfaceArray.Length
         If True Then
         Dim index As Integer = size
         Do While (JR.preDec(index)) >= 0
-            geographicMapInterface = geographicMapInterfaceArray(index)
-            geographicMapInterface.getAllBinaryTiledLayer().moveDXY(dx, dy)
+            geographicMapInterface_ = geographicMapInterfaceArray(index)
+            geographicMapInterface_.getAllBinaryTiledLayer().moveDXY(dx, dy)
         jcontinue4:
         Loop
         End If
@@ -150,13 +150,13 @@ Namespace AllBinary
     
 
         Public Overridable Overloads Sub setPosition(ByVal geographicMapInterfaceArray As BasicGeographicMap(), ByVal x As Integer, ByVal y As Integer)
-        Dim geographicMapInterface As BasicGeographicMap = Nothing
+        Dim geographicMapInterface_ As BasicGeographicMap = Nothing
         Dim size As Integer = geographicMapInterfaceArray.Length
         If True Then
         Dim index As Integer = size
         Do While (JR.preDec(index)) >= 0
-            geographicMapInterface = geographicMapInterfaceArray(index)
-            geographicMapInterface.getAllBinaryTiledLayer().setPosition(x, y, geographicMapInterface.getAllBinaryTiledLayer().getZP())
+            geographicMapInterface_ = geographicMapInterfaceArray(index)
+            geographicMapInterface_.getAllBinaryTiledLayer().setPosition(x, y, geographicMapInterface_.getAllBinaryTiledLayer().getZP())
         jcontinue5:
         Loop
         End If

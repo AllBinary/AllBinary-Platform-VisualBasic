@@ -43,9 +43,9 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Sub rotateImage(ByVal originalImage As Image, ByVal image As Image, ByVal totalAngle As Integer)
-        If image.isMutable() Then
-            Dim j2seImage As J2SEMutableImage = CType(image, J2SEMutableImage)
+        Public Overridable Overloads Sub rotateImage(ByVal originalImage As Image, ByVal image_ As Image, ByVal totalAngle As Integer)
+        If image_.isMutable() Then
+            Dim j2seImage As J2SEMutableImage = CType(image_, J2SEMutableImage)
             Dim newBufferedImage As BufferedImage = CType(j2seImage.getImage(), BufferedImage)
             Dim originalAwtImage As Image = Nothing
             If originalImage.isMutable() Then
@@ -63,8 +63,8 @@ Namespace AllBinary
     
 
         Public Overridable Overloads Function createRotatedImage(ByVal originalImage As Image, ByVal rotationInDegrees As Integer) As Image
-        Dim image As Image = ImageCreationUtil.getInstance().createImageWH(originalImage.getWidth(), originalImage.getHeight())
-        If image.isMutable() Then
+        Dim image_ As Image = ImageCreationUtil.getInstance().createImageWH(originalImage.getWidth(), originalImage.getHeight())
+        If image_.isMutable() Then
             Dim originalAwtImage As Image = Nothing
             If originalImage.isMutable() Then
                 Dim originalJ2SEImage As J2SEMutableImage = CType(originalImage, J2SEMutableImage)
@@ -73,10 +73,10 @@ Namespace AllBinary
                 Dim originalJ2SEImage As J2SEImmutableImage = CType(originalImage, J2SEImmutableImage)
                 originalAwtImage = CType(originalJ2SEImage.getImage(), Image)
             End If
-            Dim j2seImage As J2SEMutableImage = CType(image, J2SEMutableImage)
+            Dim j2seImage As J2SEMutableImage = CType(image_, J2SEMutableImage)
             Dim newBufferedImage As BufferedImage = CType(j2seImage.getImage(), BufferedImage)
             Dim bufferedImage As BufferedImage = Me.f_imageJ2SERotationUtil.createRotatedImage(originalAwtImage, newBufferedImage, rotationInDegrees)
-            Return image
+            Return image_
         Else
             Throw JR.toThrow(New JException("Not Mutable"))
         End If

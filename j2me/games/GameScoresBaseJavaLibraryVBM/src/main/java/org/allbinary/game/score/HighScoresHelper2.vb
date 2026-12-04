@@ -58,15 +58,15 @@ Namespace AllBinary
             Return
         End If
         Me.f_circularIndexUtil.[next]()
-        Dim highScores As HighScores = Me.f_highScoresArrayP(Me.f_circularIndexUtil.getIndex())
+        Dim highScores_ As HighScores = Me.f_highScoresArrayP(Me.f_circularIndexUtil.getIndex())
         Dim index As Integer = 0
-        Do While (highScores.getTotal() < 1) AndAlso (index < Me.f_highScoresArrayP.Length)
-            highScores = Me.f_highScoresArrayP(Me.f_circularIndexUtil.[next]())
+        Do While (highScores_.getTotal() < 1) AndAlso (index < Me.f_highScoresArrayP.Length)
+            highScores_ = Me.f_highScoresArrayP(Me.f_circularIndexUtil.[next]())
             index += 1
         jcontinue1:
         Loop
         jbreak1:
-        Me.setSelectedHighScores(highScores)
+        Me.setSelectedHighScores(highScores_)
         End Sub
     End Class
 

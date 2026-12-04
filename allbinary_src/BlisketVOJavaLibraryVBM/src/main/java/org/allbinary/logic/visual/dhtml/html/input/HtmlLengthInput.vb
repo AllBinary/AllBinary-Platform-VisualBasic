@@ -46,8 +46,8 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Sub setSize(ByVal size As Object)
-        Me.f_size_u0 = JString.newString(JR.toString(size))
+        Public Overridable Overloads Sub setSize(ByVal size_ As Object)
+        Me.f_size_u0 = JString.newString(JR.toString(size_))
         Me.addAttribute(Me.f_MAXLENGTH, Me.f_size_u0)
         End Sub
     End Class

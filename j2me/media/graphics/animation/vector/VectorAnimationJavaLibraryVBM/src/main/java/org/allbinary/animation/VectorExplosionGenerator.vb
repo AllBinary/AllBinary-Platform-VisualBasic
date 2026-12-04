@@ -50,15 +50,15 @@ Namespace AllBinary
     
 
         Public Overridable Overloads Function createList(ByVal list As BasicArrayList, ByVal howMuch As Integer, ByVal type As VectorExplosionType) As BasicArrayList
-        Dim point As GPoint = Nothing
+        Dim point_ As GPoint = Nothing
         Dim size As Integer = list.size()
         Dim points As Integer()() = JR.newArray2(Of Integer)(size, 2)
         If True Then
         Dim index As Integer = 0
         Do While index < size
-            point = CType(list.f_objectArray(index), GPoint)
-            points(index)(0) = point.getX()
-            points(index)(1) = point.getY()
+            point_ = CType(list.f_objectArray(index), GPoint)
+            points(index)(0) = point_.getX()
+            points(index)(1) = point_.getY()
         jcontinue1:
             index += 1
         Loop
@@ -154,11 +154,11 @@ Namespace AllBinary
             Throw JR.toThrow(New JException("Not Points Provided"))
         End If
         Dim firstPointBasicArrayList As BasicArrayList = New BasicArrayListS(points.Length)
-        Dim pointFactory As PointFactory = PointFactory.getInstance()
+        Dim pointFactory_ As PointFactory = PointFactory.getInstance()
         If True Then
         Dim index As Integer = 0
         Do While index < points.Length
-            firstPointBasicArrayList.add(pointFactory.createXY(points(index)(0), points(index)(1)))
+            firstPointBasicArrayList.add(pointFactory_.createXY(points(index)(0), points(index)(1)))
         jcontinue6:
             index += 1
         Loop

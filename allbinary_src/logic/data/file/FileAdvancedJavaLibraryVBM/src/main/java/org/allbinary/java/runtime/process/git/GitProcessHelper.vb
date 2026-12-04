@@ -40,10 +40,10 @@ Namespace AllBinary
 
         Public Sub New()
             Me.jfields_GitProcessHelper()
-        Dim logUtil As LogUtil = LogUtil.getInstance()
-        Dim commonStrings As CommonStrings = CommonStrings.getInstance()
+        Dim logUtil_ As LogUtil = LogUtil.getInstance()
+        Dim commonStrings_ As CommonStrings = CommonStrings.getInstance()
         Dim THIS_IS_SLOW As String = "This is slow consider path exclusion instead"
-        logUtil.putF(THIS_IS_SLOW, Me, commonStrings.f_CONSTRUCTOR)
+        logUtil_.putF(THIS_IS_SLOW, Me, commonStrings_.f_CONSTRUCTOR)
         End Sub
     
 
@@ -81,9 +81,9 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Function isTracked(ByVal file As AbFile) As Boolean
+        Public Overridable Overloads Function isTracked(ByVal file_ As AbFile) As Boolean
         Try
-            Dim nativeFile As File = AbFileNativeUtil.[get](file)
+            Dim nativeFile As File = AbFileNativeUtil.[get](file_)
             Dim parentFile As File = nativeFile.getParentFile()
             Dim process As Process = New ProcessBuilder(Me.f_trackedStrings.f_GIT_COMMAND, Me.f_trackedStrings.f_CHANGE_DIRECTORY_OPTION, parentFile.getPath(), Me.f_trackedStrings.f_LIST_FILES_COMMAND, Me.f_trackedStrings.f_ERROR_UNMATCH_OPTION, Me.f_trackedStrings.f_PATHSPEC_SEPARATOR, nativeFile.getName()).redirectErrorStream(True).start()
             process.getInputStream().readAllBytes()

@@ -28,17 +28,17 @@ Namespace AllBinary
     
 
         Public Shared Overloads Sub process(ByVal keyActionScriptInputInterface As KeyboardActionScriptInputInterface)
-        Dim logUtil As LogUtil = LogUtil.getInstance()
-        Dim commonStrings As CommonStrings = CommonStrings.getInstance()
-        logUtil.putF(JR.str(CommonLabels.getInstance().f_START) & JR.str(JR.toString(keyActionScriptInputInterface)), "KeyInputAutomationProcessor", commonStrings.f_PROCESS)
-        Dim inputRobotInterface As InputRobotInterface = keyActionScriptInputInterface.getInputRobotInterface()
-        Dim [integer] As Object() = keyActionScriptInputInterface.getKeyArray()
+        Dim logUtil_ As LogUtil = LogUtil.getInstance()
+        Dim commonStrings_ As CommonStrings = CommonStrings.getInstance()
+        logUtil_.putF(JR.str(CommonLabels.getInstance().f_START) & JR.str(JR.toString(keyActionScriptInputInterface)), "KeyInputAutomationProcessor", commonStrings_.f_PROCESS)
+        Dim inputRobotInterface_ As InputRobotInterface = keyActionScriptInputInterface.getInputRobotInterface()
+        Dim integer_ As Object() = keyActionScriptInputInterface.getKeyArray()
         If keyActionScriptInputInterface.getDelayBetweenKeys() = 0 Then
             If True Then
             Dim index As Integer = 0
             Do While index < keyActionScriptInputInterface.getKeyArray().Length
                 If keyActionScriptInputInterface.isPress() Then
-                    inputRobotInterface.keyPress([integer](index))
+                    inputRobotInterface_.keyPress(integer_(index))
                 End If
             jcontinue3:
                 index += 1
@@ -50,7 +50,7 @@ Namespace AllBinary
             Dim index As Integer = keyActionScriptInputInterface.getKeyArray().Length - 1
             Do While index >= 0
                 If keyActionScriptInputInterface.isRelease() Then
-                    inputRobotInterface.keyRelease([integer](index))
+                    inputRobotInterface_.keyRelease(integer_(index))
                 End If
             jcontinue4:
                 index -= 1
@@ -62,11 +62,11 @@ Namespace AllBinary
             Dim index As Integer = 0
             Do While index < keyActionScriptInputInterface.getKeyArray().Length
                 If keyActionScriptInputInterface.isPress() Then
-                    inputRobotInterface.keyPress([integer](index))
+                    inputRobotInterface_.keyPress(integer_(index))
                 End If
                 Thread.sleep(keyActionScriptInputInterface.getTime())
                 If keyActionScriptInputInterface.isRelease() Then
-                    inputRobotInterface.keyRelease([integer](index))
+                    inputRobotInterface_.keyRelease(integer_(index))
                 End If
                 Dim timeHelper As TimeDelayHelper = New TimeDelayHelper(keyActionScriptInputInterface.getDelayBetweenKeys())
                 Dim toLong As Integer = 0

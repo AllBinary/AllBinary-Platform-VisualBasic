@@ -33,10 +33,10 @@ Namespace AllBinary
         End Sub
     
 
-        Public Sub New(ByVal imageArray As Image(), ByVal dx As Integer, ByVal dy As Integer, ByVal animationBehaviorFactory As AnimationBehaviorFactory)
+        Public Sub New(ByVal imageArray As Image(), ByVal dx As Integer, ByVal dy As Integer, ByVal animationBehaviorFactory_ As AnimationBehaviorFactory)
             Me.jfields_ImageArrayAnimationFactory()
         Me.f_imageArray = imageArray
-        Me.f_animationBehaviorFactory = animationBehaviorFactory
+        Me.f_animationBehaviorFactory = animationBehaviorFactory_
         Me.f_dx = dx
         Me.f_dy = dy
         End Sub
@@ -51,7 +51,7 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Sub setInitialScale(ByVal scaleProperties As ScaleProperties)
+        Public Overridable Overloads Sub setInitialScale(ByVal scaleProperties_ As ScaleProperties)
         End Sub
 
         Private Function jimpl_AnimationInterfaceFactoryInterface_getInstance_1(ByVal jp0 As Integer) As Animation Implements AnimationInterfaceFactoryInterface.getInstance

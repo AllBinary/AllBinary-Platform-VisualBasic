@@ -41,8 +41,8 @@ Namespace AllBinary
     
     
 
-        Public Shared Overloads Function getInstance(ByVal groupInterface As Group) As CapitalEventHandler
-        Dim groupId As Integer = CInt(groupInterface.getGroupId())
+        Public Shared Overloads Function getInstance(ByVal groupInterface_ As Group) As CapitalEventHandler
+        Dim groupId As Integer = CInt(groupInterface_.getGroupId())
         Return CapitalEventHandlerFactory.f_capitalEventHandlerArray(groupId)
         End Function
     

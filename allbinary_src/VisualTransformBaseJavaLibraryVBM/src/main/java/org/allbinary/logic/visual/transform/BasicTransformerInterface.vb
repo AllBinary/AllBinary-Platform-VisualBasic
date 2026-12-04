@@ -22,7 +22,7 @@ Namespace AllBinary
 
     Public Interface BasicTransformerInterface
         Inherits CompositeTransformInfoInterface
-        Overloads Sub setInputStream(ByVal inputStream As InputStream)
+        Overloads Sub setInputStream(ByVal inputStream_ As InputStream)
         Overloads Sub setURIResolver(ByVal uriResolver As URIResolver)
         Overloads Function getStreamSource() As StreamSource
         Overloads Function getInputStream() As InputStream

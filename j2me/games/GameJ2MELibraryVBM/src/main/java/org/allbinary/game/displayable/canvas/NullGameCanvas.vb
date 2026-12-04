@@ -61,10 +61,10 @@ Namespace AllBinary
     
 
         Public Shared Overloads Function createCanvas(ByVal gameLayerManager As AllBinaryGameLayerManager) As NullGameCanvas
-        Dim nullGameCanvas As NullGameCanvas = New NullGameCanvas(gameLayerManager)
-        nullGameCanvas.setInitialized(True)
-        nullGameCanvas.setTitle(NullGameCanvas.f_NO_GAME)
-        Return nullGameCanvas
+        Dim nullGameCanvas_ As NullGameCanvas = New NullGameCanvas(gameLayerManager)
+        nullGameCanvas_.setInitialized(True)
+        nullGameCanvas_.setTitle(NullGameCanvas.f_NO_GAME)
+        Return nullGameCanvas_
         End Function
     
 
@@ -111,7 +111,7 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overloads Overrides Sub draw(ByVal graphics As Graphics)
+        Public Overloads Overrides Sub draw(ByVal graphics_ As Graphics)
         End Sub
     
 

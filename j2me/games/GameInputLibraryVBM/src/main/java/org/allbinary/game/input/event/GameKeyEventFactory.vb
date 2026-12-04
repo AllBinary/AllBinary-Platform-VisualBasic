@@ -55,7 +55,7 @@ Namespace AllBinary
     
 
         Public Overridable Overloads Sub init()
-        Dim nullUtil As NullUtil = NullUtil.getInstance()
+        Dim nullUtil_ As NullUtil = NullUtil.getInstance()
         Dim size As Integer = InputFactory.getInstance().f_MAX
         If True Then
         Dim index As Integer = Me.f_MAX_SOURCES
@@ -63,7 +63,7 @@ Namespace AllBinary
             If True Then
             Dim index2 As Integer = size
             Do While (JR.preDec(index2)) >= 0
-                Me.f_ARRAY(index)(index2) = GameKeyEvent.createEvent(nullUtil.f_NULL_OBJECT, index, index2)
+                Me.f_ARRAY(index)(index2) = GameKeyEvent.createEvent(nullUtil_.f_NULL_OBJECT, index, index2)
             jcontinue2:
             Loop
             End If
@@ -76,14 +76,14 @@ Namespace AllBinary
     
 
         Public Overridable Overloads Function getInstanceForKey(ByVal anyType As GameKeyEventSourceInterface, ByVal key As Integer) As GameKeyEvent
-        Dim gameKeyEvent As GameKeyEvent = Me.f_ARRAY(anyType.getSourceId())(key)
-        Return gameKeyEvent
+        Dim gameKeyEvent_ As GameKeyEvent = Me.f_ARRAY(anyType.getSourceId())(key)
+        Return gameKeyEvent_
         End Function
     
 
-        Public Overridable Overloads Function getInstanceForInput(ByVal anyType As GameKeyEventSourceInterface, ByVal input As Input) As GameKeyEvent
-        Dim gameKeyEvent As GameKeyEvent = Me.f_ARRAY(anyType.getSourceId())(input.getId())
-        Return gameKeyEvent
+        Public Overridable Overloads Function getInstanceForInput(ByVal anyType As GameKeyEventSourceInterface, ByVal input_ As Input) As GameKeyEvent
+        Dim gameKeyEvent_ As GameKeyEvent = Me.f_ARRAY(anyType.getSourceId())(input_.getId())
+        Return gameKeyEvent_
         End Function
     End Class
 

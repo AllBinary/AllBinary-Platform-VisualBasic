@@ -25,8 +25,8 @@ Namespace AllBinary
         Public f_angleIncrement As Short
     
 
-        Public Sub New(ByVal image As Image, ByVal width As Integer, ByVal height As Integer, ByVal dx As Integer, ByVal dy As Integer, ByVal angleIncrement As Short, ByVal animationBehaviorFactory As AnimationBehaviorFactory)
-            MyBase.New(image, PrimitiveIntUtil.getArrayInstance(), width, height, 0, 0, animationBehaviorFactory)
+        Public Sub New(ByVal image_ As Image, ByVal width As Integer, ByVal height As Integer, ByVal dx As Integer, ByVal dy As Integer, ByVal angleIncrement As Short, ByVal animationBehaviorFactory_ As AnimationBehaviorFactory)
+            MyBase.New(image_, PrimitiveIntUtil.getArrayInstance(), width, height, 0, 0, animationBehaviorFactory_)
         
         Me.f_angleIncrement = angleIncrement
         Me.f_animationFactoryInitializationVisitor.f_dx = dx

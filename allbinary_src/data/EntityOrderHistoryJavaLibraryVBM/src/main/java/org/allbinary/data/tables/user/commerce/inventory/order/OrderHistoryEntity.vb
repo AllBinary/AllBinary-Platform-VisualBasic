@@ -40,19 +40,19 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Sub insert(ByVal userName As String, ByVal order As Order)
-        Dim vector As BasicArrayList = New BasicArrayListD()
+        Public Overridable Overloads Sub insert(ByVal userName As String, ByVal order_ As Order)
+        Dim vector_ As BasicArrayList = New BasicArrayListD()
         Try
-            Dim paymentInterface As PaymentInterface = New PaymentEntity().getDefault(userName)
+            Dim paymentInterface_ As PaymentInterface = New PaymentEntity().getDefault(userName)
             Dim billingAddress As StreetAddress = New BillingAddressesEntity(userName).getDefault()
             Dim shippingAddress As StreetAddress = New ShippingAddressesEntity(userName).getDefault()
-            Dim abeClientInformation As AbeClientInformationInterface = ServiceClientInformationInterfaceFactory.getInstance()
-            Dim storeFrontInterface As StoreFrontInterface = StoreFrontFactory.getInstance(order.getStoreName())
-            Dim shippingInterface As ShippingInterface = New ShippingMethods(abeClientInformation, storeFrontInterface).getShippingInterface(order.getShippingMethod())
-            Dim shippingCost As Money = shippingInterface.getCost(order)
-            Dim basketInterface As BasketInterface = order.getBasket()
-            Dim subTotal As Money = basketInterface.getSubTotal()
-            Dim taxRate As Object = TaxFactory.getInstance().getInstance(abeClientInformation, storeFrontInterface).getTaxRate(shippingAddress, storeFrontInterface)
+            Dim abeClientInformation_ As AbeClientInformationInterface = ServiceClientInformationInterfaceFactory.getInstance()
+            Dim storeFrontInterface_ As StoreFrontInterface = StoreFrontFactory.getInstance(order_.getStoreName())
+            Dim shippingInterface_ As ShippingInterface = New ShippingMethods(abeClientInformation_, storeFrontInterface_).getShippingInterface(order_.getShippingMethod())
+            Dim shippingCost As Money = shippingInterface_.getCost(order_)
+            Dim basketInterface_ As BasketInterface = order_.getBasket()
+            Dim subTotal As Money = basketInterface_.getSubTotal()
+            Dim taxRate As Object = TaxFactory.getInstance().getInstance(abeClientInformation_, storeFrontInterface_).getTaxRate(shippingAddress, storeFrontInterface_)
             Dim tax As Money = New Money()
             Dim total As Money = New Money()
             total.add(JR.toString(shippingCost))
@@ -61,74 +61,74 @@ Namespace AllBinary
             tax.multiply(taxRate)
             total.add(JR.toString(tax))
             Dim empty As String = StringUtil.getInstance().f_EMPTY_STRING
-            vector.add(New OrderHistoryIdGenerator().getNext())
+            vector_.add(New OrderHistoryIdGenerator().getNext())
             Dim ZERO As String = TableDataFactory.getInstance().f_ZERO_STRING
-            vector.add(order.getId())
-            vector.add(userName)
-            vector.add(order.getStoreName())
-            Dim calendar As Calendar = Calendar.getInstance()
-            Dim time As String = JString.newString(JR.toString(JR.boxLong(calendar.getTimeInMillis())))
-            vector.add(ZERO)
-            vector.add(time)
-            vector.add(ZERO)
-            vector.add(ZERO)
-            vector.add(OrderHistoryData.f_PREPROCESSING)
-            vector.add(order.getPaymentMethod())
-            If paymentInterface IsNot Nothing Then
-                vector.add(paymentInterface.getName())
-                vector.add(paymentInterface.[getType]())
-                vector.add(paymentInterface.getExpiration())
-                Dim random As Integer = New Random().nextInt(SuperCrypt.f_KEYMAX)
-                vector.add(New SuperCrypt(random).encrypt(paymentInterface.getNumber()))
-                vector.add(JR.toString(JR.boxInteger(random)))
+            vector_.add(order_.getId())
+            vector_.add(userName)
+            vector_.add(order_.getStoreName())
+            Dim calendar_ As Calendar = Calendar.getInstance()
+            Dim time As String = JString.newString(JR.toString(JR.boxLong(calendar_.getTimeInMillis())))
+            vector_.add(ZERO)
+            vector_.add(time)
+            vector_.add(ZERO)
+            vector_.add(ZERO)
+            vector_.add(OrderHistoryData.f_PREPROCESSING)
+            vector_.add(order_.getPaymentMethod())
+            If paymentInterface_ IsNot Nothing Then
+                vector_.add(paymentInterface_.getName())
+                vector_.add(paymentInterface_.[getType]())
+                vector_.add(paymentInterface_.getExpiration())
+                Dim random_ As Integer = New Random().nextInt(SuperCrypt.f_KEYMAX)
+                vector_.add(New SuperCrypt(random_).encrypt(paymentInterface_.getNumber()))
+                vector_.add(JR.toString(JR.boxInteger(random_)))
             Else
-                vector.add(empty)
-                vector.add(empty)
-                vector.add(empty)
-                vector.add(empty)
-                vector.add(ZERO)
+                vector_.add(empty)
+                vector_.add(empty)
+                vector_.add(empty)
+                vector_.add(empty)
+                vector_.add(ZERO)
             End If
             If billingAddress IsNot Nothing Then
-                vector.add(billingAddress.getName())
-                vector.add(billingAddress.getStreet())
-                vector.add(billingAddress.getCity())
-                vector.add(billingAddress.getState())
-                vector.add(billingAddress.getCode())
-                vector.add(billingAddress.getCountry())
+                vector_.add(billingAddress.getName())
+                vector_.add(billingAddress.getStreet())
+                vector_.add(billingAddress.getCity())
+                vector_.add(billingAddress.getState())
+                vector_.add(billingAddress.getCode())
+                vector_.add(billingAddress.getCountry())
             Else
-                vector.add(empty)
-                vector.add(empty)
-                vector.add(empty)
-                vector.add(empty)
-                vector.add(empty)
-                vector.add(empty)
+                vector_.add(empty)
+                vector_.add(empty)
+                vector_.add(empty)
+                vector_.add(empty)
+                vector_.add(empty)
+                vector_.add(empty)
             End If
             If shippingAddress IsNot Nothing Then
-                vector.add(shippingAddress.getName())
-                vector.add(shippingAddress.getStreet())
-                vector.add(shippingAddress.getCity())
-                vector.add(shippingAddress.getState())
-                vector.add(shippingAddress.getCode())
-                vector.add(shippingAddress.getCountry())
+                vector_.add(shippingAddress.getName())
+                vector_.add(shippingAddress.getStreet())
+                vector_.add(shippingAddress.getCity())
+                vector_.add(shippingAddress.getState())
+                vector_.add(shippingAddress.getCode())
+                vector_.add(shippingAddress.getCountry())
             Else
-                vector.add(empty)
-                vector.add(empty)
-                vector.add(empty)
-                vector.add(empty)
-                vector.add(empty)
-                vector.add(empty)
+                vector_.add(empty)
+                vector_.add(empty)
+                vector_.add(empty)
+                vector_.add(empty)
+                vector_.add(empty)
+                vector_.add(empty)
             End If
-            vector.add(order.getShippingMethod())
-            vector.add(JR.toString(subTotal))
-            vector.add(JR.toString(shippingCost))
-            vector.add(JR.toString(tax))
-            vector.add(JR.toString(total))
-            vector.add(order.getSpecial())
-            vector.add(order.getUserComments())
-            vector.add(order.getUserCancelComments())
-            vector.add(order.getStoreComments())
-            vector.add(order.getStoreCancelComments())
-            Me.insert(vector)
+            vector_.add(order_.getShippingMethod())
+            vector_.add(JR.toString(subTotal))
+            vector_.add(JR.toString(shippingCost))
+            vector_.add(JR.toString(tax))
+            vector_.add(JR.toString(total))
+            vector_.add(order_.getSpecial())
+            vector_.add(order_.getUserComments())
+            vector_.add(order_.getUserCancelComments())
+            vector_.add(order_.getStoreComments())
+            vector_.add(order_.getStoreCancelComments())
+            Me.insert(vector_)
             If LogConfigTypes.f_LOGGING.contains(LogConfigTypeFactory.getInstance().f_SQLLOGGING) Then
                 Me.f_logUtil.putF(Me.f_commonStrings.f_SUCCESS, Me, Me.f_INSERT)
             End If
@@ -137,7 +137,7 @@ Namespace AllBinary
             If TypeOf jt1 Is JException Then
                 Dim e As JException = jt1
             If LogConfigTypes.f_LOGGING.contains(LogConfigTypeFactory.getInstance().f_SQLLOGGING) Then
-                Me.f_logUtil.put("Command Failed: " & JR.str(vector), Me, Me.f_INSERT, e)
+                Me.f_logUtil.put("Command Failed: " & JR.str(vector_), Me, Me.f_INSERT, e)
             End If
             Else
                 Throw
@@ -168,8 +168,8 @@ Namespace AllBinary
 
         Public Overridable Overloads Sub setStatus(ByVal orderId As String, ByVal status As String)
         Try
-            Dim calendar As Calendar = Calendar.getInstance()
-            Dim time As String = JString.newString(JR.toString(JR.boxLong(calendar.getTimeInMillis())))
+            Dim calendar_ As Calendar = Calendar.getInstance()
+            Dim time As String = JString.newString(JR.toString(JR.boxLong(calendar_.getTimeInMillis())))
             Dim updateHashMap As HashMap = StdUtil.getInstance().createHashMap()
             updateHashMap.put(OrderHistoryData.f_STATUS, status)
             If JString.compareTo(status, OrderHistoryData.f_CANCELLED) = 0 Then
@@ -194,8 +194,8 @@ Namespace AllBinary
 
         Public Overridable Overloads Sub setPaymentMethod(ByVal orderId As String, ByVal paymentMethod As String)
         Try
-            Dim calendar As Calendar = Calendar.getInstance()
-            Dim time As String = JString.newString(JR.toString(JR.boxLong(calendar.getTimeInMillis())))
+            Dim calendar_ As Calendar = Calendar.getInstance()
+            Dim time As String = JString.newString(JR.toString(JR.boxLong(calendar_.getTimeInMillis())))
             Dim updateHashMap As HashMap = StdUtil.getInstance().createHashMap()
             updateHashMap.put(PaymentData.f_METHOD, paymentMethod)
             updateHashMap.put(OrderHistoryData.f_TRANSDATE, time)
@@ -214,10 +214,10 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Function getStoreOrders(ByVal storeFrontInterface As StoreFrontInterface) As BasicArrayList
+        Public Overridable Overloads Function getStoreOrders(ByVal storeFrontInterface_ As StoreFrontInterface) As BasicArrayList
         Dim orderReviewVector As BasicArrayList = New BasicArrayListD()
         Dim whereHashMap As HashMap = StdUtil.getInstance().createHashMap()
-        whereHashMap.put(StoreFrontData.getInstance().f_NAME, storeFrontInterface.getName())
+        whereHashMap.put(StoreFrontData.getInstance().f_NAME, storeFrontInterface_.getName())
         Dim orderHashMapVector As BasicArrayList = MyBase.getRows(whereHashMap)
         Dim size As Integer = orderHashMapVector.size()
         If True Then
@@ -296,13 +296,13 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Function getOrder(ByVal id As String) As OrderHistory
+        Public Overridable Overloads Function getOrder(ByVal id_ As String) As OrderHistory
         Dim whereHashMap As HashMap = StdUtil.getInstance().createHashMap()
-        whereHashMap.put(OrderData.f_ID, id)
+        whereHashMap.put(OrderData.f_ID, id_)
         Dim orderReviewHashMap As HashMap = MyBase.getRow(whereHashMap)
         If orderReviewHashMap IsNot Nothing Then
-            Dim orderHistory As OrderHistory = New OrderHistory(New Basket(), orderReviewHashMap)
-            Return orderHistory
+            Dim orderHistory_ As OrderHistory = New OrderHistory(New Basket(), orderReviewHashMap)
+            Return orderHistory_
         Else
             Return Nothing
         End If
@@ -310,12 +310,12 @@ Namespace AllBinary
     
 
         Public Overloads Function createTableStatement() As String
-        Dim entryData As EntryData = EntryData.getInstance()
+        Dim entryData_ As EntryData = EntryData.getInstance()
         Dim stringBuffer As StringMaker = New StringMaker()
         stringBuffer.append("CREATE TABLE ")
         stringBuffer.append(Me.f_tableName)
         stringBuffer.append(" (")
-        stringBuffer.append(entryData.f_ID)
+        stringBuffer.append(entryData_.f_ID)
         stringBuffer.append(Me.f_sqlTypeStrings.f_MAX_BIG_INT_UNSIGNED_NOT_NULL)
         stringBuffer.append(OrderData.f_ID)
         stringBuffer.append(Me.f_sqlTypeStrings.f_MAX_BIG_INT_UNSIGNED_NOT_NULL)
@@ -343,7 +343,7 @@ Namespace AllBinary
         stringBuffer.append(" VARCHAR(255) ,")
         stringBuffer.append(PaymentData.f_NUMBER)
         stringBuffer.append(" VARCHAR(255) ,")
-        stringBuffer.append(entryData.f_ENCRYPTION)
+        stringBuffer.append(entryData_.f_ENCRYPTION)
         stringBuffer.append(" BIGINT(19) UNSIGNED ,")
         stringBuffer.append(BillingAddressData.f_NAME)
         stringBuffer.append(Me.f_sqlTypeStrings.f_MAX_CHAR_COLUMN_NOT_NULL)
@@ -379,7 +379,7 @@ Namespace AllBinary
         stringBuffer.append(Me.f_sqlTypeStrings.f_MAX_CHAR_COLUMN_NOT_NULL)
         stringBuffer.append(OrderHistoryData.f_TOTAL)
         stringBuffer.append(Me.f_sqlTypeStrings.f_MAX_CHAR_COLUMN_NOT_NULL)
-        stringBuffer.append(entryData.f_SPECIAL)
+        stringBuffer.append(entryData_.f_SPECIAL)
         stringBuffer.append(" VARCHAR(255) ,")
         stringBuffer.append(OrderData.f_CUSTOMERCOMMENT)
         stringBuffer.append(Me.f_sqlTypeStrings.f_BLOB_NOT_NULL)
@@ -390,7 +390,7 @@ Namespace AllBinary
         stringBuffer.append(OrderData.f_STORECANCELCOMMENT)
         stringBuffer.append(Me.f_sqlTypeStrings.f_BLOB_NOT_NULL)
         stringBuffer.append("PRIMARY KEY(")
-        stringBuffer.append(entryData.f_ID)
+        stringBuffer.append(entryData_.f_ID)
         stringBuffer.append(") )")
         Return JR.toString(stringBuffer)
         End Function

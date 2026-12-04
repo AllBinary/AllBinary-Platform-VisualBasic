@@ -29,20 +29,20 @@ Namespace AllBinary
         End Sub
     
 
-        Public Sub New(ByVal groupInterface As Group(), ByVal isUnitProducer As Boolean)
-            MyBase.New(groupInterface, isUnitProducer)
+        Public Sub New(ByVal groupInterface_ As Group(), ByVal isUnitProducer As Boolean)
+            MyBase.New(groupInterface_, isUnitProducer)
             Me.jfields_BuildingAdvancedRTSFormInput()
         
-        Dim basicColorFactory As BasicColorFactory = BasicColorFactory.getInstance()
-        Me.f_atLeastOneHouseGameNotificationEvent = New GameNotificationEvent(Me, "Build At Least One House First", SmallIntegerSingletonFactory.getInstance().getAt(2), basicColorFactory.f_WHITE, BooleanFactory.getInstance().f_FALSE)
+        Dim basicColorFactory_ As BasicColorFactory = BasicColorFactory.getInstance()
+        Me.f_atLeastOneHouseGameNotificationEvent = New GameNotificationEvent(Me, "Build At Least One House First", SmallIntegerSingletonFactory.getInstance().getAt(2), basicColorFactory_.f_WHITE, BooleanFactory.getInstance().f_FALSE)
         End Sub
     
 
-        Public Overloads Overrides Sub setAllBinaryGameLayerManager(ByVal allBinaryGameLayerManager As AllBinaryGameLayerManager)
-        MyBase.setAllBinaryGameLayerManager(allBinaryGameLayerManager)
-        Dim geographicMapCompositeInterface As GeographicMapCompositeInterface = CType(allBinaryGameLayerManager, GeographicMapCompositeInterface)
-        Dim geographicMapInterface As BasicGeographicMap = geographicMapCompositeInterface.getGeographicMapInterface()(0)
-        Me.f_atLeastOneHouseGameNotificationEvent.setBasicColorP(geographicMapInterface.getForegroundBasicColor())
+        Public Overloads Overrides Sub setAllBinaryGameLayerManager(ByVal allBinaryGameLayerManager_ As AllBinaryGameLayerManager)
+        MyBase.setAllBinaryGameLayerManager(allBinaryGameLayerManager_)
+        Dim geographicMapCompositeInterface_ As GeographicMapCompositeInterface = CType(allBinaryGameLayerManager_, GeographicMapCompositeInterface)
+        Dim geographicMapInterface_ As BasicGeographicMap = geographicMapCompositeInterface_.getGeographicMapInterface()(0)
+        Me.f_atLeastOneHouseGameNotificationEvent.setBasicColorP(geographicMapInterface_.getForegroundBasicColor())
         End Sub
     
 
@@ -55,28 +55,28 @@ Namespace AllBinary
         End Function
     
 
-        Public Overloads Overrides Function isBuildAttemptValid(ByVal rtsPlayerLayerInterface As RTSPlayerLayerInterface, ByVal layerInterface As RTSLayer) As Boolean
-        Dim advancedRTSPlayerLayerInterface As AdvancedRTSPlayerLayerInterface = CType(rtsPlayerLayerInterface, AdvancedRTSPlayerLayerInterface)
-        Dim advancedPlayerOwnedRTSLayers As AdvancedPlayerOwnedRTSLayers = advancedRTSPlayerLayerInterface.getAdvancedPlayerOwnedRTSLayers()
-        Dim totalHouses As Integer = advancedPlayerOwnedRTSLayers.getHouseList().size()
-        If (totalHouses < 1) AndAlso (JString.indexOf(layerInterface.getName(), " House") < 0) Then
-            rtsPlayerLayerInterface.add(ErrorSound.getInstance())
-            If Not (rtsPlayerLayerInterface.implmentsArtificialIntelligenceCompositeInterface()) Then
+        Public Overloads Overrides Function isBuildAttemptValid(ByVal rtsPlayerLayerInterface_ As RTSPlayerLayerInterface, ByVal layerInterface_ As RTSLayer) As Boolean
+        Dim advancedRTSPlayerLayerInterface_ As AdvancedRTSPlayerLayerInterface = CType(rtsPlayerLayerInterface_, AdvancedRTSPlayerLayerInterface)
+        Dim advancedPlayerOwnedRTSLayers_ As AdvancedPlayerOwnedRTSLayers = advancedRTSPlayerLayerInterface_.getAdvancedPlayerOwnedRTSLayers()
+        Dim totalHouses As Integer = advancedPlayerOwnedRTSLayers_.getHouseList().size()
+        If (totalHouses < 1) AndAlso (JString.indexOf(layerInterface_.getName(), " House") < 0) Then
+            rtsPlayerLayerInterface_.add(ErrorSound.getInstance())
+            If Not (rtsPlayerLayerInterface_.implmentsArtificialIntelligenceCompositeInterface()) Then
                 GameNotificationEventHandler.getInstance().fireEvent(Me.f_atLeastOneHouseGameNotificationEvent)
             End If
             Return False
         End If
-        Return MyBase.isBuildAttemptValid(rtsPlayerLayerInterface, layerInterface)
+        Return MyBase.isBuildAttemptValid(rtsPlayerLayerInterface_, layerInterface_)
         End Function
     
 
-        Public Overloads Overrides Sub add(ByVal rtsPlayerLayerInterface As RTSPlayerLayerInterface, ByVal layerManager As AllBinaryLayerManager, ByVal layerInterface As RTSLayer)
-        Me.f_BUILD_BUILDING_RTS_LAYER_EVENT.setRtsLayer(layerInterface)
+        Public Overloads Overrides Sub add(ByVal rtsPlayerLayerInterface_ As RTSPlayerLayerInterface, ByVal layerManager_ As AllBinaryLayerManager, ByVal layerInterface_ As RTSLayer)
+        Me.f_BUILD_BUILDING_RTS_LAYER_EVENT.setRtsLayer(layerInterface_)
         BuildingEventHandler.getInstance().fireEvent(Me.f_BUILD_BUILDING_RTS_LAYER_EVENT)
-        If (CType(rtsPlayerLayerInterface, AdvancedRTSPlayerLayerInterface)).isLocalPlayer() Then
+        If (CType(rtsPlayerLayerInterface_, AdvancedRTSPlayerLayerInterface)).isLocalPlayer() Then
             LocalPlayerBuildingEventHandler.getInstance().fireEvent(Me.f_BUILD_BUILDING_RTS_LAYER_EVENT)
         End If
-        MyBase.add(rtsPlayerLayerInterface, layerManager, layerInterface)
+        MyBase.add(rtsPlayerLayerInterface_, layerManager_, layerInterface_)
         End Sub
     End Class
 

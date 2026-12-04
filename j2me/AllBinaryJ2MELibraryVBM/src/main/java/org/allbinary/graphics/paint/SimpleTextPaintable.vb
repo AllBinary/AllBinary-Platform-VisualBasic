@@ -42,31 +42,31 @@ Namespace AllBinary
         End Sub
     
 
-        Public Sub New(ByVal text As String, ByVal basicColor As BasicColor)
+        Public Sub New(ByVal text As String, ByVal basicColor_ As BasicColor)
             Me.jfields_SimpleTextPaintable()
         Me.f_text = text
-        Me.f_basicColor = basicColor
+        Me.f_basicColor = basicColor_
         End Sub
     
 
-        Public Overridable Overloads Sub updateMeasurement(ByVal graphics As Graphics)
-        Dim font As Font = graphics.getFont()
-        Me.f_topScoresWidth = (font.stringWidth(Me.f_text) >> 1)
-        Me.f_fontHeight = font.getHeight()
+        Public Overridable Overloads Sub updateMeasurement(ByVal graphics_ As Graphics)
+        Dim font_ As Font = graphics_.getFont()
+        Me.f_topScoresWidth = (font_.stringWidth(Me.f_text) >> 1)
+        Me.f_fontHeight = font_.getHeight()
         Me.f_myFontProcessor = MyFontProcessor.getInstance()
         End Sub
     
 
-        Public Overloads Overrides Sub paint(ByVal graphics As Graphics)
-        Me.f_myFontProcessor.process(graphics)
+        Public Overloads Overrides Sub paint(ByVal graphics_ As Graphics)
+        Me.f_myFontProcessor.process(graphics_)
         Dim width As Integer = Me.f_displayInfoSingleton.getLast()(Me.f_displayInfoSingleton.f_WIDTH)
-        graphics.setColor(Me.getBasicColorP().intValue())
-        graphics.drawString(Me.f_text, (width >> 1) - Me.f_topScoresWidth, Me.f_fontHeight, Me.f_anchor)
+        graphics_.setColor(Me.getBasicColorP().intValue())
+        graphics_.drawString(Me.f_text, (width >> 1) - Me.f_topScoresWidth, Me.f_fontHeight, Me.f_anchor)
         End Sub
     
 
-        Public Overloads Overrides Sub setBasicColorP(ByVal basicColor As BasicColor)
-        Me.f_basicColor = basicColor
+        Public Overloads Overrides Sub setBasicColorP(ByVal basicColor_ As BasicColor)
+        Me.f_basicColor = basicColor_
         End Sub
     
 

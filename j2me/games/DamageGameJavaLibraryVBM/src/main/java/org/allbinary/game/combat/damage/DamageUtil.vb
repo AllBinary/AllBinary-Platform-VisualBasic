@@ -45,20 +45,20 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Sub process(ByVal damageableInterface As DamageableInterface, ByVal damageableInterface2 As DamageableInterface)
-        damageableInterface.damage(damageableInterface2.getDamage(0), 0)
+        Public Overridable Overloads Sub process(ByVal damageableInterface_ As DamageableInterface, ByVal damageableInterface2 As DamageableInterface)
+        damageableInterface_.damage(damageableInterface2.getDamage(0), 0)
         End Sub
     
 
-        Public Overridable Overloads Sub debugDamage(ByVal collidableInterfaceCompositeInterface1 As CollidableCompositeLayer, ByVal collidableInterfaceCompositeInterface As CollidableCompositeLayer)
-        Dim collidableDestroyableDamageableLayer As CollidableDestroyableDamageableLayer = CType(collidableInterfaceCompositeInterface, CollidableDestroyableDamageableLayer)
-        Dim damage As Integer = collidableDestroyableDamageableLayer.getDamage(0)
+        Public Overridable Overloads Sub debugDamage(ByVal collidableInterfaceCompositeInterface1 As CollidableCompositeLayer, ByVal collidableInterfaceCompositeInterface_ As CollidableCompositeLayer)
+        Dim collidableDestroyableDamageableLayer_ As CollidableDestroyableDamageableLayer = CType(collidableInterfaceCompositeInterface_, CollidableDestroyableDamageableLayer)
+        Dim damage As Integer = collidableDestroyableDamageableLayer_.getDamage(0)
         If damage > 20000 Then
             Dim stringBuffer As StringMaker = New StringMaker()
             stringBuffer.append("Collision ")
             stringBuffer.append(JR.toString(collidableInterfaceCompositeInterface1))
             stringBuffer.append(" with: ")
-            stringBuffer.append(JR.toString(collidableInterfaceCompositeInterface))
+            stringBuffer.append(JR.toString(collidableInterfaceCompositeInterface_))
             stringBuffer.append(" damage: ")
             stringBuffer.appendint(damage)
             Me.f_logUtil.putF(JR.toString(stringBuffer), collidableInterfaceCompositeInterface1, Me.f_COLLIDE)

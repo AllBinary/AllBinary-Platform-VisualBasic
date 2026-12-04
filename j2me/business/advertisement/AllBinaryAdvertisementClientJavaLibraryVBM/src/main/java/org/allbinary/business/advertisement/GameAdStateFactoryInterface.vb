@@ -21,7 +21,7 @@ Imports Microsoft.VisualBasic
 Namespace AllBinary
 
     Public Interface GameAdStateFactoryInterface
-        Overloads Function getInstanceForApp(ByVal softwareInformation As SoftwareInformation) As GameAdStateBase
+        Overloads Function getInstanceForApp(ByVal softwareInformation_ As SoftwareInformation) As GameAdStateBase
     End Interface
 
 End Namespace

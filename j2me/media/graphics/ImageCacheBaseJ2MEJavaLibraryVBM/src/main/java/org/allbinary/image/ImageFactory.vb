@@ -46,14 +46,14 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Function createImageFromInputStream(ByVal key As Object, ByVal inputStream As InputStream) As Image
-        Dim image As Image = MIDPUtil.getInstance().createImageFromInputStream(inputStream)
-        Return image
+        Public Overridable Overloads Function createImageFromInputStream(ByVal key As Object, ByVal inputStream_ As InputStream) As Image
+        Dim image_ As Image = MIDPUtil.getInstance().createImageFromInputStream(inputStream_)
+        Return image_
         End Function
     
 
-        Public Overridable Overloads Function createImageFromInputStream(ByVal inputStream As InputStream) As Image
-        Return MIDPUtil.getInstance().createImageFromInputStream(inputStream)
+        Public Overridable Overloads Function createImageFromInputStream(ByVal inputStream_ As InputStream) As Image
+        Return MIDPUtil.getInstance().createImageFromInputStream(inputStream_)
         End Function
     End Class
 

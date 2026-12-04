@@ -28,9 +28,9 @@ Namespace AllBinary
         Overloads Function getPageNumber() As Integer
         Overloads Function getProductsPerPage() As Integer
         Overloads Function getSearchParams() As HashMap
-        Overloads Sub setCategory(ByVal advertisementCategoryInterface As AdvertisementCategoryInterface)
+        Overloads Sub setCategory(ByVal advertisementCategoryInterface_ As AdvertisementCategoryInterface)
         Overloads Sub setSizeConstraints(ByVal twoDimensionConstraintsInterface As TwoDimensionalConstraintInterface)
-        Overloads Sub setPricingConstraints(ByVal priceConstraintInterface As PriceConstraintInterface)
+        Overloads Sub setPricingConstraints(ByVal priceConstraintInterface_ As PriceConstraintInterface)
         Overloads Sub setPageNumber(ByVal pageNumber As Integer)
         Overloads Sub setProductsPerPage(ByVal productsPerPage As Integer)
         Overloads Sub setSearchParams(ByVal columnAndKeywordHashMap As HashMap)

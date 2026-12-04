@@ -31,7 +31,7 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Function build(ByVal context As Context, ByVal command As Command, ByVal message As String, ByVal [integer] As Object, ByVal pendingIntent As PendingIntent) As Parcelable
+        Public Overridable Overloads Function build(ByVal context As Context, ByVal command_ As Command, ByVal message As String, ByVal integer_ As Object, ByVal pendingIntent As PendingIntent) As Parcelable
         Return NullParcelable.f_NULL_PARCELABLE
         End Function
     End Class

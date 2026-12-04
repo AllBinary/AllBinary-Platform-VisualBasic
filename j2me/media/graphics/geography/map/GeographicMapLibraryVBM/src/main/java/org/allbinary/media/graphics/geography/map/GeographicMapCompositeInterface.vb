@@ -23,7 +23,7 @@ Namespace AllBinary
     Public Interface GeographicMapCompositeInterface
         Overloads Function geographicMapCellTypeArray() As GeographicMapCellType()
         Overloads Function getGeographicMapInterface() As BasicGeographicMap()
-        Overloads Sub setGeographicMapInterface(ByVal geographicMapInterface As BasicGeographicMap())
+        Overloads Sub setGeographicMapInterface(ByVal geographicMapInterface_ As BasicGeographicMap())
     End Interface
 
 End Namespace

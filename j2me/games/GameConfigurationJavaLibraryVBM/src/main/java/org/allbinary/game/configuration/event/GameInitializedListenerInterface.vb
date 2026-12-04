@@ -22,7 +22,7 @@ Namespace AllBinary
 
     Public Interface GameInitializedListenerInterface
         Inherits EventListenerInterface
-        Overloads Sub onGameInitialized(ByVal gameInitializedEvent As GameInitializedEvent)
+        Overloads Sub onGameInitialized(ByVal gameInitializedEvent_ As GameInitializedEvent)
     End Interface
 
 End Namespace

@@ -58,10 +58,10 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Sub process(ByVal imageProcessorInput As ImageProcessorInput, ByVal totalFrames As Integer, ByVal totalAnimations As Integer, ByVal widthReduction As Integer, ByVal heightReduction As Integer, ByVal increaseWidth As Integer, ByVal increaseHeight As Integer, ByVal spriteType As String, ByVal visitor As ImageProcessedVisitor)
+        Public Overridable Overloads Sub process(ByVal imageProcessorInput_ As ImageProcessorInput, ByVal totalFrames As Integer, ByVal totalAnimations As Integer, ByVal widthReduction As Integer, ByVal heightReduction As Integer, ByVal increaseWidth As Integer, ByVal increaseHeight As Integer, ByVal spriteType As String, ByVal visitor As ImageProcessedVisitor)
         Dim bufferedImage As BufferedImage = Nothing
         Dim generatedBufferedImageArray As BufferedImage()() = Nothing
-        Dim bufferedImageArray As BufferedImage() = imageProcessorInput.getBufferedImageArray()
+        Dim bufferedImageArray As BufferedImage() = imageProcessorInput_.getBufferedImageArray()
         If True Then
         Dim index As Integer = 0
         Do While index < bufferedImageArray.Length
@@ -75,7 +75,7 @@ Namespace AllBinary
                 generatedBufferedImageArray = JR.newArray2(Of BufferedImage)(rows, columns)
                 Me.f_logUtil.putF("Processing Individual Cells columns: " & JR.str(columns) & " rows: " & JR.str(rows), Me, Me.f_commonStrings.f_RUN)
                 Me.f_logUtil.putF("Processing Individual Cells cellHeight: " & JR.str(cellHeight) & " cellWidth: " & JR.str(cellWidth), Me, Me.f_commonStrings.f_RUN)
-                Dim imageUtil As ImageUtil = ImageUtil.getInstance()
+                Dim imageUtil_ As ImageUtil = ImageUtil.getInstance()
                 Dim nameEnding As String = Nothing
                 Dim x As Integer = 0
                 Dim y As Integer = 0
@@ -89,7 +89,7 @@ Namespace AllBinary
                         x = cellWidth * index3
                         generatedBufferedImageArray(index2)(index3) = bufferedImage.getSubimage(x + widthReduction, y + heightReduction, cellWidth - (widthReduction * 2), cellHeight - (heightReduction * 2))
                         If (increaseWidth <> 0) OrElse (increaseHeight <> 0) Then
-                            generatedBufferedImageArray(index2)(index3) = imageUtil.createBufferedImageAllowTranslate(generatedBufferedImageArray(index2)(index3), cellWidth + increaseWidth, cellHeight + increaseHeight, False, True)
+                            generatedBufferedImageArray(index2)(index3) = imageUtil_.createBufferedImageAllowTranslate(generatedBufferedImageArray(index2)(index3), cellWidth + increaseWidth, cellHeight + increaseHeight, False, True)
                         End If
                         nameEnding = JR.toString(New StringMaker().appendint(index2).append(Me.f_commonSeps.f_UNDERSCORE).appendint(index3))
                         visitor.visit(generatedBufferedImageArray(index2)(index3), nameEnding, index)
@@ -104,11 +104,11 @@ Namespace AllBinary
                 End If
                 jbreak6:
                 Me.f_logUtil.putF("Processing Rows from Cells", Me, Me.f_commonStrings.f_RUN)
-                Dim imageUnifierProperties As ImageUnifierProperties = New ImageUnifierProperties()
-                imageUnifierProperties.setRows(JInteger.valueOf(1))
-                imageUnifierProperties.setColumns(JInteger.valueOf(columns))
-                Dim imageUnifierCell As ImageUnifierCell = New ImageUnifierCell(JInteger.valueOf(cellWidth - (2 * widthReduction)), JInteger.valueOf(cellHeight - (2 * heightReduction)))
-                imageUnifierProperties.setImageUnifierCell(imageUnifierCell)
+                Dim imageUnifierProperties_ As ImageUnifierProperties = New ImageUnifierProperties()
+                imageUnifierProperties_.setRows(JInteger.valueOf(1))
+                imageUnifierProperties_.setColumns(JInteger.valueOf(columns))
+                Dim imageUnifierCell_ As ImageUnifierCell = New ImageUnifierCell(JInteger.valueOf(cellWidth - (2 * widthReduction)), JInteger.valueOf(cellHeight - (2 * heightReduction)))
+                imageUnifierProperties_.setImageUnifierCell(imageUnifierCell_)
                 If True Then
                 Dim index2 As Integer = 0
                 Do While index2 < rows
@@ -124,7 +124,7 @@ Namespace AllBinary
                     Loop
                     End If
                     jbreak9:
-                    Dim generatedBufferedImage As BufferedImage = ImageUnifierUtil.getInstance().getImage(tempBufferedImageArray, imageUnifierProperties)
+                    Dim generatedBufferedImage As BufferedImage = ImageUnifierUtil.getInstance().getImage(tempBufferedImageArray, imageUnifierProperties_)
                     visitor.visit(generatedBufferedImage, nameEnding, index)
                 jcontinue8:
                     index2 += 1
@@ -167,11 +167,11 @@ Namespace AllBinary
                 Loop
                 End If
                 jbreak2:
-                Dim imageUnifierProperties As ImageUnifierProperties = New ImageUnifierProperties()
-                imageUnifierProperties.setRows(JInteger.valueOf(1))
-                imageUnifierProperties.setColumns(JInteger.valueOf(columns))
-                Dim imageUnifierCell As ImageUnifierCell = New ImageUnifierCell(JInteger.valueOf(cellWidth - (2 * widthReduction)) + increaseWidth, JInteger.valueOf((cellHeight - (2 * heightReduction)) + increaseHeight))
-                imageUnifierProperties.setImageUnifierCell(imageUnifierCell)
+                Dim imageUnifierProperties_ As ImageUnifierProperties = New ImageUnifierProperties()
+                imageUnifierProperties_.setRows(JInteger.valueOf(1))
+                imageUnifierProperties_.setColumns(JInteger.valueOf(columns))
+                Dim imageUnifierCell_ As ImageUnifierCell = New ImageUnifierCell(JInteger.valueOf(cellWidth - (2 * widthReduction)) + increaseWidth, JInteger.valueOf((cellHeight - (2 * heightReduction)) + increaseHeight))
+                imageUnifierProperties_.setImageUnifierCell(imageUnifierCell_)
                 Me.f_logUtil.putF("Processing Rows from Cells for each Direction", Me, Me.f_commonStrings.f_RUN)
                 If True Then
                 Dim index2 As Integer = 0
@@ -188,7 +188,7 @@ Namespace AllBinary
                     Loop
                     End If
                     jbreak5:
-                    Dim generatedBufferedImage As BufferedImage = ImageUnifierUtil.getInstance().getImage(tempBufferedImageArray, imageUnifierProperties)
+                    Dim generatedBufferedImage As BufferedImage = ImageUnifierUtil.getInstance().getImage(tempBufferedImageArray, imageUnifierProperties_)
                     visitor.visit(generatedBufferedImage, nameEnding, index)
                 jcontinue4:
                     index2 += 1

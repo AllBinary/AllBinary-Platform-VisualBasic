@@ -29,8 +29,8 @@ Namespace AllBinary
         End Sub
     
 
-        Public Sub New(ByVal hashtable As ABHashtable, ByVal ownerLayerInterface As AllBinaryLayer, ByVal gameInput As GameInput)
-            MyBase.New(hashtable, ownerLayerInterface, gameInput)
+        Public Sub New(ByVal hashtable_ As ABHashtable, ByVal ownerLayerInterface As AllBinaryLayer, ByVal gameInput_ As GameInput)
+            MyBase.New(hashtable_, ownerLayerInterface, gameInput_)
             Me.jfields_RandomPatrolAI()
         
         Me.updateRandomDistance()
@@ -42,7 +42,7 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overloads Overrides Sub processAI(ByVal allBinaryLayerManager As AllBinaryLayerManager)
+        Public Overloads Overrides Sub processAI(ByVal allBinaryLayerManager_ As AllBinaryLayerManager)
         MyBase.update()
         MyBase.processKeyAI(Me.f_keyDirection)
         If Me.f_changedDirection Then

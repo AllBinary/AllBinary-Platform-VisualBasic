@@ -41,17 +41,17 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Sub updateMeasurement(ByVal graphics As Graphics)
-        Dim labelWidth As Integer = graphics.getFont().stringWidth(Me.f_LABEL) - JString.length(Me.f_LABEL)
+        Public Overridable Overloads Sub updateMeasurement(ByVal graphics_ As Graphics)
+        Dim labelWidth As Integer = graphics_.getFont().stringWidth(Me.f_LABEL) - JString.length(Me.f_LABEL)
         Me.f_valueX = labelWidth + Me.f_labelX
         Me.f_myFontProcessor = MyFontProcessor.getInstance()
         End Sub
     
 
-        Public Overridable Overloads Sub paint(ByVal graphics As Graphics, ByVal y As Integer)
-        Me.f_myFontProcessor.process(graphics)
-        graphics.drawString(Me.f_LABEL, Me.f_labelX, y, 0)
-        graphics.drawString(Me.f_value, Me.f_valueX, y, 0)
+        Public Overridable Overloads Sub paint(ByVal graphics_ As Graphics, ByVal y As Integer)
+        Me.f_myFontProcessor.process(graphics_)
+        graphics_.drawString(Me.f_LABEL, Me.f_labelX, y, 0)
+        graphics_.drawString(Me.f_value, Me.f_valueX, y, 0)
         End Sub
     
 

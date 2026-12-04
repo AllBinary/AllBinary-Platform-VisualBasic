@@ -47,10 +47,10 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Function loadFileAsList(ByVal file As AbFile, ByVal max As Integer, ByVal byteArray1 As SByte()) As BasicArrayList
-        Dim inputStream As AbFileInputStream = Nothing
+        Public Overridable Overloads Function loadFileAsList(ByVal file_ As AbFile, ByVal max As Integer, ByVal byteArray1 As SByte()) As BasicArrayList
+        Dim inputStream_ As AbFileInputStream = Nothing
         Try
-            inputStream = AbFileInputStream.createFromAbFile(file)
+            inputStream_ = AbFileInputStream.createFromAbFile(file_)
         Catch jex1 As System.Exception
             Dim jt1 As Object = JR.throwable(jex1)
             If TypeOf jt1 Is JException Then
@@ -60,7 +60,7 @@ Namespace AllBinary
                 Throw
             End If
         End Try
-        Return SimpleFileUtil.getInstance().loadFileAsList(inputStream, max, byteArray1)
+        Return SimpleFileUtil.getInstance().loadFileAsList(inputStream_, max, byteArray1)
         End Function
     End Class
 

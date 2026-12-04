@@ -36,16 +36,16 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Function encapsulate(ByVal image As Image) As Image
-        Return image
+        Public Overridable Overloads Function encapsulate(ByVal image_ As Image) As Image
+        Return image_
         End Function
     
 
-        Public Overridable Overloads Sub updateGL(ByVal gl As GL, ByVal image As Image)
+        Public Overridable Overloads Sub updateGL(ByVal gl_ As GL, ByVal image_ As Image)
         End Sub
     
 
-        Public Overridable Overloads Sub update(ByVal graphics As Graphics, ByVal image As Image)
+        Public Overridable Overloads Sub update(ByVal graphics_ As Graphics, ByVal image_ As Image)
         End Sub
     End Class
 

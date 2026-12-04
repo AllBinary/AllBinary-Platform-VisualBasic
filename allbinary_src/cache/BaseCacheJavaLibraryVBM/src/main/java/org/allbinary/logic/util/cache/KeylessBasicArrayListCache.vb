@@ -58,12 +58,12 @@ Namespace AllBinary
 
         Public Overloads Overrides Sub clear()
         MyBase.clear()
-        Dim basicArrayList As BasicArrayList = Nothing
+        Dim basicArrayList_ As BasicArrayList = Nothing
         If True Then
         Dim index As Integer = Me.f_list.size() - 1
         Do While index >= 0
-            basicArrayList = (CType(Me.f_list.f_objectArray(index), BasicArrayList))
-            basicArrayList.clear()
+            basicArrayList_ = (CType(Me.f_list.f_objectArray(index), BasicArrayList))
+            basicArrayList_.clear()
         jcontinue1:
             index -= 1
         Loop
@@ -77,13 +77,13 @@ Namespace AllBinary
         stringBuffer.append("S: ")
         stringBuffer.appendint(Me.f_list.size())
         Dim S_LABEL As String = " s: "
-        Dim basicArrayList As BasicArrayList = Nothing
+        Dim basicArrayList_ As BasicArrayList = Nothing
         If True Then
         Dim index As Integer = Me.f_list.size() - 1
         Do While index >= 0
             stringBuffer.append(S_LABEL)
-            basicArrayList = (CType(Me.f_list.f_objectArray(index), BasicArrayList))
-            stringBuffer.appendint(basicArrayList.size())
+            basicArrayList_ = (CType(Me.f_list.f_objectArray(index), BasicArrayList))
+            stringBuffer.appendint(basicArrayList_.size())
         jcontinue2:
             index -= 1
         Loop

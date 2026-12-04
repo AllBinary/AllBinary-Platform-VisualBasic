@@ -26,11 +26,11 @@ Namespace AllBinary
         Public f_motionRectangles As MotionRectangles
     
 
-        Public Sub New(ByVal anyType As Object, ByVal frame As Object, ByVal motionRectangles As MotionRectangles)
+        Public Sub New(ByVal anyType As Object, ByVal frame As Object, ByVal motionRectangles_ As MotionRectangles)
             MyBase.New(anyType)
         
         Me.f_frame = frame
-        Me.setMotionRectangles(motionRectangles)
+        Me.setMotionRectangles(motionRectangles_)
         End Sub
     
 
@@ -39,8 +39,8 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Sub setMotionRectangles(ByVal motionRectangles As MotionRectangles)
-        Me.f_motionRectangles = motionRectangles
+        Public Overridable Overloads Sub setMotionRectangles(ByVal motionRectangles_ As MotionRectangles)
+        Me.f_motionRectangles = motionRectangles_
         End Sub
     
 

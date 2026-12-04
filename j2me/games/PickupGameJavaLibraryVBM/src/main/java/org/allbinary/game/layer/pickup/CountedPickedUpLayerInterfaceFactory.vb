@@ -31,8 +31,8 @@ Namespace AllBinary
         End Sub
     
 
-        Public Sub New(ByVal pickeUpLayerType As PickedUpLayerType, ByVal iconLayer As IconLayer, ByVal animationInterface As Animation)
-            MyBase.New(pickeUpLayerType, iconLayer, animationInterface)
+        Public Sub New(ByVal pickeUpLayerType As PickedUpLayerType, ByVal iconLayer_ As IconLayer, ByVal animationInterface_ As Animation)
+            MyBase.New(pickeUpLayerType, iconLayer_, animationInterface_)
         
         Dim list As BasicArrayList = CountedPickedUpLayerInterfaceFactoryPool.getInstance().getList()
         Me.f_id = list.size()
@@ -40,7 +40,7 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Function getNextInstance(ByVal hashtable As ABHashtable, ByVal x As Integer, ByVal y As Integer, ByVal z As Integer) As AllBinaryLayer
+        Public Overridable Overloads Function getNextInstance(ByVal hashtable_ As ABHashtable, ByVal x As Integer, ByVal y As Integer, ByVal z As Integer) As AllBinaryLayer
         Throw JR.toThrow(New JException(CommonStrings.getInstance().f_NOT_IMPLEMENTED))
         End Function
     

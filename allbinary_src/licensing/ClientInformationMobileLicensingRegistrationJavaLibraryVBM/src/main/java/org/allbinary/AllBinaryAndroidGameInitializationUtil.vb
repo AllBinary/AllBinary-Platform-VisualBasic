@@ -27,12 +27,12 @@ Namespace AllBinary
     
 
         Public Shared Overloads Sub init()
-        Dim resourceUtil As ResourceUtil = ResourceUtil.getInstance()
-        Dim androidResources As AndroidResources = AndroidResources.getInstance()
-        Dim licenseInitInfoUtil As LicenseInitInfoUtil = LicenseInitInfoUtil.getInstance()
-        resourceUtil.addResource(licenseInitInfoUtil.f_INITFILENAME, JInteger.valueOf(AndroidResources.f_raw.f_licenseinitdata))
-        resourceUtil.addResource(PartnerIdentifierFileUtil.getInstance().f_FILE_NAME, JInteger.valueOf(AndroidResources.f_raw.f_partner))
-        resourceUtil.addResource(licenseInitInfoUtil.f_ABOUT, JInteger.valueOf(AndroidResources.f_raw.f_about))
+        Dim resourceUtil_ As ResourceUtil = ResourceUtil.getInstance()
+        Dim androidResources_ As AndroidResources = AndroidResources.getInstance()
+        Dim licenseInitInfoUtil_ As LicenseInitInfoUtil = LicenseInitInfoUtil.getInstance()
+        resourceUtil_.addResource(licenseInitInfoUtil_.f_INITFILENAME, JInteger.valueOf(AndroidResources.f_raw.f_licenseinitdata))
+        resourceUtil_.addResource(PartnerIdentifierFileUtil.getInstance().f_FILE_NAME, JInteger.valueOf(AndroidResources.f_raw.f_partner))
+        resourceUtil_.addResource(licenseInitInfoUtil_.f_ABOUT, JInteger.valueOf(AndroidResources.f_raw.f_about))
         End Sub
     End Class
 

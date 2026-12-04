@@ -27,11 +27,11 @@ Namespace AllBinary
         End Sub
     
 
-        Public Shared Overloads Function [get](ByVal document As Document, ByVal errorText As String) As Node
+        Public Shared Overloads Function [get](ByVal document_ As Document, ByVal errorText As String) As Node
         Try
-            Dim node As Node = document.createElement(ErrorData.getInstance().f_NAME)
-            node.appendChild(ModDomHelper.createNameValueNodes(document, ErrorData.getInstance().f_TEXT, errorText))
-            Return node
+            Dim node_ As Node = document_.createElement(ErrorData.getInstance().f_NAME)
+            node_.appendChild(ModDomHelper.createNameValueNodes(document_, ErrorData.getInstance().f_TEXT, errorText))
+            Return node_
         Catch jex1 As System.Exception
             Dim jt1 As Object = JR.throwable(jex1)
             If TypeOf jt1 Is JException Then

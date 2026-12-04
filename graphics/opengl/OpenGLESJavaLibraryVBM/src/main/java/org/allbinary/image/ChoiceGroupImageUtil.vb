@@ -37,16 +37,16 @@ Namespace AllBinary
     
 
         Public Overridable Overloads Sub init()
-        Dim features As Features = Features.getInstance()
+        Dim features_ As Features = Features.getInstance()
         Dim choiceGroupFactory As ChoiceGroupImageFactory = ChoiceGroupImageFactory.getInstance()
         Dim imageArray As Image() = choiceGroupFactory.getImageArray()
-        If features.isDefault(OpenGLFeatureFactory.getInstance().f_OPENGL) Then
-            Dim preResourceImageUtil As PreResourceImageUtil = PreResourceImageUtil.getInstance()
+        If features_.isDefault(OpenGLFeatureFactory.getInstance().f_OPENGL) Then
+            Dim preResourceImageUtil_ As PreResourceImageUtil = PreResourceImageUtil.getInstance()
             Dim size As Integer = imageArray.Length
             If True Then
             Dim index As Integer = 0
             Do While index < size
-                imageArray(index) = preResourceImageUtil.encapsulate(imageArray(index))
+                imageArray(index) = preResourceImageUtil_.encapsulate(imageArray(index))
             jcontinue1:
                 index += 1
             Loop
@@ -57,17 +57,17 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Sub update(ByVal gl As GL)
-        Dim features As Features = Features.getInstance()
+        Public Overridable Overloads Sub update(ByVal gl_ As GL)
+        Dim features_ As Features = Features.getInstance()
         Dim choiceGroupFactory As ChoiceGroupImageFactory = ChoiceGroupImageFactory.getInstance()
         Dim imageArray As Image() = choiceGroupFactory.getImageArray()
-        If features.isDefault(OpenGLFeatureFactory.getInstance().f_OPENGL) Then
-            Dim preResourceImageUtil As PreResourceImageUtil = PreResourceImageUtil.getInstance()
+        If features_.isDefault(OpenGLFeatureFactory.getInstance().f_OPENGL) Then
+            Dim preResourceImageUtil_ As PreResourceImageUtil = PreResourceImageUtil.getInstance()
             Dim size As Integer = imageArray.Length
             If True Then
             Dim index As Integer = 0
             Do While index < size
-                preResourceImageUtil.updateGL(gl, imageArray(index))
+                preResourceImageUtil_.updateGL(gl_, imageArray(index))
             jcontinue2:
                 index += 1
             Loop
@@ -78,17 +78,17 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Sub update(ByVal graphics As Graphics)
-        Dim features As Features = Features.getInstance()
+        Public Overridable Overloads Sub update(ByVal graphics_ As Graphics)
+        Dim features_ As Features = Features.getInstance()
         Dim choiceGroupFactory As ChoiceGroupImageFactory = ChoiceGroupImageFactory.getInstance()
         Dim imageArray As Image() = choiceGroupFactory.getImageArray()
-        If features.isDefault(OpenGLFeatureFactory.getInstance().f_OPENGL) Then
-            Dim preResourceImageUtil As PreResourceImageUtil = PreResourceImageUtil.getInstance()
+        If features_.isDefault(OpenGLFeatureFactory.getInstance().f_OPENGL) Then
+            Dim preResourceImageUtil_ As PreResourceImageUtil = PreResourceImageUtil.getInstance()
             Dim size As Integer = imageArray.Length
             If True Then
             Dim index As Integer = 0
             Do While index < size
-                preResourceImageUtil.update(graphics, imageArray(index))
+                preResourceImageUtil_.update(graphics_, imageArray(index))
             jcontinue3:
                 index += 1
             Loop

@@ -36,9 +36,9 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Sub dispose(ByVal resource As Resource)
-        If Not (resource.isDisposed()) Then
-            resource.dispose()
+        Public Overridable Overloads Sub dispose(ByVal resource_ As Resource)
+        If Not (resource_.isDisposed()) Then
+            resource_.dispose()
         End If
         End Sub
     End Class

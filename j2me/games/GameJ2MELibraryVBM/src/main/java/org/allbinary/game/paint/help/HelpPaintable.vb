@@ -44,22 +44,22 @@ Namespace AllBinary
         End Sub
     
 
-        Public Sub New(ByVal title As String, ByVal backgroundBasicColor As BasicColor, ByVal basicColor As BasicColor)
+        Public Sub New(ByVal title As String, ByVal backgroundBasicColor As BasicColor, ByVal basicColor_ As BasicColor)
             Me.jfields_HelpPaintable()
         Me.f_title = title
-        Me.f_basicColor = basicColor
+        Me.f_basicColor = basicColor_
         End Sub
     
 
-        Public Overridable Overloads Sub updateMeasurement(ByVal graphics As Graphics)
-        Dim font As Font = graphics.getFont()
-        Me.f_titleBeginWidth = (font.stringWidth(Me.f_title) >> 1)
-        Me.f_charHeight = font.getHeight()
+        Public Overridable Overloads Sub updateMeasurement(ByVal graphics_ As Graphics)
+        Dim font_ As Font = graphics_.getFont()
+        Me.f_titleBeginWidth = (font_.stringWidth(Me.f_title) >> 1)
+        Me.f_charHeight = font_.getHeight()
         Dim size As Integer = Me.f_inputInfo.Length
         If True Then
         Dim index As Integer = 0
         Do While index < size
-            Me.f_beginWidthArray(index) = (font.stringWidth(Me.f_inputInfo(index)) >> 1)
+            Me.f_beginWidthArray(index) = (font_.stringWidth(Me.f_inputInfo(index)) >> 1)
         jcontinue1:
             index += 1
         Loop
@@ -76,16 +76,16 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overloads Overrides Sub paint(ByVal graphics As Graphics)
-        Me.f_myFontProcessor.process(graphics)
+        Public Overloads Overrides Sub paint(ByVal graphics_ As Graphics)
+        Me.f_myFontProcessor.process(graphics_)
         Dim halfWidth As Integer = Me.f_displayInfo.getLastHalfWidth()
-        graphics.setColor(Me.f_basicColor.intValue())
-        graphics.drawString(Me.f_title, halfWidth - Me.f_titleBeginWidth, Me.f_charHeight, Me.f_anchor)
+        graphics_.setColor(Me.f_basicColor.intValue())
+        graphics_.drawString(Me.f_title, halfWidth - Me.f_titleBeginWidth, Me.f_charHeight, Me.f_anchor)
         Dim size As Integer = Me.f_inputInfo.Length
         If True Then
         Dim index As Integer = 0
         Do While index < size
-            graphics.drawString(Me.f_inputInfo(index), halfWidth - Me.f_beginWidthArray(index), (index + 3) * Me.f_charHeight, Me.f_anchor)
+            graphics_.drawString(Me.f_inputInfo(index), halfWidth - Me.f_beginWidthArray(index), (index + 3) * Me.f_charHeight, Me.f_anchor)
         jcontinue2:
             index += 1
         Loop

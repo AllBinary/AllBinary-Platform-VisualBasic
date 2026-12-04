@@ -44,9 +44,9 @@ Namespace AllBinary
         End Sub
     
 
-        Public Sub New(ByVal captionImage As Image, ByVal spriteMovieImage As Image, ByVal soundInterface As Sound, ByVal frameWidth As Integer, ByVal frameHeight As Integer, ByVal captionDx As Integer, ByVal captionDy As Integer, ByVal dx As Integer, ByVal dy As Integer, ByVal time As Integer, ByVal animationBehaviorFactory As AnimationBehaviorFactory)
+        Public Sub New(ByVal captionImage As Image, ByVal spriteMovieImage As Image, ByVal soundInterface_ As Sound, ByVal frameWidth As Integer, ByVal frameHeight As Integer, ByVal captionDx As Integer, ByVal captionDy As Integer, ByVal dx As Integer, ByVal dy As Integer, ByVal time As Integer, ByVal animationBehaviorFactory_ As AnimationBehaviorFactory)
             Me.jfields_ImageCaptionIndexedAnimationFactory()
-        If JR.same(animationBehaviorFactory, AnimationBehaviorFactory.getInstance()) Then
+        If JR.same(animationBehaviorFactory_, AnimationBehaviorFactory.getInstance()) Then
             ForcedLogUtil.log("Using default AnimationBehaviorFactory with IndexedAnimationFactory", Me)
         End If
         Me.f_captionImage = captionImage
@@ -58,26 +58,26 @@ Namespace AllBinary
         Me.f_dx = dx
         Me.f_dy = dy
         Me.f_time = time
-        Me.f_soundInterface = soundInterface
-        Me.f_animationBehaviorFactory = animationBehaviorFactory
+        Me.f_soundInterface = soundInterface_
+        Me.f_animationBehaviorFactory = animationBehaviorFactory_
         End Sub
     
 
         Public Overridable Overloads Function getInstance(ByVal instanceId As Integer) As Animation
         Dim scaledImage As Image = Me.f_animationFactoryImageScaleUtil.createImage(Me.f_captionImage, Me.f_captionImage.getWidth(), Me.f_captionImage.getHeight(), Me.f_scaleProperties.f_scaleWidth, Me.f_scaleProperties.f_scaleHeight)
-        Dim animationInterface As Animation = New ImageAnimation(scaledImage, Me.f_animationBehaviorFactory.getOrCreateInstance())
-        Dim sprite As Sprite = Me.f_animationFactorySpriteScaleUtil.createImage(Me.f_spriteMovieImage, Me.f_frameWidth, Me.f_frameHeight, Me.f_scaleProperties.f_scaleWidth, Me.f_scaleProperties.f_scaleHeight)
-        Dim movieIndexedAnimationInterface As IndexedAnimation = New SpriteIndexedAnimation(sprite, Me.f_spriteMovieImage, BasicColorUtil.getInstance().f_ZERO_ARRAY, Me.f_animationBehaviorFactory.getOrCreateInstance())
-        Dim player As Player = Me.f_soundInterface.getPlayerP()
-        If player Is Nothing Then
+        Dim animationInterface_ As Animation = New ImageAnimation(scaledImage, Me.f_animationBehaviorFactory.getOrCreateInstance())
+        Dim sprite_ As Sprite = Me.f_animationFactorySpriteScaleUtil.createImage(Me.f_spriteMovieImage, Me.f_frameWidth, Me.f_frameHeight, Me.f_scaleProperties.f_scaleWidth, Me.f_scaleProperties.f_scaleHeight)
+        Dim movieIndexedAnimationInterface As IndexedAnimation = New SpriteIndexedAnimation(sprite_, Me.f_spriteMovieImage, BasicColorUtil.getInstance().f_ZERO_ARRAY, Me.f_animationBehaviorFactory.getOrCreateInstance())
+        Dim player_ As Player = Me.f_soundInterface.getPlayerP()
+        If player_ Is Nothing Then
             Throw JR.toThrow(New JException("Sound Was not Initialized"))
         End If
-        Return New CaptionIndexedAnimation(animationInterface, movieIndexedAnimationInterface, player, Me.f_captionDx, Me.f_captionDy, Me.f_dx, Me.f_dy, Me.f_time, Me.f_animationBehaviorFactory.getOrCreateInstance())
+        Return New CaptionIndexedAnimation(animationInterface_, movieIndexedAnimationInterface, player_, Me.f_captionDx, Me.f_captionDy, Me.f_dx, Me.f_dy, Me.f_time, Me.f_animationBehaviorFactory.getOrCreateInstance())
         End Function
     
 
-        Public Overridable Overloads Sub setInitialScale(ByVal scaleProperties As ScaleProperties)
-        Me.f_scaleProperties = scaleProperties
+        Public Overridable Overloads Sub setInitialScale(ByVal scaleProperties_ As ScaleProperties)
+        Me.f_scaleProperties = scaleProperties_
         End Sub
 
         Private Function jimpl_AnimationInterfaceFactoryInterface_getInstance_1(ByVal jp0 As Integer) As Animation Implements AnimationInterfaceFactoryInterface.getInstance

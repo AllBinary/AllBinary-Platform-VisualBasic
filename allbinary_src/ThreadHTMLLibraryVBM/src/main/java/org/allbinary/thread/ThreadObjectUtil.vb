@@ -42,8 +42,8 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Sub processThread(ByVal runnable As Runnable)
-        runnable.run()
+        Public Overridable Overloads Sub processThread(ByVal runnable_ As Runnable)
+        runnable_.run()
         End Sub
     End Class
 

@@ -37,8 +37,8 @@ Namespace AllBinary
         Public Sub New(ByVal name As String, ByVal jPanel As JPanel)
         Me.f_name = name
         Me.f_jPanel = jPanel
-        Dim url As URL = JR.getClass(Me).getResource("/help/Help.hs")
-        Me.f_helpSet = JavaHelpUtil.getInstance().getHelpSet(url)
+        Dim url_ As URL = JR.getClass(Me).getResource("/help/Help.hs")
+        Me.f_helpSet = JavaHelpUtil.getInstance().getHelpSet(url_)
         End Sub
     
 

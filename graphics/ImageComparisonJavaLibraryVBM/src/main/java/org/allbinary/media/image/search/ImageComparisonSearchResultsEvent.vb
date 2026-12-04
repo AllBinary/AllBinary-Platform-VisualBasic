@@ -25,10 +25,10 @@ Namespace AllBinary
         Public f_imageComparisonSearch As ImageComparisonSearch
     
 
-        Public Sub New(ByVal anyType As Object, ByVal imageComparisonSearch As ImageComparisonSearch)
+        Public Sub New(ByVal anyType As Object, ByVal imageComparisonSearch_ As ImageComparisonSearch)
             MyBase.New(anyType)
         
-        Me.setImageComparisonSearch(imageComparisonSearch)
+        Me.setImageComparisonSearch(imageComparisonSearch_)
         End Sub
     
 
@@ -37,8 +37,8 @@ Namespace AllBinary
         End Function
     
 
-        Public Overloads Sub setImageComparisonSearch(ByVal imageComparisonSearch As ImageComparisonSearch)
-        Me.f_imageComparisonSearch = imageComparisonSearch
+        Public Overloads Sub setImageComparisonSearch(ByVal imageComparisonSearch_ As ImageComparisonSearch)
+        Me.f_imageComparisonSearch = imageComparisonSearch_
         End Sub
     End Class
 

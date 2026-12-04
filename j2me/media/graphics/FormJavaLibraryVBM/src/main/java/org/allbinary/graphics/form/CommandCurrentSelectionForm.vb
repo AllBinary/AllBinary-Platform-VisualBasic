@@ -41,9 +41,9 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overloads Overrides Sub updateMeasurement(ByVal graphics As Graphics)
-        Me.updateAll(graphics, Me.getAllitems())
-        MyBase.updateMeasurement(graphics)
+        Public Overloads Overrides Sub updateMeasurement(ByVal graphics_ As Graphics)
+        Me.updateAll(graphics_, Me.getAllitems())
+        MyBase.updateMeasurement(graphics_)
         End Sub
     
 
@@ -80,12 +80,12 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overloads Sub addAt(ByVal index As Integer, ByVal item As ABCustomItem)
-        Dim basicColorFactory As BasicColorFactory = BasicColorFactory.getInstance()
-        Dim buttonColor As BasicColor = basicColorFactory.f_TRANSPARENT_GREY
-        Dim selectedButtonColor As BasicColor = basicColorFactory.f_TRANSPARENT_RED
-        Dim width As Integer = item.getMinimumWidth()
-        Dim height As Integer = item.getMinimumHeight()
+        Public Overloads Sub addAt(ByVal index As Integer, ByVal item_ As ABCustomItem)
+        Dim basicColorFactory_ As BasicColorFactory = BasicColorFactory.getInstance()
+        Dim buttonColor As BasicColor = basicColorFactory_.f_TRANSPARENT_GREY
+        Dim selectedButtonColor As BasicColor = basicColorFactory_.f_TRANSPARENT_RED
+        Dim width As Integer = item_.getMinimumWidth()
+        Dim height As Integer = item_.getMinimumHeight()
         Dim adjustedBorder As Integer = 3
         Dim offset As Integer = -((Me.f_halfBorder + adjustedBorder))
         Dim rectWidth As Integer = (width + Me.f_border) - adjustedBorder
@@ -104,11 +104,11 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overloads Sub updateAll(ByVal graphics As Graphics, ByVal items As ABCustomItem())
+        Public Overloads Sub updateAll(ByVal graphics_ As Graphics, ByVal items As ABCustomItem())
         If True Then
         Dim index As Integer = items.Length
         Do While (JR.preDec(index)) >= 0
-            items(index).preMeasurement(graphics)
+            items(index).preMeasurement(graphics_)
             Me.updateAt(index, items(index))
         jcontinue4:
         Loop
@@ -117,60 +117,60 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overloads Sub updateAt(ByVal index As Integer, ByVal item As ABCustomItem)
-        Dim basicColorFactory As BasicColorFactory = BasicColorFactory.getInstance()
-        Dim buttonColor As BasicColor = basicColorFactory.f_TRANSPARENT_GREY
-        Dim selectedButtonColor As BasicColor = basicColorFactory.f_TRANSPARENT_RED
-        Dim width As Integer = item.getMinimumWidth()
-        Dim height As Integer = item.getMinimumHeight()
+        Public Overloads Sub updateAt(ByVal index As Integer, ByVal item_ As ABCustomItem)
+        Dim basicColorFactory_ As BasicColorFactory = BasicColorFactory.getInstance()
+        Dim buttonColor As BasicColor = basicColorFactory_.f_TRANSPARENT_GREY
+        Dim selectedButtonColor As BasicColor = basicColorFactory_.f_TRANSPARENT_RED
+        Dim width As Integer = item_.getMinimumWidth()
+        Dim height As Integer = item_.getMinimumHeight()
         Dim adjustedBorder As Integer = 3
         Dim offset As Integer = -((Me.f_halfBorder + adjustedBorder))
         Dim rectWidth As Integer = (width + Me.f_border) - adjustedBorder
         Dim rectHeight As Integer = (height + Me.f_border) - adjustedBorder
         If J2MEUtil.isJ2ME() OrElse J2MEUtil.isHTML() Then
-            Dim rectangleAdjustedAnimation As RectangleAdjustedAnimation = CType(Me.f_selectedAnimationArray(index), RectangleAdjustedAnimation)
-            rectangleAdjustedAnimation.setWidth(rectWidth)
-            rectangleAdjustedAnimation.setHeight(rectHeight)
-            rectangleAdjustedAnimation.setOffsetX(offset)
-            rectangleAdjustedAnimation.setOffsetY(offset)
-            rectangleAdjustedAnimation.setBasicColorP(selectedButtonColor)
+            Dim rectangleAdjustedAnimation_ As RectangleAdjustedAnimation = CType(Me.f_selectedAnimationArray(index), RectangleAdjustedAnimation)
+            rectangleAdjustedAnimation_.setWidth(rectWidth)
+            rectangleAdjustedAnimation_.setHeight(rectHeight)
+            rectangleAdjustedAnimation_.setOffsetX(offset)
+            rectangleAdjustedAnimation_.setOffsetY(offset)
+            rectangleAdjustedAnimation_.setBasicColorP(selectedButtonColor)
         Else
-            Dim rectangleAdjustedAnimation As RectangleFilledAdjustedAnimation = CType(Me.f_selectedAnimationArray(index), RectangleFilledAdjustedAnimation)
-            rectangleAdjustedAnimation.setWidth(rectWidth)
-            rectangleAdjustedAnimation.setHeight(rectHeight)
-            rectangleAdjustedAnimation.setOffsetX(offset)
-            rectangleAdjustedAnimation.setOffsetY(offset)
-            rectangleAdjustedAnimation.setBasicColorP(selectedButtonColor)
+            Dim rectangleAdjustedAnimation_ As RectangleFilledAdjustedAnimation = CType(Me.f_selectedAnimationArray(index), RectangleFilledAdjustedAnimation)
+            rectangleAdjustedAnimation_.setWidth(rectWidth)
+            rectangleAdjustedAnimation_.setHeight(rectHeight)
+            rectangleAdjustedAnimation_.setOffsetX(offset)
+            rectangleAdjustedAnimation_.setOffsetY(offset)
+            rectangleAdjustedAnimation_.setBasicColorP(selectedButtonColor)
         End If
         adjustedBorder = 4
         If J2MEUtil.isJ2ME() OrElse J2MEUtil.isHTML() Then
-            Dim rectangleAdjustedAnimation As RectangleAdjustedAnimation = CType(Me.f_unSelectedAnimationArray(index), RectangleAdjustedAnimation)
-            rectangleAdjustedAnimation.setWidth(rectWidth)
-            rectangleAdjustedAnimation.setHeight(rectHeight)
-            rectangleAdjustedAnimation.setOffsetX(offset)
-            rectangleAdjustedAnimation.setOffsetY(offset)
-            rectangleAdjustedAnimation.setBasicColorP(buttonColor)
+            Dim rectangleAdjustedAnimation_ As RectangleAdjustedAnimation = CType(Me.f_unSelectedAnimationArray(index), RectangleAdjustedAnimation)
+            rectangleAdjustedAnimation_.setWidth(rectWidth)
+            rectangleAdjustedAnimation_.setHeight(rectHeight)
+            rectangleAdjustedAnimation_.setOffsetX(offset)
+            rectangleAdjustedAnimation_.setOffsetY(offset)
+            rectangleAdjustedAnimation_.setBasicColorP(buttonColor)
         Else
-            Dim rectangleAdjustedAnimation As RectangleFilledAdjustedAnimation = CType(Me.f_unSelectedAnimationArray(index), RectangleFilledAdjustedAnimation)
-            rectangleAdjustedAnimation.setWidth(rectWidth)
-            rectangleAdjustedAnimation.setHeight(rectHeight)
-            rectangleAdjustedAnimation.setOffsetX(offset)
-            rectangleAdjustedAnimation.setOffsetY(offset)
-            rectangleAdjustedAnimation.setBasicColorP(buttonColor)
+            Dim rectangleAdjustedAnimation_ As RectangleFilledAdjustedAnimation = CType(Me.f_unSelectedAnimationArray(index), RectangleFilledAdjustedAnimation)
+            rectangleAdjustedAnimation_.setWidth(rectWidth)
+            rectangleAdjustedAnimation_.setHeight(rectHeight)
+            rectangleAdjustedAnimation_.setOffsetX(offset)
+            rectangleAdjustedAnimation_.setOffsetY(offset)
+            rectangleAdjustedAnimation_.setBasicColorP(buttonColor)
         End If
         End Sub
     
 
         Public Overridable Overloads Function getSelectedCommand() As Command
         Dim index As Integer = MyBase.getSelectedIndex()
-        Dim commandTextItem As CommandTextItem = CType(Me.[get](index), CommandTextItem)
-        Return commandTextItem.getCommand()
+        Dim commandTextItem_ As CommandTextItem = CType(Me.[get](index), CommandTextItem)
+        Return commandTextItem_.getCommand()
         End Function
     
 
-        Public Overloads Overrides Function append(ByVal item As ABCustomItem) As Integer
-        Dim result As Integer = MyBase.append(item)
-        Me.addAt(result, item)
+        Public Overloads Overrides Function append(ByVal item_ As ABCustomItem) As Integer
+        Dim result As Integer = MyBase.append(item_)
+        Me.addAt(result, item_)
         Return result
         End Function
     
@@ -186,31 +186,31 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overloads Overrides Sub insert(ByVal itemNum As Integer, ByVal item As ABCustomItem)
-        MyBase.insert(itemNum, item)
+        Public Overloads Overrides Sub insert(ByVal itemNum As Integer, ByVal item_ As ABCustomItem)
+        MyBase.insert(itemNum, item_)
         End Sub
     
 
-        Public Overloads Overrides Sub [set](ByVal itemNum As Integer, ByVal item As ABCustomItem)
-        MyBase.[set](itemNum, item)
+        Public Overloads Overrides Sub [set](ByVal itemNum As Integer, ByVal item_ As ABCustomItem)
+        MyBase.[set](itemNum, item_)
         End Sub
     
 
-        Public Overloads Overrides Sub paint(ByVal graphics As Graphics)
-        Me.f_myFontProcessor.process(graphics)
-        MyBase.paint(graphics)
+        Public Overloads Overrides Sub paint(ByVal graphics_ As Graphics)
+        Me.f_myFontProcessor.process(graphics_)
+        MyBase.paint(graphics_)
         End Sub
     
 
-        Public Overloads Overrides Function paintItem(ByVal graphics As Graphics, ByVal index As Integer, ByVal item As ABCustomItem, ByVal x As Integer, ByVal y As Integer) As Integer
-        Me.f_selectedAnimationArray(index).paintXY(graphics, x, y)
-        Return MyBase.paintItem(graphics, index, item, x, y)
+        Public Overloads Overrides Function paintItem(ByVal graphics_ As Graphics, ByVal index As Integer, ByVal item_ As ABCustomItem, ByVal x As Integer, ByVal y As Integer) As Integer
+        Me.f_selectedAnimationArray(index).paintXY(graphics_, x, y)
+        Return MyBase.paintItem(graphics_, index, item_, x, y)
         End Function
     
 
-        Public Overloads Overrides Function paintUnselectedItem(ByVal graphics As Graphics, ByVal index As Integer, ByVal item As ABCustomItem, ByVal x As Integer, ByVal y As Integer) As Integer
-        Me.f_unSelectedAnimationArray(index).paintXY(graphics, x, y)
-        Return MyBase.paintUnselectedItem(graphics, index, item, x, y)
+        Public Overloads Overrides Function paintUnselectedItem(ByVal graphics_ As Graphics, ByVal index As Integer, ByVal item_ As ABCustomItem, ByVal x As Integer, ByVal y As Integer) As Integer
+        Me.f_unSelectedAnimationArray(index).paintXY(graphics_, x, y)
+        Return MyBase.paintUnselectedItem(graphics_, index, item_, x, y)
         End Function
 
         Private Sub jimpl_UpdateMyFontInterface_updateMeasurement_1(ByVal jp0 As Graphics) Implements UpdateMyFontInterface.updateMeasurement

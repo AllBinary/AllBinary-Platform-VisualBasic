@@ -21,7 +21,7 @@ Imports Microsoft.VisualBasic
 Namespace AllBinary
 
     Public Interface PickupBehaviorInterface
-        Overloads Sub doPickup(ByVal pickupProcessorInterface As PickupProcessorInterface)
+        Overloads Sub doPickup(ByVal pickupProcessorInterface_ As PickupProcessorInterface)
         Overloads Sub doPickupLayer(ByVal pickupLayerInterface As PickedUpLayerInterface)
     End Interface
 

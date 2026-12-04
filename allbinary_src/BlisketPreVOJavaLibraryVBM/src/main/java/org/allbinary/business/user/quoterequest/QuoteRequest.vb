@@ -39,14 +39,14 @@ Namespace AllBinary
 
         Public Sub New(ByVal userName As String, ByVal request As HttpServletRequest)
             Me.jfields_QuoteRequest()
-        Dim quoteRequestData As QuoteRequestData = QuoteRequestData.getInstance()
+        Dim quoteRequestData_ As QuoteRequestData = QuoteRequestData.getInstance()
         Me.f_id = New QuoteRequestIdGenerator().getNext()
         Me.setUserName(userName)
-        Me.setProjectInfo(CType(request.getParameter(quoteRequestData.f_PROJECT_INFO), String))
-        Me.setUserComments(CType(request.getParameter(quoteRequestData.f_CUSTOMER_COMMENTS), String))
-        Me.setBudget(CType(request.getParameter(quoteRequestData.f_BUDGET), String))
-        Me.setTimeFrame(CType(request.getParameter(quoteRequestData.f_TIMEFRAME), String))
-        Me.setComments(CType(request.getParameter(quoteRequestData.f_COMMENTS), String))
+        Me.setProjectInfo(CType(request.getParameter(quoteRequestData_.f_PROJECT_INFO), String))
+        Me.setUserComments(CType(request.getParameter(quoteRequestData_.f_CUSTOMER_COMMENTS), String))
+        Me.setBudget(CType(request.getParameter(quoteRequestData_.f_BUDGET), String))
+        Me.setTimeFrame(CType(request.getParameter(quoteRequestData_.f_TIMEFRAME), String))
+        Me.setComments(CType(request.getParameter(quoteRequestData_.f_COMMENTS), String))
         If LogConfigTypes.f_LOGGING.contains(LogConfigTypeFactory.getInstance().f_TAGHELPER) Then
             Me.f_logUtil.putF("Created with: " & JR.str(Me.toHashMap()), Me, Me.f_commonStrings.f_CONSTRUCTOR)
         End If
@@ -55,14 +55,14 @@ Namespace AllBinary
 
         Public Sub New(ByVal hashMap As HashMap)
             Me.jfields_QuoteRequest()
-        Dim quoteRequestData As QuoteRequestData = QuoteRequestData.getInstance()
-        Me.f_id = CType(hashMap.[get](quoteRequestData.f_ID), String)
+        Dim quoteRequestData_ As QuoteRequestData = QuoteRequestData.getInstance()
+        Me.f_id = CType(hashMap.[get](quoteRequestData_.f_ID), String)
         Me.setUserName(CType(hashMap.[get](UserData.f_USERNAME), String))
-        Me.setProjectInfo(CType(hashMap.[get](quoteRequestData.f_PROJECT_INFO), String))
-        Me.setUserComments(CType(hashMap.[get](quoteRequestData.f_CUSTOMER_COMMENTS), String))
-        Me.setBudget(CType(hashMap.[get](quoteRequestData.f_BUDGET), String))
-        Me.setTimeFrame(CType(hashMap.[get](quoteRequestData.f_TIMEFRAME), String))
-        Me.setComments(CType(hashMap.[get](quoteRequestData.f_COMMENTS), String))
+        Me.setProjectInfo(CType(hashMap.[get](quoteRequestData_.f_PROJECT_INFO), String))
+        Me.setUserComments(CType(hashMap.[get](quoteRequestData_.f_CUSTOMER_COMMENTS), String))
+        Me.setBudget(CType(hashMap.[get](quoteRequestData_.f_BUDGET), String))
+        Me.setTimeFrame(CType(hashMap.[get](quoteRequestData_.f_TIMEFRAME), String))
+        Me.setComments(CType(hashMap.[get](quoteRequestData_.f_COMMENTS), String))
         If LogConfigTypes.f_LOGGING.contains(LogConfigTypeFactory.getInstance().f_TAGHELPER) Then
             Me.f_logUtil.putF("Created with: " & JR.str(Me.toHashMap()), Me, Me.f_commonStrings.f_CONSTRUCTOR)
         End If
@@ -152,8 +152,8 @@ Namespace AllBinary
         values.add(Me.f_budget)
         values.add(Me.f_timeFrame)
         values.add(Me.f_comments)
-        Dim calendar As Calendar = Calendar.getInstance()
-        Dim time As String = JString.newString(JR.toString(JR.boxLong(calendar.getTimeInMillis())))
+        Dim calendar_ As Calendar = Calendar.getInstance()
+        Dim time As String = JString.newString(JR.toString(JR.boxLong(calendar_.getTimeInMillis())))
         values.add(time)
         values.add(time)
         Return values
@@ -161,16 +161,16 @@ Namespace AllBinary
     
 
         Public Overridable Overloads Function toHashMap() As HashMap
-        Dim quoteRequestData As QuoteRequestData = QuoteRequestData.getInstance()
+        Dim quoteRequestData_ As QuoteRequestData = QuoteRequestData.getInstance()
         Dim values As HashMap = StdUtil.getInstance().createHashMap()
         values.put(UserData.f_USERNAME, Me.f_userName)
-        values.put(quoteRequestData.f_PROJECT_INFO, Me.f_projectInfo)
-        values.put(quoteRequestData.f_CUSTOMER_COMMENTS, Me.f_userComments)
-        values.put(quoteRequestData.f_BUDGET, Me.f_budget)
-        values.put(quoteRequestData.f_TIMEFRAME, Me.f_timeFrame)
-        values.put(quoteRequestData.f_COMMENTS, Me.f_comments)
-        Dim calendar As Calendar = Calendar.getInstance()
-        Dim time As String = JString.newString(JR.toString(JR.boxLong(calendar.getTimeInMillis())))
+        values.put(quoteRequestData_.f_PROJECT_INFO, Me.f_projectInfo)
+        values.put(quoteRequestData_.f_CUSTOMER_COMMENTS, Me.f_userComments)
+        values.put(quoteRequestData_.f_BUDGET, Me.f_budget)
+        values.put(quoteRequestData_.f_TIMEFRAME, Me.f_timeFrame)
+        values.put(quoteRequestData_.f_COMMENTS, Me.f_comments)
+        Dim calendar_ As Calendar = Calendar.getInstance()
+        Dim time As String = JString.newString(JR.toString(JR.boxLong(calendar_.getTimeInMillis())))
         values.put(EntryData.getInstance().f_LASTMODIFIED, time)
         Return values
         End Function
@@ -203,9 +203,9 @@ Namespace AllBinary
 
         Public Overridable Overloads Sub setComments(ByVal value As String)
         Me.f_comments = value
-        Dim stringUtil As StringUtil = StringUtil.getInstance()
+        Dim stringUtil_ As StringUtil = StringUtil.getInstance()
         If Me.f_comments Is Nothing Then
-        Me.f_comments = stringUtil.f_EMPTY_STRING
+        Me.f_comments = stringUtil_.f_EMPTY_STRING
         End If
         End Sub
     

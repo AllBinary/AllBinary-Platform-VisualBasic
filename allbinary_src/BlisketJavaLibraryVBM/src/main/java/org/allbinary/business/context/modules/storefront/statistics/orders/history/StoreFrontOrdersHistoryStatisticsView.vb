@@ -25,15 +25,15 @@ Namespace AllBinary
         Public f_storeFrontOrdersHistoryStatisticsInterface As StoreFrontOrdersHistoryStatisticsInterface
     
 
-        Public Sub New(ByVal storeFrontOrdersHistoryStatisticsInterface As StoreFrontOrdersHistoryStatisticsInterface)
-        Me.f_storeFrontOrdersHistoryStatisticsInterface = storeFrontOrdersHistoryStatisticsInterface
+        Public Sub New(ByVal storeFrontOrdersHistoryStatisticsInterface_ As StoreFrontOrdersHistoryStatisticsInterface)
+        Me.f_storeFrontOrdersHistoryStatisticsInterface = storeFrontOrdersHistoryStatisticsInterface_
         End Sub
     
 
-        Public Overridable Overloads Function toXmlNode(ByVal document As Document) As Node
+        Public Overridable Overloads Function toXmlNode(ByVal document_ As Document) As Node
         Dim hashMap As HashMap = Me.f_storeFrontOrdersHistoryStatisticsInterface.toHashMap()
-        Dim node As Node = ModDomHelper.createNameValueNodes(document, StoreFrontOrdersHistoryStatisticsData.getInstance().f_NAME, hashMap)
-        Return node
+        Dim node_ As Node = ModDomHelper.createNameValueNodes(document_, StoreFrontOrdersHistoryStatisticsData.getInstance().f_NAME, hashMap)
+        Return node_
         End Function
 
         Private Function jimpl_DomNodeInterface_toXmlNode_1(ByVal jp0 As Document) As Node Implements DomNodeInterface.toXmlNode

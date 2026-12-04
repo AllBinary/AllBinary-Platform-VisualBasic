@@ -30,14 +30,14 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overloads Overrides Sub processAt(ByVal allBinaryLayerManager As AllBinaryLayerManager, ByVal layerInterface As AllBinaryLayer, ByVal index As Integer)
-        Dim gameInputInterface As AllBinaryGameLayer = CType(layerInterface, AllBinaryGameLayer)
-        gameInputInterface.processInput(allBinaryLayerManager)
+        Public Overloads Overrides Sub processAt(ByVal allBinaryLayerManager_ As AllBinaryLayerManager, ByVal layerInterface_ As AllBinaryLayer, ByVal index As Integer)
+        Dim gameInputInterface As AllBinaryGameLayer = CType(layerInterface_, AllBinaryGameLayer)
+        gameInputInterface.processInput(allBinaryLayerManager_)
         End Sub
     
 
-        Public Overloads Overrides Function isProcessorLayer(ByVal layerInterface As AllBinaryLayer) As Boolean
-        If layerInterface.implmentsGameInputInterface() Then
+        Public Overloads Overrides Function isProcessorLayer(ByVal layerInterface_ As AllBinaryLayer) As Boolean
+        If layerInterface_.implmentsGameInputInterface() Then
             Return True
         Else
             Return False

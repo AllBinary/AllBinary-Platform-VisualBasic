@@ -24,7 +24,7 @@ Namespace AllBinary
         Overloads Sub setUserName(ByVal value As String)
         Overloads Sub setDefaultShippingAddress(ByVal shippingAddress As StreetAddress)
         Overloads Sub setBillingAddress(ByVal billingAddress As StreetAddress)
-        Overloads Sub setPaymentInfo(ByVal payment As Payment)
+        Overloads Sub setPaymentInfo(ByVal payment_ As Payment)
         Overloads Sub setShipDate(ByVal value As String)
         Overloads Sub setOrderDate(ByVal value As String)
         Overloads Sub setTransDate(ByVal value As String)

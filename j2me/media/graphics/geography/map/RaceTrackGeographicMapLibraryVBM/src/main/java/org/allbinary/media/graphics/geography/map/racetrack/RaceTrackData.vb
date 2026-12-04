@@ -47,9 +47,9 @@ Namespace AllBinary
         End Sub
     
 
-        Public Sub New(ByVal id As Object, ByVal cellWidth As Integer, ByVal cellHeight As Integer, ByVal miniCellWidth As Integer, ByVal miniCellHeight As Integer, ByVal cellTypeIdToGeographicMapCellTypeArray As Integer(), ByVal mapArray As Integer()())
+        Public Sub New(ByVal id_ As Object, ByVal cellWidth As Integer, ByVal cellHeight As Integer, ByVal miniCellWidth As Integer, ByVal miniCellHeight As Integer, ByVal cellTypeIdToGeographicMapCellTypeArray As Integer(), ByVal mapArray As Integer()())
             Me.jfields_RaceTrackData()
-        Me.f_id = id
+        Me.f_id = id_
         Me.f_cellWidth = cellWidth
         Me.f_cellHeight = cellHeight
         Me.f_miniCellWidth = miniCellWidth
@@ -149,8 +149,8 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Sub setId(ByVal id As Object)
-        Me.f_id = id
+        Public Overridable Overloads Sub setId(ByVal id_ As Object)
+        Me.f_id = id_
         End Sub
     
 

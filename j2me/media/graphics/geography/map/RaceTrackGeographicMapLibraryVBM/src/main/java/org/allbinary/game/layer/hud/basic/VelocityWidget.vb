@@ -43,8 +43,8 @@ Namespace AllBinary
         End Sub
     
 
-        Public Sub New(ByVal powerOfTenVelocity As Integer, ByVal location As Integer, ByVal direction As Integer, ByVal basicColor As BasicColor)
-            MyBase.New(location, direction, 2, basicColor)
+        Public Sub New(ByVal powerOfTenVelocity As Integer, ByVal location As Integer, ByVal direction As Integer, ByVal basicColor_ As BasicColor)
+            MyBase.New(location, direction, 2, basicColor_)
             Me.jfields_VelocityWidget()
         
         Me.f_powerOfTenVelocity = powerOfTenVelocity
@@ -55,12 +55,12 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overloads Overrides Sub updateMeasurement(ByVal graphics As Graphics)
-        Dim font As Font = graphics.getFont()
-        Me.f_updateMaxWidth = font.getSize() * ((5 + MathUtil.getInstance().getTotalDigits(Me.f_powerOfTenVelocity)) + 1)
-        MyBase.updateMeasurement(graphics)
-        Me.f_offset = MyFontProcessor.defaultStringWidth(font, Me.f_primitiveLongUtil.getMaxDigits()) + MyFontProcessor.defaultStringWidth(font, 2)
-        Me.f_offset2 = (Me.f_offset - MyFontProcessor.defaultStringWidth(font, Me.f_totalDigits)) - MyFontProcessor.defaultStringWidth(font, 2)
+        Public Overloads Overrides Sub updateMeasurement(ByVal graphics_ As Graphics)
+        Dim font_ As Font = graphics_.getFont()
+        Me.f_updateMaxWidth = font_.getSize() * ((5 + MathUtil.getInstance().getTotalDigits(Me.f_powerOfTenVelocity)) + 1)
+        MyBase.updateMeasurement(graphics_)
+        Me.f_offset = MyFontProcessor.defaultStringWidth(font_, Me.f_primitiveLongUtil.getMaxDigits()) + MyFontProcessor.defaultStringWidth(font_, 2)
+        Me.f_offset2 = (Me.f_offset - MyFontProcessor.defaultStringWidth(font_, Me.f_totalDigits)) - MyFontProcessor.defaultStringWidth(font_, 2)
         End Sub
     
 
@@ -97,8 +97,8 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Sub paint(ByVal graphics As Graphics)
-        MyBase.paintDXY(graphics, Me.f_string, 0, Me.f_totalDigits, Me.f_KILOMETERS_PER_HOUR_STR, 0, Me.f_totalChars, Me.f_offset2, Me.f_offset)
+        Public Overridable Overloads Sub paint(ByVal graphics_ As Graphics)
+        MyBase.paintDXY(graphics_, Me.f_string, 0, Me.f_totalDigits, Me.f_KILOMETERS_PER_HOUR_STR, 0, Me.f_totalChars, Me.f_offset2, Me.f_offset)
         End Sub
     End Class
 

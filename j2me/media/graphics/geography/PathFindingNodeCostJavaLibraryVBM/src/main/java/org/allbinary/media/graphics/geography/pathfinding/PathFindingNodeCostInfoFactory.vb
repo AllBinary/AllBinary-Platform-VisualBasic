@@ -30,33 +30,33 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overloads Overrides Sub create(ByVal geographicMapInterface As BasicGeographicMap, ByVal goingToGeographicMapCellPosition As GeographicMapCellPosition, ByVal geographicMapCellPosition As GeographicMapCellPosition, ByVal costFromStart As Long, ByVal costToEnd As Long)
-        Me.getInstance(goingToGeographicMapCellPosition, geographicMapCellPosition, costFromStart, costToEnd)
+        Public Overloads Overrides Sub create(ByVal geographicMapInterface_ As BasicGeographicMap, ByVal goingToGeographicMapCellPosition As GeographicMapCellPosition, ByVal geographicMapCellPosition_ As GeographicMapCellPosition, ByVal costFromStart As Long, ByVal costToEnd As Long)
+        Me.getInstance(goingToGeographicMapCellPosition, geographicMapCellPosition_, costFromStart, costToEnd)
         End Sub
     
 
-        Public Overridable Overloads Function getInstance(ByVal goingToGeographicMapCellPosition As GeographicMapCellPosition, ByVal geographicMapCellPosition As GeographicMapCellPosition, ByVal costFromStart As Long, ByVal costToEnd As Long) As PathFindingNodeCostInfo
-        Dim pathFindingNodeCostInfo As PathFindingNodeCostInfo = Me.getInstance(goingToGeographicMapCellPosition, geographicMapCellPosition)
-        If pathFindingNodeCostInfo Is Nothing Then
-            pathFindingNodeCostInfo = New PathFindingNodeCostInfo(costFromStart, costToEnd)
-            pathFindingNodeCostInfo.setCalculatedTotalCost()
-            Me.f_pathFindingNodeCostInfoAdjacencyList(geographicMapCellPosition.getId())(goingToGeographicMapCellPosition.getId()) = pathFindingNodeCostInfo
+        Public Overridable Overloads Function getInstance(ByVal goingToGeographicMapCellPosition As GeographicMapCellPosition, ByVal geographicMapCellPosition_ As GeographicMapCellPosition, ByVal costFromStart As Long, ByVal costToEnd As Long) As PathFindingNodeCostInfo
+        Dim pathFindingNodeCostInfo_ As PathFindingNodeCostInfo = Me.getInstance(goingToGeographicMapCellPosition, geographicMapCellPosition_)
+        If pathFindingNodeCostInfo_ Is Nothing Then
+            pathFindingNodeCostInfo_ = New PathFindingNodeCostInfo(costFromStart, costToEnd)
+            pathFindingNodeCostInfo_.setCalculatedTotalCost()
+            Me.f_pathFindingNodeCostInfoAdjacencyList(geographicMapCellPosition_.getId())(goingToGeographicMapCellPosition.getId()) = pathFindingNodeCostInfo_
         Else
-            pathFindingNodeCostInfo.setCostFromStart(costFromStart)
-            pathFindingNodeCostInfo.setCostToEnd(costToEnd)
-            pathFindingNodeCostInfo.setCalculatedTotalCost()
+            pathFindingNodeCostInfo_.setCostFromStart(costFromStart)
+            pathFindingNodeCostInfo_.setCostToEnd(costToEnd)
+            pathFindingNodeCostInfo_.setCalculatedTotalCost()
         End If
-        Return pathFindingNodeCostInfo
+        Return pathFindingNodeCostInfo_
         End Function
     
 
-        Public Overridable Overloads Function getInstance(ByVal goingToFromGeographicMapCellPosition As GeographicMapCellPosition, ByVal geographicMapCellPosition As GeographicMapCellPosition) As PathFindingNodeCostInfo
-        Return Me.f_pathFindingNodeCostInfoAdjacencyList(geographicMapCellPosition.getId())(goingToFromGeographicMapCellPosition.getId())
+        Public Overridable Overloads Function getInstance(ByVal goingToFromGeographicMapCellPosition As GeographicMapCellPosition, ByVal geographicMapCellPosition_ As GeographicMapCellPosition) As PathFindingNodeCostInfo
+        Return Me.f_pathFindingNodeCostInfoAdjacencyList(geographicMapCellPosition_.getId())(goingToFromGeographicMapCellPosition.getId())
         End Function
     
 
-        Public Overloads Overrides Function getTotalCost(ByVal geographicMapInterface As BasicGeographicMap, ByVal comingFromGeographicMapCellPosition As GeographicMapCellPosition, ByVal geographicMapCellPosition As GeographicMapCellPosition) As Long
-        Return Me.getInstance(comingFromGeographicMapCellPosition, geographicMapCellPosition).f_totalCostP
+        Public Overloads Overrides Function getTotalCost(ByVal geographicMapInterface_ As BasicGeographicMap, ByVal comingFromGeographicMapCellPosition As GeographicMapCellPosition, ByVal geographicMapCellPosition_ As GeographicMapCellPosition) As Long
+        Return Me.getInstance(comingFromGeographicMapCellPosition, geographicMapCellPosition_).f_totalCostP
         End Function
     End Class
 

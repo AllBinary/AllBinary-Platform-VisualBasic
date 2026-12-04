@@ -32,18 +32,18 @@ Namespace AllBinary
         End Sub
     
 
-        Public Sub New(ByVal node As Node)
+        Public Sub New(ByVal node_ As Node)
             Me.jfields_UserEmailEventsConfigurationView()
         Me.f_userEmailEventsConfigurationInterface = CType(New UserEmailEventsConfiguration(), UserEmailEventsConfigurationInterface)
-        Dim childNodeList As NodeList = node.getChildNodes()
+        Dim childNodeList As NodeList = node_.getChildNodes()
         Dim emailEventConfigurationNodeVector As BasicArrayList = DomSearchHelper.getAllNodesNoThrow(UserEmailEventConfigurationData.f_NAME, childNodeList)
         Dim size As Integer = emailEventConfigurationNodeVector.size()
         If True Then
         Dim index As Integer = 0
         Do While index < size
             Dim userEmailConfigurationNode As Node = CType(emailEventConfigurationNodeVector.[get](index), Node)
-            Dim userEmailEventConfigurationView As UserEmailEventConfigurationView = New UserEmailEventConfigurationView(userEmailConfigurationNode)
-            Me.f_userEmailEventsConfigurationInterface.addUserEmailEventConfiguration(userEmailEventConfigurationView.getUserEmailEventConfigurationInterface())
+            Dim userEmailEventConfigurationView_ As UserEmailEventConfigurationView = New UserEmailEventConfigurationView(userEmailConfigurationNode)
+            Me.f_userEmailEventsConfigurationInterface.addUserEmailEventConfiguration(userEmailEventConfigurationView_.getUserEmailEventConfigurationInterface())
         jcontinue1:
             index += 1
         Loop
@@ -52,9 +52,9 @@ Namespace AllBinary
         End Sub
     
 
-        Public Sub New(ByVal userEmailEventsConfigurationInterface As UserEmailEventsConfigurationInterface)
+        Public Sub New(ByVal userEmailEventsConfigurationInterface_ As UserEmailEventsConfigurationInterface)
             Me.jfields_UserEmailEventsConfigurationView()
-        Me.f_userEmailEventsConfigurationInterface = userEmailEventsConfigurationInterface
+        Me.f_userEmailEventsConfigurationInterface = userEmailEventsConfigurationInterface_
         End Sub
     
 
@@ -63,9 +63,9 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Function toXmlNode(ByVal document As Document) As Node
+        Public Overridable Overloads Function toXmlNode(ByVal document_ As Document) As Node
         Dim userEmailConfigurationMapping As UserEmailEventsConfigurationMapping = New UserEmailEventsConfigurationMapping(Me.f_userEmailEventsConfigurationInterface)
-        Dim node As Node = document.createElement(UserEmailEventsConfigurationData.f_NAME)
+        Dim node_ As Node = document_.createElement(UserEmailEventsConfigurationData.f_NAME)
         Dim emailEventHashMap As HashMap = Me.getUserEmailEventsConfigurationInterface().getEventConfigurationHashMap()
         Dim [set] As [Set] = emailEventHashMap.keySet()
         If LogConfigTypes.f_LOGGING.contains(LogConfigTypeFactory.getInstance().f_EMAILLOGGING) Then
@@ -77,15 +77,15 @@ Namespace AllBinary
         Dim index As Integer = 0
         Do While index < size
             Dim eventName As String = CType(eventNameArray(index), String)
-            Dim userEmailEventsConfigurationInterface As UserEmailEventConfigurationInterface = CType(emailEventHashMap.[get](eventName), UserEmailEventConfigurationInterface)
-            Dim userEmailEventConfigurationView As UserEmailEventConfigurationView = New UserEmailEventConfigurationView(userEmailEventsConfigurationInterface)
-            node.appendChild(userEmailEventConfigurationView.toXmlNode(document))
+            Dim userEmailEventsConfigurationInterface_ As UserEmailEventConfigurationInterface = CType(emailEventHashMap.[get](eventName), UserEmailEventConfigurationInterface)
+            Dim userEmailEventConfigurationView_ As UserEmailEventConfigurationView = New UserEmailEventConfigurationView(userEmailEventsConfigurationInterface_)
+            node_.appendChild(userEmailEventConfigurationView_.toXmlNode(document_))
         jcontinue2:
             index += 1
         Loop
         End If
         jbreak2:
-        Return node
+        Return node_
         End Function
 
         Private Function jimpl_DomNodeInterface_toXmlNode_1(ByVal jp0 As Document) As Node Implements DomNodeInterface.toXmlNode

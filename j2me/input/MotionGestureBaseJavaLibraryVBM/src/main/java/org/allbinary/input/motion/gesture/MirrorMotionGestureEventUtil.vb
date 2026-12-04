@@ -34,13 +34,13 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Function mirrorVerticle(ByVal motionGestureEvent As MotionGestureEvent, ByVal halfWidth As Integer) As MotionGestureEvent
-        Dim [event] As MotionGestureEvent = Me.f_motionEventCircularPool.getInstance(motionGestureEvent.getMotionGesture())
-        Dim previousNewX As Integer = Me.getNewX(motionGestureEvent.getPreviousPoint().getX(), halfWidth)
-        Dim currentNewX As Integer = Me.getNewX(motionGestureEvent.getCurrentPoint().getX(), halfWidth)
-        Dim pointFactory As PointFactory = PointFactory.getInstance()
-        Dim mirroredPreviousPoint As GPoint = pointFactory.createXY(previousNewX, motionGestureEvent.getPreviousPoint().getY())
-        Dim mirroredCurrentPoint As GPoint = pointFactory.createXY(currentNewX, motionGestureEvent.getCurrentPoint().getY())
+        Public Overridable Overloads Function mirrorVerticle(ByVal motionGestureEvent_ As MotionGestureEvent, ByVal halfWidth As Integer) As MotionGestureEvent
+        Dim [event] As MotionGestureEvent = Me.f_motionEventCircularPool.getInstance(motionGestureEvent_.getMotionGesture())
+        Dim previousNewX As Integer = Me.getNewX(motionGestureEvent_.getPreviousPoint().getX(), halfWidth)
+        Dim currentNewX As Integer = Me.getNewX(motionGestureEvent_.getCurrentPoint().getX(), halfWidth)
+        Dim pointFactory_ As PointFactory = PointFactory.getInstance()
+        Dim mirroredPreviousPoint As GPoint = pointFactory_.createXY(previousNewX, motionGestureEvent_.getPreviousPoint().getY())
+        Dim mirroredCurrentPoint As GPoint = pointFactory_.createXY(currentNewX, motionGestureEvent_.getCurrentPoint().getY())
         [event].setPreviousPoint(mirroredPreviousPoint)
         [event].setCurrentPoint(mirroredCurrentPoint)
         Return [event]

@@ -22,7 +22,7 @@ Namespace AllBinary
 
     Public Interface QuoteRequestEntityInterface
         Inherits BasicDataTableInterface
-        Overloads Function [get](ByVal userName As String, ByVal id As Integer) As QuoteRequest
+        Overloads Function [get](ByVal userName As String, ByVal id_ As Integer) As QuoteRequest
         Overloads Function getIds(ByVal userName As String) As BasicArrayList
         Overloads Sub deleteWhere(ByVal key As String, ByVal value As String)
         Overloads Sub insert(ByVal values As BasicArrayList)

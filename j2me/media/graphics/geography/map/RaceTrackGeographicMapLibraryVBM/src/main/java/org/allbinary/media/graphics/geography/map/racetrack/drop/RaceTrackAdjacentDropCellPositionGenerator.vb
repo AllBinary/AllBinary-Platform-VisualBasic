@@ -59,17 +59,17 @@ Namespace AllBinary
         Me.f_surroundingCellPositions(1) = geographicMapCellPositionFactory.getAt(column, row + 1)
         Me.f_surroundingCellPositions(2) = geographicMapCellPositionFactory.getAt(column - 1, row)
         Me.f_surroundingCellPositions(3) = geographicMapCellPositionFactory.getAt(column + 1, row)
-        Dim baseRaceTrackGeographicMap As BaseRaceTrackGeographicMap = CType(Me.f_raceTrackGeographicMap, BaseRaceTrackGeographicMap)
-        Dim raceTrackGeographicMapCellTypeFactory As RaceTrackGeographicMapCellTypeFactory = CType(baseRaceTrackGeographicMap.getGeographicMapCellTypeFactory(), RaceTrackGeographicMapCellTypeFactory)
-        Dim geographicMapCellPosition As GeographicMapCellPosition = Nothing
-        Dim raceTrackGeographicMapCellType As RaceTrackGeographicMapCellType = Nothing
+        Dim baseRaceTrackGeographicMap_ As BaseRaceTrackGeographicMap = CType(Me.f_raceTrackGeographicMap, BaseRaceTrackGeographicMap)
+        Dim raceTrackGeographicMapCellTypeFactory_ As RaceTrackGeographicMapCellTypeFactory = CType(baseRaceTrackGeographicMap_.getGeographicMapCellTypeFactory(), RaceTrackGeographicMapCellTypeFactory)
+        Dim geographicMapCellPosition_ As GeographicMapCellPosition = Nothing
+        Dim raceTrackGeographicMapCellType_ As RaceTrackGeographicMapCellType = Nothing
         If True Then
         Dim index As Integer = Me.f_surroundingCellPositions.Length
         Do While (JR.preDec(index)) >= 0
-            geographicMapCellPosition = Me.f_surroundingCellPositions(index)
-            raceTrackGeographicMapCellType = CType(Me.f_raceTrackGeographicMap.getCellTypeAt(geographicMapCellPosition), RaceTrackGeographicMapCellType)
-            If Not (raceTrackGeographicMapCellTypeFactory.isPath(raceTrackGeographicMapCellType)) Then
-                nonRoadGeographicMapCellPosition = geographicMapCellPosition
+            geographicMapCellPosition_ = Me.f_surroundingCellPositions(index)
+            raceTrackGeographicMapCellType_ = CType(Me.f_raceTrackGeographicMap.getCellTypeAt(geographicMapCellPosition_), RaceTrackGeographicMapCellType)
+            If Not (raceTrackGeographicMapCellTypeFactory_.isPath(raceTrackGeographicMapCellType_)) Then
+                nonRoadGeographicMapCellPosition = geographicMapCellPosition_
                 GoTo jbreak1
             End If
         jcontinue1:
@@ -80,51 +80,51 @@ Namespace AllBinary
         End Function
     
 
-        Public Overloads Overrides Sub update(ByVal allBinaryGameLayerManager As AllBinaryGameLayerManager, ByVal geographicMapInterface As BasicGeographicMap)
-        Me.f_hashtable.put(AllBinaryGameLayerManager.f_ID, allBinaryGameLayerManager)
-        MyBase.update(allBinaryGameLayerManager, geographicMapInterface)
+        Public Overloads Overrides Sub update(ByVal allBinaryGameLayerManager_ As AllBinaryGameLayerManager, ByVal geographicMapInterface_ As BasicGeographicMap)
+        Me.f_hashtable.put(AllBinaryGameLayerManager.f_ID, allBinaryGameLayerManager_)
+        MyBase.update(allBinaryGameLayerManager_, geographicMapInterface_)
         End Sub
     
 
-        Public Overloads Overrides Sub drop(ByVal allBinaryLayerManager As AllBinaryLayerManager, ByVal index As Integer)
-        Dim geographicMapCellPosition As GeographicMapCellPosition = CType(Me.f_list.[get](index), GeographicMapCellPosition)
-        Dim randomGeographicMapCellPosition As GeographicMapCellPosition = Me.getFirstNonRoadAdjacentCellPosition(geographicMapCellPosition.getColumn(), geographicMapCellPosition.getRow())
+        Public Overloads Overrides Sub drop(ByVal allBinaryLayerManager_ As AllBinaryLayerManager, ByVal index As Integer)
+        Dim geographicMapCellPosition_ As GeographicMapCellPosition = CType(Me.f_list.[get](index), GeographicMapCellPosition)
+        Dim randomGeographicMapCellPosition As GeographicMapCellPosition = Me.getFirstNonRoadAdjacentCellPosition(geographicMapCellPosition_.getColumn(), geographicMapCellPosition_.getRow())
         If randomGeographicMapCellPosition Is Nothing Then
             Return
         End If
-        Dim dropCellPositionHistory As DropCellPositionHistory = DropCellPositionHistory.getInstance()
-        If Not (dropCellPositionHistory.isCellPositionWithDrop(geographicMapCellPosition)) Then
-            Dim direction As Direction = Me.f_geographicMapDirectionUtil.getDirectionFromCellPositionToAdjacentCellPosition(randomGeographicMapCellPosition, geographicMapCellPosition)
+        Dim dropCellPositionHistory_ As DropCellPositionHistory = DropCellPositionHistory.getInstance()
+        If Not (dropCellPositionHistory_.isCellPositionWithDrop(geographicMapCellPosition_)) Then
+            Dim direction_ As Direction = Me.f_geographicMapDirectionUtil.getDirectionFromCellPositionToAdjacentCellPosition(randomGeographicMapCellPosition, geographicMapCellPosition_)
             Dim objectCanBeNull As Object = Me.f_hashtable.[get](Me.f_groupCommonFactory.f_ID)
             If objectCanBeNull IsNot Nothing Then
             Else
                 Me.f_hashtable.put(Me.f_groupCommonFactory.f_ID, BasicGroupFactory.getInstance().f_NONE_ARRAY)
             End If
-            Me.f_hashtable.put(DirectionFactory.getInstance().f_NAME, direction)
+            Me.f_hashtable.put(DirectionFactory.getInstance().f_NAME, direction_)
             Dim point As GPoint = randomGeographicMapCellPosition.getPoint()
             Dim x As Integer = point.getX()
             Dim y As Integer = point.getY()
             Dim z As Integer = point.getZ()
-            Dim layerInterface As AllBinaryLayer = RaceTrackAdjacentDropLayerFactory.getInstance().getRandomInstance().getNextInstance(Me.f_hashtable, x, y, z)
-            Dim baseRaceTrackGeographicMap As BaseRaceTrackGeographicMap = CType(Me.f_raceTrackGeographicMap, BaseRaceTrackGeographicMap)
-            Dim list As BasicArrayList = Me.f_layerCoveringCellPositionsUtil.getAll(baseRaceTrackGeographicMap, randomGeographicMapCellPosition, layerInterface, New BasicArrayListD())
-            If dropCellPositionHistory.anyCellPositionWithDrop(list) Then
+            Dim layerInterface_ As AllBinaryLayer = RaceTrackAdjacentDropLayerFactory.getInstance().getRandomInstance().getNextInstance(Me.f_hashtable, x, y, z)
+            Dim baseRaceTrackGeographicMap_ As BaseRaceTrackGeographicMap = CType(Me.f_raceTrackGeographicMap, BaseRaceTrackGeographicMap)
+            Dim list As BasicArrayList = Me.f_layerCoveringCellPositionsUtil.getAll(baseRaceTrackGeographicMap_, randomGeographicMapCellPosition, layerInterface_, New BasicArrayListD())
+            If dropCellPositionHistory_.anyCellPositionWithDrop(list) Then
                 Return
             End If
-            Dim geographicMapCellType As GeographicMapCellType = Nothing
+            Dim geographicMapCellType_ As GeographicMapCellType = Nothing
             If True Then
             Dim index2 As Integer = list.size()
             Do While (JR.preDec(index2)) >= 0
-                geographicMapCellType = Me.f_raceTrackGeographicMap.getCellTypeAt(CType(list.[get](index2), GeographicMapCellPosition))
-                If Me.f_raceTrackGeographicMapCellTypeFactory.isPath(geographicMapCellType) Then
+                geographicMapCellType_ = Me.f_raceTrackGeographicMap.getCellTypeAt(CType(list.[get](index2), GeographicMapCellPosition))
+                If Me.f_raceTrackGeographicMapCellTypeFactory.isPath(geographicMapCellType_) Then
                     Return
                 End If
             jcontinue2:
             Loop
             End If
             jbreak2:
-            dropCellPositionHistory.addAll(list, layerInterface)
-            allBinaryLayerManager.append(layerInterface)
+            dropCellPositionHistory_.addAll(list, layerInterface_)
+            allBinaryLayerManager_.append(layerInterface_)
         End If
         End Sub
     End Class

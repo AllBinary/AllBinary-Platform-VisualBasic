@@ -47,14 +47,14 @@ Namespace AllBinary
         End Function
     
 
-        Public Sub New(ByVal backgroundBasicColor As BasicColor, ByVal foregroundBasicColor As BasicColor, ByVal gameInfo As GameInfo)
+        Public Sub New(ByVal backgroundBasicColor As BasicColor, ByVal foregroundBasicColor As BasicColor, ByVal gameInfo_ As GameInfo)
             Me.jfields_AllBinaryGameLayerManager()
         Me.f_backgroundBasicColor = backgroundBasicColor
         Me.f_foregroundBasicColor = foregroundBasicColor
-        Dim itemColorFactory As ItemColorFactory = ItemColorFactory.getInstance()
-        itemColorFactory.f_INVERT_PAINT = Me.f_backgroundBasicColor.intValue()
-        itemColorFactory.f_PAINT = Me.f_foregroundBasicColor.intValue()
-        Me.f_gameInfo = gameInfo
+        Dim itemColorFactory_ As ItemColorFactory = ItemColorFactory.getInstance()
+        itemColorFactory_.f_INVERT_PAINT = Me.f_backgroundBasicColor.intValue()
+        itemColorFactory_.f_PAINT = Me.f_foregroundBasicColor.intValue()
+        Me.f_gameInfo = gameInfo_
         End Sub
     
 
@@ -94,8 +94,8 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Sub setGameInfo(ByVal gameInfo As GameInfo)
-        Me.f_gameInfo = gameInfo
+        Public Overridable Overloads Sub setGameInfo(ByVal gameInfo_ As GameInfo)
+        Me.f_gameInfo = gameInfo_
         End Sub
     
 
@@ -115,8 +115,8 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Sub setPlayerGameInputCompositeInterface(ByVal playerGameInputCompositeInterface As PlayerGameInputCompositeInterface)
-        Me.f_playerGameInputCompositeInterface = playerGameInputCompositeInterface
+        Public Overridable Overloads Sub setPlayerGameInputCompositeInterface(ByVal playerGameInputCompositeInterface_ As PlayerGameInputCompositeInterface)
+        Me.f_playerGameInputCompositeInterface = playerGameInputCompositeInterface_
         End Sub
     
 

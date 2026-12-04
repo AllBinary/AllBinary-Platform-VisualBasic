@@ -44,9 +44,9 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Sub process(ByVal imageProcessorInput As ImageProcessorInput, ByVal increaseX As Integer, ByVal increaseY As Integer, ByVal visitor As ImageProcessedVisitor)
-        Dim imageUtil As ImageUtil = ImageUtil.getInstance()
-        Dim bufferedImageArray As BufferedImage() = imageProcessorInput.getBufferedImageArray()
+        Public Overridable Overloads Sub process(ByVal imageProcessorInput_ As ImageProcessorInput, ByVal increaseX As Integer, ByVal increaseY As Integer, ByVal visitor As ImageProcessedVisitor)
+        Dim imageUtil_ As ImageUtil = ImageUtil.getInstance()
+        Dim bufferedImageArray As BufferedImage() = imageProcessorInput_.getBufferedImageArray()
         Dim subBufferedImageArray As BufferedImage() = New BufferedImage((bufferedImageArray.Length) - 1) {}
         Dim size As Integer = bufferedImageArray.Length
         Dim bufferedImage As BufferedImage = Nothing
@@ -54,7 +54,7 @@ Namespace AllBinary
         Dim index As Integer = 0
         Do While index < size
             bufferedImage = bufferedImageArray(index)
-            subBufferedImageArray(index) = imageUtil.createBufferedImage(bufferedImage, bufferedImage.getWidth() + increaseX, bufferedImage.getHeight() + increaseY, False)
+            subBufferedImageArray(index) = imageUtil_.createBufferedImage(bufferedImage, bufferedImage.getWidth() + increaseX, bufferedImage.getHeight() + increaseY, False)
             visitor.visit(subBufferedImageArray(index), Me.f_stringUtil.f_EMPTY_STRING, index)
         jcontinue1:
             index += 1

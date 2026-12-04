@@ -25,12 +25,12 @@ Namespace AllBinary
         Overloads Function getName() As String
         Overloads Sub reset()
         Overloads Function getAllBinaryTiledLayer() As AllBinaryTiledLayer
-        Overloads Function getCellPositionsAt(ByVal layer As Layer, ByVal currentCellPositionArray As GeographicMapCellPosition()(), ByVal cellPositionArray As GeographicMapCellPosition()()) As Boolean
+        Overloads Function getCellPositionsAt(ByVal layer_ As Layer, ByVal currentCellPositionArray As GeographicMapCellPosition()(), ByVal cellPositionArray As GeographicMapCellPosition()()) As Boolean
         Overloads Function getCellPositionAtXY(ByVal x As Integer, ByVal y As Integer) As GeographicMapCellPosition
         Overloads Function getCellPositionAtXYNoThrow(ByVal x As Integer, ByVal y As Integer) As GeographicMapCellPosition
         Overloads Function getCellTypeFromMapCellTypeInt(ByVal cellTypeId As Integer) As Integer
         Overloads Function getCellTypeAtXY(ByVal x As Integer, ByVal y As Integer) As GeographicMapCellType
-        Overloads Function getCellTypeAt(ByVal geographicMapCellPosition As GeographicMapCellPosition) As GeographicMapCellType
+        Overloads Function getCellTypeAt(ByVal geographicMapCellPosition_ As GeographicMapCellPosition) As GeographicMapCellType
         Overloads Function getGeographicMapCellPositionFactory() As BasicGeographicMapCellPositionFactory
         Overloads Function getGeographicMapCellPositionFactoryInterface() As GeographicMapCellPositionFactoryInterface
         Overloads Function getForegroundBasicColor() As BasicColor

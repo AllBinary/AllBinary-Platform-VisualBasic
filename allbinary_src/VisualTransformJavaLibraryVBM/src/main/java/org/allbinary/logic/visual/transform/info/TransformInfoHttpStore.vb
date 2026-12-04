@@ -56,14 +56,14 @@ Namespace AllBinary
         End Sub
     
 
-        Public Sub New(ByVal storeFrontInterface As StoreFrontInterface, ByVal propertiesHashMap As HashMap, ByVal pageContext As PageContext)
+        Public Sub New(ByVal storeFrontInterface_ As StoreFrontInterface, ByVal propertiesHashMap As HashMap, ByVal pageContext As PageContext)
             MyBase.New(propertiesHashMap, pageContext)
             Me.jfields_TransformInfoHttpStore()
         
         If LogConfigTypes.f_LOGGING.contains(LogConfigTypeFactory.getInstance().f_VIEW) Then
             Me.f_logUtil.putF("Properties HashMap: " & JR.str(JR.toString(propertiesHashMap)), Me, Me.f_commonStrings.f_CONSTRUCTOR)
         End If
-        Me.setStoreName(storeFrontInterface.getName())
+        Me.setStoreName(storeFrontInterface_.getName())
         End Sub
     
 

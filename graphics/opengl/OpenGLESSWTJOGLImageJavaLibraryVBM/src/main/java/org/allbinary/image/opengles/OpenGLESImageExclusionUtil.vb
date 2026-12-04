@@ -45,8 +45,8 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Function isCustomScaling(ByVal image As Image) As Boolean
-        Dim imageName As String = image.getName()
+        Public Overridable Overloads Function isCustomScaling(ByVal image_ As Image) As Boolean
+        Dim imageName As String = image_.getName()
         Dim isNormalScaling As Boolean = (Me.f_list.size() = 0) OrElse JString.startsWith(imageName, Me.f_EXCLUSION)
         If isNormalScaling Then
             Return False

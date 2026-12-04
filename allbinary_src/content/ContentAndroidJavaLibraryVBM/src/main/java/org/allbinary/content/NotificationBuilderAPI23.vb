@@ -27,8 +27,8 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overloads Overrides Function build(ByVal context As Context, ByVal command As Command, ByVal message As String, ByVal [integer] As Object, ByVal pendingIntent As PendingIntent) As Parcelable
-        Dim notification As Notification = New Builder(context).setSmallIcon(JR.intValue([integer])).setTicker(message).setWhen(JSystem.currentTimeMillis()).setContentTitle(command.getLabel()).setContentText(message).setContentIntent(pendingIntent).build()
+        Public Overloads Overrides Function build(ByVal context As Context, ByVal command_ As Command, ByVal message As String, ByVal integer_ As Object, ByVal pendingIntent As PendingIntent) As Parcelable
+        Dim notification As Notification = New Builder(context).setSmallIcon(JR.intValue(integer_)).setTicker(message).setWhen(JSystem.currentTimeMillis()).setContentTitle(command_.getLabel()).setContentText(message).setContentIntent(pendingIntent).build()
         Return notification
         End Function
     End Class

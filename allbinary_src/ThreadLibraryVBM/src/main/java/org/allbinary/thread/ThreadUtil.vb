@@ -44,8 +44,8 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Function isRunning(ByVal thread As Thread) As Boolean
-        If (thread IsNot Nothing) AndAlso thread.isAlive() Then
+        Public Overridable Overloads Function isRunning(ByVal thread_ As Thread) As Boolean
+        If (thread_ IsNot Nothing) AndAlso thread_.isAlive() Then
             Return True
         Else
             Return False
@@ -53,10 +53,10 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Sub join(ByVal thread As Thread)
-        If ThreadUtil.getInstance().isRunning(thread) Then
+        Public Overridable Overloads Sub join(ByVal thread_ As Thread)
+        If ThreadUtil.getInstance().isRunning(thread_) Then
             Me.f_logUtil.putF("Waiting for Thread To Join/End", Me, Me.f_JOIN)
-            thread.join()
+            thread_.join()
         End If
         End Sub
     End Class

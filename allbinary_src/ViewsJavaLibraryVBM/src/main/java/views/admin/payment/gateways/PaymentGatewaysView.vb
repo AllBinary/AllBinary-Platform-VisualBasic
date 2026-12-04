@@ -31,26 +31,26 @@ Namespace AllBinary
         End Sub
     
 
-        Public Sub New(ByVal transformInfoInterface As TransformInfoInterface, ByVal gatewayVector As BasicArrayList)
-            MyBase.New(transformInfoInterface)
+        Public Sub New(ByVal transformInfoInterface_ As TransformInfoInterface, ByVal gatewayVector As BasicArrayList)
+            MyBase.New(transformInfoInterface_)
             Me.jfields_PaymentGatewaysView()
         
         Me.f_paymentGatewayVector = gatewayVector
         End Sub
     
 
-        Public Overridable Overloads Function toXmlNode(ByVal document As Document) As Node
+        Public Overridable Overloads Function toXmlNode(ByVal document_ As Document) As Node
         Try
             Dim storeName As String = Me.getTransformInfoInterface().getStoreName()
-            Dim paymentGatewaysNode As Node = document.createElement(PaymentGatewaysData.f_NAME)
+            Dim paymentGatewaysNode As Node = document_.createElement(PaymentGatewaysData.f_NAME)
             Dim size As Integer = Me.f_paymentGatewayVector.size()
             If True Then
             Dim index As Integer = 0
             Do While index < size
-                Dim paymentType As BasicPaymentType = CType(Me.f_paymentGatewayVector.[get](index), BasicPaymentType)
-                Dim hashMap As HashMap = paymentType.toHashMap()
+                Dim paymentType_ As BasicPaymentType = CType(Me.f_paymentGatewayVector.[get](index), BasicPaymentType)
+                Dim hashMap As HashMap = paymentType_.toHashMap()
                 hashMap.put(EntryData.getInstance().f_DEFAULT, PaymentTypeUtil.getInstance().getDefault(storeName).getBasicPaymentType().getName())
-                Dim paymentGatewayNode As Node = ModDomHelper.createNodeWithValueNodes(document, JR.toString(PaymentGatewayData.f_NAME), hashMap)
+                Dim paymentGatewayNode As Node = ModDomHelper.createNodeWithValueNodes(document_, JR.toString(PaymentGatewayData.f_NAME), hashMap)
                 paymentGatewaysNode.appendChild(paymentGatewayNode)
             jcontinue1:
                 index += 1

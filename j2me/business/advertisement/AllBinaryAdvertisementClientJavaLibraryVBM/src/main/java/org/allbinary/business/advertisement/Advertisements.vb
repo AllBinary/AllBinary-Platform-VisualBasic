@@ -36,9 +36,9 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Sub addPage(ByVal advertisementProcessorInterface As AdvertisementProcessorInterface)
-        If Not (Me.f_pageList.contains(advertisementProcessorInterface)) Then
-            Me.f_pageList.add(advertisementProcessorInterface)
+        Public Overridable Overloads Sub addPage(ByVal advertisementProcessorInterface_ As AdvertisementProcessorInterface)
+        If Not (Me.f_pageList.contains(advertisementProcessorInterface_)) Then
+            Me.f_pageList.add(advertisementProcessorInterface_)
         End If
         End Sub
     
@@ -46,9 +46,9 @@ Namespace AllBinary
         Public Overridable Overloads Sub startRandomPage()
         Dim size As Integer = Me.f_pageList.size()
         If size > 0 Then
-            Dim random As Integer = Me.f_myRandomFactory.getAbsoluteNextInt(size)
-            Dim advertisementProcessorInterface As AdvertisementProcessorInterface = CType(Me.f_pageList.f_objectArray(random), AdvertisementProcessorInterface)
-            advertisementProcessorInterface.start()
+            Dim random_ As Integer = Me.f_myRandomFactory.getAbsoluteNextInt(size)
+            Dim advertisementProcessorInterface_ As AdvertisementProcessorInterface = CType(Me.f_pageList.f_objectArray(random_), AdvertisementProcessorInterface)
+            advertisementProcessorInterface_.start()
         End If
         End Sub
     
@@ -57,9 +57,9 @@ Namespace AllBinary
         If LockedUtil.getInstance().isLocked() Then
             Dim size As Integer = Me.f_pageList.size()
             If size > 0 Then
-                Dim random As Integer = Me.f_myRandomFactory.getAbsoluteNextInt(size)
-                Dim advertisementProcessorInterface As AdvertisementProcessorInterface = CType(Me.f_pageList.f_objectArray(random), AdvertisementProcessorInterface)
-                advertisementProcessorInterface.process()
+                Dim random_ As Integer = Me.f_myRandomFactory.getAbsoluteNextInt(size)
+                Dim advertisementProcessorInterface_ As AdvertisementProcessorInterface = CType(Me.f_pageList.f_objectArray(random_), AdvertisementProcessorInterface)
+                advertisementProcessorInterface_.process()
             End If
         End If
         End Sub
@@ -69,8 +69,8 @@ Namespace AllBinary
         If True Then
         Dim index As Integer = Me.f_pageList.size()
         Do While (JR.preDec(index)) >= 0
-            Dim advertisementProcessorInterface As AdvertisementProcessorInterface = CType(Me.f_pageList.f_objectArray(index), AdvertisementProcessorInterface)
-            advertisementProcessorInterface.[stop]()
+            Dim advertisementProcessorInterface_ As AdvertisementProcessorInterface = CType(Me.f_pageList.f_objectArray(index), AdvertisementProcessorInterface)
+            advertisementProcessorInterface_.[stop]()
         jcontinue1:
         Loop
         End If
@@ -78,9 +78,9 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Sub addBanner(ByVal advertisementProcessorInterface As AdvertisementProcessorInterface)
-        If Not (Me.f_bannerList.contains(advertisementProcessorInterface)) Then
-            Me.f_bannerList.add(advertisementProcessorInterface)
+        Public Overridable Overloads Sub addBanner(ByVal advertisementProcessorInterface_ As AdvertisementProcessorInterface)
+        If Not (Me.f_bannerList.contains(advertisementProcessorInterface_)) Then
+            Me.f_bannerList.add(advertisementProcessorInterface_)
         End If
         End Sub
     
@@ -89,8 +89,8 @@ Namespace AllBinary
         If True Then
         Dim index As Integer = Me.f_bannerList.size()
         Do While (JR.preDec(index)) >= 0
-            Dim advertisementProcessorInterface As AdvertisementProcessorInterface = CType(Me.f_bannerList.f_objectArray(index), AdvertisementProcessorInterface)
-            advertisementProcessorInterface.start()
+            Dim advertisementProcessorInterface_ As AdvertisementProcessorInterface = CType(Me.f_bannerList.f_objectArray(index), AdvertisementProcessorInterface)
+            advertisementProcessorInterface_.start()
         jcontinue2:
         Loop
         End If
@@ -102,8 +102,8 @@ Namespace AllBinary
         If True Then
         Dim index As Integer = Me.f_bannerList.size()
         Do While (JR.preDec(index)) >= 0
-            Dim advertisementProcessorInterface As AdvertisementProcessorInterface = CType(Me.f_bannerList.f_objectArray(index), AdvertisementProcessorInterface)
-            advertisementProcessorInterface.[stop]()
+            Dim advertisementProcessorInterface_ As AdvertisementProcessorInterface = CType(Me.f_bannerList.f_objectArray(index), AdvertisementProcessorInterface)
+            advertisementProcessorInterface_.[stop]()
         jcontinue3:
         Loop
         End If
@@ -112,8 +112,8 @@ Namespace AllBinary
     
 
         Public Overridable Overloads Function getBanner(ByVal index As Integer) As AdvertisementProcessorInterface
-        Dim advertisementProcessorInterface As AdvertisementProcessorInterface = CType(Me.f_bannerList.f_objectArray(index), AdvertisementProcessorInterface)
-        Return advertisementProcessorInterface
+        Dim advertisementProcessorInterface_ As AdvertisementProcessorInterface = CType(Me.f_bannerList.f_objectArray(index), AdvertisementProcessorInterface)
+        Return advertisementProcessorInterface_
         End Function
     
 

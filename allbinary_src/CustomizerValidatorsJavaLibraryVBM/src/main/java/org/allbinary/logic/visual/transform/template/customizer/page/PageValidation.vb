@@ -37,10 +37,10 @@ Namespace AllBinary
         End Sub
     
 
-        Public Sub New(ByVal document As Document)
+        Public Sub New(ByVal document_ As Document)
             Me.jfields_PageValidation()
-        Dim node As Node = DomSearchHelper.getNode(TitleData.getInstance().f_NAME, document.getElementsByTagName(PageData.getInstance().f_NAME))
-        Me.f_title = New TitleValidation(node)
+        Dim node_ As Node = DomSearchHelper.getNode(TitleData.getInstance().f_NAME, document_.getElementsByTagName(PageData.getInstance().f_NAME))
+        Me.f_title = New TitleValidation(node_)
         End Sub
     
 
@@ -110,15 +110,15 @@ Namespace AllBinary
         End Function
     
 
-        Public Overloads Overrides Function toValidationInfoNode(ByVal document As Document) As Node
+        Public Overloads Overrides Function toValidationInfoNode(ByVal document_ As Document) As Node
         Return Nothing
         End Function
     
 
-        Public Overridable Overloads Function toXmlNode(ByVal document As Document) As Node
-        Dim node As Node = document.createElement(PageData.getInstance().f_NAME)
-        node.appendChild(Me.f_title.toXmlNode(document))
-        Return node
+        Public Overridable Overloads Function toXmlNode(ByVal document_ As Document) As Node
+        Dim node_ As Node = document_.createElement(PageData.getInstance().f_NAME)
+        node_.appendChild(Me.f_title.toXmlNode(document_))
+        Return node_
         End Function
 
         Private Function jimpl_DomNodeInterface_toXmlNode_1(ByVal jp0 As Document) As Node Implements DomNodeInterface.toXmlNode

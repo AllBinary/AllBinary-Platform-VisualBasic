@@ -26,8 +26,8 @@ Namespace AllBinary
         Overloads Function getRoot() As CategoryInterface
         Overloads Function getParent() As CategoryInterface
         Overloads Sub setLevel(ByVal level As Integer)
-        Overloads Sub setRoot(ByVal categoryInterface As CategoryInterface)
-        Overloads Sub setParent(ByVal categoryInterface As CategoryInterface)
+        Overloads Sub setRoot(ByVal categoryInterface_ As CategoryInterface)
+        Overloads Sub setParent(ByVal categoryInterface_ As CategoryInterface)
     End Interface
 
 End Namespace

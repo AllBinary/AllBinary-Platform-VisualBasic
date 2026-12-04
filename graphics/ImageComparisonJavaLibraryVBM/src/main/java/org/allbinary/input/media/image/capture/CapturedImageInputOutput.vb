@@ -34,24 +34,24 @@ Namespace AllBinary
     
 
         Public Overridable Overloads Sub save(ByVal frame As Object)
-        Dim commonStrings As CommonStrings = CommonStrings.getInstance()
+        Dim commonStrings_ As CommonStrings = CommonStrings.getInstance()
         Dim capturedBufferedImageCacheable As BufferedImageFrameCacheable = (CType((CType(CapturedBufferedImagesCacheSingleton.getInstance(), AutomaticCacheInterface)).[get](frame), BufferedImageFrameCacheable))
-        Me.f_logUtil.putF(("Saving: " & JR.str(JR.toString(capturedBufferedImageCacheable))), Me, commonStrings.f_SAVE)
+        Me.f_logUtil.putF(("Saving: " & JR.str(JR.toString(capturedBufferedImageCacheable))), Me, commonStrings_.f_SAVE)
         Me.save(capturedBufferedImageCacheable.getBufferedImage(), frame)
         End Sub
     
 
         Public Overridable Overloads Sub save(ByVal bufferedImage As BufferedImage, ByVal frame As Object)
-        Dim commonStrings As CommonStrings = CommonStrings.getInstance()
-        Dim imageUtil As ImageUtil = ImageUtil.getInstance()
+        Dim commonStrings_ As CommonStrings = CommonStrings.getInstance()
+        Dim imageUtil_ As ImageUtil = ImageUtil.getInstance()
         Dim filePathStringBuffer As StringMaker = New StringMaker()
         filePathStringBuffer.append(ImageOutputData.f_SAVE_PATH)
         filePathStringBuffer.append(LongUtil.fillIn(JR.toString(frame)))
         filePathStringBuffer.append(MediaDataFactory.getInstance().f_JPG.getExtension())
         Dim filePath As String = JR.toString(filePathStringBuffer)
-        Me.f_logUtil.putF(("Image File Path: " & JR.str(filePath) & JR.str(imageUtil.toString(bufferedImage))), Me, commonStrings.f_SAVE)
-        Dim imagePersistanceUtil As ImagePersistanceUtil = ImagePersistanceUtil.getInstance()
-        imagePersistanceUtil.saveWithImageIO(filePath, bufferedImage)
+        Me.f_logUtil.putF(("Image File Path: " & JR.str(filePath) & JR.str(imageUtil_.toString(bufferedImage))), Me, commonStrings_.f_SAVE)
+        Dim imagePersistanceUtil_ As ImagePersistanceUtil = ImagePersistanceUtil.getInstance()
+        imagePersistanceUtil_.saveWithImageIO(filePath, bufferedImage)
         End Sub
 
         Private Sub jimpl_ImageIOInterface_save_1(ByVal jp0 As Object) Implements ImageIOInterface.save

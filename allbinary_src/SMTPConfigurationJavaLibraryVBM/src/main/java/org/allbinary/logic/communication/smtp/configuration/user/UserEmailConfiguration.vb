@@ -55,8 +55,8 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Sub setUserEmailEventsConfigurationInterface(ByVal userEmailEventsConfigurationInterface As UserEmailEventsConfigurationInterface)
-        Me.f_userEmailEventsConfigurationInterface = userEmailEventsConfigurationInterface
+        Public Overridable Overloads Sub setUserEmailEventsConfigurationInterface(ByVal userEmailEventsConfigurationInterface_ As UserEmailEventsConfigurationInterface)
+        Me.f_userEmailEventsConfigurationInterface = userEmailEventsConfigurationInterface_
         End Sub
 
         Private Function jimpl_UserEmailConfigurationInterface_getUserEmailEventsConfigurationInterface_1() As UserEmailEventsConfigurationInterface Implements UserEmailConfigurationInterface.getUserEmailEventsConfigurationInterface

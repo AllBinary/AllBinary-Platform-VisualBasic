@@ -64,11 +64,11 @@ Namespace AllBinary
         Public Sub New()
             Me.jfields_InputAutomationJFrame()
         Me.initComponents()
-        Dim url As URL = JR.getClass(Me).getResource("/help/Help.hs")
-        Me.f_logUtil.putF("URL: " & JR.str(url), Me, Me.f_commonStrings.f_CONSTRUCTOR)
-        Me.f_helpSet = JavaHelpUtil.getInstance().getHelpSet(url)
-        url = JR.getClass(Me).getResource("/resources/allbinaryicon8bit.jpg")
-        Dim imageIcon As ImageIcon = New ImageIcon(url)
+        Dim url_ As URL = JR.getClass(Me).getResource("/help/Help.hs")
+        Me.f_logUtil.putF("URL: " & JR.str(url_), Me, Me.f_commonStrings.f_CONSTRUCTOR)
+        Me.f_helpSet = JavaHelpUtil.getInstance().getHelpSet(url_)
+        url_ = JR.getClass(Me).getResource("/resources/allbinaryicon8bit.jpg")
+        Dim imageIcon As ImageIcon = New ImageIcon(url_)
         Me.setIconImage(imageIcon.getImage())
         Me.init()
         End Sub
@@ -85,9 +85,9 @@ Namespace AllBinary
     
 
         Public Overloads Sub init()
-        Dim inputAutomationConfigurationFactory As InputAutomationConfigurationFactory = InputAutomationConfigurationFactory.getInstance()
-        inputAutomationConfigurationFactory.init(InputAutomationClientInformationFactory.getInstance())
-        Dim inputAutomationModuleConfigurationList As List = inputAutomationConfigurationFactory.f_inputAutomationConfiguration.getInputAutomationModuleConfigurationList()
+        Dim inputAutomationConfigurationFactory_ As InputAutomationConfigurationFactory = InputAutomationConfigurationFactory.getInstance()
+        inputAutomationConfigurationFactory_.init(InputAutomationClientInformationFactory.getInstance())
+        Dim inputAutomationModuleConfigurationList As List = inputAutomationConfigurationFactory_.f_inputAutomationConfiguration.getInputAutomationModuleConfigurationList()
         If inputAutomationModuleConfigurationList Is Nothing Then
         Else
             Me.f_inputAutomationModuleConfigurations = New InputAutomationModuleConfigurations(inputAutomationModuleConfigurationList)
@@ -179,10 +179,10 @@ Namespace AllBinary
         Me.f_toolsJMenu.add(Me.f_aboutJMenuItem)
         Me.f_mainJMenuBar.add(Me.f_toolsJMenu)
         Me.setJMenuBar(Me.f_mainJMenuBar)
-        Dim layout As GroupLayout = New GroupLayout(Me.getContentPane())
-        Me.getContentPane().setLayout(layout)
-        layout.setHorizontalGroup(layout.createParallelGroup(GroupLayout.f_Alignment.f_LEADING).addComponent(Me.f_gameRobotJTabbedPane, GroupLayout.f_Alignment.f_TRAILING, GroupLayout.f_DEFAULT_SIZE, 571, JShort.f_MAX_VALUE))
-        layout.setVerticalGroup(layout.createParallelGroup(GroupLayout.f_Alignment.f_LEADING).addComponent(Me.f_gameRobotJTabbedPane, GroupLayout.f_Alignment.f_TRAILING, GroupLayout.f_DEFAULT_SIZE, 359, JShort.f_MAX_VALUE))
+        Dim layout_ As GroupLayout = New GroupLayout(Me.getContentPane())
+        Me.getContentPane().setLayout(layout_)
+        layout_.setHorizontalGroup(layout_.createParallelGroup(GroupLayout.f_Alignment.f_LEADING).addComponent(Me.f_gameRobotJTabbedPane, GroupLayout.f_Alignment.f_TRAILING, GroupLayout.f_DEFAULT_SIZE, 571, JShort.f_MAX_VALUE))
+        layout_.setVerticalGroup(layout_.createParallelGroup(GroupLayout.f_Alignment.f_LEADING).addComponent(Me.f_gameRobotJTabbedPane, GroupLayout.f_Alignment.f_TRAILING, GroupLayout.f_DEFAULT_SIZE, 359, JShort.f_MAX_VALUE))
         Me.pack()
         End Sub
     
@@ -281,9 +281,9 @@ Namespace AllBinary
             If gameAutomationRobotModuleNameString IsNot Nothing Then
                 Me.f_inputAutomationModuleInterface = Me.f_inputAutomationModuleFactory.getInstance(gameAutomationRobotModuleNameString)
                 Me.getAutomationModuleConfigurationJPanel().removeAll()
-                Dim layout As GroupLayout = CType(Me.getAutomationModuleConfigurationJPanel().getLayout(), GroupLayout)
-                layout.setHorizontalGroup(layout.createParallelGroup(GroupLayout.f_Alignment.f_LEADING).addGap(0, 395, JShort.f_MAX_VALUE).addComponent(Me.f_inputAutomationModuleInterface.getConfigurationJPanel(), GroupLayout.f_PREFERRED_SIZE, GroupLayout.f_DEFAULT_SIZE, GroupLayout.f_PREFERRED_SIZE))
-                layout.setVerticalGroup(layout.createParallelGroup(GroupLayout.f_Alignment.f_LEADING).addGap(0, 256, JShort.f_MAX_VALUE).addComponent(Me.f_inputAutomationModuleInterface.getConfigurationJPanel(), GroupLayout.f_PREFERRED_SIZE, GroupLayout.f_DEFAULT_SIZE, GroupLayout.f_PREFERRED_SIZE))
+                Dim layout_ As GroupLayout = CType(Me.getAutomationModuleConfigurationJPanel().getLayout(), GroupLayout)
+                layout_.setHorizontalGroup(layout_.createParallelGroup(GroupLayout.f_Alignment.f_LEADING).addGap(0, 395, JShort.f_MAX_VALUE).addComponent(Me.f_inputAutomationModuleInterface.getConfigurationJPanel(), GroupLayout.f_PREFERRED_SIZE, GroupLayout.f_DEFAULT_SIZE, GroupLayout.f_PREFERRED_SIZE))
+                layout_.setVerticalGroup(layout_.createParallelGroup(GroupLayout.f_Alignment.f_LEADING).addGap(0, 256, JShort.f_MAX_VALUE).addComponent(Me.f_inputAutomationModuleInterface.getConfigurationJPanel(), GroupLayout.f_PREFERRED_SIZE, GroupLayout.f_DEFAULT_SIZE, GroupLayout.f_PREFERRED_SIZE))
                 Me.f_gameRobotJTabbedPane.setEnabledAt(1, True)
                 Me.f_logUtil.putF("Setting Module: " & JR.str(gameAutomationRobotModuleNameString) & " and Configuration JPanel", Me, "gameAutomationRobotModuleJListValueChanged")
             Else
@@ -353,13 +353,13 @@ Namespace AllBinary
         End Sub
     
 
-        Public Shared Overloads Sub create(ByVal inputAutomationBundleActivatorListenerInterface As InputAutomationBundleActivatorListenerInterface)
+        Public Shared Overloads Sub create(ByVal inputAutomationBundleActivatorListenerInterface_ As InputAutomationBundleActivatorListenerInterface)
         LogConfigTypeFactory.getInstance()
-        Dim appUrlGlobals As AppUrlGlobals = New AppUrlGlobals()
-        appUrlGlobals.setWebappPath("G:/mnt/bc/mydev/work_automation/automation/run/")
-        URLGLOBALS.init(appUrlGlobals)
+        Dim appUrlGlobals_ As AppUrlGlobals = New AppUrlGlobals()
+        appUrlGlobals_.setWebappPath("G:/mnt/bc/mydev/work_automation/automation/run/")
+        URLGLOBALS.init(appUrlGlobals_)
         WebappClassLoaderInfo.setLoader(ClassLoader.getSystemClassLoader())
-        EventQueue.invokeLater(New InputAutomationJFrame_jAnon13(inputAutomationBundleActivatorListenerInterface))
+        EventQueue.invokeLater(New InputAutomationJFrame_jAnon13(inputAutomationBundleActivatorListenerInterface_))
         End Sub
     
 
@@ -378,10 +378,10 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Sub onAdd(ByVal inputAutomationRobotChangeEvent As InputAutomationRobotChangeEvent)
+        Public Overridable Overloads Sub onAdd(ByVal inputAutomationRobotChangeEvent_ As InputAutomationRobotChangeEvent)
         Try
             Me.f_logUtil.putF(Me.f_commonStrings.f_START, Me, "onAdd")
-            InputRobotFactory.getInstance().add(inputAutomationRobotChangeEvent.getInputAutomationRobotInterfaceWrapper().getInputRobotInterface())
+            InputRobotFactory.getInstance().add(inputAutomationRobotChangeEvent_.getInputAutomationRobotInterfaceWrapper().getInputRobotInterface())
         Catch jex7 As System.Exception
             Dim jt7 As Object = JR.throwable(jex7)
             If TypeOf jt7 Is JException Then
@@ -394,10 +394,10 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Sub onRemove(ByVal inputAutomationRobotChangeEvent As InputAutomationRobotChangeEvent)
+        Public Overridable Overloads Sub onRemove(ByVal inputAutomationRobotChangeEvent_ As InputAutomationRobotChangeEvent)
         Try
             Me.f_logUtil.putF(Me.f_commonStrings.f_START, Me, "onRemove")
-            InputRobotFactory.getInstance().add(inputAutomationRobotChangeEvent.getInputAutomationRobotInterfaceWrapper().getInputRobotInterface())
+            InputRobotFactory.getInstance().add(inputAutomationRobotChangeEvent_.getInputAutomationRobotInterfaceWrapper().getInputRobotInterface())
         Catch jex8 As System.Exception
             Dim jt8 As Object = JR.throwable(jex8)
             If TypeOf jt8 Is JException Then
@@ -430,16 +430,16 @@ Namespace AllBinary
         Public Overridable Overloads Sub onRemove(ByVal inputAutomationConfigurationChangeEvent As InputAutomationConfigurationModuleChangeEvent)
         Try
             Me.f_logUtil.putF(Me.f_commonStrings.f_START, Me, "onRemove")
-            Dim inputAutomationConfiguration As InputAutomationConfiguration = InputAutomationConfigurationFactory.getInstance().f_inputAutomationConfiguration
-            Dim inputAutomationModuleConfigurationList As List = inputAutomationConfiguration.getInputAutomationModuleConfigurationList()
+            Dim inputAutomationConfiguration_ As InputAutomationConfiguration = InputAutomationConfigurationFactory.getInstance().f_inputAutomationConfiguration
+            Dim inputAutomationModuleConfigurationList As List = inputAutomationConfiguration_.getInputAutomationModuleConfigurationList()
             If inputAutomationModuleConfigurationList Is Nothing Then
-                Dim logUtil As LogUtil = LogUtil.getInstance()
-                Dim commonStrings As CommonStrings = CommonStrings.getInstance()
-                logUtil.putF("inputAutomationModuleConfigurationList: " & JR.str(inputAutomationModuleConfigurationList), Me, commonStrings.f_INIT)
+                Dim logUtil_ As LogUtil = LogUtil.getInstance()
+                Dim commonStrings_ As CommonStrings = CommonStrings.getInstance()
+                logUtil_.putF("inputAutomationModuleConfigurationList: " & JR.str(inputAutomationModuleConfigurationList), Me, commonStrings_.f_INIT)
                 Throw JR.toThrow(New JException())
             End If
-            Dim inputAutomationModuleConfigurations As InputAutomationModuleConfigurations = New InputAutomationModuleConfigurations(inputAutomationConfiguration.getInputAutomationModuleConfigurationList())
-            inputAutomationModuleConfigurations.remove(inputAutomationConfigurationChangeEvent.getInputAutomationModuleConfiguration())
+            Dim inputAutomationModuleConfigurations_ As InputAutomationModuleConfigurations = New InputAutomationModuleConfigurations(inputAutomationConfiguration_.getInputAutomationModuleConfigurationList())
+            inputAutomationModuleConfigurations_.remove(inputAutomationConfigurationChangeEvent.getInputAutomationModuleConfiguration())
             Me.init()
         Catch jex10 As System.Exception
             Dim jt10 As Object = JR.throwable(jex10)
@@ -655,10 +655,10 @@ Namespace AllBinary
         End Sub
 
         Public Overloads Overrides Sub run()
-                Dim logUtil As LogUtil = LogUtil.getInstance()
-                Dim commonStrings As CommonStrings = CommonStrings.getInstance()
+                Dim logUtil_ As LogUtil = LogUtil.getInstance()
+                Dim commonStrings_ As CommonStrings = CommonStrings.getInstance()
                 Try
-                    logUtil.putF("Running", Me, commonStrings.f_RUN)
+                    logUtil_.putF("Running", Me, commonStrings_.f_RUN)
                     InputAutomationJFrame.f_INPUTAUTOMATION_JFRAME = New InputAutomationJFrame()
                     InputRobotFactory.getInstance().addListener(InputAutomationJFrame.getInstance())
                     If Me.jc_inputAutomationBundleActivatorListenerInterface IsNot Nothing Then
@@ -670,7 +670,7 @@ Namespace AllBinary
                     Dim jt6 As Object = JR.throwable(jex6)
                     If TypeOf jt6 Is JException Then
                         Dim e As JException = jt6
-                    logUtil.put(commonStrings.f_EXCEPTION, Me, commonStrings.f_RUN, e)
+                    logUtil_.put(commonStrings_.f_EXCEPTION, Me, commonStrings_.f_RUN, e)
                     Else
                         Throw
                     End If

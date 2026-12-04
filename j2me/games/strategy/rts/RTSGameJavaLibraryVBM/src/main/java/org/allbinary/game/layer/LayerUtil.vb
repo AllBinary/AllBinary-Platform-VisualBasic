@@ -27,20 +27,20 @@ Namespace AllBinary
         End Sub
     
 
-        Public Shared Overloads Function toString(ByVal hashtable As ABHashtable, ByVal x As Integer, ByVal y As Integer, ByVal z As Integer) As String
-        Dim commonSeps As CommonSeps = CommonSeps.getInstance()
-        Dim positionStrings As PositionStrings = PositionStrings.getInstance()
+        Public Shared Overloads Function toString(ByVal hashtable_ As ABHashtable, ByVal x As Integer, ByVal y As Integer, ByVal z As Integer) As String
+        Dim commonSeps_ As CommonSeps = CommonSeps.getInstance()
+        Dim positionStrings_ As PositionStrings = PositionStrings.getInstance()
         Dim stringBuffer As StringMaker = New StringMaker()
         stringBuffer.append(LayerUtil.f_HASHTABLE)
-        stringBuffer.append(StringUtil.getInstance().toString(hashtable))
-        stringBuffer.append(commonSeps.f_SPACE)
-        stringBuffer.append(positionStrings.f_X_LABEL)
+        stringBuffer.append(StringUtil.getInstance().toString(hashtable_))
+        stringBuffer.append(commonSeps_.f_SPACE)
+        stringBuffer.append(positionStrings_.f_X_LABEL)
         stringBuffer.appendint(x)
-        stringBuffer.append(commonSeps.f_SPACE)
-        stringBuffer.append(positionStrings.f_Y_LABEL)
+        stringBuffer.append(commonSeps_.f_SPACE)
+        stringBuffer.append(positionStrings_.f_Y_LABEL)
         stringBuffer.appendint(y)
-        stringBuffer.append(commonSeps.f_SPACE)
-        stringBuffer.append(positionStrings.f_Z_LABEL)
+        stringBuffer.append(commonSeps_.f_SPACE)
+        stringBuffer.append(positionStrings_.f_Z_LABEL)
         stringBuffer.appendint(z)
         Return JR.toString(stringBuffer)
         End Function

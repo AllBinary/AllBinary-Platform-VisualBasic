@@ -31,12 +31,12 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overloads Overrides Sub paint(ByVal graphics As Graphics)
+        Public Overloads Overrides Sub paint(ByVal graphics_ As Graphics)
         End Sub
     
 
-        Public Overridable Overloads Sub visit(ByVal lifeInterface As Life)
-        lifeInterface.add(CShort(1))
+        Public Overridable Overloads Sub visit(ByVal lifeInterface_ As Life)
+        lifeInterface_.add(CShort(1))
         End Sub
 
         Private Sub jimpl_LifeVisitorInterface_visit_1(ByVal jp0 As Life) Implements LifeVisitorInterface.visit

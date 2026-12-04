@@ -24,11 +24,11 @@ Namespace AllBinary
         Inherits BasicTransformer
     
 
-        Public Sub New(ByVal abeClientInformation As AbeClientInformationInterface, ByVal transformInfoInterface As TransformInfoInterface)
-            MyBase.New(abeClientInformation, transformInfoInterface)
+        Public Sub New(ByVal abeClientInformation As AbeClientInformationInterface, ByVal transformInfoInterface_ As TransformInfoInterface)
+            MyBase.New(abeClientInformation, transformInfoInterface_)
         
-        Dim transformInfoObjectConfigInterface As TransformInfoObjectConfigInterface = CType(TransformInfoObjectConfigAndManipulatorFactory.getInstance().getInstance(abeClientInformation, transformInfoInterface), TransformInfoObjectConfigInterface)
-        Me.setURIResolver(CType(New CustomUriResolver(transformInfoObjectConfigInterface.getImportUriPath(), CType(Me.getURIResolver(), BasicUriResolver)), URIResolver))
+        Dim transformInfoObjectConfigInterface_ As TransformInfoObjectConfigInterface = CType(TransformInfoObjectConfigAndManipulatorFactory.getInstance().getInstance(abeClientInformation, transformInfoInterface_), TransformInfoObjectConfigInterface)
+        Me.setURIResolver(CType(New CustomUriResolver(transformInfoObjectConfigInterface_.getImportUriPath(), CType(Me.getURIResolver(), BasicUriResolver)), URIResolver))
         End Sub
     End Class
 

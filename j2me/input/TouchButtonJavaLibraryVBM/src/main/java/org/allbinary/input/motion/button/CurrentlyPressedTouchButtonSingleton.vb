@@ -53,8 +53,8 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Function remove(ByVal touchButtonInput As TouchButtonInput) As Boolean
-        Return Me.f_list.remove(touchButtonInput)
+        Public Overridable Overloads Function remove(ByVal touchButtonInput_ As TouchButtonInput) As Boolean
+        Return Me.f_list.remove(touchButtonInput_)
         End Function
     
 
@@ -63,13 +63,13 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Function contains(ByVal touchButtonInput As TouchButtonInput) As Boolean
-        Return Me.f_list.contains(touchButtonInput)
+        Public Overridable Overloads Function contains(ByVal touchButtonInput_ As TouchButtonInput) As Boolean
+        Return Me.f_list.contains(touchButtonInput_)
         End Function
     
 
-        Public Overridable Overloads Sub add(ByVal touchButtonInput As TouchButtonInput)
-        Me.f_list.add(touchButtonInput)
+        Public Overridable Overloads Sub add(ByVal touchButtonInput_ As TouchButtonInput)
+        Me.f_list.add(touchButtonInput_)
         End Sub
     End Class
 

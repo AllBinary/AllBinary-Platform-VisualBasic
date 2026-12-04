@@ -30,9 +30,9 @@ Namespace AllBinary
         End Sub
     
 
-        Public Sub New(ByVal adConfiguration As AdConfiguration)
+        Public Sub New(ByVal adConfiguration_ As AdConfiguration)
             Me.jfields_GameAdStateBase()
-        Me.f_adConfigurationP = adConfiguration
+        Me.f_adConfigurationP = adConfiguration_
         End Sub
     
 
@@ -72,7 +72,7 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Sub processAdState(ByVal gameState As GameState, ByVal gameType As GameType)
+        Public Overridable Overloads Sub processAdState(ByVal gameState_ As GameState, ByVal gameType_ As GameType)
         End Sub
     
 

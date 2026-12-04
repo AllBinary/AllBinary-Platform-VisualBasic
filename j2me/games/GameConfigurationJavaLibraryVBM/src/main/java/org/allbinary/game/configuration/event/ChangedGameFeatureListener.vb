@@ -37,8 +37,8 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Function isChangedGameConfiguration(ByVal gameConfiguration As GameConfiguration) As Boolean
-        Return Me.f_list.contains(gameConfiguration)
+        Public Overridable Overloads Function isChangedGameConfiguration(ByVal gameConfiguration_ As GameConfiguration) As Boolean
+        Return Me.f_list.contains(gameConfiguration_)
         End Function
     End Class
 

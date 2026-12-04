@@ -74,18 +74,18 @@ Namespace AllBinary
     
 
         Public Overridable Overloads Function isValid(ByVal aUserName As String) As Object
-        Dim commonStrings As CommonStrings = CommonStrings.getInstance()
+        Dim commonStrings_ As CommonStrings = CommonStrings.getInstance()
         Try
-            Dim booleanFactory As BooleanFactory = BooleanFactory.getInstance()
-            Dim valid As Object = booleanFactory.f_TRUE
+            Dim booleanFactory_ As BooleanFactory = BooleanFactory.getInstance()
+            Dim valid As Object = booleanFactory_.f_TRUE
             If LogConfigTypes.f_LOGGING.contains(LogConfigTypeFactory.getInstance().f_VALIDATION) Then
-                Me.f_logUtil.putF("UserName: " & JR.str(aUserName), Me, commonStrings.f_IS_VALID)
+                Me.f_logUtil.putF("UserName: " & JR.str(aUserName), Me, commonStrings_.f_IS_VALID)
             End If
             If Not (StringValidationUtil.getInstance().isValidRequired(aUserName, 5, UserData.f_MAXLEN)) Then
                 If LogConfigTypes.f_LOGGING.contains(LogConfigTypeFactory.getInstance().f_VALIDATION) Then
-                    Me.f_logUtil.putF("UserName is invalid", Me, commonStrings.f_IS_VALID)
+                    Me.f_logUtil.putF("UserName is invalid", Me, commonStrings_.f_IS_VALID)
                 End If
-                valid = booleanFactory.f_FALSE
+                valid = booleanFactory_.f_FALSE
             End If
             Return valid
         Catch jex2 As System.Exception
@@ -93,7 +93,7 @@ Namespace AllBinary
             If TypeOf jt2 Is JException Then
                 Dim e As JException = jt2
             If LogConfigTypes.f_LOGGING.contains(LogConfigTypeFactory.getInstance().f_SQLTAGSERROR) Then
-                Me.f_logUtil.put("Failed to validate form", Me, commonStrings.f_IS_VALID, e)
+                Me.f_logUtil.put("Failed to validate form", Me, commonStrings_.f_IS_VALID, e)
             End If
             Return False
             Else

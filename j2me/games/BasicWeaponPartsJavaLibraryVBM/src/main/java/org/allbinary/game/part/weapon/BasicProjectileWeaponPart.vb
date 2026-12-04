@@ -25,21 +25,21 @@ Namespace AllBinary
         Public f_weaponLayerCircularStaticPool As WeaponLayerCircularPool
     
 
-        Public Shared Overloads Function createBasicProjectileWeaponPart(ByVal animationInterface As Animation, ByVal weaponLayerCircularStaticPool As WeaponLayerCircularPool) As BasicProjectileWeaponPart
-        Return New BasicProjectileWeaponPart(animationInterface, AllBinaryLayer.f_NULL_ALLBINARY_LAYER, weaponLayerCircularStaticPool, WeaponProperties.f_NULL_WEAPON_PROPERTIES, NoScoreable.getInstance(), RelativeRelationship.f_NULL_RELATIVE_RELATIONSHIP)
+        Public Shared Overloads Function createBasicProjectileWeaponPart(ByVal animationInterface_ As Animation, ByVal weaponLayerCircularStaticPool As WeaponLayerCircularPool) As BasicProjectileWeaponPart
+        Return New BasicProjectileWeaponPart(animationInterface_, AllBinaryLayer.f_NULL_ALLBINARY_LAYER, weaponLayerCircularStaticPool, WeaponProperties.f_NULL_WEAPON_PROPERTIES, NoScoreable.getInstance(), RelativeRelationship.f_NULL_RELATIVE_RELATIONSHIP)
         End Function
     
 
-        Public Sub New(ByVal animationInterface As Animation, ByVal sourceLayerInterface As AllBinaryLayer, ByVal weaponLayerCircularStaticPool As WeaponLayerCircularPool, ByVal weaponProperties As WeaponProperties, ByVal scoreableInterface As ScoreableInterface, ByVal relativeRelationship As RelativeRelationship)
-            MyBase.New(animationInterface, sourceLayerInterface, weaponProperties, scoreableInterface, relativeRelationship)
+        Public Sub New(ByVal animationInterface_ As Animation, ByVal sourceLayerInterface As AllBinaryLayer, ByVal weaponLayerCircularStaticPool As WeaponLayerCircularPool, ByVal weaponProperties_ As WeaponProperties, ByVal scoreableInterface_ As ScoreableInterface, ByVal relativeRelationship_ As RelativeRelationship)
+            MyBase.New(animationInterface_, sourceLayerInterface, weaponProperties_, scoreableInterface_, relativeRelationship_)
         
         Me.f_weaponLayerCircularStaticPool = weaponLayerCircularStaticPool
         End Sub
     
 
-        Public Overloads Overrides Sub processScore(ByVal allbinaryLayerManager As AllBinaryLayerManager, ByVal angle As Short, ByVal otherAngle As Short, ByVal weaponProperties As WeaponProperties, ByVal scoreableInterface As ScoreableInterface)
-        Dim weaponLayer As WeaponLayer = Me.f_weaponLayerCircularStaticPool.getInstanceWeaponLayer(Me.getOwnerLayerInterface(), Me.f_relativeRelationship.getX(), Me.f_relativeRelationship.getY(), Me.f_relativeRelationship.getZ(), CInt(angle), CInt(otherAngle), weaponProperties, scoreableInterface)
-        allbinaryLayerManager.append(weaponLayer)
+        Public Overloads Overrides Sub processScore(ByVal allbinaryLayerManager_ As AllBinaryLayerManager, ByVal angle As Short, ByVal otherAngle As Short, ByVal weaponProperties_ As WeaponProperties, ByVal scoreableInterface_ As ScoreableInterface)
+        Dim weaponLayer_ As WeaponLayer = Me.f_weaponLayerCircularStaticPool.getInstanceWeaponLayer(Me.getOwnerLayerInterface(), Me.f_relativeRelationship.getX(), Me.f_relativeRelationship.getY(), Me.f_relativeRelationship.getZ(), CInt(angle), CInt(otherAngle), weaponProperties_, scoreableInterface_)
+        allbinaryLayerManager_.append(weaponLayer_)
         End Sub
     End Class
 

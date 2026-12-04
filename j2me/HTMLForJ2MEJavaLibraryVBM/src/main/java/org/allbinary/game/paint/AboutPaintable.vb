@@ -58,15 +58,15 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Sub updateMeasurement(ByVal graphics As Graphics)
-        Dim font As Font = graphics.getFont()
-        Me.f_charHeight = font.getHeight()
-        Me.f_aboutBeginWidth = (font.stringWidth(Me.f_ABOUT) >> 1)
+        Public Overridable Overloads Sub updateMeasurement(ByVal graphics_ As Graphics)
+        Dim font_ As Font = graphics_.getFont()
+        Me.f_charHeight = font_.getHeight()
+        Me.f_aboutBeginWidth = (font_.stringWidth(Me.f_ABOUT) >> 1)
         Dim infoSize As Integer = Me.f_info.Length
         If True Then
         Dim index As Integer = 0
         Do While index < infoSize
-            Me.f_infoBeginWidth(index) = (font.stringWidth(Me.f_info(index)) >> 1)
+            Me.f_infoBeginWidth(index) = (font_.stringWidth(Me.f_info(index)) >> 1)
         jcontinue1:
             index += 1
         Loop
@@ -76,7 +76,7 @@ Namespace AllBinary
         If True Then
         Dim index As Integer = 0
         Do While index < size
-            Me.f_developersBeginWidth(index) = (font.stringWidth(Me.f_developers(index)) >> 1)
+            Me.f_developersBeginWidth(index) = (font_.stringWidth(Me.f_developers(index)) >> 1)
         jcontinue2:
             index += 1
         Loop
@@ -91,15 +91,15 @@ Namespace AllBinary
         End Function
     
 
-        Public Overloads Overrides Sub paint(ByVal graphics As Graphics)
-        Me.f_myFontProcessor.process(graphics)
+        Public Overloads Overrides Sub paint(ByVal graphics_ As Graphics)
+        Me.f_myFontProcessor.process(graphics_)
         Dim halfWidth As Integer = Me.f_displayInfoSingleton.getLastHalfWidth()
-        graphics.drawString(Me.f_ABOUT, halfWidth - Me.f_aboutBeginWidth, 2 * Me.f_charHeight, Me.f_anchor)
+        graphics_.drawString(Me.f_ABOUT, halfWidth - Me.f_aboutBeginWidth, 2 * Me.f_charHeight, Me.f_anchor)
         Dim infoSize As Integer = Me.f_info.Length
         If True Then
         Dim index As Integer = 0
         Do While index < infoSize
-            graphics.drawString(Me.f_info(index), halfWidth - Me.f_infoBeginWidth(index), (4 + index) * Me.f_charHeight, Me.f_anchor)
+            graphics_.drawString(Me.f_info(index), halfWidth - Me.f_infoBeginWidth(index), (4 + index) * Me.f_charHeight, Me.f_anchor)
         jcontinue3:
             index += 1
         Loop
@@ -109,7 +109,7 @@ Namespace AllBinary
         If True Then
         Dim index As Integer = 0
         Do While index < size
-            graphics.drawString(Me.f_developers(index), halfWidth - Me.f_developersBeginWidth(index), ((5 + infoSize) + index) * Me.f_charHeight, Me.f_anchor)
+            graphics_.drawString(Me.f_developers(index), halfWidth - Me.f_developersBeginWidth(index), ((5 + infoSize) + index) * Me.f_charHeight, Me.f_anchor)
         jcontinue4:
             index += 1
         Loop

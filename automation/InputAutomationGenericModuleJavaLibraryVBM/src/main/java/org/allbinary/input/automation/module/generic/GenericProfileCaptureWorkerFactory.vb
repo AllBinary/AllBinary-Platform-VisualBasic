@@ -27,17 +27,17 @@ Namespace AllBinary
         End Sub
     
 
-        Public Shared Overloads Function getInstance(ByVal genericProfile As GenericProfile) As CaptureWorkerInterface
-        Dim vector As BasicArrayList = genericProfile.getGenericProfileDataWorkerTypeVector()
+        Public Shared Overloads Function getInstance(ByVal genericProfile_ As GenericProfile) As CaptureWorkerInterface
+        Dim vector As BasicArrayList = genericProfile_.getGenericProfileDataWorkerTypeVector()
         Dim size As Integer = vector.size()
         If True Then
         Dim index As Integer = 0
         Do While index < size
-            Dim genericProfileDataWorkerType As GenericProfileDataWorkerType = CType(vector.[get](index), GenericProfileDataWorkerType)
-            If JR.same(genericProfileDataWorkerType, GenericProfileDataWorkerType.f_SCREEN_CAPTURE) Then
+            Dim genericProfileDataWorkerType_ As GenericProfileDataWorkerType = CType(vector.[get](index), GenericProfileDataWorkerType)
+            If JR.same(genericProfileDataWorkerType_, GenericProfileDataWorkerType.f_SCREEN_CAPTURE) Then
                 Return New ScreenCaptureImagesWorker()
-            ElseIf JR.same(genericProfileDataWorkerType, GenericProfileDataWorkerType.f_SAVED_CAPTURE) Then
-                Return New SavedCaptureImagesWorker(CType(genericProfileDataWorkerType, SavedCaptureGenericProfileDataWorkerType))
+            ElseIf JR.same(genericProfileDataWorkerType_, GenericProfileDataWorkerType.f_SAVED_CAPTURE) Then
+                Return New SavedCaptureImagesWorker(CType(genericProfileDataWorkerType_, SavedCaptureGenericProfileDataWorkerType))
             End If
         jcontinue1:
             index += 1

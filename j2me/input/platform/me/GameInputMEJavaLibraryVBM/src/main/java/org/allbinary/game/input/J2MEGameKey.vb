@@ -27,10 +27,10 @@ Namespace AllBinary
         Public Sub New(ByVal key As Integer, ByVal keyName As String)
             MyBase.New(key, keyName)
         
-        Dim id As Integer = Me.getId()
-        If id >= 0 Then
-            Dim inputFactory As InputFactory = InputFactory.getInstance()
-            inputFactory.add(id, Me)
+        Dim id_ As Integer = Me.getId()
+        If id_ >= 0 Then
+            Dim inputFactory_ As InputFactory = InputFactory.getInstance()
+            inputFactory_.add(id_, Me)
         End If
         End Sub
     
@@ -41,9 +41,9 @@ Namespace AllBinary
     
 
         Public Shared Overloads Function getString(ByVal keyCode As Integer) As String
-        Dim input As Input = InputFactory.getInstance().getInstanceById(keyCode)
-        If input IsNot Nothing Then
-            Return input.getName()
+        Dim input_ As Input = InputFactory.getInstance().getInstanceById(keyCode)
+        If input_ IsNot Nothing Then
+            Return input_.getName()
         Else
             Return StringUtil.getInstance().f_EMPTY_STRING
         End If

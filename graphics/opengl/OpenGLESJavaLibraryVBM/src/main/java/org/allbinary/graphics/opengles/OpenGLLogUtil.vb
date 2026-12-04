@@ -34,8 +34,8 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Sub logError(ByVal gl As GL10)
-        Dim [error] As Integer = gl.glGetError()
+        Public Overridable Overloads Sub logError(ByVal gl_ As GL10)
+        Dim [error] As Integer = gl_.glGetError()
         If [error] <> GL10.JStatic.f_GL_NO_ERROR Then
             Dim stringBuffer As StringMaker = New StringMaker()
             stringBuffer.append(OpenGLStrings.getInstance().f_GL_ERROR_LABEL)
@@ -43,7 +43,7 @@ Namespace AllBinary
             If [error] = 1281 Then
                 stringBuffer.append(Me.f_MAX_TEXTURE)
                 Dim maxTextureSize As Integer() = New Integer((1) - 1) {}
-                gl.glGetIntegerv(GL10.JStatic.f_GL_MAX_TEXTURE_SIZE, maxTextureSize, 0)
+                gl_.glGetIntegerv(GL10.JStatic.f_GL_MAX_TEXTURE_SIZE, maxTextureSize, 0)
                 stringBuffer.appendint(maxTextureSize(0))
             End If
             If [error] = 1280 Then
@@ -55,8 +55,8 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Sub logError(ByVal gl As GL10, ByVal image As Image)
-        Dim [error] As Integer = gl.glGetError()
+        Public Overridable Overloads Sub logError(ByVal gl_ As GL10, ByVal image_ As Image)
+        Dim [error] As Integer = gl_.glGetError()
         If [error] <> GL10.JStatic.f_GL_NO_ERROR Then
             Dim stringBuffer As StringMaker = New StringMaker()
             stringBuffer.append(OpenGLStrings.getInstance().f_GL_ERROR_LABEL)
@@ -64,11 +64,11 @@ Namespace AllBinary
             If [error] = 1281 Then
                 stringBuffer.append(Me.f_MAX_TEXTURE)
                 Dim maxTextureSize As Integer() = New Integer((1) - 1) {}
-                gl.glGetIntegerv(GL10.JStatic.f_GL_MAX_TEXTURE_SIZE, maxTextureSize, 0)
+                gl_.glGetIntegerv(GL10.JStatic.f_GL_MAX_TEXTURE_SIZE, maxTextureSize, 0)
                 stringBuffer.appendint(maxTextureSize(0))
             End If
             stringBuffer.append(Me.f_IMAGE)
-            stringBuffer.append(JR.toString(image))
+            stringBuffer.append(JR.toString(image_))
             PreLogUtil.put(JR.toString(stringBuffer), Me, Me.f_LOG_ERROR)
         End If
         End Sub

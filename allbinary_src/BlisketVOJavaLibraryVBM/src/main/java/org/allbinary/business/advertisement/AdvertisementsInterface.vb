@@ -21,7 +21,7 @@ Imports Microsoft.VisualBasic
 Namespace AllBinary
 
     Public Interface AdvertisementsInterface
-        Overloads Sub add(ByVal advertisementInterface As AdvertisementInterface)
+        Overloads Sub add(ByVal advertisementInterface_ As AdvertisementInterface)
         Overloads Function [get](ByVal index As Integer) As AdvertisementInterface
         Overloads Function getCurrentPageNum() As Integer
         Overloads Function getErrorDescription() As String

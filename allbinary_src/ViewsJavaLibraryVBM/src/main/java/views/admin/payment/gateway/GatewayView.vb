@@ -29,8 +29,8 @@ Namespace AllBinary
         End Sub
     
 
-        Public Sub New(ByVal transformInfoInterface As TransformInfoInterface)
-            MyBase.New(transformInfoInterface)
+        Public Sub New(ByVal transformInfoInterface_ As TransformInfoInterface)
+            MyBase.New(transformInfoInterface_)
             Me.jfields_GatewayView()
         
         End Sub
@@ -46,8 +46,8 @@ Namespace AllBinary
 
         Public Overridable Overloads Function view() As String
         Try
-            Dim paymentGatewayInterface As PaymentGatewayInterface = PaymentGatewayEntityFactory.getInstance().getPaymentGatewayInterface(Me.getPaymentGatewayPrimaryKey().getStoreName(), BasicPaymentTypeUtil.getInstance().[get](Me.getPaymentGatewayPrimaryKey().getName()))
-            Return New PaymentGatewayComponent(Me.getTransformInfoInterface(), paymentGatewayInterface).view()
+            Dim paymentGatewayInterface_ As PaymentGatewayInterface = PaymentGatewayEntityFactory.getInstance().getPaymentGatewayInterface(Me.getPaymentGatewayPrimaryKey().getStoreName(), BasicPaymentTypeUtil.getInstance().[get](Me.getPaymentGatewayPrimaryKey().getName()))
+            Return New PaymentGatewayComponent(Me.getTransformInfoInterface(), paymentGatewayInterface_).view()
         Catch jex1 As System.Exception
             Dim jt1 As Object = JR.throwable(jex1)
             If TypeOf jt1 Is JException Then

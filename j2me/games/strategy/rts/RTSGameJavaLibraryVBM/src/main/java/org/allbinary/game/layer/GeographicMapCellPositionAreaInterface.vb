@@ -24,7 +24,7 @@ Namespace AllBinary
         Overloads Function getNextSurroundingGeographicMapCellPosition() As GeographicMapCellPosition
         Overloads Function getOccupyingGeographicMapCellPositionList() As BasicArrayList
         Overloads Function getSurroundingGeographicMapCellPositionList() As BasicArrayList
-        Overloads Sub update(ByVal geographicMapInterface As BasicGeographicMap)
+        Overloads Sub update(ByVal geographicMapInterface_ As BasicGeographicMap)
     End Interface
 
 End Namespace

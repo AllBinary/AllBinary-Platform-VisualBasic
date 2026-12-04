@@ -32,7 +32,7 @@ Namespace AllBinary
         End Sub
     
 
-        Public Shared Overloads Function createVectorAnimation(ByVal currentPoints2 As Integer()(), ByVal basicColor As BasicColor, ByVal animationBehavior As AnimationBehavior) As VectorAnimation
+        Public Shared Overloads Function createVectorAnimation(ByVal currentPoints2 As Integer()(), ByVal basicColor_ As BasicColor, ByVal animationBehavior_ As AnimationBehavior) As VectorAnimation
         Dim currentPoints As Integer()()() = JR.newArray3(Of Integer)(1, currentPoints2.Length, 2)
         Dim size As Integer = currentPoints2.Length
         If True Then
@@ -45,37 +45,37 @@ Namespace AllBinary
         Loop
         End If
         jbreak1:
-        Return New VectorAnimation(currentPoints, basicColor, animationBehavior)
+        Return New VectorAnimation(currentPoints, basicColor_, animationBehavior_)
         End Function
     
 
-        Public Sub New(ByVal currentPoints As Integer()()(), ByVal basicColor As BasicColor, ByVal animationBehavior As AnimationBehavior)
-            MyBase.New(animationBehavior)
+        Public Sub New(ByVal currentPoints As Integer()()(), ByVal basicColor_ As BasicColor, ByVal animationBehavior_ As AnimationBehavior)
+            MyBase.New(animationBehavior_)
             Me.jfields_VectorAnimation()
         
         Me.setPoints(currentPoints)
-        Me.setBasicColorP(basicColor)
+        Me.setBasicColorP(basicColor_)
         End Sub
     
 
-        Public Overloads Overrides Sub setBasicColorP(ByVal basicColor As BasicColor)
+        Public Overloads Overrides Sub setBasicColorP(ByVal basicColor_ As BasicColor)
         Dim changed As Boolean = False
-        If (Me.getBasicColorP() Is Nothing) OrElse (Me.getBasicColorP().intValue() <> basicColor.intValue()) Then
+        If (Me.getBasicColorP() Is Nothing) OrElse (Me.getBasicColorP().intValue() <> basicColor_.intValue()) Then
             changed = True
         End If
-        MyBase.setBasicColorP(basicColor)
+        MyBase.setBasicColorP(basicColor_)
         If changed Then
             Me.updateModifiers()
         End If
         End Sub
     
 
-        Public Overloads Overrides Sub changeBasicColor(ByVal basicColor As BasicColor)
+        Public Overloads Overrides Sub changeBasicColor(ByVal basicColor_ As BasicColor)
         Dim changed As Boolean = False
-        If (Me.getChangeBasicColor() Is Nothing) OrElse (Me.getChangeBasicColor().intValue() <> basicColor.intValue()) Then
+        If (Me.getChangeBasicColor() Is Nothing) OrElse (Me.getChangeBasicColor().intValue() <> basicColor_.intValue()) Then
             changed = True
         End If
-        MyBase.changeBasicColor(basicColor)
+        MyBase.changeBasicColor(basicColor_)
         If changed Then
             Me.updateModifiers()
         End If
@@ -135,7 +135,7 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Sub paintVectors(ByVal graphics As Graphics, ByVal x As Integer, ByVal y As Integer)
+        Public Overridable Overloads Sub paintVectors(ByVal graphics_ As Graphics, ByVal x As Integer, ByVal y As Integer)
         Try
             Dim nextPointX As Integer = 0
             Dim nextPointY As Integer = 0
@@ -150,7 +150,7 @@ Namespace AllBinary
                 nextPointX = nextPoint(0)
                 nextPointY = nextPoint(1)
                 If nextPointX <> 1000 Then
-                    graphics.drawLine(point(0) + x, point(1) + y, nextPointX + x, nextPointY + y)
+                    graphics_.drawLine(point(0) + x, point(1) + y, nextPointX + x, nextPointY + y)
                 Else
                     index -= 1
                 End If
@@ -169,9 +169,9 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overloads Overrides Sub paintXY(ByVal graphics As Graphics, ByVal x As Integer, ByVal y As Integer)
-        Me.f_basicSetColorUtil.setBasicColorP(graphics, Me.f_basicColor)
-        Me.paintVectors(graphics, x, y)
+        Public Overloads Overrides Sub paintXY(ByVal graphics_ As Graphics, ByVal x As Integer, ByVal y As Integer)
+        Me.f_basicSetColorUtil.setBasicColorP(graphics_, Me.f_basicColor)
+        Me.paintVectors(graphics_, x, y)
         End Sub
     
 

@@ -22,9 +22,9 @@ Namespace AllBinary
 
     Public Interface InventoryEntityInterface
         Inherits BasicDataTableInterface
-        Overloads Function getItem(ByVal id As String) As ItemInterface
-        Overloads Function getItems(ByVal storeFrontInterface As StoreFrontInterface) As BasicArrayList
-        Overloads Function getWeight(ByVal id As String) As String
+        Overloads Function getItem(ByVal id_ As String) As ItemInterface
+        Overloads Function getItems(ByVal storeFrontInterface_ As StoreFrontInterface) As BasicArrayList
+        Overloads Function getWeight(ByVal id_ As String) As String
         Overloads Sub deleteWhere(ByVal key As String, ByVal value As String)
         Overloads Sub insert(ByVal values As BasicArrayList)
         Overloads Sub update(ByVal updatedValues As HashMap)

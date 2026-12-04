@@ -30,12 +30,12 @@ Namespace AllBinary
         End Sub
     
 
-        Public Sub New(ByVal transformInfoInterface As TransformInfoInterface)
-            MyBase.New(transformInfoInterface)
+        Public Sub New(ByVal transformInfoInterface_ As TransformInfoInterface)
+            MyBase.New(transformInfoInterface_)
             Me.jfields_PageValidationView()
         
         If LogConfigTypes.f_LOGGING.contains(LogConfigTypeFactory.getInstance().f_VIEW) Then
-            Me.f_logUtil.putF("View Name: " & JR.str(transformInfoInterface.getName()), Me, "PageViewValidation()")
+            Me.f_logUtil.putF("View Name: " & JR.str(transformInfoInterface_.getName()), Me, "PageViewValidation()")
         End If
         End Sub
     
@@ -46,7 +46,7 @@ Namespace AllBinary
             If LogConfigTypes.f_LOGGING.contains(LogConfigTypeFactory.getInstance().f_VIEW) Then
                 Me.f_logUtil.putF(Me.f_commonStrings.f_START, Me, Me.f_commonStrings.f_IS_VALID)
             End If
-            Dim transformInfoEntityInterface As TransformInfoEntity = TransformInfoEntityBuilder.getInstance()
+            Dim transformInfoEntityInterface_ As TransformInfoEntity = TransformInfoEntityBuilder.getInstance()
             Dim pageObjectConfigInterface As TransformInfoObjectConfigInterface = Me.getTransformInfoInterface().getObjectConfigInterface()
             Dim allViewsToBeModifiedVector As BasicArrayList = pageObjectConfigInterface.getGroupTransforms()
             If LogConfigTypes.f_LOGGING.contains(LogConfigTypeFactory.getInstance().f_VIEW) Then
@@ -56,8 +56,8 @@ Namespace AllBinary
             If True Then
             Dim index As Integer = 0
             Do While index < size
-                Dim transformInfoInterface As TransformInfo = CType(allViewsToBeModifiedVector.[get](index), TransformInfo)
-                Dim viewNameOfViewToBeModified As String = transformInfoInterface.getName()
+                Dim transformInfoInterface_ As TransformInfo = CType(allViewsToBeModifiedVector.[get](index), TransformInfo)
+                Dim viewNameOfViewToBeModified As String = transformInfoInterface_.getName()
                 If LogConfigTypes.f_LOGGING.contains(LogConfigTypeFactory.getInstance().f_VIEW) Then
                     Dim stringBuffer As StringMaker = New StringMaker()
                     stringBuffer.append(Me.getTransformInfoInterface().getName())
@@ -66,7 +66,7 @@ Namespace AllBinary
                     Me.f_logUtil.putF(JR.toString(stringBuffer), Me, "insert()")
                 End If
                 Dim httpTransformInfoInterface As TransformInfoHttpInterface = CType(Me.getTransformInfoInterface(), TransformInfoHttpInterface)
-                Dim specifiedTransformInfoInterface As TransformInfoInterface = transformInfoEntityInterface.[get](viewNameOfViewToBeModified, httpTransformInfoInterface.getPropertiesHashMap(), httpTransformInfoInterface.getPageContext())
+                Dim specifiedTransformInfoInterface As TransformInfoInterface = transformInfoEntityInterface_.[get](viewNameOfViewToBeModified, httpTransformInfoInterface.getPropertiesHashMap(), httpTransformInfoInterface.getPageContext())
                 If LogConfigTypes.f_LOGGING.contains(LogConfigTypeFactory.getInstance().f_VIEW) Then
                     Dim stringBuffer As StringMaker = New StringMaker()
                     stringBuffer.append(Me.getTransformInfoInterface().getName())
@@ -81,14 +81,14 @@ Namespace AllBinary
                 Else
                     hashMap.put(TitleData.getInstance().f_TEXT, JR.str(Me.getTransformInfoInterface().getStoreName()) & " -" & JR.str(title))
                 End If
-                Dim pageValidation As PageValidation = New PageValidation(hashMap)
-                If JR.same(pageValidation.isValid(), False) Then
+                Dim pageValidation_ As PageValidation = New PageValidation(hashMap)
+                If JR.same(pageValidation_.isValid(), False) Then
                     isValid_ = False
                 End If
                 If JR.same(isValid_, True) Then
-                    Dim document As Document = DomDocumentHelper.create()
-                    document.appendChild(pageValidation.toXmlNode(document))
-                    Dim documentString As String = XmlDocumentHelper.toString(document)
+                    Dim document_ As Document = DomDocumentHelper.create()
+                    document_.appendChild(pageValidation_.toXmlNode(document_))
+                    Dim documentString As String = XmlDocumentHelper.toString(document_)
                     If LogConfigTypes.f_LOGGING.contains(LogConfigTypeFactory.getInstance().f_VIEW) Then
                         Dim stringBuffer As StringMaker = New StringMaker()
                         stringBuffer.append(viewNameOfViewToBeModified)
@@ -124,7 +124,7 @@ Namespace AllBinary
         Public Overridable Overloads Function validationInfo() As String
         Try
             Dim stringBuffer As StringMaker = New StringMaker()
-            Dim transformInfoEntityInterface As TransformInfoEntity = TransformInfoEntityBuilder.getInstance()
+            Dim transformInfoEntityInterface_ As TransformInfoEntity = TransformInfoEntityBuilder.getInstance()
             Dim objectConfig As TransformInfoObjectConfigInterface = Me.getTransformInfoInterface().getObjectConfigInterface()
             Dim httpTransformInfoInterface As TransformInfoHttpInterface = CType(Me.getTransformInfoInterface(), TransformInfoHttpInterface)
             Dim allViewsToBeModifiedVector As BasicArrayList = objectConfig.getGroupTransforms()
@@ -132,9 +132,9 @@ Namespace AllBinary
             If True Then
             Dim index As Integer = 0
             Do While index < size
-                Dim transformInfoInterface As TransformInfo = CType(allViewsToBeModifiedVector.[get](index), TransformInfo)
-                Dim viewNameOfViewToBeModified As String = transformInfoInterface.getName()
-                Dim specifiedTransformInfoInterface As TransformInfoInterface = transformInfoEntityInterface.[get](viewNameOfViewToBeModified, httpTransformInfoInterface.getPropertiesHashMap(), httpTransformInfoInterface.getPageContext())
+                Dim transformInfoInterface_ As TransformInfo = CType(allViewsToBeModifiedVector.[get](index), TransformInfo)
+                Dim viewNameOfViewToBeModified As String = transformInfoInterface_.getName()
+                Dim specifiedTransformInfoInterface As TransformInfoInterface = transformInfoEntityInterface_.[get](viewNameOfViewToBeModified, httpTransformInfoInterface.getPropertiesHashMap(), httpTransformInfoInterface.getPageContext())
                 Dim hashMap As HashMap = StdUtil.getInstance().createHashMap()
                 Dim title As String = JString.substring(specifiedTransformInfoInterface.getName(), JString.length(Me.getTransformInfoInterface().getStoreName()))
                 If JString.compareTo(title, "index") = 0 Then
@@ -142,11 +142,11 @@ Namespace AllBinary
                 Else
                     hashMap.put(TitleData.getInstance().f_TEXT, JR.str(Me.getTransformInfoInterface().getStoreName()) & " -" & JR.str(title))
                 End If
-                Dim pageValidation As PageValidation = New PageValidation(hashMap)
-                If JR.same(pageValidation.isValid(), False) Then
+                Dim pageValidation_ As PageValidation = New PageValidation(hashMap)
+                If JR.same(pageValidation_.isValid(), False) Then
                     stringBuffer.append("TransformInfo Name for PageValidation:" & JR.str(specifiedTransformInfoInterface.getName()))
                     stringBuffer.append("PageValidation:" & JR.str(hashMap))
-                    stringBuffer.append("PageValidation Info:" & JR.str(pageValidation.validationInfo()))
+                    stringBuffer.append("PageValidation Info:" & JR.str(pageValidation_.validationInfo()))
                 End If
             jcontinue2:
                 index += 1
@@ -174,7 +174,7 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Function toValidationInfoNode(ByVal document As Document) As Node
+        Public Overridable Overloads Function toValidationInfoNode(ByVal document_ As Document) As Node
         Return Nothing
         End Function
     

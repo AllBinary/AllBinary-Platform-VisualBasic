@@ -53,12 +53,12 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Function getInstanceAnimation(ByVal animationInterface As Animation) As Animation
+        Public Overridable Overloads Function getInstanceAnimation(ByVal animationInterface_ As Animation) As Animation
         Return Me.f_NULL_ANIMATION
         End Function
     
 
-        Public Overridable Overloads Sub setInitialScale(ByVal scaleProperties As ScaleProperties)
+        Public Overridable Overloads Sub setInitialScale(ByVal scaleProperties_ As ScaleProperties)
         End Sub
 
         Private Function jimpl_AnimationInterfaceFactoryInterface_getInstance_1(ByVal jp0 As Integer) As Animation Implements AnimationInterfaceFactoryInterface.getInstance
@@ -83,7 +83,7 @@ Namespace AllBinary
             Me.jouter = jouter
         End Sub
 
-        Public Overloads Overrides Sub paintXY(ByVal graphics As Graphics, ByVal x As Integer, ByVal y As Integer)
+        Public Overloads Overrides Sub paintXY(ByVal graphics_ As Graphics, ByVal x As Integer, ByVal y As Integer)
         End Sub
     End Class
 

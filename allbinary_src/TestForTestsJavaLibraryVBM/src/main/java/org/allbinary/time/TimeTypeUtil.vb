@@ -39,8 +39,8 @@ Namespace AllBinary
     
 
         Public Overridable Overloads Function getHourOfDay() As Integer
-        Dim calendar As Calendar = Calendar.getInstance()
-        Return calendar.[get](Calendar.f_HOUR_OF_DAY)
+        Dim calendar_ As Calendar = Calendar.getInstance()
+        Return calendar_.[get](Calendar.f_HOUR_OF_DAY)
         End Function
     
 
@@ -50,9 +50,9 @@ Namespace AllBinary
     
 
         Public Overridable Overloads Function getHourOfDay(ByVal timeInMillis As Long) As Integer
-        Dim calendar As Calendar = Calendar.getInstance()
-        calendar.setTimeInMillis(timeInMillis)
-        Return calendar.[get](Calendar.f_HOUR_OF_DAY)
+        Dim calendar_ As Calendar = Calendar.getInstance()
+        calendar_.setTimeInMillis(timeInMillis)
+        Return calendar_.[get](Calendar.f_HOUR_OF_DAY)
         End Function
     
 

@@ -21,7 +21,7 @@ Imports Microsoft.VisualBasic
 Namespace AllBinary
 
     Public Interface HealthVisitorInterface
-        Overloads Sub visit(ByVal healthInterface As HealthInterface)
+        Overloads Sub visit(ByVal healthInterface_ As HealthInterface)
     End Interface
 
 End Namespace

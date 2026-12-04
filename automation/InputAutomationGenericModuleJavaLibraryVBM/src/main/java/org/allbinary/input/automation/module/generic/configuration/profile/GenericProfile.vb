@@ -31,20 +31,20 @@ Namespace AllBinary
         End Sub
     
 
-        Public Sub New(ByVal node As Node)
+        Public Sub New(ByVal node_ As Node)
             Me.jfields_GenericProfile()
-        Me.setName(DomNodeHelper.getTextNodeValue(node))
+        Me.setName(DomNodeHelper.getTextNodeValue(node_))
         Me.f_vector = New BasicArrayListD()
-        Dim nodeList As NodeList = node.getChildNodes()
+        Dim nodeList As NodeList = node_.getChildNodes()
         Me.f_logUtil.putF("Name: " & JR.str(Me.getName()) & " Child Nodes: " & JR.str(nodeList.getLength()), Me, "Contructor")
         If True Then
         Dim index As Integer = 0
         Do While index < nodeList.getLength()
             Dim profileNode As Node = nodeList.item(index)
             If profileNode.getNodeName().compareTo(GenericProfileDataWorkerData.f_NAME) = 0 Then
-                Dim genericProfileDataWorkerType As GenericProfileDataWorkerType = GenericProfileDataWorkerType.getInstance(profileNode)
-                Me.f_logUtil.putF("Adding GenericProfileDataWorkerType: " & JR.str(JR.toString(genericProfileDataWorkerType)), Me, "Contructor")
-                Me.f_vector.add(genericProfileDataWorkerType)
+                Dim genericProfileDataWorkerType_ As GenericProfileDataWorkerType = GenericProfileDataWorkerType.getInstance(profileNode)
+                Me.f_logUtil.putF("Adding GenericProfileDataWorkerType: " & JR.str(JR.toString(genericProfileDataWorkerType_)), Me, "Contructor")
+                Me.f_vector.add(genericProfileDataWorkerType_)
             End If
         jcontinue1:
             index += 1
@@ -66,32 +66,32 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Sub add(ByVal genericProfileDataWorkerType As GenericProfileDataWorkerType)
-        If Not (Me.f_vector.contains(genericProfileDataWorkerType)) Then
-        Me.f_vector.add(genericProfileDataWorkerType)
+        Public Overridable Overloads Sub add(ByVal genericProfileDataWorkerType_ As GenericProfileDataWorkerType)
+        If Not (Me.f_vector.contains(genericProfileDataWorkerType_)) Then
+        Me.f_vector.add(genericProfileDataWorkerType_)
         End If
         End Sub
     
 
-        Public Overridable Overloads Sub remove(ByVal genericProfileDataWorkerType As GenericProfileDataWorkerType)
-        Me.f_vector.remove(genericProfileDataWorkerType)
+        Public Overridable Overloads Sub remove(ByVal genericProfileDataWorkerType_ As GenericProfileDataWorkerType)
+        Me.f_vector.remove(genericProfileDataWorkerType_)
         End Sub
     
 
-        Public Overridable Overloads Function toXmlNode(ByVal document As Document) As Node
-        Dim node As Node = ModDomHelper.createTextNode(document, GenericProfileData.f_NAME, Me.f_name)
+        Public Overridable Overloads Function toXmlNode(ByVal document_ As Document) As Node
+        Dim node_ As Node = ModDomHelper.createTextNode(document_, GenericProfileData.f_NAME, Me.f_name)
         Dim size As Integer = Me.f_vector.size()
         If True Then
         Dim index As Integer = 0
         Do While index < size
-            Dim genericProfileDataWorkerType As GenericProfileDataWorkerType = CType(Me.f_vector.[get](index), GenericProfileDataWorkerType)
-            node.appendChild(genericProfileDataWorkerType.toXmlNode(document))
+            Dim genericProfileDataWorkerType_ As GenericProfileDataWorkerType = CType(Me.f_vector.[get](index), GenericProfileDataWorkerType)
+            node_.appendChild(genericProfileDataWorkerType_.toXmlNode(document_))
         jcontinue2:
             index += 1
         Loop
         End If
         jbreak2:
-        Return node
+        Return node_
         End Function
     
 
@@ -110,8 +110,8 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Sub setGenericProfileActions(ByVal genericProfileActions As GenericProfileActions)
-        Me.f_genericProfileActions = genericProfileActions
+        Public Overridable Overloads Sub setGenericProfileActions(ByVal genericProfileActions_ As GenericProfileActions)
+        Me.f_genericProfileActions = genericProfileActions_
         End Sub
     End Class
 

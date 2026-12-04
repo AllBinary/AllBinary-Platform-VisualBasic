@@ -54,8 +54,8 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Function toXmlNode(ByVal document As Document) As Node
-        Return Me.f_email.toXmlNode(document)
+        Public Overridable Overloads Function toXmlNode(ByVal document_ As Document) As Node
+        Return Me.f_email.toXmlNode(document_)
         End Function
     
 

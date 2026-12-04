@@ -30,8 +30,8 @@ Namespace AllBinary
         Public f_sequenceArray As Integer()
     
 
-        Public Sub New(ByVal image As Image, ByVal sequenceArray As Integer(), ByVal animationBehavior As AnimationBehavior)
-            MyBase.New(image, animationBehavior)
+        Public Sub New(ByVal image_ As Image, ByVal sequenceArray As Integer(), ByVal animationBehavior_ As AnimationBehavior)
+            MyBase.New(image_, animationBehavior_)
         
         Me.f_startX = 0
         Me.f_startY = 0
@@ -77,7 +77,7 @@ Namespace AllBinary
         End Function
     
 
-        Public Overloads Overrides Sub paintXY(ByVal graphics As Graphics, ByVal x As Integer, ByVal y As Integer)
+        Public Overloads Overrides Sub paintXY(ByVal graphics_ As Graphics, ByVal x As Integer, ByVal y As Integer)
         End Sub
     
 

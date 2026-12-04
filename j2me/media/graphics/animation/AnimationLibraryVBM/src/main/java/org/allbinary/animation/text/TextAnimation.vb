@@ -42,17 +42,17 @@ Namespace AllBinary
         End Sub
     
 
-        Public Sub New(ByVal text As String, ByVal animationBehavior As AnimationBehavior)
-            MyBase.New(animationBehavior)
+        Public Sub New(ByVal text As String, ByVal animationBehavior_ As AnimationBehavior)
+            MyBase.New(animationBehavior_)
             Me.jfields_TextAnimation()
         
         Me.setText(text)
         End Sub
     
 
-        Public Overridable Overloads Sub updateMeasurement(ByVal graphics As Graphics)
-        Dim font As Font = graphics.getFont()
-        Me.f_fontHeight = font.getHeight()
+        Public Overridable Overloads Sub updateMeasurement(ByVal graphics_ As Graphics)
+        Dim font_ As Font = graphics_.getFont()
+        Me.f_fontHeight = font_.getHeight()
         Dim adjustedFontHeight As Integer = JR.d2i(-((Me.f_fontHeight * 2.00R)))
         Me.f_offsetY = If(SWTJOGLProcessor.getInstance().isJOGL(), adjustedFontHeight, 0)
         Me.f_textChangeListener.onMeasure()
@@ -65,19 +65,19 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overloads Overrides Sub paintXY(ByVal graphics As Graphics, ByVal x As Integer, ByVal y As Integer)
-        Me.f_myFontProcessor.process(graphics)
-        Me.paintXYNoUpdate(graphics, x, y)
+        Public Overloads Overrides Sub paintXY(ByVal graphics_ As Graphics, ByVal x As Integer, ByVal y As Integer)
+        Me.f_myFontProcessor.process(graphics_)
+        Me.paintXYNoUpdate(graphics_, x, y)
         End Sub
     
 
-        Public Overridable Overloads Sub paintXYNoUpdate(ByVal graphics As Graphics, ByVal x As Integer, ByVal y As Integer)
-        Me.f_basicSetColorUtil.setBasicColorP3(graphics, Me.getBasicColorP(), Me.getColor())
+        Public Overridable Overloads Sub paintXYNoUpdate(ByVal graphics_ As Graphics, ByVal x As Integer, ByVal y As Integer)
+        Me.f_basicSetColorUtil.setBasicColorP3(graphics_, Me.getBasicColorP(), Me.getColor())
         Dim size As Integer = Me.f_textArrayP.Length
         If True Then
         Dim index As Integer = 0
         Do While index < size
-            graphics.drawString(Me.f_textArrayP(index), x, (y + Me.f_offsetY) + (index * Me.f_fontHeight), Me.f_anchor)
+            graphics_.drawString(Me.f_textArrayP(index), x, (y + Me.f_offsetY) + (index * Me.f_fontHeight), Me.f_anchor)
         jcontinue1:
             index += 1
         Loop
@@ -86,9 +86,9 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Sub setTextWithOnMeasure(ByVal text As String, ByVal textChangeListener As TextChangeListener)
+        Public Overridable Overloads Sub setTextWithOnMeasure(ByVal text As String, ByVal textChangeListener_ As TextChangeListener)
         Me.setText(text)
-        Me.f_textChangeListener = textChangeListener
+        Me.f_textChangeListener = textChangeListener_
         End Sub
     
 
@@ -118,11 +118,11 @@ Namespace AllBinary
             Dim textArray As String() = New String((list.size()) - 1) {}
             Dim size As Integer = list.size()
             If True Then
-            Dim index As Integer = 0
-            Do While index < size
-                textArray(index) = CType(list.[get](index), String)
+            Dim index_f As Integer = 0
+            Do While index_f < size
+                textArray(index_f) = CType(list.[get](index_f), String)
             jcontinue3:
-                index += 1
+                index_f += 1
             Loop
             End If
             jbreak3:

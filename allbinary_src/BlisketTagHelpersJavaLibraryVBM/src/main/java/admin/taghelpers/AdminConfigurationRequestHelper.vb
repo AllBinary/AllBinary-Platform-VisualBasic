@@ -45,8 +45,8 @@ Namespace AllBinary
                 Me.f_logUtil.putF(Me.f_commonStrings.f_START, Me, "insert()")
             End If
             Dim success As String = "Successfully inserted AdminConfiguration"
-            Dim adminConfigurationInterface As AdminConfigurationInterface = CType(New AdminConfiguration(Me.f_request), AdminConfigurationInterface)
-            adminConfigurationInterface.write()
+            Dim adminConfigurationInterface_ As AdminConfigurationInterface = CType(New AdminConfiguration(Me.f_request), AdminConfigurationInterface)
+            adminConfigurationInterface_.write()
             If LogConfigTypes.f_LOGGING.contains(LogConfigTypeFactory.getInstance().f_SQLTAGS) Then
                 Me.f_logUtil.putF(success, Me, "insert()")
             End If
@@ -93,7 +93,7 @@ Namespace AllBinary
         Public Overloads Overrides Function update() As String
         Try
             Dim success As String = "Updated AdminConfiguration Successful"
-            Dim adminConfigurationInterface As AdminConfigurationInterface = CType(New AdminConfiguration(Me.f_request), AdminConfigurationInterface)
+            Dim adminConfigurationInterface_ As AdminConfigurationInterface = CType(New AdminConfiguration(Me.f_request), AdminConfigurationInterface)
             If LogConfigTypes.f_LOGGING.contains(LogConfigTypeFactory.getInstance().f_SQLTAGS) Then
                 Me.f_logUtil.putF(success, Me, "update()")
             End If

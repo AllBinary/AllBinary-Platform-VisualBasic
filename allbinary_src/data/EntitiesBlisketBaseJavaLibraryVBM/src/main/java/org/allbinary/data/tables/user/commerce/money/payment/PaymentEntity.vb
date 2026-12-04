@@ -50,10 +50,10 @@ Namespace AllBinary
             Dim updateKeyAndValue As HashMap = StdUtil.getInstance().createHashMap()
             Dim whereKeyAndValue As HashMap = StdUtil.getInstance().createHashMap()
             whereKeyAndValue.put(UserData.f_USERNAME, userName)
-            Dim paymentInterface As PaymentInterface = Me.getDefault(userName)
-            If paymentInterface IsNot Nothing Then
+            Dim paymentInterface_ As PaymentInterface = Me.getDefault(userName)
+            If paymentInterface_ IsNot Nothing Then
                 updateKeyAndValue.put(EntryData.getInstance().f_DEFAULT, StringUtil.getInstance().f_EMPTY_STRING)
-                whereKeyAndValue.put(PaymentData.f_ID, paymentInterface.getId())
+                whereKeyAndValue.put(PaymentData.f_ID, paymentInterface_.getId())
                 MyBase.updateWhere(whereKeyAndValue, updateKeyAndValue)
             End If
             updateKeyAndValue.put(EntryData.getInstance().f_DEFAULT, EntryData.getInstance().f_DEFAULT)
@@ -87,9 +87,9 @@ Namespace AllBinary
             Dim index As Integer = 0
             Do While index < size
                 Dim paymentHashMap As HashMap = CType(paymentList.[get](index), HashMap)
-                Dim payment As Payment = New Payment(paymentHashMap)
-                If payment IsNot Nothing Then
-                    paymentVector.add(payment)
+                Dim payment_ As Payment = New Payment(paymentHashMap)
+                If payment_ IsNot Nothing Then
+                    paymentVector.add(payment_)
                 End If
             jcontinue1:
                 index += 1
@@ -120,11 +120,11 @@ Namespace AllBinary
             updateKeyAndValue.put(UserData.f_USERNAME, userName)
             paymentHashMap = MyBase.getRow(updateKeyAndValue)
             If paymentHashMap IsNot Nothing Then
-                Dim payment As Payment = New Payment(paymentHashMap)
+                Dim payment_ As Payment = New Payment(paymentHashMap)
                 If LogConfigTypes.f_LOGGING.contains(LogConfigTypeFactory.getInstance().f_SQLLOGGING) Then
                     Me.f_logUtil.putF(Me.f_commonStrings.f_SUCCESS, Me, "getDefault")
                 End If
-                Return CType(payment, PaymentInterface)
+                Return CType(payment_, PaymentInterface)
             Else
                 Return Nothing
             End If
@@ -166,22 +166,22 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Sub add(ByVal userName As String, ByVal paymentInterface As PaymentInterface)
+        Public Overridable Overloads Sub add(ByVal userName As String, ByVal paymentInterface_ As PaymentInterface)
         Try
-            Dim vector As BasicArrayList = New BasicArrayListD()
-            vector.add(New PaymentIdGenerator().getNext())
-            vector.add(userName)
-            vector.add(StringUtil.getInstance().f_EMPTY_STRING)
-            vector.add(paymentInterface.getName())
-            vector.add(paymentInterface.[getType]())
-            vector.add(paymentInterface.getExpiration())
-            Dim random As Integer = New Random().nextInt(SuperCrypt.f_KEYMAX)
-            vector.add(New SuperCrypt(random).encrypt(paymentInterface.getNumber()))
-            vector.add(JR.toString(JR.boxInteger(random)))
-            Dim calendar As Calendar = Calendar.getInstance()
-            Dim time As String = JString.newString(JR.toString(JR.boxLong(calendar.getTimeInMillis())))
-            vector.add(time)
-            MyBase.insert(vector)
+            Dim vector_ As BasicArrayList = New BasicArrayListD()
+            vector_.add(New PaymentIdGenerator().getNext())
+            vector_.add(userName)
+            vector_.add(StringUtil.getInstance().f_EMPTY_STRING)
+            vector_.add(paymentInterface_.getName())
+            vector_.add(paymentInterface_.[getType]())
+            vector_.add(paymentInterface_.getExpiration())
+            Dim random_ As Integer = New Random().nextInt(SuperCrypt.f_KEYMAX)
+            vector_.add(New SuperCrypt(random_).encrypt(paymentInterface_.getNumber()))
+            vector_.add(JR.toString(JR.boxInteger(random_)))
+            Dim calendar_ As Calendar = Calendar.getInstance()
+            Dim time As String = JString.newString(JR.toString(JR.boxLong(calendar_.getTimeInMillis())))
+            vector_.add(time)
+            MyBase.insert(vector_)
             If LogConfigTypes.f_LOGGING.contains(LogConfigTypeFactory.getInstance().f_SQLLOGGING) Then
                 Me.f_logUtil.putF(Me.f_commonStrings.f_SUCCESS, Me, "add")
             End If
@@ -200,9 +200,9 @@ Namespace AllBinary
     
 
         Public Overloads Function createTableStatement() As String
-        Dim entryData As EntryData = EntryData.getInstance()
+        Dim entryData_ As EntryData = EntryData.getInstance()
         Dim stringBuffer As StringMaker = New StringMaker()
-        stringBuffer.append(Me.f_sqlStrings.f_CREATE_TABLE).append(Me.f_tableName).append(Me.f_sqlStrings.f_START).append(PaymentData.f_ID).append(Me.f_sqlTypeStrings.f_MAX_BIG_INT_UNSIGNED_AUTO_INCREMENT_NOT_NULL).append(UserData.f_USERNAME).append(Me.f_sqlTypeStrings.f_MAX_CHAR_COLUMN_NOT_NULL).append(entryData.f_DEFAULT).append(Me.f_sqlTypeStrings.f_MAX_CHAR_COLUMN_NOT_NULL).append(PaymentData.f_NAME).append(Me.f_sqlTypeStrings.f_MAX_CHAR_COLUMN_NOT_NULL).append(PaymentData.f_TYPE).append(Me.f_sqlTypeStrings.f_MAX_CHAR_COLUMN_NOT_NULL).append(PaymentData.f_EXPIRATION).append(Me.f_sqlTypeStrings.f_MAX_CHAR_COLUMN_NOT_NULL).append(PaymentData.f_NUMBER).append(Me.f_sqlTypeStrings.f_MAX_CHAR_COLUMN_NOT_NULL).append(entryData.f_ENCRYPTION).append(Me.f_sqlTypeStrings.f_MAX_BIG_INT_UNSIGNED_NOT_NULL).append(entryData.f_TIMECREATED).append(Me.f_sqlTypeStrings.f_MAX_BIG_INT_UNSIGNED_NOT_NULL).append(Me.f_sqlStrings.f_PRIMARY_KEY).append(PaymentData.f_ID).append(Me.f_sqlStrings.f_END)
+        stringBuffer.append(Me.f_sqlStrings.f_CREATE_TABLE).append(Me.f_tableName).append(Me.f_sqlStrings.f_START).append(PaymentData.f_ID).append(Me.f_sqlTypeStrings.f_MAX_BIG_INT_UNSIGNED_AUTO_INCREMENT_NOT_NULL).append(UserData.f_USERNAME).append(Me.f_sqlTypeStrings.f_MAX_CHAR_COLUMN_NOT_NULL).append(entryData_.f_DEFAULT).append(Me.f_sqlTypeStrings.f_MAX_CHAR_COLUMN_NOT_NULL).append(PaymentData.f_NAME).append(Me.f_sqlTypeStrings.f_MAX_CHAR_COLUMN_NOT_NULL).append(PaymentData.f_TYPE).append(Me.f_sqlTypeStrings.f_MAX_CHAR_COLUMN_NOT_NULL).append(PaymentData.f_EXPIRATION).append(Me.f_sqlTypeStrings.f_MAX_CHAR_COLUMN_NOT_NULL).append(PaymentData.f_NUMBER).append(Me.f_sqlTypeStrings.f_MAX_CHAR_COLUMN_NOT_NULL).append(entryData_.f_ENCRYPTION).append(Me.f_sqlTypeStrings.f_MAX_BIG_INT_UNSIGNED_NOT_NULL).append(entryData_.f_TIMECREATED).append(Me.f_sqlTypeStrings.f_MAX_BIG_INT_UNSIGNED_NOT_NULL).append(Me.f_sqlStrings.f_PRIMARY_KEY).append(PaymentData.f_ID).append(Me.f_sqlStrings.f_END)
         Return JR.toString(stringBuffer)
         End Function
     

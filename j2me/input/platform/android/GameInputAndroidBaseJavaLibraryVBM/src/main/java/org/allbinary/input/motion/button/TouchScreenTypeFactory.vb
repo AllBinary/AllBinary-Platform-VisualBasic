@@ -37,27 +37,27 @@ Namespace AllBinary
     
 
         Public Overridable Overloads Sub update(ByVal activity As Activity)
-        Dim commonStrings As CommonStrings = CommonStrings.getInstance()
-        Dim touchScreenFactory As TouchScreenFactory = TouchScreenFactory.getInstance()
-        Dim touchScreenTypesFactory As TouchScreenTypesFactory = TouchScreenTypesFactory.getInstance()
+        Dim commonStrings_ As CommonStrings = CommonStrings.getInstance()
+        Dim touchScreenFactory_ As TouchScreenFactory = TouchScreenFactory.getInstance()
+        Dim touchScreenTypesFactory_ As TouchScreenTypesFactory = TouchScreenTypesFactory.getInstance()
         Dim configuration As Configuration = activity.getResources().getConfiguration()
         Dim touchScreen As Integer = configuration.f_touchscreen
         If touchScreen = Configuration.f_TOUCHSCREEN_FINGER Then
-            touchScreenFactory.setTouchScreenType(touchScreenTypesFactory.f_FINGER)
-            If Not (touchScreenFactory.isTouch()) Then
-                PreLogUtil.put("Not Really Exception: This indicates that a touch screen does exist but is not API8 so we will try it", Me, commonStrings.f_PROCESS)
-                touchScreenFactory.setTouch(True)
+            touchScreenFactory_.setTouchScreenType(touchScreenTypesFactory_.f_FINGER)
+            If Not (touchScreenFactory_.isTouch()) Then
+                PreLogUtil.put("Not Really Exception: This indicates that a touch screen does exist but is not API8 so we will try it", Me, commonStrings_.f_PROCESS)
+                touchScreenFactory_.setTouch(True)
             End If
         ElseIf touchScreen = Configuration.f_TOUCHSCREEN_STYLUS Then
-            touchScreenFactory.setTouchScreenType(touchScreenTypesFactory.f_STYLUS)
-            If Not (touchScreenFactory.isTouch()) Then
-                PreLogUtil.put("Not Really Exception: This indicates that a touch screen does exist but is not API8 so we will try it", Me, commonStrings.f_PROCESS)
-                touchScreenFactory.setTouch(True)
+            touchScreenFactory_.setTouchScreenType(touchScreenTypesFactory_.f_STYLUS)
+            If Not (touchScreenFactory_.isTouch()) Then
+                PreLogUtil.put("Not Really Exception: This indicates that a touch screen does exist but is not API8 so we will try it", Me, commonStrings_.f_PROCESS)
+                touchScreenFactory_.setTouch(True)
             End If
         ElseIf touchScreen = Configuration.f_TOUCHSCREEN_NOTOUCH Then
-            touchScreenFactory.setTouchScreenType(touchScreenTypesFactory.f_NOTOUCH)
+            touchScreenFactory_.setTouchScreenType(touchScreenTypesFactory_.f_NOTOUCH)
         ElseIf touchScreen = Configuration.f_TOUCHSCREEN_UNDEFINED Then
-            touchScreenFactory.setTouchScreenType(touchScreenTypesFactory.f_UNDEFINED)
+            touchScreenFactory_.setTouchScreenType(touchScreenTypesFactory_.f_UNDEFINED)
         End If
         End Sub
     End Class

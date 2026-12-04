@@ -25,9 +25,9 @@ Namespace AllBinary
         Public f_angleInfo As AngleInfo
     
 
-        Public Sub New(ByVal name As String, ByVal angleInfo As AngleInfo)
+        Public Sub New(ByVal name As String, ByVal angleInfo_ As AngleInfo)
         Me.f_name = name
-        Me.f_angleInfo = angleInfo
+        Me.f_angleInfo = angleInfo_
         End Sub
     
 
@@ -65,16 +65,16 @@ Namespace AllBinary
 
         Public Overridable Overloads Function getAIKeyPressedFromDirection(ByVal geographicMapDirectionData As Direction) As Integer
         Dim keyDirection As Integer = -1
-        Dim angleIncrementInfo As AngleIncrementInfo = Me.f_angleInfo.getAngleIncrementInfo()
-        Dim directionFactory As DirectionFactory = DirectionFactory.getInstance()
-        If JR.same(geographicMapDirectionData, directionFactory.f_DOWN) Then
-            keyDirection = Me.getAIKeyPressed(angleIncrementInfo.f_DOWN_FRAME)
-        ElseIf JR.same(geographicMapDirectionData, directionFactory.f_UP) Then
-            keyDirection = Me.getAIKeyPressed(angleIncrementInfo.f_UP_FRAME)
-        ElseIf JR.same(geographicMapDirectionData, directionFactory.f_LEFT) Then
-            keyDirection = Me.getAIKeyPressed(angleIncrementInfo.f_LEFT_FRAME)
-        ElseIf JR.same(geographicMapDirectionData, directionFactory.f_RIGHT) Then
-            keyDirection = Me.getAIKeyPressed(angleIncrementInfo.f_RIGHT_FRAME)
+        Dim angleIncrementInfo_ As AngleIncrementInfo = Me.f_angleInfo.getAngleIncrementInfo()
+        Dim directionFactory_ As DirectionFactory = DirectionFactory.getInstance()
+        If JR.same(geographicMapDirectionData, directionFactory_.f_DOWN) Then
+            keyDirection = Me.getAIKeyPressed(angleIncrementInfo_.f_DOWN_FRAME)
+        ElseIf JR.same(geographicMapDirectionData, directionFactory_.f_UP) Then
+            keyDirection = Me.getAIKeyPressed(angleIncrementInfo_.f_UP_FRAME)
+        ElseIf JR.same(geographicMapDirectionData, directionFactory_.f_LEFT) Then
+            keyDirection = Me.getAIKeyPressed(angleIncrementInfo_.f_LEFT_FRAME)
+        ElseIf JR.same(geographicMapDirectionData, directionFactory_.f_RIGHT) Then
+            keyDirection = Me.getAIKeyPressed(angleIncrementInfo_.f_RIGHT_FRAME)
         End If
         Return keyDirection
         End Function

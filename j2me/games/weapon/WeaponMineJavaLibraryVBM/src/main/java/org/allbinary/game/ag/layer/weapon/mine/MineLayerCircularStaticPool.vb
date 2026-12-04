@@ -31,9 +31,9 @@ Namespace AllBinary
         End Sub
     
 
-        Public Shared Overloads Sub init(ByVal viewPositionFactoryInterface As ViewPositionFactoryInterface)
+        Public Shared Overloads Sub init(ByVal viewPositionFactoryInterface_ As ViewPositionFactoryInterface)
         MineCountedPickedUpLayerInterfaceFactory.init()
-        MineLayerCircularStaticPool.f_WEAPON_LAYER_CIRCULAR_STATIC_POOL.initAllBinaryLayerCircularPool(New MineLayerFactory(viewPositionFactoryInterface), 20)
+        MineLayerCircularStaticPool.f_WEAPON_LAYER_CIRCULAR_STATIC_POOL.initAllBinaryLayerCircularPool(New MineLayerFactory(viewPositionFactoryInterface_), 20)
         End Sub
     
 

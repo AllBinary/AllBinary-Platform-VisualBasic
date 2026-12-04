@@ -55,13 +55,13 @@ Namespace AllBinary
     
 
         Public Overloads Function createTransformer(ByVal indent As Integer, ByVal ignoreDeclaration As Boolean) As Transformer
-        Dim booleanFactory As BooleanFactory = BooleanFactory.getInstance()
+        Dim booleanFactory_ As BooleanFactory = BooleanFactory.getInstance()
         Dim transformerFactory As TransformerFactory = TransformerFactory.newInstance()
         transformerFactory.setAttribute(Me.f_INDENT_NUMBER, indent)
         Dim transformer As Transformer = transformerFactory.newTransformer()
         transformer.setOutputProperty(OutputKeys.f_ENCODING, CharacterSetData.getInstance().f_UTF_8)
-        transformer.setOutputProperty(OutputKeys.f_OMIT_XML_DECLARATION, If(ignoreDeclaration, booleanFactory.f_YES, booleanFactory.f_NO))
-        transformer.setOutputProperty(OutputKeys.f_INDENT, booleanFactory.f_YES)
+        transformer.setOutputProperty(OutputKeys.f_OMIT_XML_DECLARATION, If(ignoreDeclaration, booleanFactory_.f_YES, booleanFactory_.f_NO))
+        transformer.setOutputProperty(OutputKeys.f_INDENT, booleanFactory_.f_YES)
         Return transformer
         End Function
     
@@ -84,22 +84,22 @@ Namespace AllBinary
 
         Public Overridable Overloads Function formatWithTransformer(ByVal xmlString As String, ByVal transformer As Transformer) As String
         Dim src As InputSource = New InputSource(New StringReader(xmlString))
-        Dim document As Document = DocumentBuilderFactory.newInstance().newDocumentBuilder().parse(src)
+        Dim document_ As Document = DocumentBuilderFactory.newInstance().newDocumentBuilder().parse(src)
         Dim out As Writer = New StringWriter()
-        transformer.transform(New DOMSource(document), New StreamResult(out))
+        transformer.transform(New DOMSource(document_), New StreamResult(out))
         Return JR.toString(out)
         End Function
     
 
-        Public Shared Overloads Function toString(ByVal document As Document) As String
+        Public Shared Overloads Function toString(ByVal document_ As Document) As String
         Try
-            Dim domSource As DOMSource = New DOMSource(document)
-            Dim byteArrayOutputStream As ByteArrayOutputStream = New ByteArrayOutputStream()
-            Dim streamResult As StreamResult = New StreamResult(byteArrayOutputStream)
+            Dim domSource As DOMSource = New DOMSource(document_)
+            Dim byteArrayOutputStream_ As ByteArrayOutputStream = New ByteArrayOutputStream()
+            Dim streamResult As StreamResult = New StreamResult(byteArrayOutputStream_)
             Dim copyTransformerFactory As TransformerFactory = TransformerFactory.newInstance()
             Dim copyTransformer As Transformer = copyTransformerFactory.newTransformer()
             copyTransformer.transform(domSource, streamResult)
-            Return JR.toString(byteArrayOutputStream)
+            Return JR.toString(byteArrayOutputStream_)
         Catch jex1 As System.Exception
             Dim jt1 As Object = JR.throwable(jex1)
             If TypeOf jt1 Is JException Then

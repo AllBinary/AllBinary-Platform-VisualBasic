@@ -38,7 +38,7 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Function openRawResource(ByVal id As Integer) As InputStream
+        Public Overridable Overloads Function openRawResource(ByVal id_ As Integer) As InputStream
         Throw JR.toThrow(New JRuntimeException())
         End Function
     

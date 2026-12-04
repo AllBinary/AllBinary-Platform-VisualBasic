@@ -76,8 +76,8 @@ Namespace AllBinary
                     Me.f_logUtil.putF(JR.toString(New StringMaker().append("Cpu File BasicArrayList Size: ").appendint(fileVector.size())), Me, Me.f_commonStrings.f_CONSTRUCTOR)
                 End If
                 If Not (fileVector.isEmpty()) Then
-                    Dim file As AbFile = CType(fileVector.[get](0), AbFile)
-                    lineNumberReader = New LineNumberReader(New FileReader(file.getPath()))
+                    Dim file_ As AbFile = CType(fileVector.[get](0), AbFile)
+                    lineNumberReader = New LineNumberReader(New FileReader(file_.getPath()))
                 End If
             End If
             If lineNumberReader IsNot Nothing Then
@@ -166,7 +166,7 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Function compareTo(ByVal cpuInterface As CpuInterface) As Boolean
+        Public Overridable Overloads Function compareTo(ByVal cpuInterface_ As CpuInterface) As Boolean
         Return True
         End Function
     
@@ -177,25 +177,25 @@ Namespace AllBinary
     
 
         Public Overrides Function ToString() As String
-        Dim commonLabels As CommonLabels = CommonLabels.getInstance()
-        Dim commonSeps As CommonSeps = CommonSeps.getInstance()
-        Dim stringMaker As StringMaker = New StringMaker()
-        stringMaker.append(JR.toString(CpuInfo.f_PROCESSOR)).append(commonLabels.f_COLON_SEP).append(Me.getProcessor())
-        stringMaker.append(commonSeps.f_NEW_LINE)
-        stringMaker.append(JR.toString(CpuInfo.f_VENDORID)).append(commonLabels.f_COLON_SEP).append(Me.getVendorId())
-        stringMaker.append(commonSeps.f_NEW_LINE)
-        stringMaker.append(JR.toString(CpuInfo.f_CPUFAMILY)).append(commonLabels.f_COLON_SEP).append(Me.getCpuFamily())
-        stringMaker.append(commonSeps.f_NEW_LINE)
-        stringMaker.append(JR.toString(CpuInfo.f_MODEL)).append(commonLabels.f_COLON_SEP).append(Me.getModel())
-        stringMaker.append(commonSeps.f_NEW_LINE)
-        stringMaker.append(JR.toString(CpuInfo.f_MODELNAME)).append(commonLabels.f_COLON_SEP).append(Me.getModelName())
-        stringMaker.append(commonSeps.f_NEW_LINE)
-        stringMaker.append(JR.toString(CpuInfo.f_STEPPING)).append(commonLabels.f_COLON_SEP).append(Me.getStepping())
-        stringMaker.append(commonSeps.f_NEW_LINE)
-        stringMaker.append(JR.toString(CpuInfo.f_CPUMHZ)).append(commonLabels.f_COLON_SEP).append(Me.getCpuSpeed())
-        stringMaker.append(commonSeps.f_NEW_LINE)
-        stringMaker.append(JR.toString(CpuInfo.f_CACHESIZE)).append(commonLabels.f_COLON_SEP).append(Me.getCacheSize())
-        Return JR.toString(stringMaker)
+        Dim commonLabels_ As CommonLabels = CommonLabels.getInstance()
+        Dim commonSeps_ As CommonSeps = CommonSeps.getInstance()
+        Dim stringMaker_ As StringMaker = New StringMaker()
+        stringMaker_.append(JR.toString(CpuInfo.f_PROCESSOR)).append(commonLabels_.f_COLON_SEP).append(Me.getProcessor())
+        stringMaker_.append(commonSeps_.f_NEW_LINE)
+        stringMaker_.append(JR.toString(CpuInfo.f_VENDORID)).append(commonLabels_.f_COLON_SEP).append(Me.getVendorId())
+        stringMaker_.append(commonSeps_.f_NEW_LINE)
+        stringMaker_.append(JR.toString(CpuInfo.f_CPUFAMILY)).append(commonLabels_.f_COLON_SEP).append(Me.getCpuFamily())
+        stringMaker_.append(commonSeps_.f_NEW_LINE)
+        stringMaker_.append(JR.toString(CpuInfo.f_MODEL)).append(commonLabels_.f_COLON_SEP).append(Me.getModel())
+        stringMaker_.append(commonSeps_.f_NEW_LINE)
+        stringMaker_.append(JR.toString(CpuInfo.f_MODELNAME)).append(commonLabels_.f_COLON_SEP).append(Me.getModelName())
+        stringMaker_.append(commonSeps_.f_NEW_LINE)
+        stringMaker_.append(JR.toString(CpuInfo.f_STEPPING)).append(commonLabels_.f_COLON_SEP).append(Me.getStepping())
+        stringMaker_.append(commonSeps_.f_NEW_LINE)
+        stringMaker_.append(JR.toString(CpuInfo.f_CPUMHZ)).append(commonLabels_.f_COLON_SEP).append(Me.getCpuSpeed())
+        stringMaker_.append(commonSeps_.f_NEW_LINE)
+        stringMaker_.append(JR.toString(CpuInfo.f_CACHESIZE)).append(commonLabels_.f_COLON_SEP).append(Me.getCacheSize())
+        Return JR.toString(stringMaker_)
         End Function
 
         Private Function jimpl_CpuInterface_getProcessor_1() As String Implements CpuInterface.getProcessor

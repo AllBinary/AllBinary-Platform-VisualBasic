@@ -38,52 +38,52 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overloads Overrides Sub collide(ByVal ownerLayer As CollidableCompositeLayer, ByVal collidableInterfaceCompositeInterface As CollidableCompositeLayer)
-        Dim collisionTypeFactory As CollisionTypeFactory = CollisionTypeFactory.getInstance()
-        Dim collisionType As CollisionType = collidableInterfaceCompositeInterface.getCollidableInferface().getCollisionTypeWith(ownerLayer)
-        If JR.same(collisionType, collisionTypeFactory.f_PICKUP) Then
-            Dim collidableDestroyableDamageableLayer As CollidableDestroyableDamageableLayer = (CType(ownerLayer, CollidableDestroyableDamageableLayer))
-            collidableDestroyableDamageableLayer.getPickupBehavior().doPickupLayer(CType(collidableInterfaceCompositeInterface, PickedUpLayerInterface))
-        ElseIf JR.same(collisionType, collisionTypeFactory.f_COLLISION) Then
-            MyBase.collide(ownerLayer, collidableInterfaceCompositeInterface)
+        Public Overloads Overrides Sub collide(ByVal ownerLayer As CollidableCompositeLayer, ByVal collidableInterfaceCompositeInterface_ As CollidableCompositeLayer)
+        Dim collisionTypeFactory_ As CollisionTypeFactory = CollisionTypeFactory.getInstance()
+        Dim collisionType_ As CollisionType = collidableInterfaceCompositeInterface_.getCollidableInferface().getCollisionTypeWith(ownerLayer)
+        If JR.same(collisionType_, collisionTypeFactory_.f_PICKUP) Then
+            Dim collidableDestroyableDamageableLayer_ As CollidableDestroyableDamageableLayer = (CType(ownerLayer, CollidableDestroyableDamageableLayer))
+            collidableDestroyableDamageableLayer_.getPickupBehavior().doPickupLayer(CType(collidableInterfaceCompositeInterface_, PickedUpLayerInterface))
+        ElseIf JR.same(collisionType_, collisionTypeFactory_.f_COLLISION) Then
+            MyBase.collide(ownerLayer, collidableInterfaceCompositeInterface_)
         Else
-            Me.collideVehicle(ownerLayer, CType(collidableInterfaceCompositeInterface, VehiclePropertiesCompositeInterface))
+            Me.collideVehicle(ownerLayer, CType(collidableInterfaceCompositeInterface_, VehiclePropertiesCompositeInterface))
         End If
         End Sub
     
 
-        Public Overloads Overrides Sub collideInterface(ByVal ownerLayer As CollidableCompositeLayer, ByVal collidableInterfaceCompositeInterface As CollidableInterfaceCompositeInterface)
+        Public Overloads Overrides Sub collideInterface(ByVal ownerLayer As CollidableCompositeLayer, ByVal collidableInterfaceCompositeInterface_ As CollidableInterfaceCompositeInterface)
         ForcedLogUtil.log("Don't Use Interface Version It Is Slower", Me)
         End Sub
     
 
-        Public Overridable Overloads Sub collideVehicle(ByVal ownerLayer As CollidableCompositeLayer, ByVal vehiclePropertiesCompositeInterface As VehiclePropertiesCompositeInterface)
+        Public Overridable Overloads Sub collideVehicle(ByVal ownerLayer As CollidableCompositeLayer, ByVal vehiclePropertiesCompositeInterface_ As VehiclePropertiesCompositeInterface)
         Dim ownerVehicleLayerInterface As VehiclePropertiesCompositeInterface = (CType(ownerLayer, VehiclePropertiesCompositeInterface))
         Dim ownerVehicleProperties As VehicleProperties = ownerVehicleLayerInterface.getVehicleProperties()
-        Dim vehicleProperties As VehicleProperties = vehiclePropertiesCompositeInterface.getVehicleProperties()
-        Dim impactVelocityX As Long = ownerVehicleProperties.getVelocityProperties().getVelocityXBasicDecimalP().getUnscaled() - vehicleProperties.getVelocityProperties().getVelocityXBasicDecimalP().getUnscaled()
-        Dim impactVelocityY As Long = ownerVehicleProperties.getVelocityProperties().getVelocityYBasicDecimalP().getUnscaled() - vehicleProperties.getVelocityProperties().getVelocityYBasicDecimalP().getUnscaled()
+        Dim vehicleProperties_ As VehicleProperties = vehiclePropertiesCompositeInterface_.getVehicleProperties()
+        Dim impactVelocityX As Long = ownerVehicleProperties.getVelocityProperties().getVelocityXBasicDecimalP().getUnscaled() - vehicleProperties_.getVelocityProperties().getVelocityXBasicDecimalP().getUnscaled()
+        Dim impactVelocityY As Long = ownerVehicleProperties.getVelocityProperties().getVelocityYBasicDecimalP().getUnscaled() - vehicleProperties_.getVelocityProperties().getVelocityYBasicDecimalP().getUnscaled()
         If impactVelocityX <> 0L Then
             Me.f_halfImpactVelocityX = (impactVelocityX >> 1)
             ownerVehicleProperties.getVelocityProperties().getVelocityXBasicDecimalP().addlong(Me.f_halfImpactVelocityX)
-            vehicleProperties.getVelocityProperties().getVelocityXBasicDecimalP().addlong(Me.f_halfImpactVelocityX)
+            vehicleProperties_.getVelocityProperties().getVelocityXBasicDecimalP().addlong(Me.f_halfImpactVelocityX)
         Else
         End If
         If impactVelocityY <> 0L Then
             Me.f_halfImpactVelocityY = (impactVelocityY >> 1)
             ownerVehicleProperties.getVelocityProperties().getVelocityYBasicDecimalP().addlong(Me.f_halfImpactVelocityY)
-            vehicleProperties.getVelocityProperties().getVelocityXBasicDecimalP().addlong(Me.f_halfImpactVelocityY)
+            vehicleProperties_.getVelocityProperties().getVelocityXBasicDecimalP().addlong(Me.f_halfImpactVelocityY)
         Else
         End If
         Me.collideFriction(ownerVehicleLayerInterface)
-        Me.collideFriction(vehiclePropertiesCompositeInterface)
+        Me.collideFriction(vehiclePropertiesCompositeInterface_)
         Me.f_totalImpactVelocity = impactVelocityX + impactVelocityY
         End Sub
     
 
-        Public Overloads Sub collideFriction(ByVal vehiclePropertiesCompositeInterface As VehiclePropertiesCompositeInterface)
-        Dim vehicleFrictionProperties As VehicleFrictionProperties = vehiclePropertiesCompositeInterface.getVehicleProperties().getVehicleFrictionProperties()
-        vehiclePropertiesCompositeInterface.getVehicleProperties().getVehicleFrictionProperties().friction(vehiclePropertiesCompositeInterface.getVehicleProperties().getVelocityProperties(), vehicleFrictionProperties.getCrashFrictionNominator())
+        Public Overloads Sub collideFriction(ByVal vehiclePropertiesCompositeInterface_ As VehiclePropertiesCompositeInterface)
+        Dim vehicleFrictionProperties_ As VehicleFrictionProperties = vehiclePropertiesCompositeInterface_.getVehicleProperties().getVehicleFrictionProperties()
+        vehiclePropertiesCompositeInterface_.getVehicleProperties().getVehicleFrictionProperties().friction(vehiclePropertiesCompositeInterface_.getVehicleProperties().getVelocityProperties(), vehicleFrictionProperties_.getCrashFrictionNominator())
         End Sub
     End Class
 

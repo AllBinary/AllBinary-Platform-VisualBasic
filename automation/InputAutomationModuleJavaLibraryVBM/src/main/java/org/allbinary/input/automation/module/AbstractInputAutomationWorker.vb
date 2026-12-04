@@ -38,12 +38,12 @@ Namespace AllBinary
         End Sub
     
 
-        Public Sub New(ByVal inputAutomationActionInterface As InputAutomationActionInterface)
+        Public Sub New(ByVal inputAutomationActionInterface_ As InputAutomationActionInterface)
             Me.jfields_AbstractInputAutomationWorker()
         End Sub
     
 
-        Public Overridable Overloads Sub setThread(ByVal thread As Thread)
+        Public Overridable Overloads Sub setThread(ByVal thread_ As Thread)
         End Sub
     
 
@@ -127,8 +127,8 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Sub setInputAutomationActionInterface(ByVal inputAutomationActionInterface As InputAutomationActionInterface)
-        Me.f_inputAutomationActionInterface = inputAutomationActionInterface
+        Public Overridable Overloads Sub setInputAutomationActionInterface(ByVal inputAutomationActionInterface_ As InputAutomationActionInterface)
+        Me.f_inputAutomationActionInterface = inputAutomationActionInterface_
         End Sub
     
 
@@ -137,8 +137,8 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Sub setCaptureWorker(ByVal captureWorkerInterface As CaptureWorkerInterface)
-        Me.f_captureWorkerInterface = captureWorkerInterface
+        Public Overridable Overloads Sub setCaptureWorker(ByVal captureWorkerInterface_ As CaptureWorkerInterface)
+        Me.f_captureWorkerInterface = captureWorkerInterface_
         End Sub
     
 
@@ -147,8 +147,8 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Sub setImageComparisonWorker(ByVal imageComparisonWorker As ImageComparisonWorker)
-        Me.f_imageComparisonWorker = imageComparisonWorker
+        Public Overridable Overloads Sub setImageComparisonWorker(ByVal imageComparisonWorker_ As ImageComparisonWorker)
+        Me.f_imageComparisonWorker = imageComparisonWorker_
         End Sub
     
 
@@ -157,8 +157,8 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Sub setMotionRectanglesWorker(ByVal motionRectanglesWorker As MotionRectanglesWorker)
-        Me.f_motionRectanglesWorker = motionRectanglesWorker
+        Public Overridable Overloads Sub setMotionRectanglesWorker(ByVal motionRectanglesWorker_ As MotionRectanglesWorker)
+        Me.f_motionRectanglesWorker = motionRectanglesWorker_
         End Sub
 
         Private Function jimpl_RunnableInterface_isRunning_1() As Boolean Implements RunnableInterface.isRunning

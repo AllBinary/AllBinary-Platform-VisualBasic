@@ -32,14 +32,14 @@ Namespace AllBinary
         End Sub
     
 
-        Public Sub New(ByVal label As String, ByVal node As Node)
-            MyBase.New(label, node)
+        Public Sub New(ByVal label As String, ByVal node_ As Node)
+            MyBase.New(label, node_)
             Me.jfields_BasicProfileActionScriptInput()
         
         Me.f_logUtil.putF(JR.str(Me.f_commonStrings.f_START) & JR.str(label), Me, Me.f_commonStrings.f_CONSTRUCTOR)
-        Dim actionNode As Node = DomSearchHelper.getNode(GenericProfileActionScriptInputData.f_TYPE, node.getChildNodes())
+        Dim actionNode As Node = DomSearchHelper.getNode(GenericProfileActionScriptInputData.f_TYPE, node_.getChildNodes())
         Dim inputTypeString As String = DomNodeHelper.getTextNodeValue(actionNode)
-        Dim timeNode As Node = DomSearchHelper.getNodeNoThrow(GenericProfileActionScriptInputData.f_DELAY, node.getChildNodes())
+        Dim timeNode As Node = DomSearchHelper.getNodeNoThrow(GenericProfileActionScriptInputData.f_DELAY, node_.getChildNodes())
         If timeNode IsNot Nothing Then
             Dim delayString As String = DomNodeHelper.getTextNodeValue(timeNode)
             Me.setTime(JInteger.valueOf(delayString).intValue())
@@ -55,11 +55,11 @@ Namespace AllBinary
             Me.jfields_BasicProfileActionScriptInput()
         
         Me.f_logUtil.putF(JR.str(Me.f_commonStrings.f_START) & JR.str(label), Me, Me.f_commonStrings.f_CONSTRUCTOR)
-        Dim inputRobotFactory As InputRobotFactory = InputRobotFactory.getInstance()
-        Dim hashtable As ABHashtable = CType(inputRobotFactory.[get](), ABHashtable)
-        Dim [set] As [Set] = hashtable.keySet()
-        Dim iterator As Iterator = [set].iterator()
-        Me.setInputRobotInterface(inputRobotFactory.[get](CType(iterator.[next](), String)))
+        Dim inputRobotFactory_ As InputRobotFactory = InputRobotFactory.getInstance()
+        Dim hashtable_ As ABHashtable = CType(inputRobotFactory_.[get](), ABHashtable)
+        Dim [set] As [Set] = hashtable_.keySet()
+        Dim iterator_ As Iterator = [set].iterator()
+        Me.setInputRobotInterface(inputRobotFactory_.[get](CType(iterator_.[next](), String)))
         Me.setTime(0)
         End Sub
     
@@ -83,14 +83,14 @@ Namespace AllBinary
         End Function
     
 
-        Public Overloads Overrides Function toXmlNode(ByVal document As Document) As Node
-        Dim node As Node = ModDomHelper.createNodeWithValueNodes(document, GenericProfileActionScriptInputData.f_NAME, Me.BasicProfileActionScriptInput_toHashMap())
-        Return node
+        Public Overloads Overrides Function toXmlNode(ByVal document_ As Document) As Node
+        Dim node_ As Node = ModDomHelper.createNodeWithValueNodes(document_, GenericProfileActionScriptInputData.f_NAME, Me.BasicProfileActionScriptInput_toHashMap())
+        Return node_
         End Function
     
 
-        Public Overridable Overloads Sub setInputRobotInterface(ByVal inputRobotInterface As InputRobotInterface)
-        Me.f_inputRobotInterface = inputRobotInterface
+        Public Overridable Overloads Sub setInputRobotInterface(ByVal inputRobotInterface_ As InputRobotInterface)
+        Me.f_inputRobotInterface = inputRobotInterface_
         End Sub
     
 

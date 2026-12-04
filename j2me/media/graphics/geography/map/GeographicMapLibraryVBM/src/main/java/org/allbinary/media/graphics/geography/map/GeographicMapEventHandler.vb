@@ -57,9 +57,9 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overloads Overrides Sub removeListener(ByVal eventListenerInterface As EventListenerInterface)
-        Me.f_list.remove(eventListenerInterface)
-        MyBase.removeListener(eventListenerInterface)
+        Public Overloads Overrides Sub removeListener(ByVal eventListenerInterface_ As EventListenerInterface)
+        Me.f_list.remove(eventListenerInterface_)
+        MyBase.removeListener(eventListenerInterface_)
         End Sub
     
 

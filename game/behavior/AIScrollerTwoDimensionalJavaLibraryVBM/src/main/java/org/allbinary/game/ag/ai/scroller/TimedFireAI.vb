@@ -35,17 +35,17 @@ Namespace AllBinary
         End Sub
     
 
-        Public Sub New(ByVal delay As Integer, ByVal ownerLayerInterface As AllBinaryLayer, ByVal gameInput As GameInput)
-            MyBase.New(ownerLayerInterface, gameInput)
+        Public Sub New(ByVal delay As Integer, ByVal ownerLayerInterface As AllBinaryLayer, ByVal gameInput_ As GameInput)
+            MyBase.New(ownerLayerInterface, gameInput_)
             Me.jfields_TimedFireAI()
         
         Me.f_delay = delay
         End Sub
     
 
-        Public Overloads Overrides Sub processAI(ByVal allBinaryLayerManager As AllBinaryLayerManager)
-        Dim timeFiredInterface As TimeFiredInterface = CType(Me.getOwnerLayerInterface(), TimeFiredInterface)
-        If Me.f_maxFireDelayTimeHelper.isTime(GameTickTimeDelayHelperFactory.getInstance().f_startTime) AndAlso ((timeFiredInterface.getLastFireTime() + Me.f_maxFireDelayTimeHelper.f_delay) < Me.f_maxFireDelayTimeHelper.getStartTime()) Then
+        Public Overloads Overrides Sub processAI(ByVal allBinaryLayerManager_ As AllBinaryLayerManager)
+        Dim timeFiredInterface_ As TimeFiredInterface = CType(Me.getOwnerLayerInterface(), TimeFiredInterface)
+        If Me.f_maxFireDelayTimeHelper.isTime(GameTickTimeDelayHelperFactory.getInstance().f_startTime) AndAlso ((timeFiredInterface_.getLastFireTime() + Me.f_maxFireDelayTimeHelper.f_delay) < Me.f_maxFireDelayTimeHelper.getStartTime()) Then
             MyBase.processKeyAI(Canvas.f_KEY_NUM1)
             Me.f_maxFireDelayTimeHelper.f_delay = Me.f_delay
         End If

@@ -43,10 +43,10 @@ Namespace AllBinary
     
 
         Public Overridable Overloads Sub init(ByVal level As Integer)
-        Dim commonStrings As CommonStrings = CommonStrings.getInstance()
-        Me.f_logUtil.putF(commonStrings.f_START, Me, commonStrings.f_INIT)
-        Dim featuredResourceFactory As FeaturedResourceFactory = FeaturedAnimationInterfaceFactoryInterfaceFactory.getInstance()
-        featuredResourceFactory.init(level)
+        Dim commonStrings_ As CommonStrings = CommonStrings.getInstance()
+        Me.f_logUtil.putF(commonStrings_.f_START, Me, commonStrings_.f_INIT)
+        Dim featuredResourceFactory_ As FeaturedResourceFactory = FeaturedAnimationInterfaceFactoryInterfaceFactory.getInstance()
+        featuredResourceFactory_.init(level)
         FeaturedResourceRelativeRelationshipFactory.getInstance().init(level)
         End Sub
     End Class

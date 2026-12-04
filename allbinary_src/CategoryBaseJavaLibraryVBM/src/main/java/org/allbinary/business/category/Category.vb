@@ -42,28 +42,28 @@ Namespace AllBinary
         End Sub
     
 
-        Public Sub New(ByVal categoryPropertiesFactoryInterface As CategoryPropertiesFactoryInterface)
+        Public Sub New(ByVal categoryPropertiesFactoryInterface_ As CategoryPropertiesFactoryInterface)
             Me.jfields_Category()
         If LogConfigTypes.f_LOGGING.contains(LogConfigTypeFactory.getInstance().f_CATEGORY) Then
             Me.f_logUtil.putF(Me.f_commonStrings.f_CONSTRUCTOR, Me, "Category(CategoryPropertiesFactoryInterface)")
         End If
-        Me.f_categoryPropertiesInterface = categoryPropertiesFactoryInterface.getInstance()
+        Me.f_categoryPropertiesInterface = categoryPropertiesFactoryInterface_.getInstance()
         Me.f_categoryHierarchyInterface = CType(New CategoryHierarchy(Me, Me), CategoryHierarchyInterface)
         Me.log()
         End Sub
     
 
-        Public Sub New(ByVal categoryPropertiesFactoryInterface As CategoryPropertiesFactoryInterface, ByVal level As Integer)
+        Public Sub New(ByVal categoryPropertiesFactoryInterface_ As CategoryPropertiesFactoryInterface, ByVal level As Integer)
             Me.jfields_Category()
-        Me.f_categoryPropertiesInterface = categoryPropertiesFactoryInterface.getInstance()
+        Me.f_categoryPropertiesInterface = categoryPropertiesFactoryInterface_.getInstance()
         Me.f_categoryHierarchyInterface = CType(New CategoryHierarchy(Me, Me, level), CategoryHierarchyInterface)
         Me.log()
         End Sub
     
 
-        Public Sub New(ByVal rootCategoryInterface As CategoryInterface, ByVal parentCategoryInterface As CategoryInterface, ByVal categoryPropertiesFactoryInterface As CategoryPropertiesFactoryInterface)
+        Public Sub New(ByVal rootCategoryInterface As CategoryInterface, ByVal parentCategoryInterface As CategoryInterface, ByVal categoryPropertiesFactoryInterface_ As CategoryPropertiesFactoryInterface)
             Me.jfields_Category()
-        Me.f_categoryPropertiesInterface = CType(categoryPropertiesFactoryInterface.getInstance(), CategoryPropertiesInterface)
+        Me.f_categoryPropertiesInterface = CType(categoryPropertiesFactoryInterface_.getInstance(), CategoryPropertiesInterface)
         Me.f_categoryHierarchyInterface = CType(New CategoryHierarchy(rootCategoryInterface, parentCategoryInterface), CategoryHierarchyInterface)
         Me.log()
         End Sub
@@ -76,10 +76,10 @@ Namespace AllBinary
 
         Public Overridable Overloads Function getRootFilePath() As AbPath
         Dim rootAbPath As AbPath = New AbPath(Category.f_NOT_ROOT, StringUtil.getInstance().f_EMPTY_STRING)
-        Dim categoryInterface As CategoryInterface = Me.f_categoryHierarchyInterface.getRoot()
-        If categoryInterface.getProperties().isRoot() Then
-            Dim rootCategoryPropertiesInterface As RootCategoryPropertiesInterface = CType(categoryInterface.getProperties(), RootCategoryPropertiesInterface)
-            rootAbPath = rootCategoryPropertiesInterface.getRootFilePath()
+        Dim categoryInterface_ As CategoryInterface = Me.f_categoryHierarchyInterface.getRoot()
+        If categoryInterface_.getProperties().isRoot() Then
+            Dim rootCategoryPropertiesInterface_ As RootCategoryPropertiesInterface = CType(categoryInterface_.getProperties(), RootCategoryPropertiesInterface)
+            rootAbPath = rootCategoryPropertiesInterface_.getRootFilePath()
         End If
         Return rootAbPath
         End Function
@@ -91,8 +91,8 @@ Namespace AllBinary
     
 
         Public Overridable Overloads Function getWebAppPath() As AbPath
-        Dim categoryInterface As CategoryInterface = Me.f_categoryHierarchyInterface.getRoot()
-        Return categoryInterface.getProperties().getWebAppPath()
+        Dim categoryInterface_ As CategoryInterface = Me.f_categoryHierarchyInterface.getRoot()
+        Return categoryInterface_.getProperties().getWebAppPath()
         End Function
     
 
@@ -101,23 +101,23 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Function addChildProperty(ByVal categoryPropertiesInterface As CategoryPropertiesInterface) As Boolean
+        Public Overridable Overloads Function addChildProperty(ByVal categoryPropertiesInterface_ As CategoryPropertiesInterface) As Boolean
         Me.f_typeVector.add(Me.f_PROPERTIES)
-        Return Me.f_childCategoryVector.add(categoryPropertiesInterface)
+        Return Me.f_childCategoryVector.add(categoryPropertiesInterface_)
         End Function
     
 
-        Public Overridable Overloads Function addChild(ByVal categoryInterface As CategoryInterface) As Boolean
-        Me.removeDuplicateChild(categoryInterface)
+        Public Overridable Overloads Function addChild(ByVal categoryInterface_ As CategoryInterface) As Boolean
+        Me.removeDuplicateChild(categoryInterface_)
         If LogConfigTypes.f_LOGGING.contains(LogConfigTypeFactory.getInstance().f_CATEGORY) Then
             Me.f_logUtil.putF("adding", Me, "addChild")
         End If
-        Dim childCategoryHierarchyInterface As CategoryHierarchyInterface = categoryInterface.getHierarchy()
+        Dim childCategoryHierarchyInterface As CategoryHierarchyInterface = categoryInterface_.getHierarchy()
         childCategoryHierarchyInterface.setParent(Me)
         childCategoryHierarchyInterface.setRoot(Me.getHierarchy().getRoot())
-        categoryInterface.setHierarchy(childCategoryHierarchyInterface)
+        categoryInterface_.setHierarchy(childCategoryHierarchyInterface)
         Me.f_typeVector.add(Me.f_CATEGORY)
-        Return Me.f_childCategoryVector.add(categoryInterface)
+        Return Me.f_childCategoryVector.add(categoryInterface_)
         End Function
     
 
@@ -126,9 +126,9 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Function removeChild(ByVal categoryInterface As CategoryInterface) As Boolean
+        Public Overridable Overloads Function removeChild(ByVal categoryInterface_ As CategoryInterface) As Boolean
         Dim removalVector As BasicArrayList = New BasicArrayListD()
-        Dim bool_return As Boolean = False
+        Dim bool_return_ As Boolean = False
         Dim size As Integer = Me.f_childCategoryVector.size()
         If True Then
         Dim index As Integer = 0
@@ -136,9 +136,9 @@ Namespace AllBinary
             If JR.same(Me.f_CATEGORY, Me.f_typeVector.[get](index)) Then
                 Dim anyType As Object = Me.f_childCategoryVector.[get](index)
                 Dim currentCategoryInterface As CategoryInterface = CType(anyType, CategoryInterface)
-                If JString.compareTo(currentCategoryInterface.getProperties().getValue(), categoryInterface.getProperties().getValue()) = 0 Then
+                If JString.compareTo(currentCategoryInterface.getProperties().getValue(), categoryInterface_.getProperties().getValue()) = 0 Then
                     removalVector.add(currentCategoryInterface)
-                    bool_return = True
+                    bool_return_ = True
                 End If
             End If
         jcontinue1:
@@ -147,7 +147,7 @@ Namespace AllBinary
         End If
         jbreak1:
         Me.removal(removalVector)
-        Return bool_return
+        Return bool_return_
         End Function
     
 
@@ -168,27 +168,27 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overloads Function removeDuplicateChild(ByVal categoryInterface As CategoryInterface) As Boolean
+        Public Overloads Function removeDuplicateChild(ByVal categoryInterface_ As CategoryInterface) As Boolean
         Dim removalVector As BasicArrayList = New BasicArrayListD()
-        Dim bool_return As Boolean = False
+        Dim bool_return_ As Boolean = False
         Dim size As Integer = Me.f_childCategoryVector.size()
         If True Then
         Dim index As Integer = 0
         Do While index < size
             Dim anyType As Object = Me.f_childCategoryVector.[get](index)
             If JR.same(Me.f_PROPERTIES, Me.f_typeVector.[get](index)) Then
-                Dim categoryPropertiesInterface As CategoryPropertiesInterface = CType(anyType, CategoryPropertiesInterface)
-                If JString.compareTo(categoryInterface.getProperties().getValue(), categoryPropertiesInterface.getValue()) = 0 Then
-                    removalVector.add(categoryPropertiesInterface)
-                    bool_return = True
+                Dim categoryPropertiesInterface_ As CategoryPropertiesInterface = CType(anyType, CategoryPropertiesInterface)
+                If JString.compareTo(categoryInterface_.getProperties().getValue(), categoryPropertiesInterface_.getValue()) = 0 Then
+                    removalVector.add(categoryPropertiesInterface_)
+                    bool_return_ = True
                     GoTo jbreak3
                 End If
             ElseIf JR.same(Me.f_CATEGORY, Me.f_typeVector.[get](index)) Then
                 Dim existingCategoryInterface As CategoryInterface = CType(anyType, CategoryInterface)
-                Dim categoryPropertiesInterface As CategoryPropertiesInterface = existingCategoryInterface.getProperties()
-                If JString.compareTo(categoryInterface.getProperties().getValue(), categoryPropertiesInterface.getValue()) = 0 Then
+                Dim categoryPropertiesInterface_ As CategoryPropertiesInterface = existingCategoryInterface.getProperties()
+                If JString.compareTo(categoryInterface_.getProperties().getValue(), categoryPropertiesInterface_.getValue()) = 0 Then
                     removalVector.add(existingCategoryInterface)
-                    bool_return = True
+                    bool_return_ = True
                     GoTo jbreak3
                 End If
             End If
@@ -198,7 +198,7 @@ Namespace AllBinary
         End If
         jbreak3:
         Me.removal(removalVector)
-        Return bool_return
+        Return bool_return_
         End Function
     
 
@@ -219,8 +219,8 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Sub setProperties(ByVal categoryPropertiesInterface As CategoryPropertiesInterface)
-        Me.f_categoryPropertiesInterface = categoryPropertiesInterface
+        Public Overridable Overloads Sub setProperties(ByVal categoryPropertiesInterface_ As CategoryPropertiesInterface)
+        Me.f_categoryPropertiesInterface = categoryPropertiesInterface_
         End Sub
     
 
@@ -229,8 +229,8 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Sub setHierarchy(ByVal categoryHierarchyInterface As CategoryHierarchyInterface)
-        Me.f_categoryHierarchyInterface = categoryHierarchyInterface
+        Public Overridable Overloads Sub setHierarchy(ByVal categoryHierarchyInterface_ As CategoryHierarchyInterface)
+        Me.f_categoryHierarchyInterface = categoryHierarchyInterface_
         End Sub
     
 
@@ -244,13 +244,13 @@ Namespace AllBinary
         Do While index < size
             Dim anyType As Object = Me.f_childCategoryVector.[get](index)
             If JR.same(Me.f_PROPERTIES, Me.f_typeVector.[get](index)) Then
-                Dim categoryPropertiesInterface As CategoryPropertiesInterface = CType(anyType, CategoryPropertiesInterface)
-                If Not (categoryPropertiesInterface.isValid().booleanValue()) Then
+                Dim categoryPropertiesInterface_ As CategoryPropertiesInterface = CType(anyType, CategoryPropertiesInterface)
+                If Not (categoryPropertiesInterface_.isValid().booleanValue()) Then
                     Return False
                 End If
             ElseIf JR.same(Me.f_CATEGORY, Me.f_typeVector.[get](index)) Then
-                Dim categoryInterface As CategoryInterface = CType(anyType, CategoryInterface)
-                If Not (categoryInterface.isValid().booleanValue()) Then
+                Dim categoryInterface_ As CategoryInterface = CType(anyType, CategoryInterface)
+                If Not (categoryInterface_.isValid().booleanValue()) Then
                     Return False
                 End If
             End If
@@ -268,7 +268,7 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Function toValidationInfoNode(ByVal document As Document) As Node
+        Public Overridable Overloads Function toValidationInfoNode(ByVal document_ As Document) As Node
         Return Nothing
         End Function
     

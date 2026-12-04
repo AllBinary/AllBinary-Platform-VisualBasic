@@ -148,7 +148,7 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overloads Overrides Sub paint(ByVal graphics As Graphics)
+        Public Overloads Overrides Sub paint(ByVal graphics_ As Graphics)
         End Sub
     End Class
 
@@ -157,14 +157,14 @@ Namespace AllBinary
         Public f_androidTitleProgressBar As AndroidTitleProgressBar
         
 
-        Public Sub New(ByVal androidTitleProgressBar As AndroidTitleProgressBar)
-            Me.f_androidTitleProgressBar = androidTitleProgressBar
+        Public Sub New(ByVal androidTitleProgressBar_ As AndroidTitleProgressBar)
+            Me.f_androidTitleProgressBar = androidTitleProgressBar_
         End Sub
         
 
         Public Overloads Overrides Sub run()
-            Dim logUtil As LogUtil = LogUtil.getInstance()
-            Dim commonStrings As CommonStrings = CommonStrings.getInstance()
+            Dim logUtil_ As LogUtil = LogUtil.getInstance()
+            Dim commonStrings_ As CommonStrings = CommonStrings.getInstance()
             Try
                 Dim value As Integer = JR.d2i(Me.f_androidTitleProgressBar.getValue())
                 Me.f_androidTitleProgressBar.f_progressActivity.onTitleProgressBarSetProgress(value)
@@ -172,7 +172,7 @@ Namespace AllBinary
                 Dim jt1 As Object = JR.throwable(jex1)
                 If TypeOf jt1 Is JException Then
                     Dim e As JException = jt1
-                logUtil.put(commonStrings.f_EXCEPTION, Me, commonStrings.f_RUN, e)
+                logUtil_.put(commonStrings_.f_EXCEPTION, Me, commonStrings_.f_RUN, e)
                 Else
                     Throw
                 End If
@@ -189,14 +189,14 @@ Namespace AllBinary
         Public f_androidTitleProgressBar As AndroidTitleProgressBar
         
 
-        Public Sub New(ByVal androidTitleProgressBar As AndroidTitleProgressBar)
-            Me.f_androidTitleProgressBar = androidTitleProgressBar
+        Public Sub New(ByVal androidTitleProgressBar_ As AndroidTitleProgressBar)
+            Me.f_androidTitleProgressBar = androidTitleProgressBar_
         End Sub
         
 
         Public Overloads Overrides Sub run()
-            Dim logUtil As LogUtil = LogUtil.getInstance()
-            Dim commonStrings As CommonStrings = CommonStrings.getInstance()
+            Dim logUtil_ As LogUtil = LogUtil.getInstance()
+            Dim commonStrings_ As CommonStrings = CommonStrings.getInstance()
             Try
                 Dim value As Integer = CInt((Me.f_androidTitleProgressBar.getValue() + (Me.f_androidTitleProgressBar.getMaxValue() / Me.f_androidTitleProgressBar.f_portion)))
                 Me.f_androidTitleProgressBar.f_progressActivity.onTitleProgressBarSetProgress(value)
@@ -204,7 +204,7 @@ Namespace AllBinary
                 Dim jt2 As Object = JR.throwable(jex2)
                 If TypeOf jt2 Is JException Then
                     Dim e As JException = jt2
-                logUtil.put(commonStrings.f_EXCEPTION, Me, commonStrings.f_RUN, e)
+                logUtil_.put(commonStrings_.f_EXCEPTION, Me, commonStrings_.f_RUN, e)
                 Else
                     Throw
                 End If
@@ -221,14 +221,14 @@ Namespace AllBinary
         Public f_androidTitleProgressBar As AndroidTitleProgressBar
         
 
-        Public Sub New(ByVal androidTitleProgressBar As AndroidTitleProgressBar)
-            Me.f_androidTitleProgressBar = androidTitleProgressBar
+        Public Sub New(ByVal androidTitleProgressBar_ As AndroidTitleProgressBar)
+            Me.f_androidTitleProgressBar = androidTitleProgressBar_
         End Sub
         
 
         Public Overloads Overrides Sub run()
-            Dim logUtil As LogUtil = LogUtil.getInstance()
-            Dim commonStrings As CommonStrings = CommonStrings.getInstance()
+            Dim logUtil_ As LogUtil = LogUtil.getInstance()
+            Dim commonStrings_ As CommonStrings = CommonStrings.getInstance()
             Try
                 Dim maxValue As Integer = JR.d2i(Me.f_androidTitleProgressBar.getMaxValue())
                 Me.f_androidTitleProgressBar.f_progressActivity.onShowTitleProgressBar(maxValue, False)
@@ -236,7 +236,7 @@ Namespace AllBinary
                 Dim jt3 As Object = JR.throwable(jex3)
                 If TypeOf jt3 Is JException Then
                     Dim e As JException = jt3
-                logUtil.put(commonStrings.f_EXCEPTION, Me, commonStrings.f_RUN, e)
+                logUtil_.put(commonStrings_.f_EXCEPTION, Me, commonStrings_.f_RUN, e)
                 Else
                     Throw
                 End If
@@ -253,21 +253,21 @@ Namespace AllBinary
         Public f_androidTitleProgressBar As AndroidTitleProgressBar
         
 
-        Public Sub New(ByVal androidTitleProgressBar As AndroidTitleProgressBar)
-            Me.f_androidTitleProgressBar = androidTitleProgressBar
+        Public Sub New(ByVal androidTitleProgressBar_ As AndroidTitleProgressBar)
+            Me.f_androidTitleProgressBar = androidTitleProgressBar_
         End Sub
         
 
         Public Overloads Overrides Sub run()
-            Dim logUtil As LogUtil = LogUtil.getInstance()
-            Dim commonStrings As CommonStrings = CommonStrings.getInstance()
+            Dim logUtil_ As LogUtil = LogUtil.getInstance()
+            Dim commonStrings_ As CommonStrings = CommonStrings.getInstance()
             Try
                 Me.f_androidTitleProgressBar.f_progressActivity.onDismissTitleProgressBar()
             Catch jex4 As System.Exception
                 Dim jt4 As Object = JR.throwable(jex4)
                 If TypeOf jt4 Is JException Then
                     Dim e As JException = jt4
-                logUtil.put(commonStrings.f_EXCEPTION, Me, commonStrings.f_RUN, e)
+                logUtil_.put(commonStrings_.f_EXCEPTION, Me, commonStrings_.f_RUN, e)
                 Else
                     Throw
                 End If

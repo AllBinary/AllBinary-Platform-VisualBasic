@@ -62,18 +62,18 @@ Namespace AllBinary
             Me.f_filePath = JR.str(URLGLOBALS.getMainPath()) & JR.str(PATH_GLOBALS.getInstance().f_INIT_PATH)
         End If
         Try
-            Dim tsUtil As TsUtil = TsUtil.getInstance()
-            Dim dataOutputStream As AbDataOutputStream = DataOutputStreamFactory.getInstance().getInstance(Me.f_filePath, Me.f_INITFILENAME)
-            Dim licenseIdCrypted As SByte() = tsUtil.getByteArray(New WeakCrypt(1).encrypt(initData.getLicenseId()))
-            dataOutputStream.writeUTF(DatabaseEncoder.encode(licenseIdCrypted))
+            Dim tsUtil_ As TsUtil = TsUtil.getInstance()
+            Dim dataOutputStream_ As AbDataOutputStream = DataOutputStreamFactory.getInstance().getInstance(Me.f_filePath, Me.f_INITFILENAME)
+            Dim licenseIdCrypted As SByte() = tsUtil_.getByteArray(New WeakCrypt(1).encrypt(initData.getLicenseId()))
+            dataOutputStream_.writeUTF(DatabaseEncoder.encode(licenseIdCrypted))
             Dim numberOfLicenseServers As Integer = initData.getNumberOfServers()
-            dataOutputStream.writeInt(numberOfLicenseServers)
+            dataOutputStream_.writeInt(numberOfLicenseServers)
             Dim licenseServerCrypted As SByte() = Nothing
             If True Then
             Dim index As Integer = 0
             Do While index < numberOfLicenseServers
-                licenseServerCrypted = tsUtil.getByteArray(New WeakCrypt(3).encrypt(initData.getServer(index)))
-                dataOutputStream.writeUTF(DatabaseEncoder.encode(licenseServerCrypted))
+                licenseServerCrypted = tsUtil_.getByteArray(New WeakCrypt(3).encrypt(initData.getServer(index)))
+                dataOutputStream_.writeUTF(DatabaseEncoder.encode(licenseServerCrypted))
             jcontinue1:
                 index += 1
             Loop
@@ -105,8 +105,8 @@ Namespace AllBinary
         End If
         Try
             Me.f_logUtil.putF("LicenseInitInfo File: " & JR.str(Me.f_INITFILENAME), Me, METHOD_NAME)
-            Dim fileStreamFactory As FileStreamFactory = FileStreamFactory.getInstance()
-            Dim iFile As AbFileInputStream = fileStreamFactory.getFileInputStreamInstance(Me.f_filePath, Me.f_INITFILENAME)
+            Dim fileStreamFactory_ As FileStreamFactory = FileStreamFactory.getInstance()
+            Dim iFile As AbFileInputStream = fileStreamFactory_.getFileInputStreamInstance(Me.f_filePath, Me.f_INITFILENAME)
             If iFile IsNot Nothing Then
                 Dim iData As AbDataInputStream = New AbDataInputStream(iFile)
                 Dim initInfo As LicenseInitInfo = New LicenseInitInfo()

@@ -32,12 +32,12 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overloads Overrides Sub paint(ByVal graphics As Graphics)
+        Public Overloads Overrides Sub paint(ByVal graphics_ As Graphics)
         End Sub
     
 
-        Public Overridable Overloads Sub visit(ByVal scoreableInterface As ScoreableInterface)
-        scoreableInterface.addPoints(Me.f_points)
+        Public Overridable Overloads Sub visit(ByVal scoreableInterface_ As ScoreableInterface)
+        scoreableInterface_.addPoints(Me.f_points)
         End Sub
     End Class
 

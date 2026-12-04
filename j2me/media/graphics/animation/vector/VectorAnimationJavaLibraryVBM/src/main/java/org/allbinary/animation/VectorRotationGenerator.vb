@@ -58,14 +58,14 @@ Namespace AllBinary
             Dim angleIncrement As Integer = CInt(totalAngle) \ frames
             Dim pointsBasicArrayList As BasicArrayList = New BasicArrayListS(CInt(totalAngle) \ angleIncrement)
             Dim pointBasicArrayList As BasicArrayList = New BasicArrayListS(points.Length)
-            Dim pointFactory As PointFactory = PointFactory.getInstance()
+            Dim pointFactory_ As PointFactory = PointFactory.getInstance()
             Dim size As Integer = points.Length
             If True Then
-            Dim index As Integer = 0
-            Do While index < size
-                pointBasicArrayList.add(pointFactory.createXY(points(index)(0), points(index)(1)))
+            Dim index_f As Integer = 0
+            Do While index_f < size
+                pointBasicArrayList.add(pointFactory_.createXY(points(index_f)(0), points(index_f)(1)))
             jcontinue1:
-                index += 1
+                index_f += 1
             Loop
             End If
             jbreak1:
@@ -82,8 +82,8 @@ Namespace AllBinary
             Dim jt1 As Object = JR.throwable(jex1)
             If TypeOf jt1 Is JException Then
                 Dim e As JException = jt1
-            Dim commonStrings As CommonStrings = CommonStrings.getInstance()
-            Me.f_logUtil.put(commonStrings.f_EXCEPTION, Me, commonStrings.f_GET_INSTANCE, e)
+            Dim commonStrings_ As CommonStrings = CommonStrings.getInstance()
+            Me.f_logUtil.put(commonStrings_.f_EXCEPTION, Me, commonStrings_.f_GET_INSTANCE, e)
             Return NullUtil.getInstance().f_NULL_INT_ARRAY_ARRAY_ARRAY
             Else
                 Throw
@@ -92,11 +92,11 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Function getListAtAngle(ByVal width As Integer, ByVal height As Integer, ByVal pointBasicArrayList As BasicArrayList, ByVal angle As Angle) As BasicArrayList
+        Public Overridable Overloads Function getListAtAngle(ByVal width As Integer, ByVal height As Integer, ByVal pointBasicArrayList As BasicArrayList, ByVal angle_ As Angle) As BasicArrayList
         Dim graphicsPipe As BasicGraphicsPipeline = New BasicGraphicsPipeline(pointBasicArrayList)
         graphicsPipe.createMatrix()
         graphicsPipe.translate(-((width >> 1)), -((height >> 1)))
-        graphicsPipe.rotateToAngle(angle)
+        graphicsPipe.rotateToAngle(angle_)
         graphicsPipe.translate((width >> 1), (height >> 1))
         Return graphicsPipe.getMatrix()
         End Function

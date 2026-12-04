@@ -30,9 +30,9 @@ Namespace AllBinary
         End Sub
     
 
-        Public Sub New(ByVal rectangle As Rectangle)
+        Public Sub New(ByVal rectangle_ As Rectangle)
             Me.jfields_LayerBounds()
-        Me.f_rectangle = rectangle
+        Me.f_rectangle = rectangle_
         End Sub
     
 
@@ -41,7 +41,7 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Sub visit(ByVal boundsVisitorInterface As BoundsVisitorInterface)
+        Public Overridable Overloads Sub visit(ByVal boundsVisitorInterface_ As BoundsVisitorInterface)
         End Sub
     
 
@@ -50,8 +50,8 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Sub onBoundsChangeEvent(ByVal boundsChangeEvent As BoundsChangeEvent)
-        Me.f_rectangle = boundsChangeEvent.getRectangle()
+        Public Overridable Overloads Sub onBoundsChangeEvent(ByVal boundsChangeEvent_ As BoundsChangeEvent)
+        Me.f_rectangle = boundsChangeEvent_.getRectangle()
         End Sub
 
         Private Sub jimpl_BoundsChangeEventListener_onBoundsChangeEvent_1(ByVal jp0 As BoundsChangeEvent) Implements BoundsChangeEventListener.onBoundsChangeEvent

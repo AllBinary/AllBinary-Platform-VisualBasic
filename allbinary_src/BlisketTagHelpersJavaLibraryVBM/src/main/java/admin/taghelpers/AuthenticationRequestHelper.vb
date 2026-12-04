@@ -68,10 +68,10 @@ Namespace AllBinary
             If LogConfigTypes.f_LOGGING.contains(LogConfigTypeFactory.getInstance().f_TAGHELPER) Then
                 Me.f_logUtil.putF("Generating New Password For: " & JR.str(userName), Me, "newPassword()")
             End If
-            Dim userEntityInterface As UserEntityInterface = UserEntityFactory.getInstance()
-            Dim userInterface As UserInterface = userEntityInterface.getUser(userName)
-            If JString.compareTo(userInterface.getMainEmail(), email) <> 0 Then
-                If (userInterface.getSecondaryEmail() IsNot Nothing) AndAlso (JString.compareTo(userInterface.getSecondaryEmail(), email) <> 0) Then
+            Dim userEntityInterface_ As UserEntityInterface = UserEntityFactory.getInstance()
+            Dim userInterface_ As UserInterface = userEntityInterface_.getUser(userName)
+            If JString.compareTo(userInterface_.getMainEmail(), email) <> 0 Then
+                If (userInterface_.getSecondaryEmail() IsNot Nothing) AndAlso (JString.compareTo(userInterface_.getSecondaryEmail(), email) <> 0) Then
                     If LogConfigTypes.f_LOGGING.contains(LogConfigTypeFactory.getInstance().f_TAGHELPER) Then
                         Me.f_logUtil.putF("Requested Email Is Not In User Profile", Me, "newPassword()")
                     End If
@@ -79,10 +79,10 @@ Namespace AllBinary
                 End If
             End If
             Dim newPassword_ As String = Me.generateNewPassword()
-            userInterface.setPassword(newPassword_)
-            Dim newPasswordHashMap As HashMap = userInterface.toPasswordHashMap()
+            userInterface_.setPassword(newPassword_)
+            Dim newPasswordHashMap As HashMap = userInterface_.toPasswordHashMap()
             UserEntityFactory.getInstance().update(userName, newPasswordHashMap)
-            Call New NewPasswordEmail(Me.f_abeClientInformation, userInterface, newPassword_).process()
+            Call New NewPasswordEmail(Me.f_abeClientInformation, userInterface_, newPassword_).process()
             If LogConfigTypes.f_LOGGING.contains(LogConfigTypeFactory.getInstance().f_TAGHELPER) Then
                 Me.f_logUtil.putF("Generated New Password For: " & JR.str(userName), Me, "newPassword()")
             End If
@@ -111,8 +111,8 @@ Namespace AllBinary
             If LogConfigTypes.f_LOGGING.contains(LogConfigTypeFactory.getInstance().f_TAGHELPER) Then
                 Me.f_logUtil.putF("Changing Password For User: " & JR.str(userName), Me, "changePassword()")
             End If
-            Dim password As Password = New Password(newPassword)
-            If Not (password.isValid().booleanValue()) Then
+            Dim password_ As Password = New Password(newPassword)
+            If Not (password_.isValid().booleanValue()) Then
                 If LogConfigTypes.f_LOGGING.contains(LogConfigTypeFactory.getInstance().f_TAGHELPER) Then
                     Me.f_logUtil.putF("New Password Is Not Valid", Me, "changePassword()")
                 End If
@@ -125,16 +125,16 @@ Namespace AllBinary
                 Return False
             End If
             Dim sessionPassword As String = Me.f_weblisketSession.getPassword()
-            Dim userEntityInterface As UserEntityInterface = UserEntityFactory.getInstance()
-            Dim userInterface As UserInterface = userEntityInterface.getUser(userName)
-            Dim login As String = userEntityInterface.login(userName, passwordString)
+            Dim userEntityInterface_ As UserEntityInterface = UserEntityFactory.getInstance()
+            Dim userInterface_ As UserInterface = userEntityInterface_.getUser(userName)
+            Dim login As String = userEntityInterface_.login(userName, passwordString)
             If JString.compareTo(login, GLOBALS2.f_LOGINSUCCESS) = 0 Then
                 If LogConfigTypes.f_LOGGING.contains(LogConfigTypeFactory.getInstance().f_TAGHELPER) Then
                     Me.f_logUtil.putF("Authentication Successful", Me, "changePassword()")
                 End If
-                Dim newPasswordHashMap As HashMap = password.toHashMap(Nothing)
+                Dim newPasswordHashMap As HashMap = password_.toHashMap(Nothing)
                 UserEntityFactory.getInstance().update(userName, newPasswordHashMap)
-                Call New NewPasswordEmail(Me.f_abeClientInformation, userInterface, newPassword).process()
+                Call New NewPasswordEmail(Me.f_abeClientInformation, userInterface_, newPassword).process()
                 Return True
             End If
             If LogConfigTypes.f_LOGGING.contains(LogConfigTypeFactory.getInstance().f_TAGHELPER) Then
@@ -156,13 +156,13 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Function isRoleValid(ByVal userName As String, ByVal password As String, ByVal roles As BasicArrayList) As Object
+        Public Overridable Overloads Function isRoleValid(ByVal userName As String, ByVal password_ As String, ByVal roles As BasicArrayList) As Object
         Try
-            Dim userEntityInterface As UserEntityInterface = UserEntityFactory.getInstance()
-            Dim userInterface As UserInterface = userEntityInterface.getUser(userName)
-            If userInterface.getRole() Is Nothing Then
+            Dim userEntityInterface_ As UserEntityInterface = UserEntityFactory.getInstance()
+            Dim userInterface_ As UserInterface = userEntityInterface_.getUser(userName)
+            If userInterface_.getRole() Is Nothing Then
                 If LogConfigTypes.f_LOGGING.contains(LogConfigTypeFactory.getInstance().f_TAGHELPER) Then
-                    Me.f_logUtil.putF("Role is null: " & JR.str(userInterface.getRole()) & " Valid Roles: " & JR.str(JR.toString(roles)), Me, "isRoleValid()")
+                    Me.f_logUtil.putF("Role is null: " & JR.str(userInterface_.getRole()) & " Valid Roles: " & JR.str(JR.toString(roles)), Me, "isRoleValid()")
                 End If
                 Return False
             End If
@@ -172,8 +172,8 @@ Namespace AllBinary
             Dim index As Integer = 0
             Do While index < size
                 Dim nextRole As BasicUserRole = CType(basicUserRoleArray(index), BasicUserRole)
-                If JR.equals(userInterface.getRole().getBasicUserRole(), nextRole) Then
-                    userInterface.validateSession(CType(Me.f_weblisketSession, WeblisketSessionInterface))
+                If JR.equals(userInterface_.getRole().getBasicUserRole(), nextRole) Then
+                    userInterface_.validateSession(CType(Me.f_weblisketSession, WeblisketSessionInterface))
                     Me.f_request.removeAttribute(WeblisketSessionData.f_REMOVABLEUSERNAME)
                     Me.f_request.removeAttribute(WeblisketSessionData.f_REMOVABLEPASSWORD)
                     Return True
@@ -186,7 +186,7 @@ Namespace AllBinary
             If LogConfigTypes.f_LOGGING.contains(LogConfigTypeFactory.getInstance().f_TAGHELPER) Then
                 Dim stringBuffer As StringMaker = New StringMaker()
                 stringBuffer.append("Role is not valid: ")
-                stringBuffer.append(JR.toString(userInterface.getRole()))
+                stringBuffer.append(JR.toString(userInterface_.getRole()))
                 stringBuffer.append(" Valid Roles: ")
                 stringBuffer.append(JR.toString(roles))
                 Me.f_logUtil.putF(JR.toString(stringBuffer), Me, "isRoleValid()")

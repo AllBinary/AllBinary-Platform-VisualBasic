@@ -32,7 +32,7 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Sub setMidlet(ByVal midlet As MIDlet)
+        Public Overridable Overloads Sub setMidlet(ByVal midlet_ As MIDlet)
         End Sub
     
 
@@ -40,7 +40,7 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Sub onSetDisplayable(ByVal displayable As Displayable)
+        Public Overridable Overloads Sub onSetDisplayable(ByVal displayable_ As Displayable)
         End Sub
 
         Private Sub jimpl_EmulatorViewInterface_setMidlet_1(ByVal jp0 As MIDlet) Implements EmulatorViewInterface.setMidlet

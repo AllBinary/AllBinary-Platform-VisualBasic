@@ -39,10 +39,10 @@ Namespace AllBinary
 
         Public Shared Overloads Function getInstance(ByVal os As GenericOperatingSystem) As HardwareInterface
         Try
-            Dim operatingSystems As OperatingSystems = OperatingSystems.getInstance()
-            If JString.compareTo(os.getName(), operatingSystems.f_LINUX) = 0 Then
+            Dim operatingSystems_ As OperatingSystems = OperatingSystems.getInstance()
+            If JString.compareTo(os.getName(), operatingSystems_.f_LINUX) = 0 Then
                 Return CType(New LinuxHardware(), HardwareInterface)
-            ElseIf JString.indexOf(os.getName(), operatingSystems.f_WINDOWS) >= 0 Then
+            ElseIf JString.indexOf(os.getName(), operatingSystems_.f_WINDOWS) >= 0 Then
                 Return CType(New WindowsHardware(), HardwareInterface)
             End If
             Throw JR.toThrow(New JException("No Hardware Imp for: " & JR.str(os.getName())))

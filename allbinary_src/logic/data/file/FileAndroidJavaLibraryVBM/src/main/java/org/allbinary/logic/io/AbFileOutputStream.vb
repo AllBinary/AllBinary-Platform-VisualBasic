@@ -25,13 +25,13 @@ Namespace AllBinary
         Public f_fileOutputStream As FileOutputStream
     
 
-        Public Shared Overloads Function createFromAbFile(ByVal file As AbFile) As AbFileOutputStream
-        Return New AbFileOutputStream(New FileOutputStream(AbFileNativeUtil.[get](file)))
+        Public Shared Overloads Function createFromAbFile(ByVal file_ As AbFile) As AbFileOutputStream
+        Return New AbFileOutputStream(New FileOutputStream(AbFileNativeUtil.[get](file_)))
         End Function
     
 
-        Public Shared Overloads Function createFromAbFileAppend(ByVal file As AbFile, ByVal append As Boolean) As AbFileOutputStream
-        Return New AbFileOutputStream(New FileOutputStream(file.getPath()))
+        Public Shared Overloads Function createFromAbFileAppend(ByVal file_ As AbFile, ByVal append As Boolean) As AbFileOutputStream
+        Return New AbFileOutputStream(New FileOutputStream(file_.getPath()))
         End Function
     
 

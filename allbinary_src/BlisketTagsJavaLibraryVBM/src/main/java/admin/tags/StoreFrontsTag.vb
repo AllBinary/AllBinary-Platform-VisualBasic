@@ -39,8 +39,8 @@ Namespace AllBinary
         Public Overloads Function generateSelect() As String
         Try
             Dim anyType As Object = Me.getTagHelperFactoryInterface().getInstance(Me.getPropertiesHashMap(), Me.f_pageContext)
-            Dim method As Method = JR.getClass(anyType).getMethod("generateSelect", Nothing)
-            Dim result As String = CType(method.invoke(anyType, Nothing), String)
+            Dim method_ As Method = JR.getClass(anyType).getMethod("generateSelect", Nothing)
+            Dim result As String = CType(method_.invoke(anyType, Nothing), String)
             Return result
         Catch jex1 As System.Exception
             Dim jt1 As Object = JR.throwable(jex1)
@@ -64,8 +64,8 @@ Namespace AllBinary
         Public Overloads Function install() As String
         Try
             Dim anyType As Object = Me.getTagRequestHelperFactoryInterface().getInstance(Me.getPropertiesHashMap(), Me.f_pageContext)
-            Dim method As Method = JR.getClass(anyType).getMethod("install", Nothing)
-            Dim result As String = CType(method.invoke(anyType, Nothing), String)
+            Dim method_ As Method = JR.getClass(anyType).getMethod("install", Nothing)
+            Dim result As String = CType(method_.invoke(anyType, Nothing), String)
             Return result
         Catch jex2 As System.Exception
             Dim jt2 As Object = JR.throwable(jex2)
@@ -89,8 +89,8 @@ Namespace AllBinary
         Public Overloads Function sendStoreCreatedEmails() As String
         Try
             Dim anyType As Object = Me.getTagRequestHelperFactoryInterface().getInstance(Me.getPropertiesHashMap(), Me.f_pageContext)
-            Dim method As Method = JR.getClass(anyType).getMethod("sendStoreCreatedEmails", Nothing)
-            Dim result As String = CType(method.invoke(anyType, Nothing), String)
+            Dim method_ As Method = JR.getClass(anyType).getMethod("sendStoreCreatedEmails", Nothing)
+            Dim result As String = CType(method_.invoke(anyType, Nothing), String)
             Return result
         Catch jex3 As System.Exception
             Dim jt3 As Object = JR.throwable(jex3)
@@ -115,17 +115,17 @@ Namespace AllBinary
         Try
             If Me.isEnabled() Then
                 If Me.getCommand() IsNot Nothing Then
-                    Dim storeFrontData As StoreFrontData = StoreFrontData.getInstance()
-                    If JString.compareTo(Me.getCommand(), storeFrontData.f_SELECT) = 0 Then
+                    Dim storeFrontData_ As StoreFrontData = StoreFrontData.getInstance()
+                    If JString.compareTo(Me.getCommand(), storeFrontData_.f_SELECT) = 0 Then
                         Me.f_pageContext.getOut().print(Me.generateSelect())
-                    ElseIf JString.compareTo(Me.getCommand(), storeFrontData.f_INSTALL) = 0 Then
+                    ElseIf JString.compareTo(Me.getCommand(), storeFrontData_.f_INSTALL) = 0 Then
                         Me.getPropertiesHashMap().put("current", Me.getCurrent())
                         Me.getPropertiesHashMap().put("total", Me.getTotal())
                         If Me.getCurrent().intValue() = Me.getTotal().intValue() Then
                             Return TagSupport.f_EVAL_BODY_INCLUDE
                         End If
                         Me.install()
-                    ElseIf JString.compareTo(Me.getCommand(), storeFrontData.f_INSTALL_COMPLETE) = 0 Then
+                    ElseIf JString.compareTo(Me.getCommand(), storeFrontData_.f_INSTALL_COMPLETE) = 0 Then
                         Me.sendStoreCreatedEmails()
                     Else
                         Return MyBase.doStartTag()

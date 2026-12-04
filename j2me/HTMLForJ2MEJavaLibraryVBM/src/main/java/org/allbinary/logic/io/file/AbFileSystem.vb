@@ -70,11 +70,11 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Function close(ByVal closeable As Object) As Boolean
+        Public Overridable Overloads Function close(ByVal closeable_ As Object) As Boolean
         Try
-            If closeable IsNot Nothing Then
-                Dim inputStream As InputStream = (CType(closeable, InputStream))
-                inputStream.close()
+            If closeable_ IsNot Nothing Then
+                Dim inputStream_ As InputStream = (CType(closeable_, InputStream))
+                inputStream_.close()
             End If
             Return True
         Catch jex1 As System.Exception

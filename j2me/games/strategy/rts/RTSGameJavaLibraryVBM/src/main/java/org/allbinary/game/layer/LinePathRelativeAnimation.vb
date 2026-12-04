@@ -37,8 +37,8 @@ Namespace AllBinary
         End Function
     
 
-        Public Overloads Overrides Sub paint(ByVal graphics As Graphics, ByVal point As GPoint, ByVal nextPoint As GPoint, ByVal tiledLayer As Layer)
-        graphics.drawLine(nextPoint.getX() - tiledLayer.getXP(), nextPoint.getY() - tiledLayer.getYP(), point.getX() - tiledLayer.getXP(), point.getY() - tiledLayer.getYP())
+        Public Overloads Overrides Sub paint(ByVal graphics_ As Graphics, ByVal point As GPoint, ByVal nextPoint As GPoint, ByVal tiledLayer As Layer)
+        graphics_.drawLine(nextPoint.getX() - tiledLayer.getXP(), nextPoint.getY() - tiledLayer.getYP(), point.getX() - tiledLayer.getXP(), point.getY() - tiledLayer.getYP())
         End Sub
     End Class
 

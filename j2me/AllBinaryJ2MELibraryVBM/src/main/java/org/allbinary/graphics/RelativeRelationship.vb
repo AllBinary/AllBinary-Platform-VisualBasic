@@ -32,10 +32,10 @@ Namespace AllBinary
         End Sub
     
 
-        Public Sub New(ByVal point As GPoint, ByVal typesAllowedList As BasicArrayList)
-        Me.f_x = point.getX()
-        Me.f_y = point.getY()
-        Me.f_z = point.getZ()
+        Public Sub New(ByVal point_ As GPoint, ByVal typesAllowedList As BasicArrayList)
+        Me.f_x = point_.getX()
+        Me.f_y = point_.getY()
+        Me.f_z = point_.getZ()
         Me.f_typesAllowedList = typesAllowedList
         End Sub
     

@@ -51,8 +51,8 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Function scale(ByVal image As Image, ByVal width As Integer, ByVal height As Integer) As Image
-        Dim scaledImage As Image = ImageCopyUtil.getInstance().createImageWH(image, width, height, True)
+        Public Overridable Overloads Function scale(ByVal image_ As Image, ByVal width As Integer, ByVal height As Integer) As Image
+        Dim scaledImage As Image = ImageCopyUtil.getInstance().createImageWH(image_, width, height, True)
         Return scaledImage
         End Function
     End Class

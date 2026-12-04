@@ -25,19 +25,19 @@ Namespace AllBinary
         Public f_artificialIntelligenceInterfaceArray As ArtificialIntelligenceInterface()
     
 
-        Public Sub New(ByVal artificialIntelligenceInterface As ArtificialIntelligenceInterface(), ByVal ownerLayerInterface As AllBinaryLayer, ByVal gameInput As GameInput)
-            MyBase.New(ownerLayerInterface, gameInput)
+        Public Sub New(ByVal artificialIntelligenceInterface_ As ArtificialIntelligenceInterface(), ByVal ownerLayerInterface As AllBinaryLayer, ByVal gameInput_ As GameInput)
+            MyBase.New(ownerLayerInterface, gameInput_)
         
-        Me.f_artificialIntelligenceInterfaceArray = artificialIntelligenceInterface
+        Me.f_artificialIntelligenceInterfaceArray = artificialIntelligenceInterface_
         End Sub
     
 
-        Public Overloads Overrides Sub processAI(ByVal allBinaryLayerManager As AllBinaryLayerManager)
+        Public Overloads Overrides Sub processAI(ByVal allBinaryLayerManager_ As AllBinaryLayerManager)
         Dim size As Integer = Me.f_artificialIntelligenceInterfaceArray.Length
         If True Then
         Dim index As Integer = 0
         Do While index < size
-            Me.f_artificialIntelligenceInterfaceArray(index).processAI(allBinaryLayerManager)
+            Me.f_artificialIntelligenceInterfaceArray(index).processAI(allBinaryLayerManager_)
         jcontinue1:
             index += 1
         Loop

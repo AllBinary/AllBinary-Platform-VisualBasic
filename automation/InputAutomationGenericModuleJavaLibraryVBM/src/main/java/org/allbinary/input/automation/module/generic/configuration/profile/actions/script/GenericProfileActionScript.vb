@@ -35,20 +35,20 @@ Namespace AllBinary
         End Sub
     
 
-        Public Sub New(ByVal genericProfileActionJPanel As GenericProfileActionJPanel, ByVal node As Node)
+        Public Sub New(ByVal genericProfileActionJPanel_ As GenericProfileActionJPanel, ByVal node_ As Node)
             MyBase.New(GenericProfileActionScript.f_NAME)
             Me.jfields_GenericProfileActionScript()
         
-        Me.f_genericProfileActionJPanel = genericProfileActionJPanel
+        Me.f_genericProfileActionJPanel = genericProfileActionJPanel_
         Me.setProfileActionConditionInterfaceVector(New BasicArrayListD())
-        Dim actionScriptNode As Node = DomSearchHelper.getNode(GenericProfileActionData.f_SCRIPT, node.getChildNodes())
+        Dim actionScriptNode As Node = DomSearchHelper.getNode(GenericProfileActionData.f_SCRIPT, node_.getChildNodes())
         If actionScriptNode IsNot Nothing Then
             Dim nodeList As NodeList = actionScriptNode.getChildNodes()
             If True Then
             Dim index As Integer = 0
             Do While index < nodeList.getLength()
                 Dim actionConditionNode As Node = nodeList.item(index)
-                If actionConditionNode.getNodeType() = Node.f_ELEMENT_NODE Then
+                If JR.same(actionConditionNode.getNodeType(), Node.f_ELEMENT_NODE) Then
                     Me.addCondition(ProfileActionScriptConditionFactory.getInstance(actionConditionNode))
                 End If
             jcontinue1:
@@ -62,24 +62,24 @@ Namespace AllBinary
         End Sub
     
 
-        Public Sub New(ByVal genericProfileActionJPanel As GenericProfileActionJPanel)
+        Public Sub New(ByVal genericProfileActionJPanel_ As GenericProfileActionJPanel)
             Me.jfields_GenericProfileActionScript()
-        Me.f_genericProfileActionJPanel = genericProfileActionJPanel
+        Me.f_genericProfileActionJPanel = genericProfileActionJPanel_
         Me.setProfileActionConditionInterfaceVector(New BasicArrayListD())
         End Sub
     
 
-        Public Overridable Overloads Sub addCondition(ByVal profileActionScriptNodeInterface As ProfileActionScriptNodeInterface)
+        Public Overridable Overloads Sub addCondition(ByVal profileActionScriptNodeInterface_ As ProfileActionScriptNodeInterface)
         Me.f_logUtil.putF(Me.f_commonStrings.f_START, Me, "addCondition")
-        Me.getProfileActionConditionInterfaceVector().add(profileActionScriptNodeInterface)
-        Me.add(profileActionScriptNodeInterface)
+        Me.getProfileActionConditionInterfaceVector().add(profileActionScriptNodeInterface_)
+        Me.add(profileActionScriptNodeInterface_)
         End Sub
     
 
-        Public Overridable Overloads Sub removeCondition(ByVal profileActionScriptNodeInterface As ProfileActionScriptNodeInterface)
+        Public Overridable Overloads Sub removeCondition(ByVal profileActionScriptNodeInterface_ As ProfileActionScriptNodeInterface)
         Me.f_logUtil.putF(Me.f_commonStrings.f_START, Me, "removeCondition")
-        Me.getProfileActionConditionInterfaceVector().remove(profileActionScriptNodeInterface)
-        Me.remove(profileActionScriptNodeInterface)
+        Me.getProfileActionConditionInterfaceVector().remove(profileActionScriptNodeInterface_)
+        Me.remove(profileActionScriptNodeInterface_)
         End Sub
     
 
@@ -100,21 +100,21 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Function toXmlNode(ByVal document As Document) As Node
-        Dim node As Node = document.createElement(GenericProfileActionData.f_SCRIPT)
-        Dim vector As BasicArrayList = Me.getProfileActionConditionInterfaceVector()
-        Dim size As Integer = vector.size()
+        Public Overridable Overloads Function toXmlNode(ByVal document_ As Document) As Node
+        Dim node_ As Node = document_.createElement(GenericProfileActionData.f_SCRIPT)
+        Dim vector_ As BasicArrayList = Me.getProfileActionConditionInterfaceVector()
+        Dim size As Integer = vector_.size()
         If True Then
         Dim index As Integer = 0
         Do While index < size
-            Dim profileActionConditionInterface As ProfileActionScriptConditionInterface = CType(vector.[get](index), ProfileActionScriptConditionInterface)
-            node.appendChild(profileActionConditionInterface.toXmlNode(document))
+            Dim profileActionConditionInterface As ProfileActionScriptConditionInterface = CType(vector_.[get](index), ProfileActionScriptConditionInterface)
+            node_.appendChild(profileActionConditionInterface.toXmlNode(document_))
         jcontinue2:
             index += 1
         Loop
         End If
         jbreak2:
-        Return node
+        Return node_
         End Function
 
         Private Sub jimpl_ProfileActionScriptNodeInterface_addCondition_1(ByVal jp0 As ProfileActionScriptNodeInterface) Implements ProfileActionScriptNodeInterface.addCondition

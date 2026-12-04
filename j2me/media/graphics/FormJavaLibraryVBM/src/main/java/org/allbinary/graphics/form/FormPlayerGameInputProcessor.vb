@@ -25,8 +25,8 @@ Namespace AllBinary
         Public f_playerGameInputCompositeInterface As PlayerGameInputCompositeInterface
     
 
-        Public Sub New(ByVal playerGameInputCompositeInterface As PlayerGameInputCompositeInterface)
-        Me.f_playerGameInputCompositeInterface = playerGameInputCompositeInterface
+        Public Sub New(ByVal playerGameInputCompositeInterface_ As PlayerGameInputCompositeInterface)
+        Me.f_playerGameInputCompositeInterface = playerGameInputCompositeInterface_
         End Sub
     
 

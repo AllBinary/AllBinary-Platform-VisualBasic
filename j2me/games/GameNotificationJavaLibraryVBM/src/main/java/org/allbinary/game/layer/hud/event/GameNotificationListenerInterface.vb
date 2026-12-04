@@ -22,7 +22,7 @@ Namespace AllBinary
 
     Public Interface GameNotificationListenerInterface
         Inherits EventListenerInterface
-        Overloads Sub onGameNotificationEvent(ByVal gameNotificationEvent As GameNotificationEvent)
+        Overloads Sub onGameNotificationEvent(ByVal gameNotificationEvent_ As GameNotificationEvent)
     End Interface
 
 End Namespace

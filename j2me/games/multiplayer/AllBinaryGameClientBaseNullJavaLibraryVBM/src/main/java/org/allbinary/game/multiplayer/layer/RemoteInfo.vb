@@ -21,7 +21,7 @@ Namespace AllBinary
         End Sub
     
 
-        Public Sub New(ByVal username As String, ByVal actorSessionId As Integer, ByVal playerInputId As Integer, ByVal id As Integer)
+        Public Sub New(ByVal username As String, ByVal actorSessionId As Integer, ByVal playerInputId As Integer, ByVal id_ As Integer)
         End Sub
     End Class
 

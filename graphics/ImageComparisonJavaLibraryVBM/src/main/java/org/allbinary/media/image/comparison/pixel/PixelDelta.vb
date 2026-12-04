@@ -27,9 +27,9 @@ Namespace AllBinary
         Public f_key As Object
     
 
-        Public Sub New(ByVal point As GPoint, ByVal colorDelta As ColorDelta)
+        Public Sub New(ByVal point As GPoint, ByVal colorDelta_ As ColorDelta)
         Me.setPoint(point)
-        Me.setColorDelta(colorDelta)
+        Me.setColorDelta(colorDelta_)
         Me.f_key = PixelDelta.getKey(Me.getPoint(), Me.getColorDelta())
         End Sub
     
@@ -39,8 +39,8 @@ Namespace AllBinary
         End Function
     
 
-        Public Shared Overloads Function getKey(ByVal point As GPoint, ByVal colorDelta As ColorDelta) As Object
-        Return JR.toString(New StringMaker().appendint(TsUtil.getInstance().hashCode(point)).append(CommonSeps.getInstance().f_UNDERSCORE).append(JR.toString(colorDelta.getKey())))
+        Public Shared Overloads Function getKey(ByVal point As GPoint, ByVal colorDelta_ As ColorDelta) As Object
+        Return JR.toString(New StringMaker().appendint(TsUtil.getInstance().hashCode(point)).append(CommonSeps.getInstance().f_UNDERSCORE).append(JR.toString(colorDelta_.getKey())))
         End Function
     
 
@@ -59,8 +59,8 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Sub setColorDelta(ByVal colorDelta As ColorDelta)
-        Me.f_colorDelta = colorDelta
+        Public Overridable Overloads Sub setColorDelta(ByVal colorDelta_ As ColorDelta)
+        Me.f_colorDelta = colorDelta_
         End Sub
     
 

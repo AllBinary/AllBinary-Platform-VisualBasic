@@ -25,8 +25,8 @@ Namespace AllBinary
         Public f_userEmailEventConfigurationInterface As UserEmailEventConfigurationInterface
     
 
-        Public Sub New(ByVal userEmailEventConfigurationInterface As UserEmailEventConfigurationInterface)
-        Me.f_userEmailEventConfigurationInterface = userEmailEventConfigurationInterface
+        Public Sub New(ByVal userEmailEventConfigurationInterface_ As UserEmailEventConfigurationInterface)
+        Me.f_userEmailEventConfigurationInterface = userEmailEventConfigurationInterface_
         End Sub
     
 
@@ -44,10 +44,10 @@ Namespace AllBinary
     
 
         Public Overridable Overloads Function toVector() As BasicArrayList
-        Dim vector As BasicArrayList = New BasicArrayListD()
-        vector.add(Me.f_userEmailEventConfigurationInterface.getName())
-        vector.add(Me.f_userEmailEventConfigurationInterface.getEventListenerClassPath())
-        Return vector
+        Dim vector_ As BasicArrayList = New BasicArrayListD()
+        vector_.add(Me.f_userEmailEventConfigurationInterface.getName())
+        vector_.add(Me.f_userEmailEventConfigurationInterface.getEventListenerClassPath())
+        Return vector_
         End Function
 
         Private Function jimpl_TableMappingInterface_getKey_1() As Object Implements TableMappingInterface.getKey

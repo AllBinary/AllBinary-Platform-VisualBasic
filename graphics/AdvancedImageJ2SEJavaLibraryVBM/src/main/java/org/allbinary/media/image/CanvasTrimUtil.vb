@@ -44,8 +44,8 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Sub process(ByVal imageProcessorInput As ImageProcessorInput, ByVal cutCanvasFromLeftReduction As Integer, ByVal cutCanvasFromTopReduction As Integer, ByVal cutCanvasFromRightReduction As Integer, ByVal cutCanvasFromBottomReduction As Integer, ByVal visitor As ImageProcessedVisitor)
-        Dim bufferedImageArray As BufferedImage() = imageProcessorInput.getBufferedImageArray()
+        Public Overridable Overloads Sub process(ByVal imageProcessorInput_ As ImageProcessorInput, ByVal cutCanvasFromLeftReduction As Integer, ByVal cutCanvasFromTopReduction As Integer, ByVal cutCanvasFromRightReduction As Integer, ByVal cutCanvasFromBottomReduction As Integer, ByVal visitor As ImageProcessedVisitor)
+        Dim bufferedImageArray As BufferedImage() = imageProcessorInput_.getBufferedImageArray()
         Dim subBufferedImageArray As BufferedImage() = New BufferedImage((bufferedImageArray.Length) - 1) {}
         Dim size As Integer = bufferedImageArray.Length
         Dim bufferedImage As BufferedImage = Nothing

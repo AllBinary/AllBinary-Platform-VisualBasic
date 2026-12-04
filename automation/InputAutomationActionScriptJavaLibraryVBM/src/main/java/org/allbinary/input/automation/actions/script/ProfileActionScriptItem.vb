@@ -45,7 +45,7 @@ Namespace AllBinary
         End Sub
     
 
-        Public Sub New(ByVal label As String, ByVal node As Node)
+        Public Sub New(ByVal label As String, ByVal node_ As Node)
             MyBase.New(label)
             Me.jfields_ProfileActionScriptItem()
         

@@ -22,8 +22,8 @@ Namespace AllBinary
 
     Public Interface HardwareInterface
         Overloads Function getComponent(ByVal index As Integer) As HardwareComponentInterface
-        Overloads Function compareTo(ByVal hardwareInterface As HardwareInterface) As Boolean
-        Overloads Function difference(ByVal hardwareInterface As HardwareInterface) As ABHashtable
+        Overloads Function compareTo(ByVal hardwareInterface_ As HardwareInterface) As Boolean
+        Overloads Function difference(ByVal hardwareInterface_ As HardwareInterface) As ABHashtable
     End Interface
 
 End Namespace

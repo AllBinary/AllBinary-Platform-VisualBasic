@@ -30,8 +30,8 @@ Namespace AllBinary
         End Sub
     
 
-        Public Sub New(ByVal image As Image, ByVal sequenceArray As Integer(), ByVal animationBehavior As AnimationBehavior)
-            MyBase.New(image, sequenceArray, animationBehavior)
+        Public Sub New(ByVal image_ As Image, ByVal sequenceArray As Integer(), ByVal animationBehavior_ As AnimationBehavior)
+            MyBase.New(image_, sequenceArray, animationBehavior_)
             Me.jfields_LeftToRightImageAnimation()
         
         Me.f_currentWidth = 0
@@ -72,8 +72,8 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overloads Overrides Sub paintXY(ByVal graphics As Graphics, ByVal x As Integer, ByVal y As Integer)
-        graphics.drawRegion(Me.getImage(), Me.getStartX(), Me.getStartY(), Me.f_currentWidth, Me.getDrawHeight(), Sprite.f_TRANS_NONE, x, y, Me.f_anchor)
+        Public Overloads Overrides Sub paintXY(ByVal graphics_ As Graphics, ByVal x As Integer, ByVal y As Integer)
+        graphics_.drawRegion(Me.getImage(), Me.getStartX(), Me.getStartY(), Me.f_currentWidth, Me.getDrawHeight(), Sprite.f_TRANS_NONE, x, y, Me.f_anchor)
         End Sub
     End Class
 

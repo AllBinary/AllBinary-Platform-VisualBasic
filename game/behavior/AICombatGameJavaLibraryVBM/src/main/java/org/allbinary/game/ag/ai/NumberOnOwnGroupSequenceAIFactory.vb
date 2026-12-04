@@ -32,13 +32,13 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Function getInstance(ByVal hashtable As ABHashtable, ByVal artificialIntelligenceInterface As ArtificialIntelligenceInterface(), ByVal ownerLayerInterface As AllBinaryLayer, ByVal gameInput As GameInput) As ArtificialIntelligenceInterface
+        Public Overridable Overloads Function getInstance(ByVal hashtable_ As ABHashtable, ByVal artificialIntelligenceInterface_ As ArtificialIntelligenceInterface(), ByVal ownerLayerInterface As AllBinaryLayer, ByVal gameInput_ As GameInput) As ArtificialIntelligenceInterface
         Dim integerArray As Object() = NumberInSameGroupSequence.getInstance().f_NUMBER_ON_SAME_TEAM_SEQUENCE
         Dim list As BasicArrayList = New BasicArrayListD()
         If True Then
         Dim index As Integer = 0
         Do While index < integerArray.Length
-            Dim integerCanBeNull As Object = hashtable.[get](CObj(integerArray(index)))
+            Dim integerCanBeNull As Object = hashtable_.[get](CObj(integerArray(index)))
             If integerCanBeNull Is Nothing Then
                 GoTo jbreak1
             End If
@@ -52,14 +52,14 @@ Namespace AllBinary
         stringBuffer.append("Total AI Properties: ")
         stringBuffer.appendint(list.size())
         stringBuffer.append(" == Total AI: ")
-        stringBuffer.appendint(artificialIntelligenceInterface.Length)
+        stringBuffer.appendint(artificialIntelligenceInterface_.Length)
         stringBuffer.append(" + 1")
-        Dim commonStrings As CommonStrings = CommonStrings.getInstance()
-        Me.f_logUtil.putF(JR.toString(stringBuffer), Me, commonStrings.f_GET_INSTANCE)
-        If (artificialIntelligenceInterface.Length - 1) > list.size() Then
+        Dim commonStrings_ As CommonStrings = CommonStrings.getInstance()
+        Me.f_logUtil.putF(JR.toString(stringBuffer), Me, commonStrings_.f_GET_INSTANCE)
+        If (artificialIntelligenceInterface_.Length - 1) > list.size() Then
             Throw JR.toThrow(New JException("Not enough AI properties."))
         End If
-        If (artificialIntelligenceInterface.Length - 1) < list.size() Then
+        If (artificialIntelligenceInterface_.Length - 1) < list.size() Then
             Throw JR.toThrow(New JException("Too Many AI properties."))
         End If
         Dim numberOnSameTeam As Object() = New Object((list.size()) - 1) {}
@@ -72,7 +72,7 @@ Namespace AllBinary
         Loop
         End If
         jbreak2:
-        Return New NumberOnOwnGroupSequenceAI(numberOnSameTeam, artificialIntelligenceInterface, ownerLayerInterface, gameInput)
+        Return New NumberOnOwnGroupSequenceAI(numberOnSameTeam, artificialIntelligenceInterface_, ownerLayerInterface, gameInput_)
         End Function
     End Class
 

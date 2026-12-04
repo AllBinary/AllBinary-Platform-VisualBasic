@@ -31,11 +31,11 @@ Namespace AllBinary
         End Sub
     
 
-        Public Sub New(ByVal layerInterface As LayerInterface)
+        Public Sub New(ByVal layerInterface_ As LayerInterface)
             Me.jfields_ReverseVelocityBoundsVisitor()
-        Me.f_layerInterface = layerInterface
-        Dim velocityInterfaceCompositeInterface As VelocityInterfaceCompositeInterface = CType(layerInterface, VelocityInterfaceCompositeInterface)
-        Me.f_velocityInterface = CType(velocityInterfaceCompositeInterface.getVelocityProperties(), VelocityInterface)
+        Me.f_layerInterface = layerInterface_
+        Dim velocityInterfaceCompositeInterface_ As VelocityInterfaceCompositeInterface = CType(layerInterface_, VelocityInterfaceCompositeInterface)
+        Me.f_velocityInterface = CType(velocityInterfaceCompositeInterface_.getVelocityProperties(), VelocityInterface)
         End Sub
     
 

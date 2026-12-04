@@ -38,9 +38,9 @@ Namespace AllBinary
         End Function
     
 
-        Public Overloads Overrides Sub process(ByVal eventObject As AllBinaryEventObject, ByVal eventListenerInterface As EventListenerInterface)
-        Dim inputMappingEventListenerInterface As InputMappingEventListenerInterface = CType(eventListenerInterface, InputMappingEventListenerInterface)
-        inputMappingEventListenerInterface.onInputMappingEvent(CType(eventObject, InputMappingEvent))
+        Public Overloads Overrides Sub process(ByVal eventObject As AllBinaryEventObject, ByVal eventListenerInterface_ As EventListenerInterface)
+        Dim inputMappingEventListenerInterface_ As InputMappingEventListenerInterface = CType(eventListenerInterface_, InputMappingEventListenerInterface)
+        inputMappingEventListenerInterface_.onInputMappingEvent(CType(eventObject, InputMappingEvent))
         End Sub
     End Class
 

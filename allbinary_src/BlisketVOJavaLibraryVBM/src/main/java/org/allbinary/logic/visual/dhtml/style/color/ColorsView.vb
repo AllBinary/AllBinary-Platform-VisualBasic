@@ -40,7 +40,7 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Function getColorNode(ByVal document As Document, ByVal redIndex As Integer, ByVal greenIndex As Integer, ByVal blueIndex As Integer) As Node
+        Public Overridable Overloads Function getColorNode(ByVal document_ As Document, ByVal redIndex As Integer, ByVal greenIndex As Integer, ByVal blueIndex As Integer) As Node
         Dim hexColorStringBuffer As StringMaker = New StringMaker()
         If redIndex < Me.f_HEXRADIX Then
             hexColorStringBuffer.append(Me.f_commonPhoneStrings.f_ZERO)
@@ -54,15 +54,15 @@ Namespace AllBinary
             hexColorStringBuffer.append(Me.f_commonPhoneStrings.f_ZERO)
         End If
         hexColorStringBuffer.append(JInteger.toString(blueIndex, Me.f_HEXRADIX))
-        Dim colorNode As Node = ModDomHelper.createNameValueNodes(document, ColorData.getInstance().f_NAME, JR.toString(hexColorStringBuffer))
+        Dim colorNode As Node = ModDomHelper.createNameValueNodes(document_, ColorData.getInstance().f_NAME, JR.toString(hexColorStringBuffer))
         Return colorNode
         End Function
     
 
-        Public Overridable Overloads Function toXmlNode(ByVal document As Document) As Node
-        Dim node As Node = ModDomHelper.createNameValueNodes(document, ColorsData.getInstance().f_NAME, "RGB Colors In Hex")
-        Dim blackNode As Node = ModDomHelper.createNameValueNodes(document, ColorData.getInstance().f_NAME, "000000")
-        node.appendChild(blackNode)
+        Public Overridable Overloads Function toXmlNode(ByVal document_ As Document) As Node
+        Dim node_ As Node = ModDomHelper.createNameValueNodes(document_, ColorsData.getInstance().f_NAME, "RGB Colors In Hex")
+        Dim blackNode As Node = ModDomHelper.createNameValueNodes(document_, ColorData.getInstance().f_NAME, "000000")
+        node_.appendChild(blackNode)
         If True Then
         Dim index As Integer = 0
         Do While index < Me.f_MAX
@@ -79,15 +79,15 @@ Namespace AllBinary
                 hexColorStringBuffer.append(Me.f_commonPhoneStrings.f_ZERO)
             End If
             hexColorStringBuffer.append(JInteger.toString(index, Me.f_HEXRADIX))
-            Dim colorNode As Node = ModDomHelper.createNameValueNodes(document, ColorData.getInstance().f_NAME, JR.toString(hexColorStringBuffer))
-            node.appendChild(colorNode)
+            Dim colorNode As Node = ModDomHelper.createNameValueNodes(document_, ColorData.getInstance().f_NAME, JR.toString(hexColorStringBuffer))
+            node_.appendChild(colorNode)
         jcontinue1:
             index = index + Me.f_delta
         Loop
         End If
         jbreak1:
-        Dim whiteNode As Node = ModDomHelper.createNameValueNodes(document, ColorData.getInstance().f_NAME, "FFFFFF")
-        node.appendChild(whiteNode)
+        Dim whiteNode As Node = ModDomHelper.createNameValueNodes(document_, ColorData.getInstance().f_NAME, "FFFFFF")
+        node_.appendChild(whiteNode)
         If True Then
         Dim blueIndex As Integer = Me.f_MAX \ 2
         Do While blueIndex < Me.f_MAX
@@ -97,7 +97,7 @@ Namespace AllBinary
                 If True Then
                 Dim redIndex As Integer = 0
                 Do While redIndex < (Me.f_MAX \ 2)
-                    node.appendChild(Me.getColorNode(document, redIndex, greenIndex, blueIndex))
+                    node_.appendChild(Me.getColorNode(document_, redIndex, greenIndex, blueIndex))
                 jcontinue4:
                     redIndex = redIndex + Me.f_delta
                 Loop
@@ -122,7 +122,7 @@ Namespace AllBinary
                 If True Then
                 Dim blueIndex As Integer = 0
                 Do While blueIndex < (Me.f_MAX \ 2)
-                    node.appendChild(Me.getColorNode(document, redIndex, greenIndex, blueIndex))
+                    node_.appendChild(Me.getColorNode(document_, redIndex, greenIndex, blueIndex))
                 jcontinue7:
                     blueIndex = blueIndex + Me.f_delta
                 Loop
@@ -147,7 +147,7 @@ Namespace AllBinary
                 If True Then
                 Dim blueIndex As Integer = 0
                 Do While blueIndex < (Me.f_MAX \ 2)
-                    node.appendChild(Me.getColorNode(document, redIndex, greenIndex, blueIndex))
+                    node_.appendChild(Me.getColorNode(document_, redIndex, greenIndex, blueIndex))
                 jcontinue10:
                     blueIndex = blueIndex + Me.f_delta
                 Loop
@@ -172,7 +172,7 @@ Namespace AllBinary
                 If True Then
                 Dim blueIndex As Integer = 0
                 Do While blueIndex < Me.f_MAX
-                    node.appendChild(Me.getColorNode(document, redIndex, greenIndex, blueIndex))
+                    node_.appendChild(Me.getColorNode(document_, redIndex, greenIndex, blueIndex))
                 jcontinue13:
                     blueIndex = blueIndex + (2 * Me.f_delta)
                 Loop
@@ -188,7 +188,7 @@ Namespace AllBinary
         Loop
         End If
         jbreak11:
-        Return node
+        Return node_
         End Function
 
         Private Function jimpl_DomNodeInterface_toXmlNode_1(ByVal jp0 As Document) As Node Implements DomNodeInterface.toXmlNode

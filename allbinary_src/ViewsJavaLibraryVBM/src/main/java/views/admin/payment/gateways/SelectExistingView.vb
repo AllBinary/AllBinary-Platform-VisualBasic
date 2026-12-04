@@ -29,8 +29,8 @@ Namespace AllBinary
         End Sub
     
 
-        Public Sub New(ByVal transformInfoInterface As TransformInfoInterface)
-            MyBase.New(transformInfoInterface)
+        Public Sub New(ByVal transformInfoInterface_ As TransformInfoInterface)
+            MyBase.New(transformInfoInterface_)
             Me.jfields_SelectExistingView()
         
         End Sub
@@ -38,8 +38,8 @@ Namespace AllBinary
 
         Public Overridable Overloads Function view() As String
         Try
-            Dim paymentGatewayEntityInterface As PaymentGatewayEntityInterface = PaymentGatewayEntityFactory.getInstance()
-            Dim existingGateways As BasicArrayList = paymentGatewayEntityInterface.findPaymentTypeVectorByStore(Me.getPaymentGatewayPrimaryKey().getStoreName())
+            Dim paymentGatewayEntityInterface_ As PaymentGatewayEntityInterface = PaymentGatewayEntityFactory.getInstance()
+            Dim existingGateways As BasicArrayList = paymentGatewayEntityInterface_.findPaymentTypeVectorByStore(Me.getPaymentGatewayPrimaryKey().getStoreName())
             Return New PaymentGatewaysView(Me.getTransformInfoInterface(), existingGateways).view()
         Catch jex1 As System.Exception
             Dim jt1 As Object = JR.throwable(jex1)

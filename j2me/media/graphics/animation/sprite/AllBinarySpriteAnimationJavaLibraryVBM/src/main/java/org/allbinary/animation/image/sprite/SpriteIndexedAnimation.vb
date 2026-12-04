@@ -28,11 +28,11 @@ Namespace AllBinary
         Public f_basicColorArray As BasicColor()
     
 
-        Public Sub New(ByVal sprite As Sprite, ByVal image As Image, ByVal basicColorArray As BasicColor(), ByVal animationBehavior As AnimationBehavior)
-            MyBase.New(animationBehavior)
+        Public Sub New(ByVal sprite_ As Sprite, ByVal image_ As Image, ByVal basicColorArray As BasicColor(), ByVal animationBehavior_ As AnimationBehavior)
+            MyBase.New(animationBehavior_)
         
-        Me.f_sprite = sprite
-        Me.f_image = image
+        Me.f_sprite = sprite_
+        Me.f_image = image_
         Me.f_basicColorArray = basicColorArray
         If (Me.f_basicColorArray.Length <> 0) AndAlso (Me.getSize() <> Me.f_basicColorArray.Length) Then
             Throw JR.toThrow(New JException(JR.toString(New StringMaker().append(CommonLabels.getInstance().f_TOTAL_LABEL).appendint(Me.getSize()).append("!=").appendint(Me.f_basicColorArray.Length))))
@@ -45,11 +45,11 @@ Namespace AllBinary
         End Function
     
 
-        Public Overloads Overrides Sub setBasicColorP(ByVal basicColor As BasicColor)
+        Public Overloads Overrides Sub setBasicColorP(ByVal basicColor_ As BasicColor)
         If True Then
         Dim index As Integer = 0
         Do While index < Me.f_basicColorArray.Length
-            If JR.same(basicColor, Me.f_basicColorArray(index)) Then
+            If JR.same(basicColor_, Me.f_basicColorArray(index)) Then
                 Me.setFrame(index)
                 GoTo jbreak1
             End If
@@ -70,21 +70,21 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Sub paintFrame(ByVal graphics As Graphics, ByVal frame As Integer, ByVal x As Integer, ByVal y As Integer)
+        Public Overridable Overloads Sub paintFrame(ByVal graphics_ As Graphics, ByVal frame As Integer, ByVal x As Integer, ByVal y As Integer)
         Me.setFrame(frame)
         Me.f_sprite.setPosition(x, y)
-        Me.f_sprite.paint(graphics)
+        Me.f_sprite.paint(graphics_)
         End Sub
     
 
-        Public Overloads Overrides Sub paintXY(ByVal graphics As Graphics, ByVal x As Integer, ByVal y As Integer)
+        Public Overloads Overrides Sub paintXY(ByVal graphics_ As Graphics, ByVal x As Integer, ByVal y As Integer)
         Me.f_sprite.setPosition(x, y)
-        Me.f_sprite.paint(graphics)
+        Me.f_sprite.paint(graphics_)
         End Sub
     
 
-        Public Overridable Overloads Sub paint(ByVal graphics As Graphics)
-        Me.f_sprite.paint(graphics)
+        Public Overridable Overloads Sub paint(ByVal graphics_ As Graphics)
+        Me.f_sprite.paint(graphics_)
         End Sub
     
 

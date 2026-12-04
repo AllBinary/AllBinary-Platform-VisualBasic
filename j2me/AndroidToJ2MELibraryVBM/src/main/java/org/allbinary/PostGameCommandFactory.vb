@@ -36,13 +36,13 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Sub addCommands(ByVal canvas As MyCanvas)
-        Dim operatingSystemInterface As GenericOperatingSystem = OperatingSystemFactory.getInstance().getOperatingSystemInstance()
-        Dim gameCommandsFactory As GameCommandsFactory = GameCommandsFactory.getInstance()
-        If Not (operatingSystemInterface.isOverScan()) Then
-            canvas.addCommand(gameCommandsFactory.f_TOGGLE_KEYBOARD)
+        Public Overridable Overloads Sub addCommands(ByVal canvas_ As MyCanvas)
+        Dim operatingSystemInterface_ As GenericOperatingSystem = OperatingSystemFactory.getInstance().getOperatingSystemInstance()
+        Dim gameCommandsFactory_ As GameCommandsFactory = GameCommandsFactory.getInstance()
+        If Not (operatingSystemInterface_.isOverScan()) Then
+            canvas_.addCommand(gameCommandsFactory_.f_TOGGLE_KEYBOARD)
         End If
-        MultiPlayerGameFeatureFactory.getInstance().addCommands(canvas)
+        MultiPlayerGameFeatureFactory.getInstance().addCommands(canvas_)
         End Sub
     End Class
 

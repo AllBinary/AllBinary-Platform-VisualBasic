@@ -17,14 +17,14 @@ Namespace AllBinary
         End Sub
     
 
-        Public Sub New(ByVal label As String, ByVal image As Image, ByVal layout As Integer, ByVal altText As String, ByVal basicColor As BasicColor, ByVal yOffset As Integer)
-            MyBase.New(label, basicColor, basicColor)
+        Public Sub New(ByVal label As String, ByVal image_ As Image, ByVal layout_ As Integer, ByVal altText As String, ByVal basicColor_ As BasicColor, ByVal yOffset As Integer)
+            MyBase.New(label, basicColor_, basicColor_)
             Me.jfields_ABCustomImageItem()
         
         End Sub
     
 
-        Public Overloads Overrides Function getImage() As Image
+        Public Overridable Overloads Function getImage() As Image
         Return NullImage.f_NULL_IMAGE
         End Function
     End Class

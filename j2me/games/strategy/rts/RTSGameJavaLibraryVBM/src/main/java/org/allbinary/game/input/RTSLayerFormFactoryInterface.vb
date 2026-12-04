@@ -21,7 +21,7 @@ Imports Microsoft.VisualBasic
 Namespace AllBinary
 
     Public Interface RTSLayerFormFactoryInterface
-        Overloads Function getInstance(ByVal rtsLayer As RTSLayer) As ScrollSelectionForm
+        Overloads Function getInstance(ByVal rtsLayer_ As RTSLayer) As ScrollSelectionForm
     End Interface
 
 End Namespace

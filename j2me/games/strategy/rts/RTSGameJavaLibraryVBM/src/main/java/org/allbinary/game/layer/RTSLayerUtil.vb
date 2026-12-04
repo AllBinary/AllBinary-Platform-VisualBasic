@@ -46,51 +46,51 @@ Namespace AllBinary
         End Function
     
 
-        Public Overloads Function createWeaponProperties(ByVal weaponProperties As WeaponProperties, ByVal currentLevel As Integer, ByVal lastLevel As Integer) As WeaponProperties
-        Dim reloadTime As Long = weaponProperties.getReloadTime()
+        Public Overloads Function createWeaponProperties(ByVal weaponProperties_ As WeaponProperties, ByVal currentLevel As Integer, ByVal lastLevel As Integer) As WeaponProperties
+        Dim reloadTime As Long = weaponProperties_.getReloadTime()
         If lastLevel > currentLevel Then
             reloadTime = reloadTime + 50
         ElseIf lastLevel < currentLevel Then
             reloadTime = reloadTime - 50
         End If
-        Dim newWeaponProperties As WeaponProperties = New WeaponProperties(reloadTime, weaponProperties.getTargetingTime(), weaponProperties.getSpeed().getUnscaled(), (weaponProperties.getDamage() \ lastLevel) * currentLevel, weaponProperties.getDissipation())
+        Dim newWeaponProperties As WeaponProperties = New WeaponProperties(reloadTime, weaponProperties_.getTargetingTime(), weaponProperties_.getSpeed().getUnscaled(), (weaponProperties_.getDamage() \ lastLevel) * currentLevel, weaponProperties_.getDissipation())
         Return newWeaponProperties
         End Function
     
 
-        Public Overridable Overloads Sub downgrade(ByVal rtsLayer As RTSLayer)
-        rtsLayer.setLevel(rtsLayer.getLevel() - 1)
-        Dim partInterfaceArray As PartInterface() = rtsLayer.getPartInterfaceArray()
+        Public Overridable Overloads Sub downgrade(ByVal rtsLayer_ As RTSLayer)
+        rtsLayer_.setLevel(rtsLayer_.getLevel() - 1)
+        Dim partInterfaceArray As PartInterface() = rtsLayer_.getPartInterfaceArray()
         Dim size As Integer = partInterfaceArray.Length
-        Dim partInterface As BasicWeaponPart = Nothing
+        Dim partInterface_ As BasicWeaponPart = Nothing
         If True Then
         Dim index As Integer = size
         Do While (JR.preDec(index)) >= 0
-            partInterface = CType(partInterfaceArray(index), BasicWeaponPart)
-            partInterface.setWeaponProperties(Me.createWeaponProperties(partInterface.getWeaponProperties(), rtsLayer.getLevel(), rtsLayer.getLevel() + 1))
+            partInterface_ = CType(partInterfaceArray(index), BasicWeaponPart)
+            partInterface_.setWeaponProperties(Me.createWeaponProperties(partInterface_.getWeaponProperties(), rtsLayer_.getLevel(), rtsLayer_.getLevel() + 1))
         jcontinue1:
         Loop
         End If
         jbreak1:
-        rtsLayer.[select]()
+        rtsLayer_.[select]()
         End Sub
     
 
-        Public Overridable Overloads Sub upgrade(ByVal rtsLayer As RTSLayer)
-        rtsLayer.setLevel(rtsLayer.getLevel() + 1)
-        Dim partInterfaceArray As PartInterface() = rtsLayer.getPartInterfaceArray()
+        Public Overridable Overloads Sub upgrade(ByVal rtsLayer_ As RTSLayer)
+        rtsLayer_.setLevel(rtsLayer_.getLevel() + 1)
+        Dim partInterfaceArray As PartInterface() = rtsLayer_.getPartInterfaceArray()
         Dim size As Integer = partInterfaceArray.Length
-        Dim partInterface As BasicWeaponPart = Nothing
+        Dim partInterface_ As BasicWeaponPart = Nothing
         If True Then
         Dim index As Integer = size
         Do While (JR.preDec(index)) >= 0
-            partInterface = CType(partInterfaceArray(index), BasicWeaponPart)
-            partInterface.setWeaponProperties(Me.createWeaponProperties(partInterface.getWeaponProperties(), rtsLayer.getLevel(), rtsLayer.getLevel() - 1))
+            partInterface_ = CType(partInterfaceArray(index), BasicWeaponPart)
+            partInterface_.setWeaponProperties(Me.createWeaponProperties(partInterface_.getWeaponProperties(), rtsLayer_.getLevel(), rtsLayer_.getLevel() - 1))
         jcontinue2:
         Loop
         End If
         jbreak2:
-        rtsLayer.[select]()
+        rtsLayer_.[select]()
         End Sub
     
 
@@ -99,25 +99,25 @@ Namespace AllBinary
         End Function
     
 
-        Public Overloads Function getWeaponPropertiesCost(ByVal weaponProperties As WeaponProperties) As Integer
-        Dim cost As Long = ((weaponProperties.getDamage() + weaponProperties.getRange()) + ((Me.f_MAX_RELOAD_TIME \ weaponProperties.getReloadTime()) >> 1))
+        Public Overloads Function getWeaponPropertiesCost(ByVal weaponProperties_ As WeaponProperties) As Integer
+        Dim cost As Long = ((weaponProperties_.getDamage() + weaponProperties_.getRange()) + ((Me.f_MAX_RELOAD_TIME \ weaponProperties_.getReloadTime()) >> 1))
         cost = Me.getCostExponential(cost)
         Return CInt(cost)
         End Function
     
 
-        Public Overridable Overloads Function getCost(ByVal rtsLayer As RTSLayer) As Integer
+        Public Overridable Overloads Function getCost(ByVal rtsLayer_ As RTSLayer) As Integer
         Dim total As Integer = 0
-        Dim partInterfaceArray As PartInterface() = rtsLayer.getPartInterfaceArray()
+        Dim partInterfaceArray As PartInterface() = rtsLayer_.getPartInterfaceArray()
         Dim size As Integer = partInterfaceArray.Length
-        Dim partInterface As BasicWeaponPart = Nothing
-        Dim weaponProperties As WeaponProperties = Nothing
+        Dim partInterface_ As BasicWeaponPart = Nothing
+        Dim weaponProperties_ As WeaponProperties = Nothing
         If True Then
         Dim index As Integer = size - 1
         Do While index >= 0
-            partInterface = CType(partInterfaceArray(index), BasicWeaponPart)
-            weaponProperties = partInterface.getWeaponProperties()
-            total = total + Me.getWeaponPropertiesCost(weaponProperties)
+            partInterface_ = CType(partInterfaceArray(index), BasicWeaponPart)
+            weaponProperties_ = partInterface_.getWeaponProperties()
+            total = total + Me.getWeaponPropertiesCost(weaponProperties_)
         jcontinue3:
             index -= 1
         Loop
@@ -127,21 +127,21 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Function getDowngradeCost(ByVal rtsLayer As RTSLayer) As Integer
-        Dim partInterfaceArray As PartInterface() = rtsLayer.getPartInterfaceArray()
+        Public Overridable Overloads Function getDowngradeCost(ByVal rtsLayer_ As RTSLayer) As Integer
+        Dim partInterfaceArray As PartInterface() = rtsLayer_.getPartInterfaceArray()
         Dim size As Integer = partInterfaceArray.Length
         Dim downgradeCost As Integer = 0
-        Dim partInterface As BasicWeaponPart = Nothing
-        Dim weaponProperties As WeaponProperties = Nothing
+        Dim partInterface_ As BasicWeaponPart = Nothing
+        Dim weaponProperties_ As WeaponProperties = Nothing
         Dim downgradeWeaponCost As Integer = 0
         Dim currentWeaponCost As Integer = 0
         If True Then
         Dim index As Integer = size - 1
         Do While index >= 0
-            partInterface = CType(partInterfaceArray(index), BasicWeaponPart)
-            weaponProperties = partInterface.getWeaponProperties()
-            downgradeWeaponCost = Me.getWeaponPropertiesCost(Me.createWeaponProperties(weaponProperties, rtsLayer.getLevel() - 1, rtsLayer.getLevel()))
-            currentWeaponCost = Me.getWeaponPropertiesCost(weaponProperties)
+            partInterface_ = CType(partInterfaceArray(index), BasicWeaponPart)
+            weaponProperties_ = partInterface_.getWeaponProperties()
+            downgradeWeaponCost = Me.getWeaponPropertiesCost(Me.createWeaponProperties(weaponProperties_, rtsLayer_.getLevel() - 1, rtsLayer_.getLevel()))
+            currentWeaponCost = Me.getWeaponPropertiesCost(weaponProperties_)
             downgradeCost = downgradeCost + (currentWeaponCost - downgradeWeaponCost)
         jcontinue4:
             index -= 1
@@ -154,21 +154,21 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Function getUpgradeCost(ByVal rtsLayer As RTSLayer) As Integer
+        Public Overridable Overloads Function getUpgradeCost(ByVal rtsLayer_ As RTSLayer) As Integer
         Dim upgradeCost As Integer = 0
-        Dim partInterfaceArray As PartInterface() = rtsLayer.getPartInterfaceArray()
+        Dim partInterfaceArray As PartInterface() = rtsLayer_.getPartInterfaceArray()
         Dim size As Integer = partInterfaceArray.Length
-        Dim partInterface As BasicWeaponPart = Nothing
-        Dim weaponProperties As WeaponProperties = Nothing
+        Dim partInterface_ As BasicWeaponPart = Nothing
+        Dim weaponProperties_ As WeaponProperties = Nothing
         Dim upgradedWeaponCost As Integer = 0
         Dim currentWeaponCost As Integer = 0
         If True Then
         Dim index As Integer = size - 1
         Do While index >= 0
-            partInterface = CType(partInterfaceArray(index), BasicWeaponPart)
-            weaponProperties = partInterface.getWeaponProperties()
-            upgradedWeaponCost = Me.getWeaponPropertiesCost(Me.createWeaponProperties(weaponProperties, rtsLayer.getLevel() + 1, rtsLayer.getLevel()))
-            currentWeaponCost = Me.getWeaponPropertiesCost(weaponProperties)
+            partInterface_ = CType(partInterfaceArray(index), BasicWeaponPart)
+            weaponProperties_ = partInterface_.getWeaponProperties()
+            upgradedWeaponCost = Me.getWeaponPropertiesCost(Me.createWeaponProperties(weaponProperties_, rtsLayer_.getLevel() + 1, rtsLayer_.getLevel()))
+            currentWeaponCost = Me.getWeaponPropertiesCost(weaponProperties_)
             upgradeCost = upgradeCost + (upgradedWeaponCost - currentWeaponCost)
         jcontinue5:
             index -= 1
@@ -181,12 +181,12 @@ Namespace AllBinary
     
 
         Public Overloads Sub destroyAndClear(ByVal list As BasicArrayList)
-        Dim rtsLayer As RTSLayer = Nothing
+        Dim rtsLayer_ As RTSLayer = Nothing
         If True Then
         Dim index As Integer = list.size() - 1
         Do While index >= 0
-            rtsLayer = CType(list.[get](index), RTSLayer)
-            rtsLayer.setDestroyed(True)
+            rtsLayer_ = CType(list.[get](index), RTSLayer)
+            rtsLayer_.setDestroyed(True)
         jcontinue6:
             index -= 1
         Loop
@@ -196,14 +196,14 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overloads Function createFakeRTSLayerHashtable(ByVal baseRaceTrackGeographicMap As BaseRaceTrackGeographicMap) As ABHashtable
-        Dim hashtable As ABHashtable = StdUtil.getInstance().createHashtable()
-        Dim layerManager As FakeLayerManager = New FakeLayerManager(GameInfo.f_NONE)
-        layerManager.setGeographicMapInterface(New BasicGeographicMap() {baseRaceTrackGeographicMap})
-        hashtable.put(AllBinaryGameLayerManager.f_ID, layerManager)
-        hashtable.put(DirectionFactory.getInstance().f_NAME, DirectionFactory.getInstance().f_LEFT)
-        hashtable.put(Me.f_groupCommonFactory.f_ID, BasicGroupFactory.getInstance().f_NONE_ARRAY)
-        Return hashtable
+        Public Overloads Function createFakeRTSLayerHashtable(ByVal baseRaceTrackGeographicMap_ As BaseRaceTrackGeographicMap) As ABHashtable
+        Dim hashtable_ As ABHashtable = StdUtil.getInstance().createHashtable()
+        Dim layerManager_ As FakeLayerManager = New FakeLayerManager(GameInfo.f_NONE)
+        layerManager_.setGeographicMapInterface(New BasicGeographicMap() {baseRaceTrackGeographicMap_})
+        hashtable_.put(AllBinaryGameLayerManager.f_ID, layerManager_)
+        hashtable_.put(DirectionFactory.getInstance().f_NAME, DirectionFactory.getInstance().f_LEFT)
+        hashtable_.put(Me.f_groupCommonFactory.f_ID, BasicGroupFactory.getInstance().f_NONE_ARRAY)
+        Return hashtable_
         End Function
     End Class
 

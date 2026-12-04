@@ -77,7 +77,7 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Sub init(ByVal inputToGameKeyMapping As InputToGameKeyMapping)
+        Public Overridable Overloads Sub init(ByVal inputToGameKeyMapping_ As InputToGameKeyMapping)
         If Not (Me.f_initialized) Then
             Me.f_initialized = True
             Me.f_list.add(Me.f_UP)
@@ -93,24 +93,24 @@ Namespace AllBinary
             Me.f_list.add(Me.f_SPECIAL_BUTTON_SIX)
             Me.f_list.add(Me.f_SPECIAL_BUTTON_SEVEN_TESTING_ONLY)
             Me.f_list.add(Me.f_SPECIAL_BUTTON_EIGHT_TESTING_ONLY)
-            Me.updateAllFromList(Me.f_list, inputToGameKeyMapping)
+            Me.updateAllFromList(Me.f_list, inputToGameKeyMapping_)
         End If
         End Sub
     
 
-        Public Overridable Overloads Sub updateAll(ByVal inputToGameKeyMapping As InputToGameKeyMapping)
-        Me.updateAllFromList(Me.f_list, inputToGameKeyMapping)
+        Public Overridable Overloads Sub updateAll(ByVal inputToGameKeyMapping_ As InputToGameKeyMapping)
+        Me.updateAllFromList(Me.f_list, inputToGameKeyMapping_)
         End Sub
     
 
-        Public Overridable Overloads Sub updateAllFromList(ByVal list As BasicArrayList, ByVal inputToGameKeyMapping As InputToGameKeyMapping)
+        Public Overridable Overloads Sub updateAllFromList(ByVal list As BasicArrayList, ByVal inputToGameKeyMapping_ As InputToGameKeyMapping)
         Me.f_logUtil.putF(JR.toString(New StringMaker().append(CommonLabels.getInstance().f_START_LABEL).appendint(list.size())), Me, "updateAll")
-        Dim touchButtonInput As TouchButtonInput = Nothing
+        Dim touchButtonInput_ As TouchButtonInput = Nothing
         If True Then
         Dim index As Integer = list.size() - 1
         Do While index >= 0
-            touchButtonInput = CType(list.f_objectArray(index), TouchButtonInput)
-            touchButtonInput.update(inputToGameKeyMapping)
+            touchButtonInput_ = CType(list.f_objectArray(index), TouchButtonInput)
+            touchButtonInput_.update(inputToGameKeyMapping_)
         jcontinue1:
             index -= 1
         Loop

@@ -36,12 +36,12 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Sub translate(ByVal gl As GL10, ByVal openGLESImage As OpenGLESImage, ByVal x As Single, ByVal y As Single)
-        openGLESImage.f_imageProcessor.translate(gl, x, y)
+        Public Overridable Overloads Sub translate(ByVal gl_ As GL10, ByVal openGLESImage_ As OpenGLESImage, ByVal x As Single, ByVal y As Single)
+        openGLESImage_.f_imageProcessor.translate(gl_, x, y)
         End Sub
     
 
-        Public Overridable Overloads Sub translate2(ByVal gl As GL10, ByVal openGLESImage As OpenGLESImage)
+        Public Overridable Overloads Sub translate2(ByVal gl_ As GL10, ByVal openGLESImage_ As OpenGLESImage)
         End Sub
     End Class
 

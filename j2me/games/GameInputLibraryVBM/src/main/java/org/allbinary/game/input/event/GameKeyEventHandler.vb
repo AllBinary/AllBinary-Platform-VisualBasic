@@ -57,27 +57,27 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Sub addListenerForPlayer(ByVal eventListenerInterface As EventListenerInterface, ByVal playerInputId As Integer)
-        Me.f_logUtil.putF(JR.toString(eventListenerInterface), Me, Me.f_commonStrings.f_ADD_LISTENER)
-        Me.f_pressGameKeyEventHandler.addListenerSingleThreaded(eventListenerInterface)
-        Me.f_upGameKeyEventHandler.getInstanceForPlayer(playerInputId).addListenerSingleThreaded(eventListenerInterface)
-        Me.f_downGameKeyEventHandler.getInstanceForPlayer(playerInputId).addListenerSingleThreaded(eventListenerInterface)
+        Public Overridable Overloads Sub addListenerForPlayer(ByVal eventListenerInterface_ As EventListenerInterface, ByVal playerInputId As Integer)
+        Me.f_logUtil.putF(JR.toString(eventListenerInterface_), Me, Me.f_commonStrings.f_ADD_LISTENER)
+        Me.f_pressGameKeyEventHandler.addListenerSingleThreaded(eventListenerInterface_)
+        Me.f_upGameKeyEventHandler.getInstanceForPlayer(playerInputId).addListenerSingleThreaded(eventListenerInterface_)
+        Me.f_downGameKeyEventHandler.getInstanceForPlayer(playerInputId).addListenerSingleThreaded(eventListenerInterface_)
         End Sub
     
 
-        Public Overridable Overloads Sub addListener(ByVal eventListenerInterface As EventListenerInterface)
-        Me.f_logUtil.putF(JR.toString(eventListenerInterface), Me, Me.f_commonStrings.f_ADD_LISTENER)
-        Me.f_pressGameKeyEventHandler.addListenerSingleThreaded(eventListenerInterface)
-        Me.f_upGameKeyEventHandler.addListenerSingleThreaded(eventListenerInterface)
-        Me.f_downGameKeyEventHandler.addListenerSingleThreaded(eventListenerInterface)
+        Public Overridable Overloads Sub addListener(ByVal eventListenerInterface_ As EventListenerInterface)
+        Me.f_logUtil.putF(JR.toString(eventListenerInterface_), Me, Me.f_commonStrings.f_ADD_LISTENER)
+        Me.f_pressGameKeyEventHandler.addListenerSingleThreaded(eventListenerInterface_)
+        Me.f_upGameKeyEventHandler.addListenerSingleThreaded(eventListenerInterface_)
+        Me.f_downGameKeyEventHandler.addListenerSingleThreaded(eventListenerInterface_)
         End Sub
     
 
-        Public Overridable Overloads Sub removeListener(ByVal eventListenerInterface As EventListenerInterface)
-        Me.f_logUtil.putF(JR.toString(eventListenerInterface), Me, Me.f_commonStrings.f_REMOVE_LISTENER)
-        Me.f_pressGameKeyEventHandler.removeListenerSingleThreaded(eventListenerInterface)
-        Me.f_upGameKeyEventHandler.removeListenerSingleThreaded(eventListenerInterface)
-        Me.f_downGameKeyEventHandler.removeListenerSingleThreaded(eventListenerInterface)
+        Public Overridable Overloads Sub removeListener(ByVal eventListenerInterface_ As EventListenerInterface)
+        Me.f_logUtil.putF(JR.toString(eventListenerInterface_), Me, Me.f_commonStrings.f_REMOVE_LISTENER)
+        Me.f_pressGameKeyEventHandler.removeListenerSingleThreaded(eventListenerInterface_)
+        Me.f_upGameKeyEventHandler.removeListenerSingleThreaded(eventListenerInterface_)
+        Me.f_downGameKeyEventHandler.removeListenerSingleThreaded(eventListenerInterface_)
         End Sub
     End Class
 

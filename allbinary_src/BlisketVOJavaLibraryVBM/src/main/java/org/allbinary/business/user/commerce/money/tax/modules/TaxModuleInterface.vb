@@ -21,8 +21,8 @@ Imports Microsoft.VisualBasic
 Namespace AllBinary
 
     Public Interface TaxModuleInterface
-        Overloads Function getTaxRate(ByVal streetAddress As StreetAddress, ByVal storeFrontInterface As StoreFrontInterface) As Object
-        Overloads Function isValid(ByVal streetAddress As StreetAddress, ByVal storeFrontInterface As StoreFrontInterface) As Object
+        Overloads Function getTaxRate(ByVal streetAddress_ As StreetAddress, ByVal storeFrontInterface_ As StoreFrontInterface) As Object
+        Overloads Function isValid(ByVal streetAddress_ As StreetAddress, ByVal storeFrontInterface_ As StoreFrontInterface) As Object
     End Interface
 
 End Namespace

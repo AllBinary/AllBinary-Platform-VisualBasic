@@ -36,7 +36,7 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Sub setRunnable(ByVal runnable As Runnable)
+        Public Overridable Overloads Sub setRunnable(ByVal runnable_ As Runnable)
         End Sub
     
 

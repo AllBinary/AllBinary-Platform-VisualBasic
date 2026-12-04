@@ -63,14 +63,14 @@ Namespace AllBinary
         Public Sub New()
             Me.jfields_DirectionFactory()
         Dim stringBuffer As StringMaker = New StringMaker()
-        Dim commonSeps As CommonSeps = CommonSeps.getInstance()
-        Me.f_UP_LEFT = New Direction("UP LEFT", JR.toString(stringBuffer.append(Me.f_UP.getOtherName()).append(commonSeps.f_SPACE).append(Me.f_LEFT.getOtherName())), 4, 0)
+        Dim commonSeps_ As CommonSeps = CommonSeps.getInstance()
+        Me.f_UP_LEFT = New Direction("UP LEFT", JR.toString(stringBuffer.append(Me.f_UP.getOtherName()).append(commonSeps_.f_SPACE).append(Me.f_LEFT.getOtherName())), 4, 0)
         stringBuffer.delete(0, stringBuffer.length())
-        Me.f_UP_RIGHT = New Direction("UP RIGHT", JR.toString(stringBuffer.append(Me.f_UP.getOtherName()).append(commonSeps.f_SPACE).append(Me.f_RIGHT.getOtherName())), 5, 0)
+        Me.f_UP_RIGHT = New Direction("UP RIGHT", JR.toString(stringBuffer.append(Me.f_UP.getOtherName()).append(commonSeps_.f_SPACE).append(Me.f_RIGHT.getOtherName())), 5, 0)
         stringBuffer.delete(0, stringBuffer.length())
-        Me.f_DOWN_LEFT = New Direction("DOWN LEFT", JR.toString(stringBuffer.append(Me.f_DOWN.getOtherName()).append(commonSeps.f_SPACE).append(Me.f_LEFT.getOtherName())), 6, 0)
+        Me.f_DOWN_LEFT = New Direction("DOWN LEFT", JR.toString(stringBuffer.append(Me.f_DOWN.getOtherName()).append(commonSeps_.f_SPACE).append(Me.f_LEFT.getOtherName())), 6, 0)
         stringBuffer.delete(0, stringBuffer.length())
-        Me.f_DOWN_RIGHT = New Direction("DOWN RIGHT", JR.toString(stringBuffer.append(Me.f_DOWN.getOtherName()).append(commonSeps.f_SPACE).append(Me.f_RIGHT.getOtherName())), 7, 0)
+        Me.f_DOWN_RIGHT = New Direction("DOWN RIGHT", JR.toString(stringBuffer.append(Me.f_DOWN.getOtherName()).append(commonSeps_.f_SPACE).append(Me.f_RIGHT.getOtherName())), 7, 0)
         End Sub
     End Class
 

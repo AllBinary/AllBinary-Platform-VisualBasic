@@ -67,18 +67,18 @@ Namespace AllBinary
         End Sub
     
 
-        Public Sub New(ByVal map As Map)
+        Public Sub New(ByVal map_ As Map)
             Me.jfields_Initializer()
         Dim stringBuffer As StringMaker = New StringMaker()
         Dim hashMap As HashMap = StdUtil.getInstance().createHashMap()
-        Dim keys As [Set] = map.keySet()
+        Dim keys As [Set] = map_.keySet()
         Dim keyArray As Object() = keys.toArray()
         Dim size As Integer = keyArray.Length
         If True Then
         Dim index As Integer = 0
         Do While index < size
             Dim key As String = CType(keyArray(index), String)
-            Dim values As String() = CType(map.[get](key), String())
+            Dim values As String() = CType(map_.[get](key), String())
             hashMap.put(JString.newString(key), JString.newString(values(0)))
             stringBuffer.delete(0, stringBuffer.length())
             stringBuffer.append("key: ")
@@ -103,42 +103,42 @@ Namespace AllBinary
 
         Public Overridable Overloads Sub getFormData(ByVal hashMap As HashMap)
         Try
-            Dim initializerData As InitializerData = InitializerData.getInstance()
-            Me.f_userJdbcDriver = CType(hashMap.[get](initializerData.f_CUSTOMERJDBCDRIVER), String)
-            Me.f_userName = CType(hashMap.[get](initializerData.f_CUSTOMERNAME), String)
-            Me.f_userUserName = CType(hashMap.[get](initializerData.f_CUSTOMERUSERNAME), String)
-            Me.f_userPassword = CType(hashMap.[get](initializerData.f_CUSTOMERPASSWORD), String)
-            Me.f_userSchema = CType(hashMap.[get](initializerData.f_CUSTOMERSCHEMA), String)
-            Me.f_userServer = CType(hashMap.[get](initializerData.f_CUSTOMERSERVER), String)
-            Me.f_userPort = CType(hashMap.[get](initializerData.f_CUSTOMERPORT), String)
-            Me.f_historyJdbcDriver = CType(hashMap.[get](initializerData.f_HISTORYJDBCDRIVER), String)
-            Me.f_historyName = CType(hashMap.[get](initializerData.f_HISTORYNAME), String)
-            Me.f_historyUserName = CType(hashMap.[get](initializerData.f_HISTORYUSERNAME), String)
-            Me.f_historyPassword = CType(hashMap.[get](initializerData.f_HISTORYPASSWORD), String)
-            Me.f_historySchema = CType(hashMap.[get](initializerData.f_HISTORYSCHEMA), String)
-            Me.f_historyServer = CType(hashMap.[get](initializerData.f_HISTORYSERVER), String)
-            Me.f_historyPort = CType(hashMap.[get](initializerData.f_HISTORYPORT), String)
-            Me.f_logJdbcDriver = CType(hashMap.[get](initializerData.f_LOGJDBCDRIVER), String)
-            Me.f_logName = CType(hashMap.[get](initializerData.f_LOGNAME), String)
-            Me.f_logUserName = CType(hashMap.[get](initializerData.f_LOGUSERNAME), String)
-            Me.f_logPassword = CType(hashMap.[get](initializerData.f_LOGPASSWORD), String)
-            Me.f_logSchema = CType(hashMap.[get](initializerData.f_LOGSCHEMA), String)
-            Me.f_logServer = CType(hashMap.[get](initializerData.f_LOGSERVER), String)
-            Me.f_logPort = CType(hashMap.[get](initializerData.f_LOGPORT), String)
-            Me.f_inventoryJdbcDriver = CType(hashMap.[get](initializerData.f_INVENTORYJDBCDRIVER), String)
-            Me.f_inventoryName = CType(hashMap.[get](initializerData.f_INVENTORYNAME), String)
-            Me.f_inventoryUserName = CType(hashMap.[get](initializerData.f_INVENTORYUSERNAME), String)
-            Me.f_inventoryPassword = CType(hashMap.[get](initializerData.f_INVENTORYPASSWORD), String)
-            Me.f_inventorySchema = CType(hashMap.[get](initializerData.f_INVENTORYSCHEMA), String)
-            Me.f_inventoryServer = CType(hashMap.[get](initializerData.f_INVENTORYSERVER), String)
-            Me.f_inventoryPort = CType(hashMap.[get](initializerData.f_INVENTORYPORT), String)
-            Me.f_staticPagesJdbcDriver = CType(hashMap.[get](initializerData.f_STATICPAGESJDBCDRIVER), String)
-            Me.f_staticPagesName = CType(hashMap.[get](initializerData.f_STATICPAGESNAME), String)
-            Me.f_staticPagesUserName = CType(hashMap.[get](initializerData.f_STATICPAGESUSERNAME), String)
-            Me.f_staticPagesPassword = CType(hashMap.[get](initializerData.f_STATICPAGESPASSWORD), String)
-            Me.f_staticPagesSchema = CType(hashMap.[get](initializerData.f_STATICPAGESSCHEMA), String)
-            Me.f_staticPagesServer = CType(hashMap.[get](initializerData.f_STATICPAGESSERVER), String)
-            Me.f_staticPagesPort = CType(hashMap.[get](initializerData.f_STATICPAGESPORT), String)
+            Dim initializerData_ As InitializerData = InitializerData.getInstance()
+            Me.f_userJdbcDriver = CType(hashMap.[get](initializerData_.f_CUSTOMERJDBCDRIVER), String)
+            Me.f_userName = CType(hashMap.[get](initializerData_.f_CUSTOMERNAME), String)
+            Me.f_userUserName = CType(hashMap.[get](initializerData_.f_CUSTOMERUSERNAME), String)
+            Me.f_userPassword = CType(hashMap.[get](initializerData_.f_CUSTOMERPASSWORD), String)
+            Me.f_userSchema = CType(hashMap.[get](initializerData_.f_CUSTOMERSCHEMA), String)
+            Me.f_userServer = CType(hashMap.[get](initializerData_.f_CUSTOMERSERVER), String)
+            Me.f_userPort = CType(hashMap.[get](initializerData_.f_CUSTOMERPORT), String)
+            Me.f_historyJdbcDriver = CType(hashMap.[get](initializerData_.f_HISTORYJDBCDRIVER), String)
+            Me.f_historyName = CType(hashMap.[get](initializerData_.f_HISTORYNAME), String)
+            Me.f_historyUserName = CType(hashMap.[get](initializerData_.f_HISTORYUSERNAME), String)
+            Me.f_historyPassword = CType(hashMap.[get](initializerData_.f_HISTORYPASSWORD), String)
+            Me.f_historySchema = CType(hashMap.[get](initializerData_.f_HISTORYSCHEMA), String)
+            Me.f_historyServer = CType(hashMap.[get](initializerData_.f_HISTORYSERVER), String)
+            Me.f_historyPort = CType(hashMap.[get](initializerData_.f_HISTORYPORT), String)
+            Me.f_logJdbcDriver = CType(hashMap.[get](initializerData_.f_LOGJDBCDRIVER), String)
+            Me.f_logName = CType(hashMap.[get](initializerData_.f_LOGNAME), String)
+            Me.f_logUserName = CType(hashMap.[get](initializerData_.f_LOGUSERNAME), String)
+            Me.f_logPassword = CType(hashMap.[get](initializerData_.f_LOGPASSWORD), String)
+            Me.f_logSchema = CType(hashMap.[get](initializerData_.f_LOGSCHEMA), String)
+            Me.f_logServer = CType(hashMap.[get](initializerData_.f_LOGSERVER), String)
+            Me.f_logPort = CType(hashMap.[get](initializerData_.f_LOGPORT), String)
+            Me.f_inventoryJdbcDriver = CType(hashMap.[get](initializerData_.f_INVENTORYJDBCDRIVER), String)
+            Me.f_inventoryName = CType(hashMap.[get](initializerData_.f_INVENTORYNAME), String)
+            Me.f_inventoryUserName = CType(hashMap.[get](initializerData_.f_INVENTORYUSERNAME), String)
+            Me.f_inventoryPassword = CType(hashMap.[get](initializerData_.f_INVENTORYPASSWORD), String)
+            Me.f_inventorySchema = CType(hashMap.[get](initializerData_.f_INVENTORYSCHEMA), String)
+            Me.f_inventoryServer = CType(hashMap.[get](initializerData_.f_INVENTORYSERVER), String)
+            Me.f_inventoryPort = CType(hashMap.[get](initializerData_.f_INVENTORYPORT), String)
+            Me.f_staticPagesJdbcDriver = CType(hashMap.[get](initializerData_.f_STATICPAGESJDBCDRIVER), String)
+            Me.f_staticPagesName = CType(hashMap.[get](initializerData_.f_STATICPAGESNAME), String)
+            Me.f_staticPagesUserName = CType(hashMap.[get](initializerData_.f_STATICPAGESUSERNAME), String)
+            Me.f_staticPagesPassword = CType(hashMap.[get](initializerData_.f_STATICPAGESPASSWORD), String)
+            Me.f_staticPagesSchema = CType(hashMap.[get](initializerData_.f_STATICPAGESSCHEMA), String)
+            Me.f_staticPagesServer = CType(hashMap.[get](initializerData_.f_STATICPAGESSERVER), String)
+            Me.f_staticPagesPort = CType(hashMap.[get](initializerData_.f_STATICPAGESPORT), String)
         Catch jex1 As System.Exception
             Dim jt1 As Object = JR.throwable(jex1)
             If TypeOf jt1 Is JException Then
@@ -160,8 +160,8 @@ Namespace AllBinary
             If TypeOf jt2 Is JException Then
                 Dim e As JException = jt2
             If LogConfigTypes.f_LOGGING.contains(LogConfigTypeFactory.getInstance().f_PRELOADERERROR) Then
-                Dim commonStrings As CommonStrings = CommonStrings.getInstance()
-                Me.f_logUtil.put(commonStrings.f_EXCEPTION, Me, commonStrings.f_IS_VALID, e)
+                Dim commonStrings_ As CommonStrings = CommonStrings.getInstance()
+                Me.f_logUtil.put(commonStrings_.f_EXCEPTION, Me, commonStrings_.f_IS_VALID, e)
             End If
             Return False
             Else
@@ -176,62 +176,62 @@ Namespace AllBinary
         If Not (Me.isJdbcDriverValid(Me.f_userJdbcDriver)) Then
             isValid_ = False
         End If
-        Dim stringValidationUtil As StringValidationUtil = StringValidationUtil.getInstance()
-        If Not (stringValidationUtil.isValidRequired(Me.f_userName, Initializer.f_MIN, Initializer.f_MAXDB)) Then
+        Dim stringValidationUtil_ As StringValidationUtil = StringValidationUtil.getInstance()
+        If Not (stringValidationUtil_.isValidRequired(Me.f_userName, Initializer.f_MIN, Initializer.f_MAXDB)) Then
             isValid_ = False
         End If
-        If Not (stringValidationUtil.isValidRequired(Me.f_userUserName, Initializer.f_MIN, Initializer.f_MAX)) Then
+        If Not (stringValidationUtil_.isValidRequired(Me.f_userUserName, Initializer.f_MIN, Initializer.f_MAX)) Then
             isValid_ = False
         End If
-        If Not (stringValidationUtil.isValidNotRequired(Me.f_userPassword, Initializer.f_MINPASSWORD, Initializer.f_MAX)) Then
+        If Not (stringValidationUtil_.isValidNotRequired(Me.f_userPassword, Initializer.f_MINPASSWORD, Initializer.f_MAX)) Then
             isValid_ = False
         End If
         If Not (Me.isJdbcDriverValid(Me.f_historyJdbcDriver)) Then
             isValid_ = False
         End If
-        If Not (stringValidationUtil.isValidRequired(Me.f_historyName, Initializer.f_MIN, Initializer.f_MAXDB)) Then
+        If Not (stringValidationUtil_.isValidRequired(Me.f_historyName, Initializer.f_MIN, Initializer.f_MAXDB)) Then
             isValid_ = False
         End If
-        If Not (stringValidationUtil.isValidRequired(Me.f_historyUserName, Initializer.f_MIN, Initializer.f_MAX)) Then
+        If Not (stringValidationUtil_.isValidRequired(Me.f_historyUserName, Initializer.f_MIN, Initializer.f_MAX)) Then
             isValid_ = False
         End If
-        If Not (stringValidationUtil.isValidNotRequired(Me.f_historyPassword, Initializer.f_MINPASSWORD, Initializer.f_MAX)) Then
+        If Not (stringValidationUtil_.isValidNotRequired(Me.f_historyPassword, Initializer.f_MINPASSWORD, Initializer.f_MAX)) Then
             isValid_ = False
         End If
         If Not (Me.isJdbcDriverValid(Me.f_logJdbcDriver)) Then
             isValid_ = False
         End If
-        If Not (stringValidationUtil.isValidRequired(Me.f_logName, Initializer.f_MIN, Initializer.f_MAXDB)) Then
+        If Not (stringValidationUtil_.isValidRequired(Me.f_logName, Initializer.f_MIN, Initializer.f_MAXDB)) Then
             isValid_ = False
         End If
-        If Not (stringValidationUtil.isValidRequired(Me.f_logUserName, Initializer.f_MIN, Initializer.f_MAX)) Then
+        If Not (stringValidationUtil_.isValidRequired(Me.f_logUserName, Initializer.f_MIN, Initializer.f_MAX)) Then
             isValid_ = False
         End If
-        If Not (stringValidationUtil.isValidNotRequired(Me.f_logPassword, Initializer.f_MINPASSWORD, Initializer.f_MAX)) Then
+        If Not (stringValidationUtil_.isValidNotRequired(Me.f_logPassword, Initializer.f_MINPASSWORD, Initializer.f_MAX)) Then
             isValid_ = False
         End If
         If Not (Me.isJdbcDriverValid(Me.f_inventoryJdbcDriver)) Then
             isValid_ = False
         End If
-        If Not (stringValidationUtil.isValidRequired(Me.f_inventoryName, Initializer.f_MIN, Initializer.f_MAXDB)) Then
+        If Not (stringValidationUtil_.isValidRequired(Me.f_inventoryName, Initializer.f_MIN, Initializer.f_MAXDB)) Then
             isValid_ = False
         End If
-        If Not (stringValidationUtil.isValidRequired(Me.f_inventoryUserName, Initializer.f_MIN, Initializer.f_MAX)) Then
+        If Not (stringValidationUtil_.isValidRequired(Me.f_inventoryUserName, Initializer.f_MIN, Initializer.f_MAX)) Then
             isValid_ = False
         End If
-        If Not (stringValidationUtil.isValidNotRequired(Me.f_inventoryPassword, Initializer.f_MINPASSWORD, Initializer.f_MAX)) Then
+        If Not (stringValidationUtil_.isValidNotRequired(Me.f_inventoryPassword, Initializer.f_MINPASSWORD, Initializer.f_MAX)) Then
             isValid_ = False
         End If
         If Not (Me.isJdbcDriverValid(Me.f_staticPagesJdbcDriver)) Then
             isValid_ = False
         End If
-        If Not (stringValidationUtil.isValidRequired(Me.f_staticPagesName, Initializer.f_MIN, Initializer.f_MAXDB)) Then
+        If Not (stringValidationUtil_.isValidRequired(Me.f_staticPagesName, Initializer.f_MIN, Initializer.f_MAXDB)) Then
             isValid_ = False
         End If
-        If Not (stringValidationUtil.isValidRequired(Me.f_staticPagesUserName, Initializer.f_MIN, Initializer.f_MAX)) Then
+        If Not (stringValidationUtil_.isValidRequired(Me.f_staticPagesUserName, Initializer.f_MIN, Initializer.f_MAX)) Then
             isValid_ = False
         End If
-        If Not (stringValidationUtil.isValidNotRequired(Me.f_staticPagesPassword, Initializer.f_MINPASSWORD, Initializer.f_MAX)) Then
+        If Not (stringValidationUtil_.isValidNotRequired(Me.f_staticPagesPassword, Initializer.f_MINPASSWORD, Initializer.f_MAX)) Then
             isValid_ = False
         End If
         Return isValid_
@@ -269,66 +269,66 @@ Namespace AllBinary
             isJdbcDriversValid = False
             stringBuffer.append(Me.getJdbcDriverValidationInfo(Me.f_userJdbcDriver))
         End If
-        Dim stringValidationUtil As StringValidationUtil = StringValidationUtil.getInstance()
-        If Not (stringValidationUtil.isValidRequired(Me.f_userName, Initializer.f_MIN, Initializer.f_MAXDB)) Then
+        Dim stringValidationUtil_ As StringValidationUtil = StringValidationUtil.getInstance()
+        If Not (stringValidationUtil_.isValidRequired(Me.f_userName, Initializer.f_MIN, Initializer.f_MAXDB)) Then
             stringBuffer.append("User db name should be < " & JR.str(Initializer.f_MAXDB) & " and > " & JR.str(Initializer.f_MIN) & " characters in length.<br />")
         End If
-        If Not (stringValidationUtil.isValidRequired(Me.f_userUserName, Initializer.f_MIN, Initializer.f_MAX)) Then
+        If Not (stringValidationUtil_.isValidRequired(Me.f_userUserName, Initializer.f_MIN, Initializer.f_MAX)) Then
             stringBuffer.append("User db username should be < " & JR.str(Initializer.f_MAX) & " and > " & JR.str(Initializer.f_MIN) & " characters in length.<br />")
         End If
-        If Not (stringValidationUtil.isValidNotRequired(Me.f_userPassword, Initializer.f_MINPASSWORD, Initializer.f_MAX)) Then
+        If Not (stringValidationUtil_.isValidNotRequired(Me.f_userPassword, Initializer.f_MINPASSWORD, Initializer.f_MAX)) Then
             stringBuffer.append("User DB password should be < " & JR.str(Initializer.f_MAX) & " and > " & JR.str(Initializer.f_MINPASSWORD) & " characters in length.<br />")
         End If
         If Not (Me.isJdbcDriverValid(Me.f_historyJdbcDriver)) Then
             isJdbcDriversValid = False
             stringBuffer.append(Me.getJdbcDriverValidationInfo(Me.f_historyJdbcDriver))
         End If
-        If Not (stringValidationUtil.isValidRequired(Me.f_historyName, Initializer.f_MIN, Initializer.f_MAXDB)) Then
+        If Not (stringValidationUtil_.isValidRequired(Me.f_historyName, Initializer.f_MIN, Initializer.f_MAXDB)) Then
             stringBuffer.append("History db should be < " & JR.str(Initializer.f_MAXDB) & " and > " & JR.str(Initializer.f_MIN) & " characters in length.<br />")
         End If
-        If Not (stringValidationUtil.isValidRequired(Me.f_historyUserName, Initializer.f_MIN, Initializer.f_MAX)) Then
+        If Not (stringValidationUtil_.isValidRequired(Me.f_historyUserName, Initializer.f_MIN, Initializer.f_MAX)) Then
             stringBuffer.append("History db username should be < " & JR.str(Initializer.f_MAX) & " and > " & JR.str(Initializer.f_MIN) & " characters in length.<br />")
         End If
-        If Not (stringValidationUtil.isValidNotRequired(Me.f_historyPassword, Initializer.f_MINPASSWORD, Initializer.f_MAX)) Then
+        If Not (stringValidationUtil_.isValidNotRequired(Me.f_historyPassword, Initializer.f_MINPASSWORD, Initializer.f_MAX)) Then
             stringBuffer.append("History db password should be < " & JR.str(Initializer.f_MAX) & " and > " & JR.str(Initializer.f_MINPASSWORD) & " characters in length.<br />")
         End If
         If Not (Me.isJdbcDriverValid(Me.f_logJdbcDriver)) Then
             isJdbcDriversValid = False
             stringBuffer.append(Me.getJdbcDriverValidationInfo(Me.f_logJdbcDriver))
         End If
-        If Not (stringValidationUtil.isValidRequired(Me.f_logName, Initializer.f_MIN, Initializer.f_MAXDB)) Then
+        If Not (stringValidationUtil_.isValidRequired(Me.f_logName, Initializer.f_MIN, Initializer.f_MAXDB)) Then
             stringBuffer.append("Log db should be < " & JR.str(Initializer.f_MAXDB) & " and > " & JR.str(Initializer.f_MIN) & " characters in length.<br />")
         End If
-        If Not (stringValidationUtil.isValidRequired(Me.f_logUserName, Initializer.f_MIN, Initializer.f_MAX)) Then
+        If Not (stringValidationUtil_.isValidRequired(Me.f_logUserName, Initializer.f_MIN, Initializer.f_MAX)) Then
             stringBuffer.append("Log db username should be < " & JR.str(Initializer.f_MAX) & " and > " & JR.str(Initializer.f_MIN) & " characters in length.<br />")
         End If
-        If Not (stringValidationUtil.isValidNotRequired(Me.f_logPassword, Initializer.f_MINPASSWORD, Initializer.f_MAX)) Then
+        If Not (stringValidationUtil_.isValidNotRequired(Me.f_logPassword, Initializer.f_MINPASSWORD, Initializer.f_MAX)) Then
             stringBuffer.append("Log db password should be < " & JR.str(Initializer.f_MAX) & " and > " & JR.str(Initializer.f_MINPASSWORD) & " characters in length.<br />")
         End If
         If Not (Me.isJdbcDriverValid(Me.f_inventoryJdbcDriver)) Then
             isJdbcDriversValid = False
             stringBuffer.append(Me.getJdbcDriverValidationInfo(Me.f_inventoryJdbcDriver))
         End If
-        If Not (stringValidationUtil.isValidRequired(Me.f_inventoryName, Initializer.f_MIN, Initializer.f_MAXDB)) Then
+        If Not (stringValidationUtil_.isValidRequired(Me.f_inventoryName, Initializer.f_MIN, Initializer.f_MAXDB)) Then
             stringBuffer.append("Inventory db should be < " & JR.str(Initializer.f_MAXDB) & " and > " & JR.str(Initializer.f_MIN) & " characters in length.<br />")
         End If
-        If Not (stringValidationUtil.isValidRequired(Me.f_inventoryUserName, Initializer.f_MIN, Initializer.f_MAX)) Then
+        If Not (stringValidationUtil_.isValidRequired(Me.f_inventoryUserName, Initializer.f_MIN, Initializer.f_MAX)) Then
             stringBuffer.append("Inventory db username should be < " & JR.str(Initializer.f_MAX) & " and > " & JR.str(Initializer.f_MIN) & " characters in length.<br />")
         End If
-        If Not (stringValidationUtil.isValidNotRequired(Me.f_inventoryPassword, Initializer.f_MINPASSWORD, Initializer.f_MAX)) Then
+        If Not (stringValidationUtil_.isValidNotRequired(Me.f_inventoryPassword, Initializer.f_MINPASSWORD, Initializer.f_MAX)) Then
             stringBuffer.append("Inventory DB password should be < " & JR.str(Initializer.f_MAX) & " and > " & JR.str(Initializer.f_MINPASSWORD) & " characters in length.<br />")
         End If
         If Not (Me.isJdbcDriverValid(Me.f_staticPagesJdbcDriver)) Then
             isJdbcDriversValid = False
             stringBuffer.append(Me.getJdbcDriverValidationInfo(Me.f_staticPagesJdbcDriver))
         End If
-        If Not (stringValidationUtil.isValidRequired(Me.f_staticPagesName, Initializer.f_MIN, Initializer.f_MAXDB)) Then
+        If Not (stringValidationUtil_.isValidRequired(Me.f_staticPagesName, Initializer.f_MIN, Initializer.f_MAXDB)) Then
             stringBuffer.append("Static Pages db should be < " & JR.str(Initializer.f_MAXDB) & " and > " & JR.str(Initializer.f_MIN) & " characters in length.<br />")
         End If
-        If Not (stringValidationUtil.isValidRequired(Me.f_staticPagesUserName, Initializer.f_MIN, Initializer.f_MAX)) Then
+        If Not (stringValidationUtil_.isValidRequired(Me.f_staticPagesUserName, Initializer.f_MIN, Initializer.f_MAX)) Then
             stringBuffer.append("Static Pages db username should be < " & JR.str(Initializer.f_MAX) & " and > " & JR.str(Initializer.f_MIN) & " characters in length.<br />")
         End If
-        If Not (stringValidationUtil.isValidNotRequired(Me.f_staticPagesPassword, Initializer.f_MINPASSWORD, Initializer.f_MAX)) Then
+        If Not (stringValidationUtil_.isValidNotRequired(Me.f_staticPagesPassword, Initializer.f_MINPASSWORD, Initializer.f_MAX)) Then
             stringBuffer.append("Static Pages DB password should be < " & JR.str(Initializer.f_MAX) & " and > " & JR.str(Initializer.f_MINPASSWORD) & " characters in length.<br />")
         End If
         If Not (isJdbcDriversValid) Then
@@ -340,56 +340,56 @@ Namespace AllBinary
 
         Public Overridable Overloads Sub [set]()
         Me.f_logUtil.putF("Creating DB connection files", Me, "set()")
-        Dim userDbInitInfo As UserDbInitInfo = New UserDbInitInfo(False)
-        userDbInitInfo.setJdbcDriver(Me.f_userJdbcDriver)
-        userDbInitInfo.setName(Me.f_userName)
-        userDbInitInfo.setUserName(Me.f_userUserName)
-        userDbInitInfo.setPassword(Me.f_userPassword)
-        userDbInitInfo.setSchema(Me.f_userSchema)
-        userDbInitInfo.setServer(Me.f_userServer)
-        userDbInitInfo.setPort(Me.f_userPort)
-        userDbInitInfo.setHasRead(True)
-        userDbInitInfo.write()
-        Dim historyDbInitInfo As HistoryDbInitInfo = New HistoryDbInitInfo(False)
-        historyDbInitInfo.setJdbcDriver(Me.f_historyJdbcDriver)
-        historyDbInitInfo.setName(Me.f_historyName)
-        historyDbInitInfo.setUserName(Me.f_historyUserName)
-        historyDbInitInfo.setPassword(Me.f_historyPassword)
-        historyDbInitInfo.setSchema(Me.f_historySchema)
-        historyDbInitInfo.setServer(Me.f_historyServer)
-        historyDbInitInfo.setPort(Me.f_historyPort)
-        historyDbInitInfo.setHasRead(True)
-        historyDbInitInfo.write()
-        Dim logDbInitInfo As LogDbInitInfo = New LogDbInitInfo(False)
-        logDbInitInfo.setJdbcDriver(Me.f_logJdbcDriver)
-        logDbInitInfo.setName(Me.f_logName)
-        logDbInitInfo.setUserName(Me.f_logUserName)
-        logDbInitInfo.setPassword(Me.f_logPassword)
-        logDbInitInfo.setSchema(Me.f_logSchema)
-        logDbInitInfo.setServer(Me.f_logServer)
-        logDbInitInfo.setPort(Me.f_logPort)
-        logDbInitInfo.setHasRead(True)
-        logDbInitInfo.write()
-        Dim staticPagesDbInitInfo As StaticPagesDbInitInfo = New StaticPagesDbInitInfo(False)
-        staticPagesDbInitInfo.setJdbcDriver(Me.f_staticPagesJdbcDriver)
-        staticPagesDbInitInfo.setName(Me.f_staticPagesName)
-        staticPagesDbInitInfo.setUserName(Me.f_staticPagesUserName)
-        staticPagesDbInitInfo.setPassword(Me.f_staticPagesPassword)
-        staticPagesDbInitInfo.setSchema(Me.f_staticPagesSchema)
-        staticPagesDbInitInfo.setServer(Me.f_staticPagesServer)
-        staticPagesDbInitInfo.setPort(Me.f_staticPagesPort)
-        staticPagesDbInitInfo.setHasRead(True)
-        staticPagesDbInitInfo.write()
-        Dim inventoryDbInitInfo As InventoryDbInitInfo = New InventoryDbInitInfo(False)
-        inventoryDbInitInfo.setJdbcDriver(Me.f_inventoryJdbcDriver)
-        inventoryDbInitInfo.setName(Me.f_inventoryName)
-        inventoryDbInitInfo.setUserName(Me.f_inventoryUserName)
-        inventoryDbInitInfo.setPassword(Me.f_inventoryPassword)
-        inventoryDbInitInfo.setSchema(Me.f_inventorySchema)
-        inventoryDbInitInfo.setServer(Me.f_inventoryServer)
-        inventoryDbInitInfo.setPort(Me.f_inventoryPort)
-        inventoryDbInitInfo.setHasRead(True)
-        inventoryDbInitInfo.write()
+        Dim userDbInitInfo_ As UserDbInitInfo = New UserDbInitInfo(False)
+        userDbInitInfo_.setJdbcDriver(Me.f_userJdbcDriver)
+        userDbInitInfo_.setName(Me.f_userName)
+        userDbInitInfo_.setUserName(Me.f_userUserName)
+        userDbInitInfo_.setPassword(Me.f_userPassword)
+        userDbInitInfo_.setSchema(Me.f_userSchema)
+        userDbInitInfo_.setServer(Me.f_userServer)
+        userDbInitInfo_.setPort(Me.f_userPort)
+        userDbInitInfo_.setHasRead(True)
+        userDbInitInfo_.write()
+        Dim historyDbInitInfo_ As HistoryDbInitInfo = New HistoryDbInitInfo(False)
+        historyDbInitInfo_.setJdbcDriver(Me.f_historyJdbcDriver)
+        historyDbInitInfo_.setName(Me.f_historyName)
+        historyDbInitInfo_.setUserName(Me.f_historyUserName)
+        historyDbInitInfo_.setPassword(Me.f_historyPassword)
+        historyDbInitInfo_.setSchema(Me.f_historySchema)
+        historyDbInitInfo_.setServer(Me.f_historyServer)
+        historyDbInitInfo_.setPort(Me.f_historyPort)
+        historyDbInitInfo_.setHasRead(True)
+        historyDbInitInfo_.write()
+        Dim logDbInitInfo_ As LogDbInitInfo = New LogDbInitInfo(False)
+        logDbInitInfo_.setJdbcDriver(Me.f_logJdbcDriver)
+        logDbInitInfo_.setName(Me.f_logName)
+        logDbInitInfo_.setUserName(Me.f_logUserName)
+        logDbInitInfo_.setPassword(Me.f_logPassword)
+        logDbInitInfo_.setSchema(Me.f_logSchema)
+        logDbInitInfo_.setServer(Me.f_logServer)
+        logDbInitInfo_.setPort(Me.f_logPort)
+        logDbInitInfo_.setHasRead(True)
+        logDbInitInfo_.write()
+        Dim staticPagesDbInitInfo_ As StaticPagesDbInitInfo = New StaticPagesDbInitInfo(False)
+        staticPagesDbInitInfo_.setJdbcDriver(Me.f_staticPagesJdbcDriver)
+        staticPagesDbInitInfo_.setName(Me.f_staticPagesName)
+        staticPagesDbInitInfo_.setUserName(Me.f_staticPagesUserName)
+        staticPagesDbInitInfo_.setPassword(Me.f_staticPagesPassword)
+        staticPagesDbInitInfo_.setSchema(Me.f_staticPagesSchema)
+        staticPagesDbInitInfo_.setServer(Me.f_staticPagesServer)
+        staticPagesDbInitInfo_.setPort(Me.f_staticPagesPort)
+        staticPagesDbInitInfo_.setHasRead(True)
+        staticPagesDbInitInfo_.write()
+        Dim inventoryDbInitInfo_ As InventoryDbInitInfo = New InventoryDbInitInfo(False)
+        inventoryDbInitInfo_.setJdbcDriver(Me.f_inventoryJdbcDriver)
+        inventoryDbInitInfo_.setName(Me.f_inventoryName)
+        inventoryDbInitInfo_.setUserName(Me.f_inventoryUserName)
+        inventoryDbInitInfo_.setPassword(Me.f_inventoryPassword)
+        inventoryDbInitInfo_.setSchema(Me.f_inventorySchema)
+        inventoryDbInitInfo_.setServer(Me.f_inventoryServer)
+        inventoryDbInitInfo_.setPort(Me.f_inventoryPort)
+        inventoryDbInitInfo_.setHasRead(True)
+        inventoryDbInitInfo_.write()
         Me.f_logUtil.putF("Created DB connection files", Me, "set()")
         End Sub
     End Class

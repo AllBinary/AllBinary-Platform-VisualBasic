@@ -25,13 +25,13 @@ Namespace AllBinary
         Public f_transformInfoInterface As TransformInfoInterface
     
 
-        Public Sub New(ByVal transformInfoInterface As TransformInfoInterface)
-        Me.f_transformInfoInterface = transformInfoInterface
+        Public Sub New(ByVal transformInfoInterface_ As TransformInfoInterface)
+        Me.f_transformInfoInterface = transformInfoInterface_
         End Sub
     
 
-        Public Overridable Overloads Function toXmlNode(ByVal document As Document) As Node
-        Return ModDomHelper.createNameValueNodes(document, TransformInfoData.getInstance().f_NAME, Me.f_transformInfoInterface.toHashMap())
+        Public Overridable Overloads Function toXmlNode(ByVal document_ As Document) As Node
+        Return ModDomHelper.createNameValueNodes(document_, TransformInfoData.getInstance().f_NAME, Me.f_transformInfoInterface.toHashMap())
         End Function
 
         Private Function jimpl_DomNodeInterface_toXmlNode_1(ByVal jp0 As Document) As Node Implements DomNodeInterface.toXmlNode

@@ -27,17 +27,17 @@ Namespace AllBinary
         End Sub
     
 
-        Public Shared Overloads Function getInstance(ByVal transformInfoObjectConfigGeneratorFactoryInterface As TransformInfoObjectConfigGeneratorFactoryInterface, ByVal transformInfoObjectConfigAndManipulatorFactoryInterface As TransformInfoObjectConfigAndManipulatorFactoryBase, ByVal transformInfoFactoryInterface As TransformInfoFactoryInterface) As TransformInfoEntity
-        Dim logUtil As LogUtil = LogUtil.getInstance()
+        Public Shared Overloads Function getInstance(ByVal transformInfoObjectConfigGeneratorFactoryInterface_ As TransformInfoObjectConfigGeneratorFactoryInterface, ByVal transformInfoObjectConfigAndManipulatorFactoryInterface_ As TransformInfoObjectConfigAndManipulatorFactoryBase, ByVal transformInfoFactoryInterface_ As TransformInfoFactoryInterface) As TransformInfoEntity
+        Dim logUtil_ As LogUtil = LogUtil.getInstance()
         Try
-            Return New TransformInfoEntity(transformInfoObjectConfigGeneratorFactoryInterface, transformInfoObjectConfigAndManipulatorFactoryInterface, transformInfoFactoryInterface)
+            Return New TransformInfoEntity(transformInfoObjectConfigGeneratorFactoryInterface_, transformInfoObjectConfigAndManipulatorFactoryInterface_, transformInfoFactoryInterface_)
         Catch jex1 As System.Exception
             Dim jt1 As Object = JR.throwable(jex1)
             If TypeOf jt1 Is JException Then
                 Dim e As JException = jt1
-            Dim commonStrings As CommonStrings = CommonStrings.getInstance()
+            Dim commonStrings_ As CommonStrings = CommonStrings.getInstance()
             If LogConfigTypes.f_LOGGING.contains(LogConfigTypeFactory.getInstance().f_ENTITYFACTORYERROR) Then
-                logUtil.put(commonStrings.f_EXCEPTION, "TransformInfoEntityFactory", commonStrings.f_GET_INSTANCE, e)
+                logUtil_.put(commonStrings_.f_EXCEPTION, "TransformInfoEntityFactory", commonStrings_.f_GET_INSTANCE, e)
             End If
             Return Nothing
             Else

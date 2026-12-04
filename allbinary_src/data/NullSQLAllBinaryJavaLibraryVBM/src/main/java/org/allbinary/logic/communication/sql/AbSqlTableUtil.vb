@@ -50,14 +50,14 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Function backupTable(ByVal abSqlTable As AbSqlTable) As String
-        Dim tableName As String = abSqlTable.getTableName()
+        Public Overridable Overloads Function backupTable(ByVal abSqlTable_ As AbSqlTable) As String
+        Dim tableName As String = abSqlTable_.getTableName()
         Return JR.str(Me.f_TABLE_LABEL) & JR.str(tableName) & " Backup Failed"
         End Function
     
 
-        Public Overridable Overloads Function restoreTable(ByVal abSqlTable As AbSqlTable, ByVal portion As Portion) As String
-        Dim tableName As String = abSqlTable.getTableName()
+        Public Overridable Overloads Function restoreTable(ByVal abSqlTable_ As AbSqlTable, ByVal portion_ As Portion) As String
+        Dim tableName As String = abSqlTable_.getTableName()
         Dim stringBuffer As StringMaker = New StringMaker()
         stringBuffer.append(Me.f_TABLE_LABEL)
         stringBuffer.append(tableName)

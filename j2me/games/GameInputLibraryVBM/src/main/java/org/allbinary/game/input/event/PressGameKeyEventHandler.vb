@@ -44,9 +44,9 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Sub addListener(ByVal playerGameInput As PlayerGameInput)
-        If Not (Me.f_list.contains(playerGameInput)) Then
-            Me.f_list.add(playerGameInput)
+        Public Overridable Overloads Sub addListener(ByVal playerGameInput_ As PlayerGameInput)
+        If Not (Me.f_list.contains(playerGameInput_)) Then
+            Me.f_list.add(playerGameInput_)
         End If
         End Sub
     
@@ -57,9 +57,9 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overloads Overrides Sub removeListener(ByVal eventListenerInterface As EventListenerInterface)
-        Me.f_list.remove(eventListenerInterface)
-        MyBase.removeListener(eventListenerInterface)
+        Public Overloads Overrides Sub removeListener(ByVal eventListenerInterface_ As EventListenerInterface)
+        Me.f_list.remove(eventListenerInterface_)
+        MyBase.removeListener(eventListenerInterface_)
         End Sub
     
 
@@ -68,8 +68,8 @@ Namespace AllBinary
         Dim index As Integer = Me.f_list.size()
         Do While (JR.preDec(index)) >= 0
             Try
-                Dim playerGameInput As PlayerGameInput = CType(Me.f_list.f_objectArray(index), PlayerGameInput)
-                playerGameInput.onPressGameKeyEvent(CType(eventObject, GameKeyEvent))
+                Dim playerGameInput_ As PlayerGameInput = CType(Me.f_list.f_objectArray(index), PlayerGameInput)
+                playerGameInput_.onPressGameKeyEvent(CType(eventObject, GameKeyEvent))
             Catch jex1 As System.Exception
                 Dim jt1 As Object = JR.throwable(jex1)
                 If TypeOf jt1 Is JException Then
@@ -87,9 +87,9 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overloads Overrides Sub process(ByVal eventObject As AllBinaryEventObject, ByVal eventListenerInterface As EventListenerInterface)
-        Dim pressGameKeyEventListenerInterface As PressGameKeyEventListenerInterface = (CType(eventListenerInterface, PressGameKeyEventListenerInterface))
-        pressGameKeyEventListenerInterface.onPressGameKeyEvent(CType(eventObject, GameKeyEvent))
+        Public Overloads Overrides Sub process(ByVal eventObject As AllBinaryEventObject, ByVal eventListenerInterface_ As EventListenerInterface)
+        Dim pressGameKeyEventListenerInterface_ As PressGameKeyEventListenerInterface = (CType(eventListenerInterface_, PressGameKeyEventListenerInterface))
+        pressGameKeyEventListenerInterface_.onPressGameKeyEvent(CType(eventObject, GameKeyEvent))
         End Sub
     End Class
 

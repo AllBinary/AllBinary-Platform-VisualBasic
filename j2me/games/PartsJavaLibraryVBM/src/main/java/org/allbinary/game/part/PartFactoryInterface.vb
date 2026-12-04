@@ -21,7 +21,7 @@ Imports Microsoft.VisualBasic
 Namespace AllBinary
 
     Public Interface PartFactoryInterface
-        Overloads Function getInstance(ByVal sourceLayerInterface As AllBinaryLayer, ByVal relativeRelationship As RelativeRelationship) As PartInterface
+        Overloads Function getInstance(ByVal sourceLayerInterface As AllBinaryLayer, ByVal relativeRelationship_ As RelativeRelationship) As PartInterface
     End Interface
 
 End Namespace

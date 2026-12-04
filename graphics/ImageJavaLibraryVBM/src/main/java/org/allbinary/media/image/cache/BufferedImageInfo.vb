@@ -64,12 +64,12 @@ Namespace AllBinary
     
 
         Public Overrides Function ToString() As String
-        Dim commonLabels As CommonLabels = CommonLabels.getInstance()
+        Dim commonLabels_ As CommonLabels = CommonLabels.getInstance()
         Dim stringBuffer As StringMaker = New StringMaker()
         stringBuffer.append("BufferedImageInfo -")
-        stringBuffer.append(commonLabels.f_WIDTH_LABEL)
+        stringBuffer.append(commonLabels_.f_WIDTH_LABEL)
         stringBuffer.appendint(Me.getWidth())
-        stringBuffer.append(commonLabels.f_HEIGHT_LABEL)
+        stringBuffer.append(commonLabels_.f_HEIGHT_LABEL)
         stringBuffer.appendint(Me.getHeight())
         stringBuffer.append(" Type: ")
         stringBuffer.appendint(Me.[getType]())

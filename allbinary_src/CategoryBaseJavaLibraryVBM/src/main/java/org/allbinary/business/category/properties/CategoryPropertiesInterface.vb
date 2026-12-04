@@ -25,7 +25,7 @@ Namespace AllBinary
         Overloads Sub setValue(ByVal value As String)
         Overloads Function getValue() As String
         Overloads Function getWebAppPath() As AbPath
-        Overloads Function getPath(ByVal categoryHierarchyInterface As CategoryHierarchyInterface) As AbPath
+        Overloads Function getPath(ByVal categoryHierarchyInterface_ As CategoryHierarchyInterface) As AbPath
         Overloads Function getFileName() As String
         Overloads Function isRoot() As Boolean
         Overloads Function isRealRoot() As Boolean

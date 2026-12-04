@@ -42,22 +42,22 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Sub disposeImage(ByVal image As Image)
-        If image Is Nothing Then
+        Public Overridable Overloads Sub disposeImage(ByVal image_ As Image)
+        If image_ Is Nothing Then
             Return
         End If
-        If image.isMutable() Then
-            Dim mutableImage As SwtMutableImage = CType(image, SwtMutableImage)
-            Me.disposeResource(CType(mutableImage.getImage(), Resource))
+        If image_.isMutable() Then
+            Dim mutableImage_ As SwtMutableImage = CType(image_, SwtMutableImage)
+            Me.disposeResource(CType(mutableImage_.getImage(), Resource))
         Else
         End If
         End Sub
     
 
-        Public Overridable Overloads Sub disposeResource(ByVal resource As Resource)
-        If Not (resource.isDisposed()) Then
+        Public Overridable Overloads Sub disposeResource(ByVal resource_ As Resource)
+        If Not (resource_.isDisposed()) Then
             JSystem.f_out.println(Me.f_commonStrings.f_CLOSE)
-            resource.dispose()
+            resource_.dispose()
         End If
         End Sub
     End Class

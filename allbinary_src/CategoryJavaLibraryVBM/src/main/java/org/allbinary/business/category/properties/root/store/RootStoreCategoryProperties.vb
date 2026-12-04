@@ -37,9 +37,9 @@ Namespace AllBinary
         End Sub
     
 
-        Public Sub New(ByVal transformInfoInterface As TransformInfoInterface)
+        Public Sub New(ByVal transformInfoInterface_ As TransformInfoInterface)
             Me.jfields_RootStoreCategoryProperties()
-        Me.f_transformInfoInterface = transformInfoInterface
+        Me.f_transformInfoInterface = transformInfoInterface_
         Me.f_abPath = AbPath.createAbPath()
         Me.f_category = CategoryData.getInstance().f_ROOTCATEGORY
         Me.f_isRealRoot = True
@@ -48,9 +48,9 @@ Namespace AllBinary
         End Sub
     
 
-        Public Sub New(ByVal transformInfoInterface As TransformInfoInterface, ByVal categoryAbPath As AbPath)
+        Public Sub New(ByVal transformInfoInterface_ As TransformInfoInterface, ByVal categoryAbPath As AbPath)
             Me.jfields_RootStoreCategoryProperties()
-        Me.f_transformInfoInterface = transformInfoInterface
+        Me.f_transformInfoInterface = transformInfoInterface_
         Me.f_abPath = categoryAbPath
         Me.f_category = Me.f_pathData.getNameFromPath(JR.toString(categoryAbPath))
         If StringValidationUtil.getInstance().isEmpty(Me.f_category) Then
@@ -62,10 +62,10 @@ Namespace AllBinary
         End Sub
     
 
-        Public Sub New(ByVal transformInfoInterface As TransformInfoInterface, ByVal node As Node)
+        Public Sub New(ByVal transformInfoInterface_ As TransformInfoInterface, ByVal node_ As Node)
             Me.jfields_RootStoreCategoryProperties()
-        Me.f_transformInfoInterface = transformInfoInterface
-        Dim categoryPath As String = CategoryUtil.getNameFromNode(node)
+        Me.f_transformInfoInterface = transformInfoInterface_
+        Dim categoryPath As String = CategoryUtil.getNameFromNode(node_)
         Me.f_abPath = New AbPath(categoryPath, StringUtil.getInstance().f_EMPTY_STRING)
         Me.f_category = Me.f_pathData.getNameFromPath(categoryPath)
         If StringValidationUtil.getInstance().isEmpty(Me.f_category) Then
@@ -77,9 +77,9 @@ Namespace AllBinary
         End Sub
     
 
-        Public Sub New(ByVal transformInfoInterface As TransformInfoInterface, ByVal categoryPropertiesHashMap As HashMap)
+        Public Sub New(ByVal transformInfoInterface_ As TransformInfoInterface, ByVal categoryPropertiesHashMap As HashMap)
             Me.jfields_RootStoreCategoryProperties()
-        Me.f_transformInfoInterface = transformInfoInterface
+        Me.f_transformInfoInterface = transformInfoInterface_
         Dim categoryPath As String = JString.newString(CType(categoryPropertiesHashMap.[get](CategoryData.getInstance().f_NAME), String))
         Me.f_abPath = New AbPath(categoryPath, StringUtil.getInstance().f_EMPTY_STRING)
         Me.f_category = Me.f_pathData.getNameFromPath(categoryPath)
@@ -94,8 +94,8 @@ Namespace AllBinary
 
         Public Overridable Overloads Sub initPath()
         Dim transformInfoHttpStoreInterface As TransformInfoHttpInterface = CType(Me.f_transformInfoInterface, TransformInfoHttpInterface)
-        Dim storeFrontInterface As StoreFrontInterface = StoreFrontFactory.getInstance(transformInfoHttpStoreInterface.getStoreName())
-        Dim postPath As String = JR.str(storeFrontInterface.getCurrentHostNamePath()) & JR.str(storeFrontInterface.getCategoryPath())
+        Dim storeFrontInterface_ As StoreFrontInterface = StoreFrontFactory.getInstance(transformInfoHttpStoreInterface.getStoreName())
+        Dim postPath As String = JR.str(storeFrontInterface_.getCurrentHostNamePath()) & JR.str(storeFrontInterface_.getCategoryPath())
         Dim httpServletRequest As HttpServletRequest = CType(transformInfoHttpStoreInterface.getPageContext().getRequest(), HttpServletRequest)
         Me.f_webAppAbPath = New AbPath(JR.str(httpServletRequest.getContextPath()) & JR.str(postPath), StringUtil.getInstance().f_EMPTY_STRING)
         Me.setRootFilePath(New AbPath(JR.str(URLGLOBALS.getMainPath()) & JR.str(postPath), StringUtil.getInstance().f_EMPTY_STRING))
@@ -142,7 +142,7 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Function getPath(ByVal categoryHierarchyInterface As CategoryHierarchyInterface) As AbPath
+        Public Overridable Overloads Function getPath(ByVal categoryHierarchyInterface_ As CategoryHierarchyInterface) As AbPath
         Return Me.f_abPath
         End Function
     
@@ -181,7 +181,7 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Function toValidationInfoNode(ByVal document As Document) As Node
+        Public Overridable Overloads Function toValidationInfoNode(ByVal document_ As Document) As Node
         Return Nothing
         End Function
     

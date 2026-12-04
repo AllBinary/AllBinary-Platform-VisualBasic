@@ -52,11 +52,11 @@ Namespace AllBinary
         Try
             Dim newFile As AbFile = AbFile.createAbFileFromAbPath(FILEABPATH)
             newFile.createNewFile()
-            Dim dataOutputStream As AbDataOutputStream = DataOutputStreamFactory.getInstance().getInstanceForAbFile(newFile)
+            Dim dataOutputStream_ As AbDataOutputStream = DataOutputStreamFactory.getInstance().getInstanceForAbFile(newFile)
             Dim cryptedUserName As SByte() = New WeakCrypt(1).encrypt(Me.getUserName()).getBytes()
             Dim cryptedPassword As SByte() = New WeakCrypt(2).encrypt(Me.getPassword()).getBytes()
-            dataOutputStream.writeUTF(DatabaseEncoder.encode(cryptedUserName))
-            dataOutputStream.writeUTF(DatabaseEncoder.encode(cryptedPassword))
+            dataOutputStream_.writeUTF(DatabaseEncoder.encode(cryptedUserName))
+            dataOutputStream_.writeUTF(DatabaseEncoder.encode(cryptedPassword))
             InstallerInfo.f_hasRead = False
         Catch jex1 As System.Exception
             Dim jt1 As Object = JR.throwable(jex1)
@@ -76,9 +76,9 @@ Namespace AllBinary
         Public Overloads Sub read()
         Dim FILEABPATH As AbPath = New AbPath(JR.str(URLGLOBALS.getMainPath()) & JR.str(InstallerInfo.f_PACKAGE), InstallerInfo.f_INITFILENAME)
         Try
-            Dim file As AbFile = AbFile.createAbFileFromAbPath(FILEABPATH)
-            If file.isFile() Then
-                Dim iFile As AbFileLocalInputStream = New AbFileLocalInputStream(file)
+            Dim file_ As AbFile = AbFile.createAbFileFromAbPath(FILEABPATH)
+            If file_.isFile() Then
+                Dim iFile As AbFileLocalInputStream = New AbFileLocalInputStream(file_)
                 Dim iData As AbDataInputStream = New AbDataInputStream(iFile)
                 Dim decryptedUserName As String = JString.newString(DatabaseEncoder.decode(iData.readUTF()))
                 Dim decryptedPassword As String = JString.newString(DatabaseEncoder.decode(iData.readUTF()))

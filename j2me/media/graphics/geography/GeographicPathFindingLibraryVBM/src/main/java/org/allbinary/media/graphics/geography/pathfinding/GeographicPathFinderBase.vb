@@ -42,7 +42,7 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Function searchTotalPathN(ByVal startPathFindingNodeList As BasicArrayList, ByVal endPathFindingNodeList As BasicArrayList, ByVal totalPaths As Integer, ByVal multipassState As MultipassState) As BasicArrayList
+        Public Overridable Overloads Function searchTotalPathN(ByVal startPathFindingNodeList As BasicArrayList, ByVal endPathFindingNodeList As BasicArrayList, ByVal totalPaths As Integer, ByVal multipassState_ As MultipassState) As BasicArrayList
         Throw JR.toThrow(New JRuntimeException())
         End Function
     End Class

@@ -159,9 +159,36 @@ direct=""
 if [ -f "$pom" ]; then
     direct="$(perl -0ne 's/<!--.*?-->//gs; s/<build>.*//s; while (/<dependency>.*?<artifactId>([^<]+)<\/artifactId>.*?<\/dependency>/gs) { print "$1\n"; }' "$pom" | awk '!seen[$0]++')"
 fi
-# The library chosen for each variant group: the direct dependency of the group (the first one of the pom), else the
-# first library of the group. J2SEForJ2ME wins the ForJ2ME group when it is there (F# rule).
+# The library chosen for each variant group.
+# Tier 3 (Beef/AngelScript precedent, Java class path order): the pom writes the Java class path of the dependencies
+# (dependency:build-classpath, target/vb-classpath.txt); the library of a group whose jar (or reactor classes folder,
+# META-INF/vb/lib/<artifactId>.dll) comes first in it is chosen, like Java where the first class path entry wins.
+# Without that file (or for a group not on the class path: closure/ copies of optional dependencies) the Tier 4 rules:
+# the direct dependency of the group (the first one of the pom), else the first library of the group, and J2SEForJ2ME
+# wins the ForJ2ME group when it is there (F# rule).
 chosen=" "
+classpath_file="$(dirname "$object_dir")/vb-classpath.txt"
+classpath_chosen=" "
+if [ -f "$classpath_file" ]; then
+    : > "$object_dir/classpath_libraries.txt"
+    while IFS= read -r entry; do
+        [ -z "$entry" ] && continue
+        entry_u="$(cygpath -u "$entry")"
+        if [ -f "$entry_u" ]; then
+            unzip -Z1 "$entry_u" 'META-INF/vb/lib/*.dll' 2>/dev/null | tr -d '\r'
+        elif [ -d "$entry_u/META-INF/vb/lib" ]; then
+            (cd "$entry_u" && ls META-INF/vb/lib/*.dll 2>/dev/null)
+        fi | sed -n 's#^META-INF/vb/lib/\([^/]*\)\.dll$#\1#p' | grep -v '^AllBinaryJava$' >> "$object_dir/classpath_libraries.txt"
+    done < <(tr ';' '\n' < "$classpath_file" | tr -d '\r')
+    while IFS= read -r name; do
+        [ -f "$dep_libs/$name.dll" ] || continue
+        group="$(variant_group "$name")"
+        [ "$group" = "$name" ] && continue
+        case "$classpath_chosen" in *" $group="*) continue ;; esac
+        classpath_chosen="$classpath_chosen$group=$name "
+    done < "$object_dir/classpath_libraries.txt"
+    echo "VB variant libraries in Java class path order:${classpath_chosen% }"
+fi
 for name in $(echo "$direct" | tac); do
     [ -f "$dep_libs/$name.dll" ] || continue
     group="$(variant_group "$name")"
@@ -178,6 +205,10 @@ done
 if [ -f "$dep_libs/J2SEForJ2MEJavaLibraryVB.dll" ]; then
     chosen="$(echo "$chosen" | sed "s/ AllBinaryVariantForJ2ME=[^ ]* / /") AllBinaryVariantForJ2ME=J2SEForJ2MEJavaLibraryVB "
 fi
+# The Java class path order wins over the Tier 4 rules
+for pair in $classpath_chosen; do
+    chosen="$(echo "$chosen" | sed "s/ ${pair%%=*}=[^ ]* / /") $pair "
+done
 for library in "$dep_libs"/*.dll; do
     [ -f "$library" ] || continue
     name="$(basename "$library" .dll)"
@@ -194,6 +225,13 @@ project_flags=true
 output="$(compile "$short_tree/$own_group.dll" "$short_tree/project.rsp" "${references[@]}")"
 echo "$output" > "$object_dir/vbc.log"
 [ -f "$short_tree/$own_group.dll" ] && [ "$own_group" != "$artifact" ] && mv "$short_tree/$own_group.dll" "$short_tree/$artifact.dll"
+# Tier 3 hidden-error rule: vbc writes no library when it reports an error, and every error is counted here (-nowarn only
+# drops warnings); a library next to an error line (never seen) is not trusted
+error_count="$(echo "$output" | grep -c -E ': error |error BC[0-9]+')"
+if [ -f "$short_tree/$artifact.dll" ] && [ "$error_count" != "0" ]; then
+    echo "VB library written with $error_count error lines: not used"
+    rm -f "$short_tree/$artifact.dll"
+fi
 if [ -f "$short_tree/$artifact.dll" ]; then
     # The libraries this one was compiled with go into the jar too: a project that uses this library needs the libraries
     # of the types in its signatures, also the ones of optional Maven dependencies (not transitive)

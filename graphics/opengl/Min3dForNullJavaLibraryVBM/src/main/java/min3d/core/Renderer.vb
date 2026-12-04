@@ -21,9 +21,9 @@ Imports Microsoft.VisualBasic
 Namespace AllBinary
 
     Public Interface Renderer
-        Overloads Sub onSurfaceCreated(ByVal gl As GL10, ByVal config As EGLConfig)
-        Overloads Sub onSurfaceChanged(ByVal gl As GL10, ByVal width As Integer, ByVal height As Integer)
-        Overloads Sub onDrawFrame(ByVal gl As GL10)
+        Overloads Sub onSurfaceCreated(ByVal gl_ As GL10, ByVal config As EGLConfig)
+        Overloads Sub onSurfaceChanged(ByVal gl_ As GL10, ByVal width As Integer, ByVal height As Integer)
+        Overloads Sub onDrawFrame(ByVal gl_ As GL10)
     End Interface
 
 End Namespace

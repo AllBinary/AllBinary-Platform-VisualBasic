@@ -30,8 +30,8 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overloads Overrides Sub paintXY(ByVal graphics As Graphics, ByVal x As Integer, ByVal y As Integer)
-        graphics.drawString(Me.f_value, x, y, 0)
+        Public Overloads Overrides Sub paintXY(ByVal graphics_ As Graphics, ByVal x As Integer, ByVal y As Integer)
+        graphics_.drawString(Me.f_value, x, y, 0)
         End Sub
     End Class
 

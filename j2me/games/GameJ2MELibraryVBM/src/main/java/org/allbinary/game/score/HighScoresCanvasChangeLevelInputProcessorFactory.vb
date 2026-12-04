@@ -27,8 +27,8 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Function getInstance(ByVal highScoresCanvas As HighScoresCanvas) As HighScoresCanvasInputProcessor
-        Return New HighScoresCanvasLevelChangeInputProcessor(highScoresCanvas)
+        Public Overridable Overloads Function getInstance(ByVal highScoresCanvas_ As HighScoresCanvas) As HighScoresCanvasInputProcessor
+        Return New HighScoresCanvasLevelChangeInputProcessor(highScoresCanvas_)
         End Function
 
         Private Function jimpl_HighScoresCanvasInputProcessorFactoryInterface_getInstance_1(ByVal jp0 As HighScoresCanvas) As HighScoresCanvasInputProcessor Implements HighScoresCanvasInputProcessorFactoryInterface.getInstance

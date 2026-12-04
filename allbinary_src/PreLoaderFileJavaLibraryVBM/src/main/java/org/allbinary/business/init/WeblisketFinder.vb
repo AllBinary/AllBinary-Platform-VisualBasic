@@ -68,9 +68,9 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Function getInstallationPath(ByVal file As AbFile) As String
+        Public Overridable Overloads Function getInstallationPath(ByVal file_ As AbFile) As String
         Try
-            Dim filePath As String = file.getPath()
+            Dim filePath As String = file_.getPath()
             Dim [end] As Integer = JString.indexOf(filePath, WeblisketFinder.f_KEY)
             If [end] < 0 Then
                 Return Nothing
@@ -92,9 +92,9 @@ Namespace AllBinary
     
 
         Public Shared Overloads Sub main(ByVal args As String())
-        Dim stringUtil As StringUtil = StringUtil.getInstance()
-        Dim vector As BasicArrayList = WeblisketFinder.getInstance().findAll(stringUtil.f_EMPTY_STRING)
-        JSystem.f_out.println(vector.size())
+        Dim stringUtil_ As StringUtil = StringUtil.getInstance()
+        Dim vector_ As BasicArrayList = WeblisketFinder.getInstance().findAll(stringUtil_.f_EMPTY_STRING)
+        JSystem.f_out.println(vector_.size())
         End Sub
     End Class
 

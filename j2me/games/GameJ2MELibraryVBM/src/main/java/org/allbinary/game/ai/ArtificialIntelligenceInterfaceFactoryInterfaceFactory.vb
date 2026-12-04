@@ -47,16 +47,16 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Function getInstanceFromCollection(ByVal hashtable As ABHashtable) As ArtificialIntelligenceInterfaceFactoryInterface
-        Dim typeInteger As Object = CObj(hashtable.[get](CObj(BasicAI.f_ID)))
+        Public Overridable Overloads Function getInstanceFromCollection(ByVal hashtable_ As ABHashtable) As ArtificialIntelligenceInterfaceFactoryInterface
+        Dim typeInteger As Object = CObj(hashtable_.[get](CObj(BasicAI.f_ID)))
         Dim type As Integer = JR.intValue(typeInteger)
-        Dim artificialIntelligenceInterfaceFactoryInterface As ArtificialIntelligenceInterfaceFactoryInterface = CType(Me.f_list.f_objectArray(type - 1), ArtificialIntelligenceInterfaceFactoryInterface)
-        Return artificialIntelligenceInterfaceFactoryInterface
+        Dim artificialIntelligenceInterfaceFactoryInterface_ As ArtificialIntelligenceInterfaceFactoryInterface = CType(Me.f_list.f_objectArray(type - 1), ArtificialIntelligenceInterfaceFactoryInterface)
+        Return artificialIntelligenceInterfaceFactoryInterface_
         End Function
     
 
-        Public Overridable Overloads Sub add(ByVal artificialIntelligenceInterfaceFactoryInterface As ArtificialIntelligenceInterfaceFactoryInterface)
-        Me.f_list.add(artificialIntelligenceInterfaceFactoryInterface)
+        Public Overridable Overloads Sub add(ByVal artificialIntelligenceInterfaceFactoryInterface_ As ArtificialIntelligenceInterfaceFactoryInterface)
+        Me.f_list.add(artificialIntelligenceInterfaceFactoryInterface_)
         End Sub
     End Class
 

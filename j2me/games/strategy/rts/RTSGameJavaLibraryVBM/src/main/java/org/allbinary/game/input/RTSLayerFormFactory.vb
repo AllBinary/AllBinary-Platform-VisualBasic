@@ -27,7 +27,7 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Function getInstance(ByVal rtsLayer As RTSLayer) As ScrollSelectionForm
+        Public Overridable Overloads Function getInstance(ByVal rtsLayer_ As RTSLayer) As ScrollSelectionForm
         Throw JR.toThrow(New JRuntimeException())
         End Function
 

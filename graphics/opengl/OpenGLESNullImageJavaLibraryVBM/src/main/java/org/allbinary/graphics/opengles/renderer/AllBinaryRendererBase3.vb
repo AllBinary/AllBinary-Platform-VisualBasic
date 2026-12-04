@@ -32,11 +32,11 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Sub update(ByVal gl As GL10)
+        Public Overridable Overloads Sub update(ByVal gl_ As GL10)
         Do While Me.f_list.size() > 0
-            Dim openGLESImage As OpenGLESImage = CType(Me.f_list.removeAt(0), OpenGLESImage)
-            If openGLESImage IsNot Nothing Then
-                openGLESImage.[set](gl)
+            Dim openGLESImage_ As OpenGLESImage = CType(Me.f_list.removeAt(0), OpenGLESImage)
+            If openGLESImage_ IsNot Nothing Then
+                openGLESImage_.[set](gl_)
             End If
         jcontinue1:
         Loop
@@ -44,8 +44,8 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Sub add(ByVal image As Image)
-        Me.f_list.add(image)
+        Public Overridable Overloads Sub add(ByVal image_ As Image)
+        Me.f_list.add(image_)
         End Sub
     End Class
 

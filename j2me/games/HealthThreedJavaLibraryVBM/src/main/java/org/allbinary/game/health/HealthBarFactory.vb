@@ -26,13 +26,13 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Function getInstance(ByVal layerInterface As AllBinaryLayer, ByVal healthInterface As Health, ByVal location As Integer, ByVal direction As Integer) As HealthBar
+        Public Overridable Overloads Function getInstance(ByVal layerInterface_ As AllBinaryLayer, ByVal healthInterface_ As Health, ByVal location As Integer, ByVal direction As Integer) As HealthBar
         If OpenGLFeatureUtil.getInstance().isAnyThreed() Then
-            Dim featuredAnimationInterfaceFactoryInterfaceFactory As FeaturedAnimationInterfaceFactoryInterfaceFactory = FeaturedAnimationInterfaceFactoryInterfaceFactory.getInstance()
-            Dim healthBarAnimationInterfaceFactory As HealthBarAnimationInterfaceFactory = CType(featuredAnimationInterfaceFactoryInterfaceFactory.[get](Health.f_NAME), HealthBarAnimationInterfaceFactory)
-            Return New HealthBar(layerInterface, healthInterface, healthBarAnimationInterfaceFactory.getInstanceByLocation(layerInterface, location), direction)
+            Dim featuredAnimationInterfaceFactoryInterfaceFactory_ As FeaturedAnimationInterfaceFactoryInterfaceFactory = FeaturedAnimationInterfaceFactoryInterfaceFactory.getInstance()
+            Dim healthBarAnimationInterfaceFactory_ As HealthBarAnimationInterfaceFactory = CType(featuredAnimationInterfaceFactoryInterfaceFactory_.[get](Health.f_NAME), HealthBarAnimationInterfaceFactory)
+            Return New HealthBar(layerInterface_, healthInterface_, healthBarAnimationInterfaceFactory_.getInstanceByLocation(layerInterface_, location), direction)
         Else
-            Return New HealthBar(layerInterface, healthInterface, New HealthBarTwodAnimation(layerInterface, location), direction)
+            Return New HealthBar(layerInterface_, healthInterface_, New HealthBarTwodAnimation(layerInterface_, location), direction)
         End If
         End Function
     End Class

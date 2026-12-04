@@ -30,13 +30,13 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Function toXmlNode(ByVal document As Document) As Node
+        Public Overridable Overloads Function toXmlNode(ByVal document_ As Document) As Node
         Dim EMPTY_STRING As String = StringUtil.getInstance().f_EMPTY_STRING
         Dim hashMap As HashMap = Me.f_dataMappingInterface.toHashMap()
         hashMap.put(EntryData.getInstance().f_LASTMODIFIED, EMPTY_STRING)
         hashMap.put(EntryData.getInstance().f_ENCRYPTION, EMPTY_STRING)
         hashMap.put(UserData.f_PASSWORD, EMPTY_STRING)
-        Return ModDomHelper.createNameValueNodes(document, UserData.f_NAME, hashMap)
+        Return ModDomHelper.createNameValueNodes(document_, UserData.f_NAME, hashMap)
         End Function
     
 

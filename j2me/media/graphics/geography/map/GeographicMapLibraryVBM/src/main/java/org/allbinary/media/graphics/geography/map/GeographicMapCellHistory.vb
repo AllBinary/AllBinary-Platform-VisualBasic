@@ -59,9 +59,9 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Sub updateMeasurement(ByVal graphics As Graphics)
-        Dim font As Font = graphics.getFont()
-        Me.f_fontHeight = font.getHeight()
+        Public Overridable Overloads Sub updateMeasurement(ByVal graphics_ As Graphics)
+        Dim font_ As Font = graphics_.getFont()
+        Me.f_fontHeight = font_.getHeight()
         Me.f_myFontProcessor = MyFontProcessor.getInstance()
         End Sub
     
@@ -85,12 +85,12 @@ Namespace AllBinary
         Dim size As Integer = list.size()
         Me.f_list.ensureCapacity(size)
         Me.f_visitedList.ensureCapacity(size)
-        Dim geographicMapCellPosition As GeographicMapCellPosition = Nothing
+        Dim geographicMapCellPosition_ As GeographicMapCellPosition = Nothing
         If True Then
         Dim index As Integer = 0
         Do While index < size
-            geographicMapCellPosition = CType(list.[get](index), GeographicMapCellPosition)
-            Me.track(geographicMapCellPosition)
+            geographicMapCellPosition_ = CType(list.[get](index), GeographicMapCellPosition)
+            Me.track(geographicMapCellPosition_)
         jcontinue1:
             index += 1
         Loop
@@ -99,9 +99,9 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Sub track(ByVal geographicMapCellPosition As GeographicMapCellPosition)
-        If Not (Me.f_list.contains(geographicMapCellPosition)) Then
-            Me.f_list.add(geographicMapCellPosition)
+        Public Overridable Overloads Sub track(ByVal geographicMapCellPosition_ As GeographicMapCellPosition)
+        If Not (Me.f_list.contains(geographicMapCellPosition_)) Then
+            Me.f_list.add(geographicMapCellPosition_)
             Me.f_visitedList.add(Me.f_booleanFactory.f_FALSE)
         End If
         End Sub
@@ -117,13 +117,13 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Function getAfterIfNotLast(ByVal geographicMapCellPosition As GeographicMapCellPosition) As GeographicMapCellPosition
+        Public Overridable Overloads Function getAfterIfNotLast(ByVal geographicMapCellPosition_ As GeographicMapCellPosition) As GeographicMapCellPosition
         Dim localList As BasicArrayList = Me.f_list
-        Dim index As Integer = localList.indexOf(geographicMapCellPosition)
+        Dim index As Integer = localList.indexOf(geographicMapCellPosition_)
         If localList.size() > (index + 1) Then
             Return CType(localList.[get](index + 1), GeographicMapCellPosition)
         End If
-        Return geographicMapCellPosition
+        Return geographicMapCellPosition_
         End Function
     
 
@@ -172,13 +172,13 @@ Namespace AllBinary
         Dim inPathButNotTrackedList As BasicArrayList = New BasicArrayListD()
         Dim localList As BasicArrayList = Me.f_list
         Dim size As Integer = pathList.size()
-        Dim geographicMapCellPosition As GeographicMapCellPosition = Nothing
+        Dim geographicMapCellPosition_ As GeographicMapCellPosition = Nothing
         If True Then
         Dim index As Integer = 0
         Do While index < size
-            geographicMapCellPosition = CType(pathList.[get](index), GeographicMapCellPosition)
-            If Not (localList.contains(geographicMapCellPosition)) Then
-                inPathButNotTrackedList.add(geographicMapCellPosition)
+            geographicMapCellPosition_ = CType(pathList.[get](index), GeographicMapCellPosition)
+            If Not (localList.contains(geographicMapCellPosition_)) Then
+                inPathButNotTrackedList.add(geographicMapCellPosition_)
             End If
         jcontinue4:
             index += 1
@@ -189,8 +189,8 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Function isVisited(ByVal geographicMapCellPosition As GeographicMapCellPosition) As Boolean
-        Dim index As Integer = Me.f_list.indexOf(geographicMapCellPosition)
+        Public Overridable Overloads Function isVisited(ByVal geographicMapCellPosition_ As GeographicMapCellPosition) As Boolean
+        Dim index As Integer = Me.f_list.indexOf(geographicMapCellPosition_)
         If index <> (-1) Then
             Dim value As Object = CObj(Me.f_visitedList.[get](index))
             If JR.same(value, Me.f_booleanFactory.f_TRUE) Then
@@ -202,8 +202,8 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Function visit(ByVal geographicMapCellPosition As GeographicMapCellPosition) As Boolean
-        Dim index As Integer = Me.f_list.indexOf(geographicMapCellPosition)
+        Public Overridable Overloads Function visit(ByVal geographicMapCellPosition_ As GeographicMapCellPosition) As Boolean
+        Dim index As Integer = Me.f_list.indexOf(geographicMapCellPosition_)
         Dim value As Object = Nothing
         If index <> (-1) Then
             value = CObj(Me.f_visitedList.[get](index))
@@ -237,9 +237,9 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Function isPortionVisited(ByVal basicDecimal As BasicDecimal) As Boolean
+        Public Overridable Overloads Function isPortionVisited(ByVal basicDecimal_ As BasicDecimal) As Boolean
         Dim size As Integer = Me.getSize()
-        Dim numberRequired As Integer = (size << basicDecimal.getScaledFactor()) \ (CInt(basicDecimal.getUnscaled()))
+        Dim numberRequired As Integer = (size << basicDecimal_.getScaledFactor()) \ (CInt(basicDecimal_.getUnscaled()))
         Dim numberNotVisited As Integer = (Me.getSize() - 1) - Me.f_totalVisited
         If (size - numberNotVisited) > numberRequired Then
             Return True
@@ -266,32 +266,32 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overloads Sub paintNotVisitedRelativeToPoint(ByVal graphics As Graphics, ByVal tiledLayer As AllBinaryTiledLayer, ByVal point As GPoint)
+        Public Overloads Sub paintNotVisitedRelativeToPoint(ByVal graphics_ As Graphics, ByVal tiledLayer As AllBinaryTiledLayer, ByVal point As GPoint)
         Dim x As Integer = point.getX() - tiledLayer.getXP()
         Dim y As Integer = point.getY() - tiledLayer.getYP()
         If Me.f_halfWidth = 0 Then
-            Me.f_halfWidth = (graphics.getFont().stringWidth(Me.f_MISSED_INFO) >> 1)
+            Me.f_halfWidth = (graphics_.getFont().stringWidth(Me.f_MISSED_INFO) >> 1)
         End If
         Dim height As Integer = 2 * Me.f_fontHeight
-        Me.f_animation.paintXY(graphics, x + Me.f_halfWidth, y + (height))
+        Me.f_animation.paintXY(graphics_, x + Me.f_halfWidth, y + (height))
         End Sub
     
 
-        Public Overridable Overloads Sub paintNotVisited(ByVal graphics As Graphics, ByVal geographicMapInterface As BasicGeographicMap)
+        Public Overridable Overloads Sub paintNotVisited(ByVal graphics_ As Graphics, ByVal geographicMapInterface_ As BasicGeographicMap)
         Try
-            Me.f_myFontProcessor.process(graphics)
-            graphics.setColor(Me.f_RED)
+            Me.f_myFontProcessor.process(graphics_)
+            graphics_.setColor(Me.f_RED)
             Dim localVisitedList As BasicArrayList = Me.f_visitedList
             Dim size As Integer = localVisitedList.size()
-            Dim geographicMapCellPosition As GeographicMapCellPosition = Nothing
+            Dim geographicMapCellPosition_ As GeographicMapCellPosition = Nothing
             Dim isCellVisitedBoolean As Object = Nothing
             If True Then
             Dim index As Integer = size
             Do While (JR.preDec(index)) >= 0
-                geographicMapCellPosition = CType(Me.f_list.[get](index), GeographicMapCellPosition)
+                geographicMapCellPosition_ = CType(Me.f_list.[get](index), GeographicMapCellPosition)
                 isCellVisitedBoolean = CObj(localVisitedList.[get](index))
                 If Not (JR.booleanValue(isCellVisitedBoolean)) Then
-                    Me.paintNotVisitedRelativeToPoint(graphics, geographicMapInterface.getAllBinaryTiledLayer(), geographicMapCellPosition.getPoint())
+                    Me.paintNotVisitedRelativeToPoint(graphics_, geographicMapInterface_.getAllBinaryTiledLayer(), geographicMapCellPosition_.getPoint())
                 End If
             jcontinue6:
             Loop
@@ -301,8 +301,8 @@ Namespace AllBinary
             Dim jt1 As Object = JR.throwable(jex1)
             If TypeOf jt1 Is JException Then
                 Dim e As JException = jt1
-            Dim commonStrings As CommonStrings = CommonStrings.getInstance()
-            Me.f_logUtil.put(commonStrings.f_EXCEPTION, Me, "paintNotVisited", e)
+            Dim commonStrings_ As CommonStrings = CommonStrings.getInstance()
+            Me.f_logUtil.put(commonStrings_.f_EXCEPTION, Me, "paintNotVisited", e)
             Else
                 Throw
             End If

@@ -39,12 +39,12 @@ Namespace AllBinary
         End Sub
     
 
-        Public Sub New(ByVal geographicMapInterface As BasicGeographicMap, ByVal list As BasicArrayList, ByVal playerInputId As Integer)
+        Public Sub New(ByVal geographicMapInterface_ As BasicGeographicMap, ByVal list As BasicArrayList, ByVal playerInputId As Integer)
             MyBase.New(list, New BasicArrayListD(), playerInputId)
             Me.jfields_ScrollMapPlayerGameInput()
         
         Me.initInputProcessors()
-        Me.f_geographicMapInterface = geographicMapInterface
+        Me.f_geographicMapInterface = geographicMapInterface_
         Me.f_inputList = list
         Me.init()
         End Sub
@@ -143,15 +143,15 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Sub processInput(ByVal layerManager As AllBinaryLayerManager)
+        Public Overridable Overloads Sub processInput(ByVal layerManager_ As AllBinaryLayerManager)
         Try
             Dim size As Integer = Me.f_inputList.size()
             Dim key As Integer = 0
             If True Then
             Dim index As Integer = 0
             Do While index < size
-                Dim gameKeyEvent As GameKeyEvent = CType(Me.f_inputList.[get](index), GameKeyEvent)
-                key = gameKeyEvent.getKey()
+                Dim gameKeyEvent_ As GameKeyEvent = CType(Me.f_inputList.[get](index), GameKeyEvent)
+                key = gameKeyEvent_.getKey()
                 Me.processInputKey(key)
             jcontinue1:
                 index += 1

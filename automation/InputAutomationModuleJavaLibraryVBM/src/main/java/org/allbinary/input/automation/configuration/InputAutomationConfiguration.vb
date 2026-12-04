@@ -58,14 +58,14 @@ Namespace AllBinary
     
 
         Public Overridable Overloads Sub save()
-        Dim document As Document = DomDocumentHelper.create()
-        Dim file As File = New File(InputAutomationConfiguration.f_FILENAME)
-        FileUtil.getInstance().copy(New AbPath(file.getAbsolutePath(), StringUtil.getInstance().f_EMPTY_STRING), New AbPath(JR.str(file.getAbsolutePath()) & ".bak.xml", StringUtil.getInstance().f_EMPTY_STRING))
+        Dim document_ As Document = DomDocumentHelper.create()
+        Dim file_ As File = New File(InputAutomationConfiguration.f_FILENAME)
+        FileUtil.getInstance().copy(New AbPath(file_.getAbsolutePath(), StringUtil.getInstance().f_EMPTY_STRING), New AbPath(JR.str(file_.getAbsolutePath()) & ".bak.xml", StringUtil.getInstance().f_EMPTY_STRING))
         Dim jaxbContext As JAXBContext = JAXBContext.newInstance("InputAutomationConfiguration")
         Dim marshaller As Marshaller = jaxbContext.createMarshaller()
         marshaller.setProperty(Marshaller.f_JAXB_FORMATTED_OUTPUT, True)
-        marshaller.marshal(Me, document)
-        DomDocumentFileHelper.save(FileWrapperUtil.wrapFile(file), document)
+        marshaller.marshal(Me, document_)
+        DomDocumentFileHelper.save(FileWrapperUtil.wrapFile(file_), document_)
         End Sub
     End Class
 

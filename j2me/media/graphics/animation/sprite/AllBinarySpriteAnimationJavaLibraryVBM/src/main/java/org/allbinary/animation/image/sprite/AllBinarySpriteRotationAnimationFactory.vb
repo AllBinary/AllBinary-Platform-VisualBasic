@@ -30,47 +30,47 @@ Namespace AllBinary
         End Sub
     
 
-        Public Shared Overloads Function createWHDY(ByVal image As Image, ByVal dx As Integer, ByVal dy As Integer, ByVal animationBehaviorFactory As AnimationBehaviorFactory) As AllBinarySpriteRotationAnimationFactory
-        Dim spriteRotationAnimationFactory As AllBinarySpriteRotationAnimationFactory = New AllBinarySpriteRotationAnimationFactory(image, PrimitiveIntUtil.getArrayInstance(), (image.getHeight() >> 2), (image.getHeight() >> 2), 0, 0, animationBehaviorFactory)
+        Public Shared Overloads Function createWHDY(ByVal image_ As Image, ByVal dx As Integer, ByVal dy As Integer, ByVal animationBehaviorFactory_ As AnimationBehaviorFactory) As AllBinarySpriteRotationAnimationFactory
+        Dim spriteRotationAnimationFactory As AllBinarySpriteRotationAnimationFactory = New AllBinarySpriteRotationAnimationFactory(image_, PrimitiveIntUtil.getArrayInstance(), (image_.getHeight() >> 2), (image_.getHeight() >> 2), 0, 0, animationBehaviorFactory_)
         spriteRotationAnimationFactory.initWH(dx, dy)
         Return spriteRotationAnimationFactory
         End Function
     
 
-        Public Shared Overloads Function createWH(ByVal image As Image, ByVal animationBehaviorFactory As AnimationBehaviorFactory) As AllBinarySpriteRotationAnimationFactory
-        Return AllBinarySpriteRotationAnimationFactory.createWHDY(image, 0, 0, animationBehaviorFactory)
+        Public Shared Overloads Function createWH(ByVal image_ As Image, ByVal animationBehaviorFactory_ As AnimationBehaviorFactory) As AllBinarySpriteRotationAnimationFactory
+        Return AllBinarySpriteRotationAnimationFactory.createWHDY(image_, 0, 0, animationBehaviorFactory_)
         End Function
     
 
-        Public Shared Overloads Function createDXY(ByVal image As Image, ByVal dx As Integer, ByVal dy As Integer, ByVal animationBehaviorFactory As AnimationBehaviorFactory) As AllBinarySpriteRotationAnimationFactory
-        Dim spriteRotationAnimationFactory As AllBinarySpriteRotationAnimationFactory = New AllBinarySpriteRotationAnimationFactory(image, PrimitiveIntUtil.getArrayInstance(), image.getHeight(), image.getHeight(), 0, 0, animationBehaviorFactory)
+        Public Shared Overloads Function createDXY(ByVal image_ As Image, ByVal dx As Integer, ByVal dy As Integer, ByVal animationBehaviorFactory_ As AnimationBehaviorFactory) As AllBinarySpriteRotationAnimationFactory
+        Dim spriteRotationAnimationFactory As AllBinarySpriteRotationAnimationFactory = New AllBinarySpriteRotationAnimationFactory(image_, PrimitiveIntUtil.getArrayInstance(), image_.getHeight(), image_.getHeight(), 0, 0, animationBehaviorFactory_)
         spriteRotationAnimationFactory.init(dx, dy)
         Return spriteRotationAnimationFactory
         End Function
     
 
-        Public Shared Overloads Function createDXYQ(ByVal image As Image, ByVal dx As Integer, ByVal dy As Integer, ByVal animationBehaviorFactory As AnimationBehaviorFactory) As AllBinarySpriteRotationAnimationFactory
-        Dim spriteRotationAnimationFactory As AllBinarySpriteRotationAnimationFactory = New AllBinarySpriteRotationAnimationFactory(image, PrimitiveIntUtil.getArrayInstance(), (image.getHeight() >> 2), (image.getHeight() >> 2), 0, 0, animationBehaviorFactory)
+        Public Shared Overloads Function createDXYQ(ByVal image_ As Image, ByVal dx As Integer, ByVal dy As Integer, ByVal animationBehaviorFactory_ As AnimationBehaviorFactory) As AllBinarySpriteRotationAnimationFactory
+        Dim spriteRotationAnimationFactory As AllBinarySpriteRotationAnimationFactory = New AllBinarySpriteRotationAnimationFactory(image_, PrimitiveIntUtil.getArrayInstance(), (image_.getHeight() >> 2), (image_.getHeight() >> 2), 0, 0, animationBehaviorFactory_)
         spriteRotationAnimationFactory.init(dx, dy)
         Return spriteRotationAnimationFactory
         End Function
     
 
-        Public Shared Overloads Function createQ(ByVal image As Image, ByVal animationBehaviorFactory As AnimationBehaviorFactory) As AllBinarySpriteRotationAnimationFactory
-        Return New AllBinarySpriteRotationAnimationFactory(image, PrimitiveIntUtil.getArrayInstance(), (image.getHeight() >> 2), (image.getHeight() >> 2), 0, 0, animationBehaviorFactory)
+        Public Shared Overloads Function createQ(ByVal image_ As Image, ByVal animationBehaviorFactory_ As AnimationBehaviorFactory) As AllBinarySpriteRotationAnimationFactory
+        Return New AllBinarySpriteRotationAnimationFactory(image_, PrimitiveIntUtil.getArrayInstance(), (image_.getHeight() >> 2), (image_.getHeight() >> 2), 0, 0, animationBehaviorFactory_)
         End Function
     
 
-        Public Shared Overloads Function createWHF(ByVal image As Image, ByVal animationBehaviorFactory As AnimationBehaviorFactory) As AllBinarySpriteRotationAnimationFactory
-        Return New AllBinarySpriteRotationAnimationFactory(image, PrimitiveIntUtil.getArrayInstance(), image.getHeight(), image.getHeight(), 0, 0, animationBehaviorFactory)
+        Public Shared Overloads Function createWHF(ByVal image_ As Image, ByVal animationBehaviorFactory_ As AnimationBehaviorFactory) As AllBinarySpriteRotationAnimationFactory
+        Return New AllBinarySpriteRotationAnimationFactory(image_, PrimitiveIntUtil.getArrayInstance(), image_.getHeight(), image_.getHeight(), 0, 0, animationBehaviorFactory_)
         End Function
     
 
-        Public Sub New(ByVal image As Image, ByVal sequenceArray As Integer(), ByVal width As Integer, ByVal height As Integer, ByVal dx As Integer, ByVal dy As Integer, ByVal animationBehaviorFactory As AnimationBehaviorFactory)
-            MyBase.New(image, sequenceArray, width, height, dx, dy, animationBehaviorFactory)
+        Public Sub New(ByVal image_ As Image, ByVal sequenceArray As Integer(), ByVal width As Integer, ByVal height As Integer, ByVal dx As Integer, ByVal dy As Integer, ByVal animationBehaviorFactory_ As AnimationBehaviorFactory)
+            MyBase.New(image_, sequenceArray, width, height, dx, dy, animationBehaviorFactory_)
             Me.jfields_AllBinarySpriteRotationAnimationFactory()
         
-        If JR.same(animationBehaviorFactory, AnimationBehaviorFactory.getInstance()) Then
+        If JR.same(animationBehaviorFactory_, AnimationBehaviorFactory.getInstance()) Then
             ForcedLogUtil.log("Using default AnimationBehaviorFactory with IndexedAnimationFactory", Me)
         End If
         End Sub
@@ -90,16 +90,16 @@ Namespace AllBinary
     
 
         Public Overloads Overrides Function getInstance(ByVal instanceId As Integer) As Animation
-        Dim sprite As Sprite = Me.f_animationFactorySpriteScaleUtil.createImage(Me.getImage(), Me.f_animationFactoryInitializationVisitor.f_width, Me.f_animationFactoryInitializationVisitor.f_height, Me.f_scaleProperties.f_scaleWidth, Me.f_scaleProperties.f_scaleHeight)
+        Dim sprite_ As Sprite = Me.f_animationFactorySpriteScaleUtil.createImage(Me.getImage(), Me.f_animationFactoryInitializationVisitor.f_width, Me.f_animationFactoryInitializationVisitor.f_height, Me.f_scaleProperties.f_scaleWidth, Me.f_scaleProperties.f_scaleHeight)
         If (Me.f_animationFactoryInitializationVisitor.f_dx <> 0) OrElse (Me.f_animationFactoryInitializationVisitor.f_dy <> 0) Then
-            Return New AllBinaryAdjustedSpriteRotationAnimation(sprite, Me.getImage(), Me.f_animationFactoryInitializationVisitor.f_dx, Me.f_animationFactoryInitializationVisitor.f_dy, Me.f_animationBehaviorFactory.getOrCreateInstance())
+            Return New AllBinaryAdjustedSpriteRotationAnimation(sprite_, Me.getImage(), Me.f_animationFactoryInitializationVisitor.f_dx, Me.f_animationFactoryInitializationVisitor.f_dy, Me.f_animationBehaviorFactory.getOrCreateInstance())
         Else
-            Return New AllBinarySpriteRotationAnimation(sprite, Me.getImage(), Me.f_animationBehaviorFactory.getOrCreateInstance())
+            Return New AllBinarySpriteRotationAnimation(sprite_, Me.getImage(), Me.f_animationBehaviorFactory.getOrCreateInstance())
         End If
         End Function
     
 
-        Public Overridable Overloads Function getInstanceAnimation(ByVal animationInterface As Animation) As Animation
+        Public Overridable Overloads Function getInstanceAnimation(ByVal animationInterface_ As Animation) As Animation
         Return Me.getInstance(0)
         End Function
 

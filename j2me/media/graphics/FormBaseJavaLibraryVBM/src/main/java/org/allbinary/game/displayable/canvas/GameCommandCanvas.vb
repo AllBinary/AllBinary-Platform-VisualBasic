@@ -89,13 +89,13 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Sub updateMeasurement(ByVal graphics As Graphics)
+        Public Overridable Overloads Sub updateMeasurement(ByVal graphics_ As Graphics)
         Try
-            Dim font As Font = graphics.getFont()
-            Me.f_logUtil.putF(JR.toString(New StringMaker().append(Me.f_commonStrings.f_START).append(Me.f_canvasStrings.f_FD_WIDTH).appendint(MyFontProcessor.defaultCharWidth(font)).append(Me.f_canvasStrings.f_FD_HEIGHT).appendint(font.getHeight())), Me, Me.f_canvasStrings.f_UPDATE_MEASUREMENT)
-            Me.f_fontHeight = font.getHeight()
-            Dim rectangle As Rectangle = Me.createRectangle(Me.f_menuForm.size())
-            Me.f_menuForm.init(rectangle, FormTypeFactory.getInstance().f_VERTICAL_CENTER_FORM)
+            Dim font_ As Font = graphics_.getFont()
+            Me.f_logUtil.putF(JR.toString(New StringMaker().append(Me.f_commonStrings.f_START).append(Me.f_canvasStrings.f_FD_WIDTH).appendint(MyFontProcessor.defaultCharWidth(font_)).append(Me.f_canvasStrings.f_FD_HEIGHT).appendint(font_.getHeight())), Me, Me.f_canvasStrings.f_UPDATE_MEASUREMENT)
+            Me.f_fontHeight = font_.getHeight()
+            Dim rectangle_ As Rectangle = Me.createRectangle(Me.f_menuForm.size())
+            Me.f_menuForm.init(rectangle_, FormTypeFactory.getInstance().f_VERTICAL_CENTER_FORM)
             Me.update()
         Catch jex2 As System.Exception
             Dim jt2 As Object = JR.throwable(jex2)
@@ -115,7 +115,7 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Sub onDisplayChangeEvent(ByVal displayChangeEvent As DisplayChangeEvent)
+        Public Overridable Overloads Sub onDisplayChangeEvent(ByVal displayChangeEvent_ As DisplayChangeEvent)
         Me.f_logUtil.putF(JR.toString(New StringMaker().append(Me.f_commonStrings.f_START).append(JR.toString(DisplayInfoSingleton.getInstance()))), Me, Me.f_canvasStrings.f_ON_DISPLAY_CHANGE_EVENT)
         Me.f_myFontProcessor = Me.f_updateMyFontProcessor
         End Sub
@@ -141,17 +141,17 @@ Namespace AllBinary
 
         Public Overridable Overloads Function createForm() As ScrollSelectionForm
         Dim items As ABCustomItem() = New CommandTextItemArrayFactory(New AllCommandsVisitor()).getInstance(Me.getCommandStack(), Me.f_backgroundBasicColor, Me.f_foregroundBasicColor)
-        Dim rectangle As Rectangle = Me.createRectangle(items.Length)
-        Return CommandCurrentSelectionFormFactory.getInstance(StringUtil.getInstance().f_EMPTY_STRING, items, rectangle, FormTypeFactory.getInstance().f_VERTICAL_CENTER_FORM, 15, False, Me.f_backgroundBasicColor, Me.f_foregroundBasicColor)
+        Dim rectangle_ As Rectangle = Me.createRectangle(items.Length)
+        Return CommandCurrentSelectionFormFactory.getInstance(StringUtil.getInstance().f_EMPTY_STRING, items, rectangle_, FormTypeFactory.getInstance().f_VERTICAL_CENTER_FORM, 15, False, Me.f_backgroundBasicColor, Me.f_foregroundBasicColor)
         End Function
     
 
         Public Overridable Overloads Function createRectangle(ByVal size As Integer) As Rectangle
         Dim height As Integer = size * Me.f_fontHeight
         Dim startY As Integer = ((Me.f_displayInfo.getLastHeight() * 2) \ 3) - height
-        Dim pointFactory As PointFactory = PointFactory.getInstance()
-        Dim rectangle As Rectangle = New Rectangle(pointFactory.createXY(30, startY), Me.f_displayInfo.getLastWidth() - 30, startY)
-        Return rectangle
+        Dim pointFactory_ As PointFactory = PointFactory.getInstance()
+        Dim rectangle_ As Rectangle = New Rectangle(pointFactory_.createXY(30, startY), Me.f_displayInfo.getLastWidth() - 30, startY)
+        Return rectangle_
         End Function
     
 
@@ -216,11 +216,11 @@ Namespace AllBinary
 
         Public Overloads Sub addGameKeyEvent(ByVal keyCode As Integer, ByVal deviceId As Integer, ByVal repeated As Boolean)
         Try
-            Dim gameKey As GameKey = Me.f_inputToGameKeyMapping.getInstanceForCanvas(Me, keyCode)
-            If Not JR.same(gameKey, Me.f_gameKeyFactory.f_NONE) Then
-                Dim gameKeyEvent As GameKeyEvent = Me.f_gameKeyEventFactory.getInstanceForInput(Me, gameKey)
-                Me.f_downGameKeyEventHandler.fireEvent(gameKeyEvent)
-                Me.f_downGameKeyEventHandler.getInstanceForDevice(deviceId).fireEvent(gameKeyEvent)
+            Dim gameKey_ As GameKey = Me.f_inputToGameKeyMapping.getInstanceForCanvas(Me, keyCode)
+            If Not JR.same(gameKey_, Me.f_gameKeyFactory.f_NONE) Then
+                Dim gameKeyEvent_ As GameKeyEvent = Me.f_gameKeyEventFactory.getInstanceForInput(Me, gameKey_)
+                Me.f_downGameKeyEventHandler.fireEvent(gameKeyEvent_)
+                Me.f_downGameKeyEventHandler.getInstanceForDevice(deviceId).fireEvent(gameKeyEvent_)
             Else
                 Me.f_logUtil.putF(JR.toString(New StringMaker().append(Me.f_gameInputStrings.f_NO_KEY).appendint(keyCode)), Me, Me.f_gameInputStrings.f_ADD_KEY_EVENT)
             End If
@@ -238,11 +238,11 @@ Namespace AllBinary
 
         Public Overloads Sub removeGameKeyEvent(ByVal keyCode As Integer, ByVal deviceId As Integer, ByVal repeated As Boolean)
         Try
-            Dim gameKey As GameKey = Me.f_inputToGameKeyMapping.getInstanceForCanvas(Me, keyCode)
-            If Not JR.same(gameKey, Me.f_gameKeyFactory.f_NONE) Then
-                Dim gameKeyEvent As GameKeyEvent = Me.f_gameKeyEventFactory.getInstanceForInput(Me, gameKey)
-                Me.f_upGameKeyEventHandler.fireEvent(gameKeyEvent)
-                Me.f_upGameKeyEventHandler.getInstanceForDevice(deviceId).fireEvent(gameKeyEvent)
+            Dim gameKey_ As GameKey = Me.f_inputToGameKeyMapping.getInstanceForCanvas(Me, keyCode)
+            If Not JR.same(gameKey_, Me.f_gameKeyFactory.f_NONE) Then
+                Dim gameKeyEvent_ As GameKeyEvent = Me.f_gameKeyEventFactory.getInstanceForInput(Me, gameKey_)
+                Me.f_upGameKeyEventHandler.fireEvent(gameKeyEvent_)
+                Me.f_upGameKeyEventHandler.getInstanceForDevice(deviceId).fireEvent(gameKeyEvent_)
             Else
                 Me.f_logUtil.putF(JR.toString(New StringMaker().append(Me.f_gameInputStrings.f_NO_KEY).appendint(keyCode)), Me, Me.f_gameInputStrings.f_REMOVE_KEY_EVENT)
             End If
@@ -258,9 +258,9 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overloads Overrides Sub paint(ByVal graphics As Graphics)
-        Me.f_myFontProcessor.process(graphics)
-        Me.f_menuPaintable.paint(graphics)
+        Public Overloads Overrides Sub paint(ByVal graphics_ As Graphics)
+        Me.f_myFontProcessor.process(graphics_)
+        Me.f_menuPaintable.paint(graphics_)
         Me.f_repaintBehavior.repaint(Me)
         End Sub
     

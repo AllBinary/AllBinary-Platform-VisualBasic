@@ -24,28 +24,28 @@ Namespace AllBinary
         Public f_imageComparatorConstraintsInterface As ImageComparatorConstraintsInterface
     
 
-        Public Sub New(ByVal imageComparatorConstraintsInterface As ImageComparatorConstraintsInterface)
-        Me.f_imageComparatorConstraintsInterface = imageComparatorConstraintsInterface
+        Public Sub New(ByVal imageComparatorConstraintsInterface_ As ImageComparatorConstraintsInterface)
+        Me.f_imageComparatorConstraintsInterface = imageComparatorConstraintsInterface_
         End Sub
     
 
-        Public Overloads Sub process(ByVal imageComparisonInfo As ImageComparisonResult, ByVal point As GPoint)
-        Dim isCollsionWithAvoidRectangles As Boolean = Me.f_imageComparatorConstraintsInterface.isCollisionWithAvoidRectangles(point)
+        Public Overloads Sub process(ByVal imageComparisonInfo As ImageComparisonResult, ByVal point_ As GPoint)
+        Dim isCollsionWithAvoidRectangles As Boolean = Me.f_imageComparatorConstraintsInterface.isCollisionWithAvoidRectangles(point_)
         If Not (isCollsionWithAvoidRectangles) Then
-            Dim rgb1 As Integer = imageComparisonInfo.getBufferedImages()(0).getRGB(point.getX(), point.getY())
-            Dim rgb2 As Integer = imageComparisonInfo.getBufferedImages()(1).getRGB(point.getX(), point.getY())
-            Dim automaticCacheInterface As AutomaticCacheInterface = ColorCacheFactory.getInstance()
+            Dim rgb1 As Integer = imageComparisonInfo.getBufferedImages()(0).getRGB(point_.getX(), point_.getY())
+            Dim rgb2 As Integer = imageComparisonInfo.getBufferedImages()(1).getRGB(point_.getX(), point_.getY())
+            Dim automaticCacheInterface_ As AutomaticCacheInterface = ColorCacheFactory.getInstance()
             Dim colorInteger As Object = JInteger.valueOf(rgb1)
-            Dim colorCacheable As ColorCacheable = CType(automaticCacheInterface.[get](colorInteger), ColorCacheable)
-            Dim color As Color = colorCacheable.getColor()
+            Dim colorCacheable_ As ColorCacheable = CType(automaticCacheInterface_.[get](colorInteger), ColorCacheable)
+            Dim color_ As Color = colorCacheable_.getColor()
             Dim colorInteger2 As Object = JInteger.valueOf(rgb2)
-            Dim colorCacheable2 As ColorCacheable = CType(automaticCacheInterface.[get](colorInteger), ColorCacheable)
-            Dim color2 As Color = colorCacheable.getColor()
-            If Me.f_imageComparatorConstraintsInterface.isColorAllowed(0, point, color) OrElse Me.f_imageComparatorConstraintsInterface.isColorAllowed(1, point, color2) Then
+            Dim colorCacheable2 As ColorCacheable = CType(automaticCacheInterface_.[get](colorInteger), ColorCacheable)
+            Dim color2 As Color = colorCacheable_.getColor()
+            If Me.f_imageComparatorConstraintsInterface.isColorAllowed(0, point_, color_) OrElse Me.f_imageComparatorConstraintsInterface.isColorAllowed(1, point_, color2) Then
                 If JMath.abs(rgb1 - rgb2) <= imageComparisonInfo.getTolerance() Then
                     imageComparisonInfo.f_pixelsThatMatch += 1
                 Else
-                    imageComparisonInfo.add(PixelDeltaFactory.getInstance(point.getX(), point.getY(), rgb1, rgb2))
+                    imageComparisonInfo.add(PixelDeltaFactory.getInstance(point_.getX(), point_.getY(), rgb1, rgb2))
                 End If
             End If
         Else

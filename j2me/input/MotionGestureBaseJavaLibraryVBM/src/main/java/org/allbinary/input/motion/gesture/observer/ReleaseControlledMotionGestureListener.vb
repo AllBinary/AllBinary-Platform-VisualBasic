@@ -97,7 +97,7 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Sub onScrolledMotionGestureEvent(ByVal motionGestureEvent As MotionGestureEvent)
+        Public Overridable Overloads Sub onScrolledMotionGestureEvent(ByVal motionGestureEvent_ As MotionGestureEvent)
         End Sub
     
 
@@ -125,14 +125,14 @@ Namespace AllBinary
         If Me.f_isMouseGestureOccurring = False Then
         Return
         End If
-        Dim motionGestureInput As MotionGestureInput = ev.getMotionGesture()
-        If JR.same(motionGestureInput, TouchMotionGestureFactory.getInstance().f_PRESSED) Then
+        Dim motionGestureInput_ As MotionGestureInput = ev.getMotionGesture()
+        If JR.same(motionGestureInput_, TouchMotionGestureFactory.getInstance().f_PRESSED) Then
             Me.onPressedMotionGestureEvent(ev)
-        ElseIf JR.same(motionGestureInput, TouchMotionGestureFactory.getInstance().f_RELEASED) Then
+        ElseIf JR.same(motionGestureInput_, TouchMotionGestureFactory.getInstance().f_RELEASED) Then
             Me.released(ev)
         Else
-            If Not JR.same(Me.f_currentMotionGesture, motionGestureInput) Then
-                Me.f_currentMotionGesture = motionGestureInput
+            If Not JR.same(Me.f_currentMotionGesture, motionGestureInput_) Then
+                Me.f_currentMotionGesture = motionGestureInput_
                 Me.f_motionGestureCollection.add(ev.getMotionGesture())
             End If
         End If

@@ -33,8 +33,8 @@ Namespace AllBinary
         Public f_valueTotalDigits As Integer
     
 
-        Public Sub New(ByVal prependString As String, ByVal max As Integer, ByVal location As Integer, ByVal direction As Integer, ByVal bufferZone As Integer, ByVal basicColor As BasicColor)
-            MyBase.New(location, direction, bufferZone, basicColor)
+        Public Sub New(ByVal prependString As String, ByVal max As Integer, ByVal location As Integer, ByVal direction As Integer, ByVal bufferZone As Integer, ByVal basicColor_ As BasicColor)
+            MyBase.New(location, direction, bufferZone, basicColor_)
         
         Me.f_prependString = prependString
         Me.f_PREPEND_STRING = JString.toCharArray(prependString)
@@ -48,10 +48,10 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overloads Overrides Sub updateMeasurement(ByVal graphics As Graphics)
-        Dim font As Font = graphics.getFont()
-        Me.f_offset = font.stringWidth(Me.f_prependString) + MyFontProcessor.defaultCharWidth(font)
-        MyBase.updateMeasurement(graphics)
+        Public Overloads Overrides Sub updateMeasurement(ByVal graphics_ As Graphics)
+        Dim font_ As Font = graphics_.getFont()
+        Me.f_offset = font_.stringWidth(Me.f_prependString) + MyFontProcessor.defaultCharWidth(font_)
+        MyBase.updateMeasurement(graphics_)
         End Sub
     
 
@@ -80,24 +80,24 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Sub paint(ByVal graphics As Graphics)
-        MyBase.paintDX(graphics, Me.f_PREPEND_STRING, 0, Me.f_PREPEND_STRING.Length, Me.f_valueString, 0, Me.f_valueTotalDigits, Me.f_offset)
+        Public Overridable Overloads Sub paint(ByVal graphics_ As Graphics)
+        MyBase.paintDX(graphics_, Me.f_PREPEND_STRING, 0, Me.f_PREPEND_STRING.Length, Me.f_valueString, 0, Me.f_valueTotalDigits, Me.f_offset)
         End Sub
     
 
-        Public Overridable Overloads Sub paintXY(ByVal graphics As Graphics, ByVal x As Integer, ByVal y As Integer)
-        Me.f_myFontProcessor.process(graphics)
+        Public Overridable Overloads Sub paintXY(ByVal graphics_ As Graphics, ByVal x As Integer, ByVal y As Integer)
+        Me.f_myFontProcessor.process(graphics_)
         Dim charArray As Char() = Me.f_PREPEND_STRING
         Dim len As Integer = Me.f_PREPEND_STRING.Length
         Dim charArray2 As Char() = Me.f_valueString
         Dim len2 As Integer = Me.f_valueTotalDigits
-        Me.f_basicSetColorUtil.setBasicColorP(graphics, Me.getBasicColorP())
-        graphics.drawChars(charArray, 0, len, x, y, 0)
-        graphics.drawChars(charArray2, 0, len2, x - Me.f_offset, y, 0)
+        Me.f_basicSetColorUtil.setBasicColorP(graphics_, Me.getBasicColorP())
+        graphics_.drawChars(charArray, 0, len, x, y, 0)
+        graphics_.drawChars(charArray2, 0, len2, x - Me.f_offset, y, 0)
         End Sub
     
 
-        Public Overridable Overloads Sub paintThreed(ByVal graphics As Graphics)
+        Public Overridable Overloads Sub paintThreed(ByVal graphics_ As Graphics)
         End Sub
 
         Private Sub jimpl_PaintableInterface_paint_1(ByVal jp0 As Graphics) Implements PaintableInterface.paint

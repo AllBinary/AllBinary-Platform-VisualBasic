@@ -37,16 +37,16 @@ Namespace AllBinary
     
 
         Public Overloads Overrides Function isValid() As Object
-        Dim booleanFactory As BooleanFactory = BooleanFactory.getInstance()
-        Dim result As Object = booleanFactory.f_TRUE
-        Dim [string] As String = Me.f_textFieldItem.getString()
-        Dim textLength As Integer = JString.length([string])
+        Dim booleanFactory_ As BooleanFactory = BooleanFactory.getInstance()
+        Dim result As Object = booleanFactory_.f_TRUE
+        Dim string_ As String = Me.f_textFieldItem.getString()
+        Dim textLength As Integer = JString.length(string_)
         If ((textLength = 0) AndAlso Me.f_allowOnEmpty) OrElse ((textLength > Me.f_min) AndAlso (textLength < Me.f_max)) Then
         Else
             If textLength < Me.f_min Then
-                result = booleanFactory.f_FALSE
+                result = booleanFactory_.f_FALSE
             ElseIf textLength > Me.f_max Then
-                result = booleanFactory.f_FALSE
+                result = booleanFactory_.f_FALSE
             End If
         End If
         Return result
@@ -55,8 +55,8 @@ Namespace AllBinary
 
         Public Overloads Overrides Function toList() As BasicArrayList
         Dim list As BasicArrayList = New BasicArrayListD()
-        Dim [string] As String = Me.f_textFieldItem.getString()
-        Dim textLength As Integer = JString.length([string])
+        Dim string_ As String = Me.f_textFieldItem.getString()
+        Dim textLength As Integer = JString.length(string_)
         If (textLength > Me.f_min) AndAlso (textLength < Me.f_max) Then
         Else
             Dim label As String = Me.f_textFieldItem.getLabel()

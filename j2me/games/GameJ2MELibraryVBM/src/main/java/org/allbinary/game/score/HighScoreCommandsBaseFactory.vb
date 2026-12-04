@@ -35,11 +35,11 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Function isHighScoreCommand(ByVal command As Command) As Boolean
+        Public Overridable Overloads Function isHighScoreCommand(ByVal command_ As Command) As Boolean
         If True Then
         Dim index As Integer = Me.f_HIGH_SCORE_COMMANDS.Length - 1
         Do While index >= 0
-            If JR.same(command, Me.f_HIGH_SCORE_COMMANDS(index)) Then
+            If JR.same(command_, Me.f_HIGH_SCORE_COMMANDS(index)) Then
                 Return True
             End If
         jcontinue1:
@@ -51,11 +51,11 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Function getIndex(ByVal command As Command) As Integer
+        Public Overridable Overloads Function getIndex(ByVal command_ As Command) As Integer
         If True Then
         Dim index As Integer = Me.f_HIGH_SCORE_COMMANDS.Length - 1
         Do While index >= 0
-            If JR.same(command, Me.f_HIGH_SCORE_COMMANDS(index)) Then
+            If JR.same(command_, Me.f_HIGH_SCORE_COMMANDS(index)) Then
                 Return index
             End If
         jcontinue2:

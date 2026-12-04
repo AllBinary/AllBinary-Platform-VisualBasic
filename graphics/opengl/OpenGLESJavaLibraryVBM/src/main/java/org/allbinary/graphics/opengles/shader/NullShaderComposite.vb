@@ -34,8 +34,8 @@ Namespace AllBinary
         End Function
     
 
-        Public Sub New(ByVal requiresOpenGLVersion As String, ByVal shaderArray As Shader(), ByVal compositeShaderUpdater As CompositeShaderUpdater, ByVal shaderInitializer As ShaderInitializer, ByVal modelViewProjection As ModelViewProjection, ByVal colorOpenGLProcessor As OpenGLProcessor, ByVal vertexOpenGLProcessor As OpenGLProcessor, ByVal disableProgramShaderOpenGLProcessor As OpenGLProcessor)
-            MyBase.New(requiresOpenGLVersion, shaderArray, compositeShaderUpdater, shaderInitializer, modelViewProjection, colorOpenGLProcessor, vertexOpenGLProcessor, disableProgramShaderOpenGLProcessor)
+        Public Sub New(ByVal requiresOpenGLVersion As String, ByVal shaderArray As Shader(), ByVal compositeShaderUpdater_ As CompositeShaderUpdater, ByVal shaderInitializer_ As ShaderInitializer, ByVal modelViewProjection_ As ModelViewProjection, ByVal colorOpenGLProcessor As OpenGLProcessor, ByVal vertexOpenGLProcessor As OpenGLProcessor, ByVal disableProgramShaderOpenGLProcessor As OpenGLProcessor)
+            MyBase.New(requiresOpenGLVersion, shaderArray, compositeShaderUpdater_, shaderInitializer_, modelViewProjection_, colorOpenGLProcessor, vertexOpenGLProcessor, disableProgramShaderOpenGLProcessor)
         
         Me.f_useProgramShaderOpenGLProcessor = NullOpenGLProcessorFactory.getInstance()
         End Sub
@@ -48,7 +48,7 @@ Namespace AllBinary
             MyBase.New(ja1, ja2, ja3, ja4, ja5, ja6, ja7, ja8)
         End Sub
 
-        Public Overloads Overrides Sub init(ByVal gl As GL10)
+        Public Overloads Overrides Sub init(ByVal gl_ As GL10)
         End Sub
     End Class
 

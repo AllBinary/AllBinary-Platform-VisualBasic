@@ -34,8 +34,8 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Sub add(ByVal htmlTag As HtmlTag)
-        Me.f_htmlTagVector.add(htmlTag)
+        Public Overridable Overloads Sub add(ByVal htmlTag_ As HtmlTag)
+        Me.f_htmlTagVector.add(htmlTag_)
         End Sub
     
 

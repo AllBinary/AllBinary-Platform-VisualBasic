@@ -53,11 +53,11 @@ Namespace AllBinary
         End Sub
     
 
-        Public Sub New(ByVal workAreaJTreeJPanel As WorkAreaJTreeJPanel, ByVal dimension As Dimension, ByVal x As Integer, ByVal y As Integer)
+        Public Sub New(ByVal workAreaJTreeJPanel_ As WorkAreaJTreeJPanel, ByVal dimension As Dimension, ByVal x As Integer, ByVal y As Integer)
             Me.jfields_CanvasJPanel()
         Me.f_grid = New Grid()
         Try
-            Me.f_workAreaJTreeJPanel = workAreaJTreeJPanel
+            Me.f_workAreaJTreeJPanel = workAreaJTreeJPanel_
             Me.initComponents()
             Me.initMyComponents()
             Me.setSize(dimension)
@@ -76,16 +76,16 @@ Namespace AllBinary
         End Sub
     
 
-        Public Sub New(ByVal workAreaJTreeJPanel As WorkAreaJTreeJPanel, ByVal dimension As Dimension, ByVal canvasDom As CanvasDom)
+        Public Sub New(ByVal workAreaJTreeJPanel_ As WorkAreaJTreeJPanel, ByVal dimension As Dimension, ByVal canvasDom_ As CanvasDom)
             Me.jfields_CanvasJPanel()
-        Me.f_grid = New Grid(canvasDom.getGrid())
+        Me.f_grid = New Grid(canvasDom_.getGrid())
         Try
-            Me.f_workAreaJTreeJPanel = workAreaJTreeJPanel
+            Me.f_workAreaJTreeJPanel = workAreaJTreeJPanel_
             Me.initComponents()
             Me.initMyComponents()
             Me.setSize(dimension)
-            Me.setCanvasSize(canvasDom.getDimension().getWidth(), canvasDom.getDimension().getHeight())
-            Me.f_graphicItemHashMap = canvasDom.getGraphicItemHashMap()
+            Me.setCanvasSize(canvasDom_.getDimension().getWidth(), canvasDom_.getDimension().getHeight())
+            Me.f_graphicItemHashMap = canvasDom_.getGraphicItemHashMap()
             Dim graphicItemArray As Object() = Me.f_graphicItemHashMap.keySet().toArray()
             Dim size As Integer = graphicItemArray.Length
             If True Then
@@ -99,7 +99,7 @@ Namespace AllBinary
             End If
             jbreak1:
             Me.repaint()
-            Me.setAngle(canvasDom.getAngle())
+            Me.setAngle(canvasDom_.getAngle())
             Me.f_workAreaJTreeJPanel.updateTree()
             Me.f_workAreaJTreeJPanel.expand()
             Me.f_workAreaJTreeJPanel.repaint()
@@ -164,8 +164,8 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Sub setGrid(ByVal point As GPoint)
-        Me.setGrid(point.getX(), point.getY())
+        Public Overridable Overloads Sub setGrid(ByVal point_ As GPoint)
+        Me.setGrid(point_.getX(), point_.getY())
         End Sub
     
 
@@ -266,9 +266,9 @@ Namespace AllBinary
         Dim index As Integer = 0
         Do While index < size
             Dim item As GraphicItemInterface = CType(Me.getGraphicItemHashMap().[get](graphicItemArray(index)), GraphicItemInterface)
-            Dim basicArrayList As BasicArrayList = VectorExplosionGenerator.getInstance().createList(item.getPointsInterface().getPoints(), howMuch, VectorExplosionGenerator.getInstance().f_RANDOM)
+            Dim basicArrayList_ As BasicArrayList = VectorExplosionGenerator.getInstance().createList(item.getPointsInterface().getPoints(), howMuch, VectorExplosionGenerator.getInstance().f_RANDOM)
             Dim newPoints As Points = New Points()
-            newPoints.addPoints(basicArrayList)
+            newPoints.addPoints(basicArrayList_)
             item.setPointsInterface(newPoints)
             Dim angleDelta As Integer = RandomRotationFactory.getInstance().getNextRandomAngle(howMuch)
             item.setAngle(angleDelta)
@@ -289,9 +289,9 @@ Namespace AllBinary
         Dim index As Integer = 0
         Do While index < size
             Dim item As GraphicItemInterface = CType(Me.getGraphicItemHashMap().[get](graphicItemArray(index)), GraphicItemInterface)
-            Dim basicArrayList As BasicArrayList = VectorMirrorGenerator.getInstance().getInstance(item.getPointsInterface().getPoints(), width)
+            Dim basicArrayList_ As BasicArrayList = VectorMirrorGenerator.getInstance().getInstance(item.getPointsInterface().getPoints(), width)
             Dim newPoints As Points = New Points()
-            newPoints.addPoints(basicArrayList)
+            newPoints.addPoints(basicArrayList_)
             item.setPointsInterface(newPoints)
         jcontinue6:
             index += 1
@@ -383,7 +383,7 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Sub drawItems(ByVal graphics As Graphics)
+        Public Overridable Overloads Sub drawItems(ByVal graphics_ As Graphics)
         Dim angleDouble As Object = JR.boxDouble(Me.f_angle)
         Dim graphicItemArray As Object() = Me.getGraphicItemHashMap().keySet().toArray()
         Dim size As Integer = graphicItemArray.Length
@@ -391,7 +391,7 @@ Namespace AllBinary
         Dim index As Integer = 0
         Do While index < size
             Dim item As GraphicItemInterface = CType(Me.getGraphicItemHashMap().[get](graphicItemArray(index)), GraphicItemInterface)
-            item.paint(graphics, angleDouble, Me.getCanvasDimension(), Me.getXPixelsPerWorkAreaPixel(), Me.getYPixelsPerWorkAreaPixel())
+            item.paint(graphics_, angleDouble, Me.getCanvasDimension(), Me.getXPixelsPerWorkAreaPixel(), Me.getYPixelsPerWorkAreaPixel())
         jcontinue8:
             index += 1
         Loop
@@ -400,18 +400,18 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Sub drawGrid(ByVal graphics As Graphics)
+        Public Overridable Overloads Sub drawGrid(ByVal graphics_ As Graphics)
         Dim xAdjust As Integer = (Me.getWidth() Mod Me.getXPixelsPerWorkAreaPixel()) \ 2
         Dim yAdjust As Integer = (Me.getHeight() Mod Me.getYPixelsPerWorkAreaPixel()) \ 2
         Dim xLeft As Integer = xAdjust
         Dim yUpper As Integer = yAdjust
         Dim xRight As Integer = Me.getWidth() - xAdjust
         Dim yLower As Integer = Me.getHeight() - yAdjust
-        graphics.setColor(CanvasJPanel.f_gridColor)
+        graphics_.setColor(CanvasJPanel.f_gridColor)
         If True Then
         Dim value As Integer = yAdjust
         Do While value <= (Me.getHeight() - yAdjust)
-            graphics.drawLine(xLeft, value, xRight, value)
+            graphics_.drawLine(xLeft, value, xRight, value)
         jcontinue9:
             value = value + Me.getYPixelsPerWorkAreaPixel()
         Loop
@@ -420,7 +420,7 @@ Namespace AllBinary
         If True Then
         Dim value As Integer = xAdjust
         Do While value <= (Me.getWidth() - xAdjust)
-            graphics.drawLine(value, yUpper, value, yLower)
+            graphics_.drawLine(value, yUpper, value, yLower)
         jcontinue10:
             value = value + Me.getYPixelsPerWorkAreaPixel()
         Loop
@@ -429,17 +429,17 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Sub paint(ByVal graphics As Graphics)
+        Public Overridable Overloads Sub paint(ByVal graphics_ As Graphics)
         Try
             If Me.getGrid().f_isChanged Then
-                graphics.setColor(CanvasJPanel.f_backgroundColor)
-                graphics.fillRect(0, 0, Me.getWidth(), Me.getHeight())
+                graphics_.setColor(CanvasJPanel.f_backgroundColor)
+                graphics_.fillRect(0, 0, Me.getWidth(), Me.getHeight())
                 If ((Me.getGrid().getZoom() > 2) AndAlso Me.getGrid().f_isGridOn) AndAlso Me.getGrid().f_isGridPossible Then
                     Me.setDefaultGrid()
-                    Me.drawGrid(graphics)
+                    Me.drawGrid(graphics_)
                 End If
-                Me.drawItems(graphics)
-                graphics.drawString(JR.toString(JR.boxDouble(Me.getAngle())), Me.getWidth() - 75, Me.getHeight() - 15)
+                Me.drawItems(graphics_)
+                graphics_.drawString(JR.toString(JR.boxDouble(Me.getAngle())), Me.getWidth() - 75, Me.getHeight() - 15)
                 Me.f_grid.f_isChanged = False
             End If
         Catch jex5 As System.Exception
@@ -471,16 +471,16 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Sub mouseClicked(ByVal mouseEvent As MouseEvent)
-        StatusFactory.getInstance().setStatusNoLog(JR.str(MouseStrings.getInstance().f_MOUSE_CLICKED_LABEL) & JR.str(Me.logMouseEvent(mouseEvent)))
+        Public Overridable Overloads Sub mouseClicked(ByVal mouseEvent_ As MouseEvent)
+        StatusFactory.getInstance().setStatusNoLog(JR.str(MouseStrings.getInstance().f_MOUSE_CLICKED_LABEL) & JR.str(Me.logMouseEvent(mouseEvent_)))
         If (Me.getSelectedTool() IsNot Nothing) AndAlso Me.getSelectedTool().isActive() Then
             Dim graphicItem As GraphicItemInterface = Me.getSelectedTool()
-            graphicItem.mouseClicked(mouseEvent, Me.getXPixelsPerWorkAreaPixel(), Me.getYPixelsPerWorkAreaPixel())
+            graphicItem.mouseClicked(mouseEvent_, Me.getXPixelsPerWorkAreaPixel(), Me.getYPixelsPerWorkAreaPixel())
         Else
             Me.setNewTool()
             Dim graphicItem As GraphicItemInterface = Me.getSelectedTool()
             If graphicItem IsNot Nothing Then
-                graphicItem.mouseClicked(mouseEvent, Me.getXPixelsPerWorkAreaPixel(), Me.getYPixelsPerWorkAreaPixel())
+                graphicItem.mouseClicked(mouseEvent_, Me.getXPixelsPerWorkAreaPixel(), Me.getYPixelsPerWorkAreaPixel())
             End If
         End If
         Me.f_grid.f_isChanged = True
@@ -491,21 +491,21 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Sub mouseEntered(ByVal mouseEvent As MouseEvent)
-        StatusFactory.getInstance().setStatusNoLog(Me.logMouseEvent(mouseEvent))
+        Public Overridable Overloads Sub mouseEntered(ByVal mouseEvent_ As MouseEvent)
+        StatusFactory.getInstance().setStatusNoLog(Me.logMouseEvent(mouseEvent_))
         End Sub
     
 
-        Public Overridable Overloads Sub mouseExited(ByVal mouseEvent As MouseEvent)
-        StatusFactory.getInstance().setStatusNoLog(Me.logMouseEvent(mouseEvent))
+        Public Overridable Overloads Sub mouseExited(ByVal mouseEvent_ As MouseEvent)
+        StatusFactory.getInstance().setStatusNoLog(Me.logMouseEvent(mouseEvent_))
         End Sub
     
 
-        Public Overridable Overloads Sub mousePressed(ByVal mouseEvent As MouseEvent)
-        StatusFactory.getInstance().setStatusNoLog(JR.str(MouseStrings.getInstance().f_MOUSE_PRESSED_LABEL) & JR.str(Me.logMouseEvent(mouseEvent)))
+        Public Overridable Overloads Sub mousePressed(ByVal mouseEvent_ As MouseEvent)
+        StatusFactory.getInstance().setStatusNoLog(JR.str(MouseStrings.getInstance().f_MOUSE_PRESSED_LABEL) & JR.str(Me.logMouseEvent(mouseEvent_)))
         If Me.getSelectedTool() IsNot Nothing Then
             Dim graphicItem As GraphicItemInterface = Me.getSelectedTool()
-            graphicItem.mousePressed(mouseEvent, Me.getXPixelsPerWorkAreaPixel(), Me.getYPixelsPerWorkAreaPixel())
+            graphicItem.mousePressed(mouseEvent_, Me.getXPixelsPerWorkAreaPixel(), Me.getYPixelsPerWorkAreaPixel())
         End If
         Me.requestFocus()
         Me.f_grid.f_isChanged = True
@@ -513,11 +513,11 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Sub mouseReleased(ByVal mouseEvent As MouseEvent)
-        StatusFactory.getInstance().setStatusNoLog(JR.str(MouseStrings.getInstance().f_MOUSE_RELEASED_LABEL) & JR.str(Me.logMouseEvent(mouseEvent)))
+        Public Overridable Overloads Sub mouseReleased(ByVal mouseEvent_ As MouseEvent)
+        StatusFactory.getInstance().setStatusNoLog(JR.str(MouseStrings.getInstance().f_MOUSE_RELEASED_LABEL) & JR.str(Me.logMouseEvent(mouseEvent_)))
         Dim graphicItem As GraphicItemInterface = Me.getSelectedTool()
         If graphicItem IsNot Nothing Then
-            graphicItem.mouseReleased(mouseEvent, Me.getXPixelsPerWorkAreaPixel(), Me.getYPixelsPerWorkAreaPixel())
+            graphicItem.mouseReleased(mouseEvent_, Me.getXPixelsPerWorkAreaPixel(), Me.getYPixelsPerWorkAreaPixel())
         End If
         Me.requestFocus()
         Me.f_grid.f_isChanged = True
@@ -525,11 +525,11 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Sub mouseDragged(ByVal mouseEvent As MouseEvent)
-        StatusFactory.getInstance().setStatusNoLog(JR.str(MouseStrings.getInstance().f_MOUSE_DRAGGED_LABEL) & JR.str(Me.logMouseEvent(mouseEvent)))
+        Public Overridable Overloads Sub mouseDragged(ByVal mouseEvent_ As MouseEvent)
+        StatusFactory.getInstance().setStatusNoLog(JR.str(MouseStrings.getInstance().f_MOUSE_DRAGGED_LABEL) & JR.str(Me.logMouseEvent(mouseEvent_)))
         Dim graphicItem As GraphicItemInterface = Me.getSelectedTool()
         If graphicItem IsNot Nothing Then
-            graphicItem.mouseDragged(mouseEvent, Me.getXPixelsPerWorkAreaPixel(), Me.getYPixelsPerWorkAreaPixel())
+            graphicItem.mouseDragged(mouseEvent_, Me.getXPixelsPerWorkAreaPixel(), Me.getYPixelsPerWorkAreaPixel())
         End If
         Me.requestFocus()
         Me.f_grid.f_isChanged = True
@@ -537,11 +537,11 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Sub mouseMoved(ByVal mouseEvent As MouseEvent)
-        StatusFactory.getInstance().setStatusNoLog(JR.str(MouseStrings.getInstance().f_MOUSE_MOVED_LABEL) & JR.str(Me.logMouseEvent(mouseEvent)))
+        Public Overridable Overloads Sub mouseMoved(ByVal mouseEvent_ As MouseEvent)
+        StatusFactory.getInstance().setStatusNoLog(JR.str(MouseStrings.getInstance().f_MOUSE_MOVED_LABEL) & JR.str(Me.logMouseEvent(mouseEvent_)))
         If (Me.getSelectedTool() IsNot Nothing) AndAlso Me.getSelectedTool().isActive() Then
             Dim graphicItem As GraphicItemInterface = Me.getSelectedTool()
-            graphicItem.mouseMoved(mouseEvent, Me.getXPixelsPerWorkAreaPixel(), Me.getYPixelsPerWorkAreaPixel())
+            graphicItem.mouseMoved(mouseEvent_, Me.getXPixelsPerWorkAreaPixel(), Me.getYPixelsPerWorkAreaPixel())
         End If
         Me.requestFocus()
         Me.f_grid.f_isChanged = True
@@ -549,18 +549,18 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overloads Function logMouseEvent(ByVal mouseEvent As MouseEvent) As String
+        Public Overloads Function logMouseEvent(ByVal mouseEvent_ As MouseEvent) As String
         Dim stringBuffer As StringMaker = New StringMaker()
         stringBuffer.append(PositionStrings.getInstance().f_X_LABEL)
-        stringBuffer.appendint(mouseEvent.getX() \ Me.getXPixelsPerWorkAreaPixel())
+        stringBuffer.appendint(mouseEvent_.getX() \ Me.getXPixelsPerWorkAreaPixel())
         stringBuffer.append(CommonSeps.getInstance().f_SPACE)
         stringBuffer.append(PositionStrings.getInstance().f_Y_LABEL)
-        stringBuffer.appendint(mouseEvent.getY() \ Me.getYPixelsPerWorkAreaPixel())
+        stringBuffer.appendint(mouseEvent_.getY() \ Me.getYPixelsPerWorkAreaPixel())
         Return JR.toString(stringBuffer)
         End Function
     
 
-        Public Overridable Overloads Sub keyPressed(ByVal keyEvent As KeyEvent)
+        Public Overridable Overloads Sub keyPressed(ByVal keyEvent_ As KeyEvent)
         StatusFactory.getInstance().setStatus("Key Pressed")
         Try
             Dim graphicItemArray As Object() = Me.f_graphicItemHashMap.keySet().toArray()
@@ -568,17 +568,17 @@ Namespace AllBinary
             If True Then
             Dim index As Integer = 0
             Do While index < size
-                Dim graphicItemInterface As GraphicItemInterface = CType(Me.f_graphicItemHashMap.[get](graphicItemArray(index)), GraphicItemInterface)
-                Dim keyCode As Integer = keyEvent.getKeyCode()
-                If graphicItemInterface.isActive() Then
-                    If keyCode = keyEvent.f_VK_UP Then
-                        graphicItemInterface.translate(0, -1)
-                    ElseIf keyCode = keyEvent.f_VK_DOWN Then
-                        graphicItemInterface.translate(0, 1)
-                    ElseIf keyCode = keyEvent.f_VK_LEFT Then
-                        graphicItemInterface.translate(-1, 0)
-                    ElseIf keyCode = keyEvent.f_VK_RIGHT Then
-                        graphicItemInterface.translate(1, 0)
+                Dim graphicItemInterface_ As GraphicItemInterface = CType(Me.f_graphicItemHashMap.[get](graphicItemArray(index)), GraphicItemInterface)
+                Dim keyCode As Integer = keyEvent_.getKeyCode()
+                If graphicItemInterface_.isActive() Then
+                    If keyCode = keyEvent_.f_VK_UP Then
+                        graphicItemInterface_.translate(0, -1)
+                    ElseIf keyCode = keyEvent_.f_VK_DOWN Then
+                        graphicItemInterface_.translate(0, 1)
+                    ElseIf keyCode = keyEvent_.f_VK_LEFT Then
+                        graphicItemInterface_.translate(-1, 0)
+                    ElseIf keyCode = keyEvent_.f_VK_RIGHT Then
+                        graphicItemInterface_.translate(1, 0)
                     End If
                 End If
             jcontinue11:
@@ -590,8 +590,8 @@ Namespace AllBinary
             Dim jt6 As Object = JR.throwable(jex6)
             If TypeOf jt6 Is JException Then
                 Dim e As JException = jt6
-            Dim commonStrings As CommonStrings = CommonStrings.getInstance()
-            Me.f_logUtil.put(commonStrings.f_EXCEPTION, Me, Me.f_gameInputStrings.f_KEY_PRESSED, e)
+            Dim commonStrings_ As CommonStrings = CommonStrings.getInstance()
+            Me.f_logUtil.put(commonStrings_.f_EXCEPTION, Me, Me.f_gameInputStrings.f_KEY_PRESSED, e)
             Else
                 Throw
             End If
@@ -599,7 +599,7 @@ Namespace AllBinary
         If (Me.getSelectedTool() IsNot Nothing) AndAlso Me.getSelectedTool().isActive() Then
             StatusFactory.getInstance().setStatus("Key Pressed for Tool")
             Dim graphicItem As GraphicItemInterface = Me.getSelectedTool()
-            graphicItem.keyPressed(keyEvent)
+            graphicItem.keyPressed(keyEvent_)
         Else
             Me.setNewTool()
         End If
@@ -608,11 +608,11 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Sub keyReleased(ByVal keyEvent As KeyEvent)
+        Public Overridable Overloads Sub keyReleased(ByVal keyEvent_ As KeyEvent)
         End Sub
     
 
-        Public Overridable Overloads Sub keyTyped(ByVal keyEvent As KeyEvent)
+        Public Overridable Overloads Sub keyTyped(ByVal keyEvent_ As KeyEvent)
         End Sub
     
 
@@ -625,20 +625,20 @@ Namespace AllBinary
     
 
         Public Overridable Overloads Sub deselect(ByVal evt As MyGraphicItemEvent)
-        Dim graphicItemInterface As GraphicItemInterface = CType(Me.getGraphicItemHashMap().[get](evt.getTreeNode()), GraphicItemInterface)
-        If graphicItemInterface IsNot Nothing Then
-            graphicItemInterface.setColor(Color.f_WHITE)
-            graphicItemInterface.deactivate()
+        Dim graphicItemInterface_ As GraphicItemInterface = CType(Me.getGraphicItemHashMap().[get](evt.getTreeNode()), GraphicItemInterface)
+        If graphicItemInterface_ IsNot Nothing Then
+            graphicItemInterface_.setColor(Color.f_WHITE)
+            graphicItemInterface_.deactivate()
             Me.f_workAreaJTreeJPanel.repaint()
         End If
         End Sub
     
 
         Public Overridable Overloads Sub highlight(ByVal evt As MyGraphicItemEvent)
-        Dim graphicItemInterface As GraphicItemInterface = CType(Me.getGraphicItemHashMap().[get](evt.getTreeNode()), GraphicItemInterface)
-        If graphicItemInterface IsNot Nothing Then
-            graphicItemInterface.setColor(Color.f_YELLOW)
-            graphicItemInterface.activate()
+        Dim graphicItemInterface_ As GraphicItemInterface = CType(Me.getGraphicItemHashMap().[get](evt.getTreeNode()), GraphicItemInterface)
+        If graphicItemInterface_ IsNot Nothing Then
+            graphicItemInterface_.setColor(Color.f_YELLOW)
+            graphicItemInterface_.activate()
             Me.f_workAreaJTreeJPanel.repaint()
         End If
         End Sub

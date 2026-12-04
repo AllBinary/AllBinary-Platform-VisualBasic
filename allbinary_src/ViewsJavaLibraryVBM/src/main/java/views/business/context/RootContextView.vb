@@ -30,12 +30,12 @@ Namespace AllBinary
         End Sub
     
 
-        Public Sub New(ByVal transformInfoInterface As TransformInfoInterface)
-            MyBase.New(transformInfoInterface)
+        Public Sub New(ByVal transformInfoInterface_ As TransformInfoInterface)
+            MyBase.New(transformInfoInterface_)
             Me.jfields_RootContextView()
         
         If LogConfigTypes.f_LOGGING.contains(LogConfigTypeFactory.getInstance().f_VIEW) Then
-            Me.f_logUtil.putF("View Name: " & JR.str(transformInfoInterface.getName()), Me, "RootContextView()")
+            Me.f_logUtil.putF("View Name: " & JR.str(transformInfoInterface_.getName()), Me, "RootContextView()")
         End If
         End Sub
     
@@ -73,8 +73,8 @@ Namespace AllBinary
             If componentsVector.size() > 1 Then
                 Throw JR.toThrow(New JException("To Many Root Template Views: " & JR.str(componentsVector.size())))
             End If
-            Dim transformInfoInterface As TransformInfo = CType(componentsVector.[get](0), TransformInfo)
-            Dim viewName As String = transformInfoInterface.getName()
+            Dim transformInfoInterface_ As TransformInfo = CType(componentsVector.[get](0), TransformInfo)
+            Dim viewName As String = transformInfoInterface_.getName()
             If LogConfigTypes.f_LOGGING.contains(LogConfigTypeFactory.getInstance().f_VIEW) Then
                 Me.f_logUtil.putF("Root Template With View Name: " & JR.str(viewName), Me, "getName()")
             End If

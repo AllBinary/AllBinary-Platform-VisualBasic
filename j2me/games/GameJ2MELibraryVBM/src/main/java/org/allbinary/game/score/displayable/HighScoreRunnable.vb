@@ -25,43 +25,43 @@ Namespace AllBinary
         Public f_highScoresCanvas As HighScoresCanvas
     
 
-        Public Sub New(ByVal highScoresCanvas As HighScoresCanvas)
-        Me.f_highScoresCanvas = highScoresCanvas
+        Public Sub New(ByVal highScoresCanvas_ As HighScoresCanvas)
+        Me.f_highScoresCanvas = highScoresCanvas_
         End Sub
     
 
         Public Overloads Overrides Sub run()
-        Dim commonStrings As CommonStrings = CommonStrings.getInstance()
-        Dim logUtil As LogUtil = LogUtil.getInstance()
-        Dim highScoresCanvas As HighScoresCanvas = Me.f_highScoresCanvas
+        Dim commonStrings_ As CommonStrings = CommonStrings.getInstance()
+        Dim logUtil_ As LogUtil = LogUtil.getInstance()
+        Dim highScoresCanvas_ As HighScoresCanvas = Me.f_highScoresCanvas
         Try
             Dim isHTML As Boolean = J2MEUtil.isHTML()
             If Not (isHTML) Then
-                Do While Not (highScoresCanvas.f_hasPainted)
+                Do While Not (highScoresCanvas_.f_hasPainted)
                 jcontinue1:
                 Loop
                 jbreak1:
-                highScoresCanvas.f_hasPainted = False
+                highScoresCanvas_.f_hasPainted = False
             End If
-            Dim stringMaker As StringMaker = New StringMaker()
+            Dim stringMaker_ As StringMaker = New StringMaker()
             Dim systemWrapper As ABSystemWrapper = ABSystemWrapper.getInstance()
             Dim currentTimeMillis As Long = systemWrapper.currentTimeMillis()
-            logUtil.putF(JR.toString(stringMaker.append("HighScoresCanvas - Request repaint to be sure: ").appendlong(currentTimeMillis)), Me, commonStrings.f_RUN)
-            highScoresCanvas.f_repaintBehavior.onChangeRepaint(highScoresCanvas)
+            logUtil_.putF(JR.toString(stringMaker_.append("HighScoresCanvas - Request repaint to be sure: ").appendlong(currentTimeMillis)), Me, commonStrings_.f_RUN)
+            highScoresCanvas_.f_repaintBehavior.onChangeRepaint(highScoresCanvas_)
             If Not (isHTML) Then
-                Do While Not (highScoresCanvas.f_hasPainted)
+                Do While Not (highScoresCanvas_.f_hasPainted)
                 jcontinue2:
                 Loop
                 jbreak2:
             End If
-            stringMaker.delete(0, stringMaker.length())
-            logUtil.putF(JR.toString(stringMaker.append("HighScoresCanvas - Now that the canvas has completed repaint go ahead and fetch the scores: ").appendlong(currentTimeMillis)), Me, commonStrings.f_RUN)
-            highScoresCanvas.executeUpdate()
+            stringMaker_.delete(0, stringMaker_.length())
+            logUtil_.putF(JR.toString(stringMaker_.append("HighScoresCanvas - Now that the canvas has completed repaint go ahead and fetch the scores: ").appendlong(currentTimeMillis)), Me, commonStrings_.f_RUN)
+            highScoresCanvas_.executeUpdate()
         Catch jex1 As System.Exception
             Dim jt1 As Object = JR.throwable(jex1)
             If TypeOf jt1 Is JException Then
                 Dim e As JException = jt1
-            logUtil.put(commonStrings.f_EXCEPTION, Me, commonStrings.f_RUN, e)
+            logUtil_.put(commonStrings_.f_EXCEPTION, Me, commonStrings_.f_RUN, e)
             Else
                 Throw
             End If

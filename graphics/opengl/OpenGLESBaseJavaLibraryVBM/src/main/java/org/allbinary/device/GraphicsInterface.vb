@@ -21,7 +21,7 @@ Imports Microsoft.VisualBasic
 Namespace AllBinary
 
     Public Interface GraphicsInterface
-        Overloads Sub setFontDebug(ByVal font As Font, ByVal fontDebug As FontDebugBase)
+        Overloads Sub setFontDebug(ByVal font_ As Font, ByVal fontDebug As FontDebugBase)
     End Interface
 
 End Namespace

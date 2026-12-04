@@ -37,12 +37,12 @@ Namespace AllBinary
         Public Sub New(ByVal angleIncrement As Short)
             Me.jfields_AngleIncrementInfo()
         Me.f_angleIncrement = angleIncrement
-        Dim angleFactory As AngleFactory = AngleFactory.getInstance()
-        Dim smallIntegerSingletonFactory As SmallIntegerSingletonFactory = SmallIntegerSingletonFactory.getInstance()
-        Me.f_DOWN_FRAME = smallIntegerSingletonFactory.getAt(CInt(angleFactory.f_DOWN.getValue()) \ CInt(Me.f_angleIncrement))
-        Me.f_UP_FRAME = smallIntegerSingletonFactory.getAt(CInt(angleFactory.f_UP.getValue()))
-        Me.f_LEFT_FRAME = smallIntegerSingletonFactory.getAt(CInt(angleFactory.f_LEFT.getValue()) \ CInt(Me.f_angleIncrement))
-        Me.f_RIGHT_FRAME = smallIntegerSingletonFactory.getAt(CInt(angleFactory.f_RIGHT.getValue()) \ CInt(Me.f_angleIncrement))
+        Dim angleFactory_ As AngleFactory = AngleFactory.getInstance()
+        Dim smallIntegerSingletonFactory_ As SmallIntegerSingletonFactory = SmallIntegerSingletonFactory.getInstance()
+        Me.f_DOWN_FRAME = smallIntegerSingletonFactory_.getAt(CInt(angleFactory_.f_DOWN.getValue()) \ CInt(Me.f_angleIncrement))
+        Me.f_UP_FRAME = smallIntegerSingletonFactory_.getAt(CInt(angleFactory_.f_UP.getValue()))
+        Me.f_LEFT_FRAME = smallIntegerSingletonFactory_.getAt(CInt(angleFactory_.f_LEFT.getValue()) \ CInt(Me.f_angleIncrement))
+        Me.f_RIGHT_FRAME = smallIntegerSingletonFactory_.getAt(CInt(angleFactory_.f_RIGHT.getValue()) \ CInt(Me.f_angleIncrement))
         End Sub
     
 
@@ -61,18 +61,18 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Function getClosestGeneralDirection(ByVal angle As Short) As Integer
+        Public Overridable Overloads Function getClosestGeneralDirection(ByVal angle_ As Short) As Integer
         Dim closestDirection As Object = SmallIntegerSingletonFactory.getInstance().getAt(360)
-        If (JR.intValue(Me.f_UP_FRAME) - CInt(angle)) < (JR.intValue(closestDirection) - CInt(angle)) Then
+        If (JR.intValue(Me.f_UP_FRAME) - CInt(angle_)) < (JR.intValue(closestDirection) - CInt(angle_)) Then
             closestDirection = Me.f_UP_FRAME
         End If
-        If (JR.intValue(Me.f_DOWN_FRAME) - CInt(angle)) < (JR.intValue(closestDirection) - CInt(angle)) Then
+        If (JR.intValue(Me.f_DOWN_FRAME) - CInt(angle_)) < (JR.intValue(closestDirection) - CInt(angle_)) Then
             closestDirection = Me.f_DOWN_FRAME
         End If
-        If (JR.intValue(Me.f_LEFT_FRAME) - CInt(angle)) < (JR.intValue(closestDirection) - CInt(angle)) Then
+        If (JR.intValue(Me.f_LEFT_FRAME) - CInt(angle_)) < (JR.intValue(closestDirection) - CInt(angle_)) Then
             closestDirection = Me.f_LEFT_FRAME
         End If
-        If (JR.intValue(Me.f_RIGHT_FRAME) - CInt(angle)) < (JR.intValue(closestDirection) - CInt(angle)) Then
+        If (JR.intValue(Me.f_RIGHT_FRAME) - CInt(angle_)) < (JR.intValue(closestDirection) - CInt(angle_)) Then
             closestDirection = Me.f_RIGHT_FRAME
         End If
         Return JR.intValue(closestDirection)

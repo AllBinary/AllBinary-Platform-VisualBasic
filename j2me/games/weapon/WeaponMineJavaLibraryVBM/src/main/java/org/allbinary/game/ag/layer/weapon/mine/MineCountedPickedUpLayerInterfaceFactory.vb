@@ -60,11 +60,11 @@ Namespace AllBinary
         End Function
     
 
-        Public Overloads Overrides Function getNextInstance(ByVal hashtable As ABHashtable, ByVal x As Integer, ByVal y As Integer, ByVal z As Integer) As AllBinaryLayer
-        Dim sourceLayerInterface As AllBinaryLayer = CType(hashtable.[get](CObj(Me.f_smallIntegerSingletonFactory.getAt(0))), AllBinaryLayer)
-        Dim angle As Object = CObj(hashtable.[get](CObj(Me.f_smallIntegerSingletonFactory.getAt(1))))
-        Dim scoreableInterface As ScoreableInterface = CType(sourceLayerInterface, ScoreableInterface)
-        Return Me.f_weaponLayerCircularStaticPool.getInstanceWeaponLayer(sourceLayerInterface, x, y, z, JR.intValue(angle), 0, Me.f_weaponProperties, scoreableInterface)
+        Public Overloads Overrides Function getNextInstance(ByVal hashtable_ As ABHashtable, ByVal x As Integer, ByVal y As Integer, ByVal z As Integer) As AllBinaryLayer
+        Dim sourceLayerInterface As AllBinaryLayer = CType(hashtable_.[get](CObj(Me.f_smallIntegerSingletonFactory.getAt(0))), AllBinaryLayer)
+        Dim angle As Object = CObj(hashtable_.[get](CObj(Me.f_smallIntegerSingletonFactory.getAt(1))))
+        Dim scoreableInterface_ As ScoreableInterface = CType(sourceLayerInterface, ScoreableInterface)
+        Return Me.f_weaponLayerCircularStaticPool.getInstanceWeaponLayer(sourceLayerInterface, x, y, z, JR.intValue(angle), 0, Me.f_weaponProperties, scoreableInterface_)
         End Function
     End Class
 

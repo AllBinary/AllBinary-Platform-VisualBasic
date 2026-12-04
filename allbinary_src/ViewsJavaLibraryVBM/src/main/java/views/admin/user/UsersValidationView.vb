@@ -30,14 +30,14 @@ Namespace AllBinary
         End Sub
     
 
-        Public Sub New(ByVal transformInfoInterface As TransformInfoInterface)
-            MyBase.New(transformInfoInterface)
+        Public Sub New(ByVal transformInfoInterface_ As TransformInfoInterface)
+            MyBase.New(transformInfoInterface_)
             Me.jfields_UsersValidationView()
         
         Dim httpTransformInfoInterface As TransformInfoHttpInterface = CType(Me.getTransformInfoInterface(), TransformInfoHttpInterface)
         Dim role As String = CType(httpTransformInfoInterface.getPropertiesHashMap().[get](JString.toString(UserRoleData.f_NAME)), String)
-        Dim userRole As UserRole = UserRoleB.getRole(role)
-        Me.f_userVector = UserEntityFactory.getInstance().getUsersWithRole(userRole)
+        Dim userRole_ As UserRole = UserRoleB.getRole(role)
+        Me.f_userVector = UserEntityFactory.getInstance().getUsersWithRole(userRole_)
         End Sub
     
 
@@ -86,7 +86,7 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Function toValidationInfoNode(ByVal document As Document) As Node
+        Public Overridable Overloads Function toValidationInfoNode(ByVal document_ As Document) As Node
         Return Nothing
         End Function
     

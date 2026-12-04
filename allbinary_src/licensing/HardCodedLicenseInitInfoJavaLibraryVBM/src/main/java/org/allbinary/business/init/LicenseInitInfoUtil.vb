@@ -63,10 +63,10 @@ Namespace AllBinary
     
 
         Public Overridable Overloads Function readAgain(ByVal initializeCounter As Integer) As LicenseInitInfo
-        Dim licenseInitInfo As LicenseInitInfo = New LicenseInitInfo()
-        licenseInitInfo.clearServers()
-        licenseInitInfo.addServer(Me.f_OFFICIAL_ALLBINARY_SERVICES_SERVER)
-        Return licenseInitInfo
+        Dim licenseInitInfo_ As LicenseInitInfo = New LicenseInitInfo()
+        licenseInitInfo_.clearServers()
+        licenseInitInfo_.addServer(Me.f_OFFICIAL_ALLBINARY_SERVICES_SERVER)
+        Return licenseInitInfo_
         End Function
     End Class
 

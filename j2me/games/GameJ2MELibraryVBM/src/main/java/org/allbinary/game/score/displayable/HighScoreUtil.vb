@@ -44,14 +44,14 @@ Namespace AllBinary
         End Sub
     
 
-        Public Sub New(ByVal highScoresFactoryInterface As HighScoresFactoryInterface, ByVal highScoresHelper As HighScoresHelperBaseInterface, ByVal abeClientInformation As AbeClientInformationInterface, ByVal gameInfo As GameInfo, ByVal cmdListener As CommandListener, ByVal name As String, ByVal highScore As HighScore)
+        Public Sub New(ByVal highScoresFactoryInterface_ As HighScoresFactoryInterface, ByVal highScoresHelper As HighScoresHelperBaseInterface, ByVal abeClientInformation As AbeClientInformationInterface, ByVal gameInfo_ As GameInfo, ByVal cmdListener As CommandListener, ByVal name As String, ByVal highScore_ As HighScore)
             Me.jfields_HighScoreUtil()
-        Me.f_highScoresFactoryInterface = highScoresFactoryInterface
+        Me.f_highScoresFactoryInterface = highScoresFactoryInterface_
         Me.f_highScoresHelper = highScoresHelper
         Me.f_highScoresArray = Me.f_highScoresHelper.getHighScoresArray()
-        Me.f_highScore = highScore
+        Me.f_highScore = highScore_
         Me.f_abeClientInformation = abeClientInformation
-        Me.f_gameInfo = gameInfo
+        Me.f_gameInfo = gameInfo_
         End Sub
     
 
@@ -76,14 +76,14 @@ Namespace AllBinary
             Me.f_highScoresFactoryInterface.fetchHighScores(Me.f_gameInfo, Me)
             Return
         End If
-        Dim highScores As HighScores = Nothing
+        Dim highScores_ As HighScores = Nothing
         Dim highScoresAsString As String = Nothing
         If True Then
         Dim index As Integer = 0
         Do While index < size
-            highScores = Me.f_highScoresArray(index)
-            highScores.addHighScore(Me.f_highScore)
-            highScoresAsString = JR.toString(highScores)
+            highScores_ = Me.f_highScoresArray(index)
+            highScores_.addHighScore(Me.f_highScore)
+            highScoresAsString = JR.toString(highScores_)
             Me.f_logUtil.putF(JR.toString(New StringMaker().append("Added/Adding Score: ").append(highScoresAsString)), Me, "saveHighScore")
         jcontinue1:
             index += 1
@@ -94,9 +94,9 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Sub submit(ByVal myCanvas As MyCanvas)
-        Dim commandListener As CommandListener = myCanvas.getCustomCommandListener()
-        commandListener.commandAction(HighScoreUtil.f_SUBMIT_TEXTBOX_COMMAND, myCanvas)
+        Public Overridable Overloads Sub submit(ByVal myCanvas_ As MyCanvas)
+        Dim commandListener_ As CommandListener = myCanvas_.getCustomCommandListener()
+        commandListener_.commandAction(HighScoreUtil.f_SUBMIT_TEXTBOX_COMMAND, myCanvas_)
         End Sub
 
         Private Sub jimpl_HighScoresResultsListener_setHighScoresArray_1(ByVal jp0 As HighScores()) Implements HighScoresResultsListener.setHighScoresArray

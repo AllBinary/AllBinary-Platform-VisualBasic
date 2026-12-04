@@ -30,8 +30,8 @@ Namespace AllBinary
         Public f_dy As Integer
     
 
-        Public Sub New(ByVal animationInterface As Animation, ByVal overlayAnimationInterface As Animation, ByVal captionDx As Integer, ByVal captionDy As Integer, ByVal dx As Integer, ByVal dy As Integer)
-        Me.f_animationInterface = animationInterface
+        Public Sub New(ByVal animationInterface_ As Animation, ByVal overlayAnimationInterface As Animation, ByVal captionDx As Integer, ByVal captionDy As Integer, ByVal dx As Integer, ByVal dy As Integer)
+        Me.f_animationInterface = animationInterface_
         Me.f_overlayAnimationInterface = overlayAnimationInterface
         Me.f_captionDx = captionDx
         Me.f_captionDy = captionDy
@@ -44,15 +44,15 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overloads Overrides Sub paintXY(ByVal graphics As Graphics, ByVal x As Integer, ByVal y As Integer)
-        Me.f_animationInterface.paintXY(graphics, x + Me.f_captionDx, y + Me.f_captionDy)
-        Me.f_overlayAnimationInterface.paintXY(graphics, (x + Me.f_captionDx) + Me.f_dx, (y + Me.f_captionDy) + Me.f_dy)
+        Public Overloads Overrides Sub paintXY(ByVal graphics_ As Graphics, ByVal x As Integer, ByVal y As Integer)
+        Me.f_animationInterface.paintXY(graphics_, x + Me.f_captionDx, y + Me.f_captionDy)
+        Me.f_overlayAnimationInterface.paintXY(graphics_, (x + Me.f_captionDx) + Me.f_dx, (y + Me.f_captionDy) + Me.f_dy)
         End Sub
     
 
-        Public Overloads Overrides Sub paintThreedXYZ(ByVal graphics As Graphics, ByVal x As Integer, ByVal y As Integer, ByVal z As Integer)
-        Me.f_animationInterface.paintThreedXYZ(graphics, x + Me.f_captionDx, y + Me.f_captionDy, z)
-        Me.f_overlayAnimationInterface.paintThreedXYZ(graphics, (x + Me.f_captionDx) + Me.f_dx, (y + Me.f_captionDy) + Me.f_dy, z)
+        Public Overloads Overrides Sub paintThreedXYZ(ByVal graphics_ As Graphics, ByVal x As Integer, ByVal y As Integer, ByVal z As Integer)
+        Me.f_animationInterface.paintThreedXYZ(graphics_, x + Me.f_captionDx, y + Me.f_captionDy, z)
+        Me.f_overlayAnimationInterface.paintThreedXYZ(graphics_, (x + Me.f_captionDx) + Me.f_dx, (y + Me.f_captionDy) + Me.f_dy, z)
         End Sub
     End Class
 

@@ -47,26 +47,26 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Function getInstance(ByVal abeClientInformation As AbeClientInformationInterface, ByVal storeFrontInterface As StoreFrontInterface) As TaxModuleInterface
+        Public Overridable Overloads Function getInstance(ByVal abeClientInformation As AbeClientInformationInterface, ByVal storeFrontInterface_ As StoreFrontInterface) As TaxModuleInterface
         Dim stringBuffer As StringMaker = New StringMaker()
         stringBuffer.append(URLGLOBALS.getMainPath())
         stringBuffer.append(FREEBLISKET_PATH_GLOBALS.getInstance().f_XSLPATH)
-        stringBuffer.append(storeFrontInterface.getName())
+        stringBuffer.append(storeFrontInterface_.getName())
         stringBuffer.append(AbPathData.getInstance().f_SEPARATOR)
         stringBuffer.append("generic")
         stringBuffer.append(AbPathData.getInstance().f_SEPARATOR)
         stringBuffer.append("taxes")
         stringBuffer.append(AbPathData.getInstance().f_SEPARATOR)
-        Dim abPath As AbPath = New AbPath(JR.toString(stringBuffer), Me.f_TAXATIONFILENAME)
-        Dim transformInfoObjectConfigData As TransformInfoObjectConfigData = TransformInfoObjectConfigData.getInstance()
-        Dim data As String = New CryptFileReader(transformInfoObjectConfigData.f_UNCRYPTED_EXTENSION, transformInfoObjectConfigData.f_ENCRYPTED_EXTENSION).[get](abPath)
-        Dim document As Document = DomDocumentHelper.create(data)
-        Dim taxNameNodeList As NodeList = document.getElementsByTagName(TaxData.f_NAME)
+        Dim abPath_ As AbPath = New AbPath(JR.toString(stringBuffer), Me.f_TAXATIONFILENAME)
+        Dim transformInfoObjectConfigData_ As TransformInfoObjectConfigData = TransformInfoObjectConfigData.getInstance()
+        Dim data As String = New CryptFileReader(transformInfoObjectConfigData_.f_UNCRYPTED_EXTENSION, transformInfoObjectConfigData_.f_ENCRYPTED_EXTENSION).[get](abPath_)
+        Dim document_ As Document = DomDocumentHelper.create(data)
+        Dim taxNameNodeList As NodeList = document_.getElementsByTagName(TaxData.f_NAME)
         If True Then
         Dim index As Integer = 0
         Do While index < taxNameNodeList.getLength()
-            Dim node As Node = taxNameNodeList.item(index)
-            Dim nodeList As NodeList = node.getChildNodes()
+            Dim node_ As Node = taxNameNodeList.item(index)
+            Dim nodeList As NodeList = node_.getChildNodes()
             If nodeList IsNot Nothing Then
                 Dim classNameNode As Node = DomSearchHelper.getNode(DynamicObjectData.f_NAME, nodeList)
                 If classNameNode IsNot Nothing Then

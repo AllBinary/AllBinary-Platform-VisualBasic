@@ -24,20 +24,20 @@ Namespace AllBinary
         Inherits SequenceAI
     
 
-        Public Sub New(ByVal artificialIntelligenceInterface As ArtificialIntelligenceInterface(), ByVal ownerLayerInterface As AllBinaryLayer, ByVal gameInput As GameInput)
-            MyBase.New(artificialIntelligenceInterface, ownerLayerInterface, gameInput)
+        Public Sub New(ByVal artificialIntelligenceInterface_ As ArtificialIntelligenceInterface(), ByVal ownerLayerInterface As AllBinaryLayer, ByVal gameInput_ As GameInput)
+            MyBase.New(artificialIntelligenceInterface_, ownerLayerInterface, gameInput_)
         
         End Sub
     
 
-        Public Overloads Overrides Sub processAI(ByVal allBinaryLayerManager As AllBinaryLayerManager)
+        Public Overloads Overrides Sub processAI(ByVal allBinaryLayerManager_ As AllBinaryLayerManager)
         Dim artificialIntelligenceInterfaceArray As ArtificialIntelligenceInterface() = Me.getArtificialIntelligenceInterface()
         Dim size As Integer = artificialIntelligenceInterfaceArray.Length
         If True Then
         Dim index As Integer = 0
         Do While index < size
             Me.setIndex(index)
-            MyBase.processAI(allBinaryLayerManager)
+            MyBase.processAI(allBinaryLayerManager_)
         jcontinue1:
             index += 1
         Loop

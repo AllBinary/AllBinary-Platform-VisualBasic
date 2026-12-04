@@ -36,9 +36,9 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overloads Overrides Sub process(ByVal layer As AllBinaryGameLayer)
+        Public Overloads Overrides Sub process(ByVal layer_ As AllBinaryGameLayer)
         Me.f_gravityUtil.process(Me.getVelocityProperties(), Me.f_gravityUtil.f_GAME_GRAVITY_VELOCITY)
-        MyBase.process(layer)
+        MyBase.process(layer_)
         End Sub
     End Class
 

@@ -46,15 +46,15 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Function getProduct(ByVal abeClientInformation As AbeClientInformationInterface, ByVal searchRequest As SearchRequest, ByVal product As String) As String
+        Public Overridable Overloads Function getProduct(ByVal abeClientInformation As AbeClientInformationInterface, ByVal searchRequest_ As SearchRequest, ByVal product As String) As String
         Try
-            Dim inventoryEntityInterface As InventoryEntity = InventoryEntityFactory.getInstance().getInventoryEntityInstance()
-            Dim itemInterface As ItemInterface = inventoryEntityInterface.getItem(product)
-            If itemInterface IsNot Nothing Then
-                Dim viewDocumentInterface As TransformDocumentInterface = TransformStoreDocumentFactory.getInstance(searchRequest)
-                viewDocumentInterface.getBaseNode().appendChild(New BasicItemView(itemInterface, New BasicArrayListD()).toXmlNode(viewDocumentInterface.getDoc()))
+            Dim inventoryEntityInterface_ As InventoryEntity = InventoryEntityFactory.getInstance().getInventoryEntityInstance()
+            Dim itemInterface_ As ItemInterface = inventoryEntityInterface_.getItem(product)
+            If itemInterface_ IsNot Nothing Then
+                Dim viewDocumentInterface As TransformDocumentInterface = TransformStoreDocumentFactory.getInstance(searchRequest_)
+                viewDocumentInterface.getBaseNode().appendChild(New BasicItemView(itemInterface_, New BasicArrayListD()).toXmlNode(viewDocumentInterface.getDoc()))
                 Dim success As String = XmlDocumentHelper.toString(viewDocumentInterface.getDoc())
-                Dim outputStr As String = New StoreTransformer(abeClientInformation, CType(New TransformInfoHttpSearch(searchRequest), TransformInfoInterface)).translate(success)
+                Dim outputStr As String = New StoreTransformer(abeClientInformation, CType(New TransformInfoHttpSearch(searchRequest_), TransformInfoInterface)).translate(success)
                 Return outputStr
             Else
                 Return Me.f_ITEM_NOT_FOUND

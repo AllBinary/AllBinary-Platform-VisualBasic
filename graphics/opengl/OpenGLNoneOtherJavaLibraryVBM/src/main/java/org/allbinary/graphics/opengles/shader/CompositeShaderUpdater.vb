@@ -44,11 +44,11 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Sub onSurfaceCreated(ByVal gl As GL10, ByVal eglConfig As EGLConfig, ByVal programHandle As Integer)
+        Public Overridable Overloads Sub onSurfaceCreated(ByVal gl_ As GL10, ByVal eglConfig_ As EGLConfig, ByVal programHandle As Integer)
         End Sub
     
 
-        Public Overridable Overloads Sub onSurfaceDestroyed(ByVal gl As GL10)
+        Public Overridable Overloads Sub onSurfaceDestroyed(ByVal gl_ As GL10)
         End Sub
     End Class
 

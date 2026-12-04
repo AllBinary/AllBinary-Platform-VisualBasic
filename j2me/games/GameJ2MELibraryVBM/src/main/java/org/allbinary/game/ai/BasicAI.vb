@@ -45,14 +45,14 @@ Namespace AllBinary
         End Sub
     
 
-        Public Sub New(ByVal ownerLayerInterface As AllBinaryLayer, ByVal gameInput As GameInput)
+        Public Sub New(ByVal ownerLayerInterface As AllBinaryLayer, ByVal gameInput_ As GameInput)
             Me.jfields_BasicAI()
         Me.f_ownerLayerInterface = ownerLayerInterface
-        Me.f_gameInput = gameInput
+        Me.f_gameInput = gameInput_
         End Sub
     
 
-        Public Overloads Overrides Sub processAI(ByVal allBinaryLayerManager As AllBinaryLayerManager)
+        Public Overloads Overrides Sub processAI(ByVal allBinaryLayerManager_ As AllBinaryLayerManager)
         Throw JR.toThrow(New JException(Me.f_commonStrings.f_NOT_IMPLEMENTED))
         End Sub
     

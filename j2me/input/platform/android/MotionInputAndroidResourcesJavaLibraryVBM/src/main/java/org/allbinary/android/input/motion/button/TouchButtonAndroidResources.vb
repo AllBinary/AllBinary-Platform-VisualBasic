@@ -28,8 +28,8 @@ Namespace AllBinary
     
 
         Public Overloads Overrides Sub init()
-        Dim resourceUtil As ResourceUtil = ResourceUtil.getInstance()
-        Dim androidResources As AndroidResources = AndroidResources.getInstance()
+        Dim resourceUtil_ As ResourceUtil = ResourceUtil.getInstance()
+        Dim androidResources_ As AndroidResources = AndroidResources.getInstance()
         Dim RESOURCE_STRING_ARRAY As TouchButtonResource() = New TouchButtonResource() {TouchButtonBlankResource.getInstance(), TouchButtonGenericActionResource.getInstance(), TouchButtonStartResource.getInstance(), TouchButtonUpResource.getInstance(), TouchButtonDownResource.getInstance(), TouchButtonTurnLeftResource.getInstance(), TouchButtonTurnRightResource.getInstance(), TouchButtonStrafeLeftResource.getInstance(), TouchButtonStrafeRightResource.getInstance()}
         Dim RESOURCE_ARRAY As Integer() = New Integer((RESOURCE_STRING_ARRAY.Length) - 1) {}
         If CommonButtons.getInstance().f_STANDARD_BUTTON_SIZE = 128 Then
@@ -43,7 +43,7 @@ Namespace AllBinary
             RESOURCE_ARRAY(7) = AndroidResources.f_raw.f_touch_button_strafe_left_arrow_128_by_128
             RESOURCE_ARRAY(8) = AndroidResources.f_raw.f_touch_button_strafe_right_arrow_128_by_128
             If OperatingSystemFactory.getInstance().getOperatingSystemInstance().isOverScan() Then
-                resourceUtil.addResource(RESOURCE_STRING_ARRAY(2).f_HINT, JInteger.valueOf(AndroidResources.f_raw.f_ouya_o))
+                resourceUtil_.addResource(RESOURCE_STRING_ARRAY(2).f_HINT, JInteger.valueOf(AndroidResources.f_raw.f_ouya_o))
             End If
         Else
             RESOURCE_ARRAY(0) = AndroidResources.f_raw.f_touch_button_64_by_64
@@ -59,7 +59,7 @@ Namespace AllBinary
         If True Then
         Dim index As Integer = 0
         Do While index < RESOURCE_ARRAY.Length
-            resourceUtil.addResource(RESOURCE_STRING_ARRAY(index).f_RESOURCE, JInteger.valueOf(RESOURCE_ARRAY(index)))
+            resourceUtil_.addResource(RESOURCE_STRING_ARRAY(index).f_RESOURCE, JInteger.valueOf(RESOURCE_ARRAY(index)))
         jcontinue1:
             index += 1
         Loop

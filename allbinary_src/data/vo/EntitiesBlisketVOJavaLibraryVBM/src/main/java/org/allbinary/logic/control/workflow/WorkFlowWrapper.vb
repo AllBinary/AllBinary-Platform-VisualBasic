@@ -46,8 +46,8 @@ Namespace AllBinary
         Public Overridable Overloads Function getName() As String
         Try
             Dim helperClass As String = JR.getClass(Me.f_anyType)
-            Dim method As Method = helperClass.getMethod("getName", Nothing)
-            Dim result As String = CType(method.invoke(Me.f_anyType, Nothing), String)
+            Dim method_ As Method = helperClass.getMethod("getName", Nothing)
+            Dim result As String = CType(method_.invoke(Me.f_anyType, Nothing), String)
             Return result
         Catch jex1 As System.Exception
             Dim jt1 As Object = JR.throwable(jex1)
@@ -68,8 +68,8 @@ Namespace AllBinary
         Public Overridable Overloads Function getStoreName() As String
         Try
             Dim helperClass As String = JR.getClass(Me.f_anyType)
-            Dim method As Method = helperClass.getMethod("getStoreName", Nothing)
-            Dim result As String = CType(method.invoke(Me.f_anyType, Nothing), String)
+            Dim method_ As Method = helperClass.getMethod("getStoreName", Nothing)
+            Dim result As String = CType(method_.invoke(Me.f_anyType, Nothing), String)
             Return result
         Catch jex2 As System.Exception
             Dim jt2 As Object = JR.throwable(jex2)
@@ -90,8 +90,8 @@ Namespace AllBinary
         Public Overridable Overloads Function process() As Object
         Try
             Dim helperClass As String = JR.getClass(Me.f_anyType)
-            Dim method As Method = helperClass.getMethod(Me.f_commonStrings.f_PROCESS, Nothing)
-            Dim result As Object = CObj(method.invoke(Me.f_anyType, Nothing))
+            Dim method_ As Method = helperClass.getMethod(Me.f_commonStrings.f_PROCESS, Nothing)
+            Dim result As Object = CObj(method_.invoke(Me.f_anyType, Nothing))
             Return result
         Catch jex3 As System.Exception
             Dim jt3 As Object = JR.throwable(jex3)

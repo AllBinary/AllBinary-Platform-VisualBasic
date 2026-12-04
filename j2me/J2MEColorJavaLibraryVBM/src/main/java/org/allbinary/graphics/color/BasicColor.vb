@@ -36,9 +36,9 @@ Namespace AllBinary
         Public Sub New(ByVal alphaValue As Integer, ByVal value As Integer, ByVal name As String)
         Me.f_name = name
         Dim tempValue As Integer = 0
-        Dim basicColorUtil As BasicColorUtil = BasicColorUtil.getInstance()
-        If basicColorUtil.f_isAlpha Then
-            If basicColorUtil.f_ffOpaque Then
+        Dim basicColorUtil_ As BasicColorUtil = BasicColorUtil.getInstance()
+        If basicColorUtil_.f_isAlpha Then
+            If basicColorUtil_.f_ffOpaque Then
                 tempValue = alphaValue Or value
             Else
                 tempValue = &H00000000 Or value

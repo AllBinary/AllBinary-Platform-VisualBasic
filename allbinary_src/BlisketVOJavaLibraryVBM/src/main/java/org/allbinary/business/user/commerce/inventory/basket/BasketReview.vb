@@ -38,8 +38,8 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Sub addItem(ByVal item As Item)
-        Me.f_items.add(item)
+        Public Overridable Overloads Sub addItem(ByVal item_ As Item)
+        Me.f_items.add(item_)
         End Sub
     
 
@@ -48,15 +48,15 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Sub removeItem(ByVal id As String)
+        Public Overridable Overloads Sub removeItem(ByVal id_ As String)
         Dim itemArray As Object() = Me.f_items.toArray()
         Dim size As Integer = itemArray.Length
         If True Then
         Dim index As Integer = 0
         Do While index < size
-            Dim item As Item = CType(itemArray(index), Item)
-            If JString.compareTo(item.getId(), id) = 0 Then
-                Me.f_items.remove(item)
+            Dim item_ As Item = CType(itemArray(index), Item)
+            If JString.compareTo(item_.getId(), id_) = 0 Then
+                Me.f_items.remove(item_)
             End If
         jcontinue1:
             index += 1
@@ -66,15 +66,15 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Sub adjustItem(ByVal id As String, ByVal num As String)
+        Public Overridable Overloads Sub adjustItem(ByVal id_ As String, ByVal num As String)
         Dim itemArray As Object() = Me.f_items.toArray()
         Dim size As Integer = itemArray.Length
         If True Then
         Dim index As Integer = 0
         Do While index < size
-            Dim item As Item = CType(itemArray(index), Item)
-            If JString.compareTo(item.getId(), id) = 0 Then
-                item.setNumber(num)
+            Dim item_ As Item = CType(itemArray(index), Item)
+            If JString.compareTo(item_.getId(), id_) = 0 Then
+                item_.setNumber(num)
             End If
         jcontinue2:
             index += 1
@@ -91,8 +91,8 @@ Namespace AllBinary
         If True Then
         Dim index As Integer = 0
         Do While index < size
-            Dim item As Item = CType(itemArray(index), Item)
-            weightFloat = weightFloat + JR.floatValue(JR.boxFloat(item.getWeight()))
+            Dim item_ As Item = CType(itemArray(index), Item)
+            weightFloat = weightFloat + JR.floatValue(JR.boxFloat(item_.getWeight()))
         jcontinue3:
             index += 1
         Loop
@@ -114,8 +114,8 @@ Namespace AllBinary
         If True Then
         Dim index As Integer = 0
         Do While index < size
-            Dim item As Item = CType(itemArray(index), Item)
-            idSet.add(item.getId())
+            Dim item_ As Item = CType(itemArray(index), Item)
+            idSet.add(item_.getId())
         jcontinue4:
             index += 1
         Loop
@@ -125,15 +125,15 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Function getNumberOf(ByVal id As String) As Object
+        Public Overridable Overloads Function getNumberOf(ByVal id_ As String) As Object
         Dim itemArray As Object() = Me.f_items.toArray()
         Dim size As Integer = itemArray.Length
         If True Then
         Dim index As Integer = 0
         Do While index < size
-            Dim item As Item = CType(itemArray(index), Item)
-            If JString.compareTo(item.getId(), id) = 0 Then
-                Return JR.boxInteger(item.getNumber())
+            Dim item_ As Item = CType(itemArray(index), Item)
+            If JString.compareTo(item_.getId(), id_) = 0 Then
+                Return JR.boxInteger(item_.getNumber())
             End If
         jcontinue5:
             index += 1
@@ -144,21 +144,21 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Function toXmlNode(ByVal document As Document) As Node
-        Dim node As Node = document.createElement(BasketData.f_BASKET)
+        Public Overridable Overloads Function toXmlNode(ByVal document_ As Document) As Node
+        Dim node_ As Node = document_.createElement(BasketData.f_BASKET)
         Dim itemArray As Object() = Me.f_items.toArray()
         Dim size As Integer = itemArray.Length
         If True Then
         Dim index As Integer = 0
         Do While index < size
-            Dim item As Item = CType(itemArray(index), Item)
-            node.appendChild(New ItemView(item, New BasicArrayListD()).toXmlNode(document))
+            Dim item_ As Item = CType(itemArray(index), Item)
+            node_.appendChild(New ItemView(item_, New BasicArrayListD()).toXmlNode(document_))
         jcontinue6:
             index += 1
         Loop
         End If
         jbreak6:
-        Return node
+        Return node_
         End Function
     End Class
 

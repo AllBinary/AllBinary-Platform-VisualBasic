@@ -29,23 +29,23 @@ Namespace AllBinary
         End Sub
     
 
-        Public Sub New(ByVal abeClientInformation As AbeClientInformationInterface, ByVal transformInfoInterface As TransformInfoInterface)
-            MyBase.New(abeClientInformation, transformInfoInterface)
+        Public Sub New(ByVal abeClientInformation As AbeClientInformationInterface, ByVal transformInfoInterface_ As TransformInfoInterface)
+            MyBase.New(abeClientInformation, transformInfoInterface_)
             Me.jfields_CompoundContextTransformInfoObjectConfig()
         
         End Sub
     
 
-        Public Sub New(ByVal abeClientInformation As AbeClientInformationInterface, ByVal transformInfoInterface As TransformInfoInterface, ByVal document As Document)
-            MyBase.New(abeClientInformation, transformInfoInterface, document)
+        Public Sub New(ByVal abeClientInformation As AbeClientInformationInterface, ByVal transformInfoInterface_ As TransformInfoInterface, ByVal document_ As Document)
+            MyBase.New(abeClientInformation, transformInfoInterface_, document_)
             Me.jfields_CompoundContextTransformInfoObjectConfig()
         
         Me.setDocument(Me.generate(Me.toXmlDoc()))
         End Sub
     
 
-        Public Sub New(ByVal abeClientInformation As AbeClientInformationInterface, ByVal transformInfoInterface As TransformInfoInterface, ByVal name As String, ByVal type As String)
-            MyBase.New(abeClientInformation, transformInfoInterface, name, type)
+        Public Sub New(ByVal abeClientInformation As AbeClientInformationInterface, ByVal transformInfoInterface_ As TransformInfoInterface, ByVal name As String, ByVal type As String)
+            MyBase.New(abeClientInformation, transformInfoInterface_, name, type)
             Me.jfields_CompoundContextTransformInfoObjectConfig()
         
         Me.setDocument(Me.generate(Me.toXmlDoc()))
@@ -91,8 +91,8 @@ Namespace AllBinary
                 stringBuffer.append(templateValue)
                 Me.f_logUtil.putF(JR.toString(stringBuffer), Me, "get()")
             End If
-            Dim replace As Replace = New Replace(templateKey, templateValue)
-            rootView = replace.all(rootView)
+            Dim replace_ As Replace = New Replace(templateKey, templateValue)
+            rootView = replace_.all(rootView)
         jcontinue1:
             index += 1
         Loop

@@ -28,20 +28,20 @@ Namespace AllBinary
         Public f_animationInterface As Animation
     
 
-        Public Sub New(ByVal animationInterface As Animation, ByVal lifeInterface As Life, ByVal location As Integer, ByVal direction As Integer)
+        Public Sub New(ByVal animationInterface_ As Animation, ByVal lifeInterface_ As Life, ByVal location As Integer, ByVal direction As Integer)
             MyBase.New(location, direction, 2, BasicColorFactory.getInstance().f_WHITE)
         
-        Me.f_lifeInterface = lifeInterface
+        Me.f_lifeInterface = lifeInterface_
         Dim size As Integer = CInt(Me.getLifeInterface().getMaxlives())
         Me.f_xArray = New Integer((size) - 1) {}
-        Me.f_animationInterface = animationInterface
+        Me.f_animationInterface = animationInterface_
         Me.f_updateMaxWidth = CInt(Me.f_lifeInterface.getMaxlives()) * 16
         Me.f_updateMaxHeight = 16
         End Sub
     
 
-        Public Overloads Overrides Sub updateMeasurement(ByVal graphics As Graphics)
-        MyBase.updateMeasurement(graphics)
+        Public Overloads Overrides Sub updateMeasurement(ByVal graphics_ As Graphics)
+        MyBase.updateMeasurement(graphics_)
         Dim maxLives As Integer = CInt(Me.getLifeInterface().getMaxlives())
         If True Then
         Dim index As Integer = 0
@@ -55,8 +55,8 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overloads Overrides Sub onDisplayChangeEvent(ByVal displayChangeEvent As DisplayChangeEvent)
-        MyBase.onDisplayChangeEvent(displayChangeEvent)
+        Public Overloads Overrides Sub onDisplayChangeEvent(ByVal displayChangeEvent_ As DisplayChangeEvent)
+        MyBase.onDisplayChangeEvent(displayChangeEvent_)
         Me.f_myFontProcessor = Me.f_updateMyFontProcessor
         End Sub
     
@@ -67,12 +67,12 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Sub paint(ByVal graphics As Graphics)
-        Me.f_myFontProcessor.process(graphics)
+        Public Overridable Overloads Sub paint(ByVal graphics_ As Graphics)
+        Me.f_myFontProcessor.process(graphics_)
         If True Then
         Dim index As Integer = CInt(Me.getLifeInterface().[get]())
         Do While (JR.preDec(index)) >= 0
-            Me.f_animationInterface.paintXY(graphics, Me.f_xArray(index), Me.getY())
+            Me.f_animationInterface.paintXY(graphics_, Me.f_xArray(index), Me.getY())
         jcontinue2:
         Loop
         End If
@@ -80,7 +80,7 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Sub paintThreed(ByVal graphics As Graphics)
+        Public Overridable Overloads Sub paintThreed(ByVal graphics_ As Graphics)
         End Sub
     
 

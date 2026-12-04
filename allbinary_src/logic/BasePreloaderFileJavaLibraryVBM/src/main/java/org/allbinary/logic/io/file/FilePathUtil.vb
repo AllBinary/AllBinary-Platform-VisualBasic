@@ -28,13 +28,13 @@ Namespace AllBinary
     
 
         Public Shared Overloads Function adjust(ByVal path As String) As String
-        Dim abPathData As AbPathData = AbPathData.getInstance()
-        Dim stringValidationUtil As StringValidationUtil = StringValidationUtil.getInstance()
-        Dim filePathData As FilePathData = FilePathData.getInstance()
-        If stringValidationUtil.isEmpty(path) Then
-            Return filePathData.f_PATH_START
+        Dim abPathData_ As AbPathData = AbPathData.getInstance()
+        Dim stringValidationUtil_ As StringValidationUtil = StringValidationUtil.getInstance()
+        Dim filePathData_ As FilePathData = FilePathData.getInstance()
+        If stringValidationUtil_.isEmpty(path) Then
+            Return filePathData_.f_PATH_START
         End If
-        path = JString.replace(path, abPathData.f_SEPARATORCHAR, filePathData.f_SEPARATORCHAR)
+        path = JString.replace(path, abPathData_.f_SEPARATORCHAR, filePathData_.f_SEPARATORCHAR)
         Return path
         End Function
     End Class

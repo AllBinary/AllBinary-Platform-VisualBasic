@@ -43,23 +43,23 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Function search(ByVal fileFilter As FileFilter, ByVal file As AbFile) As BasicArrayList
-        Return Me.f_directory.search(fileFilter, file, True)
+        Public Overridable Overloads Function search(ByVal fileFilter As FileFilter, ByVal file_ As AbFile) As BasicArrayList
+        Return Me.f_directory.search(fileFilter, file_, True)
         End Function
     
 
-        Public Overridable Overloads Function search(ByVal file As AbFile) As BasicArrayList
-        Return Me.f_directory.search(file, True)
+        Public Overridable Overloads Function search(ByVal file_ As AbFile) As BasicArrayList
+        Return Me.f_directory.search(file_, True)
         End Function
     
 
-        Public Overridable Overloads Function search(ByVal searchValue As String, ByVal file As AbFile) As BasicArrayList
-        Return Me.f_directory.search(searchValue, file, True)
+        Public Overridable Overloads Function search(ByVal searchValue As String, ByVal file_ As AbFile) As BasicArrayList
+        Return Me.f_directory.search(searchValue, file_, True)
         End Function
     
 
-        Public Overridable Overloads Function search(ByVal level As Integer, ByVal file As AbFile) As BasicArrayList
-        Return Me.f_directory.search(level, file, True)
+        Public Overridable Overloads Function search(ByVal level As Integer, ByVal file_ As AbFile) As BasicArrayList
+        Return Me.f_directory.search(level, file_, True)
         End Function
     
 
@@ -70,8 +70,8 @@ Namespace AllBinary
         If True Then
         Dim index As Integer = 0
         Do While index < size
-            Dim file As AbFile = CType(files.[get](index), AbFile)
-            stringBuffer.append(file.getPath())
+            Dim file_ As AbFile = CType(files.[get](index), AbFile)
+            stringBuffer.append(file_.getPath())
             stringBuffer.append(NEW_LINE)
         jcontinue1:
             index += 1

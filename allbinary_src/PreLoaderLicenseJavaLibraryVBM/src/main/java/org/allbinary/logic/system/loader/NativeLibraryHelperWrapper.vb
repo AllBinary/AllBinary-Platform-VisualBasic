@@ -40,9 +40,9 @@ Namespace AllBinary
         Dim [myClass] As String = Me.f_loader.loadClass("dynamic.NativeLibraryHelper")
         Dim constructor As Constructor = [myClass].getConstructor(classes)
         Me.f_anyType = constructor.newInstance(params)
-        Dim commonStrings As CommonStrings = CommonStrings.getInstance()
-        Dim method As Method = JR.getClass(Me.f_anyType).getMethod(commonStrings.f_LOAD, Nothing)
-        method.invoke(Me.f_anyType, Nothing)
+        Dim commonStrings_ As CommonStrings = CommonStrings.getInstance()
+        Dim method_ As Method = JR.getClass(Me.f_anyType).getMethod(commonStrings_.f_LOAD, Nothing)
+        method_.invoke(Me.f_anyType, Nothing)
         End Sub
     
 

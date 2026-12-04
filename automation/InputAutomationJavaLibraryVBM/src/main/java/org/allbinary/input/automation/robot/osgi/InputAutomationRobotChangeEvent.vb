@@ -24,8 +24,8 @@ Namespace AllBinary
         Public f_inputAutomationRobotInterfaceWrapper As InputAutomationRobotInterfaceWrapper
     
 
-        Public Sub New(ByVal inputAutomationRobotInterfaceWrapper As InputAutomationRobotInterfaceWrapper)
-        Me.setInputAutomationRobotInterfaceWrapper(inputAutomationRobotInterfaceWrapper)
+        Public Sub New(ByVal inputAutomationRobotInterfaceWrapper_ As InputAutomationRobotInterfaceWrapper)
+        Me.setInputAutomationRobotInterfaceWrapper(inputAutomationRobotInterfaceWrapper_)
         End Sub
     
 
@@ -34,8 +34,8 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Sub setInputAutomationRobotInterfaceWrapper(ByVal inputAutomationRobotInterfaceWrapper As InputAutomationRobotInterfaceWrapper)
-        Me.f_inputAutomationRobotInterfaceWrapper = inputAutomationRobotInterfaceWrapper
+        Public Overridable Overloads Sub setInputAutomationRobotInterfaceWrapper(ByVal inputAutomationRobotInterfaceWrapper_ As InputAutomationRobotInterfaceWrapper)
+        Me.f_inputAutomationRobotInterfaceWrapper = inputAutomationRobotInterfaceWrapper_
         End Sub
     End Class
 

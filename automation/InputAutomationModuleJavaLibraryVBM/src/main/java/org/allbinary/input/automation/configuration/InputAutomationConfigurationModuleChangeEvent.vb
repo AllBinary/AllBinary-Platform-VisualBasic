@@ -24,8 +24,8 @@ Namespace AllBinary
         Public f_inputAutomationModuleConfiguration As InputAutomationModuleConfiguration
     
 
-        Public Sub New(ByVal inputAutomationModuleConfiguration As InputAutomationModuleConfiguration)
-        Me.setInputAutomationModuleConfiguration(inputAutomationModuleConfiguration)
+        Public Sub New(ByVal inputAutomationModuleConfiguration_ As InputAutomationModuleConfiguration)
+        Me.setInputAutomationModuleConfiguration(inputAutomationModuleConfiguration_)
         End Sub
     
 
@@ -34,8 +34,8 @@ Namespace AllBinary
         End Function
     
 
-        Public Overloads Sub setInputAutomationModuleConfiguration(ByVal inputAutomationModuleConfiguration As InputAutomationModuleConfiguration)
-        Me.f_inputAutomationModuleConfiguration = inputAutomationModuleConfiguration
+        Public Overloads Sub setInputAutomationModuleConfiguration(ByVal inputAutomationModuleConfiguration_ As InputAutomationModuleConfiguration)
+        Me.f_inputAutomationModuleConfiguration = inputAutomationModuleConfiguration_
         End Sub
     End Class
 

@@ -21,8 +21,8 @@ Imports Microsoft.VisualBasic
 Namespace AllBinary
 
     Public Interface InputAutomationRobotChangeListener
-        Overloads Sub onAdd(ByVal inputAutomationRobotChangeEvent As InputAutomationRobotChangeEvent)
-        Overloads Sub onRemove(ByVal inputAutomationRobotChangeEvent As InputAutomationRobotChangeEvent)
+        Overloads Sub onAdd(ByVal inputAutomationRobotChangeEvent_ As InputAutomationRobotChangeEvent)
+        Overloads Sub onRemove(ByVal inputAutomationRobotChangeEvent_ As InputAutomationRobotChangeEvent)
     End Interface
 
 End Namespace

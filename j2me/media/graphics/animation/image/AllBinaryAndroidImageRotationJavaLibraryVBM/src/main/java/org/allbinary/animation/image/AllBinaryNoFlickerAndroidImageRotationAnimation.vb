@@ -41,27 +41,27 @@ Namespace AllBinary
         End Sub
     
 
-        Public Sub New(ByVal originalImage As Image, ByVal image As Image, ByVal angleInfo As AngleInfo, ByVal totalAngle As Short, ByVal animationBehavior As AnimationBehavior)
-            MyBase.New(image, angleInfo, totalAngle, animationBehavior)
+        Public Sub New(ByVal originalImage As Image, ByVal image_ As Image, ByVal angleInfo_ As AngleInfo, ByVal totalAngle As Short, ByVal animationBehavior_ As AnimationBehavior)
+            MyBase.New(image_, angleInfo_, totalAngle, animationBehavior_)
             Me.jfields_AllBinaryNoFlickerAndroidImageRotationAnimation()
         
         Me.f_originalImage = originalImage
-        Me.f_halfWidth = (image.getWidth() >> 1)
-        Me.f_halfHeight = (image.getHeight() >> 1)
+        Me.f_halfWidth = (image_.getWidth() >> 1)
+        Me.f_halfHeight = (image_.getHeight() >> 1)
         Me.f_increment = (Me.f_angleInfo.getAngleIncrementInfo().getAngleIncrement())
-        Me.f_imageToShow = image
-        Me.f_twoImages(0) = image
-        Me.f_twoImages(1) = ImageCopyUtil.getInstance().createImage(image)
+        Me.f_imageToShow = image_
+        Me.f_twoImages(0) = image_
+        Me.f_twoImages(1) = ImageCopyUtil.getInstance().createImage(image_)
         End Sub
     
 
-        Public Overloads Overrides Sub setBasicColorP(ByVal basicColor As BasicColor)
+        Public Overloads Overrides Sub setBasicColorP(ByVal basicColor_ As BasicColor)
         Dim changed As Boolean = False
-        If (Me.getBasicColorP() Is Nothing) OrElse (Me.getBasicColorP().intValue() <> basicColor.intValue()) Then
-            Me.f_imageModifierUtil.setColor(Me.f_originalImage, Me.f_imageToShow, 0, basicColor)
+        If (Me.getBasicColorP() Is Nothing) OrElse (Me.getBasicColorP().intValue() <> basicColor_.intValue()) Then
+            Me.f_imageModifierUtil.setColor(Me.f_originalImage, Me.f_imageToShow, 0, basicColor_)
             changed = True
         End If
-        MyBase.setBasicColorP(basicColor)
+        MyBase.setBasicColorP(basicColor_)
         If changed Then
             Me.f_matrix.setRotate(0.0F, CSng(Me.f_halfWidth), CSng(Me.f_halfHeight))
             Me.updateImage()
@@ -69,8 +69,8 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overloads Overrides Sub changeBasicColor(ByVal basicColor As BasicColor)
-        Me.setBasicColorP(basicColor)
+        Public Overloads Overrides Sub changeBasicColor(ByVal basicColor_ As BasicColor)
+        Me.setBasicColorP(basicColor_)
         End Sub
     
 
@@ -128,8 +128,8 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overloads Overrides Sub paintXY(ByVal graphics As Graphics, ByVal x As Integer, ByVal y As Integer)
-        graphics.drawImage(Me.f_imageToShow, x, y, Me.f_anchor)
+        Public Overloads Overrides Sub paintXY(ByVal graphics_ As Graphics, ByVal x As Integer, ByVal y As Integer)
+        graphics_.drawImage(Me.f_imageToShow, x, y, Me.f_anchor)
         End Sub
     End Class
 

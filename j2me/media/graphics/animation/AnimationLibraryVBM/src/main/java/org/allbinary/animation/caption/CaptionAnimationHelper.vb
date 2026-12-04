@@ -34,9 +34,9 @@ Namespace AllBinary
         End Sub
     
 
-        Public Sub New(ByVal captionAnimation As Animation, ByVal captionDx As Integer, ByVal captionDy As Integer, ByVal dx As Integer, ByVal dy As Integer)
+        Public Sub New(ByVal captionAnimation_ As Animation, ByVal captionDx As Integer, ByVal captionDy As Integer, ByVal dx As Integer, ByVal dy As Integer)
             Me.jfields_CaptionAnimationHelper()
-        Me.f_captionAnimation = New CaptionAnimation(captionAnimation, Me.f_textAnimation, captionDx, captionDy, dx, dy)
+        Me.f_captionAnimation = New CaptionAnimation(captionAnimation_, Me.f_textAnimation, captionDx, captionDy, dx, dy)
         End Sub
     
 
@@ -56,16 +56,16 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overloads Overrides Sub update(ByVal message As String, ByVal basicColor As BasicColor)
-        Me.f_textAnimation.setBasicColorP(basicColor)
+        Public Overloads Overrides Sub update(ByVal message As String, ByVal basicColor_ As BasicColor)
+        Me.f_textAnimation.setBasicColorP(basicColor_)
         Me.f_textAnimation.setText(message)
         Me.f_animation = Me.f_captionAnimation
         Me.f_timeHelper.setStartTimeTNT()
         End Sub
     
 
-        Public Overloads Overrides Sub paintXY(ByVal graphics As Graphics, ByVal x As Integer, ByVal y As Integer)
-        Me.f_animation.paintXY(graphics, x, y)
+        Public Overloads Overrides Sub paintXY(ByVal graphics_ As Graphics, ByVal x As Integer, ByVal y As Integer)
+        Me.f_animation.paintXY(graphics_, x, y)
         End Sub
     End Class
 

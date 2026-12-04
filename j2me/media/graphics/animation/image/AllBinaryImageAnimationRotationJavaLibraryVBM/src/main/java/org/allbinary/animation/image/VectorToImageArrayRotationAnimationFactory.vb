@@ -30,8 +30,8 @@ Namespace AllBinary
         End Sub
     
 
-        Public Sub New(ByVal vectorInfo As VectorInfo, ByVal basicColor As BasicColor, ByVal animationBehaviorFactory As AnimationBehaviorFactory)
-            MyBase.New(AnimationFrameToImageUtil.getInstance().getInstanceTranslate(vectorInfo.getWidth(), vectorInfo.getHeight(), VectorAnimation.createVectorAnimation(vectorInfo.getPoints(), basicColor, animationBehaviorFactory.getOrCreateInstance())), PrimitiveIntUtil.getArrayInstance(), 0, 0, 0, 0, animationBehaviorFactory)
+        Public Sub New(ByVal vectorInfo_ As VectorInfo, ByVal basicColor_ As BasicColor, ByVal animationBehaviorFactory_ As AnimationBehaviorFactory)
+            MyBase.New(AnimationFrameToImageUtil.getInstance().getInstanceTranslate(vectorInfo_.getWidth(), vectorInfo_.getHeight(), VectorAnimation.createVectorAnimation(vectorInfo_.getPoints(), basicColor_, animationBehaviorFactory_.getOrCreateInstance())), PrimitiveIntUtil.getArrayInstance(), 0, 0, 0, 0, animationBehaviorFactory_)
             Me.jfields_VectorToImageArrayRotationAnimationFactory()
         
         Me.init()
@@ -39,9 +39,9 @@ Namespace AllBinary
     
 
         Public Overridable Overloads Sub init()
-        Dim angleFactory As AngleFactory = AngleFactory.getInstance()
-        Me.f_angleIncrement = CInt(angleFactory.f_TOTAL_ANGLE) \ GameConfigurationCentral.getInstance().getGameControlFidelity()
-        Me.f_imageArray = ImageToRotationImageArrayUtil.getInstance().generate(Me.getImage(), Me.getAngleIncrement(), CInt(angleFactory.f_TOTAL_ANGLE))
+        Dim angleFactory_ As AngleFactory = AngleFactory.getInstance()
+        Me.f_angleIncrement = CInt(angleFactory_.f_TOTAL_ANGLE) \ GameConfigurationCentral.getInstance().getGameControlFidelity()
+        Me.f_imageArray = ImageToRotationImageArrayUtil.getInstance().generate(Me.getImage(), Me.getAngleIncrement(), CInt(angleFactory_.f_TOTAL_ANGLE))
         End Sub
     
 
@@ -59,7 +59,7 @@ Namespace AllBinary
         End Function
     
 
-        Public Overloads Overrides Sub setInitialScale(ByVal scaleProperties As ScaleProperties)
+        Public Overloads Overrides Sub setInitialScale(ByVal scaleProperties_ As ScaleProperties)
         End Sub
     End Class
 

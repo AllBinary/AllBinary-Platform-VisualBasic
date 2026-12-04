@@ -29,19 +29,19 @@ Namespace AllBinary
         End Sub
     
 
-        Public Sub New(ByVal transformInfoInterface As TransformInfoInterface)
-            MyBase.New(transformInfoInterface)
+        Public Sub New(ByVal transformInfoInterface_ As TransformInfoInterface)
+            MyBase.New(transformInfoInterface_)
             Me.jfields_PaymentProcessorComponent()
         
         End Sub
     
 
         Public Overridable Overloads Sub addDomNodeInterfaces()
-        Dim paymentProcessorInterface As PaymentProcessorInterface = PaymentProcessorInterfaceFactory.getInstance().getInstance(Me.getTransformInfoInterface())
-        paymentProcessorInterface.process()
+        Dim paymentProcessorInterface_ As PaymentProcessorInterface = PaymentProcessorInterfaceFactory.getInstance().getInstance(Me.getTransformInfoInterface())
+        paymentProcessorInterface_.process()
         Dim httpTransformInfoInterface As TransformInfoHttpInterface = CType(Me.getTransformInfoInterface(), TransformInfoHttpInterface)
         httpTransformInfoInterface.getWeblisketSession().removeBasket()
-        Me.addDomNodeInterface(CType(paymentProcessorInterface, DomNodeInterface))
+        Me.addDomNodeInterface(CType(paymentProcessorInterface_, DomNodeInterface))
         End Sub
     
 

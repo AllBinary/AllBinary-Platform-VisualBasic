@@ -30,8 +30,8 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Function getInstance(ByVal geographicMapInterface As BasicGeographicMap, ByVal i_column As Integer, ByVal i_row As Integer, ByVal columns As Integer, ByVal rows As Integer, ByVal width As Integer, ByVal height As Integer) As GeographicMapCellPosition
-        Dim tiledLayer As AllBinaryTiledLayer = geographicMapInterface.getAllBinaryTiledLayer()
+        Public Overridable Overloads Function getInstance(ByVal geographicMapInterface_ As BasicGeographicMap, ByVal i_column As Integer, ByVal i_row As Integer, ByVal columns As Integer, ByVal rows As Integer, ByVal width As Integer, ByVal height As Integer) As GeographicMapCellPosition
+        Dim tiledLayer As AllBinaryTiledLayer = geographicMapInterface_.getAllBinaryTiledLayer()
         Dim resources As Integer = Me.f_resourcePerMapCellType(tiledLayer.getCell(i_column, i_row)) + MyRandomFactory.getInstance().getAbsoluteNextInt(1000)
         Return New GeologicalGeographicMapCellPosition(i_column, i_row, columns, rows, width, height, New GeologicalResource(resources))
         End Function

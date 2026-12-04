@@ -46,14 +46,14 @@ Namespace AllBinary
                 Me.f_logUtil.putF("Size: " & JR.str(transformInfoNodeVector.size()), Me, "toTransformInfoPropertiesHashMap()")
             End If
             Dim size As Integer = transformInfoNodeVector.size()
-            Dim node As Node = Nothing
-            Dim transformInfoProperties As TransformInfoProperties = Nothing
+            Dim node_ As Node = Nothing
+            Dim transformInfoProperties_ As TransformInfoProperties = Nothing
             If True Then
             Dim index As Integer = 0
             Do While index < size
-                node = CType(transformInfoNodeVector.[get](index), Node)
-                transformInfoProperties = TransformInfoPropertiesFactory.getInstance().getInstance(node)
-                transformInfoPropertiesHashMap.put(transformInfoProperties.getName(), transformInfoProperties)
+                node_ = CType(transformInfoNodeVector.[get](index), Node)
+                transformInfoProperties_ = TransformInfoPropertiesFactory.getInstance().getInstance(node_)
+                transformInfoPropertiesHashMap.put(transformInfoProperties_.getName(), transformInfoProperties_)
             jcontinue1:
                 index += 1
             Loop
@@ -65,8 +65,8 @@ Namespace AllBinary
             If TypeOf jt1 Is JException Then
                 Dim e As JException = jt1
             If LogConfigTypes.f_LOGGING.contains(LogConfigTypeFactory.getInstance().f_VIEWERROR) Then
-                Dim commonStrings As CommonStrings = CommonStrings.getInstance()
-                Me.f_logUtil.put(commonStrings.f_EXCEPTION, Me, "toTransformInfoPropertiesHashMap()", e)
+                Dim commonStrings_ As CommonStrings = CommonStrings.getInstance()
+                Me.f_logUtil.put(commonStrings_.f_EXCEPTION, Me, "toTransformInfoPropertiesHashMap()", e)
             End If
             Return Nothing
             Else

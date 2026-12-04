@@ -24,8 +24,8 @@ Namespace AllBinary
         Inherits BaseImageAnimationFactory
     
 
-        Public Sub New(ByVal image As Image, ByVal dx As Integer, ByVal dy As Integer, ByVal animationBehaviorFactory As AnimationBehaviorFactory)
-            MyBase.New(image, PrimitiveIntUtil.getArrayInstance(), image.getWidth(), image.getHeight(), dx, dy, animationBehaviorFactory)
+        Public Sub New(ByVal image_ As Image, ByVal dx As Integer, ByVal dy As Integer, ByVal animationBehaviorFactory_ As AnimationBehaviorFactory)
+            MyBase.New(image_, PrimitiveIntUtil.getArrayInstance(), image_.getWidth(), image_.getHeight(), dx, dy, animationBehaviorFactory_)
         
         End Sub
     

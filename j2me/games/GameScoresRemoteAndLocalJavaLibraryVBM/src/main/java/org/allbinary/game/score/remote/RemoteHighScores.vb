@@ -41,39 +41,39 @@ Namespace AllBinary
         End Sub
     
 
-        Public Sub New(ByVal abeClientInformation As AbeClientInformationInterface, ByVal softwareInformation As SoftwareInformation, ByVal gameInfo As GameInfo, ByVal heading As String, ByVal columnTwoHeading As String, ByVal ascending As Object, ByVal preload As Boolean)
-            MyBase.New(JR.toString(gameInfo), heading, columnTwoHeading)
+        Public Sub New(ByVal abeClientInformation As AbeClientInformationInterface, ByVal softwareInformation_ As SoftwareInformation, ByVal gameInfo_ As GameInfo, ByVal heading As String, ByVal columnTwoHeading As String, ByVal ascending As Object, ByVal preload As Boolean)
+            MyBase.New(JR.toString(gameInfo_), heading, columnTwoHeading)
             Me.jfields_RemoteHighScores()
         
         Me.f_abeClientInformation = abeClientInformation
-        Me.f_softwareInformation = softwareInformation
+        Me.f_softwareInformation = softwareInformation_
         Me.setAscending(ascending)
         If preload Then
-            RemoteHighScoresProcessorFactory.getInstance().process(Me, Me.f_abeClientInformation, gameInfo)
+            RemoteHighScoresProcessorFactory.getInstance().process(Me, Me.f_abeClientInformation, gameInfo_)
         End If
         End Sub
     
 
-        Public Shared Overloads Function getInstance(ByVal abeClientInformation As AbeClientInformationInterface, ByVal softwareInformation As SoftwareInformation, ByVal gameInfo As GameInfo, ByVal heading As String, ByVal columnTwoHeading As String, ByVal isAscending As Object) As HighScores
-        Return RemoteHighScores.getInstancePreload(abeClientInformation, softwareInformation, gameInfo, heading, columnTwoHeading, isAscending, True)
+        Public Shared Overloads Function getInstance(ByVal abeClientInformation As AbeClientInformationInterface, ByVal softwareInformation_ As SoftwareInformation, ByVal gameInfo_ As GameInfo, ByVal heading As String, ByVal columnTwoHeading As String, ByVal isAscending As Object) As HighScores
+        Return RemoteHighScores.getInstancePreload(abeClientInformation, softwareInformation_, gameInfo_, heading, columnTwoHeading, isAscending, True)
         End Function
     
 
-        Public Shared Overloads Function getInstancePreload(ByVal abeClientInformation As AbeClientInformationInterface, ByVal softwareInformation As SoftwareInformation, ByVal gameInfo As GameInfo, ByVal heading As String, ByVal columnTwoHeading As String, ByVal isAscending As Object, ByVal preload As Boolean) As HighScores
-        Dim logUtil As LogUtil = LogUtil.getInstance()
+        Public Shared Overloads Function getInstancePreload(ByVal abeClientInformation As AbeClientInformationInterface, ByVal softwareInformation_ As SoftwareInformation, ByVal gameInfo_ As GameInfo, ByVal heading As String, ByVal columnTwoHeading As String, ByVal isAscending As Object, ByVal preload As Boolean) As HighScores
+        Dim logUtil_ As LogUtil = LogUtil.getInstance()
         Try
-            Dim highScores As HighScores = CType(RemoteHighScores.f_hashTable.[get](gameInfo), HighScores)
-            If highScores Is Nothing Then
-                highScores = New RemoteHighScores(abeClientInformation, softwareInformation, gameInfo, heading, columnTwoHeading, isAscending, preload)
-                RemoteHighScores.f_hashTable.put(gameInfo, highScores)
+            Dim highScores_ As HighScores = CType(RemoteHighScores.f_hashTable.[get](gameInfo_), HighScores)
+            If highScores_ Is Nothing Then
+                highScores_ = New RemoteHighScores(abeClientInformation, softwareInformation_, gameInfo_, heading, columnTwoHeading, isAscending, preload)
+                RemoteHighScores.f_hashTable.put(gameInfo_, highScores_)
             End If
-            Return highScores
+            Return highScores_
         Catch jex1 As System.Exception
             Dim jt1 As Object = JR.throwable(jex1)
             If TypeOf jt1 Is JException Then
                 Dim e As JException = jt1
-            Dim commonStrings As CommonStrings = CommonStrings.getInstance()
-            logUtil.put(commonStrings.f_EXCEPTION, RemoteErrorHighScoresSingletonFactory.getInstance(), commonStrings.f_GET_INSTANCE, e)
+            Dim commonStrings_ As CommonStrings = CommonStrings.getInstance()
+            logUtil_.put(commonStrings_.f_EXCEPTION, RemoteErrorHighScoresSingletonFactory.getInstance(), commonStrings_.f_GET_INSTANCE, e)
             Return RemoteErrorHighScoresSingletonFactory.getInstance()
             Else
                 Throw
@@ -87,20 +87,20 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Sub update(ByVal hashtable As ABHashtable)
+        Public Overridable Overloads Sub update(ByVal hashtable_ As ABHashtable)
         Me.getList().clear()
-        Dim vector As BasicArrayList = CType(hashtable.[get](CObj(RemoteHighScoresData.getInstance().f_HIGH_SCORES)), BasicArrayList)
-        If vector IsNot Nothing Then
-            Dim size As Integer = vector.size()
+        Dim vector_ As BasicArrayList = CType(hashtable_.[get](CObj(RemoteHighScoresData.getInstance().f_HIGH_SCORES)), BasicArrayList)
+        If vector_ IsNot Nothing Then
+            Dim size As Integer = vector_.size()
             If True Then
             Dim index As Integer = 0
             Do While index < size
-                Dim highScoreVector As BasicArrayList = CType(vector.[get](index), BasicArrayList)
+                Dim highScoreVector As BasicArrayList = CType(vector_.[get](index), BasicArrayList)
                 Dim displayName As String = CType(highScoreVector.[get](0), String)
                 Dim score As String = CType(highScoreVector.[get](1), String)
                 Dim longScore As Long = JLong.parseLong(score)
-                Dim highScore As HighScore = New HighScore(-1, displayName, Nothing, longScore)
-                Me.getList().add(highScore)
+                Dim highScore_ As HighScore = New HighScore(-1, displayName, Nothing, longScore)
+                Me.getList().add(highScore_)
             jcontinue2:
                 index += 1
             Loop
@@ -108,12 +108,12 @@ Namespace AllBinary
             jbreak2:
         Else
             Dim NEXT_ELEMENT As String = JR.toString(New StringMaker().append(CommonLabels.getInstance().f_NEXT).append("Element: "))
-            Dim commonStrings As CommonStrings = CommonStrings.getInstance()
-            Dim enumeration As Enumeration = hashtable.elements()
+            Dim commonStrings_ As CommonStrings = CommonStrings.getInstance()
+            Dim enumeration_ As Enumeration = hashtable_.elements()
             Dim nextElement As Object = Nothing
-            Do While Me.f_enumerationUtil.hasMoreElements(enumeration)
-                nextElement = Me.f_enumerationUtil.nextElement(enumeration)
-                Me.f_logUtil.putF(JR.str(NEXT_ELEMENT) & JR.str(nextElement), Me, commonStrings.f_PROCESS)
+            Do While Me.f_enumerationUtil.hasMoreElements(enumeration_)
+                nextElement = Me.f_enumerationUtil.nextElement(enumeration_)
+                Me.f_logUtil.putF(JR.str(NEXT_ELEMENT) & JR.str(nextElement), Me, commonStrings_.f_PROCESS)
             jcontinue1:
             Loop
             jbreak1:

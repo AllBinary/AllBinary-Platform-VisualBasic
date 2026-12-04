@@ -30,9 +30,9 @@ Namespace AllBinary
         End Sub
     
 
-        Public Sub New(ByVal allBinaryGameCanvas As AllBinaryGameCanvas)
+        Public Sub New(ByVal allBinaryGameCanvas_ As AllBinaryGameCanvas)
             Me.jfields_GameCanvasPauseRunnable()
-        Me.f_allBinaryGameCanvas = allBinaryGameCanvas
+        Me.f_allBinaryGameCanvas = allBinaryGameCanvas_
         End Sub
     
 
@@ -42,8 +42,8 @@ Namespace AllBinary
 
         Public Overloads Overrides Sub processLoopSleep()
         Try
-            Dim features As Features = Features.getInstance()
-            Dim isOpenGL As Boolean = features.isDefault(OpenGLFeatureFactory.getInstance().f_OPENGL)
+            Dim features_ As Features = Features.getInstance()
+            Dim isOpenGL As Boolean = features_.isDefault(OpenGLFeatureFactory.getInstance().f_OPENGL)
             If isOpenGL Then
                 Me.f_allBinaryGameCanvas.processSleep()
             End If
@@ -51,8 +51,8 @@ Namespace AllBinary
             Dim jt1 As Object = JR.throwable(jex1)
             If TypeOf jt1 Is JException Then
                 Dim e As JException = jt1
-            Dim commonStrings As CommonStrings = CommonStrings.getInstance()
-            Me.f_logUtil.put(commonStrings.f_EXCEPTION, Me, commonStrings.f_RUN, e)
+            Dim commonStrings_ As CommonStrings = CommonStrings.getInstance()
+            Me.f_logUtil.put(commonStrings_.f_EXCEPTION, Me, commonStrings_.f_RUN, e)
             Else
                 Throw
             End If

@@ -31,13 +31,13 @@ Namespace AllBinary
         End Sub
     
 
-        Public Shared Overloads Function defaultCharWidth(ByVal font As Font) As Integer
-        Return font.charWidth("C"c)
+        Public Shared Overloads Function defaultCharWidth(ByVal font_ As Font) As Integer
+        Return font_.charWidth("C"c)
         End Function
     
 
-        Public Shared Overloads Function defaultStringWidth(ByVal font As Font, ByVal size As Integer) As Integer
-        Return MyFontProcessor.defaultCharWidth(font) * size
+        Public Shared Overloads Function defaultStringWidth(ByVal font_ As Font, ByVal size As Integer) As Integer
+        Return MyFontProcessor.defaultCharWidth(font_) * size
         End Function
     
 
@@ -46,7 +46,7 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Sub process(ByVal graphics As Graphics)
+        Public Overridable Overloads Sub process(ByVal graphics_ As Graphics)
         End Sub
     End Class
 

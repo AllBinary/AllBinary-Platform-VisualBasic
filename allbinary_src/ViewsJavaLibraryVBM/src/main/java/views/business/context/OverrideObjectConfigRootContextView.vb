@@ -29,12 +29,12 @@ Namespace AllBinary
         End Sub
     
 
-        Public Sub New(ByVal transformInfoInterface As TransformInfoInterface)
-            MyBase.New(transformInfoInterface)
+        Public Sub New(ByVal transformInfoInterface_ As TransformInfoInterface)
+            MyBase.New(transformInfoInterface_)
             Me.jfields_OverrideObjectConfigRootContextView()
         
         If LogConfigTypes.f_LOGGING.contains(LogConfigTypeFactory.getInstance().f_VIEW) Then
-            Me.f_logUtil.putF("View Name: " & JR.str(transformInfoInterface.getName()), Me, "OverrideObjectRootContextView()")
+            Me.f_logUtil.putF("View Name: " & JR.str(transformInfoInterface_.getName()), Me, "OverrideObjectRootContextView()")
         End If
         End Sub
     
@@ -60,12 +60,12 @@ Namespace AllBinary
             If LogConfigTypes.f_LOGGING.contains(LogConfigTypeFactory.getInstance().f_VIEW) Then
                 Me.f_logUtil.putF("Retrieved OverrideObjectConfig: " & JR.str(XmlDocumentHelper.toString(overrideObjectConfigDocument)), Me, "view()")
             End If
-            Dim transformFactory As TransformFactory = TransformFactory.getInstance()
-            Dim rootComponentInterface As TransformInterface = transformFactory.getInstance(Me.f_abeClientInformation, rootTransformInfoInterface.getName(), rootTransformInfoInterface)
-            Dim transformTemplateInterface As TransformTemplateInterface = CType(rootComponentInterface, TransformTemplateInterface)
-            Dim componentInterface As TransformInterface = transformFactory.getInstance(Me.f_abeClientInformation, transformTemplateInterface.getName(), rootComponentInterface.getTransformInfoInterface())
-            Dim transformInfoObjectConfigInterface As TransformInfoObjectConfigInterface = TransformInfoObjectConfigAndManipulatorFactory.getInstance().getInstance(Me.f_abeClientInformation, componentInterface.getTransformInfoInterface(), overrideObjectConfigDocument)
-            componentInterface.getTransformInfoInterface().setObjectConfigInterface(transformInfoObjectConfigInterface)
+            Dim transformFactory_ As TransformFactory = TransformFactory.getInstance()
+            Dim rootComponentInterface As TransformInterface = transformFactory_.getInstance(Me.f_abeClientInformation, rootTransformInfoInterface.getName(), rootTransformInfoInterface)
+            Dim transformTemplateInterface_ As TransformTemplateInterface = CType(rootComponentInterface, TransformTemplateInterface)
+            Dim componentInterface As TransformInterface = transformFactory_.getInstance(Me.f_abeClientInformation, transformTemplateInterface_.getName(), rootComponentInterface.getTransformInfoInterface())
+            Dim transformInfoObjectConfigInterface_ As TransformInfoObjectConfigInterface = TransformInfoObjectConfigAndManipulatorFactory.getInstance().getInstance(Me.f_abeClientInformation, componentInterface.getTransformInfoInterface(), overrideObjectConfigDocument)
+            componentInterface.getTransformInfoInterface().setObjectConfigInterface(transformInfoObjectConfigInterface_)
             If LogConfigTypes.f_LOGGING.contains(LogConfigTypeFactory.getInstance().f_VIEW) Then
                 Me.f_logUtil.putF("Set OverrideObjectConfig: " & JR.str(JR.toString(componentInterface.getTransformInfoInterface().getObjectConfigInterface())), Me, "view()")
             End If

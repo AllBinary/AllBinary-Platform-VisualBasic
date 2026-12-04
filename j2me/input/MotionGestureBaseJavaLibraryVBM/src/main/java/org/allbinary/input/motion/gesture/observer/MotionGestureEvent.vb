@@ -38,11 +38,11 @@ Namespace AllBinary
         End Sub
     
 
-        Public Sub New(ByVal source As Object, ByVal id As Integer, ByVal motionGesture As MotionGestureInput)
+        Public Sub New(ByVal source As Object, ByVal id_ As Integer, ByVal motionGesture As MotionGestureInput)
             MyBase.New(source)
             Me.jfields_MotionGestureEvent()
         
-        Me.f_id = id
+        Me.f_id = id_
         Me.setMotionGesture(motionGesture)
         End Sub
     
@@ -79,12 +79,12 @@ Namespace AllBinary
 
         Public Overrides Function ToString() As String
         Dim stringBuffer As StringMaker = New StringMaker()
-        Dim stringUtil As StringUtil = StringUtil.getInstance()
-        stringBuffer.append(stringUtil.toString(Me.f_motionGesture))
+        Dim stringUtil_ As StringUtil = StringUtil.getInstance()
+        stringBuffer.append(stringUtil_.toString(Me.f_motionGesture))
         stringBuffer.append(Me.f_commonLabels.f_CURRENT)
-        stringBuffer.append(stringUtil.toString(Me.f_currentPoint))
+        stringBuffer.append(stringUtil_.toString(Me.f_currentPoint))
         stringBuffer.append(MotionGestureEvent.f_PREVIOUS)
-        stringBuffer.append(stringUtil.toString(Me.f_previousPoint))
+        stringBuffer.append(stringUtil_.toString(Me.f_previousPoint))
         stringBuffer.append(MotionGestureEvent.f_HASHCODE)
         stringBuffer.appendint(TsUtil.getInstance().hashCode(Me))
         Return JR.toString(stringBuffer)

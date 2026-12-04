@@ -64,15 +64,15 @@ Namespace AllBinary
     
 
         Public Overloads Overrides Sub run()
-        Dim logUtil As LogUtil = LogUtil.getInstance()
+        Dim logUtil_ As LogUtil = LogUtil.getInstance()
         Try
             Me.f_currentPassRunnable.run()
         Catch jex1 As System.Exception
             Dim jt1 As Object = JR.throwable(jex1)
             If TypeOf jt1 Is JException Then
                 Dim e As JException = jt1
-            Dim commonStrings As CommonStrings = CommonStrings.getInstance()
-            logUtil.put(commonStrings.f_EXCEPTION, Me, commonStrings.f_RUN, e)
+            Dim commonStrings_ As CommonStrings = CommonStrings.getInstance()
+            logUtil_.put(commonStrings_.f_EXCEPTION, Me, commonStrings_.f_RUN, e)
             Me.setRunning(False)
             Else
                 Throw
@@ -112,13 +112,13 @@ Namespace AllBinary
         Try
             Me.f_pathFindingLayer.getWaypointRunnableLogHelper().start(Me.f_pathFindingLayer)
             Me.reset2()
-            Dim geographicMapCellPosition As GeographicMapCellPosition = Me.f_pathFindingLayer.getCurrentGeographicMapCellPosition()
-            If geographicMapCellPosition Is Nothing Then
+            Dim geographicMapCellPosition_ As GeographicMapCellPosition = Me.f_pathFindingLayer.getCurrentGeographicMapCellPosition()
+            If geographicMapCellPosition_ Is Nothing Then
                 Throw JR.toThrow(New JException("Should never be running here"))
             End If
-            Me.f_pathFindingInfo = Me.f_targetPathFindingLayer.getWaypointBehavior().getWaypoint().getPathFindingInfo(geographicMapCellPosition)
+            Me.f_pathFindingInfo = Me.f_targetPathFindingLayer.getWaypointBehavior().getWaypoint().getPathFindingInfo(geographicMapCellPosition_)
             Dim localPathFindingInfo As PathFindingInfo = CType(Me.f_pathFindingInfo, PathFindingInfo)
-            Me.f_list = Me.f_targetPathFindingLayer.getWaypointBehavior().getWaypoint().getPathsList(geographicMapCellPosition, localPathFindingInfo, Me.f_multipassState)
+            Me.f_list = Me.f_targetPathFindingLayer.getWaypointBehavior().getWaypoint().getPathsList(geographicMapCellPosition_, localPathFindingInfo, Me.f_multipassState)
             If Not JR.same(Me.f_list, Me.f_basicArrayListUtil.getImmutableInstance()) Then
                 Me.f_END_RUNNABLE.run()
             Else
@@ -128,8 +128,8 @@ Namespace AllBinary
             Dim jt2 As Object = JR.throwable(jex2)
             If TypeOf jt2 Is JException Then
                 Dim e As JException = jt2
-            Dim commonStrings As CommonStrings = CommonStrings.getInstance()
-            Me.f_logUtil.put(commonStrings.f_EXCEPTION, Me, commonStrings.f_RUN, e)
+            Dim commonStrings_ As CommonStrings = CommonStrings.getInstance()
+            Me.f_logUtil.put(commonStrings_.f_EXCEPTION, Me, commonStrings_.f_RUN, e)
             Me.setRunning(False)
             Me.finish()
             Else
@@ -141,9 +141,9 @@ Namespace AllBinary
 
         Public Overloads Sub processSecondRunnable()
         Try
-            Dim geographicMapCellPosition As GeographicMapCellPosition = Me.f_pathFindingLayer.getCurrentGeographicMapCellPosition()
+            Dim geographicMapCellPosition_ As GeographicMapCellPosition = Me.f_pathFindingLayer.getCurrentGeographicMapCellPosition()
             Dim localPathFindingInfo As PathFindingInfo = CType(Me.f_pathFindingInfo, PathFindingInfo)
-            Me.f_list = Me.f_targetPathFindingLayer.getWaypointBehavior().getWaypoint().getPathsList(geographicMapCellPosition, localPathFindingInfo, Me.f_multipassState)
+            Me.f_list = Me.f_targetPathFindingLayer.getWaypointBehavior().getWaypoint().getPathsList(geographicMapCellPosition_, localPathFindingInfo, Me.f_multipassState)
             If Not JR.same(Me.f_list, Me.f_basicArrayListUtil.getImmutableInstance()) Then
                 Me.f_END_RUNNABLE.run()
             End If
@@ -151,8 +151,8 @@ Namespace AllBinary
             Dim jt3 As Object = JR.throwable(jex3)
             If TypeOf jt3 Is JException Then
                 Dim e As JException = jt3
-            Dim commonStrings As CommonStrings = CommonStrings.getInstance()
-            Me.f_logUtil.put(commonStrings.f_EXCEPTION, Me, commonStrings.f_RUN, e)
+            Dim commonStrings_ As CommonStrings = CommonStrings.getInstance()
+            Me.f_logUtil.put(commonStrings_.f_EXCEPTION, Me, commonStrings_.f_RUN, e)
             Me.setRunning(False)
             Me.finish()
             Else
@@ -171,8 +171,8 @@ Namespace AllBinary
             Dim jt4 As Object = JR.throwable(jex4)
             If TypeOf jt4 Is JException Then
                 Dim e As JException = jt4
-            Dim commonStrings As CommonStrings = CommonStrings.getInstance()
-            Me.f_logUtil.put(commonStrings.f_EXCEPTION, Me, commonStrings.f_RUN, e)
+            Dim commonStrings_ As CommonStrings = CommonStrings.getInstance()
+            Me.f_logUtil.put(commonStrings_.f_EXCEPTION, Me, commonStrings_.f_RUN, e)
             Me.setRunning(False)
             Else
                 Throw
@@ -187,8 +187,8 @@ Namespace AllBinary
         Public f_multipassWaypointPathRunnable As MultipassWaypointPathRunnable
         
 
-        Public Sub New(ByVal multipassWaypointPathRunnable As MultipassWaypointPathRunnable)
-            Me.f_multipassWaypointPathRunnable = multipassWaypointPathRunnable
+        Public Sub New(ByVal multipassWaypointPathRunnable_ As MultipassWaypointPathRunnable)
+            Me.f_multipassWaypointPathRunnable = multipassWaypointPathRunnable_
         End Sub
         
 
@@ -202,8 +202,8 @@ Namespace AllBinary
         Public f_multipassWaypointPathRunnable As MultipassWaypointPathRunnable
         
 
-        Public Sub New(ByVal multipassWaypointPathRunnable As MultipassWaypointPathRunnable)
-            Me.f_multipassWaypointPathRunnable = multipassWaypointPathRunnable
+        Public Sub New(ByVal multipassWaypointPathRunnable_ As MultipassWaypointPathRunnable)
+            Me.f_multipassWaypointPathRunnable = multipassWaypointPathRunnable_
         End Sub
         
 
@@ -217,8 +217,8 @@ Namespace AllBinary
         Public f_multipassWaypointPathRunnable As MultipassWaypointPathRunnable
         
 
-        Public Sub New(ByVal multipassWaypointPathRunnable As MultipassWaypointPathRunnable)
-            Me.f_multipassWaypointPathRunnable = multipassWaypointPathRunnable
+        Public Sub New(ByVal multipassWaypointPathRunnable_ As MultipassWaypointPathRunnable)
+            Me.f_multipassWaypointPathRunnable = multipassWaypointPathRunnable_
         End Sub
         
 

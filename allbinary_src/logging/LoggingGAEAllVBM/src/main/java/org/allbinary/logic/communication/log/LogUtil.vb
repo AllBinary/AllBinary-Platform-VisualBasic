@@ -45,12 +45,12 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Sub putL(ByVal log As Log)
-        Dim specialMessage As String = log.getSpecialMessage()
-        Dim anyType As Object = log.getObject()
-        Dim functionName As String = log.getFunctionName()
-        Dim exception As Object = log.getThrowable()
-        Me.put(specialMessage, anyType, functionName, exception)
+        Public Overridable Overloads Sub putL(ByVal log_ As Log)
+        Dim specialMessage As String = log_.getSpecialMessage()
+        Dim anyType As Object = log_.getObject()
+        Dim functionName As String = log_.getFunctionName()
+        Dim exception_ As Object = log_.getThrowable()
+        Me.put(specialMessage, anyType, functionName, exception_)
         End Sub
     
 
@@ -64,7 +64,7 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Sub put(ByVal specialMessage As String, ByVal anyType As Object, ByVal functionName As String, ByVal exception As Object)
+        Public Overridable Overloads Sub put(ByVal specialMessage As String, ByVal anyType As Object, ByVal functionName As String, ByVal exception_ As Object)
         Try
             Dim className As String = CommonStrings.getInstance().f_EMPTY
             Dim clazz As String = JR.getClass(anyType)
@@ -72,8 +72,8 @@ Namespace AllBinary
                 className = clazz
             End If
             Dim message As String = Me.f_logFormatUtil.getS(className, functionName, specialMessage)
-            If exception IsNot Nothing Then
-                Me.f_logger.log(Level.f_SEVERE, message, exception)
+            If exception_ IsNot Nothing Then
+                Me.f_logger.log(Level.f_SEVERE, message, exception_)
             Else
                 Me.f_logger.log(Level.f_INFO, message)
             End If
@@ -88,11 +88,11 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Sub putS(ByVal specialMessage As String, ByVal className As String, ByVal functionName As String, ByVal exception As Object)
+        Public Overridable Overloads Sub putS(ByVal specialMessage As String, ByVal className As String, ByVal functionName As String, ByVal exception_ As Object)
         Try
             Dim message As String = Me.f_logFormatUtil.getS(className, functionName, specialMessage)
-            If exception IsNot Nothing Then
-                Me.f_logger.log(Level.f_SEVERE, message, exception)
+            If exception_ IsNot Nothing Then
+                Me.f_logger.log(Level.f_SEVERE, message, exception_)
             Else
                 Me.f_logger.log(Level.f_INFO, message)
             End If

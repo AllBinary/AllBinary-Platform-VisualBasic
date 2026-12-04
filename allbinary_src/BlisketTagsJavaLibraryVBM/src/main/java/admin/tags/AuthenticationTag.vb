@@ -37,9 +37,9 @@ Namespace AllBinary
 
         Public Sub New()
             Me.jfields_AuthenticationTag()
-        Dim stringUtil As StringUtil = StringUtil.getInstance()
-        Me.f_userName = stringUtil.f_EMPTY_STRING
-        Me.f_password = stringUtil.f_EMPTY_STRING
+        Dim stringUtil_ As StringUtil = StringUtil.getInstance()
+        Me.f_userName = stringUtil_.f_EMPTY_STRING
+        Me.f_password = stringUtil_.f_EMPTY_STRING
         End Sub
     
 
@@ -72,8 +72,8 @@ Namespace AllBinary
         Try
             Dim anyType As Object = New AuthenticationRequestHelperFactory().getInstance(Me.f_propertiesHashMap, Me.f_pageContext)
             Dim addressHelperClass As String = JR.getClass(anyType)
-            Dim method As Method = addressHelperClass.getMethod("changePassword", Nothing)
-            Dim result As Object = CObj(method.invoke(anyType, Nothing))
+            Dim method_ As Method = addressHelperClass.getMethod("changePassword", Nothing)
+            Dim result As Object = CObj(method_.invoke(anyType, Nothing))
             Return JR.booleanValue(result)
         Catch jex1 As System.Exception
             Dim jt1 As Object = JR.throwable(jex1)
@@ -97,8 +97,8 @@ Namespace AllBinary
         Try
             Dim anyType As Object = New AuthenticationRequestHelperFactory().getInstance(Me.f_propertiesHashMap, Me.f_pageContext)
             Dim addressHelperClass As String = JR.getClass(anyType)
-            Dim method As Method = addressHelperClass.getMethod("newPassword", Nothing)
-            Dim result As Object = CObj(method.invoke(anyType, Nothing))
+            Dim method_ As Method = addressHelperClass.getMethod("newPassword", Nothing)
+            Dim result As Object = CObj(method_.invoke(anyType, Nothing))
             Return JR.booleanValue(result)
         Catch jex2 As System.Exception
             Dim jt2 As Object = JR.throwable(jex2)
@@ -122,8 +122,8 @@ Namespace AllBinary
         Try
             Dim anyType As Object = New AuthenticationHelperFactory().getInstance(Me.f_propertiesHashMap, Me.f_pageContext)
             Dim addressHelperClass As String = JR.getClass(anyType)
-            Dim method As Method = addressHelperClass.getMethod("invalidateSession", Nothing)
-            Dim resultInteger As Object = CObj(method.invoke(anyType, Nothing))
+            Dim method_ As Method = addressHelperClass.getMethod("invalidateSession", Nothing)
+            Dim resultInteger As Object = CObj(method_.invoke(anyType, Nothing))
             Return JR.intValue(resultInteger)
         Catch jex3 As System.Exception
             Dim jt3 As Object = JR.throwable(jex3)
@@ -147,8 +147,8 @@ Namespace AllBinary
         Try
             Dim anyType As Object = New AuthenticationHelperFactory().getInstance(Me.f_propertiesHashMap, Me.f_pageContext)
             Dim helperClass As String = JR.getClass(anyType)
-            Dim method As Method = helperClass.getMethod("isSessionOld", Nothing)
-            Dim resultBoolean As Object = CObj(method.invoke(anyType, Nothing))
+            Dim method_ As Method = helperClass.getMethod("isSessionOld", Nothing)
+            Dim resultBoolean As Object = CObj(method_.invoke(anyType, Nothing))
             Return JR.booleanValue(resultBoolean)
         Catch jex4 As System.Exception
             Dim jt4 As Object = JR.throwable(jex4)
@@ -173,9 +173,9 @@ Namespace AllBinary
             Dim anyType As Object = New AuthenticationRequestHelperFactory().getInstance(Me.f_propertiesHashMap, Me.f_pageContext)
             Dim addressHelperClass As String = JR.getClass(anyType)
             Dim methodParams As String() = New String() {JR.getClass(Me.f_userName), JR.getClass(Me.f_password), JR.getClass(Me.f_roles)}
-            Dim method As Method = addressHelperClass.getMethod("isRoleValid", methodParams)
+            Dim method_ As Method = addressHelperClass.getMethod("isRoleValid", methodParams)
             Dim methodArgs As Object() = New Object() {Me.f_userName, Me.f_password, Me.f_roles}
-            Dim resultBoolean As Object = CObj(method.invoke(anyType, methodArgs))
+            Dim resultBoolean As Object = CObj(method_.invoke(anyType, methodArgs))
             Return JR.booleanValue(resultBoolean)
         Catch jex5 As System.Exception
             Dim jt5 As Object = JR.throwable(jex5)
@@ -199,8 +199,8 @@ Namespace AllBinary
         Try
             Dim anyType As Object = New AuthenticationHelperFactory().getInstance(Me.f_propertiesHashMap, Me.f_pageContext)
             Dim addressHelperClass As String = JR.getClass(anyType)
-            Dim method As Method = addressHelperClass.getMethod("validRole", Nothing)
-            Dim result As String = CType(method.invoke(anyType, Nothing), String)
+            Dim method_ As Method = addressHelperClass.getMethod("validRole", Nothing)
+            Dim result As String = CType(method_.invoke(anyType, Nothing), String)
             Return result
         Catch jex6 As System.Exception
             Dim jt6 As Object = JR.throwable(jex6)
@@ -225,8 +225,8 @@ Namespace AllBinary
         Try
             Dim anyType As Object = New AuthenticationHelperFactory().getInstance(Me.f_propertiesHashMap, Me.f_pageContext)
             Dim addressHelperClass As String = JR.getClass(anyType)
-            Dim method As Method = addressHelperClass.getMethod("invalidRole", Nothing)
-            Dim result As String = CType(method.invoke(anyType, Nothing), String)
+            Dim method_ As Method = addressHelperClass.getMethod("invalidRole", Nothing)
+            Dim result As String = CType(method_.invoke(anyType, Nothing), String)
             Return result
         Catch jex7 As System.Exception
             Dim jt7 As Object = JR.throwable(jex7)
@@ -252,9 +252,9 @@ Namespace AllBinary
             Dim anyType As Object = New AuthenticationHelperFactory().getInstance(Me.f_propertiesHashMap, Me.f_pageContext)
             Dim addressHelperClass As String = JR.getClass(anyType)
             Dim methodParams As String() = New String() {JR.getClass(Me.f_roles)}
-            Dim method As Method = addressHelperClass.getMethod("isAuthenticationSessionValid", methodParams)
+            Dim method_ As Method = addressHelperClass.getMethod("isAuthenticationSessionValid", methodParams)
             Dim methodArgs As Object() = New Object() {Me.f_roles}
-            Dim resultBoolean As Object = CObj(method.invoke(anyType, methodArgs))
+            Dim resultBoolean As Object = CObj(method_.invoke(anyType, methodArgs))
             Return JR.booleanValue(resultBoolean)
         Catch jex8 As System.Exception
             Dim jt8 As Object = JR.throwable(jex8)
@@ -279,9 +279,9 @@ Namespace AllBinary
             Dim anyType As Object = New AuthenticationHelperFactory().getInstance(Me.f_propertiesHashMap, Me.f_pageContext)
             Dim helperClass As String = JR.getClass(anyType)
             Dim methodParams As String() = New String() {JR.getClass(Me.f_userName), JR.getClass(Me.f_password)}
-            Dim method As Method = helperClass.getMethod("processIfNewLogin", methodParams)
+            Dim method_ As Method = helperClass.getMethod("processIfNewLogin", methodParams)
             Dim methodArgs As Object() = New Object() {Me.f_userName, Me.f_password}
-            Dim resultBoolean As Object = CObj(method.invoke(anyType, methodArgs))
+            Dim resultBoolean As Object = CObj(method_.invoke(anyType, methodArgs))
             Return JR.booleanValue(resultBoolean)
         Catch jex9 As System.Exception
             Dim jt9 As Object = JR.throwable(jex9)
@@ -305,8 +305,8 @@ Namespace AllBinary
         Try
             Dim anyType As Object = New AuthenticationHelperFactory().getInstance(Me.f_propertiesHashMap, Me.f_pageContext)
             Dim addressHelperClass As String = JR.getClass(anyType)
-            Dim method As Method = addressHelperClass.getMethod("processInvalidation", Nothing)
-            Dim resultBoolean As Object = CObj(method.invoke(anyType, Nothing))
+            Dim method_ As Method = addressHelperClass.getMethod("processInvalidation", Nothing)
+            Dim resultBoolean As Object = CObj(method_.invoke(anyType, Nothing))
             Return JR.booleanValue(resultBoolean)
         Catch jex10 As System.Exception
             Dim jt10 As Object = JR.throwable(jex10)
@@ -328,7 +328,7 @@ Namespace AllBinary
 
         Public Overridable Overloads Function doStartTag() As Integer
         Try
-            Dim stringUtil As StringUtil = StringUtil.getInstance()
+            Dim stringUtil_ As StringUtil = StringUtil.getInstance()
             If LogConfigTypes.f_LOGGING.contains(LogConfigTypeFactory.getInstance().f_JSPTAG) Then
                 Dim request As HttpServletRequest = CType(Me.f_pageContext.getRequest(), HttpServletRequest)
                 Dim stringBuffer As StringMaker = New StringMaker()
@@ -388,7 +388,7 @@ Namespace AllBinary
                             End If
                         End If
                     End If
-                    If ((((Me.f_userName Is Nothing) OrElse (JString.compareTo(Me.f_userName, stringUtil.f_EMPTY_STRING) = 0)) AndAlso ((Me.f_password Is Nothing) OrElse (JString.compareTo(Me.f_password, stringUtil.f_EMPTY_STRING) = 0))) AndAlso (Me.f_roles IsNot Nothing)) AndAlso Me.isAuthenticationSessionValid() Then
+                    If ((((Me.f_userName Is Nothing) OrElse (JString.compareTo(Me.f_userName, stringUtil_.f_EMPTY_STRING) = 0)) AndAlso ((Me.f_password Is Nothing) OrElse (JString.compareTo(Me.f_password, stringUtil_.f_EMPTY_STRING) = 0))) AndAlso (Me.f_roles IsNot Nothing)) AndAlso Me.isAuthenticationSessionValid() Then
                         If LogConfigTypes.f_LOGGING.contains(LogConfigTypeFactory.getInstance().f_JSPTAG) Then
                             Me.f_logUtil.putF("Authenticated session is valid", Me, Me.f_tagStrings.f_DO_START_TAG)
                         End If
@@ -427,7 +427,7 @@ Namespace AllBinary
                         If LogConfigTypes.f_LOGGING.contains(LogConfigTypeFactory.getInstance().f_JSPTAG) Then
                             Me.f_logUtil.putF("Invalid Login", Me, Me.f_tagStrings.f_DO_START_TAG)
                         End If
-                        If (((Me.f_userName IsNot Nothing) AndAlso (JString.compareTo(Me.f_userName, stringUtil.f_EMPTY_STRING) <> 0)) AndAlso (Me.f_password IsNot Nothing)) AndAlso (JString.compareTo(Me.f_password, stringUtil.f_EMPTY_STRING) <> 0) Then
+                        If (((Me.f_userName IsNot Nothing) AndAlso (JString.compareTo(Me.f_userName, stringUtil_.f_EMPTY_STRING) <> 0)) AndAlso (Me.f_password IsNot Nothing)) AndAlso (JString.compareTo(Me.f_password, stringUtil_.f_EMPTY_STRING) <> 0) Then
                             Me.f_pageContext.getOut().print("Sorry your username and/or password is invalid.<p/>")
                         End If
                     End If

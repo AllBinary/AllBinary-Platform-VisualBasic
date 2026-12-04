@@ -31,13 +31,13 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overloads Overrides Sub paint(ByVal graphics As Graphics)
+        Public Overloads Overrides Sub paint(ByVal graphics_ As Graphics)
         End Sub
     
 
-        Public Overridable Overloads Sub visit(ByVal healthInterface As HealthInterface)
-        If healthInterface.isAlive() Then
-            healthInterface.healMax()
+        Public Overridable Overloads Sub visit(ByVal healthInterface_ As HealthInterface)
+        If healthInterface_.isAlive() Then
+            healthInterface_.healMax()
         Else
             Me.f_logUtil.putF("Heal attempt on dead: Does not currently occur", Me, "visit")
         End If

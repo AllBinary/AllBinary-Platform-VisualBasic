@@ -26,9 +26,9 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Sub onTerrainEvent(ByVal terrainEvent As TerrainEvent)
+        Public Overridable Overloads Sub onTerrainEvent(ByVal terrainEvent_ As TerrainEvent)
         Me.f_list.clear()
-        Me.f_list.add(terrainEvent)
+        Me.f_list.add(terrainEvent_)
         End Sub
     
 

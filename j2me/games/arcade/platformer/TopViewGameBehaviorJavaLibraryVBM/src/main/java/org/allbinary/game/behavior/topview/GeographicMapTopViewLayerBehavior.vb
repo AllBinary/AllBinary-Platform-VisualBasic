@@ -30,50 +30,50 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Function getGeographicMapCellPositionIfNotSolidBlockOrOffMapLocation(ByVal geographicMapInterfaceArray As BasicGeographicMap(), ByVal geographicMapCellTypeArray As GeographicMapCellType(), ByVal velocityProperties As VelocityProperties, ByVal layer As AllBinaryLayer, ByVal x As Integer, ByVal y As Integer) As GeographicMapCellPosition
+        Public Overridable Overloads Function getGeographicMapCellPositionIfNotSolidBlockOrOffMapLocation(ByVal geographicMapInterfaceArray As BasicGeographicMap(), ByVal geographicMapCellTypeArray As GeographicMapCellType(), ByVal velocityProperties_ As VelocityProperties, ByVal layer_ As AllBinaryLayer, ByVal x As Integer, ByVal y As Integer) As GeographicMapCellPosition
         Return SimpleGeographicMapCellPositionFactory.f_NULL_GEOGRAPHIC_MAP_CELL_POSITION
         End Function
     
 
-        Public Overridable Overloads Function getGeographicMapCellPositionIfNotSolidBlockOrOffMap(ByVal geographicMapInterfaceArray As BasicGeographicMap(), ByVal geographicMapCellTypeArray As GeographicMapCellType(), ByVal geographicMapCellPosition As GeographicMapCellPosition, ByVal velocityProperties As VelocityProperties, ByVal layer As AllBinaryLayer) As GeographicMapCellPosition
+        Public Overridable Overloads Function getGeographicMapCellPositionIfNotSolidBlockOrOffMap(ByVal geographicMapInterfaceArray As BasicGeographicMap(), ByVal geographicMapCellTypeArray As GeographicMapCellType(), ByVal geographicMapCellPosition_ As GeographicMapCellPosition, ByVal velocityProperties_ As VelocityProperties, ByVal layer_ As AllBinaryLayer) As GeographicMapCellPosition
         Return SimpleGeographicMapCellPositionFactory.f_NULL_GEOGRAPHIC_MAP_CELL_POSITION
         End Function
     
 
-        Public Overridable Overloads Function getGeographicMapCellPositionFromListIfNotSolidBlockOrOffMap(ByVal geographicMapInterfaceArray As BasicGeographicMap(), ByVal geographicMapCellTypeArray As GeographicMapCellType(), ByVal geographicMapCellPositionList As BasicArrayList, ByVal velocityProperties As VelocityProperties, ByVal layer As AllBinaryLayer) As GeographicMapCellPosition
+        Public Overridable Overloads Function getGeographicMapCellPositionFromListIfNotSolidBlockOrOffMap(ByVal geographicMapInterfaceArray As BasicGeographicMap(), ByVal geographicMapCellTypeArray As GeographicMapCellType(), ByVal geographicMapCellPositionList As BasicArrayList, ByVal velocityProperties_ As VelocityProperties, ByVal layer_ As AllBinaryLayer) As GeographicMapCellPosition
         Return SimpleGeographicMapCellPositionFactory.f_NULL_GEOGRAPHIC_MAP_CELL_POSITION
         End Function
     
 
-        Public Overridable Overloads Sub gravity(ByVal velocityProperties As VelocityProperties, ByVal geographicMapInterfaceArray As BasicGeographicMap(), ByVal geographicMapCellTypeArray As GeographicMapCellType(), ByVal geographicMapCellPosition As GeographicMapCellPosition)
+        Public Overridable Overloads Sub gravity(ByVal velocityProperties_ As VelocityProperties, ByVal geographicMapInterfaceArray As BasicGeographicMap(), ByVal geographicMapCellTypeArray As GeographicMapCellType(), ByVal geographicMapCellPosition_ As GeographicMapCellPosition)
         End Sub
     
 
-        Public Overridable Overloads Sub left(ByVal geographicMapInterfaceArray As BasicGeographicMap(), ByVal geographicMapCellTypeArray As GeographicMapCellType(), ByVal velocityProperties As VelocityProperties, ByVal layer As AllBinaryLayer)
+        Public Overridable Overloads Sub left(ByVal geographicMapInterfaceArray As BasicGeographicMap(), ByVal geographicMapCellTypeArray As GeographicMapCellType(), ByVal velocityProperties_ As VelocityProperties, ByVal layer_ As AllBinaryLayer)
         End Sub
     
 
-        Public Overridable Overloads Function move(ByVal geographicMapInterfaceArray As BasicGeographicMap(), ByVal geographicMapCellTypeArray As GeographicMapCellType(), ByVal velocityProperties As VelocityProperties, ByVal layer As AllBinaryLayer, ByVal x As Integer, ByVal y As Integer) As Boolean
+        Public Overridable Overloads Function move(ByVal geographicMapInterfaceArray As BasicGeographicMap(), ByVal geographicMapCellTypeArray As GeographicMapCellType(), ByVal velocityProperties_ As VelocityProperties, ByVal layer_ As AllBinaryLayer, ByVal x As Integer, ByVal y As Integer) As Boolean
         Return False
         End Function
     
 
-        Public Overridable Overloads Sub moveAndLand(ByVal geographicMapInterfaceArray As BasicGeographicMap(), ByVal geographicMapCellTypeArray As GeographicMapCellType(), ByVal geographicMapCellPosition As GeographicMapCellPosition, ByVal velocityProperties As VelocityProperties, ByVal layer As AllBinaryLayer, ByVal x As Integer, ByVal y As Integer)
+        Public Overridable Overloads Sub moveAndLand(ByVal geographicMapInterfaceArray As BasicGeographicMap(), ByVal geographicMapCellTypeArray As GeographicMapCellType(), ByVal geographicMapCellPosition_ As GeographicMapCellPosition, ByVal velocityProperties_ As VelocityProperties, ByVal layer_ As AllBinaryLayer, ByVal x As Integer, ByVal y As Integer)
         End Sub
     
 
-        Public Overridable Overloads Sub right(ByVal geographicMapInterfaceArray As BasicGeographicMap(), ByVal geographicMapCellTypeArray As GeographicMapCellType(), ByVal velocityProperties As VelocityProperties, ByVal layer As AllBinaryLayer)
+        Public Overridable Overloads Sub right(ByVal geographicMapInterfaceArray As BasicGeographicMap(), ByVal geographicMapCellTypeArray As GeographicMapCellType(), ByVal velocityProperties_ As VelocityProperties, ByVal layer_ As AllBinaryLayer)
         End Sub
     
 
         Public Overridable Overloads Function hasSolidBlock(ByVal geographicMapInterfaceArray As BasicGeographicMap(), ByVal geographicMapCellTypeArray As GeographicMapCellType()) As Boolean
         Dim size As Integer = geographicMapInterfaceArray.Length
-        Dim basicTopViewGeographicMapCellTypeFactory As BasicTopViewGeographicMapCellTypeFactory = Nothing
+        Dim basicTopViewGeographicMapCellTypeFactory_ As BasicTopViewGeographicMapCellTypeFactory = Nothing
         If True Then
         Dim index As Integer = 0
         Do While index < size
-            basicTopViewGeographicMapCellTypeFactory = CType(geographicMapInterfaceArray(index).getGeographicMapCellTypeFactory(), BasicTopViewGeographicMapCellTypeFactory)
-            If basicTopViewGeographicMapCellTypeFactory.f_BLOCK_CELL_TYPE.isType(geographicMapCellTypeArray(index)) Then
+            basicTopViewGeographicMapCellTypeFactory_ = CType(geographicMapInterfaceArray(index).getGeographicMapCellTypeFactory(), BasicTopViewGeographicMapCellTypeFactory)
+            If basicTopViewGeographicMapCellTypeFactory_.f_BLOCK_CELL_TYPE.isType(geographicMapCellTypeArray(index)) Then
                 Return True
             End If
         jcontinue1:
@@ -87,12 +87,12 @@ Namespace AllBinary
 
         Public Overridable Overloads Function isOffMap(ByVal geographicMapInterfaceArray As BasicGeographicMap(), ByVal geographicMapCellTypeArray As GeographicMapCellType()) As Boolean
         Dim size As Integer = geographicMapInterfaceArray.Length
-        Dim basicTopViewGeographicMapCellTypeFactory As BasicTopViewGeographicMapCellTypeFactory = Nothing
+        Dim basicTopViewGeographicMapCellTypeFactory_ As BasicTopViewGeographicMapCellTypeFactory = Nothing
         If True Then
         Dim index As Integer = 0
         Do While index < size
-            basicTopViewGeographicMapCellTypeFactory = CType(geographicMapInterfaceArray(index).getGeographicMapCellTypeFactory(), BasicTopViewGeographicMapCellTypeFactory)
-            If basicTopViewGeographicMapCellTypeFactory.f_OFF_MAP_CELL_TYPE.isType(geographicMapCellTypeArray(index)) Then
+            basicTopViewGeographicMapCellTypeFactory_ = CType(geographicMapInterfaceArray(index).getGeographicMapCellTypeFactory(), BasicTopViewGeographicMapCellTypeFactory)
+            If basicTopViewGeographicMapCellTypeFactory_.f_OFF_MAP_CELL_TYPE.isType(geographicMapCellTypeArray(index)) Then
                 Return True
             End If
         jcontinue2:

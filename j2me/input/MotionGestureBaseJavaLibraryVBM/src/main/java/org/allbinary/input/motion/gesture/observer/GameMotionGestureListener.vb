@@ -113,19 +113,19 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Sub onScrolledMotionGestureEvent(ByVal motionGestureEvent As MotionGestureEvent)
+        Public Overridable Overloads Sub onScrolledMotionGestureEvent(ByVal motionGestureEvent_ As MotionGestureEvent)
         End Sub
     
 
         Public Overridable Overloads Sub onMotionGestureEvent(ByVal ev As MotionGestureEvent)
         Try
-            Dim motionGestureInput As MotionGestureInput = ev.getMotionGesture()
-            If JR.same(motionGestureInput, TouchMotionGestureFactory.getInstance().f_PRESSED) Then
+            Dim motionGestureInput_ As MotionGestureInput = ev.getMotionGesture()
+            If JR.same(motionGestureInput_, TouchMotionGestureFactory.getInstance().f_PRESSED) Then
                 Me.onPressedMotionGestureEvent(ev)
-            ElseIf JR.same(motionGestureInput, TouchMotionGestureFactory.getInstance().f_RELEASED) Then
+            ElseIf JR.same(motionGestureInput_, TouchMotionGestureFactory.getInstance().f_RELEASED) Then
                 Me.released(ev)
             Else
-                Me.f_motionGestureCollection.add(motionGestureInput)
+                Me.f_motionGestureCollection.add(motionGestureInput_)
                 Me.f_signed.onMotionGestureCompleted(Me.f_motionGestureCollection)
                 Me.f_motionGestureCollection.clear()
                 Me.f_touchGestureCollection.clear()

@@ -44,16 +44,16 @@ Namespace AllBinary
 
         Public Overridable Overloads Function getAt(ByVal angleIncrement As Short) As AngleIncrementInfo
         Dim halfAngleIncrement As Integer = ((CInt(angleIncrement)) >> 1)
-        Dim angleIncrementInfo As AngleIncrementInfo = Nothing
+        Dim angleIncrementInfo_ As AngleIncrementInfo = Nothing
         Dim angleIncrementInfoCanBeNull As AngleIncrementInfo = Me.f_angleIncrementInfo(halfAngleIncrement)
         If angleIncrementInfoCanBeNull Is Nothing Then
-            angleIncrementInfo = New AngleIncrementInfo(angleIncrement)
-            Me.f_angleIncrementInfo(halfAngleIncrement) = angleIncrementInfo
-            Return angleIncrementInfo
+            angleIncrementInfo_ = New AngleIncrementInfo(angleIncrement)
+            Me.f_angleIncrementInfo(halfAngleIncrement) = angleIncrementInfo_
+            Return angleIncrementInfo_
         Else
-            angleIncrementInfo = angleIncrementInfoCanBeNull
+            angleIncrementInfo_ = angleIncrementInfoCanBeNull
         End If
-        Return angleIncrementInfo
+        Return angleIncrementInfo_
         End Function
     End Class
 

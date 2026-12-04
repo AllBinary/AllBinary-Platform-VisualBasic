@@ -37,15 +37,15 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Function generate(ByVal image As Image, ByVal angleIncrement As Integer, ByVal totalAngle As Integer) As Image()
-        Dim imageRotationUtil As ImageRotationUtil = ImageRotationUtil.getInstance()
+        Public Overridable Overloads Function generate(ByVal image_ As Image, ByVal angleIncrement As Integer, ByVal totalAngle As Integer) As Image()
+        Dim imageRotationUtil_ As ImageRotationUtil = ImageRotationUtil.getInstance()
         Dim totalFrames As Integer = totalAngle \ angleIncrement
         Dim imageArray As Image() = New Image((totalFrames) - 1) {}
-        imageArray(0) = image
+        imageArray(0) = image_
         If True Then
         Dim index As Integer = 1
         Do While index < totalFrames
-            imageArray(index) = imageRotationUtil.createRotatedImage(image, index * angleIncrement)
+            imageArray(index) = imageRotationUtil_.createRotatedImage(image_, index * angleIncrement)
         jcontinue1:
             index += 1
         Loop

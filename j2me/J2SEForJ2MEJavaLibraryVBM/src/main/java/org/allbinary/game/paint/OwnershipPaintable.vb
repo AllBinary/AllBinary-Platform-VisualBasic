@@ -54,17 +54,17 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Sub updateMeasurement(ByVal graphics As Graphics)
-        Dim font As Font = graphics.getFont()
-        Me.f_COPYRIGHT_Y = 2 * font.getHeight()
-        Me.f_beginWidth = (font.stringWidth(Me.f_COPYRIGHT) >> 1)
+        Public Overridable Overloads Sub updateMeasurement(ByVal graphics_ As Graphics)
+        Dim font_ As Font = graphics_.getFont()
+        Me.f_COPYRIGHT_Y = 2 * font_.getHeight()
+        Me.f_beginWidth = (font_.stringWidth(Me.f_COPYRIGHT) >> 1)
         Me.f_myFontProcessor = MyFontProcessor.getInstance()
         End Sub
     
 
-        Public Overloads Overrides Sub setBasicColorP(ByVal basicColor As BasicColor)
-        Me.f_basicColor = basicColor
-        Me.f_color = basicColor.intValue()
+        Public Overloads Overrides Sub setBasicColorP(ByVal basicColor_ As BasicColor)
+        Me.f_basicColor = basicColor_
+        Me.f_color = basicColor_.intValue()
         End Sub
     
 
@@ -73,12 +73,12 @@ Namespace AllBinary
         End Function
     
 
-        Public Overloads Overrides Sub paint(ByVal graphics As Graphics)
-        Me.f_myFontProcessor.process(graphics)
-        graphics.setColor(Me.f_color)
+        Public Overloads Overrides Sub paint(ByVal graphics_ As Graphics)
+        Me.f_myFontProcessor.process(graphics_)
+        graphics_.setColor(Me.f_color)
         Dim halfWidth As Integer = Me.f_displayInfo.getLastHalfWidth()
         Dim height As Integer = Me.f_displayInfo.getLastHeight()
-        graphics.drawString(Me.f_COPYRIGHT, halfWidth - Me.f_beginWidth, height - Me.f_COPYRIGHT_Y, Me.f_anchor)
+        graphics_.drawString(Me.f_COPYRIGHT, halfWidth - Me.f_beginWidth, height - Me.f_COPYRIGHT_Y, Me.f_anchor)
         End Sub
 
         Private Sub jimpl_UpdateMyFontInterface_updateMeasurement_1(ByVal jp0 As Graphics) Implements UpdateMyFontInterface.updateMeasurement

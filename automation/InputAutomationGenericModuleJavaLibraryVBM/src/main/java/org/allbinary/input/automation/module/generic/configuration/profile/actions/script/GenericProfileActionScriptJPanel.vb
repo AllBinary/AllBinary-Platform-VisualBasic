@@ -57,8 +57,8 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Sub setGenericProfileActionScript(ByVal genericProfileActionScript As GenericProfileActionScript)
-        Me.f_genericProfileActionScript = genericProfileActionScript
+        Public Overridable Overloads Sub setGenericProfileActionScript(ByVal genericProfileActionScript_ As GenericProfileActionScript)
+        Me.f_genericProfileActionScript = genericProfileActionScript_
         End Sub
     
 
@@ -90,8 +90,8 @@ Namespace AllBinary
             If treePath IsNot Nothing Then
                 Dim anyType As Object = treePath.getLastPathComponent()
                 If TypeOf anyType Is CustomTreeNodeInterface Then
-                    Dim customTreeNodeInterface As CustomTreeNodeInterface = CType(anyType, CustomTreeNodeInterface)
-                    Dim jPopupMenu As JPopupMenu = customTreeNodeInterface.getJPopupMenu()
+                    Dim customTreeNodeInterface_ As CustomTreeNodeInterface = CType(anyType, CustomTreeNodeInterface)
+                    Dim jPopupMenu As JPopupMenu = customTreeNodeInterface_.getJPopupMenu()
                     jPopupMenu.show(CType(evt.getSource(), JComponent), evt.getX(), evt.getY())
                 End If
             End If

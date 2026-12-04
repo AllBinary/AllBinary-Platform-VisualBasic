@@ -25,8 +25,8 @@ Namespace AllBinary
         Implements CacheableInterface
     
 
-        Public Sub New(ByVal anyType As Object, ByVal animationBehavior As AnimationBehavior)
-            MyBase.New((CType(anyType, ImageArrayRotationAnimationInfo)).getImageArray(), (CType(anyType, ImageArrayRotationAnimationInfo)).getAngleInfoP(), (CType(anyType, ImageArrayRotationAnimationInfo)).getTotalAngle(), (CType(anyType, ImageArrayRotationAnimationInfo)).getDx(), (CType(anyType, ImageArrayRotationAnimationInfo)).getDy(), animationBehavior)
+        Public Sub New(ByVal anyType As Object, ByVal animationBehavior_ As AnimationBehavior)
+            MyBase.New((CType(anyType, ImageArrayRotationAnimationInfo)).getImageArray(), (CType(anyType, ImageArrayRotationAnimationInfo)).getAngleInfoP(), (CType(anyType, ImageArrayRotationAnimationInfo)).getTotalAngle(), (CType(anyType, ImageArrayRotationAnimationInfo)).getDx(), (CType(anyType, ImageArrayRotationAnimationInfo)).getDy(), animationBehavior_)
         
         End Sub
     

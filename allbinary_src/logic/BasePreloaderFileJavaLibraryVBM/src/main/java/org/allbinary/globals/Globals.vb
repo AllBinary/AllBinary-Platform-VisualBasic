@@ -43,20 +43,20 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Sub init(ByVal classLoader As ClassLoader, ByVal pathString As String)
-        Dim commonStrings As CommonStrings = CommonStrings.getInstance()
-        Dim appUrlGlobals As AppUrlGlobals = New AppUrlGlobals()
-        appUrlGlobals.setWebappPath(pathString)
-        URLGLOBALS.init(appUrlGlobals)
-        WebappClassLoaderInfo.setLoader(classLoader)
+        Public Overridable Overloads Sub init(ByVal classLoader_ As ClassLoader, ByVal pathString As String)
+        Dim commonStrings_ As CommonStrings = CommonStrings.getInstance()
+        Dim appUrlGlobals_ As AppUrlGlobals = New AppUrlGlobals()
+        appUrlGlobals_.setWebappPath(pathString)
+        URLGLOBALS.init(appUrlGlobals_)
+        WebappClassLoaderInfo.setLoader(classLoader_)
         Dim stringBuffer As StringMaker = New StringMaker()
         stringBuffer.append("Setting Up AllBinary System Configuration Args: ")
         stringBuffer.append(pathString)
         stringBuffer.append(" ClassLoader: ")
-        stringBuffer.append(JR.getClass(classLoader))
-        Me.f_logUtil.putF(JR.toString(stringBuffer), Me, commonStrings.f_INIT)
-        Dim stringValidationUtil As StringValidationUtil = StringValidationUtil.getInstance()
-        If stringValidationUtil.isEmpty(pathString) Then
+        stringBuffer.append(JR.getClass(classLoader_))
+        Me.f_logUtil.putF(JR.toString(stringBuffer), Me, commonStrings_.f_INIT)
+        Dim stringValidationUtil_ As StringValidationUtil = StringValidationUtil.getInstance()
+        If stringValidationUtil_.isEmpty(pathString) Then
             stringBuffer.delete(0, stringBuffer.length())
             stringBuffer.append("No Path Provided. Using Process Path: ")
             stringBuffer.append(pathString)
@@ -64,12 +64,12 @@ Namespace AllBinary
             stringBuffer.append(CommonSeps.getInstance().f_EQUALS)
             stringBuffer.append(CommonSeps.getInstance().f_SPACE)
             stringBuffer.append(URLGLOBALS.getWebappPath())
-            Me.f_logUtil.putF(JR.toString(stringBuffer), Me, commonStrings.f_INIT)
+            Me.f_logUtil.putF(JR.toString(stringBuffer), Me, commonStrings_.f_INIT)
         End If
         stringBuffer.delete(0, stringBuffer.length())
         stringBuffer.append("Webapp Path Set To: ")
         stringBuffer.append(URLGLOBALS.getWebappPath())
-        Me.f_logUtil.putF(JR.toString(stringBuffer), Me, commonStrings.f_INIT)
+        Me.f_logUtil.putF(JR.toString(stringBuffer), Me, commonStrings_.f_INIT)
         End Sub
     End Class
 

@@ -50,27 +50,27 @@ Namespace AllBinary
         Public Overridable Overloads Function getOrCreate() As InputToGameKeyMapping
         Try
             If JR.same(Me.f_inputToGameKeyMapping, InputToGameKeyMapping.getNullInstance()) Then
-                Dim pcKeyFactory As PCKeyFactory = PCKeyFactory.getInstance()
-                Dim inputToGameKeyMapping As InputToGameKeyMapping = New InputToGameKeyMapping()
-                Dim gameKeyFactory As GameKeyFactory = GameKeyFactory.getInstance()
-                Dim basicTouchInputFactory As BasicTouchInputFactory = BasicTouchInputFactory.getInstance()
-                inputToGameKeyMapping.add(gameKeyFactory.f_UP, pcKeyFactory.f_DPAD_UP)
-                inputToGameKeyMapping.add(gameKeyFactory.f_DOWN, pcKeyFactory.f_DPAD_DOWN)
-                inputToGameKeyMapping.add(gameKeyFactory.f_LEFT, pcKeyFactory.f_DPAD_LEFT)
-                inputToGameKeyMapping.add(gameKeyFactory.f_RIGHT, pcKeyFactory.f_DPAD_RIGHT)
-                inputToGameKeyMapping.add(gameKeyFactory.f_KEY_NUM1, pcKeyFactory.f_ENTER)
-                inputToGameKeyMapping.add(gameKeyFactory.f_UP, basicTouchInputFactory.f_UP)
-                inputToGameKeyMapping.add(gameKeyFactory.f_LEFT, basicTouchInputFactory.f_LEFT)
-                inputToGameKeyMapping.add(gameKeyFactory.f_RIGHT, basicTouchInputFactory.f_RIGHT)
-                inputToGameKeyMapping.add(gameKeyFactory.f_DOWN, basicTouchInputFactory.f_DOWN)
-                Me.f_inputToGameKeyMapping = inputToGameKeyMapping
+                Dim pcKeyFactory_ As PCKeyFactory = PCKeyFactory.getInstance()
+                Dim inputToGameKeyMapping_ As InputToGameKeyMapping = New InputToGameKeyMapping()
+                Dim gameKeyFactory_ As GameKeyFactory = GameKeyFactory.getInstance()
+                Dim basicTouchInputFactory_ As BasicTouchInputFactory = BasicTouchInputFactory.getInstance()
+                inputToGameKeyMapping_.add(gameKeyFactory_.f_UP, pcKeyFactory_.f_DPAD_UP)
+                inputToGameKeyMapping_.add(gameKeyFactory_.f_DOWN, pcKeyFactory_.f_DPAD_DOWN)
+                inputToGameKeyMapping_.add(gameKeyFactory_.f_LEFT, pcKeyFactory_.f_DPAD_LEFT)
+                inputToGameKeyMapping_.add(gameKeyFactory_.f_RIGHT, pcKeyFactory_.f_DPAD_RIGHT)
+                inputToGameKeyMapping_.add(gameKeyFactory_.f_KEY_NUM1, pcKeyFactory_.f_ENTER)
+                inputToGameKeyMapping_.add(gameKeyFactory_.f_UP, basicTouchInputFactory_.f_UP)
+                inputToGameKeyMapping_.add(gameKeyFactory_.f_LEFT, basicTouchInputFactory_.f_LEFT)
+                inputToGameKeyMapping_.add(gameKeyFactory_.f_RIGHT, basicTouchInputFactory_.f_RIGHT)
+                inputToGameKeyMapping_.add(gameKeyFactory_.f_DOWN, basicTouchInputFactory_.f_DOWN)
+                Me.f_inputToGameKeyMapping = inputToGameKeyMapping_
             End If
         Catch jex1 As System.Exception
             Dim jt1 As Object = JR.throwable(jex1)
             If TypeOf jt1 Is JException Then
                 Dim e As JException = jt1
-            Dim commonStrings As CommonStrings = CommonStrings.getInstance()
-            Me.f_logUtil.put(commonStrings.f_EXCEPTION, Me, commonStrings.f_GET_INSTANCE, e)
+            Dim commonStrings_ As CommonStrings = CommonStrings.getInstance()
+            Me.f_logUtil.put(commonStrings_.f_EXCEPTION, Me, commonStrings_.f_GET_INSTANCE, e)
             Else
                 Throw
             End If

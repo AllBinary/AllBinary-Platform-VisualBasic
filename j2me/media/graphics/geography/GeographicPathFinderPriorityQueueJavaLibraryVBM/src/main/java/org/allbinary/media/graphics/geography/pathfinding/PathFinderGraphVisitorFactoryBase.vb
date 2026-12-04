@@ -26,7 +26,7 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Function getInstance(ByVal geographicMapInterface As BasicGeographicMap) As PathFinderGraphVisitorBase
+        Public Overridable Overloads Function getInstance(ByVal geographicMapInterface_ As BasicGeographicMap) As PathFinderGraphVisitorBase
         Throw JR.toThrow(New JRuntimeException())
         End Function
     End Class

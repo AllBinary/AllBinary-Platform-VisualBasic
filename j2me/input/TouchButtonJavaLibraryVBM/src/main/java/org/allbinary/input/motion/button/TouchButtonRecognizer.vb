@@ -49,35 +49,35 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overloads Sub processRelease(ByVal touchButtonInput As TouchButtonInput, ByVal deviceId As Integer)
-        Me.f_releaseHelper.release(touchButtonInput, deviceId)
-        Dim gameKeyEvent As GameKeyEvent = touchButtonInput.getGameKeyEvent()
-        Me.f_upGameKeyEventHandler.fireEvent(gameKeyEvent)
-        Me.f_upGameKeyEventHandler.getInstanceForDevice(deviceId).fireEvent(gameKeyEvent)
-        Me.f_currentlyPressedTouchButtonSingleton.remove(touchButtonInput)
+        Public Overloads Sub processRelease(ByVal touchButtonInput_ As TouchButtonInput, ByVal deviceId As Integer)
+        Me.f_releaseHelper.release(touchButtonInput_, deviceId)
+        Dim gameKeyEvent_ As GameKeyEvent = touchButtonInput_.getGameKeyEvent()
+        Me.f_upGameKeyEventHandler.fireEvent(gameKeyEvent_)
+        Me.f_upGameKeyEventHandler.getInstanceForDevice(deviceId).fireEvent(gameKeyEvent_)
+        Me.f_currentlyPressedTouchButtonSingleton.remove(touchButtonInput_)
         End Sub
     
 
         Public Overridable Overloads Function releaseTouchButtonInput(ByVal x As Integer, ByVal y As Integer, ByVal deviceId As Integer) As Boolean
-        Dim touchButtonInput As TouchButtonInput = Me.f_lastPressedTouchButtonInput
-        If Me.f_currentlyPressedTouchButtonSingleton.contains(touchButtonInput) Then
+        Dim touchButtonInput_ As TouchButtonInput = Me.f_lastPressedTouchButtonInput
+        If Me.f_currentlyPressedTouchButtonSingleton.contains(touchButtonInput_) Then
             Me.f_lastPressedTouchButtonInput = BasicTouchInputFactory.getInstance().f_NONE
-            Me.processRelease(touchButtonInput, deviceId)
+            Me.processRelease(touchButtonInput_, deviceId)
             Return True
         Else
             Dim list As BasicArrayList = TouchButtonFactory.getInstance().getList()
-            Dim rectangle As Rectangle = Nothing
+            Dim rectangle_ As Rectangle = Nothing
             Dim point As GPoint = Nothing
-            Dim touchButton As TouchButton = Nothing
+            Dim touchButton_ As TouchButton = Nothing
             If True Then
             Dim index As Integer = list.size() - 1
             Do While index >= 0
-                touchButton = CType(list.f_objectArray(index), TouchButton)
-                rectangle = touchButton.getRectangle()
-                point = rectangle.getPoint()
-                If Me.f_rectangleCollisionUtil.isInside(point.getX(), point.getY(), rectangle.getMaxX(), rectangle.getMaxY(), x, y) Then
-                    touchButtonInput = touchButton.getTouchButtonInput()
-                    Me.processRelease(touchButtonInput, deviceId)
+                touchButton_ = CType(list.f_objectArray(index), TouchButton)
+                rectangle_ = touchButton_.getRectangle()
+                point = rectangle_.getPoint()
+                If Me.f_rectangleCollisionUtil.isInside(point.getX(), point.getY(), rectangle_.getMaxX(), rectangle_.getMaxY(), x, y) Then
+                    touchButtonInput_ = touchButton_.getTouchButtonInput()
+                    Me.processRelease(touchButtonInput_, deviceId)
                     Return True
                 End If
             jcontinue1:
@@ -92,26 +92,26 @@ Namespace AllBinary
 
         Public Overridable Overloads Function pressTouchButtonInput(ByVal x As Integer, ByVal y As Integer, ByVal deviceId As Integer) As Boolean
         Dim list As BasicArrayList = TouchButtonFactory.getInstance().getList()
-        Dim rectangle As Rectangle = Nothing
+        Dim rectangle_ As Rectangle = Nothing
         Dim point As GPoint = Nothing
-        Dim touchButton As TouchButton = Nothing
-        Dim touchButtonInput As TouchButtonInput = Nothing
-        Dim gameKeyEvent As GameKeyEvent = Nothing
+        Dim touchButton_ As TouchButton = Nothing
+        Dim touchButtonInput_ As TouchButtonInput = Nothing
+        Dim gameKeyEvent_ As GameKeyEvent = Nothing
         If True Then
         Dim index As Integer = list.size() - 1
         Do While index >= 0
-            touchButton = CType(list.f_objectArray(index), TouchButton)
-            rectangle = touchButton.getRectangle()
-            point = rectangle.getPoint()
-            If Me.f_rectangleCollisionUtil.isInside(point.getX(), point.getY(), rectangle.getMaxX(), rectangle.getMaxY(), x, y) Then
-                touchButtonInput = touchButton.getTouchButtonInput()
-                If Not (Me.f_currentlyPressedTouchButtonSingleton.contains(touchButtonInput)) Then
-                    Me.f_releaseHelper.release(touchButtonInput, deviceId)
-                    Me.f_lastPressedTouchButtonInput = touchButtonInput
-                    Me.f_currentlyPressedTouchButtonSingleton.add(touchButtonInput)
-                    gameKeyEvent = touchButtonInput.getGameKeyEvent()
-                    Me.f_downGameKeyEventHandler.fireEvent(gameKeyEvent)
-                    Me.f_downGameKeyEventHandler.getInstanceForDevice(deviceId).fireEvent(gameKeyEvent)
+            touchButton_ = CType(list.f_objectArray(index), TouchButton)
+            rectangle_ = touchButton_.getRectangle()
+            point = rectangle_.getPoint()
+            If Me.f_rectangleCollisionUtil.isInside(point.getX(), point.getY(), rectangle_.getMaxX(), rectangle_.getMaxY(), x, y) Then
+                touchButtonInput_ = touchButton_.getTouchButtonInput()
+                If Not (Me.f_currentlyPressedTouchButtonSingleton.contains(touchButtonInput_)) Then
+                    Me.f_releaseHelper.release(touchButtonInput_, deviceId)
+                    Me.f_lastPressedTouchButtonInput = touchButtonInput_
+                    Me.f_currentlyPressedTouchButtonSingleton.add(touchButtonInput_)
+                    gameKeyEvent_ = touchButtonInput_.getGameKeyEvent()
+                    Me.f_downGameKeyEventHandler.fireEvent(gameKeyEvent_)
+                    Me.f_downGameKeyEventHandler.getInstanceForDevice(deviceId).fireEvent(gameKeyEvent_)
                 End If
                 Return True
             End If

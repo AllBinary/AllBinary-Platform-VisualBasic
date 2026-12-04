@@ -33,19 +33,19 @@ Namespace AllBinary
         End Sub
     
 
-        Public Sub New(ByVal commandFormInputProcessor As CommandFormInputProcessor, ByVal command As Command)
+        Public Sub New(ByVal commandFormInputProcessor_ As CommandFormInputProcessor, ByVal command_ As Command)
             Me.jfields_CommandRunnable()
-        Me.f_commandFormInputProcessor = commandFormInputProcessor
-        Me.f_command = command
+        Me.f_commandFormInputProcessor = commandFormInputProcessor_
+        Me.f_command = command_
         End Sub
     
 
         Public Overridable Overloads Sub run()
         Try
             Me.f_logUtil.putF(Me.f_commonStrings.f_START_RUNNABLE, Me, Me.f_commonStrings.f_RUN)
-            Dim canvas As MyCanvas = Me.f_commandFormInputProcessor.getCanvas()
-            Dim commandListener As CommandListener = canvas.getCustomCommandListener()
-            commandListener.commandAction(Me.f_command, canvas)
+            Dim canvas_ As MyCanvas = Me.f_commandFormInputProcessor.getCanvas()
+            Dim commandListener_ As CommandListener = canvas_.getCustomCommandListener()
+            commandListener_.commandAction(Me.f_command, canvas_)
             Me.f_logUtil.putF(Me.f_commonStrings.f_END_RUNNABLE, Me, Me.f_commonStrings.f_RUN)
         Catch jex1 As System.Exception
             Dim jt1 As Object = JR.throwable(jex1)

@@ -31,11 +31,11 @@ Namespace AllBinary
         End Sub
     
 
-        Public Sub New(ByVal transformInfoInterface As TransformInfoInterface)
-            MyBase.New(transformInfoInterface)
+        Public Sub New(ByVal transformInfoInterface_ As TransformInfoInterface)
+            MyBase.New(transformInfoInterface_)
             Me.jfields_StoreFrontStatisticsComponent()
         
-        Me.f_newStoreFrontInterface = CType(StoreFrontFactory.getInstance(transformInfoInterface.getStoreName()), StoreFrontInterface)
+        Me.f_newStoreFrontInterface = CType(StoreFrontFactory.getInstance(transformInfoInterface_.getStoreName()), StoreFrontInterface)
         Me.f_domNodeInterface = New RealTimeStoreFrontStatisticsView(New RealTimeStoreFrontStatistics(Me.f_newStoreFrontInterface), Me.getWeblisketSession().getRole())
         End Sub
     

@@ -45,23 +45,23 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Function getExtensionWithAbFilePath(ByVal abFilePath As AbFilePath) As String
-        Return Me.f_abPathData.getExtension(JR.toString(abFilePath))
+        Public Overridable Overloads Function getExtensionWithAbFilePath(ByVal abFilePath_ As AbFilePath) As String
+        Return Me.f_abPathData.getExtension(JR.toString(abFilePath_))
         End Function
     
 
-        Public Overridable Overloads Function getExtensionWithAbPath(ByVal abPath As AbPath) As String
-        Return Me.f_abPathData.getExtension(JR.toString(abPath))
+        Public Overridable Overloads Function getExtensionWithAbPath(ByVal abPath_ As AbPath) As String
+        Return Me.f_abPathData.getExtension(JR.toString(abPath_))
         End Function
     
 
-        Public Overridable Overloads Function getWithoutExtensionWithAbFilePath(ByVal abFilePath As AbFilePath) As String
-        Return Me.getWithoutExtension(JR.toString(abFilePath))
+        Public Overridable Overloads Function getWithoutExtensionWithAbFilePath(ByVal abFilePath_ As AbFilePath) As String
+        Return Me.getWithoutExtension(JR.toString(abFilePath_))
         End Function
     
 
-        Public Overridable Overloads Function getWithoutExtensionWithAbPath(ByVal abPath As AbPath) As String
-        Return Me.getWithoutExtension(JR.toString(abPath))
+        Public Overridable Overloads Function getWithoutExtensionWithAbPath(ByVal abPath_ As AbPath) As String
+        Return Me.getWithoutExtension(JR.toString(abPath_))
         End Function
     
 
@@ -95,8 +95,8 @@ Namespace AllBinary
     
 
         Public Overloads Function isValidEnd(ByVal path As String) As Boolean
-        Dim stringValidationUtil As StringValidationUtil = StringValidationUtil.getInstance()
-        If stringValidationUtil.isEmpty(path) Then
+        Dim stringValidationUtil_ As StringValidationUtil = StringValidationUtil.getInstance()
+        If stringValidationUtil_.isEmpty(path) Then
             Return False
         End If
         If JString.charAt(path, JString.length(path) - 1) = Me.f_abPathData.f_SEPARATORCHAR Then
@@ -124,8 +124,8 @@ Namespace AllBinary
     
 
         Public Overridable Overloads Function adjust(ByVal path As String) As String
-        Dim stringValidationUtil As StringValidationUtil = StringValidationUtil.getInstance()
-        If stringValidationUtil.isEmpty(path) Then
+        Dim stringValidationUtil_ As StringValidationUtil = StringValidationUtil.getInstance()
+        If stringValidationUtil_.isEmpty(path) Then
             Return Me.f_abPathData.f_SEPARATOR
         End If
         If JString.indexOf(path, ("" & "\" & "")) >= 0 Then

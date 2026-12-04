@@ -30,14 +30,14 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overloads Overrides Sub processAt(ByVal allBinaryLayerManager As AllBinaryLayerManager, ByVal layerInterface As AllBinaryLayer, ByVal index As Integer)
-        Dim tickableInterface As TickableInterface = CType(layerInterface, TickableInterface)
-        tickableInterface.processTick(allBinaryLayerManager)
+        Public Overloads Overrides Sub processAt(ByVal allBinaryLayerManager_ As AllBinaryLayerManager, ByVal layerInterface_ As AllBinaryLayer, ByVal index As Integer)
+        Dim tickableInterface_ As TickableInterface = CType(layerInterface_, TickableInterface)
+        tickableInterface_.processTick(allBinaryLayerManager_)
         End Sub
     
 
-        Public Overloads Overrides Function isProcessorLayer(ByVal layerInterface As AllBinaryLayer) As Boolean
-        If layerInterface.implmentsTickableInterface() Then
+        Public Overloads Overrides Function isProcessorLayer(ByVal layerInterface_ As AllBinaryLayer) As Boolean
+        If layerInterface_.implmentsTickableInterface() Then
             Return True
         Else
             Return False

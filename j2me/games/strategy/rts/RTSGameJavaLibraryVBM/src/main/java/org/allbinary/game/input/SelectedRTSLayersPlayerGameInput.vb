@@ -43,33 +43,33 @@ Namespace AllBinary
         End Sub
     
 
-        Public Sub New(ByVal towerInfoPaintable As RTSLayerInfoPaintable, ByVal rtsPlayerLayerInterface As RTSPlayerLayerInterface, ByVal list As BasicArrayList, ByVal playerInputId As Integer, ByVal selectRTSLayerVisitorFactoryInterface As SelectRTSLayerVisitorFactoryInterface)
+        Public Sub New(ByVal towerInfoPaintable As RTSLayerInfoPaintable, ByVal rtsPlayerLayerInterface_ As RTSPlayerLayerInterface, ByVal list As BasicArrayList, ByVal playerInputId As Integer, ByVal selectRTSLayerVisitorFactoryInterface_ As SelectRTSLayerVisitorFactoryInterface)
             MyBase.New(list, New BasicArrayListD(), playerInputId)
             Me.jfields_SelectedRTSLayersPlayerGameInput()
         
         Me.initInputProcessors()
-        Me.f_rtsPlayerLayerInterface = rtsPlayerLayerInterface
+        Me.f_rtsPlayerLayerInterface = rtsPlayerLayerInterface_
         Me.f_list = list
-        Me.f_selectRTSLayerVisitorInterface = selectRTSLayerVisitorFactoryInterface.create(Me)
-        Dim smallIntegerSingletonFactory As SmallIntegerSingletonFactory = SmallIntegerSingletonFactory.getInstance()
-        Dim basicColorFactory As BasicColorFactory = BasicColorFactory.getInstance()
-        Me.f_upgradeGameNotificationEvent = New GameNotificationEvent(Me, RTSGameStrings.getInstance().f_UPGRADE, smallIntegerSingletonFactory.getAt(2), basicColorFactory.f_PINK, BooleanFactory.getInstance().f_FALSE)
-        Me.f_noMoneyGameNotificationEvent = New GameNotificationEvent(Me, RTSGameStrings.getInstance().f_NO_MONEY, smallIntegerSingletonFactory.getAt(2), basicColorFactory.f_PINK, BooleanFactory.getInstance().f_FALSE)
-        Me.f_downgradeGameNotificationEvent = New GameNotificationEvent(Me, RTSGameStrings.getInstance().f_DOWNGRADE, smallIntegerSingletonFactory.getAt(2), basicColorFactory.f_PINK, BooleanFactory.getInstance().f_FALSE)
+        Me.f_selectRTSLayerVisitorInterface = selectRTSLayerVisitorFactoryInterface_.create(Me)
+        Dim smallIntegerSingletonFactory_ As SmallIntegerSingletonFactory = SmallIntegerSingletonFactory.getInstance()
+        Dim basicColorFactory_ As BasicColorFactory = BasicColorFactory.getInstance()
+        Me.f_upgradeGameNotificationEvent = New GameNotificationEvent(Me, RTSGameStrings.getInstance().f_UPGRADE, smallIntegerSingletonFactory_.getAt(2), basicColorFactory_.f_PINK, BooleanFactory.getInstance().f_FALSE)
+        Me.f_noMoneyGameNotificationEvent = New GameNotificationEvent(Me, RTSGameStrings.getInstance().f_NO_MONEY, smallIntegerSingletonFactory_.getAt(2), basicColorFactory_.f_PINK, BooleanFactory.getInstance().f_FALSE)
+        Me.f_downgradeGameNotificationEvent = New GameNotificationEvent(Me, RTSGameStrings.getInstance().f_DOWNGRADE, smallIntegerSingletonFactory_.getAt(2), basicColorFactory_.f_PINK, BooleanFactory.getInstance().f_FALSE)
         End Sub
     
 
-        Public Overridable Overloads Sub setAllBinaryGameLayerManager(ByVal allBinaryGameLayerManager As AllBinaryGameLayerManager)
-        Dim geographicMapCompositeInterface As GeographicMapCompositeInterface = CType(allBinaryGameLayerManager, GeographicMapCompositeInterface)
-        Dim geographicMapInterface As BasicGeographicMap = geographicMapCompositeInterface.getGeographicMapInterface()(0)
-        Me.f_upgradeGameNotificationEvent.setBasicColorP(geographicMapInterface.getForegroundBasicColor())
-        Me.f_noMoneyGameNotificationEvent.setBasicColorP(geographicMapInterface.getForegroundBasicColor())
-        Me.f_downgradeGameNotificationEvent.setBasicColorP(geographicMapInterface.getForegroundBasicColor())
+        Public Overridable Overloads Sub setAllBinaryGameLayerManager(ByVal allBinaryGameLayerManager_ As AllBinaryGameLayerManager)
+        Dim geographicMapCompositeInterface_ As GeographicMapCompositeInterface = CType(allBinaryGameLayerManager_, GeographicMapCompositeInterface)
+        Dim geographicMapInterface_ As BasicGeographicMap = geographicMapCompositeInterface_.getGeographicMapInterface()(0)
+        Me.f_upgradeGameNotificationEvent.setBasicColorP(geographicMapInterface_.getForegroundBasicColor())
+        Me.f_noMoneyGameNotificationEvent.setBasicColorP(geographicMapInterface_.getForegroundBasicColor())
+        Me.f_downgradeGameNotificationEvent.setBasicColorP(geographicMapInterface_.getForegroundBasicColor())
         End Sub
     
 
-        Public Overridable Overloads Function isSelected(ByVal rtsLayer As RTSLayer) As Boolean
-        If Me.f_selectedRTSLayersList.contains(rtsLayer) Then
+        Public Overridable Overloads Function isSelected(ByVal rtsLayer_ As RTSLayer) As Boolean
+        If Me.f_selectedRTSLayersList.contains(rtsLayer_) Then
             Return True
         Else
             Return False
@@ -82,15 +82,15 @@ Namespace AllBinary
         If True Then
         Dim index As Integer = Me.f_selectedRTSLayersList.size() - 1
         Do While index >= 0
-            Dim rtsLayer As RTSLayer = CType(Me.f_selectedRTSLayersList.[get](index), RTSLayer)
-            If rtsLayer.isUpgradeable() Then
-                Dim capital As Capital = Me.f_rtsPlayerLayerInterface.getCapital()
-                Dim upgradeCost As Integer = rtsLayer.getUpgradeCost()
-                If upgradeCost <= capital.getTotalMoney() Then
+            Dim rtsLayer_ As RTSLayer = CType(Me.f_selectedRTSLayersList.[get](index), RTSLayer)
+            If rtsLayer_.isUpgradeable() Then
+                Dim capital_ As Capital = Me.f_rtsPlayerLayerInterface.getCapital()
+                Dim upgradeCost As Integer = rtsLayer_.getUpgradeCost()
+                If upgradeCost <= capital_.getTotalMoney() Then
                     anyChanged = True
                     Me.f_rtsPlayerLayerInterface.add(UpgradeSound.getInstance())
-                    rtsLayer.upgrade()
-                    capital.removeMoney(upgradeCost)
+                    rtsLayer_.upgrade()
+                    capital_.removeMoney(upgradeCost)
                     If Not (Me.f_rtsPlayerLayerInterface.implmentsArtificialIntelligenceCompositeInterface()) Then
                         GameNotificationEventHandler.getInstance().fireEvent(Me.f_upgradeGameNotificationEvent)
                     End If
@@ -107,8 +107,8 @@ Namespace AllBinary
         End If
         jbreak1:
         If anyChanged Then
-            Dim rtsPlayerGameInput As RTSPlayerGameInput = (CType(Me.f_rtsPlayerLayerInterface.getPlayerGameInput(), RTSPlayerGameInput))
-            rtsPlayerGameInput.updatePaintable()
+            Dim rtsPlayerGameInput_ As RTSPlayerGameInput = (CType(Me.f_rtsPlayerLayerInterface.getPlayerGameInput(), RTSPlayerGameInput))
+            rtsPlayerGameInput_.updatePaintable()
         End If
         End Sub
     
@@ -118,14 +118,14 @@ Namespace AllBinary
         If True Then
         Dim index As Integer = Me.f_selectedRTSLayersList.size()
         Do While (JR.preDec(index)) >= 0
-            Dim rtsLayer As RTSLayer = CType(Me.f_selectedRTSLayersList.[get](index), RTSLayer)
-            If rtsLayer.isDowngradeable() Then
+            Dim rtsLayer_ As RTSLayer = CType(Me.f_selectedRTSLayersList.[get](index), RTSLayer)
+            If rtsLayer_.isDowngradeable() Then
                 anyChanged = True
                 Me.f_rtsPlayerLayerInterface.add(DowngradeSound.getInstance())
-                Dim downgradeCost As Integer = rtsLayer.getDowngradeCost()
-                rtsLayer.downgrade()
-                Dim capital As Capital = Me.f_rtsPlayerLayerInterface.getCapital()
-                capital.addMoney(downgradeCost)
+                Dim downgradeCost As Integer = rtsLayer_.getDowngradeCost()
+                rtsLayer_.downgrade()
+                Dim capital_ As Capital = Me.f_rtsPlayerLayerInterface.getCapital()
+                capital_.addMoney(downgradeCost)
                 If Not (Me.f_rtsPlayerLayerInterface.implmentsArtificialIntelligenceCompositeInterface()) Then
                     GameNotificationEventHandler.getInstance().fireEvent(Me.f_downgradeGameNotificationEvent)
                 End If
@@ -135,8 +135,8 @@ Namespace AllBinary
         End If
         jbreak2:
         If anyChanged Then
-            Dim rtsPlayerGameInput As RTSPlayerGameInput = (CType(Me.f_rtsPlayerLayerInterface.getPlayerGameInput(), RTSPlayerGameInput))
-            rtsPlayerGameInput.updatePaintable()
+            Dim rtsPlayerGameInput_ As RTSPlayerGameInput = (CType(Me.f_rtsPlayerLayerInterface.getPlayerGameInput(), RTSPlayerGameInput))
+            rtsPlayerGameInput_.updatePaintable()
         End If
         End Sub
     
@@ -155,15 +155,15 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Sub processInput(ByVal layerManager As AllBinaryLayerManager)
+        Public Overridable Overloads Sub processInput(ByVal layerManager_ As AllBinaryLayerManager)
         Try
             Dim size As Integer = Me.f_list.size()
             Dim key As Integer = 0
             If True Then
             Dim index As Integer = 0
             Do While index < size
-                Dim gameKeyEvent As GameKeyEvent = CType(Me.f_list.[get](index), GameKeyEvent)
-                key = gameKeyEvent.getKey()
+                Dim gameKeyEvent_ As GameKeyEvent = CType(Me.f_list.[get](index), GameKeyEvent)
+                key = gameKeyEvent_.getKey()
                 Me.processInputKey(key)
             jcontinue3:
                 index += 1
@@ -247,8 +247,8 @@ Namespace AllBinary
         If True Then
         Dim index As Integer = Me.f_preSelectedRTSLayersList.size() - 1
         Do While index >= 0
-            Dim rtsLayer As RTSLayer = CType(Me.f_preSelectedRTSLayersList.[get](index), RTSLayer)
-            rtsLayer.[select]()
+            Dim rtsLayer_ As RTSLayer = CType(Me.f_preSelectedRTSLayersList.[get](index), RTSLayer)
+            rtsLayer_.[select]()
         jcontinue4:
             index -= 1
         Loop
@@ -265,8 +265,8 @@ Namespace AllBinary
         If True Then
         Dim index As Integer = Me.f_preSelectedRTSLayersList.size() - 1
         Do While index >= 0
-            Dim rtsLayer As RTSLayer = CType(Me.f_preSelectedRTSLayersList.[get](index), RTSLayer)
-            rtsLayer.deselect()
+            Dim rtsLayer_ As RTSLayer = CType(Me.f_preSelectedRTSLayersList.[get](index), RTSLayer)
+            rtsLayer_.deselect()
         jcontinue5:
             index -= 1
         Loop
@@ -280,8 +280,8 @@ Namespace AllBinary
         If True Then
         Dim index As Integer = Me.f_selectedRTSLayersList.size() - 1
         Do While index >= 0
-            Dim rtsLayer As RTSLayer = CType(Me.f_selectedRTSLayersList.[get](index), RTSLayer)
-            rtsLayer.deselect()
+            Dim rtsLayer_ As RTSLayer = CType(Me.f_selectedRTSLayersList.[get](index), RTSLayer)
+            rtsLayer_.deselect()
         jcontinue6:
             index -= 1
         Loop

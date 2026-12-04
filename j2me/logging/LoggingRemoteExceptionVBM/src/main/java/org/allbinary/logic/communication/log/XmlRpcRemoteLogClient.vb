@@ -42,12 +42,12 @@ Namespace AllBinary
             Dim serverUrl As String = Me.getClientInfo().getLicenseServer(Me.getServer())
             Dim index As Integer = JString.lastIndexOf(serverUrl, "/")
             serverUrl = JR.str(JString.substring(serverUrl, 0, index + 1)) & "logservssl.php"
-            Dim xmlRpcClient As XmlRpcClient = New XmlRpcClient(serverUrl)
-            Me.setClient(xmlRpcClient)
-            xmlRpcClient.setBasicAuthentication(StringUtil.getInstance().f_EMPTY_STRING, StringUtil.getInstance().f_EMPTY_STRING)
-            Dim hashtable As ABHashtable = CType(anyType, ABHashtable)
-            param.add(hashtable)
-            Dim result As Object = xmlRpcClient.executeWithCrypt(Me.getRemoteMethod(), param, Me.f_noCrypt)
+            Dim xmlRpcClient_ As XmlRpcClient = New XmlRpcClient(serverUrl)
+            Me.setClient(xmlRpcClient_)
+            xmlRpcClient_.setBasicAuthentication(StringUtil.getInstance().f_EMPTY_STRING, StringUtil.getInstance().f_EMPTY_STRING)
+            Dim hashtable_ As ABHashtable = CType(anyType, ABHashtable)
+            param.add(hashtable_)
+            Dim result As Object = xmlRpcClient_.executeWithCrypt(Me.getRemoteMethod(), param, Me.f_noCrypt)
             JSystem.f_out.println(JR.str(CommonLabels.getInstance().f_RESULT_) & JR.str(CommonSeps.getInstance().f_NEW_LINE) & JR.str(JR.toString(result)))
             Return result
         Catch jex1 As System.Exception

@@ -50,12 +50,12 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Sub paintXY(ByVal graphics As Graphics, ByVal x As Integer, ByVal y As Integer)
-        Me.f_basicSetColorUtil.setBasicColorP3(graphics, Me.getBasicColorP(), Me.getColor())
+        Public Overridable Overloads Sub paintXY(ByVal graphics_ As Graphics, ByVal x As Integer, ByVal y As Integer)
+        Me.f_basicSetColorUtil.setBasicColorP3(graphics_, Me.getBasicColorP(), Me.getColor())
         End Sub
     
 
-        Public Overridable Overloads Sub paintThreedXYZ(ByVal graphics As Graphics, ByVal x As Integer, ByVal y As Integer, ByVal z As Integer)
+        Public Overridable Overloads Sub paintThreedXYZ(ByVal graphics_ As Graphics, ByVal x As Integer, ByVal y As Integer, ByVal z As Integer)
         End Sub
     
 
@@ -69,13 +69,13 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Sub setBasicColorP(ByVal basicColor As BasicColor)
-        Me.f_basicColor = basicColor
+        Public Overridable Overloads Sub setBasicColorP(ByVal basicColor_ As BasicColor)
+        Me.f_basicColor = basicColor_
         Me.f_colorP = Me.f_basicColor.intValue()
         End Sub
     
 
-        Public Overridable Overloads Sub setBackgroundBasicColorP(ByVal basicColor As BasicColor)
+        Public Overridable Overloads Sub setBackgroundBasicColorP(ByVal basicColor_ As BasicColor)
         End Sub
     
 
@@ -84,8 +84,8 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Sub changeBasicColor(ByVal basicColor As BasicColor)
-        Me.f_changeBasicColorP = basicColor
+        Public Overridable Overloads Sub changeBasicColor(ByVal basicColor_ As BasicColor)
+        Me.f_changeBasicColorP = basicColor_
         Me.f_changeColorP = Me.f_changeBasicColorP.intValue()
         End Sub
     
@@ -108,7 +108,7 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Sub [set](ByVal gl As GL)
+        Public Overridable Overloads Sub [set](ByVal gl_ As GL)
         End Sub
     
 

@@ -44,12 +44,12 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Sub init(ByVal rectangle As Rectangle, ByVal formType As FormType)
-        Me.f_rectangle = rectangle
+        Public Overridable Overloads Sub init(ByVal rectangle_ As Rectangle, ByVal formType_ As FormType)
+        Me.f_rectangle = rectangle_
         Dim point As GPoint = Me.f_rectangle.getPoint()
         Me.f_x = point.getX()
         Me.f_y = point.getY()
-        Me.f_formType = formType
+        Me.f_formType = formType_
         End Sub
     
 

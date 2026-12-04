@@ -29,16 +29,16 @@ Namespace AllBinary
         End Sub
     
 
-        Public Sub New(ByVal basicColor As BasicColor)
-            MyBase.New(basicColor)
+        Public Sub New(ByVal basicColor_ As BasicColor)
+            MyBase.New(basicColor_)
             Me.jfields_ColorFillPaintable()
         
         End Sub
     
 
-        Public Overloads Overrides Sub paint(ByVal graphics As Graphics)
-        graphics.setColor(Me.f_colorP)
-        graphics.fillRect(0, 0, Me.f_displayInfoSingleton.getLastWidth(), Me.f_displayInfoSingleton.getLastHeight())
+        Public Overloads Overrides Sub paint(ByVal graphics_ As Graphics)
+        graphics_.setColor(Me.f_colorP)
+        graphics_.fillRect(0, 0, Me.f_displayInfoSingleton.getLastWidth(), Me.f_displayInfoSingleton.getLastHeight())
         End Sub
     End Class
 

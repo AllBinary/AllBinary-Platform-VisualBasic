@@ -37,7 +37,7 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Sub init(ByVal display As Object, ByVal comp As Object)
+        Public Overridable Overloads Sub init(ByVal display_ As Object, ByVal comp As Object)
         End Sub
     
 
@@ -46,7 +46,7 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Sub setRenderer(ByVal renderer As Object)
+        Public Overridable Overloads Sub setRenderer(ByVal renderer_ As Object)
         End Sub
     
 
@@ -79,7 +79,7 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Sub addListeners(ByVal midlet As MIDlet)
+        Public Overridable Overloads Sub addListeners(ByVal midlet_ As MIDlet)
         End Sub
     
 
@@ -95,7 +95,7 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Sub setRatioProcessor(ByVal ratioProcessor As RatioProcessor)
+        Public Overridable Overloads Sub setRatioProcessor(ByVal ratioProcessor_ As RatioProcessor)
         End Sub
     
 
@@ -104,22 +104,22 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Function charWidth(ByVal font As Font, ByVal ch As Char) As Integer
+        Public Overridable Overloads Function charWidth(ByVal font_ As Font, ByVal ch As Char) As Integer
         Throw JR.toThrow(New JRuntimeException())
         End Function
     
 
-        Public Overridable Overloads Function charsWidth(ByVal font As Font, ByVal ch As Char(), ByVal offset As Integer, ByVal length As Integer) As Integer
+        Public Overridable Overloads Function charsWidth(ByVal font_ As Font, ByVal ch As Char(), ByVal offset As Integer, ByVal length As Integer) As Integer
         Throw JR.toThrow(New JRuntimeException())
         End Function
     
 
-        Public Overridable Overloads Function stringWidth(ByVal font As Font, ByVal str As String) As Integer
+        Public Overridable Overloads Function stringWidth(ByVal font_ As Font, ByVal str As String) As Integer
         Throw JR.toThrow(New JRuntimeException())
         End Function
     
 
-        Public Overridable Overloads Function substringWidth(ByVal font As Font, ByVal str As String, ByVal offset As Integer, ByVal len As Integer) As Integer
+        Public Overridable Overloads Function substringWidth(ByVal font_ As Font, ByVal str As String, ByVal offset As Integer, ByVal len As Integer) As Integer
         Throw JR.toThrow(New JRuntimeException())
         End Function
 

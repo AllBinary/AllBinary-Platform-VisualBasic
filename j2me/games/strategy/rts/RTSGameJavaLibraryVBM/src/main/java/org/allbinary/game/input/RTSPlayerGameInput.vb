@@ -44,7 +44,7 @@ Namespace AllBinary
         End Sub
     
 
-        Public Sub New(ByVal gameCanvas As AllBinaryGameCanvas, ByVal inputList As BasicArrayList, ByVal playerInputId As Integer, ByVal towerInfoPaintable As RTSLayerInfoPaintable, ByVal rtsPlayerLayerInterface As RTSPlayerLayerInterface, ByVal layerPositionFinderInterface As LayerPositionFinderInterface, ByVal selectRTSLayerVisitorFactoryInterface As SelectRTSLayerVisitorFactoryInterface)
+        Public Sub New(ByVal gameCanvas As AllBinaryGameCanvas, ByVal inputList As BasicArrayList, ByVal playerInputId As Integer, ByVal towerInfoPaintable As RTSLayerInfoPaintable, ByVal rtsPlayerLayerInterface_ As RTSPlayerLayerInterface, ByVal layerPositionFinderInterface_ As LayerPositionFinderInterface, ByVal selectRTSLayerVisitorFactoryInterface_ As SelectRTSLayerVisitorFactoryInterface)
             MyBase.New(inputList, New BasicArrayListD(), playerInputId)
             Me.jfields_RTSPlayerGameInput()
         
@@ -52,27 +52,27 @@ Namespace AllBinary
         Me.f_gameCanvas = gameCanvas
         Me.f_inputList = inputList
         Me.f_towerInfoPaintable = towerInfoPaintable
-        Me.f_rtsPlayerLayerInterface = rtsPlayerLayerInterface
-        Me.f_selectedRTSLayerPlayerGameInput = New SelectedRTSLayersPlayerGameInput(Me.getRTSLayerInfoPaintable(), Me.getRtsPlayerLayerInterface(), Me.f_inputList, playerInputId, selectRTSLayerVisitorFactoryInterface)
+        Me.f_rtsPlayerLayerInterface = rtsPlayerLayerInterface_
+        Me.f_selectedRTSLayerPlayerGameInput = New SelectedRTSLayersPlayerGameInput(Me.getRTSLayerInfoPaintable(), Me.getRtsPlayerLayerInterface(), Me.f_inputList, playerInputId, selectRTSLayerVisitorFactoryInterface_)
         If Not JR.same(Me.f_rtsPlayerLayerInterface, NullRTSLayer.f_NULL_RTS_LAYER) Then
             Me.setSelectedRtsFormInput(Me.f_rtsPlayerLayerInterface.getRTSFormInput())
         End If
-        Dim geographicMapCompositeInterface As GeographicMapCompositeInterface = CType(Me.f_gameCanvas.getLayerManager(), GeographicMapCompositeInterface)
-        Dim geographicMapInterface As BasicGeographicMap = geographicMapCompositeInterface.getGeographicMapInterface()(0)
-        Me.f_scrollPlayerGameInput = New ScrollMapPlayerGameInput(geographicMapInterface, Me.f_inputList, playerInputId)
-        Me.f_layerPositionFinderInterface = layerPositionFinderInterface
+        Dim geographicMapCompositeInterface_ As GeographicMapCompositeInterface = CType(Me.f_gameCanvas.getLayerManager(), GeographicMapCompositeInterface)
+        Dim geographicMapInterface_ As BasicGeographicMap = geographicMapCompositeInterface_.getGeographicMapInterface()(0)
+        Me.f_scrollPlayerGameInput = New ScrollMapPlayerGameInput(geographicMapInterface_, Me.f_inputList, playerInputId)
+        Me.f_layerPositionFinderInterface = layerPositionFinderInterface_
         End Sub
     
 
-        Public Overridable Overloads Sub setAllBinaryGameLayerManager(ByVal allBinaryGameLayerManager As AllBinaryGameLayerManager)
-        Me.f_selectedRTSLayerPlayerGameInput.setAllBinaryGameLayerManager(allBinaryGameLayerManager)
+        Public Overridable Overloads Sub setAllBinaryGameLayerManager(ByVal allBinaryGameLayerManager_ As AllBinaryGameLayerManager)
+        Me.f_selectedRTSLayerPlayerGameInput.setAllBinaryGameLayerManager(allBinaryGameLayerManager_)
         If Not JR.same(Me.f_selectedRtsFormInput, NullRTSFormInputFactory.getInstance()) Then
-            Me.f_selectedRtsFormInput.setAllBinaryGameLayerManager(allBinaryGameLayerManager)
+            Me.f_selectedRtsFormInput.setAllBinaryGameLayerManager(allBinaryGameLayerManager_)
         End If
         End Sub
     
 
-        Public Overridable Overloads Sub onDisplayChangeEvent(ByVal displayChangeEvent As DisplayChangeEvent)
+        Public Overridable Overloads Sub onDisplayChangeEvent(ByVal displayChangeEvent_ As DisplayChangeEvent)
         Try
             Me.f_logUtil.putF(Me.f_commonStrings.f_START, Me, "onDisplayChangeEvent")
             Me.getRTSLayerInfoPaintable().update()
@@ -115,20 +115,20 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Sub processInput(ByVal layerManager As AllBinaryLayerManager)
+        Public Overridable Overloads Sub processInput(ByVal layerManager_ As AllBinaryLayerManager)
         Try
-            Me.processMotionInput(layerManager)
+            Me.processMotionInput(layerManager_)
             Dim size As Integer = Me.f_inputList.size()
             Dim key As Integer = 0
             If True Then
             Dim index As Integer = 0
             Do While index < size
-                Dim gameKeyEvent As GameKeyEvent = CType(Me.f_inputList.[get](index), GameKeyEvent)
-                key = gameKeyEvent.getKey()
+                Dim gameKeyEvent_ As GameKeyEvent = CType(Me.f_inputList.[get](index), GameKeyEvent)
+                key = gameKeyEvent_.getKey()
                 Me.getScrollPlayerGameInput().processInputKey(key)
                 Me.getSelectedBuildingPlayerGameInput().processInputKey(key)
-                Me.f_inputProcessorArray(key).processEvent(layerManager, gameKeyEvent)
-                Me.f_removeInputProcessorArray(key).processEvent(layerManager, gameKeyEvent)
+                Me.f_inputProcessorArray(key).processEvent(layerManager_, gameKeyEvent_)
+                Me.f_removeInputProcessorArray(key).processEvent(layerManager_, gameKeyEvent_)
             jcontinue1:
                 index += 1
             Loop
@@ -151,46 +151,46 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Sub processMotionInput(ByVal layerManager As AllBinaryLayerManager)
+        Public Overridable Overloads Sub processMotionInput(ByVal layerManager_ As AllBinaryLayerManager)
         End Sub
     
 
-        Public Overridable Overloads Sub [select](ByVal motionGestureEvent As MotionGestureEvent)
-        Dim point As GPoint = motionGestureEvent.getCurrentPoint()
-        Dim geographicMapCompositeInterface As GeographicMapCompositeInterface = CType(Me.f_gameCanvas.getLayerManager(), GeographicMapCompositeInterface)
-        Dim geographicMapInterface As BasicGeographicMap = geographicMapCompositeInterface.getGeographicMapInterface()(0)
-        Dim allBinaryTiledLayer As AllBinaryTiledLayer = geographicMapInterface.getAllBinaryTiledLayer()
-        Dim x As Integer = point.getX() + allBinaryTiledLayer.getXP()
-        Dim y As Integer = point.getY() + allBinaryTiledLayer.getYP()
-        Dim geographicMapCellPosition As GeographicMapCellPosition = geographicMapInterface.getCellPositionAtXYNoThrow(x, y)
-        If Not JR.same(geographicMapCellPosition, SimpleGeographicMapCellPositionFactory.f_NULL_GEOGRAPHIC_MAP_CELL_POSITION) Then
+        Public Overridable Overloads Sub [select](ByVal motionGestureEvent_ As MotionGestureEvent)
+        Dim point As GPoint = motionGestureEvent_.getCurrentPoint()
+        Dim geographicMapCompositeInterface_ As GeographicMapCompositeInterface = CType(Me.f_gameCanvas.getLayerManager(), GeographicMapCompositeInterface)
+        Dim geographicMapInterface_ As BasicGeographicMap = geographicMapCompositeInterface_.getGeographicMapInterface()(0)
+        Dim allBinaryTiledLayer_ As AllBinaryTiledLayer = geographicMapInterface_.getAllBinaryTiledLayer()
+        Dim x As Integer = point.getX() + allBinaryTiledLayer_.getXP()
+        Dim y As Integer = point.getY() + allBinaryTiledLayer_.getYP()
+        Dim geographicMapCellPosition_ As GeographicMapCellPosition = geographicMapInterface_.getCellPositionAtXYNoThrow(x, y)
+        If Not JR.same(geographicMapCellPosition_, SimpleGeographicMapCellPositionFactory.f_NULL_GEOGRAPHIC_MAP_CELL_POSITION) Then
             SecondaryPlayerQueueFactory.getInstance().add(SelectSound.getInstance())
-            Dim layer As AllBinaryLayer = Me.f_layerPositionFinderInterface.getLayerInterface(geographicMapCellPosition)
-            If JR.same(layer, AllBinaryLayer.f_NULL_ALLBINARY_LAYER) Then
-                layer = CollidableDestroyableDamageableLayer.getNullInstance()
+            Dim layer_ As AllBinaryLayer = Me.f_layerPositionFinderInterface.getLayerInterface(geographicMapCellPosition_)
+            If JR.same(layer_, AllBinaryLayer.f_NULL_ALLBINARY_LAYER) Then
+                layer_ = CollidableDestroyableDamageableLayer.getNullInstance()
             Else
-                geographicMapCellPosition = geographicMapInterface.getCellPositionAtXY(layer.getXP(), layer.getYP())
+                geographicMapCellPosition_ = geographicMapInterface_.getCellPositionAtXY(layer_.getXP(), layer_.getYP())
             End If
-            Dim foundRTSLayer As CollidableDestroyableDamageableLayer = CType(layer, CollidableDestroyableDamageableLayer)
-            Me.setSelectedRTSLayer(foundRTSLayer, geographicMapCellPosition)
+            Dim foundRTSLayer As CollidableDestroyableDamageableLayer = CType(layer_, CollidableDestroyableDamageableLayer)
+            Me.setSelectedRTSLayer(foundRTSLayer, geographicMapCellPosition_)
         Else
-            Dim commonLabels As CommonLabels = CommonLabels.getInstance()
-            Me.f_logUtil.putF(JR.toString(New StringMaker().append("Off Of Map -").append(commonLabels.f_WIDTH_LABEL).appendint(allBinaryTiledLayer.getWidth()).append(commonLabels.f_HEIGHT_LABEL).appendint(allBinaryTiledLayer.getHeight())), Me, "select")
+            Dim commonLabels_ As CommonLabels = CommonLabels.getInstance()
+            Me.f_logUtil.putF(JR.toString(New StringMaker().append("Off Of Map -").append(commonLabels_.f_WIDTH_LABEL).appendint(allBinaryTiledLayer_.getWidth()).append(commonLabels_.f_HEIGHT_LABEL).appendint(allBinaryTiledLayer_.getHeight())), Me, "select")
         End If
         End Sub
     
 
-        Public Overridable Overloads Sub setSelectedRTSLayer(ByVal rtsLayer As CollidableDestroyableDamageableLayer, ByVal geographicMapCellPosition As GeographicMapCellPosition)
-        Me.getSelectedBuildingPlayerGameInput().setSelectedRTSLayer(rtsLayer)
+        Public Overridable Overloads Sub setSelectedRTSLayer(ByVal rtsLayer_ As CollidableDestroyableDamageableLayer, ByVal geographicMapCellPosition_ As GeographicMapCellPosition)
+        Me.getSelectedBuildingPlayerGameInput().setSelectedRTSLayer(rtsLayer_)
         End Sub
     
 
-        Public Overridable Overloads Sub paint(ByVal graphics As Graphics)
-        Dim geographicMapCellPosition As GeographicMapCellPosition = Me.getSelectedRtsFormInput().getSelectedGeographicCellPosition()
-        Dim geographicMapCompositeInterface As GeographicMapCompositeInterface = CType(Me.f_gameCanvas.getLayerManager(), GeographicMapCompositeInterface)
-        Dim geographicMapInterface As BasicGeographicMap = geographicMapCompositeInterface.getGeographicMapInterface()(0)
-        Dim allBinaryTiledLayer As AllBinaryTiledLayer = geographicMapInterface.getAllBinaryTiledLayer()
-        graphics.setColor(BasicColorFactory.getInstance().f_GREEN.intValue())
+        Public Overridable Overloads Sub paint(ByVal graphics_ As Graphics)
+        Dim geographicMapCellPosition_ As GeographicMapCellPosition = Me.getSelectedRtsFormInput().getSelectedGeographicCellPosition()
+        Dim geographicMapCompositeInterface_ As GeographicMapCompositeInterface = CType(Me.f_gameCanvas.getLayerManager(), GeographicMapCompositeInterface)
+        Dim geographicMapInterface_ As BasicGeographicMap = geographicMapCompositeInterface_.getGeographicMapInterface()(0)
+        Dim allBinaryTiledLayer_ As AllBinaryTiledLayer = geographicMapInterface_.getAllBinaryTiledLayer()
+        graphics_.setColor(BasicColorFactory.getInstance().f_GREEN.intValue())
         Dim list As BasicArrayList = Me.getSelectedBuildingPlayerGameInput().getPaintSelectedRTSLayersList()
         Dim width As Integer = 0
         Dim height As Integer = 0
@@ -198,20 +198,20 @@ Namespace AllBinary
             If True Then
             Dim index As Integer = list.size() - 1
             Do While index >= 0
-                Dim rtsLayer As RTSLayer = CType(list.[get](index), RTSLayer)
-                width = rtsLayer.getWidth()
-                height = rtsLayer.getHeight()
-                graphics.drawRect(rtsLayer.getXP() - allBinaryTiledLayer.getXP(), rtsLayer.getYP() - allBinaryTiledLayer.getYP(), width, height)
+                Dim rtsLayer_ As RTSLayer = CType(list.[get](index), RTSLayer)
+                width = rtsLayer_.getWidth()
+                height = rtsLayer_.getHeight()
+                graphics_.drawRect(rtsLayer_.getXP() - allBinaryTiledLayer_.getXP(), rtsLayer_.getYP() - allBinaryTiledLayer_.getYP(), width, height)
             jcontinue2:
                 index -= 1
             Loop
             End If
             jbreak2:
-        ElseIf Not JR.same(geographicMapCellPosition, SimpleGeographicMapCellPositionFactory.f_NULL_GEOGRAPHIC_MAP_CELL_POSITION) Then
-            Dim point As GPoint = geographicMapCellPosition.getPoint()
-            width = allBinaryTiledLayer.getCellWidth()
-            height = allBinaryTiledLayer.getCellHeight()
-            graphics.drawRect(point.getX() - allBinaryTiledLayer.getXP(), point.getY() - allBinaryTiledLayer.getYP(), width, height)
+        ElseIf Not JR.same(geographicMapCellPosition_, SimpleGeographicMapCellPositionFactory.f_NULL_GEOGRAPHIC_MAP_CELL_POSITION) Then
+            Dim point As GPoint = geographicMapCellPosition_.getPoint()
+            width = allBinaryTiledLayer_.getCellWidth()
+            height = allBinaryTiledLayer_.getCellHeight()
+            graphics_.drawRect(point.getX() - allBinaryTiledLayer_.getXP(), point.getY() - allBinaryTiledLayer_.getYP(), width, height)
         End If
         End Sub
     

@@ -79,11 +79,11 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Function getStoreManagers(ByVal storeFrontInterface As StoreFrontInterface) As BasicArrayList
+        Public Overridable Overloads Function getStoreManagers(ByVal storeFrontInterface_ As StoreFrontInterface) As BasicArrayList
         Dim keysAndValues As HashMap = StdUtil.getInstance().createHashMap()
         Dim usersVector As BasicArrayList = New BasicArrayListD()
         keysAndValues.put(JString.toString(UserRoleData.f_NAME), JR.toString(UserRoleFactory.getInstance().f_STOREMANAGER))
-        keysAndValues.put(UserData.f_PERMISSIONS, storeFrontInterface.getName())
+        keysAndValues.put(UserData.f_PERMISSIONS, storeFrontInterface_.getName())
         Dim usersHashMapVector As BasicArrayList = MyBase.getRows(keysAndValues)
         Dim size As Integer = usersHashMapVector.size()
         If True Then
@@ -107,10 +107,10 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Function getUsersWithRole(ByVal userRole As UserRole) As BasicArrayList
+        Public Overridable Overloads Function getUsersWithRole(ByVal userRole_ As UserRole) As BasicArrayList
         Dim keysAndValues As HashMap = StdUtil.getInstance().createHashMap()
         Dim usersVector As BasicArrayList = New BasicArrayListD()
-        keysAndValues.put(JString.toString(UserRoleData.f_NAME), JR.toString(userRole))
+        keysAndValues.put(JString.toString(UserRoleData.f_NAME), JR.toString(userRole_))
         Dim usersHashMapVector As BasicArrayList = MyBase.getRows(keysAndValues)
         Dim size As Integer = usersHashMapVector.size()
         If True Then
@@ -129,10 +129,10 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Function getUsers(ByVal storeFrontInterface As StoreFrontInterface) As BasicArrayList
+        Public Overridable Overloads Function getUsers(ByVal storeFrontInterface_ As StoreFrontInterface) As BasicArrayList
         Dim keysAndValues As HashMap = StdUtil.getInstance().createHashMap()
         Dim usersVector As BasicArrayList = New BasicArrayListD()
-        keysAndValues.put(StoreFrontData.getInstance().f_NAME, storeFrontInterface.getName())
+        keysAndValues.put(StoreFrontData.getInstance().f_NAME, storeFrontInterface_.getName())
         Dim usersHashMapVector As BasicArrayList = MyBase.getRows(keysAndValues)
         Dim size As Integer = usersHashMapVector.size()
         If True Then
@@ -183,13 +183,13 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Function login(ByVal userName As String, ByVal password As String) As String
+        Public Overridable Overloads Function login(ByVal userName As String, ByVal password_ As String) As String
         Try
             Dim isUserNameAndPasswordCorrect As Integer = 0
             Dim result As String = MyBase.getField(UserData.f_USERNAME, userName, UserData.f_PASSWORD)
             Dim encryption As String = MyBase.getField(UserData.f_USERNAME, userName, EntryData.getInstance().f_ENCRYPTION)
             If (encryption IsNot Nothing) AndAlso (JString.compareTo(encryption, Me.f_stringUtil.f_EMPTY_STRING) <> 0) Then
-            isUserNameAndPasswordCorrect = JString.compareTo(result, New SuperCrypt(JR.intValue(JR.boxInteger(encryption))).encrypt(password))
+            isUserNameAndPasswordCorrect = JString.compareTo(result, New SuperCrypt(JR.intValue(JR.boxInteger(encryption))).encrypt(password_))
             Else
                 If LogConfigTypes.f_LOGGING.contains(LogConfigTypeFactory.getInstance().f_SQLLOGGING) Then
                     Me.f_logUtil.putF("Command Success but login failed for user: " & JR.str(userName) & " because user did not exist", Me, "login")
@@ -202,7 +202,7 @@ Namespace AllBinary
                     stringBuffer.append(Me.f_COMMAND_SUCCESS_FOR_USER)
                     stringBuffer.append(userName)
                     stringBuffer.append(Me.f_PASSWORD_LABEL)
-                    stringBuffer.append(password)
+                    stringBuffer.append(password_)
                     stringBuffer.append(Me.f_EQUALS)
                     stringBuffer.append(result)
                     Me.f_logUtil.putF(JR.toString(stringBuffer), Me, "login")
@@ -214,7 +214,7 @@ Namespace AllBinary
                     stringBuffer.append(Me.f_COMMAND_SUCCESS_BUT_LOGIN_FAILED)
                     stringBuffer.append(userName)
                     stringBuffer.append(Me.f_INVALID_PASSWORD_LABEL)
-                    stringBuffer.append(New SuperCrypt(JR.intValue(JR.boxInteger(encryption))).encrypt(password))
+                    stringBuffer.append(New SuperCrypt(JR.intValue(JR.boxInteger(encryption))).encrypt(password_))
                     stringBuffer.append(Me.f_NOT_EQUAL)
                     stringBuffer.append(result)
                     stringBuffer.append(Me.f_END_QUOTES)
@@ -248,9 +248,9 @@ Namespace AllBinary
     
 
         Public Overloads Function createTableStatement() As String
-        Dim entryData As EntryData = EntryData.getInstance()
+        Dim entryData_ As EntryData = EntryData.getInstance()
         Dim stringBuffer As StringMaker = New StringMaker()
-        stringBuffer.append(Me.f_sqlStrings.f_CREATE_TABLE).append(Me.f_tableName).append(Me.f_sqlStrings.f_START).append(UserData.f_USERNAME).append(Me.f_sqlTypeStrings.f_MAX_CHAR_COLUMN_NOT_NULL).append(UserData.f_PREFIXNAME).append(Me.f_sqlTypeStrings.f_MAX_CHAR_COLUMN).append(UserData.f_FIRSTNAME).append(Me.f_sqlTypeStrings.f_MAX_CHAR_COLUMN).append(UserData.f_LASTNAME).append(Me.f_sqlTypeStrings.f_MAX_CHAR_COLUMN).append(UserData.f_MIDDLENAME).append(Me.f_sqlTypeStrings.f_MAX_CHAR_COLUMN).append(UserData.f_SUFFIXNAME).append(Me.f_sqlTypeStrings.f_MAX_CHAR_COLUMN).append(UserData.f_COMPANY).append(Me.f_sqlTypeStrings.f_MAX_CHAR_COLUMN).append(UserData.f_POSITIONATCOMPANY).append(Me.f_sqlTypeStrings.f_MAX_CHAR_COLUMN).append(UserData.f_MAINEMAIL).append(Me.f_sqlTypeStrings.f_MAX_CHAR_COLUMN_NOT_NULL).append(UserData.f_SECONDARYEMAIL).append(Me.f_sqlTypeStrings.f_MAX_CHAR_COLUMN).append(UserData.f_HOMEPHONE).append(Me.f_sqlTypeStrings.f_MAX_CHAR_COLUMN).append(UserData.f_CELLPHONE).append(Me.f_sqlTypeStrings.f_MAX_CHAR_COLUMN).append(UserData.f_WORKPHONE).append(Me.f_sqlTypeStrings.f_MAX_CHAR_COLUMN).append(UserData.f_OTHERCONTACT).append(Me.f_sqlTypeStrings.f_MAX_CHAR_COLUMN).append(UserData.f_ELECTRONICDEVICE).append(Me.f_sqlTypeStrings.f_MAX_CHAR_COLUMN).append(UserData.f_FAX).append(Me.f_sqlTypeStrings.f_MAX_CHAR_COLUMN).append(JString.toString(UserRoleData.f_NAME)).append(Me.f_sqlTypeStrings.f_MAX_CHAR_COLUMN_NOT_NULL).append(UserData.f_CONFIGURATION).append(Me.f_sqlTypeStrings.f_BLOB_NOT_NULL).append(UserData.f_PERMISSIONS).append(Me.f_sqlTypeStrings.f_MAX_CHAR_COLUMN).append(entryData.f_ENCRYPTION).append(Me.f_sqlTypeStrings.f_MAX_BIG_INT_UNSIGNED_NOT_NULL).append(UserData.f_SECRET).append(Me.f_sqlTypeStrings.f_MAX_CHAR_COLUMN).append(UserData.f_PASSWORD).append(Me.f_sqlTypeStrings.f_MAX_CHAR_COLUMN_NOT_NULL).append(entryData.f_ENABLE).append(Me.f_sqlTypeStrings.f_MAX_CHAR_COLUMN).append(entryData.f_TIMECREATED).append(Me.f_sqlTypeStrings.f_MAX_BIG_INT_UNSIGNED_NOT_NULL).append(entryData.f_LASTMODIFIED).append(Me.f_sqlTypeStrings.f_MAX_BIG_INT_UNSIGNED_NOT_NULL).append(Me.f_sqlStrings.f_PRIMARY_KEY).append(UserData.f_USERNAME).append(Me.f_sqlStrings.f_END)
+        stringBuffer.append(Me.f_sqlStrings.f_CREATE_TABLE).append(Me.f_tableName).append(Me.f_sqlStrings.f_START).append(UserData.f_USERNAME).append(Me.f_sqlTypeStrings.f_MAX_CHAR_COLUMN_NOT_NULL).append(UserData.f_PREFIXNAME).append(Me.f_sqlTypeStrings.f_MAX_CHAR_COLUMN).append(UserData.f_FIRSTNAME).append(Me.f_sqlTypeStrings.f_MAX_CHAR_COLUMN).append(UserData.f_LASTNAME).append(Me.f_sqlTypeStrings.f_MAX_CHAR_COLUMN).append(UserData.f_MIDDLENAME).append(Me.f_sqlTypeStrings.f_MAX_CHAR_COLUMN).append(UserData.f_SUFFIXNAME).append(Me.f_sqlTypeStrings.f_MAX_CHAR_COLUMN).append(UserData.f_COMPANY).append(Me.f_sqlTypeStrings.f_MAX_CHAR_COLUMN).append(UserData.f_POSITIONATCOMPANY).append(Me.f_sqlTypeStrings.f_MAX_CHAR_COLUMN).append(UserData.f_MAINEMAIL).append(Me.f_sqlTypeStrings.f_MAX_CHAR_COLUMN_NOT_NULL).append(UserData.f_SECONDARYEMAIL).append(Me.f_sqlTypeStrings.f_MAX_CHAR_COLUMN).append(UserData.f_HOMEPHONE).append(Me.f_sqlTypeStrings.f_MAX_CHAR_COLUMN).append(UserData.f_CELLPHONE).append(Me.f_sqlTypeStrings.f_MAX_CHAR_COLUMN).append(UserData.f_WORKPHONE).append(Me.f_sqlTypeStrings.f_MAX_CHAR_COLUMN).append(UserData.f_OTHERCONTACT).append(Me.f_sqlTypeStrings.f_MAX_CHAR_COLUMN).append(UserData.f_ELECTRONICDEVICE).append(Me.f_sqlTypeStrings.f_MAX_CHAR_COLUMN).append(UserData.f_FAX).append(Me.f_sqlTypeStrings.f_MAX_CHAR_COLUMN).append(JString.toString(UserRoleData.f_NAME)).append(Me.f_sqlTypeStrings.f_MAX_CHAR_COLUMN_NOT_NULL).append(UserData.f_CONFIGURATION).append(Me.f_sqlTypeStrings.f_BLOB_NOT_NULL).append(UserData.f_PERMISSIONS).append(Me.f_sqlTypeStrings.f_MAX_CHAR_COLUMN).append(entryData_.f_ENCRYPTION).append(Me.f_sqlTypeStrings.f_MAX_BIG_INT_UNSIGNED_NOT_NULL).append(UserData.f_SECRET).append(Me.f_sqlTypeStrings.f_MAX_CHAR_COLUMN).append(UserData.f_PASSWORD).append(Me.f_sqlTypeStrings.f_MAX_CHAR_COLUMN_NOT_NULL).append(entryData_.f_ENABLE).append(Me.f_sqlTypeStrings.f_MAX_CHAR_COLUMN).append(entryData_.f_TIMECREATED).append(Me.f_sqlTypeStrings.f_MAX_BIG_INT_UNSIGNED_NOT_NULL).append(entryData_.f_LASTMODIFIED).append(Me.f_sqlTypeStrings.f_MAX_BIG_INT_UNSIGNED_NOT_NULL).append(Me.f_sqlStrings.f_PRIMARY_KEY).append(UserData.f_USERNAME).append(Me.f_sqlStrings.f_END)
         Return JR.toString(stringBuffer)
         End Function
     

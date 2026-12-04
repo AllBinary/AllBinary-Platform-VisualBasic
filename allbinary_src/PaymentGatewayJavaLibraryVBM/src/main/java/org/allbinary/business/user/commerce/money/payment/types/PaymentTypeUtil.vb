@@ -69,8 +69,8 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Sub add(ByVal paymentType As PaymentType)
-        Me.f_paymentTypeVector.add(paymentType)
+        Public Overridable Overloads Sub add(ByVal paymentType_ As PaymentType)
+        Me.f_paymentTypeVector.add(paymentType_)
         End Sub
     
 
@@ -79,9 +79,9 @@ Namespace AllBinary
         If True Then
         Dim i As Integer = 0
         Do While i < size
-            Dim paymentType As PaymentType = CType(Me.f_paymentTypeVector.[get](i), PaymentType)
-            If JString.compareTo(paymentType.getBasicPaymentType().getName(), paymentTypeString) = 0 Then
-                Return paymentType
+            Dim paymentType_ As PaymentType = CType(Me.f_paymentTypeVector.[get](i), PaymentType)
+            If JString.compareTo(paymentType_.getBasicPaymentType().getName(), paymentTypeString) = 0 Then
+                Return paymentType_
             End If
         jcontinue1:
             i += 1
@@ -103,15 +103,15 @@ Namespace AllBinary
             stringBuffer.append(storeName)
             stringBuffer.append(AbPathData.getInstance().f_SEPARATOR)
             stringBuffer.append(Me.f_PAYMENTGATEWAYFILEPATHSTRING)
-            Dim abPath As AbPath = CType(New AbPath(JR.toString(stringBuffer), Me.f_SHIPPINGMETHODSFILENAME), AbPath)
-            Dim data As String = New CryptFileReader(TransformInfoObjectConfigData.getInstance().f_UNCRYPTED_EXTENSION, TransformInfoObjectConfigData.getInstance().f_ENCRYPTED_EXTENSION).[get](abPath)
-            Dim document As Document = DomDocumentHelper.create(data)
-            Dim nodeList As NodeList = document.getElementsByTagName(PaymentGatewaysData.f_NAME)
+            Dim abPath_ As AbPath = CType(New AbPath(JR.toString(stringBuffer), Me.f_SHIPPINGMETHODSFILENAME), AbPath)
+            Dim data As String = New CryptFileReader(TransformInfoObjectConfigData.getInstance().f_UNCRYPTED_EXTENSION, TransformInfoObjectConfigData.getInstance().f_ENCRYPTED_EXTENSION).[get](abPath_)
+            Dim document_ As Document = DomDocumentHelper.create(data)
+            Dim nodeList As NodeList = document_.getElementsByTagName(PaymentGatewaysData.f_NAME)
             If True Then
             Dim index As Integer = 0
             Do While index < nodeList.getLength()
-                Dim node As Node = nodeList.item(index)
-                Dim defaultPaymentGatewayNode As Node = DomSearchHelper.getNode(EntryData.getInstance().f_DEFAULT, node.getChildNodes())
+                Dim node_ As Node = nodeList.item(index)
+                Dim defaultPaymentGatewayNode As Node = DomSearchHelper.getNode(EntryData.getInstance().f_DEFAULT, node_.getChildNodes())
                 Dim defaultPaymentGatewayNodeValue As String = DomNodeHelper.getTextNodeValue(defaultPaymentGatewayNode)
                 If LogConfigTypes.f_LOGGING.contains(LogConfigTypeFactory.getInstance().f_PAYMENT) Then
                     Me.f_logUtil.putF("DefaultPaymentGatewayNodeValue: " & JR.str(defaultPaymentGatewayNodeValue), Me, "initDefault")
@@ -140,8 +140,8 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Function isContain(ByVal paymentType As PaymentType) As Boolean
-        Return Me.f_paymentTypeVector.contains(paymentType)
+        Public Overridable Overloads Function isContain(ByVal paymentType_ As PaymentType) As Boolean
+        Return Me.f_paymentTypeVector.contains(paymentType_)
         End Function
     
 
@@ -151,9 +151,9 @@ Namespace AllBinary
         If True Then
         Dim i As Integer = 0
         Do While i < size
-            Dim paymentType As PaymentType = CType(Me.f_paymentTypeVector.[get](i), PaymentType)
-            If Not (a_PaymentTypeVector.contains(paymentType)) Then
-            diff.add(paymentType)
+            Dim paymentType_ As PaymentType = CType(Me.f_paymentTypeVector.[get](i), PaymentType)
+            If Not (a_PaymentTypeVector.contains(paymentType_)) Then
+            diff.add(paymentType_)
             End If
         jcontinue3:
             i += 1

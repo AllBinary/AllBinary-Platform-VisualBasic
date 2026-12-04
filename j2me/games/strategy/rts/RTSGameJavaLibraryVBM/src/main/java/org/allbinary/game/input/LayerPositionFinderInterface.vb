@@ -21,7 +21,7 @@ Imports Microsoft.VisualBasic
 Namespace AllBinary
 
     Public Interface LayerPositionFinderInterface
-        Overloads Function getLayerInterface(ByVal geographicMapCellPosition As GeographicMapCellPosition) As AllBinaryLayer
+        Overloads Function getLayerInterface(ByVal geographicMapCellPosition_ As GeographicMapCellPosition) As AllBinaryLayer
     End Interface
 
 End Namespace

@@ -37,30 +37,30 @@ Namespace AllBinary
     
 
         Public Overridable Overloads Sub save(ByVal frame As Object)
-        Dim commonStrings As CommonStrings = CommonStrings.getInstance()
-        Dim motionRectanglesResultsFrameCacheable As MotionRectanglesResultsFrameCacheable = CType((CType(AllMotionRectanglesResultsCacheSingleton.getInstance(), AutomaticCacheInterface)).[get](frame), MotionRectanglesResultsFrameCacheable)
-        If motionRectanglesResultsFrameCacheable IsNot Nothing Then
-            Dim motionRectangles As MotionRectangles = motionRectanglesResultsFrameCacheable.getMotionRectangles()
-            Me.save(motionRectangles, frame)
-            motionRectanglesResultsFrameCacheable = CType((CType(ConsolidatedMotionRectanglesResultsCacheSingleton.getInstance(), AutomaticCacheInterface)).[get](frame), MotionRectanglesResultsFrameCacheable)
-            motionRectangles = motionRectanglesResultsFrameCacheable.getMotionRectangles()
-            Me.save(motionRectangles, frame)
-            motionRectanglesResultsFrameCacheable = CType((CType(ConstrainedMotionRectanglesResultsCacheSingleton.getInstance(), AutomaticCacheInterface)).[get](frame), MotionRectanglesResultsFrameCacheable)
-            motionRectangles = motionRectanglesResultsFrameCacheable.getMotionRectangles()
-            Me.save(motionRectangles, frame)
+        Dim commonStrings_ As CommonStrings = CommonStrings.getInstance()
+        Dim motionRectanglesResultsFrameCacheable_ As MotionRectanglesResultsFrameCacheable = CType((CType(AllMotionRectanglesResultsCacheSingleton.getInstance(), AutomaticCacheInterface)).[get](frame), MotionRectanglesResultsFrameCacheable)
+        If motionRectanglesResultsFrameCacheable_ IsNot Nothing Then
+            Dim motionRectangles_ As MotionRectangles = motionRectanglesResultsFrameCacheable_.getMotionRectangles()
+            Me.save(motionRectangles_, frame)
+            motionRectanglesResultsFrameCacheable_ = CType((CType(ConsolidatedMotionRectanglesResultsCacheSingleton.getInstance(), AutomaticCacheInterface)).[get](frame), MotionRectanglesResultsFrameCacheable)
+            motionRectangles_ = motionRectanglesResultsFrameCacheable_.getMotionRectangles()
+            Me.save(motionRectangles_, frame)
+            motionRectanglesResultsFrameCacheable_ = CType((CType(ConstrainedMotionRectanglesResultsCacheSingleton.getInstance(), AutomaticCacheInterface)).[get](frame), MotionRectanglesResultsFrameCacheable)
+            motionRectangles_ = motionRectanglesResultsFrameCacheable_.getMotionRectangles()
+            Me.save(motionRectangles_, frame)
         Else
-            Me.f_logUtil.putF("No Motion Rectangle Results for Frame: " & JR.str(frame), Me, commonStrings.f_SAVE)
+            Me.f_logUtil.putF("No Motion Rectangle Results for Frame: " & JR.str(frame), Me, commonStrings_.f_SAVE)
         End If
         End Sub
     
 
-        Public Overridable Overloads Sub save(ByVal motionRectangles As MotionRectangles, ByVal frame As Object)
-        Dim commonStrings As CommonStrings = CommonStrings.getInstance()
+        Public Overridable Overloads Sub save(ByVal motionRectangles_ As MotionRectangles, ByVal frame As Object)
+        Dim commonStrings_ As CommonStrings = CommonStrings.getInstance()
         Dim filePathStringBuffer As StringMaker = New StringMaker()
         filePathStringBuffer.append(ImageOutputData.f_SAVE_PATH)
         filePathStringBuffer.append(LongUtil.fillIn(JR.toString(frame)))
         filePathStringBuffer.append("_")
-        filePathStringBuffer.append(motionRectangles.getName())
+        filePathStringBuffer.append(motionRectangles_.getName())
         Dim filePathStringBuffer1 As StringMaker = New StringMaker()
         filePathStringBuffer1.append(JR.toString(filePathStringBuffer))
         filePathStringBuffer1.append("_1")
@@ -72,18 +72,18 @@ Namespace AllBinary
         Dim filePathStringBuffer3 As StringMaker = New StringMaker()
         filePathStringBuffer3.append(JR.toString(filePathStringBuffer))
         filePathStringBuffer3.append(MediaDataFactory.getInstance().f_JPG.getExtension())
-        Me.f_logUtil.putF("Motion Image File Path 1: " & JR.str(JR.toString(filePathStringBuffer1)), Me, commonStrings.f_SAVE)
-        Me.f_logUtil.putF("Motion Image File Path 2: " & JR.str(JR.toString(filePathStringBuffer2)), Me, commonStrings.f_SAVE)
-        Me.f_logUtil.putF("Motion Image File Path 2: " & JR.str(JR.toString(filePathStringBuffer3)), Me, commonStrings.f_SAVE)
+        Me.f_logUtil.putF("Motion Image File Path 1: " & JR.str(JR.toString(filePathStringBuffer1)), Me, commonStrings_.f_SAVE)
+        Me.f_logUtil.putF("Motion Image File Path 2: " & JR.str(JR.toString(filePathStringBuffer2)), Me, commonStrings_.f_SAVE)
+        Me.f_logUtil.putF("Motion Image File Path 2: " & JR.str(JR.toString(filePathStringBuffer3)), Me, commonStrings_.f_SAVE)
         Dim bufferedImageCacheables As BufferedImageCacheable() = New BufferedImageCacheable((Me.f_NUMBER_OF_IMAGES) - 1) {}
-        Dim imageComparisonInfo As ImageComparisonResult = motionRectangles.getImageComparisonResult()
+        Dim imageComparisonInfo As ImageComparisonResult = motionRectangles_.getImageComparisonResult()
         Dim originalBufferedImage As BufferedImage = imageComparisonInfo.getBufferedImages()(0)
-        Dim bufferedImageInfo As BufferedImageInfo = BufferedImageInfoFactory.getInstance(imageComparisonInfo.f_imageWidth, imageComparisonInfo.f_imageHeight, originalBufferedImage.[getType]())
-        Dim poolInterface As PoolInterface = BufferedImagePoolSingleton.getInstance()
+        Dim bufferedImageInfo_ As BufferedImageInfo = BufferedImageInfoFactory.getInstance(imageComparisonInfo.f_imageWidth, imageComparisonInfo.f_imageHeight, originalBufferedImage.[getType]())
+        Dim poolInterface_ As PoolInterface = BufferedImagePoolSingleton.getInstance()
         If True Then
         Dim index As Integer = 0
         Do While index < Me.f_NUMBER_OF_IMAGES
-            bufferedImageCacheables(index) = CType(poolInterface.remove(bufferedImageInfo), BufferedImageCacheable)
+            bufferedImageCacheables(index) = CType(poolInterface_.remove(bufferedImageInfo_), BufferedImageCacheable)
         jcontinue1:
             index += 1
         Loop
@@ -104,18 +104,18 @@ Namespace AllBinary
         Loop
         End If
         jbreak2:
-        Dim rectangelList As BasicArrayList = motionRectangles.getVector()
+        Dim rectangelList As BasicArrayList = motionRectangles_.getVector()
         Dim size As Integer = rectangelList.size()
         If True Then
         Dim index2 As Integer = 0
         Do While index2 < size
-            Dim motionRectangle As MotionRectangle = CType(rectangelList.[get](index2), MotionRectangle)
-            Dim rectangle As Rectangle = motionRectangle.getRectangle()
+            Dim motionRectangle_ As MotionRectangle = CType(rectangelList.[get](index2), MotionRectangle)
+            Dim rectangle_ As Rectangle = motionRectangle_.getRectangle()
             If True Then
             Dim index As Integer = 0
             Do While index < Me.f_NUMBER_OF_IMAGES
                 bufferedImageGraphicsArray(index).setColor(Color.f_ORANGE)
-                bufferedImageGraphicsArray(index).drawRect(rectangle.f_x, rectangle.f_y, rectangle.f_width, rectangle.f_height)
+                bufferedImageGraphicsArray(index).drawRect(rectangle_.f_x, rectangle_.f_y, rectangle_.f_width, rectangle_.f_height)
             jcontinue4:
                 index += 1
             Loop
@@ -126,13 +126,13 @@ Namespace AllBinary
         Loop
         End If
         jbreak3:
-        Dim imagePersistanceUtil As ImagePersistanceUtil = ImagePersistanceUtil.getInstance()
+        Dim imagePersistanceUtil_ As ImagePersistanceUtil = ImagePersistanceUtil.getInstance()
         If Me.f_NUMBER_OF_IMAGES > 1 Then
-            imagePersistanceUtil.saveWithImageIO(JR.toString(filePathStringBuffer1), bufferedImageCacheables(1).getBufferedImage())
+            imagePersistanceUtil_.saveWithImageIO(JR.toString(filePathStringBuffer1), bufferedImageCacheables(1).getBufferedImage())
         End If
-        imagePersistanceUtil.saveWithImageIO(JR.toString(filePathStringBuffer2), bufferedImageCacheables(0).getBufferedImage())
+        imagePersistanceUtil_.saveWithImageIO(JR.toString(filePathStringBuffer2), bufferedImageCacheables(0).getBufferedImage())
         If Me.f_NUMBER_OF_IMAGES > 2 Then
-            imagePersistanceUtil.saveWithImageIO(JR.toString(filePathStringBuffer3), bufferedImageCacheables(2).getBufferedImage())
+            imagePersistanceUtil_.saveWithImageIO(JR.toString(filePathStringBuffer3), bufferedImageCacheables(2).getBufferedImage())
         End If
         End Sub
 

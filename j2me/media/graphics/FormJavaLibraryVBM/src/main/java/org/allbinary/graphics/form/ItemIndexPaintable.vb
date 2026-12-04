@@ -36,7 +36,7 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Function paint(ByVal graphics As Graphics, ByVal index As Integer, ByVal item As ABCustomItem, ByVal dx As Integer, ByVal dy As Integer) As Integer
+        Public Overridable Overloads Function paint(ByVal graphics_ As Graphics, ByVal index As Integer, ByVal item As ABCustomItem, ByVal dx As Integer, ByVal dy As Integer) As Integer
         Return 0
         End Function
     End Class

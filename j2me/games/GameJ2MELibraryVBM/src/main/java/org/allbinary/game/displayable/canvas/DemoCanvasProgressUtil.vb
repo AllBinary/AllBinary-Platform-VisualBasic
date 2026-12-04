@@ -26,19 +26,19 @@ Namespace AllBinary
         End Sub
     
 
-        Public Shared Overloads Sub showProgress(ByVal demoCanvas As DemoCanvas)
-        DemoCanvasProgressUtil.showProgressOptionallyInTheBackground(demoCanvas, False)
+        Public Shared Overloads Sub showProgress(ByVal demoCanvas_ As DemoCanvas)
+        DemoCanvasProgressUtil.showProgressOptionallyInTheBackground(demoCanvas_, False)
         End Sub
     
 
-        Public Shared Overloads Sub showProgressOptionallyInTheBackground(ByVal demoCanvas As DemoCanvas, ByVal background As Boolean)
-        Dim progressCanvas As ProgressCanvas = ProgressCanvasFactory.getInstance()
-        progressCanvas.startBackground(background)
+        Public Shared Overloads Sub showProgressOptionallyInTheBackground(ByVal demoCanvas_ As DemoCanvas, ByVal background As Boolean)
+        Dim progressCanvas_ As ProgressCanvas = ProgressCanvasFactory.getInstance()
+        progressCanvas_.startBackground(background)
         Dim paintableArray As PaintableInterface() = New PaintableInterface((2) - 1) {}
-        paintableArray(0) = progressCanvas
-        paintableArray(1) = demoCanvas.getDefaultPaintableInterface()
-        demoCanvas.setDefaultPaintableInterface(New PaintableComposite(paintableArray))
-        demoCanvas.setPaintableInterface(demoCanvas.getDefaultPaintableInterface())
+        paintableArray(0) = progressCanvas_
+        paintableArray(1) = demoCanvas_.getDefaultPaintableInterface()
+        demoCanvas_.setDefaultPaintableInterface(New PaintableComposite(paintableArray))
+        demoCanvas_.setPaintableInterface(demoCanvas_.getDefaultPaintableInterface())
         End Sub
     End Class
 

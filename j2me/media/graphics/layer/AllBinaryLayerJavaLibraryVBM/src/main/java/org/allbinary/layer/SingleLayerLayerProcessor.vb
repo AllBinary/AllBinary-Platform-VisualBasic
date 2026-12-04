@@ -30,9 +30,9 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overloads Overrides Sub process(ByVal allBinaryLayerManager As AllBinaryLayerManager)
-        Dim layerManager As LayerManager = Me.getLayerManager()
-        Me.processAt(allBinaryLayerManager, CType(layerManager.getLayerAt(0), AllBinaryLayer), 0)
+        Public Overloads Overrides Sub process(ByVal allBinaryLayerManager_ As AllBinaryLayerManager)
+        Dim layerManager_ As LayerManager = Me.getLayerManager()
+        Me.processAt(allBinaryLayerManager_, CType(layerManager_.getLayerAt(0), AllBinaryLayer), 0)
         End Sub
     End Class
 

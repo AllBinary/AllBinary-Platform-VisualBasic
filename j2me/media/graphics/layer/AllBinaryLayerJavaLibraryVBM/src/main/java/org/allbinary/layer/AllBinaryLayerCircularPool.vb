@@ -28,13 +28,13 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Sub initAllBinaryLayerCircularPool(ByVal allbinaryLayerFactoryInterface As AllBinaryLayerFactoryInterface, ByVal total As Integer)
+        Public Overridable Overloads Sub initAllBinaryLayerCircularPool(ByVal allbinaryLayerFactoryInterface_ As AllBinaryLayerFactoryInterface, ByVal total As Integer)
         Me.f_circularIndexUtil = CircularIndexUtil.createInstance(total)
         Me.f_OBJECT_ARRAY = New Object((total) - 1) {}
         If True Then
         Dim localIndex As Integer = 0
         Do While localIndex < total
-            Me.f_OBJECT_ARRAY(localIndex) = allbinaryLayerFactoryInterface.getInstance()
+            Me.f_OBJECT_ARRAY(localIndex) = allbinaryLayerFactoryInterface_.getInstance()
         jcontinue1:
             localIndex += 1
         Loop

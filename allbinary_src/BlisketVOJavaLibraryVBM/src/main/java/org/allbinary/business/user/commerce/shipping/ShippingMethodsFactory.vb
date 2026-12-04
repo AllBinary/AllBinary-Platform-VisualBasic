@@ -40,24 +40,24 @@ Namespace AllBinary
     
     
 
-        Public Sub New(ByVal abeClientInformation As AbeClientInformationInterface, ByVal storeFrontInterface As StoreFrontInterface)
+        Public Sub New(ByVal abeClientInformation As AbeClientInformationInterface, ByVal storeFrontInterface_ As StoreFrontInterface)
         Dim stringBuffer As StringMaker = New StringMaker()
         Dim sep As String = AbPathData.getInstance().f_SEPARATOR
         stringBuffer.append(URLGLOBALS.getMainPath())
         stringBuffer.append(FREEBLISKET_PATH_GLOBALS.getInstance().f_XSLPATH)
-        stringBuffer.append(storeFrontInterface.getName())
+        stringBuffer.append(storeFrontInterface_.getName())
         stringBuffer.append(sep)
         stringBuffer.append(ShippingMethodsFactory.f_SHIPPINGMETHODSFILEPATHSTRING)
-        Dim abPath As AbPath = CType(New AbPath(JR.toString(stringBuffer), ShippingMethodsFactory.f_SHIPPINGMETHODSFILENAME), AbPath)
-        Dim data As String = New CryptFileReader(TransformInfoObjectConfigData.getInstance().f_UNCRYPTED_EXTENSION, TransformInfoObjectConfigData.getInstance().f_ENCRYPTED_EXTENSION).[get](abPath)
+        Dim abPath_ As AbPath = CType(New AbPath(JR.toString(stringBuffer), ShippingMethodsFactory.f_SHIPPINGMETHODSFILENAME), AbPath)
+        Dim data As String = New CryptFileReader(TransformInfoObjectConfigData.getInstance().f_UNCRYPTED_EXTENSION, TransformInfoObjectConfigData.getInstance().f_ENCRYPTED_EXTENSION).[get](abPath_)
         Me.f_document = DomDocumentHelper.create(data)
         Me.f_shippingVector = New BasicArrayListD()
         Dim nodeList As NodeList = Me.f_document.getElementsByTagName(ShippingMethodsData.f_NAME)
         If True Then
         Dim index As Integer = 0
         Do While index < nodeList.getLength()
-            Dim node As Node = nodeList.item(index)
-            Dim shippingMethodNodeChildren As NodeList = node.getChildNodes()
+            Dim node_ As Node = nodeList.item(index)
+            Dim shippingMethodNodeChildren As NodeList = node_.getChildNodes()
             Dim shippingMethodNameNode As Node = DomSearchHelper.getNode(ShippingMethodData.f_NAME, shippingMethodNodeChildren)
             Dim classNameNode As Node = DomSearchHelper.getNode(DynamicObjectData.f_NAME, shippingMethodNameNode.getChildNodes())
             Dim shippingMethodClassName As String = DomNodeHelper.getTextNodeValue(classNameNode)

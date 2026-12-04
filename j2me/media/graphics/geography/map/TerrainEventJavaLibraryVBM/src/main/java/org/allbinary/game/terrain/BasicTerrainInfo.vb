@@ -29,8 +29,8 @@ Namespace AllBinary
         End Sub
     
 
-        Public Sub New(ByVal angle As Angle)
-        Me.f_angle = angle
+        Public Sub New(ByVal angle_ As Angle)
+        Me.f_angle = angle_
         End Sub
     
 
@@ -39,8 +39,8 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Sub setAngle(ByVal angle As Angle)
-        Me.f_angle = angle
+        Public Overridable Overloads Sub setAngle(ByVal angle_ As Angle)
+        Me.f_angle = angle_
         End Sub
     End Class
 

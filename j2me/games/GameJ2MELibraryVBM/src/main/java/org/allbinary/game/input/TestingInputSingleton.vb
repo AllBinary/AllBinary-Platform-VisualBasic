@@ -55,28 +55,28 @@ Namespace AllBinary
     
 
         Public Overridable Overloads Sub initInputProcessorsForTestInput(ByVal aTestInputInterface As TestInputInterface)
-        Dim testInputInterface As TestInputInterface = aTestInputInterface
-        Me.f_testInputPaintable = testInputInterface
-        Me.f_inputProcessorArray(Canvas.f_UP) = New TestingInputSingleton_jAnon1(Me, testInputInterface)
-        Me.f_inputProcessorArray(Canvas.f_DOWN) = New TestingInputSingleton_jAnon2(Me, testInputInterface)
-        Me.f_inputProcessorArray(Canvas.f_LEFT) = New TestingInputSingleton_jAnon3(Me, testInputInterface)
-        Me.f_inputProcessorArray(Canvas.f_RIGHT) = New TestingInputSingleton_jAnon4(Me, testInputInterface)
-        Me.f_inputProcessorArray(Canvas.f_KEY_NUM7) = New TestingInputSingleton_jAnon5(Me, testInputInterface)
-        Me.f_inputProcessorArray(Canvas.f_KEY_NUM9) = New TestingInputSingleton_jAnon6(Me, testInputInterface)
+        Dim testInputInterface_ As TestInputInterface = aTestInputInterface
+        Me.f_testInputPaintable = testInputInterface_
+        Me.f_inputProcessorArray(Canvas.f_UP) = New TestingInputSingleton_jAnon1(Me, testInputInterface_)
+        Me.f_inputProcessorArray(Canvas.f_DOWN) = New TestingInputSingleton_jAnon2(Me, testInputInterface_)
+        Me.f_inputProcessorArray(Canvas.f_LEFT) = New TestingInputSingleton_jAnon3(Me, testInputInterface_)
+        Me.f_inputProcessorArray(Canvas.f_RIGHT) = New TestingInputSingleton_jAnon4(Me, testInputInterface_)
+        Me.f_inputProcessorArray(Canvas.f_KEY_NUM7) = New TestingInputSingleton_jAnon5(Me, testInputInterface_)
+        Me.f_inputProcessorArray(Canvas.f_KEY_NUM9) = New TestingInputSingleton_jAnon6(Me, testInputInterface_)
         GameInputProcessorUtil.init(Me.f_inputProcessorArray)
         End Sub
     
 
-        Public Overridable Overloads Sub processInputList(ByVal allbinaryLayerManager As AllBinaryLayerManager, ByVal list As BasicArrayList)
+        Public Overridable Overloads Sub processInputList(ByVal allbinaryLayerManager_ As AllBinaryLayerManager, ByVal list As BasicArrayList)
         Dim key As Integer = 0
-        Dim gameKeyEvent As GameKeyEvent = Nothing
+        Dim gameKeyEvent_ As GameKeyEvent = Nothing
         Dim size As Integer = list.size()
         If True Then
         Dim index As Integer = 0
         Do While index < size
-            gameKeyEvent = (CType(list.f_objectArray(index), GameKeyEvent))
-            key = gameKeyEvent.getKey()
-            Me.f_inputProcessorArray(key).processEvent(allbinaryLayerManager, GameKeyEvent.f_NONE)
+            gameKeyEvent_ = (CType(list.f_objectArray(index), GameKeyEvent))
+            key = gameKeyEvent_.getKey()
+            Me.f_inputProcessorArray(key).processEvent(allbinaryLayerManager_, GameKeyEvent.f_NONE)
         jcontinue1:
             index += 1
         Loop
@@ -85,14 +85,14 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overloads Overrides Sub processInput(ByVal allbinaryLayerManager As AllBinaryLayerManager)
-        Me.processInputList(allbinaryLayerManager, Me.getGameKeyEventList())
+        Public Overloads Overrides Sub processInput(ByVal allbinaryLayerManager_ As AllBinaryLayerManager)
+        Me.processInputList(allbinaryLayerManager_, Me.getGameKeyEventList())
         Me.getGameKeyEventList().clear()
         End Sub
     
 
-        Public Overloads Overrides Sub paint(ByVal graphics As Graphics)
-        Me.f_testInputPaintable.paint(graphics)
+        Public Overloads Overrides Sub paint(ByVal graphics_ As Graphics)
+        Me.f_testInputPaintable.paint(graphics_)
         End Sub
     
 
@@ -124,7 +124,7 @@ Namespace AllBinary
             Me.jc_testInputInterface = jc_testInputInterface
         End Sub
 
-        Public Overloads Overrides Sub processEvent(ByVal allbinaryLayerManager As AllBinaryLayerManager, ByVal gameKeyEvent As GameKeyEvent)
+        Public Overloads Overrides Sub processEvent(ByVal allbinaryLayerManager_ As AllBinaryLayerManager, ByVal gameKeyEvent_ As GameKeyEvent)
                 Me.jc_testInputInterface.up()
         End Sub
     End Class
@@ -140,7 +140,7 @@ Namespace AllBinary
             Me.jc_testInputInterface = jc_testInputInterface
         End Sub
 
-        Public Overloads Overrides Sub processEvent(ByVal allbinaryLayerManager As AllBinaryLayerManager, ByVal gameKeyEvent As GameKeyEvent)
+        Public Overloads Overrides Sub processEvent(ByVal allbinaryLayerManager_ As AllBinaryLayerManager, ByVal gameKeyEvent_ As GameKeyEvent)
                 Me.jc_testInputInterface.down()
         End Sub
     End Class
@@ -156,7 +156,7 @@ Namespace AllBinary
             Me.jc_testInputInterface = jc_testInputInterface
         End Sub
 
-        Public Overloads Overrides Sub processEvent(ByVal allbinaryLayerManager As AllBinaryLayerManager, ByVal gameKeyEvent As GameKeyEvent)
+        Public Overloads Overrides Sub processEvent(ByVal allbinaryLayerManager_ As AllBinaryLayerManager, ByVal gameKeyEvent_ As GameKeyEvent)
                 Me.jc_testInputInterface.left()
         End Sub
     End Class
@@ -172,7 +172,7 @@ Namespace AllBinary
             Me.jc_testInputInterface = jc_testInputInterface
         End Sub
 
-        Public Overloads Overrides Sub processEvent(ByVal allbinaryLayerManager As AllBinaryLayerManager, ByVal gameKeyEvent As GameKeyEvent)
+        Public Overloads Overrides Sub processEvent(ByVal allbinaryLayerManager_ As AllBinaryLayerManager, ByVal gameKeyEvent_ As GameKeyEvent)
                 Me.jc_testInputInterface.right()
         End Sub
     End Class
@@ -188,7 +188,7 @@ Namespace AllBinary
             Me.jc_testInputInterface = jc_testInputInterface
         End Sub
 
-        Public Overloads Overrides Sub processEvent(ByVal allbinaryLayerManager As AllBinaryLayerManager, ByVal gameKeyEvent As GameKeyEvent)
+        Public Overloads Overrides Sub processEvent(ByVal allbinaryLayerManager_ As AllBinaryLayerManager, ByVal gameKeyEvent_ As GameKeyEvent)
                 Me.jc_testInputInterface.strafeLeft()
         End Sub
     End Class
@@ -204,7 +204,7 @@ Namespace AllBinary
             Me.jc_testInputInterface = jc_testInputInterface
         End Sub
 
-        Public Overloads Overrides Sub processEvent(ByVal allbinaryLayerManager As AllBinaryLayerManager, ByVal gameKeyEvent As GameKeyEvent)
+        Public Overloads Overrides Sub processEvent(ByVal allbinaryLayerManager_ As AllBinaryLayerManager, ByVal gameKeyEvent_ As GameKeyEvent)
                 Me.jc_testInputInterface.strafeRight()
         End Sub
     End Class

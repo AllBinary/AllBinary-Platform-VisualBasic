@@ -43,7 +43,7 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Function getEventHandler(ByVal abeClientInformation As AbeClientInformationInterface, ByVal userEmailEventNameData As UserEmailEventNameData, ByVal userVector As BasicArrayList) As UserEmailEventHandler
+        Public Overridable Overloads Function getEventHandler(ByVal abeClientInformation As AbeClientInformationInterface, ByVal userEmailEventNameData_ As UserEmailEventNameData, ByVal userVector As BasicArrayList) As UserEmailEventHandler
         If LogConfigTypes.f_LOGGING.contains(LogConfigTypeFactory.getInstance().f_EMAILLOGGING) Then
             Dim stringBuffer As StringMaker = New StringMaker()
             stringBuffer.append("Returning UserEmailEventHandler for ")
@@ -51,32 +51,32 @@ Namespace AllBinary
             stringBuffer.append(" users.")
             Me.f_logUtil.putF(JR.toString(stringBuffer), Me, "getEventHandler")
         End If
-        Dim userEmailEventHandler As UserEmailEventHandler = New UserEmailEventHandler()
-        userEmailEventHandler.addListener(New LogUserEmailEventListenerModule())
+        Dim userEmailEventHandler_ As UserEmailEventHandler = New UserEmailEventHandler()
+        userEmailEventHandler_.addListener(New LogUserEmailEventListenerModule())
         Dim size As Integer = userVector.size()
         If True Then
         Dim index As Integer = 0
         Do While index < size
-            Dim userInterface As UserInterface = CType(userVector.[get](index), UserInterface)
-            Dim vector As BasicArrayList = EmailEventHandlerUtil.getUserEmailEventListenerVector(abeClientInformation, userEmailEventNameData, userInterface)
-            userEmailEventHandler.addListener(vector)
+            Dim userInterface_ As UserInterface = CType(userVector.[get](index), UserInterface)
+            Dim vector_ As BasicArrayList = EmailEventHandlerUtil.getUserEmailEventListenerVector(abeClientInformation, userEmailEventNameData_, userInterface_)
+            userEmailEventHandler_.addListener(vector_)
         jcontinue1:
             index += 1
         Loop
         End If
         jbreak1:
-        Return userEmailEventHandler
+        Return userEmailEventHandler_
         End Function
     
 
-        Public Shared Overloads Function getUserEmailEventListenerVector(ByVal abeClientInformation As AbeClientInformationInterface, ByVal userEmailEventNameData As UserEmailEventNameData, ByVal userInterface As UserInterface) As BasicArrayList
-        Dim userConfigurationInterface As UserConfigurationInterface = userInterface.getUserConfigurationInterface()
-        Dim userEmailConfigurationInterface As UserEmailConfigurationInterface = userConfigurationInterface.getUserEmailConfigurationInterface()
-        Dim userEmailEventsConfigurationInterface As UserEmailEventsConfigurationInterface = userEmailConfigurationInterface.getUserEmailEventsConfigurationInterface()
-        Dim userEmailEventListenerInterface As UserEmailEventListenerInterface = userEmailEventsConfigurationInterface.getEventListener(abeClientInformation, userEmailEventNameData, userInterface)
-        Dim vector As BasicArrayList = New BasicArrayListD()
-        vector.add(userEmailEventListenerInterface)
-        Return vector
+        Public Shared Overloads Function getUserEmailEventListenerVector(ByVal abeClientInformation As AbeClientInformationInterface, ByVal userEmailEventNameData_ As UserEmailEventNameData, ByVal userInterface_ As UserInterface) As BasicArrayList
+        Dim userConfigurationInterface_ As UserConfigurationInterface = userInterface_.getUserConfigurationInterface()
+        Dim userEmailConfigurationInterface_ As UserEmailConfigurationInterface = userConfigurationInterface_.getUserEmailConfigurationInterface()
+        Dim userEmailEventsConfigurationInterface_ As UserEmailEventsConfigurationInterface = userEmailConfigurationInterface_.getUserEmailEventsConfigurationInterface()
+        Dim userEmailEventListenerInterface_ As UserEmailEventListenerInterface = userEmailEventsConfigurationInterface_.getEventListener(abeClientInformation, userEmailEventNameData_, userInterface_)
+        Dim vector_ As BasicArrayList = New BasicArrayListD()
+        vector_.add(userEmailEventListenerInterface_)
+        Return vector_
         End Function
     End Class
 

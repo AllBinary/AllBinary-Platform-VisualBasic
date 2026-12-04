@@ -150,12 +150,12 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Function isControlSupported(ByVal control As Type) As Boolean
+        Public Overridable Overloads Function isControlSupported(ByVal control_ As Type) As Boolean
         Return False
         End Function
     
 
-        Public Overridable Overloads Function getControl(ByVal control As Type) As Control
+        Public Overridable Overloads Function getControl(ByVal control_ As Type) As Control
         Return NullClip.f_NULL_CONTROL
         End Function
     

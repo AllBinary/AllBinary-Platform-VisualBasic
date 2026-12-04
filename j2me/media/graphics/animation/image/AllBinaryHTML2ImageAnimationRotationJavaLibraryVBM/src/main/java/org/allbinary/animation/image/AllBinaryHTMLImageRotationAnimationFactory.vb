@@ -25,15 +25,15 @@ Namespace AllBinary
         Public f_angleIncrement As Short
     
 
-        Public Shared Overloads Function createFactoryADXY(ByVal image As Image, ByVal width As Integer, ByVal height As Integer, ByVal dx As Integer, ByVal dy As Integer, ByVal angleIncrement As Short, ByVal animationBehaviorFactory As AnimationBehaviorFactory) As AllBinaryHTMLImageRotationAnimationFactory
-        Dim htmlImageRotationAnimationFactory As AllBinaryHTMLImageRotationAnimationFactory = New AllBinaryHTMLImageRotationAnimationFactory(image, width, height, angleIncrement, animationBehaviorFactory)
+        Public Shared Overloads Function createFactoryADXY(ByVal image_ As Image, ByVal width As Integer, ByVal height As Integer, ByVal dx As Integer, ByVal dy As Integer, ByVal angleIncrement As Short, ByVal animationBehaviorFactory_ As AnimationBehaviorFactory) As AllBinaryHTMLImageRotationAnimationFactory
+        Dim htmlImageRotationAnimationFactory As AllBinaryHTMLImageRotationAnimationFactory = New AllBinaryHTMLImageRotationAnimationFactory(image_, width, height, angleIncrement, animationBehaviorFactory_)
         htmlImageRotationAnimationFactory.init(dx, dy)
         Return htmlImageRotationAnimationFactory
         End Function
     
 
-        Public Sub New(ByVal image As Image, ByVal width As Integer, ByVal height As Integer, ByVal angleIncrement As Short, ByVal animationBehaviorFactory As AnimationBehaviorFactory)
-            MyBase.New(image, PrimitiveIntUtil.getArrayInstance(), width, height, 0, 0, animationBehaviorFactory)
+        Public Sub New(ByVal image_ As Image, ByVal width As Integer, ByVal height As Integer, ByVal angleIncrement As Short, ByVal animationBehaviorFactory_ As AnimationBehaviorFactory)
+            MyBase.New(image_, PrimitiveIntUtil.getArrayInstance(), width, height, 0, 0, animationBehaviorFactory_)
         
         Me.f_angleIncrement = angleIncrement
         End Sub

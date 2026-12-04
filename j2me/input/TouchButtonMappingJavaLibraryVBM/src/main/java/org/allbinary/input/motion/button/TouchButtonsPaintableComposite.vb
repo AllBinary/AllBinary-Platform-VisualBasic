@@ -46,11 +46,11 @@ Namespace AllBinary
         End Sub
     
 
-        Public Sub New(ByVal inputMappingInterface As InputMappingInterface, ByVal basicColor As BasicColor)
+        Public Sub New(ByVal inputMappingInterface_ As InputMappingInterface, ByVal basicColor_ As BasicColor)
             Me.jfields_TouchButtonsPaintableComposite()
-        Me.f_inputMappingInterface = inputMappingInterface
+        Me.f_inputMappingInterface = inputMappingInterface_
         CompleteMotionGestureInputEventHandler.getInstance().addListenerInterface(Me)
-        Me.f_touchButtonsPaintable = New TouchButtonsMappingPaintable(basicColor)
+        Me.f_touchButtonsPaintable = New TouchButtonsMappingPaintable(basicColor_)
         End Sub
     
 
@@ -59,19 +59,19 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Sub onCompleteMotionGestureInputEvent(ByVal completeMotionGestureInputEvent As CompleteMotionGestureInputEvent)
+        Public Overridable Overloads Sub onCompleteMotionGestureInputEvent(ByVal completeMotionGestureInputEvent_ As CompleteMotionGestureInputEvent)
         Try
             Me.f_logUtil.putF(Me.f_commonStrings.f_START, Me, "onCompleteMotionGestureInputEvent")
-            Dim touchMotionGestureFactory As TouchMotionGestureFactory = TouchMotionGestureFactory.getInstance()
-            Dim gameKeyCompleteMotionGestureInputEvent As GameKeyCompleteMotionGestureInputEvent = CType(completeMotionGestureInputEvent, GameKeyCompleteMotionGestureInputEvent)
-            Dim gameKey As GameKey = gameKeyCompleteMotionGestureInputEvent.getGameKey()
-            Dim motionGestureInput As MotionGestureInput = completeMotionGestureInputEvent.getMotionGestureInput()
-            If JR.same(motionGestureInput, touchMotionGestureFactory.f_RELEASED) Then
+            Dim touchMotionGestureFactory_ As TouchMotionGestureFactory = TouchMotionGestureFactory.getInstance()
+            Dim gameKeyCompleteMotionGestureInputEvent_ As GameKeyCompleteMotionGestureInputEvent = CType(completeMotionGestureInputEvent_, GameKeyCompleteMotionGestureInputEvent)
+            Dim gameKey_ As GameKey = gameKeyCompleteMotionGestureInputEvent_.getGameKey()
+            Dim motionGestureInput_ As MotionGestureInput = completeMotionGestureInputEvent_.getMotionGestureInput()
+            If JR.same(motionGestureInput_, touchMotionGestureFactory_.f_RELEASED) Then
                 Me.f_logUtil.putF(Me.f_RELEASE, Me, Me.f_METHOD_NAME)
                 Me.f_released = True
                 Return
             End If
-            If (JR.same(motionGestureInput, TouchMotionGestureFactory.getInstance().f_NO_MOTION)) AndAlso (Not (Me.f_timeHelper.isTimeTNT())) Then
+            If (JR.same(motionGestureInput_, TouchMotionGestureFactory.getInstance().f_NO_MOTION)) AndAlso (Not (Me.f_timeHelper.isTimeTNT())) Then
                 Me.f_logUtil.putF(Me.f_FAST_REPEAT, Me, Me.f_METHOD_NAME)
                 Return
             End If
@@ -80,8 +80,8 @@ Namespace AllBinary
                 Return
             End If
             Me.f_released = False
-            Me.f_logUtil.putF(JR.toString(New StringMaker().append("GameKey: ").append(StringUtil.getInstance().toString(gameKey)).append(" MotionGestureInput: ").append(StringUtil.getInstance().toString(motionGestureInput))), Me, Me.f_METHOD_NAME)
-            Me.f_inputMappingInterface.processInputMapping(gameKey, motionGestureInput)
+            Me.f_logUtil.putF(JR.toString(New StringMaker().append("GameKey: ").append(StringUtil.getInstance().toString(gameKey_)).append(" MotionGestureInput: ").append(StringUtil.getInstance().toString(motionGestureInput_))), Me, Me.f_METHOD_NAME)
+            Me.f_inputMappingInterface.processInputMapping(gameKey_, motionGestureInput_)
         Catch jex1 As System.Exception
             Dim jt1 As Object = JR.throwable(jex1)
             If TypeOf jt1 Is JException Then

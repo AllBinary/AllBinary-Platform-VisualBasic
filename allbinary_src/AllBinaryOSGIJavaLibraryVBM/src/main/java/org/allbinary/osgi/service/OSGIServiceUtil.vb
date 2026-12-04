@@ -43,21 +43,21 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Function getServicesObjectVector(ByVal bundleContext As BundleContext, ByVal serviceReferences As ServiceReference()) As BasicArrayList
-        Dim vector As BasicArrayList = New BasicArrayListD()
+        Public Overridable Overloads Function getServicesObjectVector(ByVal bundleContext_ As BundleContext, ByVal serviceReferences As ServiceReference()) As BasicArrayList
+        Dim vector_ As BasicArrayList = New BasicArrayListD()
         If serviceReferences IsNot Nothing Then
             Dim size As Integer = serviceReferences.Length
             Me.f_logUtil.putF("Service References: " & JR.str(size), Me, "getServicesObjectVector")
             If True Then
             Dim index As Integer = 0
             Do While index < size
-                Dim serviceReference As ServiceReference = serviceReferences(index)
-                If serviceReference IsNot Nothing Then
-                    Dim osgiServiceInterface As OSGIServiceInterface = CType(bundleContext.getService(serviceReference), OSGIServiceInterface)
-                    If osgiServiceInterface Is Nothing Then
+                Dim serviceReference_ As ServiceReference = serviceReferences(index)
+                If serviceReference_ IsNot Nothing Then
+                    Dim osgiServiceInterface_ As OSGIServiceInterface = CType(bundleContext_.getService(serviceReference_), OSGIServiceInterface)
+                    If osgiServiceInterface_ Is Nothing Then
                         Throw JR.toThrow(New JException("No Service For Reference"))
                     End If
-                    vector.add(osgiServiceInterface)
+                    vector_.add(osgiServiceInterface_)
                 End If
             jcontinue1:
                 index += 1
@@ -65,7 +65,7 @@ Namespace AllBinary
             End If
             jbreak1:
         End If
-        Return vector
+        Return vector_
         End Function
     End Class
 

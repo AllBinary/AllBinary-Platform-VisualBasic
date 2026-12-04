@@ -10,7 +10,7 @@ Namespace AllBinary
 
     Public Interface GL11
         Inherits GL10
-        Overloads Sub glBindBuffer(ByVal target As Integer, ByVal buffer As Integer)
+        Overloads Sub glBindBuffer(ByVal target As Integer, ByVal buffer_ As Integer)
         Overloads Sub glBufferData(ByVal target As Integer, ByVal size As Integer, ByVal data As Buffer, ByVal usage As Integer)
         Overloads Sub glBufferSubData(ByVal target As Integer, ByVal offset As Integer, ByVal size As Integer, ByVal data As Buffer)
         Overloads Sub glClipPlanef(ByVal plane As Integer, ByVal equation As Single(), ByVal offset As Integer)
@@ -38,7 +38,7 @@ Namespace AllBinary
         Overloads Sub glGetTexParameterfv(ByVal target As Integer, ByVal pname As Integer, ByVal params As FloatBuffer)
         Overloads Sub glGetTexParameteriv(ByVal target As Integer, ByVal pname As Integer, ByVal params As Integer(), ByVal offset As Integer)
         Overloads Sub glGetTexParameteriv(ByVal target As Integer, ByVal pname As Integer, ByVal params As IntBuffer)
-        Overloads Function glIsBuffer(ByVal buffer As Integer) As Boolean
+        Overloads Function glIsBuffer(ByVal buffer_ As Integer) As Boolean
         Overloads Function glIsEnabled(ByVal cap As Integer) As Boolean
         Overloads Function glIsTexture(ByVal texture As Integer) As Boolean
         Overloads Sub glNormalPointer(ByVal type As Integer, ByVal stride As Integer, ByVal offset As Integer)

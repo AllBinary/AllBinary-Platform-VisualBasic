@@ -62,7 +62,7 @@ Namespace AllBinary
         End Function
     
 
-        Public Overloads Function getRotatedImage2(ByVal bufferedImage As Image, ByVal newBufferedImage As Image, ByVal gc As GC, ByVal angle As Single) As Image
+        Public Overloads Function getRotatedImage2(ByVal bufferedImage As Image, ByVal newBufferedImage As Image, ByVal gc_ As GC, ByVal angle As Single) As Image
         If Not (Me.f_features.isFeature(Me.f_gameFeatureFactory.f_POST_IMAGE_LOADING_MODIFICATION)) Then
             Me.f_logUtil.putF(Me.f_NO_COPY, Me, Me.f_commonStrings.f_CONSTRUCTOR)
             Return bufferedImage
@@ -71,13 +71,13 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Function rotateImage(ByVal originalSwtImage As Image, ByVal newSwtImage As Image, ByVal gc As GC, ByVal totalAngle As Integer) As Image
-        Return Me.getRotatedImage2(originalSwtImage, newSwtImage, gc, totalAngle)
+        Public Overridable Overloads Function rotateImage(ByVal originalSwtImage As Image, ByVal newSwtImage As Image, ByVal gc_ As GC, ByVal totalAngle As Integer) As Image
+        Return Me.getRotatedImage2(originalSwtImage, newSwtImage, gc_, totalAngle)
         End Function
     
 
-        Public Overridable Overloads Function getRotatedImageSWT(ByVal bufferedImage As Image, ByVal newSwtImage As Image, ByVal gc As GC, ByVal totalAngle As Integer) As Image
-        Return Me.getRotatedImage2(bufferedImage, newSwtImage, gc, totalAngle)
+        Public Overridable Overloads Function getRotatedImageSWT(ByVal bufferedImage As Image, ByVal newSwtImage As Image, ByVal gc_ As GC, ByVal totalAngle As Integer) As Image
+        Return Me.getRotatedImage2(bufferedImage, newSwtImage, gc_, totalAngle)
         End Function
     
 
@@ -111,11 +111,11 @@ Namespace AllBinary
             rows += 1
         End If
         Dim firstBufferedImage As Image = bufferedImageArray(0)
-        Dim imageData As ImageData = firstBufferedImage.getImageData()
-        Dim bufferedImage As Image = Me.f_imageUtil.create(imageData.f_width * columns, imageData.f_height * rows)
-        Dim gc As GC = New GC(bufferedImage)
-        gc.setAntialias(SWT.f_ON)
-        gc.setInterpolation(SWT.f_HIGH)
+        Dim imageData_ As ImageData = firstBufferedImage.getImageData()
+        Dim bufferedImage As Image = Me.f_imageUtil.create(imageData_.f_width * columns, imageData_.f_height * rows)
+        Dim gc_ As GC = New GC(bufferedImage)
+        gc_.setAntialias(SWT.f_ON)
+        gc_.setInterpolation(SWT.f_HIGH)
         Dim columnIndex As Integer = 0
         Dim rowIndex As Integer = 0
         Dim nextBufferedImage As Image = Nothing
@@ -127,15 +127,15 @@ Namespace AllBinary
                 columnIndex = 0
             End If
             nextBufferedImage = bufferedImageArray(index)
-            imageData = nextBufferedImage.getImageData()
-            gc.drawImage(bufferedImage, 0, 0, bufferedImage.getBounds().f_width, bufferedImage.getBounds().f_height, imageData.f_width * columnIndex, imageData.f_height * rowIndex, imageData.f_width, imageData.f_height)
+            imageData_ = nextBufferedImage.getImageData()
+            gc_.drawImage(bufferedImage, 0, 0, bufferedImage.getBounds().f_width, bufferedImage.getBounds().f_height, imageData_.f_width * columnIndex, imageData_.f_height * rowIndex, imageData_.f_width, imageData_.f_height)
             columnIndex += 1
         jcontinue2:
             index += 1
         Loop
         End If
         jbreak2:
-        gc.dispose()
+        gc_.dispose()
         Return bufferedImage
         End Function
     End Class

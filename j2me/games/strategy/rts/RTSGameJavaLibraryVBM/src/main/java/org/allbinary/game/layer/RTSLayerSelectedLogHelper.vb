@@ -77,7 +77,7 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overloads Overrides Sub turnTo(ByVal associatedAdvancedRTSGameLayer As PathFindingLayerInterface, ByVal dx As Integer, ByVal dy As Integer, ByVal angleInfo As AngleInfo, ByVal angle As Integer, ByVal movementAngle As NamedAngle, ByVal evading As Boolean, ByVal targetAngle As Integer)
+        Public Overloads Overrides Sub turnTo(ByVal associatedAdvancedRTSGameLayer As PathFindingLayerInterface, ByVal dx As Integer, ByVal dy As Integer, ByVal angleInfo_ As AngleInfo, ByVal angle_ As Integer, ByVal movementAngle As NamedAngle, ByVal evading As Boolean, ByVal targetAngle As Integer)
         Dim stringBuffer As StringMaker = New StringMaker()
         stringBuffer.append(associatedAdvancedRTSGameLayer.getName())
         stringBuffer.append(" steering - ")
@@ -87,13 +87,13 @@ Namespace AllBinary
         stringBuffer.append(Me.f_positionStrings.f_DY_LABEL)
         stringBuffer.appendint(dy)
         stringBuffer.append(" angle: ")
-        stringBuffer.appendint(angle)
+        stringBuffer.appendint(angle_)
         stringBuffer.append(" movementAngle: ")
         stringBuffer.append(movementAngle.f_name)
         stringBuffer.append(Me.f_commonSeps.f_FORWARD_SLASH)
         stringBuffer.appendshort(movementAngle.getValue())
-        If angleInfo IsNot Nothing Then
-            Dim angleIncrement As Short = angleInfo.getAngleIncrementInfo().getAngleIncrement()
+        If angleInfo_ IsNot Nothing Then
+            Dim angleIncrement As Short = angleInfo_.getAngleIncrementInfo().getAngleIncrement()
             stringBuffer.append(" angleIncrement: ")
             stringBuffer.appendshort(angleIncrement)
         End If
@@ -163,9 +163,9 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overloads Overrides Sub notOnPath(ByVal associatedAdvancedRTSGameLayer As PathFindingLayerInterface, ByVal geographicMapCellHistory As GeographicMapCellHistory, ByVal currentGeographicMapCellPosition As GeographicMapCellPosition, ByVal pathList As BasicArrayList)
-        Dim stringUtil As StringUtil = StringUtil.getInstance()
-        Me.f_logUtil.putF(JR.toString(New StringMaker().append(associatedAdvancedRTSGameLayer.getName()).append(CommonSeps.getInstance().f_SPACE).appendint(geographicMapCellHistory.getTotalVisited()).append(CommonSeps.getInstance().f_SPACE).append(stringUtil.toString(currentGeographicMapCellPosition)).append(" - trying to move but not on path: ").append(stringUtil.toString(pathList))), Me, "turnTo")
+        Public Overloads Overrides Sub notOnPath(ByVal associatedAdvancedRTSGameLayer As PathFindingLayerInterface, ByVal geographicMapCellHistory_ As GeographicMapCellHistory, ByVal currentGeographicMapCellPosition As GeographicMapCellPosition, ByVal pathList As BasicArrayList)
+        Dim stringUtil_ As StringUtil = StringUtil.getInstance()
+        Me.f_logUtil.putF(JR.toString(New StringMaker().append(associatedAdvancedRTSGameLayer.getName()).append(CommonSeps.getInstance().f_SPACE).appendint(geographicMapCellHistory_.getTotalVisited()).append(CommonSeps.getInstance().f_SPACE).append(stringUtil_.toString(currentGeographicMapCellPosition)).append(" - trying to move but not on path: ").append(stringUtil_.toString(pathList))), Me, "turnTo")
         End Sub
     End Class
 

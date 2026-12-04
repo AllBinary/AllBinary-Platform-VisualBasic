@@ -52,7 +52,7 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Sub onSurfaceCreated(ByVal gl As GL10)
+        Public Overridable Overloads Sub onSurfaceCreated(ByVal gl_ As GL10)
         Try
             If Not (Me.f_created) Then
                 Me.f_created = True
@@ -70,10 +70,10 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Sub onSurfaceCreated(ByVal gl As GL10, ByVal loadTextures As LoadTextures)
+        Public Overridable Overloads Sub onSurfaceCreated(ByVal gl_ As GL10, ByVal loadTextures_ As LoadTextures)
         Try
-            loadTextures.load(gl)
-            OpenGLLogUtil.getInstance().logError(gl)
+            loadTextures_.load(gl_)
+            OpenGLLogUtil.getInstance().logError(gl_)
         Catch jex2 As System.Exception
             Dim jt2 As Object = JR.throwable(jex2)
             If TypeOf jt2 Is JException Then
@@ -86,29 +86,29 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Sub onSurfaceChanged(ByVal gl As GL10, ByVal graphics As OpenGLESGraphics)
+        Public Overridable Overloads Sub onSurfaceChanged(ByVal gl_ As GL10, ByVal graphics_ As OpenGLESGraphics)
         If Not (Me.f_surfaceCreatedAndInitialized) Then
-            graphics.init()
+            graphics_.init()
             Me.f_surfaceCreatedAndInitialized = True
         End If
-        graphics.update()
-        Dim progressCanvas As ProgressCanvas = ProgressCanvasFactory.getInstance()
-        progressCanvas.update(graphics)
-        Call (CType(OpenGLImageCacheFactory.getInstance(), OpenGLImageCache)).update(gl)
+        graphics_.update()
+        Dim progressCanvas_ As ProgressCanvas = ProgressCanvasFactory.getInstance()
+        progressCanvas_.update(graphics_)
+        Call (CType(OpenGLImageCacheFactory.getInstance(), OpenGLImageCache)).update(gl_)
         Me.processRunnables()
-        Me.[set](gl)
+        Me.[set](gl_)
         End Sub
     
 
-        Public Overridable Overloads Function addImage(ByVal image As Image) As Image
-        Dim encapsulateImage As Image = Me.f_preResourceImageUtil.encapsulate(image)
-        If Not JR.same(encapsulateImage, image) Then
+        Public Overridable Overloads Function addImage(ByVal image_ As Image) As Image
+        Dim encapsulateImage As Image = Me.f_preResourceImageUtil.encapsulate(image_)
+        If Not JR.same(encapsulateImage, image_) Then
             If True Then
                 Me.f_list.add(encapsulateImage)
             End If
             Return encapsulateImage
         End If
-        Return image
+        Return image_
         End Function
     
 
@@ -119,10 +119,10 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Sub addRunnable(ByVal runnable As Runnable)
+        Public Overridable Overloads Sub addRunnable(ByVal runnable_ As Runnable)
         If True Then
-            If Not (Me.f_runnableList.contains(runnable)) Then
-                Me.f_runnableList.add(runnable)
+            If Not (Me.f_runnableList.contains(runnable_)) Then
+                Me.f_runnableList.add(runnable_)
                 Me.f_displayInfoSingleton.add(Me.f_canvasStrings.f_SCALED_IMAGES)
             End If
         End If
@@ -131,13 +131,13 @@ Namespace AllBinary
 
         Public Overloads Sub processRunnables()
         If True Then
-            Dim runnable As Runnable = Nothing
+            Dim runnable_ As Runnable = Nothing
             Dim size As Integer = Me.f_runnableList.size()
             If True Then
             Dim index As Integer = 0
             Do While index < size
-                runnable = CType(Me.f_runnableList.[get](index), Runnable)
-                runnable.run()
+                runnable_ = CType(Me.f_runnableList.[get](index), Runnable)
+                runnable_.run()
             jcontinue1:
                 index += 1
             Loop
@@ -148,14 +148,14 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overloads Sub [set](ByVal gl As GL10)
+        Public Overloads Sub [set](ByVal gl_ As GL10)
         Dim size As Integer = Me.f_list.size()
-        Dim image As OpenGLESImage = Nothing
+        Dim image_ As OpenGLESImage = Nothing
         If True Then
         Dim index2 As Integer = 0
         Do While index2 < size
-            image = CType(Me.f_list.[get](index2), OpenGLESImage)
-            image.[set](gl)
+            image_ = CType(Me.f_list.[get](index2), OpenGLESImage)
+            image_.[set](gl_)
         jcontinue2:
             index2 += 1
         Loop

@@ -434,10 +434,10 @@ Namespace AllBinary
             If True Then
             Dim index As Integer = 0
             Do While index < files.Length
-                Dim document As Document = DomHelper.getInstance().createDocument(files(index))
-                Dim workAreaJPanel As WorkAreaJPanel = New WorkAreaJPanel(New WorkAreaDom(document), Me.getSize())
-                workAreaJPanel.setLayout(New GridLayout(1, 1))
-                Me.add(CType(workAreaJPanel, WorkAreaJPanelInterface))
+                Dim document_ As Document = DomHelper.getInstance().createDocument(files(index))
+                Dim workAreaJPanel_ As WorkAreaJPanel = New WorkAreaJPanel(New WorkAreaDom(document_), Me.getSize())
+                workAreaJPanel_.setLayout(New GridLayout(1, 1))
+                Me.add(CType(workAreaJPanel_, WorkAreaJPanelInterface))
             jcontinue1:
                 index += 1
             Loop
@@ -495,11 +495,11 @@ Namespace AllBinary
 
         Public Overloads Sub export()
         Try
-            Dim workAreaJPanel As WorkAreaJPanelInterface = CType(Me.f_jTabbedPane.getSelectedComponent(), WorkAreaJPanelInterface)
-            Dim file As File = New File(JR.str(MyFrame.f_SAVE_PATH) & "/" & JR.str(workAreaJPanel.getName()) & JR.str(Me.f_JAVAEXTENSION))
-            Dim document As Document = workAreaJPanel.toDocument()
-            Me.f_logUtil.putF("Export: " & JR.str(DomHelper.getInstance().toString(document)), Me, "exportJMenuItem1ActionPerformed")
-            Me.f_xslHelper.export(file, JR.str(MyFrame.f_TEMPLATE_EXPORT_PATH) & "/" & JR.str(Me.f_JAVA_TEMPLATE), document)
+            Dim workAreaJPanel_ As WorkAreaJPanelInterface = CType(Me.f_jTabbedPane.getSelectedComponent(), WorkAreaJPanelInterface)
+            Dim file_ As File = New File(JR.str(MyFrame.f_SAVE_PATH) & "/" & JR.str(workAreaJPanel_.getName()) & JR.str(Me.f_JAVAEXTENSION))
+            Dim document_ As Document = workAreaJPanel_.toDocument()
+            Me.f_logUtil.putF("Export: " & JR.str(DomHelper.getInstance().toString(document_)), Me, "exportJMenuItem1ActionPerformed")
+            Me.f_xslHelper.export(file_, JR.str(MyFrame.f_TEMPLATE_EXPORT_PATH) & "/" & JR.str(Me.f_JAVA_TEMPLATE), document_)
         Catch jex8 As System.Exception
             Dim jt8 As Object = JR.throwable(jex8)
             If TypeOf jt8 Is JException Then
@@ -516,8 +516,8 @@ Namespace AllBinary
 
         Public Overloads Sub save()
         Try
-            Dim workAreaJPanel As WorkAreaJPanelInterface = CType(Me.f_jTabbedPane.getSelectedComponent(), WorkAreaJPanelInterface)
-            DomHelper.getInstance().save(New File(JR.str(MyFrame.f_SAVE_PATH) & "/" & JR.str(workAreaJPanel.getName()) & JR.str(Me.f_SAVEEXTENSION)), workAreaJPanel.toDocument())
+            Dim workAreaJPanel_ As WorkAreaJPanelInterface = CType(Me.f_jTabbedPane.getSelectedComponent(), WorkAreaJPanelInterface)
+            DomHelper.getInstance().save(New File(JR.str(MyFrame.f_SAVE_PATH) & "/" & JR.str(workAreaJPanel_.getName()) & JR.str(Me.f_SAVEEXTENSION)), workAreaJPanel_.toDocument())
         Catch jex9 As System.Exception
             Dim jt9 As Object = JR.throwable(jex9)
             If TypeOf jt9 Is JException Then
@@ -549,16 +549,16 @@ Namespace AllBinary
         If True Then
         Dim index As Integer = 0
         Do While index < numberOfTabs
-            Dim workAreaJPanel As WorkAreaJPanelInterface = CType(Me.f_jTabbedPane.getComponentAt(index), WorkAreaJPanelInterface)
-            workAreaJPanel.deselect()
+            Dim workAreaJPanel_ As WorkAreaJPanelInterface = CType(Me.f_jTabbedPane.getComponentAt(index), WorkAreaJPanelInterface)
+            workAreaJPanel_.deselect()
         jcontinue2:
             index += 1
         Loop
         End If
         jbreak2:
-        Dim workAreaJPanel As WorkAreaJPanelInterface = CType(Me.f_jTabbedPane.getSelectedComponent(), WorkAreaJPanelInterface)
-        If workAreaJPanel IsNot Nothing Then
-            workAreaJPanel.[select]()
+        Dim workAreaJPanel_ As WorkAreaJPanelInterface = CType(Me.f_jTabbedPane.getSelectedComponent(), WorkAreaJPanelInterface)
+        If workAreaJPanel_ IsNot Nothing Then
+            workAreaJPanel_.[select]()
         End If
         End Sub
     
@@ -588,16 +588,16 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Sub keyPressed(ByVal keyEvent As KeyEvent)
-        Me.getSelectedWorkArea().keyPressed(keyEvent)
+        Public Overridable Overloads Sub keyPressed(ByVal keyEvent_ As KeyEvent)
+        Me.getSelectedWorkArea().keyPressed(keyEvent_)
         End Sub
     
 
-        Public Overridable Overloads Sub keyReleased(ByVal keyEvent As KeyEvent)
+        Public Overridable Overloads Sub keyReleased(ByVal keyEvent_ As KeyEvent)
         End Sub
     
 
-        Public Overridable Overloads Sub keyTyped(ByVal keyEvent As KeyEvent)
+        Public Overridable Overloads Sub keyTyped(ByVal keyEvent_ As KeyEvent)
         End Sub
     
 
@@ -610,8 +610,8 @@ Namespace AllBinary
             Dim jt11 As Object = JR.throwable(jex11)
             If TypeOf jt11 Is JException Then
                 Dim e As JException = jt11
-            Dim logUtil As LogUtil = LogUtil.getInstance()
-            logUtil.put(CommonStrings.getInstance().f_EXCEPTION, Nothing, "main", e)
+            Dim logUtil_ As LogUtil = LogUtil.getInstance()
+            logUtil_.put(CommonStrings.getInstance().f_EXCEPTION, Nothing, "main", e)
             Else
                 Throw
             End If

@@ -38,14 +38,14 @@ Namespace AllBinary
 
         Public Overloads Overrides Function visit(ByVal anyType As Object) As Object
         Try
-            Dim basicAI As BasicAI = CType(anyType, BasicAI)
-            basicAI.processKeyAI(Canvas.f_UP)
+            Dim basicAI_ As BasicAI = CType(anyType, BasicAI)
+            basicAI_.processKeyAI(Canvas.f_UP)
         Catch jex1 As System.Exception
             Dim jt1 As Object = JR.throwable(jex1)
             If TypeOf jt1 Is JException Then
                 Dim e As JException = jt1
-            Dim commonStrings As CommonStrings = CommonStrings.getInstance()
-            Me.f_logUtil.put(commonStrings.f_EXCEPTION, Me, commonStrings.f_VISIT, e)
+            Dim commonStrings_ As CommonStrings = CommonStrings.getInstance()
+            Me.f_logUtil.put(commonStrings_.f_EXCEPTION, Me, commonStrings_.f_VISIT, e)
             Else
                 Throw
             End If

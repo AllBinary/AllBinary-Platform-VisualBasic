@@ -39,10 +39,6 @@ Namespace AllBinary
         Private Function jimpl_XmlRpcHandler_execute_1(ByVal jp0 As String, ByVal jp1 As BasicArrayList) As Object Implements XmlRpcHandler.execute
             Return Me.execute(jp0, jp1)
         End Function
-
-        Private Function jimpl_XmlRpcHandler_execute_2(ByVal jp0 As String, ByVal jp1 As Vector) As Object Implements XmlRpcHandler.execute
-            Return Me.execute(jp0, jp1)
-        End Function
     End Class
 
 End Namespace

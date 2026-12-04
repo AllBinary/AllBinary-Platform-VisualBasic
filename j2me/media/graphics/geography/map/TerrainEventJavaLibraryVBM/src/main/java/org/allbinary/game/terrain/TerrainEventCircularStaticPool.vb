@@ -47,9 +47,9 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Function getNext(ByVal basicTerrainInfo As BasicTerrainInfo) As TerrainEvent
+        Public Overridable Overloads Function getNext(ByVal basicTerrainInfo_ As BasicTerrainInfo) As TerrainEvent
         Dim trackingEvent As TerrainEvent = CType(Me.f_EVENT_POOL.getNextInstance(), TerrainEvent)
-        trackingEvent.setBasicTerrainInfoForCircularStaticPool(basicTerrainInfo)
+        trackingEvent.setBasicTerrainInfoForCircularStaticPool(basicTerrainInfo_)
         Return trackingEvent
         End Function
     End Class

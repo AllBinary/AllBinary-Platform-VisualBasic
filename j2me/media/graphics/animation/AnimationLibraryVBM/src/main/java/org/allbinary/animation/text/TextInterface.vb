@@ -21,7 +21,7 @@ Imports Microsoft.VisualBasic
 Namespace AllBinary
 
     Public Interface TextInterface
-        Overloads Sub setTextWithOnMeasure(ByVal text As String, ByVal textChangeListener As TextChangeListener)
+        Overloads Sub setTextWithOnMeasure(ByVal text As String, ByVal textChangeListener_ As TextChangeListener)
         Overloads Function getText() As String
         Overloads Sub setText(ByVal text As String)
         Overloads Function getFontHeight() As Integer

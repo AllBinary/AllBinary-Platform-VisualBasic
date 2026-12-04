@@ -30,8 +30,8 @@ Namespace AllBinary
         End Sub
     
 
-        Public Sub New(ByVal sleep As Integer, ByVal inputAutomationActionInterface As InputAutomationActionInterface, ByVal imageComparatorConstraintsInterface As ImageComparatorConstraintsInterface, ByVal motionRectangleConstraintsInterface As MotionRectangleConstraintsInterface)
-            MyBase.New(inputAutomationActionInterface)
+        Public Sub New(ByVal sleep As Integer, ByVal inputAutomationActionInterface_ As InputAutomationActionInterface, ByVal imageComparatorConstraintsInterface_ As ImageComparatorConstraintsInterface, ByVal motionRectangleConstraintsInterface_ As MotionRectangleConstraintsInterface)
+            MyBase.New(inputAutomationActionInterface_)
             Me.jfields_TestInputAutomationActionWorker()
         
         Me.f_logUtil.putF("BasicTestAttackWorder", Me, Me.f_commonStrings.f_CONSTRUCTOR)
@@ -46,15 +46,15 @@ Namespace AllBinary
 
         Public Overloads Overrides Sub process()
         Me.f_logUtil.putF(Me.f_commonStrings.f_START, Me, Me.f_commonStrings.f_PROCESS)
-        Dim hashtable As ABHashtable = InputRobotFactory.getInstance().[get]()
-        Dim [set] As [Set] = hashtable.keySet()
+        Dim hashtable_ As ABHashtable = InputRobotFactory.getInstance().[get]()
+        Dim [set] As [Set] = hashtable_.keySet()
         Dim inputTypeNameArray As Object() = [set].toArray()
         Dim size As Integer = inputTypeNameArray.Length
         If True Then
         Dim index As Integer = 0
         Do While index < size
             Dim inputTypeNameString As String = CType(inputTypeNameArray(index), String)
-            Dim robot As InputRobotInterface = CType(hashtable.[get](inputTypeNameString), InputRobotInterface)
+            Dim robot As InputRobotInterface = CType(hashtable_.[get](inputTypeNameString), InputRobotInterface)
             If Me.f_sleep > 0 Then
                 Thread.sleep(Me.f_sleep)
             End If

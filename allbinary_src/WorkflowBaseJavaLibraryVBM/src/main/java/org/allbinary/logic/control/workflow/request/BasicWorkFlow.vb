@@ -44,8 +44,8 @@ Namespace AllBinary
 
         Public Sub New(ByVal hashMap As HashMap, ByVal pageContext As PageContext)
             Me.jfields_BasicWorkFlow()
-        Dim weblisketSession As WeblisketSession = New WeblisketSession(hashMap, pageContext)
-        Me.f_storeName = weblisketSession.getStoreName()
+        Dim weblisketSession_ As WeblisketSession = New WeblisketSession(hashMap, pageContext)
+        Me.f_storeName = weblisketSession_.getStoreName()
         Dim requestHashMap As HashMap = New RequestParams(pageContext).toHashMap()
         Me.f_workFlowName = CType(requestHashMap.[get](WorkFlowData.getInstance().f_NAME), String)
         Me.f_workFlowDoc = DomDocumentHelper.create(CType(requestHashMap.[get](WorkFlowData.getInstance().f_DATA), String))
@@ -80,8 +80,8 @@ Namespace AllBinary
         values.add(Me.f_workFlowName)
         values.add(Me.f_storeName)
         values.add(XmlDocumentHelper.toString(Me.f_workFlowDoc))
-        Dim calendar As Calendar = Calendar.getInstance()
-        Dim time As String = JString.newString(JR.toString(JR.boxLong(calendar.getTimeInMillis())))
+        Dim calendar_ As Calendar = Calendar.getInstance()
+        Dim time As String = JString.newString(JR.toString(JR.boxLong(calendar_.getTimeInMillis())))
         values.add(time)
         values.add(time)
         Return values
@@ -93,18 +93,18 @@ Namespace AllBinary
         hashMap.put(WorkFlowData.getInstance().f_NAME, Me.f_workFlowName)
         hashMap.put(StoreFrontData.getInstance().f_NAME, Me.f_storeName)
         hashMap.put(WorkFlowData.getInstance().f_DATA, XmlDocumentHelper.toString(Me.f_workFlowDoc))
-        Dim calendar As Calendar = Calendar.getInstance()
-        Dim time As String = JString.newString(JR.toString(JR.boxLong(calendar.getTimeInMillis())))
+        Dim calendar_ As Calendar = Calendar.getInstance()
+        Dim time As String = JString.newString(JR.toString(JR.boxLong(calendar_.getTimeInMillis())))
         hashMap.put(EntryData.getInstance().f_LASTMODIFIED, time)
         Return hashMap
         End Function
     
 
-        Public Overridable Overloads Function toXmlNode(ByVal document As Document) As Node
+        Public Overridable Overloads Function toXmlNode(ByVal document_ As Document) As Node
         Try
             Dim hashMap As HashMap = Me.toHashMap()
             Dim keySet As [Set] = hashMap.keySet()
-            Dim node As Node = document.createElement(WorkFlowData.getInstance().f_WORKFLOW)
+            Dim node_ As Node = document_.createElement(WorkFlowData.getInstance().f_WORKFLOW)
             Dim nameArray As Object() = keySet.toArray()
             Dim size As Integer = nameArray.Length
             If True Then
@@ -112,13 +112,13 @@ Namespace AllBinary
             Do While index < size
                 Dim name As String = CType(nameArray(index), String)
                 Dim value As String = CType(hashMap.[get](name), String)
-                node.appendChild(ModDomHelper.createNameValueNodes(document, name, value))
+                node_.appendChild(ModDomHelper.createNameValueNodes(document_, name, value))
             jcontinue1:
                 index += 1
             Loop
             End If
             jbreak1:
-            Return node
+            Return node_
         Catch jex1 As System.Exception
             Dim jt1 As Object = JR.throwable(jex1)
             If TypeOf jt1 Is JException Then
@@ -201,7 +201,7 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Function toValidationInfoNode(ByVal document As Document) As Node
+        Public Overridable Overloads Function toValidationInfoNode(ByVal document_ As Document) As Node
         Return Nothing
         End Function
     End Class

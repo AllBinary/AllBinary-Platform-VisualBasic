@@ -95,12 +95,12 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Sub write(ByVal file As File)
+        Public Overridable Overloads Sub write(ByVal file_ As File)
         Throw JR.toThrow(New JException(Me.f_commonStrings.f_NOT_IMPLEMENTED))
         End Sub
     
 
-        Public Overridable Overloads Sub write(ByVal file As AbFile)
+        Public Overridable Overloads Sub write(ByVal file_ As AbFile)
         Throw JR.toThrow(New JException(Me.f_commonStrings.f_NOT_IMPLEMENTED))
         End Sub
     

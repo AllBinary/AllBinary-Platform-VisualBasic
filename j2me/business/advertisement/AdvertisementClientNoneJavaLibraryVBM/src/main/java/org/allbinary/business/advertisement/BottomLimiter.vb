@@ -49,8 +49,8 @@ Namespace AllBinary
 
         Public Overridable Overloads Sub update()
         Dim displayInfo As DisplayInfoSingleton = DisplayInfoSingleton.getInstance()
-        Dim gameAdState As GameAdState = GameAdStateFactory.getInstance().getCurrentInstance()
-        If gameAdState.isShowingAt() Then
+        Dim gameAdState_ As GameAdState = GameAdStateFactory.getInstance().getCurrentInstance()
+        If gameAdState_.isShowingAt() Then
             Me.f_deltaY = Me.f_higher
         Else
             Me.f_deltaY = Me.f_lower

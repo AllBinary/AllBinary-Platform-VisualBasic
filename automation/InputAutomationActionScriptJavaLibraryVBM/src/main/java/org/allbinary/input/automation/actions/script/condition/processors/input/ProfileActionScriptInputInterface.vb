@@ -22,7 +22,7 @@ Namespace AllBinary
 
     Public Interface ProfileActionScriptInputInterface
         Inherits ProfileActionScriptProcessorInterface
-        Overloads Sub setInputRobotInterface(ByVal inputRobotInterface As InputRobotInterface)
+        Overloads Sub setInputRobotInterface(ByVal inputRobotInterface_ As InputRobotInterface)
         Overloads Function getInputRobotInterface() As InputRobotInterface
         Overloads Function getTime() As Integer
         Overloads Sub setTime(ByVal time As Integer)

@@ -26,22 +26,22 @@ Namespace AllBinary
         Public f_yAdjustment As Integer
     
 
-        Public Shared Overloads Function createAnimation(ByVal width As Integer, ByVal height As Integer, ByVal xAdjustment As Integer, ByVal yAdjustment As Integer, ByVal basicColor As BasicColor) As AdjustedCircleAnimation
-        Dim adjustedCircleAnimation As AdjustedCircleAnimation = New AdjustedCircleAnimation(width, height, basicColor)
-        adjustedCircleAnimation.initXY(xAdjustment, yAdjustment)
-        Return adjustedCircleAnimation
+        Public Shared Overloads Function createAnimation(ByVal width As Integer, ByVal height As Integer, ByVal xAdjustment As Integer, ByVal yAdjustment As Integer, ByVal basicColor_ As BasicColor) As AdjustedCircleAnimation
+        Dim adjustedCircleAnimation_ As AdjustedCircleAnimation = New AdjustedCircleAnimation(width, height, basicColor_)
+        adjustedCircleAnimation_.initXY(xAdjustment, yAdjustment)
+        Return adjustedCircleAnimation_
         End Function
     
 
-        Public Shared Overloads Function createW(ByVal width As Integer, ByVal height As Integer, ByVal innerWidth As Integer, ByVal basicColor As BasicColor) As AdjustedCircleAnimation
-        Dim adjustedCircleAnimation As AdjustedCircleAnimation = New AdjustedCircleAnimation(width, height, basicColor)
-        adjustedCircleAnimation.init(innerWidth)
-        Return adjustedCircleAnimation
+        Public Shared Overloads Function createW(ByVal width As Integer, ByVal height As Integer, ByVal innerWidth As Integer, ByVal basicColor_ As BasicColor) As AdjustedCircleAnimation
+        Dim adjustedCircleAnimation_ As AdjustedCircleAnimation = New AdjustedCircleAnimation(width, height, basicColor_)
+        adjustedCircleAnimation_.init(innerWidth)
+        Return adjustedCircleAnimation_
         End Function
     
 
-        Public Sub New(ByVal width As Integer, ByVal height As Integer, ByVal basicColor As BasicColor)
-            MyBase.New(width, height, basicColor)
+        Public Sub New(ByVal width As Integer, ByVal height As Integer, ByVal basicColor_ As BasicColor)
+            MyBase.New(width, height, basicColor_)
         
         End Sub
     
@@ -64,9 +64,9 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overloads Overrides Sub paintXY(ByVal graphics As Graphics, ByVal x As Integer, ByVal y As Integer)
-        Me.f_basicSetColorUtil.setBasicColorP3(graphics, Me.getBasicColorP(), Me.getColor())
-        graphics.drawArc(x + Me.f_xAdjustment, y + Me.f_yAdjustment, Me.f_width, Me.f_height, 0, Me.f_TOTAL_ANGLE)
+        Public Overloads Overrides Sub paintXY(ByVal graphics_ As Graphics, ByVal x As Integer, ByVal y As Integer)
+        Me.f_basicSetColorUtil.setBasicColorP3(graphics_, Me.getBasicColorP(), Me.getColor())
+        graphics_.drawArc(x + Me.f_xAdjustment, y + Me.f_yAdjustment, Me.f_width, Me.f_height, 0, Me.f_TOTAL_ANGLE)
         End Sub
     End Class
 

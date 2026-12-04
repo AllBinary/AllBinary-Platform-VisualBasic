@@ -31,12 +31,12 @@ Namespace AllBinary
         End Sub
     
 
-        Public Sub New(ByVal name As String, ByVal gameInputProcessorInterface As GameInputProcessorInterface)
+        Public Sub New(ByVal name As String, ByVal gameInputProcessorInterface_ As GameInputProcessorInterface)
             MyBase.New(New BasicArrayListD(), New BasicArrayListD(), -1)
             Me.jfields_GameInputProcessorComposite()
         
         Me.f_name = name
-        Me.f_gameInputProcessorInterface = gameInputProcessorInterface
+        Me.f_gameInputProcessorInterface = gameInputProcessorInterface_
         End Sub
     
 

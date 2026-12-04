@@ -20,11 +20,11 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Sub process(ByVal gl As GL10, ByVal object3d As Object)
+        Public Overridable Overloads Sub process(ByVal gl_ As GL10, ByVal object3d As Object)
         End Sub
     
 
-        Public Overridable Overloads Sub process(ByVal gl As GL10, ByVal object3d As Object, ByVal index As Integer)
+        Public Overridable Overloads Sub process(ByVal gl_ As GL10, ByVal object3d As Object, ByVal index As Integer)
         End Sub
     End Class
 

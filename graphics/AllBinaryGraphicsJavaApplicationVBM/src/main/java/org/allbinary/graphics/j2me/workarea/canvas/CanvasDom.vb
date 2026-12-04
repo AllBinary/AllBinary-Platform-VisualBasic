@@ -91,13 +91,13 @@ Namespace AllBinary
         End Sub
     
 
-        Public Sub New(ByVal canvasJPanel As CanvasJPanel)
+        Public Sub New(ByVal canvasJPanel_ As CanvasJPanel)
             Me.jfields_CanvasDom()
-        Me.f_angle = canvasJPanel.getAngle()
-        Me.f_graphicItemHashMap = canvasJPanel.getGraphicItemHashMap()
-        Me.f_dimension = canvasJPanel.getCanvasDimension()
-        Me.f_grid_u0 = New Grid(canvasJPanel.getGrid())
-        Me.f_angle = canvasJPanel.getAngle()
+        Me.f_angle = canvasJPanel_.getAngle()
+        Me.f_graphicItemHashMap = canvasJPanel_.getGraphicItemHashMap()
+        Me.f_dimension = canvasJPanel_.getCanvasDimension()
+        Me.f_grid_u0 = New Grid(canvasJPanel_.getGrid())
+        Me.f_angle = canvasJPanel_.getAngle()
         End Sub
     
 
@@ -126,14 +126,14 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overloads Function getPointNode(ByVal point As GPoint, ByVal pointName As String) As Node
-        Dim document As Document = WorkAreaJPanel.getDocument()
-        Dim pointNode As Node = CType(document.createElement(pointName), Node)
-        Dim xNode As Node = CType(document.createElement(CanvasDom.f_X), Node)
-        Dim xTextNode As Node = CType(document.createTextNode(JInteger.toString(point.getX())), Node)
+        Public Overloads Function getPointNode(ByVal point_ As GPoint, ByVal pointName As String) As Node
+        Dim document_ As Document = WorkAreaJPanel.getDocument()
+        Dim pointNode As Node = CType(document_.createElement(pointName), Node)
+        Dim xNode As Node = CType(document_.createElement(CanvasDom.f_X), Node)
+        Dim xTextNode As Node = CType(document_.createTextNode(JInteger.toString(point_.getX())), Node)
         xNode.appendChild(xTextNode)
-        Dim yNode As Node = CType(document.createElement(CanvasDom.f_Y), Node)
-        Dim yTextNode As Node = CType(document.createTextNode(JInteger.toString(point.getY())), Node)
+        Dim yNode As Node = CType(document_.createElement(CanvasDom.f_Y), Node)
+        Dim yTextNode As Node = CType(document_.createTextNode(JInteger.toString(point_.getY())), Node)
         yNode.appendChild(yTextNode)
         pointNode.appendChild(xNode)
         pointNode.appendChild(yNode)
@@ -142,35 +142,35 @@ Namespace AllBinary
     
 
         Public Overridable Overloads Function toDom() As Node
-        Dim document As Document = WorkAreaJPanel.getDocument()
-        Dim frameNode As Node = CType(document.createElement(CanvasDom.f_FRAME), Node)
-        Dim angleNode As Node = CType(document.createElement(CanvasDom.f_ROTATE), Node)
-        Dim angleTextNode As Node = CType(document.createTextNode(JR.toString(JR.boxDouble(Me.getAngle()))), Node)
+        Dim document_ As Document = WorkAreaJPanel.getDocument()
+        Dim frameNode As Node = CType(document_.createElement(CanvasDom.f_FRAME), Node)
+        Dim angleNode As Node = CType(document_.createElement(CanvasDom.f_ROTATE), Node)
+        Dim angleTextNode As Node = CType(document_.createTextNode(JR.toString(JR.boxDouble(Me.getAngle()))), Node)
         angleNode.appendChild(angleTextNode)
         Dim sizeNode As Node = CType(Me.getPointNode(PointFactory.getInstance().createXY(Me.getDimension().getWidth(), Me.getDimension().getHeight()), CanvasDom.f_SIZE), Node)
-        Dim zoomNode As Node = CType(document.createElement(CanvasDom.f_ZOOM), Node)
-        Dim zoomTextNode As Node = CType(document.createTextNode(JR.toString(JR.boxInteger(Me.getGrid().getZoom()))), Node)
+        Dim zoomNode As Node = CType(document_.createElement(CanvasDom.f_ZOOM), Node)
+        Dim zoomTextNode As Node = CType(document_.createTextNode(JR.toString(JR.boxInteger(Me.getGrid().getZoom()))), Node)
         zoomNode.appendChild(zoomTextNode)
-        Dim gridNode As Node = CType(document.createElement(CanvasDom.f_GRID_u4), Node)
+        Dim gridNode As Node = CType(document_.createElement(CanvasDom.f_GRID_u4), Node)
         Dim gridSizeNode As Node = CType(Me.getPointNode(Me.getGrid().f_grid_u0, CanvasDom.f_SIZE), Node)
         gridNode.appendChild(gridSizeNode)
-        Dim enableNode As Node = CType(document.createElement(CanvasDom.f_ENABLED), Node)
-        Dim enableTextNode As Node = CType(document.createTextNode(JR.toString(JR.boxBoolean(Me.getGrid().isGridOn()))), Node)
+        Dim enableNode As Node = CType(document_.createElement(CanvasDom.f_ENABLED), Node)
+        Dim enableTextNode As Node = CType(document_.createTextNode(JR.toString(JR.boxBoolean(Me.getGrid().isGridOn()))), Node)
         enableNode.appendChild(enableTextNode)
         gridNode.appendChild(enableNode)
-        Dim possibleNode As Node = CType(document.createElement(CanvasDom.f_POSSIBLE), Node)
-        Dim possibleTextNode As Node = CType(document.createTextNode(JR.toString(JR.boxBoolean(Me.getGrid().isGridPossible()))), Node)
+        Dim possibleNode As Node = CType(document_.createElement(CanvasDom.f_POSSIBLE), Node)
+        Dim possibleTextNode As Node = CType(document_.createTextNode(JR.toString(JR.boxBoolean(Me.getGrid().isGridPossible()))), Node)
         possibleNode.appendChild(possibleTextNode)
         gridNode.appendChild(possibleNode)
-        Dim realSizeNode As Node = CType(document.createElement(CanvasDom.f_REAL_SIZE), Node)
-        Dim vectorCenterGenerator As VectorCenterGenerator = New VectorCenterGenerator()
-        vectorCenterGenerator.calculate(Me.getGraphicItemHashMap())
-        Dim widthNode As Node = CType(document.createElement(Me.f_graphicsStrings.f_WIDTH), Node)
-        Dim widthTextNode As Node = CType(document.createTextNode(JInteger.toString(vectorCenterGenerator.getWidth())), Node)
+        Dim realSizeNode As Node = CType(document_.createElement(CanvasDom.f_REAL_SIZE), Node)
+        Dim vectorCenterGenerator_ As VectorCenterGenerator = New VectorCenterGenerator()
+        vectorCenterGenerator_.calculate(Me.getGraphicItemHashMap())
+        Dim widthNode As Node = CType(document_.createElement(Me.f_graphicsStrings.f_WIDTH), Node)
+        Dim widthTextNode As Node = CType(document_.createTextNode(JInteger.toString(vectorCenterGenerator_.getWidth())), Node)
         widthNode.appendChild(widthTextNode)
         realSizeNode.appendChild(widthNode)
-        Dim heightNode As Node = CType(document.createElement(Me.f_graphicsStrings.f_HEIGHT), Node)
-        Dim heightTextNode As Node = CType(document.createTextNode(JInteger.toString(vectorCenterGenerator.getHeight())), Node)
+        Dim heightNode As Node = CType(document_.createElement(Me.f_graphicsStrings.f_HEIGHT), Node)
+        Dim heightTextNode As Node = CType(document_.createTextNode(JInteger.toString(vectorCenterGenerator_.getHeight())), Node)
         heightNode.appendChild(heightTextNode)
         realSizeNode.appendChild(heightNode)
         frameNode.appendChild(angleNode)
@@ -178,12 +178,12 @@ Namespace AllBinary
         frameNode.appendChild(zoomNode)
         frameNode.appendChild(gridNode)
         frameNode.appendChild(realSizeNode)
-        Dim graphicItemNode As Node = CType(document.createElement(CanvasDom.f_GRAPHICITEMS), Node)
+        Dim graphicItemNode As Node = CType(document_.createElement(CanvasDom.f_GRAPHICITEMS), Node)
         Dim graphicItemArray As Object() = Me.getGraphicItemHashMap().keySet().toArray()
-        Dim size As Integer = graphicItemArray.Length
+        Dim size_ As Integer = graphicItemArray.Length
         If True Then
         Dim index As Integer = 0
-        Do While index < size
+        Do While index < size_
             Dim item As GraphicItemInterface = CType(Me.f_graphicItemHashMap.[get](graphicItemArray(index)), GraphicItemInterface)
             If JR.sameString(item.getName(), LinesGraphicItem.getStaticName()) Then
                 If item.isValid() Then

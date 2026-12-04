@@ -21,7 +21,7 @@ Imports Microsoft.VisualBasic
 Namespace AllBinary
 
     Public Interface SelectRTSLayerVisitorFactoryInterface
-        Overloads Function create(ByVal selectedRTSLayersPlayerGameInput As SelectedRTSLayersPlayerGameInput) As Visitor
+        Overloads Function create(ByVal selectedRTSLayersPlayerGameInput_ As SelectedRTSLayersPlayerGameInput) As Visitor
     End Interface
 
 End Namespace

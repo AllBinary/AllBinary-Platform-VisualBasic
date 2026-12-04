@@ -34,12 +34,12 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Sub fetchHighScores(ByVal gameInfo As GameInfo, ByVal highScoresResultsListener As HighScoresResultsListener)
+        Public Overridable Overloads Sub fetchHighScores(ByVal gameInfo_ As GameInfo, ByVal highScoresResultsListener_ As HighScoresResultsListener)
         Throw JR.toThrow(New JRuntimeException())
         End Sub
     
 
-        Public Overridable Overloads Sub fetchHighScoresPreload(ByVal gameInfo As GameInfo, ByVal highScoresResultsListener As HighScoresResultsListener, ByVal preload As Boolean)
+        Public Overridable Overloads Sub fetchHighScoresPreload(ByVal gameInfo_ As GameInfo, ByVal highScoresResultsListener_ As HighScoresResultsListener, ByVal preload As Boolean)
         Throw JR.toThrow(New JRuntimeException())
         End Sub
     

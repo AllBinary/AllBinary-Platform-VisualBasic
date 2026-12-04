@@ -26,17 +26,17 @@ Namespace AllBinary
         Public f_paintableForm As ScrollCurrentSelectionForm
     
 
-        Public Sub New(ByVal paintableForm As ScrollCurrentSelectionForm, ByVal lockedIndex As Integer)
+        Public Sub New(ByVal paintableForm_ As ScrollCurrentSelectionForm, ByVal lockedIndex As Integer)
             MyBase.New(lockedIndex)
         
-        Me.f_paintableForm = paintableForm
+        Me.f_paintableForm = paintableForm_
         Me.f_halfWidth = GameFeatureImageCacheFactory.getInstance().getWithKey(LockedResources.getInstance().f_LOCKED_DEMO_GAME_FEATURE_RESOURCE).getWidth() \ 2
         End Sub
     
 
-        Public Overloads Overrides Sub paint(ByVal graphics As Graphics, ByVal currentIndex As Integer, ByVal x As Integer, ByVal y As Integer)
+        Public Overloads Overrides Sub paint(ByVal graphics_ As Graphics, ByVal currentIndex As Integer, ByVal x As Integer, ByVal y As Integer)
         If LockedUtil.getInstance().isLocked() AndAlso (Me.getPaintableForm().getSelectedIndex() >= Me.getLockedIndex()) Then
-            Me.getAnimation().paintXY(graphics, Me.getPaintableForm().getDx() - Me.f_halfWidth, Me.getPaintableForm().getDy() + 34)
+            Me.getAnimation().paintXY(graphics_, Me.getPaintableForm().getDx() - Me.f_halfWidth, Me.getPaintableForm().getDy() + 34)
         End If
         End Sub
     

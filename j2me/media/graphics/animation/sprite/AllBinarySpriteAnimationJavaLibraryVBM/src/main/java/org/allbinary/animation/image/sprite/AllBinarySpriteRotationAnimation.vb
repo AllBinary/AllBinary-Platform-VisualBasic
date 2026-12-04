@@ -24,8 +24,8 @@ Namespace AllBinary
         Inherits HackRotationSpriteIndexedAnimation
     
 
-        Public Sub New(ByVal sprite As Sprite, ByVal image As Image, ByVal animationBehavior As AnimationBehavior)
-            MyBase.New(sprite, image, AngleInfo.getInstance(CShort((CInt(AngleFactory.getInstance().f_TOTAL_ANGLE) \ sprite.getRawFrameCount()))), animationBehavior)
+        Public Sub New(ByVal sprite_ As Sprite, ByVal image_ As Image, ByVal animationBehavior_ As AnimationBehavior)
+            MyBase.New(sprite_, image_, AngleInfo.getInstance(CShort((CInt(AngleFactory.getInstance().f_TOTAL_ANGLE) \ sprite_.getRawFrameCount()))), animationBehavior_)
         
         Me.f_angleInfo.adjustAngle(Me.f_sprite.getFrame())
         End Sub
@@ -43,14 +43,14 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overloads Overrides Sub setFrameByDirection(ByVal direction As Direction)
-        Dim angle As Angle = Me.f_directionUtil.getFrameAngle(direction)
-        Me.adjustFrameToAngle(angle)
+        Public Overloads Overrides Sub setFrameByDirection(ByVal direction_ As Direction)
+        Dim angle_ As Angle = Me.f_directionUtil.getFrameAngle(direction_)
+        Me.adjustFrameToAngle(angle_)
         End Sub
     
 
-        Public Overloads Overrides Sub setFrameToAngle(ByVal angle As Angle)
-        Me.adjustFrameToAngle(angle)
+        Public Overloads Overrides Sub setFrameToAngle(ByVal angle_ As Angle)
+        Me.adjustFrameToAngle(angle_)
         End Sub
     
 
@@ -60,13 +60,13 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overloads Overrides Sub adjustFrameToAngle(ByVal angle As Angle)
-        Me.adjustFrame(angle.getValue())
+        Public Overloads Overrides Sub adjustFrameToAngle(ByVal angle_ As Angle)
+        Me.adjustFrame(angle_.getValue())
         End Sub
     
 
-        Public Overloads Overrides Sub adjustFrame(ByVal angle As Short)
-        Me.setFrame(Me.f_frameUtil.getFrameForAngle(angle, CInt(Me.f_angleInfo.getAngleIncrementInfo().getAngleIncrement())))
+        Public Overloads Overrides Sub adjustFrame(ByVal angle_ As Short)
+        Me.setFrame(Me.f_frameUtil.getFrameForAngle(angle_, CInt(Me.f_angleInfo.getAngleIncrementInfo().getAngleIncrement())))
         End Sub
     End Class
 

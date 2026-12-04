@@ -31,10 +31,10 @@ Namespace AllBinary
         End Sub
     
 
-        Public Sub New(ByVal name As String, ByVal imageComparisonResult As ImageComparisonResult)
+        Public Sub New(ByVal name As String, ByVal imageComparisonResult_ As ImageComparisonResult)
             Me.jfields_MotionRectangles()
         Me.f_name = name
-        Me.setImageComparisonResult(imageComparisonResult)
+        Me.setImageComparisonResult(imageComparisonResult_)
         Me.setVector(New BasicArrayListD())
         End Sub
     
@@ -59,8 +59,8 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Sub setImageComparisonResult(ByVal imageComparisonResult As ImageComparisonResult)
-        Me.f_imageComparisonResult = imageComparisonResult
+        Public Overridable Overloads Sub setImageComparisonResult(ByVal imageComparisonResult_ As ImageComparisonResult)
+        Me.f_imageComparisonResult = imageComparisonResult_
         End Sub
     End Class
 

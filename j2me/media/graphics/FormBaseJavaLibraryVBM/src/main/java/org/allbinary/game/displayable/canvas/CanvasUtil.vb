@@ -28,17 +28,17 @@ Namespace AllBinary
     
 
         Public Shared Overloads Function getKeyName(ByVal key As Integer) As String
-        Dim commonPhoneStrings As CommonPhoneStrings = CommonPhoneStrings.getInstance()
+        Dim commonPhoneStrings_ As CommonPhoneStrings = CommonPhoneStrings.getInstance()
         If key = Canvas.f_UP Then
-            Return commonPhoneStrings.f_UP
+            Return commonPhoneStrings_.f_UP
         ElseIf key = Canvas.f_DOWN Then
-            Return commonPhoneStrings.f_DOWN
+            Return commonPhoneStrings_.f_DOWN
         ElseIf key = Canvas.f_RIGHT Then
-            Return commonPhoneStrings.f_RIGHT
+            Return commonPhoneStrings_.f_RIGHT
         ElseIf key = Canvas.f_LEFT Then
-            Return commonPhoneStrings.f_LEFT
+            Return commonPhoneStrings_.f_LEFT
         ElseIf key = Canvas.f_FIRE Then
-            Return commonPhoneStrings.f_FIRE
+            Return commonPhoneStrings_.f_FIRE
         End If
         Return "UNKNOWN KEY"
         End Function

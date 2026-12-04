@@ -59,9 +59,9 @@ Namespace AllBinary
         End Function
     
 
-        Public Overloads Sub appendTouchButtonInput(ByVal append As String, ByVal touchButtonInput As TouchButtonInput)
+        Public Overloads Sub appendTouchButtonInput(ByVal append As String, ByVal touchButtonInput_ As TouchButtonInput)
         Dim stringBuffer As StringMaker = New StringMaker()
-        stringBuffer.append(JR.toString(touchButtonInput))
+        stringBuffer.append(JR.toString(touchButtonInput_))
         stringBuffer.append(CommonSeps.getInstance().f_SPACE)
         stringBuffer.append(append)
         Me.f_appendText = JR.toString(stringBuffer)
@@ -86,49 +86,49 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Sub releaseAndFired(ByVal touchButtonInput As TouchButtonInput)
-        Me.appendTouchButtonInput(Me.f_RELEASED_AND_FIRED, touchButtonInput)
+        Public Overridable Overloads Sub releaseAndFired(ByVal touchButtonInput_ As TouchButtonInput)
+        Me.appendTouchButtonInput(Me.f_RELEASED_AND_FIRED, touchButtonInput_)
         End Sub
     
 
-        Public Overridable Overloads Sub releaseAndFired2(ByVal touchButtonInput As TouchButtonInput)
-        Me.appendTouchButtonInput(Me.f_RELEASED_AND_FIRED_2, touchButtonInput)
+        Public Overridable Overloads Sub releaseAndFired2(ByVal touchButtonInput_ As TouchButtonInput)
+        Me.appendTouchButtonInput(Me.f_RELEASED_AND_FIRED_2, touchButtonInput_)
         End Sub
     
 
-        Public Overridable Overloads Sub releaseAndFiredAssociated(ByVal touchButtonInput As TouchButtonInput)
-        Me.appendTouchButtonInput(Me.f_ASSOCIATED_RELEASED_AND_FIRED, touchButtonInput)
+        Public Overridable Overloads Sub releaseAndFiredAssociated(ByVal touchButtonInput_ As TouchButtonInput)
+        Me.appendTouchButtonInput(Me.f_ASSOCIATED_RELEASED_AND_FIRED, touchButtonInput_)
         End Sub
     
 
-        Public Overridable Overloads Sub pressedAndFired(ByVal touchButtonInput As TouchButtonInput)
-        Me.appendTouchButtonInput(Me.f_PRESSED_AND_FIRED, touchButtonInput)
+        Public Overridable Overloads Sub pressedAndFired(ByVal touchButtonInput_ As TouchButtonInput)
+        Me.appendTouchButtonInput(Me.f_PRESSED_AND_FIRED, touchButtonInput_)
         End Sub
     
 
-        Public Overridable Overloads Sub pressedAndNotFired(ByVal touchButtonInput As TouchButtonInput)
-        Me.appendTouchButtonInput(Me.f_PRESSED_AND_NOT_FIRED, touchButtonInput)
+        Public Overridable Overloads Sub pressedAndNotFired(ByVal touchButtonInput_ As TouchButtonInput)
+        Me.appendTouchButtonInput(Me.f_PRESSED_AND_NOT_FIRED, touchButtonInput_)
         End Sub
     
 
         Public Overloads Overrides Function removeAt(ByVal index As Integer) As TouchButtonInput
-        Dim touchButtonInput As TouchButtonInput = MyBase.removeAt(index)
+        Dim touchButtonInput_ As TouchButtonInput = MyBase.removeAt(index)
         Me.f_listString = JR.toString(Me.f_list)
         Me.f_string = JR.toString(New StringMaker().append(Me.f_listString).append(Me.f_appendText))
-        Return touchButtonInput
+        Return touchButtonInput_
         End Function
     
 
-        Public Overloads Overrides Function remove(ByVal touchButtonInput As TouchButtonInput) As Boolean
-        Dim isRemoved As Boolean = MyBase.remove(touchButtonInput)
+        Public Overloads Overrides Function remove(ByVal touchButtonInput_ As TouchButtonInput) As Boolean
+        Dim isRemoved As Boolean = MyBase.remove(touchButtonInput_)
         Me.f_listString = JR.toString(Me.f_list)
         Me.f_string = JR.toString(New StringMaker().append(Me.f_listString).append(Me.f_appendText))
         Return isRemoved
         End Function
     
 
-        Public Overloads Overrides Sub add(ByVal touchButtonInput As TouchButtonInput)
-        MyBase.add(touchButtonInput)
+        Public Overloads Overrides Sub add(ByVal touchButtonInput_ As TouchButtonInput)
+        MyBase.add(touchButtonInput_)
         Me.f_listString = JR.toString(Me.f_list)
         Me.f_string = JR.toString(New StringMaker().append(Me.f_listString).append(Me.f_appendText))
         End Sub

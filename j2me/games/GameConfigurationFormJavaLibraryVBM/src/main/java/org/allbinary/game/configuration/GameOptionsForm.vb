@@ -29,16 +29,16 @@ Namespace AllBinary
         End Sub
     
 
-        Public Sub New(ByVal commandListener As CommandListener, ByVal title As String, ByVal backgrounBasicColor As BasicColor, ByVal foregroundBasicColor As BasicColor)
-            MyBase.New(commandListener, title, backgrounBasicColor, foregroundBasicColor)
+        Public Sub New(ByVal commandListener_ As CommandListener, ByVal title As String, ByVal backgrounBasicColor As BasicColor, ByVal foregroundBasicColor As BasicColor)
+            MyBase.New(commandListener_, title, backgrounBasicColor, foregroundBasicColor)
             Me.jfields_GameOptionsForm()
         
         Me.f_logUtil.putF(Me.f_commonStrings.f_START, Me, Me.f_commonStrings.f_CONSTRUCTOR)
         Me.addConfiguration()
-        Dim gameFeatureFormUtil As GameFeatureFormUtil = GameFeatureFormUtil.getInstance()
-        gameFeatureFormUtil.addChoiceGroup(Me, GameFeatureChoiceGroups.getExclusiveInstance().[get](), Choice.JStatic.f_EXCLUSIVE)
-        gameFeatureFormUtil.addChoiceGroup(Me, GameFeatureChoiceGroups.getMultipleInstance().[get](), Choice.JStatic.f_MULTIPLE)
-        Me.initCommands(commandListener)
+        Dim gameFeatureFormUtil_ As GameFeatureFormUtil = GameFeatureFormUtil.getInstance()
+        gameFeatureFormUtil_.addChoiceGroup(Me, GameFeatureChoiceGroups.getExclusiveInstance().[get](), Choice.JStatic.f_EXCLUSIVE)
+        gameFeatureFormUtil_.addChoiceGroup(Me, GameFeatureChoiceGroups.getMultipleInstance().[get](), Choice.JStatic.f_MULTIPLE)
+        Me.initCommands(commandListener_)
         Me.setItemStateListener(New GameFeatureItemStateListener(Me))
         Me.addTextFieldsIfSimulated()
         End Sub
@@ -52,9 +52,9 @@ Namespace AllBinary
 
         Public Overloads Sub addTextFieldsIfSimulated()
         Dim key As String = OrientationData.getInstance().f_ORIENTATION_SENSOR_INPUT
-        Dim hashtable As ABHashtable = GameFeatureChoiceGroups.getExclusiveInstance().[get]()
-        If hashtable IsNot Nothing Then
-            Dim listCanBeNull As Object = hashtable.[get](key)
+        Dim hashtable_ As ABHashtable = GameFeatureChoiceGroups.getExclusiveInstance().[get]()
+        If hashtable_ IsNot Nothing Then
+            Dim listCanBeNull As Object = hashtable_.[get](key)
             If listCanBeNull IsNot Nothing Then
                 Dim list As BasicArrayList = CType(listCanBeNull, BasicArrayList)
                 If list.contains(SensorFeatureFactory.getInstance().f_SIMULATED_ORIENTATION_SENSORS) Then
@@ -66,17 +66,17 @@ Namespace AllBinary
     
 
         Public Overloads Sub addTextFields()
-        Dim hashtable As ABHashtable = GameConfigurationTextInput.getHashtable()
-        Dim size As Integer = hashtable.size()
-        Dim objectArray As Object() = HashtableUtil.getInstance().getKeysAsArray(hashtable)
-        Dim gameConfigurationTextInput As GameConfigurationTextInput = Nothing
-        Dim textField As TextField = Nothing
+        Dim hashtable_ As ABHashtable = GameConfigurationTextInput.getHashtable()
+        Dim size As Integer = hashtable_.size()
+        Dim objectArray As Object() = HashtableUtil.getInstance().getKeysAsArray(hashtable_)
+        Dim gameConfigurationTextInput_ As GameConfigurationTextInput = Nothing
+        Dim textField_ As TextField = Nothing
         If True Then
         Dim index As Integer = 0
         Do While index < size
-            gameConfigurationTextInput = CType(hashtable.[get](CObj(objectArray(index))), GameConfigurationTextInput)
-            textField = New TextField(gameConfigurationTextInput.getLabel(), gameConfigurationTextInput.getText(), 30, TextField.f_ANY)
-            Me.f_meUtil.appendItem(Me, textField)
+            gameConfigurationTextInput_ = CType(hashtable_.[get](CObj(objectArray(index))), GameConfigurationTextInput)
+            textField_ = New TextField(gameConfigurationTextInput_.getLabel(), gameConfigurationTextInput_.getText(), 30, TextField.f_ANY)
+            Me.f_meUtil.appendItem(Me, textField_)
         jcontinue1:
             index += 1
         Loop
@@ -90,20 +90,20 @@ Namespace AllBinary
         Dim NAME As String = "Name: "
         Dim list As BasicArrayList = GameConfigurationSingleton.getInstance().getOptionsBasicArrayList()
         Dim GAUGE_CHANGE As Command = MyCommandsFactory.getInstance().f_GAUGE_CHANGE
-        Dim stringMaker As StringMaker = New StringMaker()
+        Dim stringMaker_ As StringMaker = New StringMaker()
         Dim size As Integer = list.size()
-        Dim gameConfiguration As GameConfiguration = Nothing
-        Dim gauge As GameConfigurationGauge = Nothing
+        Dim gameConfiguration_ As GameConfiguration = Nothing
+        Dim gauge_ As GameConfigurationGauge = Nothing
         If True Then
         Dim index As Integer = 0
         Do While index < size
-            gameConfiguration = CType(list.f_objectArray(index), GameConfiguration)
-            stringMaker.delete(0, stringMaker.length())
-            Me.f_logUtil.putF(JR.toString(stringMaker.append(NAME).append(JR.toString(gameConfiguration))), Me, METHOD_NAME)
-            gauge = New GameConfigurationGauge(gameConfiguration)
-            gauge.setDefaultCommand(GAUGE_CHANGE)
-            gauge.setItemCommandListener(New GameFeatureItemCommandListener(Me))
-            Me.f_meUtil.appendItem(Me, gauge)
+            gameConfiguration_ = CType(list.f_objectArray(index), GameConfiguration)
+            stringMaker_.delete(0, stringMaker_.length())
+            Me.f_logUtil.putF(JR.toString(stringMaker_.append(NAME).append(JR.toString(gameConfiguration_))), Me, METHOD_NAME)
+            gauge_ = New GameConfigurationGauge(gameConfiguration_)
+            gauge_.setDefaultCommand(GAUGE_CHANGE)
+            gauge_.setItemCommandListener(New GameFeatureItemCommandListener(Me))
+            Me.f_meUtil.appendItem(Me, gauge_)
         jcontinue2:
             index += 1
         Loop
@@ -113,10 +113,10 @@ Namespace AllBinary
     
 
         Public Overloads Overrides Sub initCommands(ByVal cmdListener As CommandListener)
-        Dim gameCommandsFactory As GameCommandsFactory = GameCommandsFactory.getInstance()
+        Dim gameCommandsFactory_ As GameCommandsFactory = GameCommandsFactory.getInstance()
         Me.removeAllCommands()
-        Me.addCommand(gameCommandsFactory.f_CLOSE_OPTIONS)
-        Me.addCommand(gameCommandsFactory.f_DEFAULT_OPTIONS)
+        Me.addCommand(gameCommandsFactory_.f_CLOSE_OPTIONS)
+        Me.addCommand(gameCommandsFactory_.f_DEFAULT_OPTIONS)
         Me.setCommandListener(cmdListener)
         End Sub
     
@@ -139,21 +139,21 @@ Namespace AllBinary
         End If
         jbreak3:
         GameConfigurationUtil.getInstance().updateCompetitionValue()
-        Dim hashtable As ABHashtable = StdUtil.getInstance().createHashtable()
+        Dim hashtable_ As ABHashtable = StdUtil.getInstance().createHashtable()
         Dim SCALE As GameConfiguration = GameConfigurationCentral.getInstance().f_SCALE
-        hashtable.put(SCALE.getName(), JInteger.toString(SCALE.getValue().intValue()))
-        Dim keyValuePersistance As KeyValuePersistance = GameConfigurationPersistanceSingleton.getInstance()
-        keyValuePersistance.clear()
-        keyValuePersistance.loadAll(abeClientInformation)
-        Dim list As BasicArrayList = keyValuePersistance.getIds()
-        keyValuePersistance.save(abeClientInformation, hashtable)
+        hashtable_.put(SCALE.getName(), JInteger.toString(SCALE.getValue().intValue()))
+        Dim keyValuePersistance_ As KeyValuePersistance = GameConfigurationPersistanceSingleton.getInstance()
+        keyValuePersistance_.clear()
+        keyValuePersistance_.loadAll(abeClientInformation)
+        Dim list As BasicArrayList = keyValuePersistance_.getIds()
+        keyValuePersistance_.save(abeClientInformation, hashtable_)
         Dim size2 As Integer = list.size()
-        Dim [integer] As Object = Nothing
+        Dim integer_ As Object = Nothing
         If True Then
         Dim index As Integer = 0
         Do While index < size2
-            [integer] = CObj(list.f_objectArray(index))
-            keyValuePersistance.delete(abeClientInformation, JR.intValue([integer]))
+            integer_ = CObj(list.f_objectArray(index))
+            keyValuePersistance_.delete(abeClientInformation, JR.intValue(integer_))
         jcontinue4:
             index += 1
         Loop

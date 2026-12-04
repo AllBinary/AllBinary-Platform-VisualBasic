@@ -30,7 +30,7 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overloads Overrides Function getInstanceItemPaintable(ByVal paintableForm As PaintableForm) As ItemPaintable
+        Public Overloads Overrides Function getInstanceItemPaintable(ByVal paintableForm_ As PaintableForm) As ItemPaintable
         Return New LockablePaintable(Me.f_lockedIndex)
         End Function
     End Class

@@ -32,11 +32,11 @@ Namespace AllBinary
         End Sub
     
 
-        Public Sub New(ByVal genericProfileActionJPanel As GenericProfileActionJPanel, ByVal profileActionScriptConditionInterface As ProfileActionScriptConditionInterface)
+        Public Sub New(ByVal genericProfileActionJPanel_ As GenericProfileActionJPanel, ByVal profileActionScriptConditionInterface_ As ProfileActionScriptConditionInterface)
             Me.jfields_RemoveActionScriptItemJPanel()
         Me.initComponents()
-        Me.f_genericProfileActionJPanel = genericProfileActionJPanel
-        Me.f_profileActionScriptConditionInterface = profileActionScriptConditionInterface
+        Me.f_genericProfileActionJPanel = genericProfileActionJPanel_
+        Me.f_profileActionScriptConditionInterface = profileActionScriptConditionInterface_
         End Sub
     
 
@@ -50,12 +50,12 @@ Namespace AllBinary
     
 
         Public Overloads Sub removeJButtonActionPerformed(ByVal evt As ActionEvent)
-        Dim genericProfileAction As GenericProfileAction = Me.f_genericProfileActionJPanel.getGenericProfileAction()
-        If genericProfileAction Is Nothing Then
+        Dim genericProfileAction_ As GenericProfileAction = Me.f_genericProfileActionJPanel.getGenericProfileAction()
+        If genericProfileAction_ Is Nothing Then
             Me.f_logUtil.putF("GenericProfileAction was null", Me, "removeJButtonActionPerformed")
             Return
         End If
-        genericProfileAction.getGenericProfileActionScript().removeCondition(Me.f_profileActionScriptConditionInterface)
+        genericProfileAction_.getGenericProfileActionScript().removeCondition(Me.f_profileActionScriptConditionInterface)
         Me.f_genericProfileActionJPanel.updateProfileActionUI()
         End Sub
     End Class

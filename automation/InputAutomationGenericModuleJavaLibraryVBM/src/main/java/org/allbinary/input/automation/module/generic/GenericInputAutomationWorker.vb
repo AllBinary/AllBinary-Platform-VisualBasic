@@ -35,26 +35,26 @@ Namespace AllBinary
         End Sub
     
 
-        Public Sub New(ByVal inputAutomationActionInterface As InputAutomationActionInterface, ByVal genericProfile As GenericProfile, ByVal motionRectangleConstraintsInterface As MotionRectangleConstraintsInterface, ByVal imageComparatorConstraintsInterface As ImageComparatorConstraintsInterface)
-            MyBase.New(inputAutomationActionInterface)
+        Public Sub New(ByVal inputAutomationActionInterface_ As InputAutomationActionInterface, ByVal genericProfile_ As GenericProfile, ByVal motionRectangleConstraintsInterface_ As MotionRectangleConstraintsInterface, ByVal imageComparatorConstraintsInterface_ As ImageComparatorConstraintsInterface)
+            MyBase.New(inputAutomationActionInterface_)
             Me.jfields_GenericInputAutomationWorker()
         
         Me.f_logUtil.putF(Me.f_commonStrings.f_START, Me, Me.f_commonStrings.f_CONSTRUCTOR)
-        Me.setCaptureWorker(GenericProfileCaptureWorkerFactory.getInstance(genericProfile))
-        Me.setInputAutomationActionInterface(inputAutomationActionInterface)
-        Me.setImageComparisonWorker(New ImageComparisonWorker(imageComparatorConstraintsInterface))
-        Me.setMotionRectanglesWorker(New MotionRectanglesWorker(motionRectangleConstraintsInterface))
-        Me.setGenericProfile(genericProfile)
+        Me.setCaptureWorker(GenericProfileCaptureWorkerFactory.getInstance(genericProfile_))
+        Me.setInputAutomationActionInterface(inputAutomationActionInterface_)
+        Me.setImageComparisonWorker(New ImageComparisonWorker(imageComparatorConstraintsInterface_))
+        Me.setMotionRectanglesWorker(New MotionRectanglesWorker(motionRectangleConstraintsInterface_))
+        Me.setGenericProfile(genericProfile_)
         Dim vector As BasicArrayList = Me.getGenericProfile().getGenericProfileDataWorkerTypeVector()
         Dim size As Integer = vector.size()
         If True Then
         Dim index As Integer = 0
         Do While index < size
-            Dim genericProfileDataWorkerType As GenericProfileDataWorkerType = CType(vector.[get](index), GenericProfileDataWorkerType)
-            Me.f_logUtil.putF("Adding Listener: " & JR.str(genericProfileDataWorkerType), Me, Me.f_commonStrings.f_CONSTRUCTOR)
-            If JR.same(genericProfileDataWorkerType, GenericProfileDataWorkerType.f_COMPARISON) Then
+            Dim genericProfileDataWorkerType_ As GenericProfileDataWorkerType = CType(vector.[get](index), GenericProfileDataWorkerType)
+            Me.f_logUtil.putF("Adding Listener: " & JR.str(genericProfileDataWorkerType_), Me, Me.f_commonStrings.f_CONSTRUCTOR)
+            If JR.same(genericProfileDataWorkerType_, GenericProfileDataWorkerType.f_COMPARISON) Then
                 Me.getCaptureWorker().addListenerInterface(Me.getImageComparisonWorker())
-            ElseIf JR.same(genericProfileDataWorkerType, GenericProfileDataWorkerType.f_MOTION) Then
+            ElseIf JR.same(genericProfileDataWorkerType_, GenericProfileDataWorkerType.f_MOTION) Then
                 Me.getImageComparisonWorker().addListenerInterface(Me.getMotionRectanglesWorker())
             End If
         jcontinue1:
@@ -68,8 +68,8 @@ Namespace AllBinary
         Public Overridable Overloads Sub processDataWorkerResults()
         Me.f_logUtil.putF(Me.f_commonStrings.f_START, Me, Me.f_PROCESS_DATA_WORKER_RESULTS)
         Me.waitForDataWorkers()
-        Dim cacheInterface As J2SECacheInterface = CType(CapturedBufferedImagesCacheSingleton.getInstance(), J2SECacheInterface)
-        Dim keyArray As Object() = cacheInterface.keySet().toArray()
+        Dim cacheInterface_ As J2SECacheInterface = CType(CapturedBufferedImagesCacheSingleton.getInstance(), J2SECacheInterface)
+        Dim keyArray As Object() = cacheInterface_.keySet().toArray()
         If keyArray.Length > 0 Then
             Me.f_logUtil.putF("Image Available", Me, Me.f_PROCESS_DATA_WORKER_RESULTS)
             Me.setFrame(CObj(keyArray(keyArray.Length - 1)))
@@ -85,9 +85,9 @@ Namespace AllBinary
                 Do While index < size
                     Dim actionNameString As String = CType(actionNameArray(index), String)
                     Me.f_logUtil.putF("Processing Action: " & JR.str(actionNameString), Me, Me.f_PROCESS_DATA_WORKER_RESULTS)
-                    Dim genericProfileAction As GenericProfileAction = CType(hashMap.[get](actionNameString), GenericProfileAction)
-                    Dim genericProfileActionScript As GenericProfileActionScript = genericProfileAction.getGenericProfileActionScript()
-                    Dim vector As BasicArrayList = genericProfileActionScript.getProfileActionConditionInterfaceVector()
+                    Dim genericProfileAction_ As GenericProfileAction = CType(hashMap.[get](actionNameString), GenericProfileAction)
+                    Dim genericProfileActionScript_ As GenericProfileActionScript = genericProfileAction_.getGenericProfileActionScript()
+                    Dim vector As BasicArrayList = genericProfileActionScript_.getProfileActionConditionInterfaceVector()
                     CaptureWorkerUtil.processProfileActionConditions(vector, Me.getFrame())
                 jcontinue2:
                     index += 1
@@ -114,8 +114,8 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Sub setGenericProfile(ByVal genericProfile As GenericProfile)
-        Me.f_genericProfile = genericProfile
+        Public Overridable Overloads Sub setGenericProfile(ByVal genericProfile_ As GenericProfile)
+        Me.f_genericProfile = genericProfile_
         End Sub
     
 

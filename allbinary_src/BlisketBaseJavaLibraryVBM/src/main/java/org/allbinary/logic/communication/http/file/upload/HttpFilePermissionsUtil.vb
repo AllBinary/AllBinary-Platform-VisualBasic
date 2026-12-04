@@ -37,9 +37,9 @@ Namespace AllBinary
     
 
         Public Overridable Overloads Sub create(ByVal path As AbPath)
-        Dim file As AbFile = AbFile.createAbFileFromAbPath(path)
-        If Not (file.isFile()) Then
-            file.createNewFile()
+        Dim file_ As AbFile = AbFile.createAbFileFromAbPath(path)
+        If Not (file_.isFile()) Then
+            file_.createNewFile()
         End If
         End Sub
     End Class

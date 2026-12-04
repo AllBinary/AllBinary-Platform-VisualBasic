@@ -36,12 +36,12 @@ Namespace AllBinary
         End Sub
     
 
-        Public Sub New(ByVal transformInfoInterface As TransformInfoInterface)
-            MyBase.New(transformInfoInterface)
+        Public Sub New(ByVal transformInfoInterface_ As TransformInfoInterface)
+            MyBase.New(transformInfoInterface_)
             Me.jfields_HttpComponentView()
         
         If LogConfigTypes.f_LOGGING.contains(LogConfigTypeFactory.getInstance().f_VIEW) Then
-            Me.f_logUtil.putF("View Name: " & JR.str(transformInfoInterface.getName()), Me, Me.f_commonStrings.f_CONSTRUCTOR)
+            Me.f_logUtil.putF("View Name: " & JR.str(transformInfoInterface_.getName()), Me, Me.f_commonStrings.f_CONSTRUCTOR)
         End If
         Me.f_domNodeInterfaceVector = New BasicArrayListD()
         Me.setTransformDocumentInterface(TransformHttpRequestDocumentFactory.getInstance(Me.getPageContext(), Me.getWeblisketSession()))
@@ -58,13 +58,13 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Sub setTransformDocumentInterface(ByVal transformDocumentInterface As TransformDocumentInterface)
-        Me.f_transformDocumentInterface = transformDocumentInterface
+        Public Overridable Overloads Sub setTransformDocumentInterface(ByVal transformDocumentInterface_ As TransformDocumentInterface)
+        Me.f_transformDocumentInterface = transformDocumentInterface_
         End Sub
     
 
-        Public Overridable Overloads Sub addDomNodeInterface(ByVal domNodeInterface As DomNodeInterface)
-        Me.f_domNodeInterfaceVector.add(domNodeInterface)
+        Public Overridable Overloads Sub addDomNodeInterface(ByVal domNodeInterface_ As DomNodeInterface)
+        Me.f_domNodeInterfaceVector.add(domNodeInterface_)
         End Sub
     
 
@@ -74,8 +74,8 @@ Namespace AllBinary
             If True Then
             Dim index As Integer = 0
             Do While index < size
-                Dim domNodeInterface As DomNodeInterface = CType(Me.f_domNodeInterfaceVector.[get](index), DomNodeInterface)
-                Me.f_transformDocumentInterface.getBaseNode().appendChild(domNodeInterface.toXmlNode(Me.f_transformDocumentInterface.getDoc()))
+                Dim domNodeInterface_ As DomNodeInterface = CType(Me.f_domNodeInterfaceVector.[get](index), DomNodeInterface)
+                Me.f_transformDocumentInterface.getBaseNode().appendChild(domNodeInterface_.toXmlNode(Me.f_transformDocumentInterface.getDoc()))
             jcontinue1:
                 index += 1
             Loop
@@ -98,10 +98,10 @@ Namespace AllBinary
     
 
         Public Overridable Overloads Function getDoc() As Document
-        Dim document As Document = Me.getTransformInfoInterface().getDataDocument()
-        Dim node As Node = DomNodeHelper.getFirstChildElement(document)
-        If node IsNot Nothing Then
-            Dim dataNode As Node = Me.getTransformDocumentInterface().getDoc().importNode(node, True)
+        Dim document_ As Document = Me.getTransformInfoInterface().getDataDocument()
+        Dim node_ As Node = DomNodeHelper.getFirstChildElement(document_)
+        If node_ IsNot Nothing Then
+            Dim dataNode As Node = Me.getTransformDocumentInterface().getDoc().importNode(node_, True)
             If dataNode IsNot Nothing Then
                 Me.getTransformDocumentInterface().getBaseNode().appendChild(dataNode)
             End If

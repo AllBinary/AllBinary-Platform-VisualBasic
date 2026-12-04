@@ -63,7 +63,7 @@ Namespace AllBinary
 
         Public Overridable Overloads Function loadClass(ByVal name As String, ByVal resolve As Boolean) As String
         Dim loadedWith As String = "findLoadedClass1"
-        Dim logBuffer As LogBuffer = New LogBuffer()
+        Dim logBuffer_ As LogBuffer = New LogBuffer()
         Try
             Dim [myClass] As String = Me.findLoadedClass1(name)
             If [myClass] Is Nothing Then
@@ -77,13 +77,13 @@ Namespace AllBinary
                     Dim jt2 As Object = JR.throwable(jex2)
                     If TypeOf jt2 Is JClassNotFoundException Then
                         Dim e As JClassNotFoundException = jt2
-                    logBuffer.add(LogFactory.getInstance("Failed to Load Class: " & JR.str(name) & JR.str(("" & ChrW(10) & "with: ")) & JR.str(loadedWith), Me, Me.f_LOAD_CLASS, e))
+                    logBuffer_.add(LogFactory.getInstance("Failed to Load Class: " & JR.str(name) & JR.str(("" & ChrW(10) & "with: ")) & JR.str(loadedWith), Me, Me.f_LOAD_CLASS, e))
                     ElseIf TypeOf jt2 Is JException Then
                         Dim e As JException = jt2
-                    logBuffer.add(LogFactory.getInstance("Failed to Load Class: " & JR.str(name) & JR.str(("" & ChrW(10) & "with: ")) & JR.str(loadedWith), Me, Me.f_LOAD_CLASS, e))
+                    logBuffer_.add(LogFactory.getInstance("Failed to Load Class: " & JR.str(name) & JR.str(("" & ChrW(10) & "with: ")) & JR.str(loadedWith), Me, Me.f_LOAD_CLASS, e))
                     ElseIf TypeOf jt2 Is NoClassDefFoundError Then
                         Dim e As NoClassDefFoundError = jt2
-                    logBuffer.add(LogFactory.getInstanceF("NoClassDefFoundError Failed Loaded Class: " & JR.str(name) & JR.str(("" & ChrW(10) & "with: ")) & JR.str(loadedWith), Me, Me.f_LOAD_CLASS))
+                    logBuffer_.add(LogFactory.getInstanceF("NoClassDefFoundError Failed Loaded Class: " & JR.str(name) & JR.str(("" & ChrW(10) & "with: ")) & JR.str(loadedWith), Me, Me.f_LOAD_CLASS))
                     Else
                         Throw
                     End If
@@ -98,7 +98,7 @@ Namespace AllBinary
                 End If
                 AbeClassLoader.f_classes.put(name, [myClass])
             Else
-                logBuffer.add(LogFactory.getInstanceF("Already Loaded: " & JR.str(name) & JR.str(("" & ChrW(10) & "with: ")) & JR.str(loadedWith), Me, Me.f_LOAD_CLASS))
+                logBuffer_.add(LogFactory.getInstanceF("Already Loaded: " & JR.str(name) & JR.str(("" & ChrW(10) & "with: ")) & JR.str(loadedWith), Me, Me.f_LOAD_CLASS))
             End If
             Me.resolveClass([myClass])
             Return [myClass]
@@ -107,7 +107,7 @@ Namespace AllBinary
             If TypeOf jt1 Is JException Then
                 Dim e As JException = jt1
             If LogConfigTypes.f_LOGGING.contains(LogConfigTypeFactory.getInstance().f_LOADERERROR) Then
-                logBuffer.logAll()
+                logBuffer_.logAll()
                 Me.f_logUtil.put("Failure loading: " & JR.str(name) & JR.str(("" & ChrW(10) & "with: ")) & JR.str(loadedWith), Me, Me.f_LOAD_CLASS, e)
             End If
             Return Nothing

@@ -24,24 +24,24 @@ Namespace AllBinary
         Inherits LayerBounds
     
 
-        Public Sub New(ByVal rectangle As Rectangle)
-            MyBase.New(rectangle)
+        Public Sub New(ByVal rectangle_ As Rectangle)
+            MyBase.New(rectangle_)
         
         End Sub
     
 
-        Public Overloads Overrides Sub visit(ByVal boundsVisitorInterface As BoundsVisitorInterface)
-        If boundsVisitorInterface.getX() > Me.f_rectangle.getMaxX() Then
-            boundsVisitorInterface.maxX()
+        Public Overloads Overrides Sub visit(ByVal boundsVisitorInterface_ As BoundsVisitorInterface)
+        If boundsVisitorInterface_.getX() > Me.f_rectangle.getMaxX() Then
+            boundsVisitorInterface_.maxX()
         End If
-        If boundsVisitorInterface.getY() > Me.f_rectangle.getMaxY() Then
-            boundsVisitorInterface.maxY()
+        If boundsVisitorInterface_.getY() > Me.f_rectangle.getMaxY() Then
+            boundsVisitorInterface_.maxY()
         End If
-        If boundsVisitorInterface.getX() < Me.f_rectangle.getPoint().getX() Then
-            boundsVisitorInterface.minX()
+        If boundsVisitorInterface_.getX() < Me.f_rectangle.getPoint().getX() Then
+            boundsVisitorInterface_.minX()
         End If
-        If boundsVisitorInterface.getY() < Me.f_rectangle.getPoint().getY() Then
-            boundsVisitorInterface.minY()
+        If boundsVisitorInterface_.getY() < Me.f_rectangle.getPoint().getY() Then
+            boundsVisitorInterface_.minY()
         End If
         End Sub
     End Class

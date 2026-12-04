@@ -29,8 +29,8 @@ Namespace AllBinary
         End Sub
     
 
-        Public Sub New(ByVal abeClientInformation As AbeClientInformationInterface, ByVal databaseConnectionInfoInterface As DatabaseConnectionInfoInterface)
-        Me.setHelper(InitDbHelperFactory.getInstance(abeClientInformation, databaseConnectionInfoInterface))
+        Public Sub New(ByVal abeClientInformation As AbeClientInformationInterface, ByVal databaseConnectionInfoInterface_ As DatabaseConnectionInfoInterface)
+        Me.setHelper(InitDbHelperFactory.getInstance(abeClientInformation, databaseConnectionInfoInterface_))
         End Sub
     End Class
 

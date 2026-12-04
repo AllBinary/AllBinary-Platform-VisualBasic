@@ -39,15 +39,15 @@ Namespace AllBinary
         End Sub
     
 
-        Public Sub New(ByVal pathFindingLayer As PathFindingLayerInterface, ByVal linePathAnimation As LinePathAnimation)
+        Public Sub New(ByVal pathFindingLayer As PathFindingLayerInterface, ByVal linePathAnimation_ As LinePathAnimation)
             Me.jfields_PathAnimation()
         Me.f_pathFindingLayer = pathFindingLayer
-        Me.f_linePathAnimation = linePathAnimation
+        Me.f_linePathAnimation = linePathAnimation_
         End Sub
     
 
-        Public Overridable Overloads Sub setAllBinaryGameLayerManager(ByVal allBinaryGameLayerManager As AllBinaryGameLayerManager)
-        Me.f_allBinaryGameLayerManagerP = allBinaryGameLayerManager
+        Public Overridable Overloads Sub setAllBinaryGameLayerManager(ByVal allBinaryGameLayerManager_ As AllBinaryGameLayerManager)
+        Me.f_allBinaryGameLayerManagerP = allBinaryGameLayerManager_
         End Sub
     
 
@@ -55,18 +55,18 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overloads Overrides Sub paintXY(ByVal graphics As Graphics, ByVal x As Integer, ByVal y As Integer)
+        Public Overloads Overrides Sub paintXY(ByVal graphics_ As Graphics, ByVal x As Integer, ByVal y As Integer)
         Try
-            Dim waypointBehaviorBase As WaypointBehaviorBase = Me.f_pathFindingLayer.getWaypointBehavior()
-            If waypointBehaviorBase IsNot Nothing Then
-                Dim geographicMapCellHistory As GeographicMapCellHistory = waypointBehaviorBase.getCurrentGeographicMapCellHistory()
-                Dim list As BasicArrayList = geographicMapCellHistory.getTracked()
+            Dim waypointBehaviorBase_ As WaypointBehaviorBase = Me.f_pathFindingLayer.getWaypointBehavior()
+            If waypointBehaviorBase_ IsNot Nothing Then
+                Dim geographicMapCellHistory_ As GeographicMapCellHistory = waypointBehaviorBase_.getCurrentGeographicMapCellHistory()
+                Dim list As BasicArrayList = geographicMapCellHistory_.getTracked()
                 Dim size As Integer = list.size()
                 If size > 0 Then
-                    Dim geographicMapCompositeInterface As GeographicMapCompositeInterface = CType(Me.f_allBinaryGameLayerManagerP, GeographicMapCompositeInterface)
-                    Dim geographicMapInterface As BasicGeographicMap = geographicMapCompositeInterface.getGeographicMapInterface()(0)
-                    Dim tiledLayer As AllBinaryTiledLayer = geographicMapInterface.getAllBinaryTiledLayer()
-                    Dim geographicMapCellPosition As GeographicMapCellPosition = SimpleGeographicMapCellPositionFactory.f_NULL_GEOGRAPHIC_MAP_CELL_POSITION
+                    Dim geographicMapCompositeInterface_ As GeographicMapCompositeInterface = CType(Me.f_allBinaryGameLayerManagerP, GeographicMapCompositeInterface)
+                    Dim geographicMapInterface_ As BasicGeographicMap = geographicMapCompositeInterface_.getGeographicMapInterface()(0)
+                    Dim tiledLayer As AllBinaryTiledLayer = geographicMapInterface_.getAllBinaryTiledLayer()
+                    Dim geographicMapCellPosition_ As GeographicMapCellPosition = SimpleGeographicMapCellPositionFactory.f_NULL_GEOGRAPHIC_MAP_CELL_POSITION
                     Dim nextPoint As GPoint = Nothing
                     Dim point As GPoint = Nothing
                     Dim start As Integer = size - 2
@@ -75,19 +75,19 @@ Namespace AllBinary
                     Do While index < (size - 1)
                         If index = start Then
                             Me.setBasicColorP(Me.f_startColor)
-                            Me.f_basicSetColorUtil.setBasicColorP3(graphics, Me.getBasicColorP(), Me.getColor())
-                        ElseIf geographicMapCellHistory.isVisited(geographicMapCellPosition) Then
+                            Me.f_basicSetColorUtil.setBasicColorP3(graphics_, Me.getBasicColorP(), Me.getColor())
+                        ElseIf geographicMapCellHistory_.isVisited(geographicMapCellPosition_) Then
                             Me.setBasicColorP(Me.f_endColor)
-                            Me.f_basicSetColorUtil.setBasicColorP3(graphics, Me.getBasicColorP(), Me.getColor())
+                            Me.f_basicSetColorUtil.setBasicColorP3(graphics_, Me.getBasicColorP(), Me.getColor())
                         Else
                             Me.setBasicColorP(Me.f_middleColor)
-                            Me.f_basicSetColorUtil.setBasicColorP3(graphics, Me.getBasicColorP(), Me.getColor())
+                            Me.f_basicSetColorUtil.setBasicColorP3(graphics_, Me.getBasicColorP(), Me.getColor())
                         End If
-                        geographicMapCellPosition = CType(list.[get](index), GeographicMapCellPosition)
-                        point = geographicMapCellPosition.getMidPoint()
-                        geographicMapCellPosition = CType(list.[get](index + 1), GeographicMapCellPosition)
-                        nextPoint = geographicMapCellPosition.getMidPoint()
-                        Me.f_linePathAnimation.paint(graphics, point, nextPoint, tiledLayer)
+                        geographicMapCellPosition_ = CType(list.[get](index), GeographicMapCellPosition)
+                        point = geographicMapCellPosition_.getMidPoint()
+                        geographicMapCellPosition_ = CType(list.[get](index + 1), GeographicMapCellPosition)
+                        nextPoint = geographicMapCellPosition_.getMidPoint()
+                        Me.f_linePathAnimation.paint(graphics_, point, nextPoint, tiledLayer)
                     jcontinue1:
                         index += 1
                     Loop

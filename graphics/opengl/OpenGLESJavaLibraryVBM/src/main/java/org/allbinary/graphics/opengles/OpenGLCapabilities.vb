@@ -104,16 +104,16 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Sub initCapabilities(ByVal gl As GL10)
+        Public Overridable Overloads Sub initCapabilities(ByVal gl_ As GL10)
         Dim METHOD_NAME As String = "initGLCapabilities"
         Try
-            Dim features As Features = Features.getInstance()
-            Dim openGLFeatureFactory As OpenGLFeatureFactory = OpenGLFeatureFactory.getInstance()
-            Dim openGLImageSpecificFactory As OpenGLImageSpecificFactory = OpenGLImageSpecificFactory.getInstance()
+            Dim features_ As Features = Features.getInstance()
+            Dim openGLFeatureFactory_ As OpenGLFeatureFactory = OpenGLFeatureFactory.getInstance()
+            Dim openGLImageSpecificFactory_ As OpenGLImageSpecificFactory = OpenGLImageSpecificFactory.getInstance()
             Dim stringBuffer As StringMaker = New StringMaker()
-            Me.f_glVersionString = gl.glGetString(GL10.JStatic.f_GL_VERSION)
+            Me.f_glVersionString = gl_.glGetString(GL10.JStatic.f_GL_VERSION)
             Dim GL_SHADING_LANGUAGE_VERSION As Integer = &H8b8c
-            Me.f_glShaderVersionString = gl.glGetString(GL_SHADING_LANGUAGE_VERSION)
+            Me.f_glShaderVersionString = gl_.glGetString(GL_SHADING_LANGUAGE_VERSION)
             If Me.f_glShaderVersionString Is Nothing Then
                 Me.f_glShaderVersionString = Me.f_stringUtil.f_EMPTY_STRING
             End If
@@ -129,15 +129,15 @@ Namespace AllBinary
                 Dim jt2 As Object = JR.throwable(jex2)
                 If TypeOf jt2 Is JException Then
                     Dim e As JException = jt2
-                Dim commonStrings As CommonStrings = CommonStrings.getInstance()
-                Me.f_logUtil.put(commonStrings.f_EXCEPTION, Me, METHOD_NAME, e)
+                Dim commonStrings_ As CommonStrings = CommonStrings.getInstance()
+                Me.f_logUtil.put(commonStrings_.f_EXCEPTION, Me, METHOD_NAME, e)
                 Else
                     Throw
                 End If
             End Try
-            Me.f_glRenderer = gl.glGetString(GL10.JStatic.f_GL_RENDERER)
-            Me.f_glVendor = gl.glGetString(GL10.JStatic.f_GL_VENDOR)
-            Me.f_glExtensions = gl.glGetString(GL10.JStatic.f_GL_EXTENSIONS)
+            Me.f_glRenderer = gl_.glGetString(GL10.JStatic.f_GL_RENDERER)
+            Me.f_glVendor = gl_.glGetString(GL10.JStatic.f_GL_VENDOR)
+            Me.f_glExtensions = gl_.glGetString(GL10.JStatic.f_GL_EXTENSIONS)
             If JString.indexOf(Me.f_glExtensions, Me.f_GL_EXT_GPU_SHADER_100) >= 0 Then
                 Me.f_glExtensionGPUShader100 = True
             Else
@@ -169,9 +169,9 @@ Namespace AllBinary
             Else
                 Me.f_glVersion = Me.f_VERSION_UNK
             End If
-            If TypeOf gl Is GL11 Then
+            If TypeOf gl_ Is GL11 Then
                 Me.f_glInstanceVersion = Me.f_VERSION_1_1
-            ElseIf TypeOf gl Is GL10 Then
+            ElseIf TypeOf gl_ Is GL10 Then
                 Me.f_glInstanceVersion = Me.f_VERSION_1_0
             End If
             If Me.f_glVendor Is Nothing Then
@@ -181,8 +181,8 @@ Namespace AllBinary
                 Me.f_glExtensions = Me.f_stringUtil.f_EMPTY_STRING
             End If
             If Me.f_possiblyAccelerated Then
-                PreLogUtil.put(JR.toString(New StringMaker().append("VBO:?").appendboolean((JR.sameString(Me.f_glInstanceVersion, Me.f_VERSION_1_1))).append("||").appendboolean(Me.isExtension(openGLFeatureFactory.f_OPENGL_VERTEX_BUFFER_OBJECT))), Me, METHOD_NAME)
-                If ((JR.sameString(Me.f_glInstanceVersion, Me.f_VERSION_1_1)) OrElse Me.isExtension(openGLFeatureFactory.f_OPENGL_VERTEX_BUFFER_OBJECT)) Then
+                PreLogUtil.put(JR.toString(New StringMaker().append("VBO:?").appendboolean((JR.sameString(Me.f_glInstanceVersion, Me.f_VERSION_1_1))).append("||").appendboolean(Me.isExtension(openGLFeatureFactory_.f_OPENGL_VERTEX_BUFFER_OBJECT))), Me, METHOD_NAME)
+                If ((JR.sameString(Me.f_glInstanceVersion, Me.f_VERSION_1_1)) OrElse Me.isExtension(openGLFeatureFactory_.f_OPENGL_VERTEX_BUFFER_OBJECT)) Then
                     If AndroidUtil.isAndroid() Then
                         PreLogUtil.put("VBO implementation was detected, but disabled by default for Android", Me, METHOD_NAME)
                     Else
@@ -190,33 +190,33 @@ Namespace AllBinary
                     End If
                 End If
             End If
-            Dim stringUtil As StringUtil = StringUtil.getInstance()
-            If features.isDefault(openGLFeatureFactory.f_OPENGL_AUTO_SELECT) Then
+            Dim stringUtil_ As StringUtil = StringUtil.getInstance()
+            If features_.isDefault(openGLFeatureFactory_.f_OPENGL_AUTO_SELECT) Then
                 If Me.f_vertexBufferObjectSupport Then
-                    openGLImageSpecificFactory.setImageFactory(New OpenGLESGL11VBOImageFactory())
+                    openGLImageSpecificFactory_.setImageFactory(New OpenGLESGL11VBOImageFactory())
                 Else
                     stringBuffer.append("OpenGL is on but ")
-                    stringBuffer.append(stringUtil.toString(openGLFeatureFactory.f_OPENGL_DRAW_TEXTURE))
+                    stringBuffer.append(stringUtil_.toString(openGLFeatureFactory_.f_OPENGL_DRAW_TEXTURE))
                     stringBuffer.append(" was not available")
                     PreLogUtil.put(JR.toString(stringBuffer), Me, METHOD_NAME)
-                    openGLImageSpecificFactory.setImageFactory(New OpenGLESGL10ImageFactory())
+                    openGLImageSpecificFactory_.setImageFactory(New OpenGLESGL10ImageFactory())
                 End If
             Else
-                stringBuffer.append(stringUtil.toString(openGLFeatureFactory.f_OPENGL_AUTO_SELECT))
+                stringBuffer.append(stringUtil_.toString(openGLFeatureFactory_.f_OPENGL_AUTO_SELECT))
                 stringBuffer.append(" is not on")
                 PreLogUtil.put(JR.toString(stringBuffer), Me, METHOD_NAME)
-                openGLImageSpecificFactory.setImageFactory(New OpenGLESGL10ImageFactory())
+                openGLImageSpecificFactory_.setImageFactory(New OpenGLESGL10ImageFactory())
             End If
             Dim maxTextureSizeArray As Integer() = New Integer((1) - 1) {}
-            gl.glGetIntegerv(GL10.JStatic.f_GL_MAX_TEXTURE_SIZE, maxTextureSizeArray, 0)
+            gl_.glGetIntegerv(GL10.JStatic.f_GL_MAX_TEXTURE_SIZE, maxTextureSizeArray, 0)
             Me.f_maxTextureSize = maxTextureSizeArray(0)
             Me.f_initialized = True
         Catch jex1 As System.Exception
             Dim jt1 As Object = JR.throwable(jex1)
             If TypeOf jt1 Is JException Then
                 Dim e As JException = jt1
-            Dim commonStrings As CommonStrings = CommonStrings.getInstance()
-            Me.f_logUtil.put(commonStrings.f_EXCEPTION, Me, METHOD_NAME, e)
+            Dim commonStrings_ As CommonStrings = CommonStrings.getInstance()
+            Me.f_logUtil.put(commonStrings_.f_EXCEPTION, Me, METHOD_NAME, e)
             Else
                 Throw
             End If
@@ -297,7 +297,7 @@ Namespace AllBinary
     
 
         Public Overrides Function ToString() As String
-        Dim commonSeps As CommonSeps = CommonSeps.getInstance()
+        Dim commonSeps_ As CommonSeps = CommonSeps.getInstance()
         Dim stringBuffer As StringMaker = New StringMaker()
         stringBuffer.append("GL_VERSION: ")
         stringBuffer.append(Me.f_glVersionString)
@@ -307,25 +307,25 @@ Namespace AllBinary
         stringBuffer.append(Me.f_glRenderer)
         stringBuffer.append(" GL_VENDOR: ")
         stringBuffer.append(Me.f_glVendor)
-        stringBuffer.append(commonSeps.f_NEW_LINE)
+        stringBuffer.append(commonSeps_.f_NEW_LINE)
         stringBuffer.append(" Is Accelerated: ")
         stringBuffer.append(Me.f_acceleratedString)
-        stringBuffer.append(commonSeps.f_NEW_LINE)
+        stringBuffer.append(commonSeps_.f_NEW_LINE)
         stringBuffer.append(" VBO Support: ")
         stringBuffer.appendboolean(Me.isVertexBufferObjectSupport())
-        stringBuffer.append(commonSeps.f_NEW_LINE)
+        stringBuffer.append(commonSeps_.f_NEW_LINE)
         stringBuffer.append(" Max Texture Size: ")
         stringBuffer.appendint(Me.f_maxTextureSize)
-        stringBuffer.append(commonSeps.f_NEW_LINE)
+        stringBuffer.append(commonSeps_.f_NEW_LINE)
         stringBuffer.append(" GL_EXTENSIONS: ")
         Try
-            Dim tokenizer As Tokenizer = New Tokenizer(commonSeps.f_SPACE)
-            Dim list As BasicArrayList = tokenizer.getTokensFromString(Me.f_glExtensions, New BasicArrayListD())
+            Dim tokenizer_ As Tokenizer = New Tokenizer(commonSeps_.f_SPACE)
+            Dim list As BasicArrayList = tokenizer_.getTokensFromString(Me.f_glExtensions, New BasicArrayListD())
             Dim size As Integer = list.size()
             If True Then
             Dim index As Integer = 0
             Do While index < size
-                stringBuffer.append(commonSeps.f_NEW_LINE)
+                stringBuffer.append(commonSeps_.f_NEW_LINE)
                 stringBuffer.append(Me.f_stringUtil.toString(list.f_objectArray(index)))
             jcontinue1:
                 index += 1
@@ -336,8 +336,8 @@ Namespace AllBinary
             Dim jt3 As Object = JR.throwable(jex3)
             If TypeOf jt3 Is JException Then
                 Dim e As JException = jt3
-            Dim commonStrings As CommonStrings = CommonStrings.getInstance()
-            PreLogUtil.putOE(commonStrings.f_EXCEPTION, Me, commonStrings.f_TOSTRING, e)
+            Dim commonStrings_ As CommonStrings = CommonStrings.getInstance()
+            PreLogUtil.putOE(commonStrings_.f_EXCEPTION, Me, commonStrings_.f_TOSTRING, e)
             Else
                 Throw
             End If

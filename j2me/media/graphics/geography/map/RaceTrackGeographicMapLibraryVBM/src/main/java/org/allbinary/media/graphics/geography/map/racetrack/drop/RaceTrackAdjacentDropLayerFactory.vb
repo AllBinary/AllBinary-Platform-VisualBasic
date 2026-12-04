@@ -60,8 +60,8 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Sub add(ByVal layerInterfaceFactoryInterface As LayerInterfaceFactoryInterface)
-        Me.f_list.add(layerInterfaceFactoryInterface)
+        Public Overridable Overloads Sub add(ByVal layerInterfaceFactoryInterface_ As LayerInterfaceFactoryInterface)
+        Me.f_list.add(layerInterfaceFactoryInterface_)
         End Sub
     End Class
 

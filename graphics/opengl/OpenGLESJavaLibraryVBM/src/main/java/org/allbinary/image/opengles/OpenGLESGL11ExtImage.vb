@@ -31,8 +31,8 @@ Namespace AllBinary
         End Sub
     
 
-        Public Sub New(ByVal image As Image, ByVal bitmapFactory As PlatformBitmapBaseFactory, ByVal textureFactory As PlatformTextureBaseFactory)
-            MyBase.New(image, bitmapFactory, textureFactory)
+        Public Sub New(ByVal image_ As Image, ByVal bitmapFactory As PlatformBitmapBaseFactory, ByVal textureFactory As PlatformTextureBaseFactory)
+            MyBase.New(image_, bitmapFactory, textureFactory)
             Me.jfields_OpenGLESGL11ExtImage()
         
         Me.onDisplayChangeEvent(DisplayInfoSingleton.getInstance().f_displayChangeEvent)
@@ -40,7 +40,7 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Sub onDisplayChangeEvent(ByVal displayChangeEvent As DisplayChangeEvent)
+        Public Overridable Overloads Sub onDisplayChangeEvent(ByVal displayChangeEvent_ As DisplayChangeEvent)
         Try
             Me.f_logUtil.putF(Me.f_commonStrings.f_START, Me, "onResize")
             Me.f_a = DisplayInfoSingleton.getInstance().getLastHeight() - Me.getHeight()
@@ -56,24 +56,24 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overloads Overrides Sub [set](ByVal gl As GL)
+        Public Overloads Overrides Sub [set](ByVal gl_ As GL)
         Me.onDisplayChangeEvent(DisplayInfoSingleton.getInstance().f_displayChangeEvent)
-        Dim gl11 As GL11 = CType(gl, GL11)
-        If MyBase.initTexture(gl11) Then
-            Me.f_textureFactory.load(gl11, GL10.JStatic.f_GL_TEXTURE_2D, 0, Me, 0, True)
-            gl11.glTexParameteriv(GL10.JStatic.f_GL_TEXTURE_2D, GL11Ext.JStatic.f_GL_TEXTURE_CROP_RECT_OES, Me.f_rectangle, 0)
-            gl11.glDisable(GL10.JStatic.f_GL_TEXTURE_2D)
-            OpenGLLogUtil.getInstance().logError(gl11, Me)
+        Dim gl11_ As GL11 = CType(gl_, GL11)
+        If MyBase.initTexture(gl11_) Then
+            Me.f_textureFactory.load(gl11_, GL10.JStatic.f_GL_TEXTURE_2D, 0, Me, 0, True)
+            gl11_.glTexParameteriv(GL10.JStatic.f_GL_TEXTURE_2D, GL11Ext.JStatic.f_GL_TEXTURE_CROP_RECT_OES, Me.f_rectangle, 0)
+            gl11_.glDisable(GL10.JStatic.f_GL_TEXTURE_2D)
+            OpenGLLogUtil.getInstance().logError(gl11_, Me)
         End If
         End Sub
     
 
-        Public Overloads Overrides Sub draw(ByVal gl As GL10, ByVal x As Integer, ByVal y As Integer, ByVal z As Integer)
-        gl.glEnable(GL10.JStatic.f_GL_TEXTURE_2D)
-        gl.glBindTexture(GL10.JStatic.f_GL_TEXTURE_2D, Me.f_openGLESImageProperties.f_textureID)
-        Dim gl11Ext As GL11Ext = CType(gl, GL11Ext)
-        gl11Ext.glDrawTexfOES(CSng(x), CSng((Me.f_a - y)), CSng(z), CSng(Me.getWidth()), CSng(Me.getHeight()))
-        gl.glDisable(GL10.JStatic.f_GL_TEXTURE_2D)
+        Public Overloads Overrides Sub draw(ByVal gl_ As GL10, ByVal x As Integer, ByVal y As Integer, ByVal z As Integer)
+        gl_.glEnable(GL10.JStatic.f_GL_TEXTURE_2D)
+        gl_.glBindTexture(GL10.JStatic.f_GL_TEXTURE_2D, Me.f_openGLESImageProperties.f_textureID)
+        Dim gl11Ext_ As GL11Ext = CType(gl_, GL11Ext)
+        gl11Ext_.glDrawTexfOES(CSng(x), CSng((Me.f_a - y)), CSng(z), CSng(Me.getWidth()), CSng(Me.getHeight()))
+        gl_.glDisable(GL10.JStatic.f_GL_TEXTURE_2D)
         End Sub
     End Class
 

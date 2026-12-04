@@ -40,8 +40,8 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overloads Sub update(ByVal gameInfo As GameInfo, ByVal myCanvas As MyCanvas)
-        If gameInfo.isLastLevel() Then
+        Public Overloads Sub update(ByVal gameInfo_ As GameInfo, ByVal myCanvas_ As MyCanvas)
+        If gameInfo_.isLastLevel() Then
             Me.setWinStr(Me.f_TEASER_DEMO_GAME_END_LAST_LEVEL)
             Me.setGameOverStr(Me.f_TEASER_DEMO_GAME_END_LAST_LEVEL)
         Else

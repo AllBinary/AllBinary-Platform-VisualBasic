@@ -34,7 +34,7 @@ Namespace AllBinary
     
 
         Public Shared Overloads Function getInstance(ByVal storeName As String) As DomNodeInterface
-        Dim logUtil As LogUtil = LogUtil.getInstance()
+        Dim logUtil_ As LogUtil = LogUtil.getInstance()
         Try
             Dim storeFronts As StoreFrontsEntity = StoreFrontsEntityFactory.getInstance().getStoreFrontsEntityInstance()
             Return CType(New StoreFrontView(storeFronts.getStoreFrontInterface(storeName)), DomNodeInterface)
@@ -42,9 +42,9 @@ Namespace AllBinary
             Dim jt1 As Object = JR.throwable(jex1)
             If TypeOf jt1 Is JException Then
                 Dim e As JException = jt1
-            Dim commonStrings As CommonStrings = CommonStrings.getInstance()
+            Dim commonStrings_ As CommonStrings = CommonStrings.getInstance()
             If LogConfigTypes.f_LOGGING.contains(LogConfigTypeFactory.getInstance().f_FACTORYERROR) Then
-                logUtil.put(commonStrings.f_EXCEPTION, "StoreFrontFactory", commonStrings.f_GET_INSTANCE, e)
+                logUtil_.put(commonStrings_.f_EXCEPTION, "StoreFrontFactory", commonStrings_.f_GET_INSTANCE, e)
             End If
             Return Nothing
             Else

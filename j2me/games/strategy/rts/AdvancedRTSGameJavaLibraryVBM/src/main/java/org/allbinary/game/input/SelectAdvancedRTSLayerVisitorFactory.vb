@@ -38,8 +38,8 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Function create(ByVal selectedRTSLayersPlayerGameInput As SelectedRTSLayersPlayerGameInput) As Visitor
-        Return New SelectAdvancedRTSLayerVisitor(selectedRTSLayersPlayerGameInput)
+        Public Overridable Overloads Function create(ByVal selectedRTSLayersPlayerGameInput_ As SelectedRTSLayersPlayerGameInput) As Visitor
+        Return New SelectAdvancedRTSLayerVisitor(selectedRTSLayersPlayerGameInput_)
         End Function
 
         Private Function jimpl_SelectRTSLayerVisitorFactoryInterface_create_1(ByVal jp0 As SelectedRTSLayersPlayerGameInput) As Visitor Implements SelectRTSLayerVisitorFactoryInterface.create

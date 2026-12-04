@@ -99,11 +99,11 @@ Namespace AllBinary
         Dim adminBasicEmailInfo As BasicEmailInfo = CType(New AdminEmailInfo(adminEmailSubject, adminEmailTextBody), BasicEmailInfo)
         Dim storeAdminBasicEmailInfo As BasicEmailInfo = CType(New StoreEmailInfo(Me.f_modifyingStoreFrontInterface, storeManagerEmailSubject, adminEmailTextBody), BasicEmailInfo)
         Dim storeAdminEmailInfo As EmailInfo = New EmailInfo(storeAdminBasicEmailInfo)
-        Dim adminEmailInfo As EmailInfo = New EmailInfo(adminBasicEmailInfo)
+        Dim adminEmailInfo_ As EmailInfo = New EmailInfo(adminBasicEmailInfo)
         Dim adminUserEmailEventHandler As UserEmailEventHandler = AdminUserEmailEventHandlerSingletons.getInstance().getInstance(Me.f_abeClientInformation, UserEmailEventNameData.f_STORECREATED)
         Dim storeAdminUserEmailEventHandler As UserEmailEventHandler = StoreAdminUserEmailEventHandlerSingletons.getInstance().getInstance(UserEmailEventNameData.f_STORECREATED, Me.f_abeClientInformation, Me.f_modifyingStoreFrontInterface)
         storeAdminUserEmailEventHandler.receiveEmailInfo(UserEmailEventNameData.f_STORECREATED, storeAdminEmailInfo)
-        adminUserEmailEventHandler.receiveEmailInfo(UserEmailEventNameData.f_STORECREATED, adminEmailInfo)
+        adminUserEmailEventHandler.receiveEmailInfo(UserEmailEventNameData.f_STORECREATED, adminEmailInfo_)
         End Sub
     
 

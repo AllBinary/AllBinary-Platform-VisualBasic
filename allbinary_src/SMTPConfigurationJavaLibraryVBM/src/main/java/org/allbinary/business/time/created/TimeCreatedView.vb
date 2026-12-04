@@ -25,18 +25,18 @@ Namespace AllBinary
         Public f_timeCreated As TimeCreated
     
 
-        Public Sub New(ByVal timeCreated As TimeCreated)
-        Me.setTimeCreated(timeCreated)
+        Public Sub New(ByVal timeCreated_ As TimeCreated)
+        Me.setTimeCreated(timeCreated_)
         End Sub
     
 
-        Public Sub New(ByVal node As Node)
-        Me.setTimeCreated(New TimeCreated(DomNodeHelper.getTextNodeValue(node)))
+        Public Sub New(ByVal node_ As Node)
+        Me.setTimeCreated(New TimeCreated(DomNodeHelper.getTextNodeValue(node_)))
         End Sub
     
 
-        Public Overridable Overloads Function toXmlNode(ByVal document As Document) As Node
-        Return ModDomHelper.createTextNode(document, EntryData.getInstance().f_TIMECREATED, JR.toString(Me.getTimeCreated()))
+        Public Overridable Overloads Function toXmlNode(ByVal document_ As Document) As Node
+        Return ModDomHelper.createTextNode(document_, EntryData.getInstance().f_TIMECREATED, JR.toString(Me.getTimeCreated()))
         End Function
     
 
@@ -45,8 +45,8 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Sub setTimeCreated(ByVal timeCreated As TimeCreated)
-        Me.f_timeCreated = timeCreated
+        Public Overridable Overloads Sub setTimeCreated(ByVal timeCreated_ As TimeCreated)
+        Me.f_timeCreated = timeCreated_
         End Sub
 
         Private Function jimpl_DomNodeInterface_toXmlNode_1(ByVal jp0 As Document) As Node Implements DomNodeInterface.toXmlNode

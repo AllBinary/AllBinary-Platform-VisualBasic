@@ -45,9 +45,9 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Function getTaxRate(ByVal streetAddress As StreetAddress, ByVal storeFrontInterface As StoreFrontInterface) As Object
-        Me.f_streetAddress = streetAddress
-        Me.f_storeFrontInterface = storeFrontInterface
+        Public Overridable Overloads Function getTaxRate(ByVal streetAddress_ As StreetAddress, ByVal storeFrontInterface_ As StoreFrontInterface) As Object
+        Me.f_streetAddress = streetAddress_
+        Me.f_storeFrontInterface = storeFrontInterface_
         Dim fileAbPath As AbPath = New AbPath(JR.str(URLGLOBALS.getMainPath()) & JR.str(FREEBLISKET_PATH_GLOBALS.getInstance().f_XSLPATH) & JR.str(Me.f_storeFrontInterface.getName()) & JR.str(Me.f_STATETAXPATH), Me.f_STATETAXFILE)
         Dim data As String = New CryptFileReader(TransformInfoObjectConfigData.getInstance().f_UNCRYPTED_EXTENSION, TransformInfoObjectConfigData.getInstance().f_ENCRYPTED_EXTENSION).[get](fileAbPath)
         Me.f_document = DomDocumentHelper.create(data)
@@ -61,12 +61,12 @@ Namespace AllBinary
         If True Then
         Dim index As Integer = 0
         Do While index < nodeList.getLength()
-            Dim node As Node = nodeList.item(index)
-            Dim taxNodeChildren As NodeList = node.getChildNodes()
+            Dim node_ As Node = nodeList.item(index)
+            Dim taxNodeChildren As NodeList = node_.getChildNodes()
             Dim streetAddressNode As Node = DomSearchHelper.getNode(StreetAddressData.f_NAME, taxNodeChildren)
             Dim taxableStreetAddress As StreetAddress = New StreetAddress(streetAddressNode)
-            Dim stringValidationUtil As StringValidationUtil = StringValidationUtil.getInstance()
-            If ((Not (stringValidationUtil.isEmpty(country))) AndAlso (Not (stringValidationUtil.isEmpty(taxableStreetAddress.getCountry())))) AndAlso (JString.compareTo(country, taxableStreetAddress.getCountry()) = 0) Then
+            Dim stringValidationUtil_ As StringValidationUtil = StringValidationUtil.getInstance()
+            If ((Not (stringValidationUtil_.isEmpty(country))) AndAlso (Not (stringValidationUtil_.isEmpty(taxableStreetAddress.getCountry())))) AndAlso (JString.compareTo(country, taxableStreetAddress.getCountry()) = 0) Then
                 If ((state IsNot Nothing) AndAlso (taxableStreetAddress.getState() IsNot Nothing)) AndAlso (JString.compareTo(state, taxableStreetAddress.getState()) = 0) Then
                     Dim rateNode As Node = DomSearchHelper.getNode(TaxData.f_RATE, taxNodeChildren)
                     Dim taxRate As String = DomNodeHelper.getTextNodeValue(rateNode)
@@ -83,10 +83,10 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Function isValid(ByVal streetAddress As StreetAddress, ByVal storeFrontInterface As StoreFrontInterface) As Object
+        Public Overridable Overloads Function isValid(ByVal streetAddress_ As StreetAddress, ByVal storeFrontInterface_ As StoreFrontInterface) As Object
         Try
-            Me.f_streetAddress = streetAddress
-            Me.f_storeFrontInterface = storeFrontInterface
+            Me.f_streetAddress = streetAddress_
+            Me.f_storeFrontInterface = storeFrontInterface_
             Dim fileAbPath As AbPath = New AbPath(JR.str(URLGLOBALS.getMainPath()) & JR.str(FREEBLISKET_PATH_GLOBALS.getInstance().f_XSLPATH) & JR.str(Me.f_storeFrontInterface.getName()) & JR.str(Me.f_STATETAXPATH), Me.f_STATETAXFILE)
             Dim data As String = New CryptFileReader(TransformInfoObjectConfigData.getInstance().f_UNCRYPTED_EXTENSION, TransformInfoObjectConfigData.getInstance().f_ENCRYPTED_EXTENSION).[get](fileAbPath)
             Me.f_document = DomDocumentHelper.create(data)
@@ -99,8 +99,8 @@ Namespace AllBinary
             If True Then
             Dim index As Integer = 0
             Do While index < nodeList.getLength()
-                Dim node As Node = nodeList.item(index)
-                Dim taxNodeChildren As NodeList = node.getChildNodes()
+                Dim node_ As Node = nodeList.item(index)
+                Dim taxNodeChildren As NodeList = node_.getChildNodes()
                 Dim streetAddressNode As Node = DomSearchHelper.getNode(StreetAddressData.f_NAME, taxNodeChildren)
                 If LogConfigTypes.f_LOGGING.contains(LogConfigTypeFactory.getInstance().f_TAX) Then
                     Dim stringBuffer As StringMaker = New StringMaker()
@@ -113,11 +113,11 @@ Namespace AllBinary
                     Me.f_logUtil.putF(JR.toString(stringBuffer), Me, Me.f_commonStrings.f_IS_VALID)
                 End If
                 Dim taxableStreetAddress As StreetAddress = New StreetAddress(streetAddressNode)
-                Dim stringValidationUtil As StringValidationUtil = StringValidationUtil.getInstance()
-                If ((Not (stringValidationUtil.isEmpty(country))) AndAlso (Not (stringValidationUtil.isEmpty(taxableStreetAddress.getCountry())))) AndAlso (JString.compareTo(taxableStreetAddress.getCountry(), Me.f_ALL) = 0) Then
+                Dim stringValidationUtil_ As StringValidationUtil = StringValidationUtil.getInstance()
+                If ((Not (stringValidationUtil_.isEmpty(country))) AndAlso (Not (stringValidationUtil_.isEmpty(taxableStreetAddress.getCountry())))) AndAlso (JString.compareTo(taxableStreetAddress.getCountry(), Me.f_ALL) = 0) Then
                     Return True
                 End If
-                If ((Not (stringValidationUtil.isEmpty(country))) AndAlso (Not (stringValidationUtil.isEmpty(taxableStreetAddress.getCountry())))) AndAlso (JString.compareTo(country, taxableStreetAddress.getCountry()) = 0) Then
+                If ((Not (stringValidationUtil_.isEmpty(country))) AndAlso (Not (stringValidationUtil_.isEmpty(taxableStreetAddress.getCountry())))) AndAlso (JString.compareTo(country, taxableStreetAddress.getCountry()) = 0) Then
                     Dim state As String = Me.f_streetAddress.getState()
                     If state IsNot Nothing Then
                         Return True

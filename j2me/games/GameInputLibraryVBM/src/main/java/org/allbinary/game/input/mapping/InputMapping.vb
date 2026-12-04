@@ -60,42 +60,42 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Sub remove(ByVal input As Input, ByVal mappedToInput As Input)
+        Public Overridable Overloads Sub remove(ByVal input_ As Input, ByVal mappedToInput As Input)
         Dim stringBuffer As StringMaker = New StringMaker()
-        Dim stringUtil As StringUtil = StringUtil.getInstance()
+        Dim stringUtil_ As StringUtil = StringUtil.getInstance()
         stringBuffer.append(CommonLabels.getInstance().f_START_LABEL)
-        stringBuffer.append(stringUtil.toString(input))
+        stringBuffer.append(stringUtil_.toString(input_))
         stringBuffer.append(" == ")
-        stringBuffer.append(stringUtil.toString(mappedToInput))
+        stringBuffer.append(stringUtil_.toString(mappedToInput))
         Me.f_logUtil.putF(JR.toString(stringBuffer), Me, "InputMapping::remove")
-        Dim list As BasicArrayList = Me.getMappedInput(input)
+        Dim list As BasicArrayList = Me.getMappedInput(input_)
         If list.contains(mappedToInput) Then
             list.remove(mappedToInput)
             Me.f_mappedList.remove(mappedToInput)
             stringBuffer.delete(0, stringBuffer.length())
             stringBuffer.append("Removed: ")
-            stringBuffer.append(stringUtil.toString(input))
+            stringBuffer.append(stringUtil_.toString(input_))
             stringBuffer.append(" == ")
-            stringBuffer.append(stringUtil.toString(mappedToInput))
+            stringBuffer.append(stringUtil_.toString(mappedToInput))
             Me.f_logUtil.putF(JR.toString(stringBuffer), Me, "InputMapping::remove")
         Else
             stringBuffer.delete(0, stringBuffer.length())
             stringBuffer.append("Not Deleted: ")
-            stringBuffer.append(stringUtil.toString(input))
+            stringBuffer.append(stringUtil_.toString(input_))
             stringBuffer.append(" == ")
-            stringBuffer.append(stringUtil.toString(mappedToInput))
+            stringBuffer.append(stringUtil_.toString(mappedToInput))
             Me.f_logUtil.putF(JR.toString(stringBuffer), Me, "InputMapping::remove")
         End If
         End Sub
     
 
-        Public Overridable Overloads Sub addMapping(ByVal inputToGameKeyMapping As InputToGameKeyMapping)
+        Public Overridable Overloads Sub addMapping(ByVal inputToGameKeyMapping_ As InputToGameKeyMapping)
         Throw JR.toThrow(New JException(Me.f_commonStrings.f_NOT_IMPLEMENTED))
         End Sub
     
 
-        Public Overridable Overloads Sub add(ByVal input As Input, ByVal mappedToInput As Input)
-        Dim list As BasicArrayList = Me.getMappedInput(input)
+        Public Overridable Overloads Sub add(ByVal input_ As Input, ByVal mappedToInput As Input)
+        Dim list As BasicArrayList = Me.getMappedInput(input_)
         If Not (list.contains(mappedToInput)) Then
             list.add(mappedToInput)
             Me.f_mappedList.add(mappedToInput)
@@ -103,16 +103,16 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Function isMapped(ByVal input As Input) As Boolean
-        Return Me.f_mappedList.contains(input)
+        Public Overridable Overloads Function isMapped(ByVal input_ As Input) As Boolean
+        Return Me.f_mappedList.contains(input_)
         End Function
     
 
-        Public Overridable Overloads Function getMappedInput(ByVal id As Input) As BasicArrayList
-        Dim mappingInputCanBeNullList As Object = Me.f_hashtable.[get](id)
+        Public Overridable Overloads Function getMappedInput(ByVal id_ As Input) As BasicArrayList
+        Dim mappingInputCanBeNullList As Object = Me.f_hashtable.[get](id_)
         If mappingInputCanBeNullList Is Nothing Then
             Dim list As BasicArrayList = New BasicArrayListD()
-            Me.f_hashtable.put(id, list)
+            Me.f_hashtable.put(id_, list)
             Return list
         End If
         Return CType(mappingInputCanBeNullList, BasicArrayList)

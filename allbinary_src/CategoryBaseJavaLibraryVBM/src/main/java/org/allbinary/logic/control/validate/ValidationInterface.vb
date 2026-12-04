@@ -22,7 +22,7 @@ Namespace AllBinary
 
     Public Interface ValidationInterface
         Overloads Function isValid() As Object
-        Overloads Function toValidationInfoNode(ByVal document As Document) As Node
+        Overloads Function toValidationInfoNode(ByVal document_ As Document) As Node
         Overloads Function toValidationInfoDoc() As Document
         Overloads Function validationInfo() As String
     End Interface

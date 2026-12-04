@@ -27,9 +27,9 @@ Namespace AllBinary
         Public Sub New(ByVal keyCode As Integer, ByVal name As String)
             MyBase.New(keyCode, name)
         
-        Dim id As Integer = Me.getId()
-        If id >= 0 Then
-            InputFactory.getInstance().add(id, Me)
+        Dim id_ As Integer = Me.getId()
+        If id_ >= 0 Then
+            InputFactory.getInstance().add(id_, Me)
         End If
         End Sub
     
@@ -40,9 +40,9 @@ Namespace AllBinary
     
 
         Public Shared Overloads Function getString(ByVal keyCode As Integer) As String
-        Dim input As Input = InputFactory.getInstance().getInstanceById(keyCode)
-        If input IsNot Nothing Then
-            Return input.getName()
+        Dim input_ As Input = InputFactory.getInstance().getInstanceById(keyCode)
+        If input_ IsNot Nothing Then
+            Return input_.getName()
         Else
             Return StringUtil.getInstance().f_EMPTY_STRING
         End If

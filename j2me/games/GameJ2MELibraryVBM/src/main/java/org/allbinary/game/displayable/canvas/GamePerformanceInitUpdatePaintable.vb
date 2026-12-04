@@ -43,9 +43,9 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Sub updateMeasurement(ByVal graphics As Graphics)
-        Dim font As Font = graphics.getFont()
-        Me.f_defaultStringWidth = MyFontProcessor.defaultStringWidth(font, 2)
+        Public Overridable Overloads Sub updateMeasurement(ByVal graphics_ As Graphics)
+        Dim font_ As Font = graphics_.getFont()
+        Me.f_defaultStringWidth = MyFontProcessor.defaultStringWidth(font_, 2)
         Me.f_myFontProcessor = MyFontProcessor.getInstance()
         End Sub
     
@@ -59,9 +59,9 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overloads Overrides Sub paint(ByVal graphics As Graphics)
-        Me.f_myFontProcessor.process(graphics)
-        graphics.setColor(Me.f_RED)
+        Public Overloads Overrides Sub paint(ByVal graphics_ As Graphics)
+        Me.f_myFontProcessor.process(graphics_)
+        graphics_.setColor(Me.f_RED)
         Dim charArray As Char() = Nothing
         Dim charArray2 As Char() = Nothing
         Dim size2 As Integer = 0
@@ -74,8 +74,8 @@ Namespace AllBinary
             charArray2 = Me.f_baseRefreshHelperCharArray(index + 1)
             size2 = charArray.Length
             size3 = charArray2.Length
-            graphics.drawChars(charArray, 0, size2, 0, Me.f_yArray(index), 0)
-            graphics.drawChars(charArray2, 0, size3, size2 * Me.f_defaultStringWidth, Me.f_yArray(index + 1), 0)
+            graphics_.drawChars(charArray, 0, size2, 0, Me.f_yArray(index), 0)
+            graphics_.drawChars(charArray2, 0, size3, size2 * Me.f_defaultStringWidth, Me.f_yArray(index + 1), 0)
         jcontinue1:
             index = index - 2
         Loop

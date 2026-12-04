@@ -44,9 +44,9 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Sub addListener(ByVal collidableDestroyableDamageableLayer As CollidableDestroyableDamageableLayer)
-        If Not (Me.f_list.contains(collidableDestroyableDamageableLayer)) Then
-            Me.f_list.add(collidableDestroyableDamageableLayer)
+        Public Overridable Overloads Sub addListener(ByVal collidableDestroyableDamageableLayer_ As CollidableDestroyableDamageableLayer)
+        If Not (Me.f_list.contains(collidableDestroyableDamageableLayer_)) Then
+            Me.f_list.add(collidableDestroyableDamageableLayer_)
         End If
         End Sub
     
@@ -57,9 +57,9 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overloads Overrides Sub removeListener(ByVal eventListenerInterface As EventListenerInterface)
-        Me.f_list.remove(eventListenerInterface)
-        MyBase.removeListener(eventListenerInterface)
+        Public Overloads Overrides Sub removeListener(ByVal eventListenerInterface_ As EventListenerInterface)
+        Me.f_list.remove(eventListenerInterface_)
+        MyBase.removeListener(eventListenerInterface_)
         End Sub
     
 
@@ -68,8 +68,8 @@ Namespace AllBinary
         Dim index As Integer = Me.f_list.size()
         Do While (JR.preDec(index)) >= 0
             Try
-                Dim collidableDestroyableDamageableLayer As CollidableDestroyableDamageableLayer = CType(Me.f_list.f_objectArray(index), CollidableDestroyableDamageableLayer)
-                collidableDestroyableDamageableLayer.onDestroyed(CType(eventObject, DestroyedEvent))
+                Dim collidableDestroyableDamageableLayer_ As CollidableDestroyableDamageableLayer = CType(Me.f_list.f_objectArray(index), CollidableDestroyableDamageableLayer)
+                collidableDestroyableDamageableLayer_.onDestroyed(CType(eventObject, DestroyedEvent))
             Catch jex1 As System.Exception
                 Dim jt1 As Object = JR.throwable(jex1)
                 If TypeOf jt1 Is JException Then
@@ -87,9 +87,9 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overloads Overrides Sub process(ByVal eventObject As AllBinaryEventObject, ByVal eventListenerInterface As EventListenerInterface)
-        Dim destroyedEventListenerInterface As DestroyedEventListenerInterface = CType(eventListenerInterface, DestroyedEventListenerInterface)
-        destroyedEventListenerInterface.onDestroyed(CType(eventObject, DestroyedEvent))
+        Public Overloads Overrides Sub process(ByVal eventObject As AllBinaryEventObject, ByVal eventListenerInterface_ As EventListenerInterface)
+        Dim destroyedEventListenerInterface_ As DestroyedEventListenerInterface = CType(eventListenerInterface_, DestroyedEventListenerInterface)
+        destroyedEventListenerInterface_.onDestroyed(CType(eventObject, DestroyedEvent))
         End Sub
     End Class
 

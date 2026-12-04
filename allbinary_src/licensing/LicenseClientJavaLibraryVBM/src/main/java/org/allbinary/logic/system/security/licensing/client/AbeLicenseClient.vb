@@ -41,13 +41,13 @@ Namespace AllBinary
         Try
             Me.f_logUtil.putF(Me.f_commonStrings.f_START, Me, Me.f_commonStrings.f_GET)
             Dim xmlRpcAbeLicenseClient As XmlRpcAbeClient = New XmlRpcAbeLicenseRetrievalClient(abeClientInformation)
-            Dim abeLicenseInterface As AbeLicenseInterface = CType(xmlRpcAbeLicenseClient.[get](Nothing), AbeLicenseInterface)
-            Dim licenseId As String = abeLicenseInterface.getLicenseId()
-            Dim servers As BasicArrayList = abeLicenseInterface.getServers()
+            Dim abeLicenseInterface_ As AbeLicenseInterface = CType(xmlRpcAbeLicenseClient.[get](Nothing), AbeLicenseInterface)
+            Dim licenseId As String = abeLicenseInterface_.getLicenseId()
+            Dim servers As BasicArrayList = abeLicenseInterface_.getServers()
             Dim isNewLicenseId As Boolean = False
             Dim isBetterServerList As Boolean = False
-            Dim stringValidationUtil As StringValidationUtil = StringValidationUtil.getInstance()
-            If stringValidationUtil.isEmpty(abeClientInformation.getLicenseId()) AndAlso (Not (abeClientInformation.isSameId(licenseId))) Then
+            Dim stringValidationUtil_ As StringValidationUtil = StringValidationUtil.getInstance()
+            If stringValidationUtil_.isEmpty(abeClientInformation.getLicenseId()) AndAlso (Not (abeClientInformation.isSameId(licenseId))) Then
                 isNewLicenseId = True
             End If
             If (servers.size() >= Me.f_MINSERVERS) AndAlso abeClientInformation.isLargerOrDifferentServerList(servers) Then
@@ -61,7 +61,7 @@ Namespace AllBinary
                 abeClientInformation.init()
             End If
             Me.f_logUtil.putF(Me.f_commonStrings.f_END, Me, Me.f_commonStrings.f_GET)
-            Return abeLicenseInterface
+            Return abeLicenseInterface_
         Catch jex1 As System.Exception
             Dim jt1 As Object = JR.throwable(jex1)
             If TypeOf jt1 Is JException Then

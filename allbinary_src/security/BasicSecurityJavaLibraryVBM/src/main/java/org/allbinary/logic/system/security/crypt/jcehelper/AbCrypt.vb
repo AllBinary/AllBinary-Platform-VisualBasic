@@ -39,7 +39,7 @@ Namespace AllBinary
     
 
         Public Overridable Overloads Sub init(ByVal keyAsString As String)
-        Dim commonStrings As CommonStrings = CommonStrings.getInstance()
+        Dim commonStrings_ As CommonStrings = CommonStrings.getInstance()
         Try
             Try
                 Security.addProvider(New BouncyCastleProvider())
@@ -47,7 +47,7 @@ Namespace AllBinary
                 Dim jt2 As Object = JR.throwable(jex2)
                 If TypeOf jt2 Is JException Then
                     Dim e As JException = jt2
-                PreLogUtil.putOE(commonStrings.f_EXCEPTION, Me, commonStrings.f_INIT, e)
+                PreLogUtil.putOE(commonStrings_.f_EXCEPTION, Me, commonStrings_.f_INIT, e)
                 Else
                     Throw
                 End If
@@ -62,7 +62,7 @@ Namespace AllBinary
             Dim jt1 As Object = JR.throwable(jex1)
             If TypeOf jt1 Is JException Then
                 Dim e As JException = jt1
-            PreLogUtil.putOE("init Failed", Me, commonStrings.f_INIT, e)
+            PreLogUtil.putOE("init Failed", Me, commonStrings_.f_INIT, e)
             Else
                 Throw
             End If

@@ -38,9 +38,9 @@ Namespace AllBinary
         End Function
     
 
-        Public Overloads Overrides Sub process(ByVal eventObject As AllBinaryEventObject, ByVal eventListenerInterface As EventListenerInterface)
-        Dim boundsChangeEventListener As BoundsChangeEventListener = CType(eventListenerInterface, BoundsChangeEventListener)
-        boundsChangeEventListener.onBoundsChangeEvent(CType(eventObject, BoundsChangeEvent))
+        Public Overloads Overrides Sub process(ByVal eventObject As AllBinaryEventObject, ByVal eventListenerInterface_ As EventListenerInterface)
+        Dim boundsChangeEventListener_ As BoundsChangeEventListener = CType(eventListenerInterface_, BoundsChangeEventListener)
+        boundsChangeEventListener_.onBoundsChangeEvent(CType(eventObject, BoundsChangeEvent))
         End Sub
     End Class
 

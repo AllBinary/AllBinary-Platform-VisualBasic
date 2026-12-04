@@ -25,8 +25,8 @@ Namespace AllBinary
         Public f_animationInterfaceArray As IndexedAnimation()
     
 
-        Public Sub New(ByVal animationInterfaceArray As IndexedAnimation(), ByVal animationBehavior As AnimationBehavior)
-            MyBase.New(animationBehavior)
+        Public Sub New(ByVal animationInterfaceArray As IndexedAnimation(), ByVal animationBehavior_ As AnimationBehavior)
+            MyBase.New(animationBehavior_)
         
         Me.f_animationInterfaceArray = animationInterfaceArray
         End Sub
@@ -92,11 +92,11 @@ Namespace AllBinary
         End Function
     
 
-        Public Overloads Overrides Sub paintXY(ByVal graphics As Graphics, ByVal x As Integer, ByVal y As Integer)
+        Public Overloads Overrides Sub paintXY(ByVal graphics_ As Graphics, ByVal x As Integer, ByVal y As Integer)
         If True Then
         Dim index As Integer = Me.f_animationInterfaceArray.Length
         Do While (JR.preDec(index)) >= 0
-            Me.f_animationInterfaceArray(index).paintXY(graphics, x, y)
+            Me.f_animationInterfaceArray(index).paintXY(graphics_, x, y)
         jcontinue4:
         Loop
         End If
@@ -104,11 +104,11 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overloads Overrides Sub paintThreedXYZ(ByVal graphics As Graphics, ByVal x As Integer, ByVal y As Integer, ByVal z As Integer)
+        Public Overloads Overrides Sub paintThreedXYZ(ByVal graphics_ As Graphics, ByVal x As Integer, ByVal y As Integer, ByVal z As Integer)
         If True Then
         Dim index As Integer = Me.f_animationInterfaceArray.Length
         Do While (JR.preDec(index)) >= 0
-            Me.f_animationInterfaceArray(index).paintThreedXYZ(graphics, x, y, z)
+            Me.f_animationInterfaceArray(index).paintThreedXYZ(graphics_, x, y, z)
         jcontinue5:
         Loop
         End If
@@ -116,11 +116,11 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overloads Overrides Sub [set](ByVal gl As GL)
+        Public Overloads Overrides Sub [set](ByVal gl_ As GL)
         If True Then
         Dim index As Integer = Me.f_animationInterfaceArray.Length
         Do While (JR.preDec(index)) >= 0
-            Me.f_animationInterfaceArray(index).[set](gl)
+            Me.f_animationInterfaceArray(index).[set](gl_)
         jcontinue6:
         Loop
         End If

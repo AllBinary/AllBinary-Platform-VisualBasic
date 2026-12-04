@@ -34,19 +34,19 @@ Namespace AllBinary
         End Sub
     
 
-        Public Sub New(ByVal htmlMetaAttributeData As HtmlMetaAttributeData, ByVal label As String, ByVal attributeValue As String, ByVal contentValue As String)
+        Public Sub New(ByVal htmlMetaAttributeData_ As HtmlMetaAttributeData, ByVal label As String, ByVal attributeValue As String, ByVal contentValue As String)
             Me.jfields_MetaValidation()
         Me.f_label = label
-        If JR.equals(htmlMetaAttributeData, HtmlMetaAttributeDataFactory.getInstance().f_HTTP_EQUIV) Then
+        If JR.equals(htmlMetaAttributeData_, HtmlMetaAttributeDataFactory.getInstance().f_HTTP_EQUIV) Then
             Me.f_httpEquiv = attributeValue
-        ElseIf JR.equals(htmlMetaAttributeData, HtmlMetaAttributeDataFactory.getInstance().f_NAME) Then
+        ElseIf JR.equals(htmlMetaAttributeData_, HtmlMetaAttributeDataFactory.getInstance().f_NAME) Then
             Me.f_name = attributeValue
         End If
         Me.f_content = contentValue
         End Sub
     
 
-        Public Sub New(ByVal document As Document)
+        Public Sub New(ByVal document_ As Document)
             Me.jfields_MetaValidation()
         Throw JR.toThrow(New JException(CommonStrings.getInstance().f_NOT_IMPLEMENTED))
         End Sub
@@ -95,25 +95,25 @@ Namespace AllBinary
         End Function
     
 
-        Public Overloads Overrides Function toValidationInfoNode(ByVal document As Document) As Node
+        Public Overloads Overrides Function toValidationInfoNode(ByVal document_ As Document) As Node
         Return Nothing
         End Function
     
 
         Public Overridable Overloads Function toHashMap() As HashMap
         Dim hashMap As HashMap = StdUtil.getInstance().createHashMap()
-        Dim htmlMetaAttributeDataFactory As HtmlMetaAttributeDataFactory = HtmlMetaAttributeDataFactory.getInstance()
+        Dim htmlMetaAttributeDataFactory_ As HtmlMetaAttributeDataFactory = HtmlMetaAttributeDataFactory.getInstance()
         hashMap.put(JString.toString(HtmlMetaData.getInstance().f_LABEL), Me.f_label)
-        hashMap.put(JR.toString(htmlMetaAttributeDataFactory.f_NAME), Me.f_name)
-        hashMap.put(JR.toString(htmlMetaAttributeDataFactory.f_HTTP_EQUIV), Me.f_httpEquiv)
-        hashMap.put(JR.toString(htmlMetaAttributeDataFactory.f_CONTENT), Me.f_content)
+        hashMap.put(JR.toString(htmlMetaAttributeDataFactory_.f_NAME), Me.f_name)
+        hashMap.put(JR.toString(htmlMetaAttributeDataFactory_.f_HTTP_EQUIV), Me.f_httpEquiv)
+        hashMap.put(JR.toString(htmlMetaAttributeDataFactory_.f_CONTENT), Me.f_content)
         Return hashMap
         End Function
     
 
-        Public Overridable Overloads Function toXmlNode(ByVal document As Document) As Node
-        Dim node As Node = ModDomHelper.createNameValueNodes(document, JR.toString(HtmlMetaData.getInstance().f_NAME), Me.toHashMap())
-        Return node
+        Public Overridable Overloads Function toXmlNode(ByVal document_ As Document) As Node
+        Dim node_ As Node = ModDomHelper.createNameValueNodes(document_, JR.toString(HtmlMetaData.getInstance().f_NAME), Me.toHashMap())
+        Return node_
         End Function
 
         Private Function jimpl_DomNodeInterface_toXmlNode_1(ByVal jp0 As Document) As Node Implements DomNodeInterface.toXmlNode

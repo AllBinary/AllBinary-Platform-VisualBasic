@@ -42,19 +42,19 @@ Namespace AllBinary
         End Sub
     
 
-        Public Sub New(ByVal node As Node)
+        Public Sub New(ByVal node_ As Node)
             Me.jfields_StreetAddress()
-        Dim nameNode As Node = DomSearchHelper.getNode(StreetAddressData.f_NAME, node.getChildNodes())
+        Dim nameNode As Node = DomSearchHelper.getNode(StreetAddressData.f_NAME, node_.getChildNodes())
         Me.f_name = DomNodeHelper.getTextNodeValue(nameNode)
-        Dim streetNode As Node = DomSearchHelper.getNode(StreetAddressData.f_STREET, node.getChildNodes())
+        Dim streetNode As Node = DomSearchHelper.getNode(StreetAddressData.f_STREET, node_.getChildNodes())
         Me.f_street = DomNodeHelper.getTextNodeValue(streetNode)
-        Dim cityNode As Node = DomSearchHelper.getNode(StreetAddressData.f_CITY, node.getChildNodes())
+        Dim cityNode As Node = DomSearchHelper.getNode(StreetAddressData.f_CITY, node_.getChildNodes())
         Me.f_city = DomNodeHelper.getTextNodeValue(cityNode)
-        Dim stateNode As Node = DomSearchHelper.getNode(StreetAddressData.f_STATE, node.getChildNodes())
+        Dim stateNode As Node = DomSearchHelper.getNode(StreetAddressData.f_STATE, node_.getChildNodes())
         Me.f_state = DomNodeHelper.getTextNodeValue(stateNode)
-        Dim codeNode As Node = DomSearchHelper.getNode(StreetAddressData.f_CODE, node.getChildNodes())
+        Dim codeNode As Node = DomSearchHelper.getNode(StreetAddressData.f_CODE, node_.getChildNodes())
         Me.f_code = DomNodeHelper.getTextNodeValue(codeNode)
-        Dim countryNode As Node = DomSearchHelper.getNode(StreetAddressData.f_COUNTRY, node.getChildNodes())
+        Dim countryNode As Node = DomSearchHelper.getNode(StreetAddressData.f_COUNTRY, node_.getChildNodes())
         Me.f_country = DomNodeHelper.getTextNodeValue(countryNode)
         Me.log()
         End Sub
@@ -125,8 +125,8 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Sub setId(ByVal id As String)
-        Me.f_id = id
+        Public Overridable Overloads Sub setId(ByVal id_ As String)
+        Me.f_id = id_
         End Sub
     
 
@@ -221,28 +221,28 @@ Namespace AllBinary
         Public Overridable Overloads Function validationInfo() As String
         Dim stringBuffer As StringMaker = New StringMaker()
         stringBuffer.append("Address Failed To Validate - All fields must contain data.<br></br>")
-        Dim stringValidationUtil As StringValidationUtil = StringValidationUtil.getInstance()
-        If Not (stringValidationUtil.isValidRequired(Me.getName(), StreetAddressData.f_MIN, StreetAddressData.f_MAX)) Then
+        Dim stringValidationUtil_ As StringValidationUtil = StringValidationUtil.getInstance()
+        If Not (stringValidationUtil_.isValidRequired(Me.getName(), StreetAddressData.f_MIN, StreetAddressData.f_MAX)) Then
             stringBuffer.append("Please enter a valid name")
             stringBuffer.append("<br></br>")
         End If
-        If Not (stringValidationUtil.isValidRequired(Me.getStreet(), StreetAddressData.f_MIN, StreetAddressData.f_MAX)) Then
+        If Not (stringValidationUtil_.isValidRequired(Me.getStreet(), StreetAddressData.f_MIN, StreetAddressData.f_MAX)) Then
             stringBuffer.append("Please enter a valid street")
             stringBuffer.append("<br></br>")
         End If
-        If Not (stringValidationUtil.isValidRequired(Me.getCity(), StreetAddressData.f_MIN, StreetAddressData.f_MAX)) Then
+        If Not (stringValidationUtil_.isValidRequired(Me.getCity(), StreetAddressData.f_MIN, StreetAddressData.f_MAX)) Then
             stringBuffer.append("Please enter a valid city")
             stringBuffer.append("<br></br>")
         End If
-        If Not (stringValidationUtil.isValidRequired(Me.getState(), StreetAddressData.f_MIN, StreetAddressData.f_MAX)) Then
+        If Not (stringValidationUtil_.isValidRequired(Me.getState(), StreetAddressData.f_MIN, StreetAddressData.f_MAX)) Then
             stringBuffer.append("Please enter a valid state")
             stringBuffer.append("<br></br>")
         End If
-        If Not (stringValidationUtil.isValidRequired(Me.getCode(), StreetAddressData.f_MIN, StreetAddressData.f_MAX)) Then
+        If Not (stringValidationUtil_.isValidRequired(Me.getCode(), StreetAddressData.f_MIN, StreetAddressData.f_MAX)) Then
             stringBuffer.append("Please enter a valid zipcode")
             stringBuffer.append("<br></br>")
         End If
-        If Not (stringValidationUtil.isValidRequired(Me.getCountry(), StreetAddressData.f_MIN, StreetAddressData.f_MAX)) Then
+        If Not (stringValidationUtil_.isValidRequired(Me.getCountry(), StreetAddressData.f_MIN, StreetAddressData.f_MAX)) Then
             stringBuffer.append("Please enter a valid country")
             stringBuffer.append("<br></br>")
         End If
@@ -255,18 +255,18 @@ Namespace AllBinary
         End Function
     
 
-        Public Overloads Function toValidationInfoNode(ByVal document As Document) As Node
+        Public Overloads Function toValidationInfoNode(ByVal document_ As Document) As Node
         Try
-            Dim node As Node = document.createElement(StreetAddressData.f_FORM)
-            node.appendChild(Me.toXmlNode(document))
-            Return node
+            Dim node_ As Node = document_.createElement(StreetAddressData.f_FORM)
+            node_.appendChild(Me.toXmlNode(document_))
+            Return node_
         Catch jex1 As System.Exception
             Dim jt1 As Object = JR.throwable(jex1)
             If TypeOf jt1 Is JException Then
                 Dim e As JException = jt1
             If LogConfigTypes.f_LOGGING.contains(LogConfigTypeFactory.getInstance().f_SQLLOGGINGERROR) Then
-                Dim commonStrings As CommonStrings = CommonStrings.getInstance()
-                Me.f_logUtil.put(commonStrings.f_EXCEPTION, Me, "toValidationInfoNode", e)
+                Dim commonStrings_ As CommonStrings = CommonStrings.getInstance()
+                Me.f_logUtil.put(commonStrings_.f_EXCEPTION, Me, "toValidationInfoNode", e)
             End If
             Return Nothing
             Else
@@ -289,25 +289,25 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Function toXmlNode(ByVal document As Document) As Node
-        Dim stringUtil As StringUtil = StringUtil.getInstance()
+        Public Overridable Overloads Function toXmlNode(ByVal document_ As Document) As Node
+        Dim stringUtil_ As StringUtil = StringUtil.getInstance()
         Dim hashMap As HashMap = Me.toHashMap()
         Dim keySet As [Set] = hashMap.keySet()
         Dim keyArray As Object() = keySet.toArray()
         Dim size As Integer = keyArray.Length
-        Dim node As Node = document.createElement(StreetAddressData.f_ADDRESS)
+        Dim node_ As Node = document_.createElement(StreetAddressData.f_ADDRESS)
         If True Then
         Dim i As Integer = 0
         Do While i < size
             Dim name As String = CType(keyArray(i), String)
-            Dim value As String = stringUtil.getNonNull(CType(hashMap.[get](name), String))
-            node.appendChild(ModDomHelper.createNameValueNodes(document, name, value))
+            Dim value As String = stringUtil_.getNonNull(CType(hashMap.[get](name), String))
+            node_.appendChild(ModDomHelper.createNameValueNodes(document_, name, value))
         jcontinue1:
             i += 1
         Loop
         End If
         jbreak1:
-        Return node
+        Return node_
         End Function
     End Class
 

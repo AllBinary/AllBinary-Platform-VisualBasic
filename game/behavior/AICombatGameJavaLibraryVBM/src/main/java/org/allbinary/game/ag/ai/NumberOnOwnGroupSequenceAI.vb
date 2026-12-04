@@ -25,23 +25,23 @@ Namespace AllBinary
         Public f_numberOnSameTeam As Object()
     
 
-        Public Sub New(ByVal numberOnSameTeam As Object(), ByVal artificialIntelligenceInterface As ArtificialIntelligenceInterface(), ByVal ownerLayerInterface As AllBinaryLayer, ByVal gameInput As GameInput)
-            MyBase.New(artificialIntelligenceInterface, ownerLayerInterface, gameInput)
+        Public Sub New(ByVal numberOnSameTeam As Object(), ByVal artificialIntelligenceInterface_ As ArtificialIntelligenceInterface(), ByVal ownerLayerInterface As AllBinaryLayer, ByVal gameInput_ As GameInput)
+            MyBase.New(artificialIntelligenceInterface_, ownerLayerInterface, gameInput_)
         
         Me.f_numberOnSameTeam = numberOnSameTeam
         End Sub
     
 
-        Public Overloads Overrides Sub processAI(ByVal allBinaryLayerManager As AllBinaryLayerManager)
-        Dim layerInterface As AllBinaryLayer = Me.getOwnerLayerInterface()
+        Public Overloads Overrides Sub processAI(ByVal allBinaryLayerManager_ As AllBinaryLayerManager)
+        Dim layerInterface_ As AllBinaryLayer = Me.getOwnerLayerInterface()
         Dim index As Integer = Me.getIndex()
         If Me.f_numberOnSameTeam.Length > index Then
-            Dim size As Integer = GroupLayerManagerListener.getInstance().getGroupSizeFromInterface(layerInterface)
+            Dim size As Integer = GroupLayerManagerListener.getInstance().getGroupSizeFromInterface(layerInterface_)
             If Me.f_numberOnSameTeam(index).intValue() > size Then
                 Me.[next]()
             End If
         End If
-        MyBase.processAI(allBinaryLayerManager)
+        MyBase.processAI(allBinaryLayerManager_)
         End Sub
     End Class
 

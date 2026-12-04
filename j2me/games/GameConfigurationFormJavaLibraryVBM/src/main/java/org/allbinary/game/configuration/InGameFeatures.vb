@@ -29,11 +29,11 @@ Namespace AllBinary
 
         Public Overloads Overrides Sub init()
         Dim LABEL As String = "Screen Buttons"
-        Dim orientationData As OrientationData = OrientationData.getInstance()
-        Dim exclusiveOrientationSensorVector As BasicArrayList = CType(GameFeatureChoiceGroups.getExclusiveInstance().[get]().[get](CObj(orientationData.f_ORIENTATION_SENSOR_INPUT)), BasicArrayList)
-        Dim inGameFeatureChoiceGroups As InGameFeatureChoiceGroups = InGameFeatureChoiceGroups.getExclusiveInstance()
+        Dim orientationData_ As OrientationData = OrientationData.getInstance()
+        Dim exclusiveOrientationSensorVector As BasicArrayList = CType(GameFeatureChoiceGroups.getExclusiveInstance().[get]().[get](CObj(orientationData_.f_ORIENTATION_SENSOR_INPUT)), BasicArrayList)
+        Dim inGameFeatureChoiceGroups_ As InGameFeatureChoiceGroups = InGameFeatureChoiceGroups.getExclusiveInstance()
         If exclusiveOrientationSensorVector IsNot Nothing Then
-            Dim inGameExclusiveOrientationSensorVectorCanBeNull As Object = inGameFeatureChoiceGroups.[get]().[get](CObj(orientationData.f_ORIENTATION_SENSOR_INPUT))
+            Dim inGameExclusiveOrientationSensorVectorCanBeNull As Object = inGameFeatureChoiceGroups_.[get]().[get](CObj(orientationData_.f_ORIENTATION_SENSOR_INPUT))
             If inGameExclusiveOrientationSensorVectorCanBeNull Is Nothing Then
                 Me.addToInGameMenu()
             Else
@@ -43,31 +43,31 @@ Namespace AllBinary
                 End If
             End If
         End If
-        Dim features As Features = Features.getInstance()
-        If (features.isFeature(TouchFeatureFactory.getInstance().f_SHOW_SCREEN_BUTTONS) OrElse features.isFeature(TouchFeatureFactory.getInstance().f_AUTO_HIDE_SHOW_SCREEN_BUTTONS)) OrElse features.isFeature(TouchFeatureFactory.getInstance().f_HIDE_SCREEN_BUTTONS) Then
+        Dim features_ As Features = Features.getInstance()
+        If (features_.isFeature(TouchFeatureFactory.getInstance().f_SHOW_SCREEN_BUTTONS) OrElse features_.isFeature(TouchFeatureFactory.getInstance().f_AUTO_HIDE_SHOW_SCREEN_BUTTONS)) OrElse features_.isFeature(TouchFeatureFactory.getInstance().f_HIDE_SCREEN_BUTTONS) Then
             Dim exclusiveScreenButtonsVector As BasicArrayList = New BasicArrayListD()
-            Dim touchFeatureFactory As TouchFeatureFactory = TouchFeatureFactory.getInstance()
-            exclusiveScreenButtonsVector.add(touchFeatureFactory.f_AUTO_HIDE_SHOW_SCREEN_BUTTONS)
-            exclusiveScreenButtonsVector.add(touchFeatureFactory.f_SHOW_SCREEN_BUTTONS)
-            exclusiveScreenButtonsVector.add(touchFeatureFactory.f_HIDE_SCREEN_BUTTONS)
-            inGameFeatureChoiceGroups.add(LABEL, exclusiveScreenButtonsVector)
+            Dim touchFeatureFactory_ As TouchFeatureFactory = TouchFeatureFactory.getInstance()
+            exclusiveScreenButtonsVector.add(touchFeatureFactory_.f_AUTO_HIDE_SHOW_SCREEN_BUTTONS)
+            exclusiveScreenButtonsVector.add(touchFeatureFactory_.f_SHOW_SCREEN_BUTTONS)
+            exclusiveScreenButtonsVector.add(touchFeatureFactory_.f_HIDE_SCREEN_BUTTONS)
+            inGameFeatureChoiceGroups_.add(LABEL, exclusiveScreenButtonsVector)
         End If
         End Sub
     
 
         Public Overloads Sub addToInGameMenu()
-        Dim orientationData As OrientationData = OrientationData.getInstance()
+        Dim orientationData_ As OrientationData = OrientationData.getInstance()
         Dim inGameExclusiveOrientationSensorVector As BasicArrayList = New BasicArrayListD()
         inGameExclusiveOrientationSensorVector.add(SensorFeatureFactory.getInstance().f_ORIENTATION_SENSORS)
         inGameExclusiveOrientationSensorVector.add(SensorFeatureFactory.getInstance().f_NO_ORIENTATION)
-        InGameFeatureChoiceGroups.getExclusiveInstance().add(orientationData.f_ORIENTATION_SENSOR_INPUT, inGameExclusiveOrientationSensorVector)
+        InGameFeatureChoiceGroups.getExclusiveInstance().add(orientationData_.f_ORIENTATION_SENSOR_INPUT, inGameExclusiveOrientationSensorVector)
         End Sub
     
 
         Public Overridable Overloads Function isAny() As Boolean
-        Dim features As Features = Features.getInstance()
-        Dim touchFeatureFactory As TouchFeatureFactory = TouchFeatureFactory.getInstance()
-        If (features.isFeature(touchFeatureFactory.f_SHOW_SCREEN_BUTTONS) OrElse features.isFeature(touchFeatureFactory.f_AUTO_HIDE_SHOW_SCREEN_BUTTONS)) OrElse features.isFeature(touchFeatureFactory.f_HIDE_SCREEN_BUTTONS) Then
+        Dim features_ As Features = Features.getInstance()
+        Dim touchFeatureFactory_ As TouchFeatureFactory = TouchFeatureFactory.getInstance()
+        If (features_.isFeature(touchFeatureFactory_.f_SHOW_SCREEN_BUTTONS) OrElse features_.isFeature(touchFeatureFactory_.f_AUTO_HIDE_SHOW_SCREEN_BUTTONS)) OrElse features_.isFeature(touchFeatureFactory_.f_HIDE_SCREEN_BUTTONS) Then
             Return True
         End If
         Dim exclusiveOrientationSensorVector As BasicArrayList = CType(GameFeatureChoiceGroups.getExclusiveInstance().[get]().[get](CObj(OrientationData.getInstance().f_ORIENTATION_SENSOR_INPUT)), BasicArrayList)

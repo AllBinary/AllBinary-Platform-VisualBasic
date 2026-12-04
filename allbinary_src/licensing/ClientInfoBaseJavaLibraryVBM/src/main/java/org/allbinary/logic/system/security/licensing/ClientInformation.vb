@@ -96,20 +96,20 @@ Namespace AllBinary
     
 
         Public Overridable Overloads Function toHashtable() As ABHashtable
-        Dim abeClientInformationData As AbeClientInformationData = AbeClientInformationData.getInstance()
-        Dim genericOperatingSystem As GenericOperatingSystem = Me.getOperatingSystemInterface()
+        Dim abeClientInformationData_ As AbeClientInformationData = AbeClientInformationData.getInstance()
+        Dim genericOperatingSystem_ As GenericOperatingSystem = Me.getOperatingSystemInterface()
         Dim clientInfoHashtable As ABHashtable = StdUtil.getInstance().createHashtable()
-        clientInfoHashtable.put(abeClientInformationData.f_NAME, Me.f_name)
-        clientInfoHashtable.put(abeClientInformationData.f_VERSION, Me.f_version)
-        clientInfoHashtable.put(abeClientInformationData.f_SPECIALNAME, Me.f_specialName)
-        clientInfoHashtable.put(abeClientInformationData.f_LICENSEID, Me.getLicenseId())
-        clientInfoHashtable.put(abeClientInformationData.f_OSNAME, genericOperatingSystem.getName())
-        clientInfoHashtable.put(abeClientInformationData.f_OSARCH, genericOperatingSystem.getArch())
-        clientInfoHashtable.put(abeClientInformationData.f_OSVERSION, genericOperatingSystem.getVersion())
-        clientInfoHashtable.put(abeClientInformationData.f_OS, JR.toString(genericOperatingSystem))
-        Dim hardwareInterface As HardwareInterface = SystemHardwareFactory.getInstance().getInstance(genericOperatingSystem)
-        Dim hardwareString As String = JR.toString(hardwareInterface)
-        clientInfoHashtable.put(abeClientInformationData.f_HARDWARE, hardwareString)
+        clientInfoHashtable.put(abeClientInformationData_.f_NAME, Me.f_name)
+        clientInfoHashtable.put(abeClientInformationData_.f_VERSION, Me.f_version)
+        clientInfoHashtable.put(abeClientInformationData_.f_SPECIALNAME, Me.f_specialName)
+        clientInfoHashtable.put(abeClientInformationData_.f_LICENSEID, Me.getLicenseId())
+        clientInfoHashtable.put(abeClientInformationData_.f_OSNAME, genericOperatingSystem_.getName())
+        clientInfoHashtable.put(abeClientInformationData_.f_OSARCH, genericOperatingSystem_.getArch())
+        clientInfoHashtable.put(abeClientInformationData_.f_OSVERSION, genericOperatingSystem_.getVersion())
+        clientInfoHashtable.put(abeClientInformationData_.f_OS, JR.toString(genericOperatingSystem_))
+        Dim hardwareInterface_ As HardwareInterface = SystemHardwareFactory.getInstance().getInstance(genericOperatingSystem_)
+        Dim hardwareString As String = JR.toString(hardwareInterface_)
+        clientInfoHashtable.put(abeClientInformationData_.f_HARDWARE, hardwareString)
         Return clientInfoHashtable
         End Function
     
@@ -164,8 +164,8 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Sub setOperatingSystemInterface(ByVal operatingSystemInterface As GenericOperatingSystem)
-        Me.f_operatingSystemInterface = operatingSystemInterface
+        Public Overridable Overloads Sub setOperatingSystemInterface(ByVal operatingSystemInterface_ As GenericOperatingSystem)
+        Me.f_operatingSystemInterface = operatingSystemInterface_
         End Sub
     
 

@@ -34,9 +34,9 @@ Namespace AllBinary
         End Sub
     
 
-        Public Sub New(ByVal transformInfoInterface As TransformInfoInterface)
+        Public Sub New(ByVal transformInfoInterface_ As TransformInfoInterface)
             Me.jfields_TransformInfoObjectConfig()
-        Me.f_ownerTransformInfoInterface = transformInfoInterface
+        Me.f_ownerTransformInfoInterface = transformInfoInterface_
         Me.createDocument()
         If LogConfigTypes.f_LOGGING.contains(LogConfigTypeFactory.getInstance().f_VIEW) Then
             Dim stringBuffer As StringMaker = New StringMaker()
@@ -53,13 +53,13 @@ Namespace AllBinary
         End Sub
     
 
-        Public Sub New(ByVal transformInfoInterface As TransformInfoInterface, ByVal document As Document)
+        Public Sub New(ByVal transformInfoInterface_ As TransformInfoInterface, ByVal document_ As Document)
             Me.jfields_TransformInfoObjectConfig()
-        Me.f_ownerTransformInfoInterface = transformInfoInterface
-        Me.f_document = document
-        Dim node As Node = DomSearchHelper.getNodeNoThrow(OutputTypeData.getInstance().f_NAME, Me.getRootNode().getChildNodes())
-        If node IsNot Nothing Then
-            Me.setOutputTypeName(DomNodeHelper.getTextNodeValue(node))
+        Me.f_ownerTransformInfoInterface = transformInfoInterface_
+        Me.f_document = document_
+        Dim node_ As Node = DomSearchHelper.getNodeNoThrow(OutputTypeData.getInstance().f_NAME, Me.getRootNode().getChildNodes())
+        If node_ IsNot Nothing Then
+            Me.setOutputTypeName(DomNodeHelper.getTextNodeValue(node_))
         End If
         If LogConfigTypes.f_LOGGING.contains(LogConfigTypeFactory.getInstance().f_VIEW) Then
             Dim stringBuffer As StringMaker = New StringMaker()
@@ -76,9 +76,9 @@ Namespace AllBinary
         End Sub
     
 
-        Public Sub New(ByVal transformInfoInterface As TransformInfoInterface, ByVal name As String, ByVal type As String)
+        Public Sub New(ByVal transformInfoInterface_ As TransformInfoInterface, ByVal name As String, ByVal type As String)
             Me.jfields_TransformInfoObjectConfig()
-        Me.f_ownerTransformInfoInterface = transformInfoInterface
+        Me.f_ownerTransformInfoInterface = transformInfoInterface_
         Me.createDocument()
         Dim configNameAttr As Attr = Me.f_document.createAttribute(TransformInfoObjectConfigData.getInstance().f_NAME)
         configNameAttr.setValue(name)
@@ -116,12 +116,12 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Sub setDocument(ByVal document As Document)
-        Me.f_document = document
+        Public Overridable Overloads Sub setDocument(ByVal document_ As Document)
+        Me.f_document = document_
         End Sub
     
 
-        Public Overridable Overloads Function containsView(ByVal transformInfoInterface As TransformInfoInterface) As Boolean
+        Public Overridable Overloads Function containsView(ByVal transformInfoInterface_ As TransformInfoInterface) As Boolean
         Dim objectConfigNode As Node = Me.f_document.getElementsByTagName(TransformInfoObjectConfigData.getInstance().f_NAME).item(0)
         Dim viewNodeList As NodeList = objectConfigNode.getChildNodes()
         Dim numberOfViews As Integer = viewNodeList.getLength()
@@ -131,7 +131,7 @@ Namespace AllBinary
             Dim viewNode As Node = viewNodeList.item(index)
             Dim viewAttributes As NamedNodeMap = viewNode.getAttributes()
             Dim attrNode As Attr = CType(viewAttributes.getNamedItem(TransformInfoData.getInstance().f_NAME), Attr)
-            If JString.compareTo(transformInfoInterface.getName(), attrNode.getValue()) = 0 Then
+            If JString.compareTo(transformInfoInterface_.getName(), attrNode.getValue()) = 0 Then
                 Return True
             End If
         jcontinue1:
@@ -216,25 +216,25 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Function getTransformsGroup(ByVal group As String) As BasicArrayList
+        Public Overridable Overloads Function getTransformsGroup(ByVal group_u0 As String) As BasicArrayList
         If LogConfigTypes.f_LOGGING.contains(LogConfigTypeFactory.getInstance().f_VIEW) Then
-            Me.f_logUtil.putF("Started: " & JR.str(group), Me, "getTransformsGroup()")
+            Me.f_logUtil.putF("Started: " & JR.str(group_u0), Me, "getTransformsGroup()")
         End If
         Dim viewVector As BasicArrayList = New BasicArrayListD()
-        Dim GROUP As String = TransformInfosData.getInstance().f_GROUP
-        Dim componentsNodeList As NodeList = Me.f_document.getElementsByTagName(GROUP)
+        Dim GROUP_u5 As String = TransformInfosData.getInstance().f_GROUP
+        Dim componentsNodeList As NodeList = Me.f_document.getElementsByTagName(GROUP_u5)
         If (componentsNodeList IsNot Nothing) AndAlso (componentsNodeList.getLength() > 0) Then
             Dim componentsNode As Node = componentsNodeList.item(0)
             Dim length As Integer = componentsNodeList.getLength()
             If True Then
             Dim index As Integer = 0
             Do While index < length
-                Dim node As Node = componentsNodeList.item(index)
-                Dim attributes As NamedNodeMap = node.getAttributes()
-                Dim attrNode As Attr = CType(attributes.getNamedItem(GROUP), Attr)
+                Dim node_ As Node = componentsNodeList.item(index)
+                Dim attributes As NamedNodeMap = node_.getAttributes()
+                Dim attrNode As Attr = CType(attributes.getNamedItem(GROUP_u5), Attr)
                 Dim value As String = attrNode.getValue()
-                If JString.compareTo(value, group) = 0 Then
-                    componentsNode = node
+                If JString.compareTo(value, group_u0) = 0 Then
+                    componentsNode = node_
                     GoTo jbreak4
                 End If
             jcontinue4:
@@ -307,20 +307,20 @@ Namespace AllBinary
     
 
         Public Overridable Overloads Function getInputOutputTypeName() As String
-        Dim node As Node = DomSearchHelper.getNode(InputOutputTypeData.getInstance().f_NAME, Me.getRootNode().getChildNodes())
-        Return DomNodeHelper.getTextNodeValue(node)
+        Dim node_ As Node = DomSearchHelper.getNode(InputOutputTypeData.getInstance().f_NAME, Me.getRootNode().getChildNodes())
+        Return DomNodeHelper.getTextNodeValue(node_)
         End Function
     
 
         Public Overridable Overloads Function getInputOutputTypeFile() As String
-        Dim node As Node = DomSearchHelper.getNode(InputOutputTypeData.getInstance().f_FILE, Me.getRootNode().getChildNodes())
-        Return DomNodeHelper.getTextNodeValue(node)
+        Dim node_ As Node = DomSearchHelper.getNode(InputOutputTypeData.getInstance().f_FILE, Me.getRootNode().getChildNodes())
+        Return DomNodeHelper.getTextNodeValue(node_)
         End Function
     
 
         Public Overridable Overloads Function getImportUriPath() As String
-        Dim node As Node = DomSearchHelper.getNode(XslData.getInstance().f_ROOT_IMPORT_URI, Me.getRootNode().getChildNodes())
-        Return DomNodeHelper.getTextNodeValue(node)
+        Dim node_ As Node = DomSearchHelper.getNode(XslData.getInstance().f_ROOT_IMPORT_URI, Me.getRootNode().getChildNodes())
+        Return DomNodeHelper.getTextNodeValue(node_)
         End Function
     
 

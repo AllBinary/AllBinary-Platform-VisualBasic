@@ -50,42 +50,42 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Sub setClassLoader(ByVal classLoader As ClassLoader)
-        Me.f_logUtil.putF(JR.toString(New StringMaker().append("Resource Loader: ").append(JR.getClass(classLoader))), Me, "setClassLoader")
-        ResourceUtil.f_classLoader = classLoader
+        Public Overridable Overloads Sub setClassLoader(ByVal classLoader_ As ClassLoader)
+        Me.f_logUtil.putF(JR.toString(New StringMaker().append("Resource Loader: ").append(JR.getClass(classLoader_))), Me, "setClassLoader")
+        ResourceUtil.f_classLoader = classLoader_
         End Sub
     
 
         Public Overridable Overloads Function getResourceAsStream(ByVal resource As String) As InputStream
-        Dim inputStream As InputStream = Me.getResourceAsStreamAtStart(resource, 2)
-        If inputStream Is Nothing Then
-            inputStream = Me.getResourceAsStreamAtStart(resource, 1)
-            If inputStream Is Nothing Then
+        Dim inputStream_ As InputStream = Me.getResourceAsStreamAtStart(resource, 2)
+        If inputStream_ Is Nothing Then
+            inputStream_ = Me.getResourceAsStreamAtStart(resource, 1)
+            If inputStream_ Is Nothing Then
                 Throw JR.toThrow(New JException(JR.toString(New StringMaker().append("Unable to obtain: ").append(resource))))
             End If
         End If
-        Return inputStream
+        Return inputStream_
         End Function
     
 
         Public Overloads Function getResourceAsStreamAtStart(ByVal resource As String, ByVal startIndex As Integer) As InputStream
-        Dim commonSeps As CommonSeps = CommonSeps.getInstance()
-        Dim index As Integer = JString.indexOf(resource, commonSeps.f_COLON)
+        Dim commonSeps_ As CommonSeps = CommonSeps.getInstance()
+        Dim index As Integer = JString.indexOf(resource, commonSeps_.f_COLON)
         Dim resourcePath As String = JString.substring(resource, index + startIndex)
-        Dim inputStream As InputStream = JR.getResourceAsStream(resourcePath)
-        If inputStream IsNot Nothing Then
-            Return inputStream
+        Dim inputStream_ As InputStream = JR.getResourceAsStream(resourcePath)
+        If inputStream_ IsNot Nothing Then
+            Return inputStream_
         End If
-        Dim classLoader As ClassLoader = CType(ResourceUtil.f_classLoader, ClassLoader)
-        inputStream = classLoader.getResourceAsStream(resourcePath)
-        If inputStream IsNot Nothing Then
-            Return inputStream
+        Dim classLoader_ As ClassLoader = CType(ResourceUtil.f_classLoader, ClassLoader)
+        inputStream_ = classLoader_.getResourceAsStream(resourcePath)
+        If inputStream_ IsNot Nothing Then
+            Return inputStream_
         End If
-        inputStream = Thread.currentThread().getContextClassLoader().getResourceAsStream(resourcePath)
-        If inputStream IsNot Nothing Then
-            Return inputStream
+        inputStream_ = Thread.currentThread().getContextClassLoader().getResourceAsStream(resourcePath)
+        If inputStream_ IsNot Nothing Then
+            Return inputStream_
         End If
-        Return inputStream
+        Return inputStream_
         End Function
     
 

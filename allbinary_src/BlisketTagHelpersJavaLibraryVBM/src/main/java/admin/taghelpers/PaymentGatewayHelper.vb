@@ -55,9 +55,9 @@ Namespace AllBinary
 
         Public Overridable Overloads Function insert() As String
         Try
-            Dim paymentGatewayInterface As PaymentGatewayInterface = New PaymentGatewayInterfaceFactory().getInstance(Me.f_httpServletRequest)
-            paymentGatewayInterface.setStoreName(Me.f_weblisketSession.getStoreName())
-            PaymentGatewayEntityFactory.getInstance().add(paymentGatewayInterface)
+            Dim paymentGatewayInterface_ As PaymentGatewayInterface = New PaymentGatewayInterfaceFactory().getInstance(Me.f_httpServletRequest)
+            paymentGatewayInterface_.setStoreName(Me.f_weblisketSession.getStoreName())
+            PaymentGatewayEntityFactory.getInstance().add(paymentGatewayInterface_)
             Dim success As String = "Successfully Added New Payment Gateway"
             If LogConfigTypes.f_LOGGING.contains(LogConfigTypeFactory.getInstance().f_SQLTAGS) Then
                 Me.f_logUtil.putF(success, Me, "insert()")
@@ -81,17 +81,17 @@ Namespace AllBinary
 
         Public Overridable Overloads Function update() As String
         Try
-            Dim paymentGatewayInterface As PaymentGatewayInterface = New PaymentGatewayInterfaceFactory().getInstance(Me.f_httpServletRequest)
-            paymentGatewayInterface.setStoreName(Me.f_weblisketSession.getStoreName())
+            Dim paymentGatewayInterface_ As PaymentGatewayInterface = New PaymentGatewayInterfaceFactory().getInstance(Me.f_httpServletRequest)
+            paymentGatewayInterface_.setStoreName(Me.f_weblisketSession.getStoreName())
             If LogConfigTypes.f_LOGGING.contains(LogConfigTypeFactory.getInstance().f_SQLTAGS) Then
                 Dim stringBuffer As StringMaker = New StringMaker()
                 stringBuffer.append("Gateway Name: ")
-                stringBuffer.append(paymentGatewayInterface.getName())
+                stringBuffer.append(paymentGatewayInterface_.getName())
                 stringBuffer.append(" HashMap=")
-                stringBuffer.append(JR.toString(paymentGatewayInterface.toHashMap(True)))
+                stringBuffer.append(JR.toString(paymentGatewayInterface_.toHashMap(True)))
                 Me.f_logUtil.putF(JR.toString(stringBuffer), Me, "update()")
             End If
-            PaymentGatewayEntityFactory.getInstance().update(paymentGatewayInterface)
+            PaymentGatewayEntityFactory.getInstance().update(paymentGatewayInterface_)
             Dim success As String = "Successfully Updated Payment Gateway information"
             If LogConfigTypes.f_LOGGING.contains(LogConfigTypeFactory.getInstance().f_SQLTAGS) Then
                 Me.f_logUtil.putF(success, Me, "update()")
@@ -115,10 +115,10 @@ Namespace AllBinary
 
         Public Overridable Overloads Function delete() As String
         Try
-            Dim paymentGatewayInterface As PaymentGatewayInterface = New PaymentGatewayInterfaceFactory().getInstance(Me.f_httpServletRequest)
-            paymentGatewayInterface.setStoreName(Me.f_weblisketSession.getStoreName())
-            Dim storeName As String = paymentGatewayInterface.getStoreName()
-            Dim gatewayName As String = paymentGatewayInterface.getName()
+            Dim paymentGatewayInterface_ As PaymentGatewayInterface = New PaymentGatewayInterfaceFactory().getInstance(Me.f_httpServletRequest)
+            paymentGatewayInterface_.setStoreName(Me.f_weblisketSession.getStoreName())
+            Dim storeName As String = paymentGatewayInterface_.getStoreName()
+            Dim gatewayName As String = paymentGatewayInterface_.getName()
             PaymentGatewayEntityFactory.getInstance().remove(storeName, BasicPaymentTypeUtil.getInstance().[get](gatewayName))
             Dim stringBuffer As StringMaker = New StringMaker()
             stringBuffer.append("Successfully Removed payment gateway where store name=")

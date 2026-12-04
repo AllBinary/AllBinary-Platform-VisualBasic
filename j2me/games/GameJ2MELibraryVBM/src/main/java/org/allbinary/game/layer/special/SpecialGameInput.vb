@@ -51,35 +51,35 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Sub fire(ByVal layerManager As AllBinaryLayerManager, ByVal gameKeyEvent As GameKeyEvent)
+        Public Overridable Overloads Sub fire(ByVal layerManager_ As AllBinaryLayerManager, ByVal gameKeyEvent_ As GameKeyEvent)
         End Sub
     
 
-        Public Overridable Overloads Sub special1(ByVal layerManager As AllBinaryLayerManager, ByVal gameKeyEvent As GameKeyEvent)
+        Public Overridable Overloads Sub special1(ByVal layerManager_ As AllBinaryLayerManager, ByVal gameKeyEvent_ As GameKeyEvent)
         End Sub
     
 
-        Public Overridable Overloads Sub special2(ByVal layerManager As AllBinaryLayerManager, ByVal gameKeyEvent As GameKeyEvent)
+        Public Overridable Overloads Sub special2(ByVal layerManager_ As AllBinaryLayerManager, ByVal gameKeyEvent_ As GameKeyEvent)
         End Sub
     
 
-        Public Overridable Overloads Sub special3(ByVal layerManager As AllBinaryLayerManager, ByVal gameKeyEvent As GameKeyEvent)
+        Public Overridable Overloads Sub special3(ByVal layerManager_ As AllBinaryLayerManager, ByVal gameKeyEvent_ As GameKeyEvent)
         End Sub
     
 
-        Public Overridable Overloads Sub special4(ByVal layerManager As AllBinaryLayerManager, ByVal gameKeyEvent As GameKeyEvent)
+        Public Overridable Overloads Sub special4(ByVal layerManager_ As AllBinaryLayerManager, ByVal gameKeyEvent_ As GameKeyEvent)
         End Sub
     
 
-        Public Overridable Overloads Sub special5(ByVal layerManager As AllBinaryLayerManager, ByVal gameKeyEvent As GameKeyEvent)
+        Public Overridable Overloads Sub special5(ByVal layerManager_ As AllBinaryLayerManager, ByVal gameKeyEvent_ As GameKeyEvent)
         End Sub
     
 
-        Public Overridable Overloads Sub paint(ByVal graphics As Graphics)
+        Public Overridable Overloads Sub paint(ByVal graphics_ As Graphics)
         End Sub
     
 
-        Public Overridable Overloads Sub paintThreed(ByVal graphics As Graphics)
+        Public Overridable Overloads Sub paintThreed(ByVal graphics_ As Graphics)
         End Sub
 
         Private Sub jimpl_SpecialGameInputInterface_up_1() Implements SpecialGameInputInterface.up

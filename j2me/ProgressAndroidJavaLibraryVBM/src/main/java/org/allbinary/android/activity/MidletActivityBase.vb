@@ -28,7 +28,7 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Sub onGameFeatureChange(ByVal gameFeatureEvent As GameFeatureEvent)
+        Public Overridable Overloads Sub onGameFeatureChange(ByVal gameFeatureEvent_ As GameFeatureEvent)
         End Sub
     
 
@@ -36,7 +36,7 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Sub onGameInitialized(ByVal gameInitializedEvent As GameInitializedEvent)
+        Public Overridable Overloads Sub onGameInitialized(ByVal gameInitializedEvent_ As GameInitializedEvent)
         End Sub
     
 

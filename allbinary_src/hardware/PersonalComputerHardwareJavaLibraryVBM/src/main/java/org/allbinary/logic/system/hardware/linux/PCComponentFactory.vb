@@ -45,24 +45,24 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Function getInstance(ByVal component As String, ByVal componentData As String) As HardwareComponentInterface
+        Public Overridable Overloads Function getInstance(ByVal component_ As String, ByVal componentData As String) As HardwareComponentInterface
         Try
-            If component IsNot Nothing Then
-                If JString.compareTo(component, JR.toString(Me.f_componentFactory.f_ETHERNET)) = 0 Then
+            If component_ IsNot Nothing Then
+                If JString.compareTo(component_, JR.toString(Me.f_componentFactory.f_ETHERNET)) = 0 Then
                     Return CType(New Ethernet(componentData), HardwareComponentInterface)
-                ElseIf JString.compareTo(component, JR.toString(Me.f_componentFactory.f_BRIDGE)) = 0 Then
+                ElseIf JString.compareTo(component_, JR.toString(Me.f_componentFactory.f_BRIDGE)) = 0 Then
                     Return CType(New Bridge(componentData), HardwareComponentInterface)
-                ElseIf JString.compareTo(component, JR.toString(Me.f_componentFactory.f_IDE)) = 0 Then
+                ElseIf JString.compareTo(component_, JR.toString(Me.f_componentFactory.f_IDE)) = 0 Then
                     Return CType(New HardDriveController(componentData), HardwareComponentInterface)
-                ElseIf JString.compareTo(component, JR.toString(Me.f_componentFactory.f_MULTIMEDIA)) = 0 Then
+                ElseIf JString.compareTo(component_, JR.toString(Me.f_componentFactory.f_MULTIMEDIA)) = 0 Then
                     Return CType(New Media(componentData), HardwareComponentInterface)
-                ElseIf JString.compareTo(component, JR.toString(Me.f_componentFactory.f_SCSI)) = 0 Then
+                ElseIf JString.compareTo(component_, JR.toString(Me.f_componentFactory.f_SCSI)) = 0 Then
                     Return CType(New HardDriveController(componentData), HardwareComponentInterface)
-                ElseIf JString.compareTo(component, JR.toString(Me.f_componentFactory.f_USB)) = 0 Then
+                ElseIf JString.compareTo(component_, JR.toString(Me.f_componentFactory.f_USB)) = 0 Then
                     Return CType(New Usb(componentData), HardwareComponentInterface)
-                ElseIf JString.compareTo(component, JR.toString(Me.f_componentFactory.f_VGA)) = 0 Then
+                ElseIf JString.compareTo(component_, JR.toString(Me.f_componentFactory.f_VGA)) = 0 Then
                     Return CType(New Video(componentData), HardwareComponentInterface)
-                ElseIf JString.compareTo(component, JR.toString(Me.f_componentFactory.f_PCI)) = 0 Then
+                ElseIf JString.compareTo(component_, JR.toString(Me.f_componentFactory.f_PCI)) = 0 Then
                     Return CType(New PCI(componentData), HardwareComponentInterface)
                 End If
             End If
@@ -71,11 +71,11 @@ Namespace AllBinary
             Dim jt1 As Object = JR.throwable(jex1)
             If TypeOf jt1 Is JException Then
                 Dim e As JException = jt1
-            Dim commonStrings As CommonStrings = CommonStrings.getInstance()
+            Dim commonStrings_ As CommonStrings = CommonStrings.getInstance()
             If LogConfigTypes.f_LOGGING.contains(LogConfigTypeFactory.getInstance().f_FACTORYERROR) Then
-                Me.f_logUtil.put(commonStrings.f_EXCEPTION, Me, commonStrings.f_GET_INSTANCE, e)
+                Me.f_logUtil.put(commonStrings_.f_EXCEPTION, Me, commonStrings_.f_GET_INSTANCE, e)
             End If
-            Return New Unknown(commonStrings.f_EXCEPTION)
+            Return New Unknown(commonStrings_.f_EXCEPTION)
             Else
                 Throw
             End If
@@ -83,22 +83,22 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Function getComponentType(ByVal component As String) As String
-        If JString.indexOf(component, JR.toString(Me.f_componentFactory.f_ETHERNET)) >= 0 Then
+        Public Overridable Overloads Function getComponentType(ByVal component_ As String) As String
+        If JString.indexOf(component_, JR.toString(Me.f_componentFactory.f_ETHERNET)) >= 0 Then
             Return JR.toString(Me.f_componentFactory.f_ETHERNET)
-        ElseIf JString.indexOf(component, JR.toString(Me.f_componentFactory.f_BRIDGE)) >= 0 Then
+        ElseIf JString.indexOf(component_, JR.toString(Me.f_componentFactory.f_BRIDGE)) >= 0 Then
             Return JR.toString(Me.f_componentFactory.f_BRIDGE)
-        ElseIf JString.indexOf(component, JR.toString(Me.f_componentFactory.f_IDE)) >= 0 Then
+        ElseIf JString.indexOf(component_, JR.toString(Me.f_componentFactory.f_IDE)) >= 0 Then
             Return JR.toString(Me.f_componentFactory.f_IDE)
-        ElseIf JString.indexOf(component, JR.toString(Me.f_componentFactory.f_MULTIMEDIA)) >= 0 Then
+        ElseIf JString.indexOf(component_, JR.toString(Me.f_componentFactory.f_MULTIMEDIA)) >= 0 Then
             Return JR.toString(Me.f_componentFactory.f_MULTIMEDIA)
-        ElseIf JString.indexOf(component, JR.toString(Me.f_componentFactory.f_SCSI)) >= 0 Then
+        ElseIf JString.indexOf(component_, JR.toString(Me.f_componentFactory.f_SCSI)) >= 0 Then
             Return JR.toString(Me.f_componentFactory.f_SCSI)
-        ElseIf JString.indexOf(component, JR.toString(Me.f_componentFactory.f_USB)) >= 0 Then
+        ElseIf JString.indexOf(component_, JR.toString(Me.f_componentFactory.f_USB)) >= 0 Then
             Return JR.toString(Me.f_componentFactory.f_USB)
-        ElseIf JString.indexOf(component, JR.toString(Me.f_componentFactory.f_VGA)) >= 0 Then
+        ElseIf JString.indexOf(component_, JR.toString(Me.f_componentFactory.f_VGA)) >= 0 Then
             Return JR.toString(Me.f_componentFactory.f_VGA)
-        ElseIf JString.compareTo(component, JR.toString(Me.f_componentFactory.f_PCI)) = 0 Then
+        ElseIf JString.compareTo(component_, JR.toString(Me.f_componentFactory.f_PCI)) = 0 Then
             Return JR.toString(Me.f_componentFactory.f_PCI)
         End If
         Return JR.toString(Me.f_componentFactory.f_UNKNOWN)

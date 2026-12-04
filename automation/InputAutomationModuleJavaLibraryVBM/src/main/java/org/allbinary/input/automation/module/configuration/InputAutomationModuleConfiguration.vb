@@ -38,9 +38,9 @@ Namespace AllBinary
         End Sub
     
 
-        Public Sub New(ByVal abeClientInformation As AbeClientInformationInterface, ByVal node As Node)
+        Public Sub New(ByVal abeClientInformation As AbeClientInformationInterface, ByVal node_ As Node)
             Me.jfields_InputAutomationModuleConfiguration()
-        Me.init(abeClientInformation, node)
+        Me.init(abeClientInformation, node_)
         End Sub
     
 
@@ -59,8 +59,8 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Sub init(ByVal abeClientInformation As AbeClientInformationInterface, ByVal node As Node)
-        Dim nodeList As NodeList = node.getChildNodes()
+        Public Overridable Overloads Sub init(ByVal abeClientInformation As AbeClientInformationInterface, ByVal node_ As Node)
+        Dim nodeList As NodeList = node_.getChildNodes()
         If nodeList IsNot Nothing Then
             Dim classNameNode As Node = DomSearchHelper.getNode(DynamicObjectData.f_NAME, nodeList)
             If classNameNode IsNot Nothing Then
@@ -93,11 +93,11 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Function toDomNode(ByVal document As Document) As Node
-        Dim node As Node = document.createElement(InputAutomationModuleData.f_NAME)
-        Dim classNameNode As Node = ModDomHelper.createTextNode(document, DynamicObjectData.f_NAME, Me.getClassName())
-        node.appendChild(classNameNode)
-        Return node
+        Public Overridable Overloads Function toDomNode(ByVal document_ As Document) As Node
+        Dim node_ As Node = document_.createElement(InputAutomationModuleData.f_NAME)
+        Dim classNameNode As Node = ModDomHelper.createTextNode(document_, DynamicObjectData.f_NAME, Me.getClassName())
+        node_.appendChild(classNameNode)
+        Return node_
         End Function
     
 

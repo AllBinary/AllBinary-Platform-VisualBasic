@@ -48,14 +48,14 @@ Namespace AllBinary
         Public Overridable Overloads Sub getNext(ByVal data As Object())
         Dim length As Integer = data.Length
         Dim i As Integer = length - 1
-        Dim tsUtil As TsUtil = TsUtil.getInstance()
-        Do While tsUtil.hashCode(data(i - 1)) >= tsUtil.hashCode(data(i))
+        Dim tsUtil_ As TsUtil = TsUtil.getInstance()
+        Do While tsUtil_.hashCode(data(i - 1)) >= tsUtil_.hashCode(data(i))
             i = i - 1
         jcontinue1:
         Loop
         jbreak1:
         Dim j As Integer = length
-        Do While tsUtil.hashCode(data(j - 1)) <= tsUtil.hashCode(data(i - 1))
+        Do While tsUtil_.hashCode(data(j - 1)) <= tsUtil_.hashCode(data(i - 1))
             j = j - 1
         jcontinue2:
         Loop
@@ -97,7 +97,7 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Sub generate(ByVal data As Object(), ByVal visitor As Visitor)
+        Public Overridable Overloads Sub generate(ByVal data As Object(), ByVal visitor_ As Visitor)
         Dim iterations As Long = Me.factorial(data.Length)
         JSystem.f_out.print(Me.f_TOTAL_ITERATIONS_TABLE)
         JSystem.f_out.println(iterations)
@@ -105,7 +105,7 @@ Namespace AllBinary
         Dim count As Long = 0
         Do While count < (iterations - 1)
             Me.getNext(data)
-            visitor.visit(Me)
+            visitor_.visit(Me)
         jcontinue5:
             count += 1L
         Loop

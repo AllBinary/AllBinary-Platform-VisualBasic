@@ -45,27 +45,27 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Sub rotateImage(ByVal originalImage As Image, ByVal image As Image, ByVal totalAngle As Integer)
+        Public Overridable Overloads Sub rotateImage(ByVal originalImage As Image, ByVal image_ As Image, ByVal totalAngle As Integer)
         Dim originalImage2 As Image = originalImage
         If Me.f_features.isFeature(OpenGLFeatureFactory.getInstance().f_OPENGL) Then
-            If image.[getType]() >= OpenGLESImage.f_TYPE Then
-                Dim openGLESImage As OpenGLESImage = SwtOpenGLESImageBridge.getOpenGLESImage(image)
-                openGLESImage.f_openGLESImageProperties.f_angle = totalAngle
+            If image_.[getType]() >= OpenGLESImage.f_TYPE Then
+                Dim openGLESImage_ As OpenGLESImage = SwtOpenGLESImageBridge.getOpenGLESImage(image_)
+                openGLESImage_.f_openGLESImageProperties.f_angle = totalAngle
                 Return
             Else
-                PreLogUtil.put("OpenGL but image is: " & JR.str(image) & " type: " & JR.str(image.[getType]()), Me, "rotateImage")
+                PreLogUtil.put("OpenGL but image is: " & JR.str(image_) & " type: " & JR.str(image_.[getType]()), Me, "rotateImage")
             End If
         End If
         Dim originalSwtImage As Image = (CType(originalImage2.getImage(), Image))
-        Dim gc As GC = Nothing
+        Dim gc_ As GC = Nothing
         Dim copySwtImage As Image = Nothing
-        If image.isMutable() Then
-            Dim swtImage As SwtMutableImage = CType(image, SwtMutableImage)
+        If image_.isMutable() Then
+            Dim swtImage As SwtMutableImage = CType(image_, SwtMutableImage)
             copySwtImage = CType(swtImage.getImage(), Image)
-            gc = swtImage.getGc()
-            Me.f_imageSwtRotationUtil.rotateImage(originalSwtImage, copySwtImage, gc, totalAngle)
+            gc_ = swtImage.getGc()
+            Me.f_imageSwtRotationUtil.rotateImage(originalSwtImage, copySwtImage, gc_, totalAngle)
         Else
-            PreLogUtil.put("No rotation for: " & JR.str(JR.toString(image)), Me, "rotateImage")
+            PreLogUtil.put("No rotation for: " & JR.str(JR.toString(image_)), Me, "rotateImage")
         End If
         End Sub
     

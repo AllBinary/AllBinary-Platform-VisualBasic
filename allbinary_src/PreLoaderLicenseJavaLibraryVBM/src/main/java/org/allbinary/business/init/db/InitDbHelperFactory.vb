@@ -28,11 +28,11 @@ Namespace AllBinary
         End Sub
     
 
-        Public Shared Overloads Function getInstance(ByVal abeClientInformation As AbeClientInformationInterface, ByVal databaseConnectionInfoInterface As DatabaseConnectionInfoInterface) As Object
+        Public Shared Overloads Function getInstance(ByVal abeClientInformation As AbeClientInformationInterface, ByVal databaseConnectionInfoInterface_ As DatabaseConnectionInfoInterface) As Object
         Dim params As Object() = New Object((1) - 1) {}
         Dim classes As String() = New String((1) - 1) {}
         classes(0) = "DatabaseConnectionInfoInterface"
-        params(0) = CObj(databaseConnectionInfoInterface)
+        params(0) = CObj(databaseConnectionInfoInterface_)
         Dim anyType As Object = AbeFactory.getInstance().getInstance(abeClientInformation, InitDbHelperFactory.f_CLASSNAME, classes, params)
         Return anyType
         End Function

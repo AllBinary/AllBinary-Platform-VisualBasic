@@ -27,9 +27,9 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Function getInstance(ByVal hashtable As ABHashtable, ByVal ownerLayerInterface As AllBinaryLayer, ByVal gameInput As GameInput) As ArtificialIntelligenceInterface
-        hashtable.put(BasePatrolAI.f_MAX_DISTANCE, SmallIntegerSingletonFactory.getInstance().getAt(220))
-        Return New PacePatrolAI(hashtable, ownerLayerInterface, gameInput)
+        Public Overridable Overloads Function getInstance(ByVal hashtable_ As ABHashtable, ByVal ownerLayerInterface As AllBinaryLayer, ByVal gameInput_ As GameInput) As ArtificialIntelligenceInterface
+        hashtable_.put(BasePatrolAI.f_MAX_DISTANCE, SmallIntegerSingletonFactory.getInstance().getAt(220))
+        Return New PacePatrolAI(hashtable_, ownerLayerInterface, gameInput_)
         End Function
 
         Private Function jimpl_ArtificialIntelligenceInterfaceFactoryInterface_getInstance_1(ByVal jp0 As ABHashtable, ByVal jp1 As AllBinaryLayer, ByVal jp2 As GameInput) As ArtificialIntelligenceInterface Implements ArtificialIntelligenceInterfaceFactoryInterface.getInstance

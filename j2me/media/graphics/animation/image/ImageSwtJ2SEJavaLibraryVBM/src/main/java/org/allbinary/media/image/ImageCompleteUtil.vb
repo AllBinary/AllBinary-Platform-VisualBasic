@@ -36,7 +36,7 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Sub waitForImage(ByVal image As Image, ByVal name As String)
+        Public Overridable Overloads Sub waitForImage(ByVal image_ As Image, ByVal name As String)
         End Sub
     End Class
 

@@ -26,15 +26,15 @@ Namespace AllBinary
         Public f_twoDimensionConstraintsInterface As TwoDimensionalConstraintInterface
     
 
-        Public Sub New(ByVal document As Document)
-        Dim node As Node = DomSearchHelper.getNode(AdvertisementAreaData.getInstance().f_NAME, document.getChildNodes())
-        Me.f_displayInBrowserContraintsInterface = New DisplayInBrowserContraints(node)
-        Me.f_twoDimensionConstraintsInterface = New TwoDimensionalConstraint(node)
+        Public Sub New(ByVal document_ As Document)
+        Dim node_ As Node = DomSearchHelper.getNode(AdvertisementAreaData.getInstance().f_NAME, document_.getChildNodes())
+        Me.f_displayInBrowserContraintsInterface = New DisplayInBrowserContraints(node_)
+        Me.f_twoDimensionConstraintsInterface = New TwoDimensionalConstraint(node_)
         End Sub
     
 
-        Public Overridable Overloads Sub setDisplayInBrowserContraints(ByVal displayInBrowserContraintsInterface As DisplayInBrowserContraintsInterface)
-        Me.f_displayInBrowserContraintsInterface = displayInBrowserContraintsInterface
+        Public Overridable Overloads Sub setDisplayInBrowserContraints(ByVal displayInBrowserContraintsInterface_ As DisplayInBrowserContraintsInterface)
+        Me.f_displayInBrowserContraintsInterface = displayInBrowserContraintsInterface_
         End Sub
     
 

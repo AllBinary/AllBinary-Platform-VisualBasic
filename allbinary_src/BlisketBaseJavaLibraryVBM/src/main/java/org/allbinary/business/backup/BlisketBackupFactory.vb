@@ -50,8 +50,8 @@ Namespace AllBinary
 
         Public Overloads Function getFileBasicArrayList(ByVal pathString As String) As BasicArrayList
         Dim path As AbPath = New AbPath(pathString, Me.f_stringUtil.f_EMPTY_STRING)
-        Dim file As AbFile = AbFile.createAbFileFromAbPath(path)
-        Return Me.f_directory.search(file, True)
+        Dim file_ As AbFile = AbFile.createAbFileFromAbPath(path)
+        Return Me.f_directory.search(file_, True)
         End Function
     
 
@@ -86,8 +86,8 @@ Namespace AllBinary
             Dim backupPath As String = JR.toString(stringBuffer)
             Dim path As AbPath = New AbPath(backupPath, Me.f_stringUtil.f_EMPTY_STRING)
             Dim fileBasicArrayList As BasicArrayList = New BasicArrayListD()
-            Dim storeFrontsEntity As StoreFrontsEntity = StoreFrontsEntityFactory.getInstance().getStoreFrontsEntityInstance()
-            Dim storeFrontNamesBasicArrayList As BasicArrayList = storeFrontsEntity.getStoreFrontNames()
+            Dim storeFrontsEntity_ As StoreFrontsEntity = StoreFrontsEntityFactory.getInstance().getStoreFrontsEntityInstance()
+            Dim storeFrontNamesBasicArrayList As BasicArrayList = storeFrontsEntity_.getStoreFrontNames()
             Dim size As Integer = storeFrontNamesBasicArrayList.size()
             Dim nextStore As String = Nothing
             Dim viewsPath As String = Nothing
@@ -134,21 +134,21 @@ Namespace AllBinary
             Dim backupPath As String = JR.toString(stringBuffer)
             Dim path As AbPath = New AbPath(backupPath, Me.f_stringUtil.f_EMPTY_STRING)
             Dim fileBasicArrayList As BasicArrayList = New BasicArrayListD()
-            Dim storeFrontsEntity As StoreFrontsEntity = StoreFrontsEntityFactory.getInstance().getStoreFrontsEntityInstance()
-            Dim storeFrontNamesBasicArrayList As BasicArrayList = storeFrontsEntity.getStoreFrontNames()
+            Dim storeFrontsEntity_ As StoreFrontsEntity = StoreFrontsEntityFactory.getInstance().getStoreFrontsEntityInstance()
+            Dim storeFrontNamesBasicArrayList As BasicArrayList = storeFrontsEntity_.getStoreFrontNames()
             Dim size As Integer = storeFrontNamesBasicArrayList.size()
             Dim nextStore As String = Nothing
-            Dim storeFrontInterface As StoreFrontInterface = Nothing
+            Dim storeFrontInterface_ As StoreFrontInterface = Nothing
             Dim resourcesPath As String = Nothing
             If True Then
             Dim index As Integer = 0
             Do While index < size
                 nextStore = CType(storeFrontNamesBasicArrayList.[get](index), String)
-                storeFrontInterface = storeFrontsEntity.getStoreFrontInterface(nextStore)
+                storeFrontInterface_ = storeFrontsEntity_.getStoreFrontInterface(nextStore)
                 stringBuffer.delete(0, stringBuffer.length())
                 stringBuffer.append(URLGLOBALS.getWebappPath())
-                stringBuffer.append(storeFrontInterface.getCurrentHostNamePath())
-                stringBuffer.append(storeFrontInterface.getCategoryPath())
+                stringBuffer.append(storeFrontInterface_.getCurrentHostNamePath())
+                stringBuffer.append(storeFrontInterface_.getCategoryPath())
                 resourcesPath = JR.toString(stringBuffer)
                 stringBuffer.delete(0, stringBuffer.length())
                 stringBuffer.append("Backup Store Resrouces: ")
@@ -184,8 +184,8 @@ Namespace AllBinary
             Dim backupPath As String = JR.toString(stringBuffer)
             Dim path As AbPath = New AbPath(backupPath, Me.f_stringUtil.f_EMPTY_STRING)
             Dim fileBasicArrayList As BasicArrayList = New BasicArrayListD()
-            Dim storeFrontsEntity As StoreFrontsEntity = StoreFrontsEntityFactory.getInstance().getStoreFrontsEntityInstance()
-            Dim storeFrontNamesBasicArrayList As BasicArrayList = storeFrontsEntity.getStoreFrontNames()
+            Dim storeFrontsEntity_ As StoreFrontsEntity = StoreFrontsEntityFactory.getInstance().getStoreFrontsEntityInstance()
+            Dim storeFrontNamesBasicArrayList As BasicArrayList = storeFrontsEntity_.getStoreFrontNames()
             Dim size As Integer = storeFrontNamesBasicArrayList.size()
             Dim nextStore As String = Nothing
             If True Then

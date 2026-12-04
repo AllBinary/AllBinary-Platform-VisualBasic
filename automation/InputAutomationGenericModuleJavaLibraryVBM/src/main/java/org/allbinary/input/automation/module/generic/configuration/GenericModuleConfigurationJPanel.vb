@@ -237,14 +237,14 @@ Namespace AllBinary
         Public Overloads Sub updateProfileUI(ByVal profileNameString As String)
         Me.getBlankGenericProfileActionsJPanel().removeAll()
         If profileNameString IsNot Nothing Then
-            Dim genericProfileActionsJPanel As GenericProfileActionsJPanel = New GenericProfileActionsJPanel()
+            Dim genericProfileActionsJPanel_ As GenericProfileActionsJPanel = New GenericProfileActionsJPanel()
             Me.setSelectedGenericProfile(Me.getGenericProfiles().[get](profileNameString))
-            Me.getSelectedGenericProfile().setGenericProfileActions(New GenericProfileActions(genericProfileActionsJPanel, profileNameString))
-            genericProfileActionsJPanel.setGenericProfileActions(Me.getSelectedGenericProfile().getGenericProfileActions())
-            genericProfileActionsJPanel.selectFirstElement()
-            Dim layout As GroupLayout = CType(Me.getBlankGenericProfileActionsJPanel().getLayout(), GroupLayout)
-            layout.setHorizontalGroup(layout.createParallelGroup(GroupLayout.f_Alignment.f_LEADING).addGap(0, 395, JShort.f_MAX_VALUE).addComponent(genericProfileActionsJPanel, GroupLayout.f_PREFERRED_SIZE, GroupLayout.f_DEFAULT_SIZE, GroupLayout.f_PREFERRED_SIZE))
-            layout.setVerticalGroup(layout.createParallelGroup(GroupLayout.f_Alignment.f_LEADING).addGap(0, 256, JShort.f_MAX_VALUE).addComponent(genericProfileActionsJPanel, GroupLayout.f_PREFERRED_SIZE, GroupLayout.f_DEFAULT_SIZE, GroupLayout.f_PREFERRED_SIZE))
+            Me.getSelectedGenericProfile().setGenericProfileActions(New GenericProfileActions(genericProfileActionsJPanel_, profileNameString))
+            genericProfileActionsJPanel_.setGenericProfileActions(Me.getSelectedGenericProfile().getGenericProfileActions())
+            genericProfileActionsJPanel_.selectFirstElement()
+            Dim layout_ As GroupLayout = CType(Me.getBlankGenericProfileActionsJPanel().getLayout(), GroupLayout)
+            layout_.setHorizontalGroup(layout_.createParallelGroup(GroupLayout.f_Alignment.f_LEADING).addGap(0, 395, JShort.f_MAX_VALUE).addComponent(genericProfileActionsJPanel_, GroupLayout.f_PREFERRED_SIZE, GroupLayout.f_DEFAULT_SIZE, GroupLayout.f_PREFERRED_SIZE))
+            layout_.setVerticalGroup(layout_.createParallelGroup(GroupLayout.f_Alignment.f_LEADING).addGap(0, 256, JShort.f_MAX_VALUE).addComponent(genericProfileActionsJPanel_, GroupLayout.f_PREFERRED_SIZE, GroupLayout.f_DEFAULT_SIZE, GroupLayout.f_PREFERRED_SIZE))
             Me.updateProfileOptions()
             Me.f_logUtil.putF("Setting Configuration Profile JPanel", Me, "updateProfileUI")
         Else
@@ -264,8 +264,8 @@ Namespace AllBinary
 
         Public Overloads Sub updateProfileOptions()
         Me.f_logUtil.putF(Me.f_commonStrings.f_START, Me, "updateProfileOptions")
-        Dim genericProfile As GenericProfile = Me.getSelectedGenericProfile()
-        Dim vector As BasicArrayList = genericProfile.getGenericProfileDataWorkerTypeVector()
+        Dim genericProfile_ As GenericProfile = Me.getSelectedGenericProfile()
+        Dim vector As BasicArrayList = genericProfile_.getGenericProfileDataWorkerTypeVector()
         Me.f_screenCaptureJRadioButton.setSelected(False)
         Me.f_savedCaptureJRadioButton.setSelected(False)
         Me.f_captureComparisonJCheckBox.setSelected(False)
@@ -274,18 +274,18 @@ Namespace AllBinary
         If True Then
         Dim index As Integer = 0
         Do While index < size
-            Dim genericProfileDataWorkerType As GenericProfileDataWorkerType = CType(vector.[get](index), GenericProfileDataWorkerType)
-            Me.f_logUtil.putF(JR.str(genericProfile.getName()) & " has GenericProfileDataWorkerType: " & JR.str(JR.toString(genericProfileDataWorkerType)), Me, "updateProfileOptions")
-            If JR.same(genericProfileDataWorkerType, GenericProfileDataWorkerType.f_SCREEN_CAPTURE) Then
+            Dim genericProfileDataWorkerType_ As GenericProfileDataWorkerType = CType(vector.[get](index), GenericProfileDataWorkerType)
+            Me.f_logUtil.putF(JR.str(genericProfile_.getName()) & " has GenericProfileDataWorkerType: " & JR.str(JR.toString(genericProfileDataWorkerType_)), Me, "updateProfileOptions")
+            If JR.same(genericProfileDataWorkerType_, GenericProfileDataWorkerType.f_SCREEN_CAPTURE) Then
                 Me.f_logUtil.putF("Screen Capture Selected", Me, "updateProfileOptions")
                 Me.f_screenCaptureJRadioButton.setSelected(True)
-            ElseIf JR.same(genericProfileDataWorkerType, GenericProfileDataWorkerType.f_SAVED_CAPTURE) Then
+            ElseIf JR.same(genericProfileDataWorkerType_, GenericProfileDataWorkerType.f_SAVED_CAPTURE) Then
                 Me.f_logUtil.putF("Saved Capture Selected", Me, "updateProfileOptions")
                 Me.f_savedCaptureJRadioButton.setSelected(True)
-            ElseIf JR.same(genericProfileDataWorkerType, GenericProfileDataWorkerType.f_COMPARISON) Then
+            ElseIf JR.same(genericProfileDataWorkerType_, GenericProfileDataWorkerType.f_COMPARISON) Then
                 Me.f_logUtil.putF("Checking Comparison Box", Me, "updateProfileOptions")
                 Me.f_captureComparisonJCheckBox.setSelected(True)
-            ElseIf JR.same(genericProfileDataWorkerType, GenericProfileDataWorkerType.f_MOTION) Then
+            ElseIf JR.same(genericProfileDataWorkerType_, GenericProfileDataWorkerType.f_MOTION) Then
                 Me.f_logUtil.putF("Checking Motion Box", Me, "updateProfileOptions")
                 Me.f_captureMotionAnalysisJCheckBox.setSelected(True)
             End If
@@ -317,8 +317,8 @@ Namespace AllBinary
         End Function
     
 
-        Public Overloads Sub setGenericProfiles(ByVal genericProfiles As GenericProfiles)
-        Me.f_genericProfiles = genericProfiles
+        Public Overloads Sub setGenericProfiles(ByVal genericProfiles_ As GenericProfiles)
+        Me.f_genericProfiles = genericProfiles_
         End Sub
     
 

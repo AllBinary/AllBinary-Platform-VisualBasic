@@ -24,8 +24,8 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Function addImage(ByVal image As Image) As Image
-        Return image
+        Public Overridable Overloads Function addImage(ByVal image_ As Image) As Image
+        Return image_
         End Function
     
 
@@ -33,7 +33,7 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Sub addRunnable(ByVal runnable As Runnable)
+        Public Overridable Overloads Sub addRunnable(ByVal runnable_ As Runnable)
         End Sub
     End Class
 

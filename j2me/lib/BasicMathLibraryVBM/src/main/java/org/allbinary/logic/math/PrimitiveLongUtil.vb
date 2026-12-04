@@ -36,13 +36,13 @@ Namespace AllBinary
     
 
         Public Shared Overloads Function createPowerOfTen(ByVal powerOfTen As Integer) As PrimitiveLongUtil
-        Dim primitiveLongUtil As PrimitiveLongUtil = New PrimitiveLongUtil(powerOfTen, NullUtil.getInstance().f_NULL_OBJECT)
+        Dim primitiveLongUtil_ As PrimitiveLongUtil = New PrimitiveLongUtil(powerOfTen, NullUtil.getInstance().f_NULL_OBJECT)
         If (powerOfTen Mod 10) <> 0 Then
-            Dim logUtil As LogUtil = LogUtil.getInstance()
-            Dim commonStrings As CommonStrings = CommonStrings.getInstance()
-            logUtil.put(commonStrings.f_EXCEPTION, primitiveLongUtil, commonStrings.f_CONSTRUCTOR, New JException("Max must be power of 10"))
+            Dim logUtil_ As LogUtil = LogUtil.getInstance()
+            Dim commonStrings_ As CommonStrings = CommonStrings.getInstance()
+            logUtil_.put(commonStrings_.f_EXCEPTION, primitiveLongUtil_, commonStrings_.f_CONSTRUCTOR, New JException("Max must be power of 10"))
         End If
-        Return primitiveLongUtil
+        Return primitiveLongUtil_
         End Function
     
 

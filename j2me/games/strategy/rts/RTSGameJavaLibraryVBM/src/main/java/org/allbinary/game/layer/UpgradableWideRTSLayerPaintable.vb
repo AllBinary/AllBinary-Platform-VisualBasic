@@ -29,21 +29,21 @@ Namespace AllBinary
         End Sub
     
 
-        Public Sub New(ByVal upgradableRTSLayerHudPaintable As UpgradableRTSLayerHudPaintable)
-            MyBase.New(upgradableRTSLayerHudPaintable)
+        Public Sub New(ByVal upgradableRTSLayerHudPaintable_ As UpgradableRTSLayerHudPaintable)
+            MyBase.New(upgradableRTSLayerHudPaintable_)
             Me.jfields_UpgradableWideRTSLayerPaintable()
         
         End Sub
     
 
-        Public Overloads Overrides Sub update(ByVal rtsLayer As RTSLayer)
-        MyBase.update(rtsLayer)
+        Public Overloads Overrides Sub update(ByVal rtsLayer_ As RTSLayer)
+        MyBase.update(rtsLayer_)
         Me.setCost(JR.toString(New StringMaker().append(Me.getUpgradeCost()).append(CommonSeps.getInstance().f_SPACE).append(Me.getDownGradeCost())))
         End Sub
     
 
-        Public Overloads Overrides Sub paint(ByVal graphics As Graphics)
-        graphics.drawString(Me.getCost(), Me.f_upgradableRTSLayerHudPaintable.f_textX, Me.f_upgradableRTSLayerHudPaintable.f_costY, 0)
+        Public Overloads Overrides Sub paint(ByVal graphics_ As Graphics)
+        graphics_.drawString(Me.getCost(), Me.f_upgradableRTSLayerHudPaintable.f_textX, Me.f_upgradableRTSLayerHudPaintable.f_costY, 0)
         End Sub
     
 

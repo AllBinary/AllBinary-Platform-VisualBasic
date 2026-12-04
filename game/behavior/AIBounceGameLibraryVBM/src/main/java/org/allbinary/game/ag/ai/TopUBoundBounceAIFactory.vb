@@ -27,16 +27,16 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Function getInstance(ByVal hashtable As ABHashtable, ByVal ownerLayerInterface As AllBinaryLayer, ByVal gameInput As GameInput) As ArtificialIntelligenceInterface
-        Dim velocityInterfaceCompositeInterface As VelocityInterfaceCompositeInterface = CType(ownerLayerInterface, VelocityInterfaceCompositeInterface)
-        Dim velocityInterface As VelocityInterface = CType(velocityInterfaceCompositeInterface.getVelocityProperties(), VelocityInterface)
-        Dim maxDistancePerTick As Integer = (velocityInterface.getMaxForwardVelocity() >> velocityInterface.getVelocityXBasicDecimalP().getScaledFactor())
+        Public Overridable Overloads Function getInstance(ByVal hashtable_ As ABHashtable, ByVal ownerLayerInterface As AllBinaryLayer, ByVal gameInput_ As GameInput) As ArtificialIntelligenceInterface
+        Dim velocityInterfaceCompositeInterface_ As VelocityInterfaceCompositeInterface = CType(ownerLayerInterface, VelocityInterfaceCompositeInterface)
+        Dim velocityInterface_ As VelocityInterface = CType(velocityInterfaceCompositeInterface_.getVelocityProperties(), VelocityInterface)
+        Dim maxDistancePerTick As Integer = (velocityInterface_.getMaxForwardVelocity() >> velocityInterface_.getVelocityXBasicDecimalP().getScaledFactor())
         Dim halfWidth As Integer = ((ownerLayerInterface.getWidth() * 2) + maxDistancePerTick) + 1
         Dim halfHeight As Integer = ((ownerLayerInterface.getHeight() * 2) + maxDistancePerTick) + 1
-        Dim point As GPoint = PointFactory.getInstance().createXY(halfWidth, halfHeight + 60)
+        Dim point_ As GPoint = PointFactory.getInstance().createXY(halfWidth, halfHeight + 60)
         Dim displayInfo As DisplayInfoSingleton = DisplayInfoSingleton.getInstance()
-        Dim rectangle As Rectangle = New Rectangle(point, ((displayInfo.getLastWidth() - halfWidth) - point.getX()), ((displayInfo.getLastHeight() - halfHeight) - point.getY()))
-        Return New BoundBounceAI(ownerLayerInterface, gameInput, New TopULayerBounds(rectangle), New ReverseVelocityBoundsVisitor(ownerLayerInterface))
+        Dim rectangle_ As Rectangle = New Rectangle(point_, ((displayInfo.getLastWidth() - halfWidth) - point_.getX()), ((displayInfo.getLastHeight() - halfHeight) - point_.getY()))
+        Return New BoundBounceAI(ownerLayerInterface, gameInput_, New TopULayerBounds(rectangle_), New ReverseVelocityBoundsVisitor(ownerLayerInterface))
         End Function
 
         Private Function jimpl_ArtificialIntelligenceInterfaceFactoryInterface_getInstance_1(ByVal jp0 As ABHashtable, ByVal jp1 As AllBinaryLayer, ByVal jp2 As GameInput) As ArtificialIntelligenceInterface Implements ArtificialIntelligenceInterfaceFactoryInterface.getInstance

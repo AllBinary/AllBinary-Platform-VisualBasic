@@ -103,8 +103,8 @@ Namespace AllBinary
         Public Overloads Overrides Function restore() As String
         Try
             Dim success As String = "Restore Successful"
-            Dim billingAddressesEntity As BillingAddressesEntity = New BillingAddressesEntity(StringUtil.getInstance().f_EMPTY_STRING)
-            Dim result As String = AbSqlTableUtil.getInstance().restoreTable(billingAddressesEntity, Me.f_portion)
+            Dim billingAddressesEntity_ As BillingAddressesEntity = New BillingAddressesEntity(StringUtil.getInstance().f_EMPTY_STRING)
+            Dim result As String = AbSqlTableUtil.getInstance().restoreTable(billingAddressesEntity_, Me.f_portion)
             If LogConfigTypes.f_LOGGING.contains(LogConfigTypeFactory.getInstance().f_SQLTAGS) Then
                 Me.f_logUtil.putF(success, Me, "restore()")
             End If
@@ -199,10 +199,10 @@ Namespace AllBinary
 
         Public Overloads Function setToShippingAddress() As String
         Try
-            Dim shippingAddressesEntityFactory As ShippingAddressesEntityFactory = ShippingAddressesEntityFactory.getInstance()
-            Dim streetAddress As StreetAddress = shippingAddressesEntityFactory.getInstance(Me.f_weblisketSession.getUserName()).getDefault()
-            If streetAddress IsNot Nothing Then
-                shippingAddressesEntityFactory.getInstance(Me.f_weblisketSession.getUserName()).add(streetAddress)
+            Dim shippingAddressesEntityFactory_ As ShippingAddressesEntityFactory = ShippingAddressesEntityFactory.getInstance()
+            Dim streetAddress_ As StreetAddress = shippingAddressesEntityFactory_.getInstance(Me.f_weblisketSession.getUserName()).getDefault()
+            If streetAddress_ IsNot Nothing Then
+                shippingAddressesEntityFactory_.getInstance(Me.f_weblisketSession.getUserName()).add(streetAddress_)
             Else
                 Return "No Shipping Address"
             End If

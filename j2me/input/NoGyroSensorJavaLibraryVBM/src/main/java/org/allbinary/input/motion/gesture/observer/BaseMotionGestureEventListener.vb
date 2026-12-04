@@ -22,8 +22,8 @@ Namespace AllBinary
 
     Public Interface BaseMotionGestureEventListener
         Inherits EventListenerInterface
-        Overloads Sub onMotionGestureEvent(ByVal motionGestureEvent As MotionGestureEvent)
-        Overloads Sub onScrolledMotionGestureEvent(ByVal motionGestureEvent As MotionGestureEvent)
+        Overloads Sub onMotionGestureEvent(ByVal motionGestureEvent_ As MotionGestureEvent)
+        Overloads Sub onScrolledMotionGestureEvent(ByVal motionGestureEvent_ As MotionGestureEvent)
     End Interface
 
 End Namespace

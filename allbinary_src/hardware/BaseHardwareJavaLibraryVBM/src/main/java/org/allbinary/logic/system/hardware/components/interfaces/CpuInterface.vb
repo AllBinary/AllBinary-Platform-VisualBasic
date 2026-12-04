@@ -29,7 +29,7 @@ Namespace AllBinary
         Overloads Function getStepping() As String
         Overloads Function getCpuSpeed() As String
         Overloads Function getCacheSize() As String
-        Overloads Function compareTo(ByVal cpuInterface As CpuInterface) As Boolean
+        Overloads Function compareTo(ByVal cpuInterface_ As CpuInterface) As Boolean
     End Interface
 
 End Namespace

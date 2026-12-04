@@ -29,12 +29,12 @@ Namespace AllBinary
         End Sub
     
 
-        Public Sub New(ByVal pageContext As PageContext, ByVal weblisketSession As WeblisketSession)
-            MyBase.New(pageContext, weblisketSession)
+        Public Sub New(ByVal pageContext As PageContext, ByVal weblisketSession_ As WeblisketSession)
+            MyBase.New(pageContext, weblisketSession_)
             Me.jfields_TransformStoreDocument()
         
         Try
-            Dim storeName As String = weblisketSession.getStoreName()
+            Dim storeName As String = weblisketSession_.getStoreName()
             If LogConfigTypes.f_LOGGING.contains(LogConfigTypeFactory.getInstance().f_VIEW) Then
                 Me.f_logUtil.putF("Using Session StoreName: " & JR.str(storeName), Me, Me.f_commonStrings.f_CONSTRUCTOR)
             End If
@@ -55,13 +55,13 @@ Namespace AllBinary
         End Sub
     
 
-        Public Sub New(ByVal searchRequest As SearchRequest)
-            MyBase.New(searchRequest)
+        Public Sub New(ByVal searchRequest_ As SearchRequest)
+            MyBase.New(searchRequest_)
             Me.jfields_TransformStoreDocument()
         
         Try
-            Me.getBaseNode().appendChild(StoreFrontViewFactory.getInstance(searchRequest.getStoreFront().getName()).toXmlNode(Me.getDoc()))
-            Me.getBaseNode().appendChild(searchRequest.getParams().getParamsNode(Me.getDoc()))
+            Me.getBaseNode().appendChild(StoreFrontViewFactory.getInstance(searchRequest_.getStoreFront().getName()).toXmlNode(Me.getDoc()))
+            Me.getBaseNode().appendChild(searchRequest_.getParams().getParamsNode(Me.getDoc()))
         Catch jex2 As System.Exception
             Dim jt2 As Object = JR.throwable(jex2)
             If TypeOf jt2 Is JException Then

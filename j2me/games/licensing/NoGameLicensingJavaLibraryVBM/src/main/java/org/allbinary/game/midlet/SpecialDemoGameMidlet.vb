@@ -24,8 +24,8 @@ Namespace AllBinary
         Inherits DemoGameMidlet
     
 
-        Public Sub New(ByVal clientInformationFactory As ClientInformationFactory, ByVal licenseLoadingType As LicenseLoadingType, ByVal demoSetupFactory As LicensedDemoSetupFactory, ByVal licenseCheckRunnableFactory As LicenseCheckRunnableFactory)
-            MyBase.New(clientInformationFactory)
+        Public Sub New(ByVal clientInformationFactory_ As ClientInformationFactory, ByVal licenseLoadingType_ As LicenseLoadingType, ByVal demoSetupFactory As LicensedDemoSetupFactory, ByVal licenseCheckRunnableFactory_ As LicenseCheckRunnableFactory)
+            MyBase.New(clientInformationFactory_)
         
         End Sub
     

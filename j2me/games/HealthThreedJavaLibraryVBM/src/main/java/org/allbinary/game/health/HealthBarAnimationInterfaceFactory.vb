@@ -28,8 +28,8 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Function getInstanceByLocation(ByVal layerInterface As AllBinaryLayer, ByVal location As Integer) As HealthBarAnimation
-        Return New HealthBarThreedAnimation(layerInterface, location)
+        Public Overridable Overloads Function getInstanceByLocation(ByVal layerInterface_ As AllBinaryLayer, ByVal location As Integer) As HealthBarAnimation
+        Return New HealthBarThreedAnimation(layerInterface_, location)
         End Function
     
 
@@ -38,12 +38,12 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Function getInstanceAnimation(ByVal animationInterface As Animation) As Animation
+        Public Overridable Overloads Function getInstanceAnimation(ByVal animationInterface_ As Animation) As Animation
         Return Nothing
         End Function
     
 
-        Public Overridable Overloads Sub setInitialScale(ByVal scaleProperties As ScaleProperties)
+        Public Overridable Overloads Sub setInitialScale(ByVal scaleProperties_ As ScaleProperties)
         End Sub
 
         Private Function jimpl_AnimationInterfaceFactoryInterface_getInstance_1(ByVal jp0 As Integer) As Animation Implements AnimationInterfaceFactoryInterface.getInstance

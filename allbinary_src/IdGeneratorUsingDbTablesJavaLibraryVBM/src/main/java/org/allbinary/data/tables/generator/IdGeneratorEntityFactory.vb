@@ -34,9 +34,9 @@ Namespace AllBinary
             Dim jt1 As Object = JR.throwable(jex1)
             If TypeOf jt1 Is JException Then
                 Dim e As JException = jt1
-            Dim logUtil As LogUtil = LogUtil.getInstance()
-            Dim commonStrings As CommonStrings = CommonStrings.getInstance()
-            logUtil.put(commonStrings.f_EXCEPTION, "ServerLicenseRequestEntityFactory", commonStrings.f_GET_INSTANCE, e)
+            Dim logUtil_ As LogUtil = LogUtil.getInstance()
+            Dim commonStrings_ As CommonStrings = CommonStrings.getInstance()
+            logUtil_.put(commonStrings_.f_EXCEPTION, "ServerLicenseRequestEntityFactory", commonStrings_.f_GET_INSTANCE, e)
             Return Nothing
             Else
                 Throw

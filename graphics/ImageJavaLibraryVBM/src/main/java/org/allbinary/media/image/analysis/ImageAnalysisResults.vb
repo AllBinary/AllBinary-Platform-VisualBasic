@@ -37,8 +37,8 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Sub setImageColorRangeResults(ByVal imageColorRangeResults As ImageColorRangeResults)
-        Me.f_imageColorRangeResults = imageColorRangeResults
+        Public Overridable Overloads Sub setImageColorRangeResults(ByVal imageColorRangeResults_ As ImageColorRangeResults)
+        Me.f_imageColorRangeResults = imageColorRangeResults_
         End Sub
     
 
@@ -57,8 +57,8 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Sub setImageColorResults(ByVal imageColorResults As ImageColorResults)
-        Me.f_imageColorResults = imageColorResults
+        Public Overridable Overloads Sub setImageColorResults(ByVal imageColorResults_ As ImageColorResults)
+        Me.f_imageColorResults = imageColorResults_
         End Sub
     End Class
 

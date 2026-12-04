@@ -32,19 +32,19 @@ Namespace AllBinary
         End Sub
     
 
-        Public Sub New(ByVal transformInfoInterface As TransformInfoInterface)
+        Public Sub New(ByVal transformInfoInterface_ As TransformInfoInterface)
             Me.jfields_StoreThemeCategoryFactory()
         If LogConfigTypes.f_LOGGING.contains(LogConfigTypeFactory.getInstance().f_CATEGORY) Then
             Me.f_logUtil.putF(Me.f_commonStrings.f_START, Me, "StoreCategoryFactory(TransformInfoInterface transformInfoInterface)")
         End If
-        Me.f_transformInfoInterface = transformInfoInterface
+        Me.f_transformInfoInterface = transformInfoInterface_
         End Sub
     
 
         Public Overridable Overloads Function getRootInstance() As CategoryInterface
         Try
-            Dim categoryPropertiesFactoryInterface As CategoryPropertiesFactoryInterface = CType(New RootStoreThemeCategoryPropertiesFactory(Me.f_transformInfoInterface), CategoryPropertiesFactoryInterface)
-            Return CType(New StoreThemeCategory(Me.f_transformInfoInterface, categoryPropertiesFactoryInterface, 0), CategoryInterface)
+            Dim categoryPropertiesFactoryInterface_ As CategoryPropertiesFactoryInterface = CType(New RootStoreThemeCategoryPropertiesFactory(Me.f_transformInfoInterface), CategoryPropertiesFactoryInterface)
+            Return CType(New StoreThemeCategory(Me.f_transformInfoInterface, categoryPropertiesFactoryInterface_, 0), CategoryInterface)
         Catch jex1 As System.Exception
             Dim jt1 As Object = JR.throwable(jex1)
             If TypeOf jt1 Is JException Then
@@ -63,8 +63,8 @@ Namespace AllBinary
         Public Overridable Overloads Function getRootInstance(ByVal categoryAbPath As AbPath) As CategoryInterface
         Try
             Dim level As Integer = CategoryUtil.getPathLevel(categoryAbPath)
-            Dim categoryPropertiesFactoryInterface As CategoryPropertiesFactoryInterface = CType(New RootStoreThemeCategoryPropertiesFactory(Me.f_transformInfoInterface, categoryAbPath), CategoryPropertiesFactoryInterface)
-            Return CType(New StoreThemeCategory(Me.f_transformInfoInterface, categoryPropertiesFactoryInterface, level), CategoryInterface)
+            Dim categoryPropertiesFactoryInterface_ As CategoryPropertiesFactoryInterface = CType(New RootStoreThemeCategoryPropertiesFactory(Me.f_transformInfoInterface, categoryAbPath), CategoryPropertiesFactoryInterface)
+            Return CType(New StoreThemeCategory(Me.f_transformInfoInterface, categoryPropertiesFactoryInterface_, level), CategoryInterface)
         Catch jex2 As System.Exception
             Dim jt2 As Object = JR.throwable(jex2)
             If TypeOf jt2 Is JException Then
@@ -80,12 +80,12 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Function getRootInstanceFromNode(ByVal node As Node) As CategoryInterface
+        Public Overridable Overloads Function getRootInstanceFromNode(ByVal node_ As Node) As CategoryInterface
         Try
-            Dim categoryPropertiesFactoryInterface As CategoryPropertiesFactoryInterface = CType(New RootStoreThemeCategoryPropertiesFactory(Me.f_transformInfoInterface, node), CategoryPropertiesFactoryInterface)
-            Dim categoryPath As AbPath = New AbPath(CategoryUtil.getNameFromNode(node), StringUtil.getInstance().f_EMPTY_STRING)
+            Dim categoryPropertiesFactoryInterface_ As CategoryPropertiesFactoryInterface = CType(New RootStoreThemeCategoryPropertiesFactory(Me.f_transformInfoInterface, node_), CategoryPropertiesFactoryInterface)
+            Dim categoryPath As AbPath = New AbPath(CategoryUtil.getNameFromNode(node_), StringUtil.getInstance().f_EMPTY_STRING)
             Dim level As Integer = CategoryUtil.getPathLevel(categoryPath)
-            Return CType(New StoreThemeCategory(Me.f_transformInfoInterface, node, categoryPropertiesFactoryInterface, level), CategoryInterface)
+            Return CType(New StoreThemeCategory(Me.f_transformInfoInterface, node_, categoryPropertiesFactoryInterface_, level), CategoryInterface)
         Catch jex3 As System.Exception
             Dim jt3 As Object = JR.throwable(jex3)
             If TypeOf jt3 Is JException Then
@@ -103,8 +103,8 @@ Namespace AllBinary
 
         Public Overridable Overloads Function getInstance(ByVal categoryPath As String, ByVal level As Integer) As CategoryInterface
         Try
-            Dim categoryPropertiesFactoryInterface As CategoryPropertiesFactoryInterface = CType(New CategoryPropertiesFactory(categoryPath), CategoryPropertiesFactoryInterface)
-            Return CType(New StoreThemeCategory(Me.f_transformInfoInterface, categoryPropertiesFactoryInterface, level), CategoryInterface)
+            Dim categoryPropertiesFactoryInterface_ As CategoryPropertiesFactoryInterface = CType(New CategoryPropertiesFactory(categoryPath), CategoryPropertiesFactoryInterface)
+            Return CType(New StoreThemeCategory(Me.f_transformInfoInterface, categoryPropertiesFactoryInterface_, level), CategoryInterface)
         Catch jex4 As System.Exception
             Dim jt4 As Object = JR.throwable(jex4)
             If TypeOf jt4 Is JException Then
@@ -122,8 +122,8 @@ Namespace AllBinary
 
         Public Overridable Overloads Function getInstance(ByVal rootCategoryInterface As CategoryInterface, ByVal parentCategoryInterface As CategoryInterface, ByVal categoryPath As String) As CategoryInterface
         Try
-            Dim categoryPropertiesFactoryInterface As CategoryPropertiesFactoryInterface = CType(New CategoryPropertiesFactory(categoryPath), CategoryPropertiesFactoryInterface)
-            Return CType(New StoreThemeCategory(Me.f_transformInfoInterface, rootCategoryInterface, parentCategoryInterface, categoryPropertiesFactoryInterface), CategoryInterface)
+            Dim categoryPropertiesFactoryInterface_ As CategoryPropertiesFactoryInterface = CType(New CategoryPropertiesFactory(categoryPath), CategoryPropertiesFactoryInterface)
+            Return CType(New StoreThemeCategory(Me.f_transformInfoInterface, rootCategoryInterface, parentCategoryInterface, categoryPropertiesFactoryInterface_), CategoryInterface)
         Catch jex5 As System.Exception
             Dim jt5 As Object = JR.throwable(jex5)
             If TypeOf jt5 Is JException Then
@@ -139,10 +139,10 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Function getInstance(ByVal node As Node, ByVal level As Integer) As CategoryInterface
+        Public Overridable Overloads Function getInstance(ByVal node_ As Node, ByVal level As Integer) As CategoryInterface
         Try
-            Dim categoryPropertiesFactoryInterface As CategoryPropertiesFactoryInterface = CType(New CategoryPropertiesFactory(node), CategoryPropertiesFactoryInterface)
-            Return CType(New StoreThemeCategory(Me.f_transformInfoInterface, categoryPropertiesFactoryInterface, level), CategoryInterface)
+            Dim categoryPropertiesFactoryInterface_ As CategoryPropertiesFactoryInterface = CType(New CategoryPropertiesFactory(node_), CategoryPropertiesFactoryInterface)
+            Return CType(New StoreThemeCategory(Me.f_transformInfoInterface, categoryPropertiesFactoryInterface_, level), CategoryInterface)
         Catch jex6 As System.Exception
             Dim jt6 As Object = JR.throwable(jex6)
             If TypeOf jt6 Is JException Then
@@ -158,10 +158,10 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Function getInstance(ByVal rootCategoryInterface As CategoryInterface, ByVal parentCategoryInterface As CategoryInterface, ByVal node As Node) As CategoryInterface
+        Public Overridable Overloads Function getInstance(ByVal rootCategoryInterface As CategoryInterface, ByVal parentCategoryInterface As CategoryInterface, ByVal node_ As Node) As CategoryInterface
         Try
-            Dim categoryPropertiesFactoryInterface As CategoryPropertiesFactoryInterface = CType(New CategoryPropertiesFactory(node), CategoryPropertiesFactoryInterface)
-            Return CType(New StoreThemeCategory(Me.f_transformInfoInterface, rootCategoryInterface, parentCategoryInterface, categoryPropertiesFactoryInterface), CategoryInterface)
+            Dim categoryPropertiesFactoryInterface_ As CategoryPropertiesFactoryInterface = CType(New CategoryPropertiesFactory(node_), CategoryPropertiesFactoryInterface)
+            Return CType(New StoreThemeCategory(Me.f_transformInfoInterface, rootCategoryInterface, parentCategoryInterface, categoryPropertiesFactoryInterface_), CategoryInterface)
         Catch jex7 As System.Exception
             Dim jt7 As Object = JR.throwable(jex7)
             If TypeOf jt7 Is JException Then
@@ -179,8 +179,8 @@ Namespace AllBinary
 
         Public Overridable Overloads Function getInstance(ByVal categoryPropertiesHashMap As HashMap, ByVal level As Integer) As CategoryInterface
         Try
-            Dim categoryPropertiesFactoryInterface As CategoryPropertiesFactoryInterface = CType(New CategoryPropertiesFactory(categoryPropertiesHashMap), CategoryPropertiesFactoryInterface)
-            Return CType(New StoreThemeCategory(Me.f_transformInfoInterface, categoryPropertiesFactoryInterface, level), CategoryInterface)
+            Dim categoryPropertiesFactoryInterface_ As CategoryPropertiesFactoryInterface = CType(New CategoryPropertiesFactory(categoryPropertiesHashMap), CategoryPropertiesFactoryInterface)
+            Return CType(New StoreThemeCategory(Me.f_transformInfoInterface, categoryPropertiesFactoryInterface_, level), CategoryInterface)
         Catch jex8 As System.Exception
             Dim jt8 As Object = JR.throwable(jex8)
             If TypeOf jt8 Is JException Then
@@ -198,8 +198,8 @@ Namespace AllBinary
 
         Public Overridable Overloads Function getInstance(ByVal rootCategoryInterface As CategoryInterface, ByVal parentCategoryInterface As CategoryInterface, ByVal categoryPropertiesHashMap As HashMap) As CategoryInterface
         Try
-            Dim categoryPropertiesFactoryInterface As CategoryPropertiesFactoryInterface = CType(New CategoryPropertiesFactory(categoryPropertiesHashMap), CategoryPropertiesFactoryInterface)
-            Return CType(New StoreThemeCategory(Me.f_transformInfoInterface, rootCategoryInterface, parentCategoryInterface, categoryPropertiesFactoryInterface), CategoryInterface)
+            Dim categoryPropertiesFactoryInterface_ As CategoryPropertiesFactoryInterface = CType(New CategoryPropertiesFactory(categoryPropertiesHashMap), CategoryPropertiesFactoryInterface)
+            Return CType(New StoreThemeCategory(Me.f_transformInfoInterface, rootCategoryInterface, parentCategoryInterface, categoryPropertiesFactoryInterface_), CategoryInterface)
         Catch jex9 As System.Exception
             Dim jt9 As Object = JR.throwable(jex9)
             If TypeOf jt9 Is JException Then

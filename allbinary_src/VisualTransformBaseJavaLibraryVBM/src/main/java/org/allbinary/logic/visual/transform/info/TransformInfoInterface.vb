@@ -38,7 +38,7 @@ Namespace AllBinary
         Overloads Sub setName(ByVal value As String)
         Overloads Sub setObjectFile(ByVal value As String)
         Overloads Sub setObject(ByVal anyType As Object)
-        Overloads Sub setObjectConfigInterface(ByVal transformInfoObjectConfigInterface As TransformInfoObjectConfigInterface)
+        Overloads Sub setObjectConfigInterface(ByVal transformInfoObjectConfigInterface_ As TransformInfoObjectConfigInterface)
         Overloads Function getObjectConfigInterface() As TransformInfoObjectConfigInterface
         Overloads Sub setTemplateFile(ByVal value As String)
         Overloads Sub setTemplate(ByVal value As String)

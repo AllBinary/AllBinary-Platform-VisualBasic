@@ -46,14 +46,14 @@ Namespace AllBinary
         End Sub
     
 
-        Public Sub New(ByVal name As String, ByVal remoteInfo As RemoteInfo, ByVal multiPlayerType As Integer, ByVal movement As Movement, ByVal animationInterface As Animation, ByVal destroyedAnimationInterface As Animation, ByVal rectangle As Rectangle, ByVal viewPosition As ViewPositionBase)
-            MyBase.New(remoteInfo, BasicGroupFactory.getInstance().f_NONE_ARRAY, name, rectangle, viewPosition)
+        Public Sub New(ByVal name As String, ByVal remoteInfo_ As RemoteInfo, ByVal multiPlayerType As Integer, ByVal movement_ As Movement, ByVal animationInterface_ As Animation, ByVal destroyedAnimationInterface As Animation, ByVal rectangle_ As Rectangle, ByVal viewPosition_ As ViewPositionBase)
+            MyBase.New(remoteInfo_, BasicGroupFactory.getInstance().f_NONE_ARRAY, name, rectangle_, viewPosition_)
             Me.jfields_WeaponLayer()
         
-        Me.f_initAnimationInterface = animationInterface
-        Me.setAnimationInterface(animationInterface)
+        Me.f_initAnimationInterface = animationInterface_
+        Me.setAnimationInterface(animationInterface_)
         Me.f_destroyedAnimationInterface = destroyedAnimationInterface
-        Me.f_movement = movement
+        Me.f_movement = movement_
         Me.f_multiPlayerType = multiPlayerType
         End Sub
     
@@ -71,46 +71,46 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Sub init(ByVal sourceLayerInterface As AllBinaryLayer, ByVal angle As Integer, ByVal otherAngle As Integer, ByVal weaponProperties As WeaponProperties, ByVal scoreable As ScoreableInterface)
-        Me.setWeaponPropertiesP(weaponProperties)
+        Public Overridable Overloads Sub init(ByVal sourceLayerInterface As AllBinaryLayer, ByVal angle As Integer, ByVal otherAngle As Integer, ByVal weaponProperties_ As WeaponProperties, ByVal scoreable_ As ScoreableInterface)
+        Me.setWeaponPropertiesP(weaponProperties_)
         Me.setReadyForExplosion(False)
         Me.setAnimationInterface(Me.getInitAnimationInterfaceP())
         Me.setOwnerLayerInterface(sourceLayerInterface)
         Me.f_collidableWeaponBehavior.init(sourceLayerInterface)
         Me.setGroupInterfaces()
-        If scoreable IsNot Nothing Then
-            Me.f_scoreableInterface = scoreable
+        If scoreable_ IsNot Nothing Then
+            Me.f_scoreableInterface = scoreable_
         End If
         Me.f_totalDamage = 0
-        Me.f_initDamage = weaponProperties.getDamage()
+        Me.f_initDamage = weaponProperties_.getDamage()
         Me.setDestroyed(False)
-        Me.f_movement.init(weaponProperties.getSpeed(), angle, otherAngle)
+        Me.f_movement.init(weaponProperties_.getSpeed(), angle, otherAngle)
         End Sub
     
 
         Public Overridable Overloads Sub setGroupInterfaces()
-        Dim basicGroupFactory As BasicGroupFactory = BasicGroupFactory.getInstance()
-        If JR.same(Me.f_sourceLayerInterface.getGroupInterface()(0), basicGroupFactory.f_ENEMY) Then
-            Me.setGroupInterface(basicGroupFactory.f_ENEMY_ARRAY)
+        Dim basicGroupFactory_ As BasicGroupFactory = BasicGroupFactory.getInstance()
+        If JR.same(Me.f_sourceLayerInterface.getGroupInterface()(0), basicGroupFactory_.f_ENEMY) Then
+            Me.setGroupInterface(basicGroupFactory_.f_ENEMY_ARRAY)
         Else
             Me.setGroupInterface(Me.f_sourceLayerInterface.getGroupInterface())
         End If
         End Sub
     
 
-        Public Overloads Overrides Sub processTick(ByVal allBinaryLayerManager As AllBinaryLayerManager)
+        Public Overloads Overrides Sub processTick(ByVal allBinaryLayerManager_ As AllBinaryLayerManager)
         If Me.isExhausted() AndAlso (Not (Me.isDestroyed())) Then
             If Me.isReadyForExplosion() Then
-                Dim indexedAnimationInterface As IndexedAnimation = CType(Me.getAnimationInterface(), IndexedAnimation)
-                Dim currentFrame As Integer = indexedAnimationInterface.getFrame()
-                If currentFrame < (indexedAnimationInterface.getAnimationSize() - 1) Then
-                    indexedAnimationInterface.nextFrame()
+                Dim indexedAnimationInterface_ As IndexedAnimation = CType(Me.getAnimationInterface(), IndexedAnimation)
+                Dim currentFrame As Integer = indexedAnimationInterface_.getFrame()
+                If currentFrame < (indexedAnimationInterface_.getAnimationSize() - 1) Then
+                    indexedAnimationInterface_.nextFrame()
                 Else
                     Me.setDestroyed(True)
                 End If
             Else
-                Dim collidableWeaponBehavior As CollidableWeaponBehavior = CType(Me.getCollidableInferface(), CollidableWeaponBehavior)
-                If collidableWeaponBehavior.isCollided() Then
+                Dim collidableWeaponBehavior_ As CollidableWeaponBehavior = CType(Me.getCollidableInferface(), CollidableWeaponBehavior)
+                If collidableWeaponBehavior_.isCollided() Then
                     Me.setAnimationInterface(Me.f_destroyedAnimationInterface)
                     Me.getMovement().[stop]()
                     Me.setReadyForExplosion(True)
@@ -172,8 +172,8 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Sub setAnimationInterface(ByVal animationInterface As Animation)
-        Me.f_animationInterface = animationInterface
+        Public Overridable Overloads Sub setAnimationInterface(ByVal animationInterface_ As Animation)
+        Me.f_animationInterface = animationInterface_
         End Sub
     
 
@@ -207,15 +207,15 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overloads Overrides Sub paint(ByVal graphics As Graphics)
-        Dim viewPosition As ViewPositionBase = Me.getViewPosition()
-        Me.f_animationInterface.paintXY(graphics, viewPosition.getX() - Me.getHalfWidth(), viewPosition.getY() - Me.getHalfHeight())
+        Public Overloads Overrides Sub paint(ByVal graphics_ As Graphics)
+        Dim viewPosition_ As ViewPositionBase = Me.getViewPosition()
+        Me.f_animationInterface.paintXY(graphics_, viewPosition_.getX() - Me.getHalfWidth(), viewPosition_.getY() - Me.getHalfHeight())
         End Sub
     
 
-        Public Overloads Overrides Sub paintThreed(ByVal graphics As Graphics)
-        Dim viewPosition As ViewPositionBase = Me.getViewPosition()
-        Me.f_animationInterface.paintThreedXYZ(graphics, viewPosition.getX() - Me.getHalfWidth(), viewPosition.getY() - Me.getHalfHeight(), viewPosition.getZ() - Me.getHalfDepth())
+        Public Overloads Overrides Sub paintThreed(ByVal graphics_ As Graphics)
+        Dim viewPosition_ As ViewPositionBase = Me.getViewPosition()
+        Me.f_animationInterface.paintThreedXYZ(graphics_, viewPosition_.getX() - Me.getHalfWidth(), viewPosition_.getY() - Me.getHalfHeight(), viewPosition_.getZ() - Me.getHalfDepth())
         End Sub
     
 
@@ -224,8 +224,8 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Sub setMovement(ByVal movement As Movement)
-        Me.f_movement = movement
+        Public Overridable Overloads Sub setMovement(ByVal movement_ As Movement)
+        Me.f_movement = movement_
         End Sub
     
 
@@ -244,8 +244,8 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Sub setWeaponPropertiesP(ByVal weaponProperties As WeaponProperties)
-        Me.f_weaponProperties = weaponProperties
+        Public Overridable Overloads Sub setWeaponPropertiesP(ByVal weaponProperties_ As WeaponProperties)
+        Me.f_weaponProperties = weaponProperties_
         End Sub
     
 
@@ -259,8 +259,8 @@ Namespace AllBinary
         End Function
     
 
-        Public Overloads Overrides Sub [set](ByVal gl As GL)
-        Me.f_initAnimationInterface.[set](gl)
+        Public Overloads Overrides Sub [set](ByVal gl_ As GL)
+        Me.f_initAnimationInterface.[set](gl_)
         End Sub
 
         Private Sub jimpl_TickableInterface_processTick_1(ByVal jp0 As AllBinaryLayerManager) Implements TickableInterface.processTick

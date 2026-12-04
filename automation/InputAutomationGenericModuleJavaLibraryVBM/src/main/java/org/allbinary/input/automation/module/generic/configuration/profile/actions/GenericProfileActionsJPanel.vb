@@ -89,17 +89,17 @@ Namespace AllBinary
         Me.f_genericProfileActionsJPanel.setLayout(genericProfileActionsJPanelLayout)
         genericProfileActionsJPanelLayout.setHorizontalGroup(genericProfileActionsJPanelLayout.createParallelGroup(GroupLayout.f_Alignment.f_LEADING).addGroup(genericProfileActionsJPanelLayout.createSequentialGroup().addComponent(Me.f_genericProfileActionsJScrollPane, GroupLayout.f_PREFERRED_SIZE, 95, GroupLayout.f_PREFERRED_SIZE).addPreferredGap(LayoutStyle.f_ComponentPlacement.f_RELATED).addComponent(Me.f_blankGenericProfileActionJPanel, GroupLayout.f_DEFAULT_SIZE, GroupLayout.f_DEFAULT_SIZE, JShort.f_MAX_VALUE)).addGroup(genericProfileActionsJPanelLayout.createSequentialGroup().addComponent(Me.f_newActionJButton).addPreferredGap(LayoutStyle.f_ComponentPlacement.f_RELATED).addComponent(Me.f_deleteActionJButton).addPreferredGap(LayoutStyle.f_ComponentPlacement.f_RELATED).addComponent(Me.f_saveJButton).addContainerGap()))
         genericProfileActionsJPanelLayout.setVerticalGroup(genericProfileActionsJPanelLayout.createParallelGroup(GroupLayout.f_Alignment.f_LEADING).addGroup(genericProfileActionsJPanelLayout.createSequentialGroup().addGroup(genericProfileActionsJPanelLayout.createParallelGroup(GroupLayout.f_Alignment.f_BASELINE).addComponent(Me.f_newActionJButton).addComponent(Me.f_deleteActionJButton).addComponent(Me.f_saveJButton)).addPreferredGap(LayoutStyle.f_ComponentPlacement.f_RELATED).addGroup(genericProfileActionsJPanelLayout.createParallelGroup(GroupLayout.f_Alignment.f_LEADING, False).addComponent(Me.f_blankGenericProfileActionJPanel, 0, 296, JShort.f_MAX_VALUE).addComponent(Me.f_genericProfileActionsJScrollPane, GroupLayout.f_DEFAULT_SIZE, 296, JShort.f_MAX_VALUE)).addContainerGap(GroupLayout.f_DEFAULT_SIZE, JShort.f_MAX_VALUE)))
-        Dim layout As GroupLayout = New GroupLayout(Me)
-        Me.setLayout(layout)
-        layout.setHorizontalGroup(layout.createParallelGroup(GroupLayout.f_Alignment.f_LEADING).addGroup(layout.createSequentialGroup().addComponent(Me.f_genericProfileActionsJPanel, GroupLayout.f_PREFERRED_SIZE, 596, GroupLayout.f_PREFERRED_SIZE).addContainerGap(GroupLayout.f_DEFAULT_SIZE, JShort.f_MAX_VALUE)))
-        layout.setVerticalGroup(layout.createParallelGroup(GroupLayout.f_Alignment.f_LEADING).addComponent(Me.f_genericProfileActionsJPanel, GroupLayout.f_PREFERRED_SIZE, 336, GroupLayout.f_PREFERRED_SIZE))
+        Dim layout_ As GroupLayout = New GroupLayout(Me)
+        Me.setLayout(layout_)
+        layout_.setHorizontalGroup(layout_.createParallelGroup(GroupLayout.f_Alignment.f_LEADING).addGroup(layout_.createSequentialGroup().addComponent(Me.f_genericProfileActionsJPanel, GroupLayout.f_PREFERRED_SIZE, 596, GroupLayout.f_PREFERRED_SIZE).addContainerGap(GroupLayout.f_DEFAULT_SIZE, JShort.f_MAX_VALUE)))
+        layout_.setVerticalGroup(layout_.createParallelGroup(GroupLayout.f_Alignment.f_LEADING).addComponent(Me.f_genericProfileActionsJPanel, GroupLayout.f_PREFERRED_SIZE, 336, GroupLayout.f_PREFERRED_SIZE))
         End Sub
     
 
         Public Overridable Overloads Sub setModel()
-        Dim defaultListModelHelper As DefaultListModelHelper = Me.getGenericProfileActions().getDefaultListModelHelper()
-        If defaultListModelHelper.getListModel().getSize() > 0 Then
-            Me.f_genericProfileActionsJList.setModel(defaultListModelHelper.getListModel())
+        Dim defaultListModelHelper_ As DefaultListModelHelper = Me.getGenericProfileActions().getDefaultListModelHelper()
+        If defaultListModelHelper_.getListModel().getSize() > 0 Then
+            Me.f_genericProfileActionsJList.setModel(defaultListModelHelper_.getListModel())
         End If
         End Sub
     
@@ -122,13 +122,13 @@ Namespace AllBinary
         Public Overloads Sub updateProfileActionUI(ByVal profileActionNameString As String)
         Me.f_blankGenericProfileActionJPanel.removeAll()
         If profileActionNameString IsNot Nothing Then
-            Dim genericProfileAction As GenericProfileAction = Me.getGenericProfileActions().getAction(profileActionNameString)
+            Dim genericProfileAction_ As GenericProfileAction = Me.getGenericProfileActions().getAction(profileActionNameString)
             Me.setGenericProfileActionJPanel(New GenericProfileActionJPanel())
-            Me.getGenericProfileActionJPanel().setGenericProfileAction(genericProfileAction)
+            Me.getGenericProfileActionJPanel().setGenericProfileAction(genericProfileAction_)
             Me.getGenericProfileActionJPanel().updateProfileActionUI()
-            Dim layout As GroupLayout = CType(Me.f_blankGenericProfileActionJPanel.getLayout(), GroupLayout)
-            layout.setHorizontalGroup(layout.createParallelGroup(GroupLayout.f_Alignment.f_LEADING).addGap(0, 395, JShort.f_MAX_VALUE).addComponent(Me.getGenericProfileActionJPanel(), GroupLayout.f_PREFERRED_SIZE, GroupLayout.f_DEFAULT_SIZE, GroupLayout.f_PREFERRED_SIZE))
-            layout.setVerticalGroup(layout.createParallelGroup(GroupLayout.f_Alignment.f_LEADING).addGap(0, 256, JShort.f_MAX_VALUE).addComponent(Me.getGenericProfileActionJPanel(), GroupLayout.f_PREFERRED_SIZE, GroupLayout.f_DEFAULT_SIZE, GroupLayout.f_PREFERRED_SIZE))
+            Dim layout_ As GroupLayout = CType(Me.f_blankGenericProfileActionJPanel.getLayout(), GroupLayout)
+            layout_.setHorizontalGroup(layout_.createParallelGroup(GroupLayout.f_Alignment.f_LEADING).addGap(0, 395, JShort.f_MAX_VALUE).addComponent(Me.getGenericProfileActionJPanel(), GroupLayout.f_PREFERRED_SIZE, GroupLayout.f_DEFAULT_SIZE, GroupLayout.f_PREFERRED_SIZE))
+            layout_.setVerticalGroup(layout_.createParallelGroup(GroupLayout.f_Alignment.f_LEADING).addGap(0, 256, JShort.f_MAX_VALUE).addComponent(Me.getGenericProfileActionJPanel(), GroupLayout.f_PREFERRED_SIZE, GroupLayout.f_DEFAULT_SIZE, GroupLayout.f_PREFERRED_SIZE))
             Me.f_logUtil.putF("Setting Configuration Profile Actions JPanel", Me, "genericProfileActionsJListValueChanged")
         End If
         End Sub
@@ -213,8 +213,8 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Sub setGenericProfileActionJPanel(ByVal genericProfileActionJPanel As GenericProfileActionJPanel)
-        Me.f_genericProfileActionJPanel = genericProfileActionJPanel
+        Public Overridable Overloads Sub setGenericProfileActionJPanel(ByVal genericProfileActionJPanel_ As GenericProfileActionJPanel)
+        Me.f_genericProfileActionJPanel = genericProfileActionJPanel_
         End Sub
     
 
@@ -223,8 +223,8 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Sub setGenericProfileActions(ByVal genericProfileActions As GenericProfileActions)
-        Me.f_genericProfileActions = genericProfileActions
+        Public Overridable Overloads Sub setGenericProfileActions(ByVal genericProfileActions_ As GenericProfileActions)
+        Me.f_genericProfileActions = genericProfileActions_
         End Sub
     
 

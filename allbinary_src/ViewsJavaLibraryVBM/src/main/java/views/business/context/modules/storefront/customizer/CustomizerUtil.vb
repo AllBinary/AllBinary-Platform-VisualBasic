@@ -43,57 +43,57 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Function getTransformInfoInterfaceToCustomize(ByVal customizerTransformInfoInterface As TransformInfoInterface, ByVal transformInfoInterface As TransformInfoInterface) As TransformInfoInterface
+        Public Overridable Overloads Function getTransformInfoInterfaceToCustomize(ByVal customizerTransformInfoInterface As TransformInfoInterface, ByVal transformInfoInterface_ As TransformInfoInterface) As TransformInfoInterface
         If LogConfigTypes.f_LOGGING.contains(LogConfigTypeFactory.getInstance().f_VIEW) Then
             Me.f_logUtil.putF("View Name: " & JR.str(customizerTransformInfoInterface.getName()), Me, "getTransformInfoInterfaceToCustomize()")
         End If
-        Dim transformInfoEntityInterface As TransformInfoEntity = TransformInfoEntityBuilder.getInstance()
-        Dim viewName As String = transformInfoInterface.getName()
+        Dim transformInfoEntityInterface_ As TransformInfoEntity = TransformInfoEntityBuilder.getInstance()
+        Dim viewName As String = transformInfoInterface_.getName()
         Dim httpTransformInfoInterface As TransformInfoHttpInterface = CType(customizerTransformInfoInterface, TransformInfoHttpInterface)
-        Dim customizedTransformInfoInterface As TransformInfoInterface = transformInfoEntityInterface.[get](viewName, httpTransformInfoInterface.getPropertiesHashMap(), httpTransformInfoInterface.getPageContext())
+        Dim customizedTransformInfoInterface As TransformInfoInterface = transformInfoEntityInterface_.[get](viewName, httpTransformInfoInterface.getPropertiesHashMap(), httpTransformInfoInterface.getPageContext())
         Return customizedTransformInfoInterface
         End Function
     
 
-        Public Overridable Overloads Function getTransformInfoObjectConfigComponentNodesToCustomize(ByVal customizerTransformInfoInterface As TransformInfoInterface, ByVal transformInfoInterface As TransformInfoInterface) As BasicArrayList
+        Public Overridable Overloads Function getTransformInfoObjectConfigComponentNodesToCustomize(ByVal customizerTransformInfoInterface As TransformInfoInterface, ByVal transformInfoInterface_ As TransformInfoInterface) As BasicArrayList
         If LogConfigTypes.f_LOGGING.contains(LogConfigTypeFactory.getInstance().f_VIEW) Then
             Me.f_logUtil.putF("View Name: " & JR.str(customizerTransformInfoInterface.getName()), Me, "getTransformInfoObjectConfigComponentNodesToCustomize()")
         End If
-        Dim transformInfoEntityInterface As TransformInfoEntity = TransformInfoEntityBuilder.getInstance()
-        Dim viewName As String = transformInfoInterface.getName()
+        Dim transformInfoEntityInterface_ As TransformInfoEntity = TransformInfoEntityBuilder.getInstance()
+        Dim viewName As String = transformInfoInterface_.getName()
         Dim httpTransformInfoInterface As TransformInfoHttpInterface = CType(customizerTransformInfoInterface, TransformInfoHttpInterface)
-        Dim customizedTransformInfoInterface As TransformInfoInterface = transformInfoEntityInterface.[get](viewName, httpTransformInfoInterface.getPropertiesHashMap(), httpTransformInfoInterface.getPageContext())
+        Dim customizedTransformInfoInterface As TransformInfoInterface = transformInfoEntityInterface_.[get](viewName, httpTransformInfoInterface.getPropertiesHashMap(), httpTransformInfoInterface.getPageContext())
         Return Me.getTransformInfoObjectConfigComponentNodes(customizedTransformInfoInterface)
         End Function
     
 
-        Public Overridable Overloads Function getTransformInfoObjectConfigComponentNodes(ByVal transformInfoInterface As TransformInfoInterface) As BasicArrayList
+        Public Overridable Overloads Function getTransformInfoObjectConfigComponentNodes(ByVal transformInfoInterface_ As TransformInfoInterface) As BasicArrayList
         If LogConfigTypes.f_LOGGING.contains(LogConfigTypeFactory.getInstance().f_VIEW) Then
-            Me.f_logUtil.putF("View Name: " & JR.str(transformInfoInterface.getName()), Me, "getTransformInfoObjectConfigComponentNodes()")
+            Me.f_logUtil.putF("View Name: " & JR.str(transformInfoInterface_.getName()), Me, "getTransformInfoObjectConfigComponentNodes()")
         End If
-        Dim transformInfoObjectConfigInterface As TransformInfoObjectConfigInterface = transformInfoInterface.getObjectConfigInterface()
-        Return transformInfoObjectConfigInterface.getTransforms()
+        Dim transformInfoObjectConfigInterface_ As TransformInfoObjectConfigInterface = transformInfoInterface_.getObjectConfigInterface()
+        Return transformInfoObjectConfigInterface_.getTransforms()
         End Function
     
 
-        Public Overridable Overloads Function getTransformInfoObjectConfigGroupComponentNodes(ByVal transformInfoInterface As TransformInfoInterface) As BasicArrayList
+        Public Overridable Overloads Function getTransformInfoObjectConfigGroupComponentNodes(ByVal transformInfoInterface_ As TransformInfoInterface) As BasicArrayList
         If LogConfigTypes.f_LOGGING.contains(LogConfigTypeFactory.getInstance().f_VIEW) Then
-            Me.f_logUtil.putF("View Name: " & JR.str(transformInfoInterface.getName()), Me, "getTransformInfoObjectConfigComponentNodes()")
+            Me.f_logUtil.putF("View Name: " & JR.str(transformInfoInterface_.getName()), Me, "getTransformInfoObjectConfigComponentNodes()")
         End If
-        Dim transformInfoObjectConfigInterface As TransformInfoObjectConfigInterface = transformInfoInterface.getObjectConfigInterface()
-        Return transformInfoObjectConfigInterface.getGroupTransforms()
+        Dim transformInfoObjectConfigInterface_ As TransformInfoObjectConfigInterface = transformInfoInterface_.getObjectConfigInterface()
+        Return transformInfoObjectConfigInterface_.getGroupTransforms()
         End Function
     
 
-        Public Overridable Overloads Sub insert(ByVal transformInfoInterface As TransformInfoInterface, ByVal domNodeInterface As DomNodeInterface)
+        Public Overridable Overloads Sub insert(ByVal transformInfoInterface_ As TransformInfoInterface, ByVal domNodeInterface_ As DomNodeInterface)
         If LogConfigTypes.f_LOGGING.contains(LogConfigTypeFactory.getInstance().f_VIEW) Then
-            Me.f_logUtil.putF("View Name: " & JR.str(transformInfoInterface.getName()), Me, "insert()")
+            Me.f_logUtil.putF("View Name: " & JR.str(transformInfoInterface_.getName()), Me, "insert()")
         End If
-        Dim transformInfoEntityInterface As TransformInfoEntity = TransformInfoEntityBuilder.getInstance()
-        Dim allViewsToBeModified As BasicArrayList = Me.getTransformInfoObjectConfigGroupComponentNodes(transformInfoInterface)
-        Dim document As Document = DomDocumentHelper.create()
-        document.appendChild(domNodeInterface.toXmlNode(document))
-        Dim documentString As String = XmlDocumentHelper.toString(document)
+        Dim transformInfoEntityInterface_ As TransformInfoEntity = TransformInfoEntityBuilder.getInstance()
+        Dim allViewsToBeModified As BasicArrayList = Me.getTransformInfoObjectConfigGroupComponentNodes(transformInfoInterface_)
+        Dim document_ As Document = DomDocumentHelper.create()
+        document_.appendChild(domNodeInterface_.toXmlNode(document_))
+        Dim documentString As String = XmlDocumentHelper.toString(document_)
         Dim stringBuffer As StringMaker = New StringMaker()
         If LogConfigTypes.f_LOGGING.contains(LogConfigTypeFactory.getInstance().f_VIEW) Then
             stringBuffer.append("Total Views For Modification: ")
@@ -102,26 +102,26 @@ Namespace AllBinary
             stringBuffer.append(documentString)
             Me.f_logUtil.putF(JR.toString(stringBuffer), Me, "insert()")
         End If
-        transformInfoInterface.setData(documentString)
+        transformInfoInterface_.setData(documentString)
         Dim size As Integer = allViewsToBeModified.size()
         If True Then
         Dim index As Integer = 0
         Do While index < size
-            Dim transformInfo As TransformInfo = CType(allViewsToBeModified.[get](index), TransformInfo)
-            Dim viewNameOfViewToBeModified As String = transformInfo.getName()
+            Dim transformInfo_ As TransformInfo = CType(allViewsToBeModified.[get](index), TransformInfo)
+            Dim viewNameOfViewToBeModified As String = transformInfo_.getName()
             If LogConfigTypes.f_LOGGING.contains(LogConfigTypeFactory.getInstance().f_VIEW) Then
                 stringBuffer.delete(0, stringBuffer.length())
-                stringBuffer.append(transformInfoInterface.getName())
+                stringBuffer.append(transformInfoInterface_.getName())
                 stringBuffer.append(" is modifying view: ")
                 stringBuffer.append(viewNameOfViewToBeModified)
                 Me.f_logUtil.putF(JR.toString(stringBuffer), Me, "insert()")
             End If
-            Dim httpTransformInfoInterface As TransformInfoHttpInterface = CType(transformInfoInterface, TransformInfoHttpInterface)
-            Dim specifiedTransformInfoInterface As TransformInfoInterface = transformInfoEntityInterface.[get](viewNameOfViewToBeModified, httpTransformInfoInterface.getPropertiesHashMap(), httpTransformInfoInterface.getPageContext())
+            Dim httpTransformInfoInterface As TransformInfoHttpInterface = CType(transformInfoInterface_, TransformInfoHttpInterface)
+            Dim specifiedTransformInfoInterface As TransformInfoInterface = transformInfoEntityInterface_.[get](viewNameOfViewToBeModified, httpTransformInfoInterface.getPropertiesHashMap(), httpTransformInfoInterface.getPageContext())
             If specifiedTransformInfoInterface Is Nothing Then
                 If LogConfigTypes.f_LOGGING.contains(LogConfigTypeFactory.getInstance().f_VIEW) Then
                     stringBuffer.delete(0, stringBuffer.length())
-                    stringBuffer.append(transformInfoInterface.getName())
+                    stringBuffer.append(transformInfoInterface_.getName())
                     stringBuffer.append(" is unable to add data to view: ")
                     stringBuffer.append(viewNameOfViewToBeModified)
                     stringBuffer.append(" since it does not exist")
@@ -129,7 +129,7 @@ Namespace AllBinary
                 End If
             Else
                 If LogConfigTypes.f_LOGGING.contains(LogConfigTypeFactory.getInstance().f_VIEW) Then
-                    Me.f_logUtil.putF(JR.str(transformInfoInterface.getName()) & " is adding data to view: " & JR.str(viewNameOfViewToBeModified), Me, "insert()")
+                    Me.f_logUtil.putF(JR.str(transformInfoInterface_.getName()) & " is adding data to view: " & JR.str(viewNameOfViewToBeModified), Me, "insert()")
                 End If
                 If LogConfigTypes.f_LOGGING.contains(LogConfigTypeFactory.getInstance().f_VIEW) Then
                     stringBuffer.delete(0, stringBuffer.length())
@@ -154,27 +154,27 @@ Namespace AllBinary
         If LogConfigTypes.f_LOGGING.contains(LogConfigTypeFactory.getInstance().f_VIEW) Then
             Me.f_logUtil.putF("View Name: " & JR.str(specifiedTransformInfoInterface.getName()), Me, "write()")
         End If
-        Dim transformInfoEntityInterface As TransformInfoEntity = TransformInfoEntityBuilder.getInstance()
+        Dim transformInfoEntityInterface_ As TransformInfoEntity = TransformInfoEntityBuilder.getInstance()
         specifiedTransformInfoInterface.setData(documentString)
-        transformInfoEntityInterface.update(specifiedTransformInfoInterface.toHashMap())
+        transformInfoEntityInterface_.update(specifiedTransformInfoInterface.toHashMap())
         End Sub
     
 
-        Public Overridable Overloads Function getViewDataForComponentsInObjectConfig(ByVal transformInfoInterface As TransformInfoInterface) As Document
+        Public Overridable Overloads Function getViewDataForComponentsInObjectConfig(ByVal transformInfoInterface_ As TransformInfoInterface) As Document
         If LogConfigTypes.f_LOGGING.contains(LogConfigTypeFactory.getInstance().f_VIEW) Then
-            Me.f_logUtil.putF("View Name: " & JR.str(transformInfoInterface.getName()), Me, "getViewDataForComponentsInObjectConfig()")
+            Me.f_logUtil.putF("View Name: " & JR.str(transformInfoInterface_.getName()), Me, "getViewDataForComponentsInObjectConfig()")
         End If
-        Dim transformInfoObjectConfigInterface As TransformInfoObjectConfigInterface = transformInfoInterface.getObjectConfigInterface()
-        Dim allViewsToBeModified As BasicArrayList = transformInfoObjectConfigInterface.getGroupTransforms()
-        Dim transformInfoEntityInterface As TransformInfoEntity = TransformInfoEntityBuilder.getInstance()
+        Dim transformInfoObjectConfigInterface_ As TransformInfoObjectConfigInterface = transformInfoInterface_.getObjectConfigInterface()
+        Dim allViewsToBeModified As BasicArrayList = transformInfoObjectConfigInterface_.getGroupTransforms()
+        Dim transformInfoEntityInterface_ As TransformInfoEntity = TransformInfoEntityBuilder.getInstance()
         Dim size As Integer = allViewsToBeModified.size()
         If True Then
         Dim index As Integer = 0
         Do While index < size
             Dim nextTransformInfoInterface As TransformInfo = CType(allViewsToBeModified.[get](index), TransformInfo)
             Dim viewNameOfViewToBeModified As String = nextTransformInfoInterface.getName()
-            Dim httpTransformInfoInterface As TransformInfoHttpInterface = CType(transformInfoInterface, TransformInfoHttpInterface)
-            Dim specifiedTransformInfoInterface As TransformInfoInterface = transformInfoEntityInterface.[get](viewNameOfViewToBeModified, httpTransformInfoInterface.getPropertiesHashMap(), httpTransformInfoInterface.getPageContext())
+            Dim httpTransformInfoInterface As TransformInfoHttpInterface = CType(transformInfoInterface_, TransformInfoHttpInterface)
+            Dim specifiedTransformInfoInterface As TransformInfoInterface = transformInfoEntityInterface_.[get](viewNameOfViewToBeModified, httpTransformInfoInterface.getPropertiesHashMap(), httpTransformInfoInterface.getPageContext())
             Return specifiedTransformInfoInterface.getDataDocument()
         jcontinue2:
             index += 1

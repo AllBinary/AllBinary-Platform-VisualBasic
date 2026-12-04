@@ -43,8 +43,8 @@ Namespace AllBinary
         End If
         jbreak1:
         If options.Length < 2 Then
-            Dim file As File = New File(JR.str(PrintLicenseInitInfo.f_PATH) & "testlicenseservers.txt")
-            Dim reader As FileReader = New FileReader(file)
+            Dim file_ As File = New File(JR.str(PrintLicenseInitInfo.f_PATH) & "testlicenseservers.txt")
+            Dim reader As FileReader = New FileReader(file_)
             Dim lineNumberReader As LineNumberReader = New LineNumberReader(reader)
             Do While lineNumberReader.ready()
                 Me.f_vector.add(lineNumberReader.readLine())
@@ -70,15 +70,15 @@ Namespace AllBinary
                 stringBuffer.append(TESTING)
                 Dim serverName As String = CType(Me.f_vector.[get](index), String)
                 Try
-                    Dim licenseInitInfo As LicenseInitInfo = New LicenseInitInfo()
-                    licenseInitInfo.addServer(serverName)
-                    LicenseInitInfoUtil.getInstance().write(licenseInitInfo)
+                    Dim licenseInitInfo_ As LicenseInitInfo = New LicenseInitInfo()
+                    licenseInitInfo_.addServer(serverName)
+                    LicenseInitInfoUtil.getInstance().write(licenseInitInfo_)
                     Dim abeClientInformation As AbeClientInformationInterface = AbeClientInformationInterfaceFactory.getInstance()
                     Dim xmlRpcAbeLicenseClient As XmlRpcAbeLicenseRetrievalClient = New XmlRpcAbeLicenseRetrievalClient(abeClientInformation)
-                    Dim abeLicenseInterface As AbeLicenseInterface = CType(xmlRpcAbeLicenseClient.[get](Nothing), AbeLicenseInterface)
-                    If abeLicenseInterface IsNot Nothing Then
+                    Dim abeLicenseInterface_ As AbeLicenseInterface = CType(xmlRpcAbeLicenseClient.[get](Nothing), AbeLicenseInterface)
+                    If abeLicenseInterface_ IsNot Nothing Then
                         stringBuffer.append(PROCESSING)
-                        stringBuffer.append(JR.toString(abeLicenseInterface))
+                        stringBuffer.append(JR.toString(abeLicenseInterface_))
                     End If
                     stringBuffer.append([END])
                     Me.f_logUtil.putF(JR.str(RESULT) & JR.str(JR.toString(stringBuffer)), Me, "test")
@@ -119,8 +119,8 @@ Namespace AllBinary
             Dim jt3 As Object = JR.throwable(jex3)
             If TypeOf jt3 Is JException Then
                 Dim e As JException = jt3
-            Dim logUtil As LogUtil = LogUtil.getInstance()
-            logUtil.put(CommonStrings.getInstance().f_EXCEPTION, "main()", "main()", e)
+            Dim logUtil_ As LogUtil = LogUtil.getInstance()
+            logUtil_.put(CommonStrings.getInstance().f_EXCEPTION, "main()", "main()", e)
             Else
                 Throw
             End If

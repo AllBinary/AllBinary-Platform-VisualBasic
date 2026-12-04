@@ -46,8 +46,8 @@ Namespace AllBinary
         Try
             Dim anyType As Object = New StaticPagesRequestHelperFactory().getInstance(Me.getPropertiesHashMap(), Me.f_pageContext)
             Dim helperClass As String = JR.getClass(anyType)
-            Dim method As Method = helperClass.getMethod("generateStaticPages", Nothing)
-            Dim result As String = CType(method.invoke(anyType, Nothing), String)
+            Dim method_ As Method = helperClass.getMethod("generateStaticPages", Nothing)
+            Dim result As String = CType(method_.invoke(anyType, Nothing), String)
             Return result
         Catch jex1 As System.Exception
             Dim jt1 As Object = JR.throwable(jex1)
@@ -72,8 +72,8 @@ Namespace AllBinary
         Try
             Dim anyType As Object = New StaticPagesRequestHelperFactory().getInstance(Me.getPropertiesHashMap(), Me.f_pageContext)
             Dim helperClass As String = JR.getClass(anyType)
-            Dim method As Method = helperClass.getMethod("makePublic", Nothing)
-            Dim result As String = CType(method.invoke(anyType, Nothing), String)
+            Dim method_ As Method = helperClass.getMethod("makePublic", Nothing)
+            Dim result As String = CType(method_.invoke(anyType, Nothing), String)
             Return result
         Catch jex2 As System.Exception
             Dim jt2 As Object = JR.throwable(jex2)

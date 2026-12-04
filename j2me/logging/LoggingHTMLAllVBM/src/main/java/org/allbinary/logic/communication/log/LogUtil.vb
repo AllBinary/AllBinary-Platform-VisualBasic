@@ -45,11 +45,11 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Sub putL(ByVal log As Log)
-        Dim specialMessage As String = log.getSpecialMessage()
-        Dim anyType As Object = log.getObject()
-        Dim functionName As String = log.getFunctionName()
-        Dim exception As Object = log.getThrowable()
+        Public Overridable Overloads Sub putL(ByVal log_ As Log)
+        Dim specialMessage As String = log_.getSpecialMessage()
+        Dim anyType As Object = log_.getObject()
+        Dim functionName As String = log_.getFunctionName()
+        Dim exception As Object = log_.getThrowable()
         Me.put(specialMessage, anyType, functionName, exception)
         End Sub
     

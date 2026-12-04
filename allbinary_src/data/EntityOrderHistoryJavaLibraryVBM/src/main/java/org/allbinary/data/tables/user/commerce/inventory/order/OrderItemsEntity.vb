@@ -43,65 +43,65 @@ Namespace AllBinary
     
 
         Public Overridable Overloads Sub insert(ByVal userName As String, ByVal order As OrderInterface)
-        Dim vector As BasicArrayList = New BasicArrayListD()
+        Dim vector_ As BasicArrayList = New BasicArrayListD()
         Try
             Dim basket As BasketInterface = order.getBasket()
             Dim items As [Set] = basket.getIds()
             Dim ZERO_STRING As String = TableDataFactory.getInstance().f_ZERO_STRING
             Dim EMPTY_STRING As String = StringUtil.getInstance().f_EMPTY_STRING
-            Dim inventoryEntity As InventoryEntity = InventoryEntityFactory.getInstance().getInventoryEntityInstance()
+            Dim inventoryEntity_ As InventoryEntity = InventoryEntityFactory.getInstance().getInventoryEntityInstance()
             Dim itemsArray As Object() = items.toArray()
             Dim itemsSize As Integer = itemsArray.Length
             If True Then
             Dim i As Integer = 0
             Do While i < itemsSize
-                Dim item As String = CType(itemsArray(i), String)
-                Dim itemInterface As ItemInterface = inventoryEntity.getItem(item)
-                vector = New BasicArrayListD()
-                vector.add(New OrderItemIdGenerator().getNext())
-                vector.add(order.getId())
-                vector.add(TableDataFactory.getInstance().f_INTEGER_MAX_VALUE_STRING)
-                vector.add(userName)
-                vector.add(order.getStoreName())
-                vector.add(itemInterface.getId())
-                vector.add(JR.toString(basket.getNumberOf(item)))
-                vector.add(itemInterface.getNewOrUsed())
-                vector.add(itemInterface.getSummary())
-                vector.add(itemInterface.getDistributor())
-                vector.add(itemInterface.getIdUsedByDistributor())
-                vector.add(itemInterface.getProducedBy())
-                vector.add(itemInterface.getProductionDate())
-                vector.add(itemInterface.getStartProductionDate())
-                vector.add(itemInterface.getDescription())
-                vector.add(itemInterface.getKeywords())
-                vector.add(itemInterface.getCategory())
-                vector.add(itemInterface.[getType]())
-                vector.add(itemInterface.getSmallImage())
-                vector.add(itemInterface.getMediumImage())
-                vector.add(itemInterface.getLargeImage())
-                vector.add(itemInterface.getWeight())
-                vector.add(JR.toString(itemInterface.getPrice()))
-                vector.add(itemInterface.getComment())
-                vector.add(itemInterface.getCustoms())
-                vector.add(itemInterface.getDownloads())
-                vector.add(EMPTY_STRING)
-                vector.add(EMPTY_STRING)
-                vector.add(EMPTY_STRING)
-                vector.add(EMPTY_STRING)
-                vector.add(EMPTY_STRING)
-                vector.add(EMPTY_STRING)
-                vector.add(EMPTY_STRING)
-                vector.add(EMPTY_STRING)
-                vector.add(EMPTY_STRING)
-                vector.add(EMPTY_STRING)
-                vector.add(EMPTY_STRING)
-                vector.add(EMPTY_STRING)
-                vector.add(EMPTY_STRING)
-                vector.add(ZERO_STRING)
-                vector.add(ZERO_STRING)
-                vector.add(ZERO_STRING)
-                vector.add(ZERO_STRING)
-                Me.insert(vector)
+                Dim item_ As String = CType(itemsArray(i), String)
+                Dim itemInterface_ As ItemInterface = inventoryEntity_.getItem(item_)
+                vector_ = New BasicArrayListD()
+                vector_.add(New OrderItemIdGenerator().getNext())
+                vector_.add(order.getId())
+                vector_.add(TableDataFactory.getInstance().f_INTEGER_MAX_VALUE_STRING)
+                vector_.add(userName)
+                vector_.add(order.getStoreName())
+                vector_.add(itemInterface_.getId())
+                vector_.add(JR.toString(basket.getNumberOf(item_)))
+                vector_.add(itemInterface_.getNewOrUsed())
+                vector_.add(itemInterface_.getSummary())
+                vector_.add(itemInterface_.getDistributor())
+                vector_.add(itemInterface_.getIdUsedByDistributor())
+                vector_.add(itemInterface_.getProducedBy())
+                vector_.add(itemInterface_.getProductionDate())
+                vector_.add(itemInterface_.getStartProductionDate())
+                vector_.add(itemInterface_.getDescription())
+                vector_.add(itemInterface_.getKeywords())
+                vector_.add(itemInterface_.getCategory())
+                vector_.add(itemInterface_.[getType]())
+                vector_.add(itemInterface_.getSmallImage())
+                vector_.add(itemInterface_.getMediumImage())
+                vector_.add(itemInterface_.getLargeImage())
+                vector_.add(itemInterface_.getWeight())
+                vector_.add(JR.toString(itemInterface_.getPrice()))
+                vector_.add(itemInterface_.getComment())
+                vector_.add(itemInterface_.getCustoms())
+                vector_.add(itemInterface_.getDownloads())
+                vector_.add(EMPTY_STRING)
+                vector_.add(EMPTY_STRING)
+                vector_.add(EMPTY_STRING)
+                vector_.add(EMPTY_STRING)
+                vector_.add(EMPTY_STRING)
+                vector_.add(EMPTY_STRING)
+                vector_.add(EMPTY_STRING)
+                vector_.add(EMPTY_STRING)
+                vector_.add(EMPTY_STRING)
+                vector_.add(EMPTY_STRING)
+                vector_.add(EMPTY_STRING)
+                vector_.add(EMPTY_STRING)
+                vector_.add(EMPTY_STRING)
+                vector_.add(ZERO_STRING)
+                vector_.add(ZERO_STRING)
+                vector_.add(ZERO_STRING)
+                vector_.add(ZERO_STRING)
+                Me.insert(vector_)
             jcontinue1:
                 i += 1
             Loop
@@ -115,7 +115,7 @@ Namespace AllBinary
             If TypeOf jt1 Is JException Then
                 Dim e As JException = jt1
             If LogConfigTypes.f_LOGGING.contains(LogConfigTypeFactory.getInstance().f_SQLLOGGING) Then
-                Me.f_logUtil.put("Command Failed: " & JR.str(JR.toString(vector)), Me, Me.f_INSERT, e)
+                Me.f_logUtil.put("Command Failed: " & JR.str(JR.toString(vector_)), Me, Me.f_INSERT, e)
             End If
             Else
                 Throw
@@ -180,11 +180,11 @@ Namespace AllBinary
 
         Public Overridable Overloads Function getBasketReview(ByVal orderId As String) As BasketReview
         Try
-            Dim basketReview As BasketReview = New BasketReview()
+            Dim basketReview_ As BasketReview = New BasketReview()
             Dim keyValues As HashMap = StdUtil.getInstance().createHashMap()
             keyValues.put(OrderData.f_ID, orderId)
             Dim items As BasicArrayList = MyBase.getRows(keyValues)
-            Dim entryData As EntryData = EntryData.getInstance()
+            Dim entryData_ As EntryData = EntryData.getInstance()
             If (items IsNot Nothing) AndAlso (items.size() > 0) Then
                 Dim EMPTY_STRING As String = StringUtil.getInstance().f_EMPTY_STRING
                 Dim itemsArray As Object() = items.toArray()
@@ -194,21 +194,21 @@ Namespace AllBinary
                 Do While i < itemsSize
                     Dim itemHashMap As HashMap = CType(itemsArray(i), HashMap)
                     itemHashMap.put(Me.f_basicItemData.f_INBASKETS, EMPTY_STRING)
-                    itemHashMap.put(entryData.f_ENABLE, EMPTY_STRING)
-                    itemHashMap.put(entryData.f_TIMECREATED, EMPTY_STRING)
-                    itemHashMap.put(entryData.f_LASTMODIFIED, EMPTY_STRING)
+                    itemHashMap.put(entryData_.f_ENABLE, EMPTY_STRING)
+                    itemHashMap.put(entryData_.f_TIMECREATED, EMPTY_STRING)
+                    itemHashMap.put(entryData_.f_LASTMODIFIED, EMPTY_STRING)
                     itemHashMap.put(Me.f_basicItemData.f_GROUPS, EMPTY_STRING)
                     itemHashMap.put(Me.f_basicItemData.f_OPTIONS, EMPTY_STRING)
                     itemHashMap.put(Me.f_basicItemData.f_PERMISSIONS, EMPTY_STRING)
                     itemHashMap.put(Me.f_basicItemData.f_SPECIALS, EMPTY_STRING)
-                    Dim item As Item = New Item(itemHashMap)
-                    basketReview.addItem(item)
+                    Dim item_ As Item = New Item(itemHashMap)
+                    basketReview_.addItem(item_)
                 jcontinue3:
                     i += 1
                 Loop
                 End If
                 jbreak3:
-                Return basketReview
+                Return basketReview_
             Else
                 Return Nothing
             End If
@@ -228,12 +228,12 @@ Namespace AllBinary
     
 
         Public Overloads Function createTableStatement() As String
-        Dim entryData As EntryData = EntryData.getInstance()
+        Dim entryData_ As EntryData = EntryData.getInstance()
         Dim stringBuffer As StringMaker = New StringMaker()
         stringBuffer.append("CREATE TABLE ")
         stringBuffer.append(Me.f_tableName)
         stringBuffer.append(" (")
-        stringBuffer.append(entryData.f_ID)
+        stringBuffer.append(entryData_.f_ID)
         stringBuffer.append(Me.f_sqlTypeStrings.f_MAX_BIG_INT_UNSIGNED_NOT_NULL)
         stringBuffer.append(OrderData.f_ID)
         stringBuffer.append(Me.f_sqlTypeStrings.f_MAX_BIG_INT_UNSIGNED_NOT_NULL)
@@ -303,7 +303,7 @@ Namespace AllBinary
         stringBuffer.append(Me.f_sqlTypeStrings.f_MAX_CHAR_COLUMN_NOT_NULL)
         stringBuffer.append(ShippingMethodData.f_NAME)
         stringBuffer.append(Me.f_sqlTypeStrings.f_MAX_CHAR_COLUMN_NOT_NULL)
-        stringBuffer.append(entryData.f_SPECIAL)
+        stringBuffer.append(entryData_.f_SPECIAL)
         stringBuffer.append(" VARCHAR(255) ,")
         stringBuffer.append(OrderHistoryData.f_STATUS)
         stringBuffer.append(Me.f_sqlTypeStrings.f_MAX_CHAR_COLUMN_NOT_NULL)
@@ -320,7 +320,7 @@ Namespace AllBinary
         stringBuffer.append(OrderHistoryData.f_CANCELDATE)
         stringBuffer.append(" BIGINT(19) UNSIGNED ,")
         stringBuffer.append("PRIMARY KEY(")
-        stringBuffer.append(entryData.f_ID)
+        stringBuffer.append(entryData_.f_ID)
         stringBuffer.append(") )")
         Return JR.toString(stringBuffer)
         End Function

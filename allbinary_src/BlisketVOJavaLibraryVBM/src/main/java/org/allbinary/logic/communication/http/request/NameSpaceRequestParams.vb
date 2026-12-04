@@ -59,8 +59,8 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overloads Function createPackageNode(ByVal document As Document, ByVal packageName As String, ByVal packagePropertiesHashMap As HashMap) As Node
-        Dim node As Node = document.createElement(packageName)
+        Public Overloads Function createPackageNode(ByVal document_ As Document, ByVal packageName As String, ByVal packagePropertiesHashMap As HashMap) As Node
+        Dim node_ As Node = document_.createElement(packageName)
         Dim propertyKeySet As [Set] = packagePropertiesHashMap.keySet()
         Dim propertyKeySetArray As Object() = propertyKeySet.toArray()
         Dim size As Integer = propertyKeySetArray.Length
@@ -69,22 +69,22 @@ Namespace AllBinary
         Do While index < size
             Dim propertyName As String = CType(propertyKeySetArray(index), String)
             Dim propertyValue As String = CType(packagePropertiesHashMap.[get](propertyName), String)
-            Dim propertyNode As Node = ModDomHelper.createTextNode(document, propertyName, propertyValue)
-            node.appendChild(propertyNode)
+            Dim propertyNode As Node = ModDomHelper.createTextNode(document_, propertyName, propertyValue)
+            node_.appendChild(propertyNode)
         jcontinue1:
             index += 1
         Loop
         End If
         jbreak1:
-        Return node
+        Return node_
         End Function
     
 
-        Public Overloads Function createPackageMultiNode(ByVal document As Document, ByVal nameSpaceRequestParam As NameSpaceRequestParam, ByVal packageName As String, ByVal packagePropertiesHashMap As HashMap) As Node
+        Public Overloads Function createPackageMultiNode(ByVal document_ As Document, ByVal nameSpaceRequestParam_ As NameSpaceRequestParam, ByVal packageName As String, ByVal packagePropertiesHashMap As HashMap) As Node
         Dim beginIndex As Integer = JString.indexOf(packageName, "["c)
         Dim indexValue As String = JString.substring(packageName, beginIndex + 1, JString.length(packageName) - 1)
         Dim multiElementPackage As String = JString.substring(packageName, 0, beginIndex)
-        Dim selectedValue As String = nameSpaceRequestParam.getValue()
+        Dim selectedValue As String = nameSpaceRequestParam_.getValue()
         Dim propertyValue As String = CType(packagePropertiesHashMap.[get](DomData.f_VALUE), String)
         If JString.compareTo(propertyValue, NameSpaceRequestParamData.f_VALUE) <> 0 Then
             selectedValue = propertyValue
@@ -92,25 +92,25 @@ Namespace AllBinary
         If LogConfigTypes.f_LOGGING.contains(LogConfigTypeFactory.getInstance().f_HTTPREQUEST) Then
             Me.f_logUtil.putF(JR.str(("" & ChrW(10) & "Appending Multinode Element: ")) & JR.str(multiElementPackage) & "[" & JR.str(indexValue) & "] " & JR.str(selectedValue), Me, "createPackageMultiNode")
         End If
-        Dim nextNode As Node = ModDomHelper.createNameValueNodes(document, multiElementPackage, selectedValue)
-        Dim indexNode As Node = ModDomHelper.createTextNode(document, DomData.f_INDEX, indexValue)
+        Dim nextNode As Node = ModDomHelper.createNameValueNodes(document_, multiElementPackage, selectedValue)
+        Dim indexNode As Node = ModDomHelper.createTextNode(document_, DomData.f_INDEX, indexValue)
         nextNode.appendChild(indexNode)
         Return nextNode
         End Function
     
 
-        Public Overloads Function getRootNode(ByVal rootElementPackage As String, ByVal packagePropertiesHashMap As HashMap, ByVal document As Document) As Node
-        Dim rootNode As Node = DomSearchHelper.getNodeNoThrow(rootElementPackage, document.getChildNodes())
+        Public Overloads Function getRootNode(ByVal rootElementPackage As String, ByVal packagePropertiesHashMap As HashMap, ByVal document_ As Document) As Node
+        Dim rootNode As Node = DomSearchHelper.getNodeNoThrow(rootElementPackage, document_.getChildNodes())
         If rootNode Is Nothing Then
             If LogConfigTypes.f_LOGGING.contains(LogConfigTypeFactory.getInstance().f_HTTPREQUEST) Then
                 Me.f_logUtil.putF(JR.str(("" & ChrW(10) & "Appending Document Root: ")) & JR.str(("" & ChrW(10) & "ElementName: ")) & JR.str(rootElementPackage) & JR.str(("" & ChrW(10) & "Properties: ")) & JR.str(JR.toString(packagePropertiesHashMap)), Me, "getRootNode")
             End If
-            Dim node As Node = Me.createPackageNode(document, rootElementPackage, packagePropertiesHashMap)
-            document.appendChild(node)
+            Dim node_ As Node = Me.createPackageNode(document_, rootElementPackage, packagePropertiesHashMap)
+            document_.appendChild(node_)
             If LogConfigTypes.f_LOGGING.contains(LogConfigTypeFactory.getInstance().f_HTTPREQUEST) Then
-                Me.f_logUtil.putF(JR.str(("" & ChrW(10) & "Appended Document Created: ")) & JR.str(XmlDocumentHelper.toString(document)), Me, "getRootNode")
+                Me.f_logUtil.putF(JR.str(("" & ChrW(10) & "Appended Document Created: ")) & JR.str(XmlDocumentHelper.toString(document_)), Me, "getRootNode")
             End If
-            Return node
+            Return node_
         Else
             If LogConfigTypes.f_LOGGING.contains(LogConfigTypeFactory.getInstance().f_HTTPREQUEST) Then
                 Me.f_logUtil.putF(("" & ChrW(10) & "Using Existing Root Node"), Me, "getRootNode")
@@ -120,9 +120,9 @@ Namespace AllBinary
         End Function
     
 
-        Public Overloads Function addNewProperties(ByVal document As Document, ByVal node As Node, ByVal nextPackagePropertiesHashMap As HashMap) As Node
+        Public Overloads Function addNewProperties(ByVal document_ As Document, ByVal node_ As Node, ByVal nextPackagePropertiesHashMap As HashMap) As Node
         If LogConfigTypes.f_LOGGING.contains(LogConfigTypeFactory.getInstance().f_HTTPREQUEST) Then
-            Me.f_logUtil.putF(JR.toString(New StringMaker().append(("" & ChrW(10) & "Adding Any New Properties: ")).append(JR.toString(nextPackagePropertiesHashMap)).append(("" & ChrW(10) & "to node: ")).append(node.getNodeName())), Me, "addNewProperties")
+            Me.f_logUtil.putF(JR.toString(New StringMaker().append(("" & ChrW(10) & "Adding Any New Properties: ")).append(JR.toString(nextPackagePropertiesHashMap)).append(("" & ChrW(10) & "to node: ")).append(node_.getNodeName())), Me, "addNewProperties")
         End If
         Dim propertyNameSet As [Set] = nextPackagePropertiesHashMap.keySet()
         Dim propertyNameSetArray As Object() = propertyNameSet.toArray()
@@ -132,11 +132,11 @@ Namespace AllBinary
         Do While index < size
             Dim nextPropertyName As String = CType(propertyNameSetArray(index), String)
             Dim propertyValue As String = StringUtil.getInstance().getNonNull(CType(nextPackagePropertiesHashMap.[get](nextPropertyName), String))
-            Dim valueNode As Node = DomSearchHelper.getNodeNoThrow(nextPropertyName, node.getChildNodes())
+            Dim valueNode As Node = DomSearchHelper.getNodeNoThrow(nextPropertyName, node_.getChildNodes())
             If valueNode IsNot Nothing Then
                 Dim existingElementNodeTextNodeValue As String = DomNodeHelper.getTextNodeValue(valueNode)
                 If LogConfigTypes.f_LOGGING.contains(LogConfigTypeFactory.getInstance().f_HTTPREQUEST) Then
-                    Me.f_logUtil.putF(JR.str(("" & ChrW(10) & "If property: " & """" & "")) & JR.str(nextPropertyName) & JR.str((" is the same as:" & ChrW(10) & "")) & "Node: " & JR.str(node.getNodeName()) & " then: " & JR.str(propertyValue) & "==" & JR.str(existingElementNodeTextNodeValue), Me, "addNewProperties")
+                    Me.f_logUtil.putF(JR.str(("" & ChrW(10) & "If property: " & """" & "")) & JR.str(nextPropertyName) & JR.str((" is the same as:" & ChrW(10) & "")) & "Node: " & JR.str(node_.getNodeName()) & " then: " & JR.str(propertyValue) & "==" & JR.str(existingElementNodeTextNodeValue), Me, "addNewProperties")
                 End If
                 If JString.compareTo(propertyValue, existingElementNodeTextNodeValue) <> 0 Then
                     If LogConfigTypes.f_LOGGING.contains(LogConfigTypeFactory.getInstance().f_HTTPREQUEST) Then
@@ -148,24 +148,24 @@ Namespace AllBinary
                 If LogConfigTypes.f_LOGGING.contains(LogConfigTypeFactory.getInstance().f_HTTPREQUEST) Then
                     Me.f_logUtil.putF("Adding a new Property: " & JR.str(nextPropertyName) & "=" & JR.str(propertyValue), Me, "addNewProperties")
                 End If
-                Dim newPropertyNode As Node = ModDomHelper.createTextNode(document, nextPropertyName, propertyValue)
-                node.appendChild(newPropertyNode)
+                Dim newPropertyNode As Node = ModDomHelper.createTextNode(document_, nextPropertyName, propertyValue)
+                node_.appendChild(newPropertyNode)
             End If
         jcontinue2:
             index += 1
         Loop
         End If
         jbreak2:
-        Return node
+        Return node_
         End Function
     
 
-        Public Overloads Function isElementValueTextNodeEqual(ByVal nextPackagePropertiesHashMap As HashMap, ByVal node As Node) As Boolean
+        Public Overloads Function isElementValueTextNodeEqual(ByVal nextPackagePropertiesHashMap As HashMap, ByVal node_ As Node) As Boolean
         If LogConfigTypes.f_LOGGING.contains(LogConfigTypeFactory.getInstance().f_HTTPREQUEST) Then
-            Me.f_logUtil.putF(JR.str(("" & ChrW(10) & "Comparing the value property in: ")) & JR.str(JR.toString(nextPackagePropertiesHashMap)) & JR.str(("" & ChrW(10) & "to node child leaves of node: ")) & JR.str(node.getNodeName()), Me, "isElementValueTextNodeEqual")
+            Me.f_logUtil.putF(JR.str(("" & ChrW(10) & "Comparing the value property in: ")) & JR.str(JR.toString(nextPackagePropertiesHashMap)) & JR.str(("" & ChrW(10) & "to node child leaves of node: ")) & JR.str(node_.getNodeName()), Me, "isElementValueTextNodeEqual")
         End If
         Dim propertyValue As String = CType(nextPackagePropertiesHashMap.[get](DomData.f_VALUE), String)
-        Dim valueNode As Node = DomSearchHelper.getNodeNoThrow(DomData.f_VALUE, node.getChildNodes())
+        Dim valueNode As Node = DomSearchHelper.getNodeNoThrow(DomData.f_VALUE, node_.getChildNodes())
         If valueNode IsNot Nothing Then
             Dim existingElementNodeTextNodeValue As String = DomNodeHelper.getTextNodeValue(valueNode)
             If JString.compareTo(propertyValue, existingElementNodeTextNodeValue) = 0 Then
@@ -202,47 +202,47 @@ Namespace AllBinary
         End Function
     
 
-        Public Overloads Function addChildren(ByVal document As Document, ByVal rootNode As Node, ByVal nameSpaceRequestParam As NameSpaceRequestParam) As Document
-        Dim node As Node = rootNode
-        Dim packageVector As BasicArrayList = nameSpaceRequestParam.getPackages()
+        Public Overloads Function addChildren(ByVal document_ As Document, ByVal rootNode As Node, ByVal nameSpaceRequestParam_ As NameSpaceRequestParam) As Document
+        Dim node_ As Node = rootNode
+        Dim packageVector As BasicArrayList = nameSpaceRequestParam_.getPackages()
         Dim size As Integer = packageVector.size()
         If True Then
         Dim index As Integer = 1
         Do While index < size
             Dim nextPackageName As String = CType(packageVector.[get](index), String)
             If LogConfigTypes.f_LOGGING.contains(LogConfigTypeFactory.getInstance().f_HTTPREQUEST) Then
-                Me.f_logUtil.putF(JR.toString(New StringMaker().append(("" & ChrW(10) & "Trying to Add Child to Node: ")).append(node.getNodeName()).append(("" & ChrW(10) & "with new PackageName: ")).append(nextPackageName)), Me, "addChildren")
+                Me.f_logUtil.putF(JR.toString(New StringMaker().append(("" & ChrW(10) & "Trying to Add Child to Node: ")).append(node_.getNodeName()).append(("" & ChrW(10) & "with new PackageName: ")).append(nextPackageName)), Me, "addChildren")
             End If
-            Dim nextPackagePropertiesHashMap As HashMap = nameSpaceRequestParam.getPackageProperties(index)
-            Dim elementNodeVector As BasicArrayList = DomSearchHelper.getAllNodesNoThrow(nextPackageName, node.getChildNodes())
+            Dim nextPackagePropertiesHashMap As HashMap = nameSpaceRequestParam_.getPackageProperties(index)
+            Dim elementNodeVector As BasicArrayList = DomSearchHelper.getAllNodesNoThrow(nextPackageName, node_.getChildNodes())
             If LogConfigTypes.f_LOGGING.contains(LogConfigTypeFactory.getInstance().f_HTTPREQUEST) Then
                 Me.f_logUtil.putF(JR.str(("" & ChrW(10) & "Document Contains ")) & JR.str(elementNodeVector.size()) & " Node(s) With Same Name", Me, "addChildren")
             End If
             Dim isElementValueTextNodeUniqueIndex As Integer = Me.isElementValueTextNodeUnique(nextPackagePropertiesHashMap, elementNodeVector)
             If ((elementNodeVector.size() = 0) OrElse (isElementValueTextNodeUniqueIndex = (-1))) AndAlso (Not (JString.endsWith(nextPackageName, CommonSeps.getInstance().f_BRACKET_CLOSE))) Then
-                Dim nextNode As Node = Me.createPackageNode(document, nextPackageName, nextPackagePropertiesHashMap)
-                node.appendChild(nextNode)
-                node = nextNode
+                Dim nextNode As Node = Me.createPackageNode(document_, nextPackageName, nextPackagePropertiesHashMap)
+                node_.appendChild(nextNode)
+                node_ = nextNode
                 If LogConfigTypes.f_LOGGING.contains(LogConfigTypeFactory.getInstance().f_HTTPREQUEST) Then
-                    Me.f_logUtil.putF(JR.str(("" & ChrW(10) & "Appended Package: ")) & JR.str(node.getNodeName()), Me, "addChildren")
-                    Me.f_logUtil.putF(JR.str(("" & ChrW(10) & "Appended Document Created: ")) & JR.str(XmlDocumentHelper.toString(document)), Me, "addChildren")
+                    Me.f_logUtil.putF(JR.str(("" & ChrW(10) & "Appended Package: ")) & JR.str(node_.getNodeName()), Me, "addChildren")
+                    Me.f_logUtil.putF(JR.str(("" & ChrW(10) & "Appended Document Created: ")) & JR.str(XmlDocumentHelper.toString(document_)), Me, "addChildren")
                 End If
             ElseIf JString.endsWith(nextPackageName, CommonSeps.getInstance().f_BRACKET_CLOSE) Then
                 If LogConfigTypes.f_LOGGING.contains(LogConfigTypeFactory.getInstance().f_HTTPREQUEST) Then
                     Me.f_logUtil.putF("Package is MultiNode: just append", Me, "addChildren")
                 End If
-                Dim nextNode As Node = Me.createPackageMultiNode(document, nameSpaceRequestParam, nextPackageName, nextPackagePropertiesHashMap)
-                node.appendChild(nextNode)
-                node = nextNode
+                Dim nextNode As Node = Me.createPackageMultiNode(document_, nameSpaceRequestParam_, nextPackageName, nextPackagePropertiesHashMap)
+                node_.appendChild(nextNode)
+                node_ = nextNode
                 If LogConfigTypes.f_LOGGING.contains(LogConfigTypeFactory.getInstance().f_HTTPREQUEST) Then
-                    Me.f_logUtil.putF(JR.str(("" & ChrW(10) & "Appended Multinode Element: ")) & JR.str(XmlDocumentHelper.toString(document)), Me, "addChildren")
+                    Me.f_logUtil.putF(JR.str(("" & ChrW(10) & "Appended Multinode Element: ")) & JR.str(XmlDocumentHelper.toString(document_)), Me, "addChildren")
                 End If
             Else
                 If LogConfigTypes.f_LOGGING.contains(LogConfigTypeFactory.getInstance().f_HTTPREQUEST) Then
                     Me.f_logUtil.putF("Value Node already exists: Now compare (properties to leaf nodes)", Me, "addChildren")
                 End If
                 Dim nodeNameDuplicateNode As Node = CType(elementNodeVector.[get](isElementValueTextNodeUniqueIndex), Node)
-                node = Me.addNewProperties(document, nodeNameDuplicateNode, nextPackagePropertiesHashMap)
+                node_ = Me.addNewProperties(document_, nodeNameDuplicateNode, nextPackagePropertiesHashMap)
                 If LogConfigTypes.f_LOGGING.contains(LogConfigTypeFactory.getInstance().f_HTTPREQUEST) Then
                     Me.f_logUtil.putF(("" & ChrW(10) & "Duplicate Node Found: Moving to next child ^"), Me, "addChildre")
                 End If
@@ -252,37 +252,37 @@ Namespace AllBinary
         Loop
         End If
         jbreak4:
-        Return document
+        Return document_
         End Function
     
 
-        Public Overloads Function addNameSpace(ByVal key As String, ByVal value As String, ByVal document As Document) As Document
+        Public Overloads Function addNameSpace(ByVal key As String, ByVal value As String, ByVal document_ As Document) As Document
         If LogConfigTypes.f_LOGGING.contains(LogConfigTypeFactory.getInstance().f_HTTPREQUEST) Then
             Me.f_logUtil.putF(JR.toString(New StringMaker().append("NameSpace key: ").append(key).append(" Value: ").append(value)), Me, "addNameSpace")
         End If
-        Dim nameSpaceRequestParam As NameSpaceRequestParam = New NameSpaceRequestParam(key, value)
-        Dim packageVector As BasicArrayList = nameSpaceRequestParam.getPackages()
+        Dim nameSpaceRequestParam_ As NameSpaceRequestParam = New NameSpaceRequestParam(key, value)
+        Dim packageVector As BasicArrayList = nameSpaceRequestParam_.getPackages()
         Dim size As Integer = packageVector.size()
         If True Then
         Dim index As Integer = 0
         Do While index < size
             Dim packageName As String = CType(packageVector.[get](index), String)
-            Dim packagePropertiesHashMap As HashMap = nameSpaceRequestParam.getPackageProperties(packageVector.indexOf(packageName))
-            Dim rootNode As Node = Me.getRootNode(packageName, packagePropertiesHashMap, document)
+            Dim packagePropertiesHashMap As HashMap = nameSpaceRequestParam_.getPackageProperties(packageVector.indexOf(packageName))
+            Dim rootNode As Node = Me.getRootNode(packageName, packagePropertiesHashMap, document_)
             If index < (size - 1) Then
-                Return Me.addChildren(document, CType(rootNode, Node), nameSpaceRequestParam)
+                Return Me.addChildren(document_, CType(rootNode, Node), nameSpaceRequestParam_)
             End If
         jcontinue5:
             index += 1
         Loop
         End If
         jbreak5:
-        Return document
+        Return document_
         End Function
     
 
         Public Overloads Overrides Function toHashMap() As HashMap
-        Dim document As Document = DomDocumentHelper.create()
+        Dim document_ As Document = DomDocumentHelper.create()
         Dim hashMap As HashMap = StdUtil.getInstance().createHashMap()
         Dim keys As [Set] = Me.getMap().keySet()
         Dim keyArray As Object() = keys.toArray()
@@ -307,7 +307,7 @@ Namespace AllBinary
                     End If
                     hashMap.put(JString.newString(key), JString.newString(value))
                 Else
-                    document = Me.addNameSpace(JString.newString(key), JString.newString(value), document)
+                    document_ = Me.addNameSpace(JString.newString(key), JString.newString(value), document_)
                 End If
             ElseIf TypeOf Me.getMap().[get](key) Is String() Then
                 Dim values As String() = CType(Me.getMap().[get](key), String())
@@ -317,7 +317,7 @@ Namespace AllBinary
                     End If
                     hashMap.put(JString.newString(key), JString.newString(values(0)))
                 Else
-                    document = Me.addNameSpace(JString.newString(key), JString.newString(values(0)), document)
+                    document_ = Me.addNameSpace(JString.newString(key), JString.newString(values(0)), document_)
                 End If
             End If
         jcontinue6:
@@ -326,9 +326,9 @@ Namespace AllBinary
         End If
         jbreak6:
         If LogConfigTypes.f_LOGGING.contains(LogConfigTypeFactory.getInstance().f_HTTPREQUEST) Then
-            Me.f_logUtil.putF("NameSpaceRequestParams: " & JR.str(JR.toString(Me.getMap())) & JR.str(("" & ChrW(10) & "toHashMap(): ")) & JR.str(JR.toString(hashMap)) & JR.str(("" & ChrW(10) & "Document Created: ")) & JR.str(XmlDocumentHelper.toString(document)), Me, "toHashMap()")
+            Me.f_logUtil.putF("NameSpaceRequestParams: " & JR.str(JR.toString(Me.getMap())) & JR.str(("" & ChrW(10) & "toHashMap(): ")) & JR.str(JR.toString(hashMap)) & JR.str(("" & ChrW(10) & "Document Created: ")) & JR.str(XmlDocumentHelper.toString(document_)), Me, "toHashMap()")
         End If
-        hashMap.put(NameSpaceRequestParamData.f_DOCUMENT, document)
+        hashMap.put(NameSpaceRequestParamData.f_DOCUMENT, document_)
         Return hashMap
         End Function
     End Class

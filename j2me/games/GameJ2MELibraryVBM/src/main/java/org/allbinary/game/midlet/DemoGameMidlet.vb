@@ -24,15 +24,15 @@ Namespace AllBinary
         Inherits GameMidlet
     
 
-        Public Sub New(ByVal clientInformationFactory As ClientInformationFactory)
-            MyBase.New(clientInformationFactory)
+        Public Sub New(ByVal clientInformationFactory_ As ClientInformationFactory)
+            MyBase.New(clientInformationFactory_)
         
         End Sub
     
 
         Public Overridable Overloads Function isContinue() As Boolean
-        Dim hashtable As ABHashtable = Me.getStartStateHashtable()
-        If (hashtable IsNot Nothing) AndAlso (hashtable.size() > 0) Then
+        Dim hashtable_ As ABHashtable = Me.getStartStateHashtable()
+        If (hashtable_ IsNot Nothing) AndAlso (hashtable_.size() > 0) Then
             Return True
         Else
             Return False
@@ -51,7 +51,7 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Function createGameCanvasRunnable(ByVal allBinaryGameLayerManager As AllBinaryGameLayerManager) As GameCanvasRunnableInterface
+        Public Overridable Overloads Function createGameCanvasRunnable(ByVal allBinaryGameLayerManager_ As AllBinaryGameLayerManager) As GameCanvasRunnableInterface
         Throw JR.toThrow(New JException(Me.f_commonStrings.f_NOT_IMPLEMENTED))
         End Function
     
@@ -71,8 +71,8 @@ Namespace AllBinary
 
         Public Overloads Overrides Sub setDemo()
         Me.f_logUtil.putF(Me.f_commonStrings.f_START, Me, "setDemo")
-        Dim progressCanvas As ProgressCanvas = ProgressCanvasFactory.getInstance()
-        progressCanvas.start()
+        Dim progressCanvas_ As ProgressCanvas = ProgressCanvasFactory.getInstance()
+        progressCanvas_.start()
         PrimaryThreadPool.getInstance().runTask(New DemoRunnable(Me))
         End Sub
     
@@ -80,11 +80,11 @@ Namespace AllBinary
         Public Overloads Overrides Sub createGame()
         Dim CREATE_GAME As String = "createGame"
         Me.f_logUtil.putF(Me.f_commonStrings.f_START, Me, CREATE_GAME)
-        Dim progressCanvas As ProgressCanvas = ProgressCanvasFactory.getInstance()
-        progressCanvas.start()
-        Dim hashtable As ABHashtable = Me.getStartStateHashtable()
+        Dim progressCanvas_ As ProgressCanvas = ProgressCanvasFactory.getInstance()
+        progressCanvas_.start()
+        Dim hashtable_ As ABHashtable = Me.getStartStateHashtable()
         Me.setStartStateHashtable(StdUtil.getInstance().f_NULL_TABLE)
-        PrimaryThreadPool.getInstance().runTask(New CreateGameRunnable(Me, hashtable))
+        PrimaryThreadPool.getInstance().runTask(New CreateGameRunnable(Me, hashtable_))
         Me.f_logUtil.putF(Me.f_commonStrings.f_END, Me, CREATE_GAME)
         End Sub
     

@@ -33,18 +33,18 @@ Namespace AllBinary
         End Sub
     
 
-        Public Shared Overloads Function getInstance(ByVal id As String) As OrderHistory
-        Dim logUtil As LogUtil = LogUtil.getInstance()
+        Public Shared Overloads Function getInstance(ByVal id_ As String) As OrderHistory
+        Dim logUtil_ As LogUtil = LogUtil.getInstance()
         Try
-            Dim orderHistoryEntityInterface As OrderHistoryEntity = New OrderHistoryEntity()
-            Return CType(orderHistoryEntityInterface.getOrder(id), OrderHistory)
+            Dim orderHistoryEntityInterface_ As OrderHistoryEntity = New OrderHistoryEntity()
+            Return CType(orderHistoryEntityInterface_.getOrder(id_), OrderHistory)
         Catch jex1 As System.Exception
             Dim jt1 As Object = JR.throwable(jex1)
             If TypeOf jt1 Is JException Then
                 Dim e As JException = jt1
-            Dim commonStrings As CommonStrings = CommonStrings.getInstance()
+            Dim commonStrings_ As CommonStrings = CommonStrings.getInstance()
             If LogConfigTypes.f_LOGGING.contains(LogConfigTypeFactory.getInstance().f_FACTORYERROR) Then
-                logUtil.put(commonStrings.f_EXCEPTION, "OrderHistoryFactory", commonStrings.f_GET_INSTANCE, e)
+                logUtil_.put(commonStrings_.f_EXCEPTION, "OrderHistoryFactory", commonStrings_.f_GET_INSTANCE, e)
             End If
             Return Nothing
             Else

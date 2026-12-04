@@ -43,16 +43,16 @@ Namespace AllBinary
         End Sub
     
 
-        Public Sub New(ByVal animationInterface As Animation, ByVal healthInterface As Health, ByVal location As Integer, ByVal direction As Integer)
+        Public Sub New(ByVal animationInterface_ As Animation, ByVal healthInterface_ As Health, ByVal location As Integer, ByVal direction As Integer)
             MyBase.New(location, direction, 2, BasicColorFactory.getInstance().f_WHITE)
             Me.jfields_HealthHudWidget()
         
-        Me.f_animationInterface = animationInterface
-        Me.f_healthInterface = healthInterface
+        Me.f_animationInterface = animationInterface_
+        Me.f_healthInterface = healthInterface_
         Me.f_healthInterface.addListener(Me)
         Me.f_healthScale = (Me.f_healthInterface.getMaxHealth() \ 6) + 1
         Me.onHealthChange()
-        Me.f_updateMaxWidth = healthInterface.getMaxHealth() * 16
+        Me.f_updateMaxWidth = healthInterface_.getMaxHealth() * 16
         Me.f_updateMaxHeight = 16
         Me.f_xArray = New Integer((30) - 1) {}
         Me.update()
@@ -96,13 +96,13 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Sub paint(ByVal graphics As Graphics)
-        Me.f_myFontProcessor.process(graphics)
+        Public Overridable Overloads Sub paint(ByVal graphics_ As Graphics)
+        Me.f_myFontProcessor.process(graphics_)
         If True Then
         Dim index As Integer = 0
         Do While index < Me.f_max
             If Me.f_timeDelayHelper.isTime(Me.f_gameTickTimeDelayHelper.f_startTime) Then
-                Me.f_animationInterface.paintXY(graphics, Me.f_xArray(index), Me.getY())
+                Me.f_animationInterface.paintXY(graphics_, Me.f_xArray(index), Me.getY())
             End If
         jcontinue2:
             index += 1
@@ -112,7 +112,7 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Sub paintThreed(ByVal graphics As Graphics)
+        Public Overridable Overloads Sub paintThreed(ByVal graphics_ As Graphics)
         End Sub
 
         Private Sub jimpl_PaintableInterface_paint_1(ByVal jp0 As Graphics) Implements PaintableInterface.paint

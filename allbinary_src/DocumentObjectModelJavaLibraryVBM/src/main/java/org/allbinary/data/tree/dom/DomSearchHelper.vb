@@ -32,9 +32,9 @@ Namespace AllBinary
         If True Then
         Dim index As Integer = 0
         Do While index < numberOfNodes
-            Dim node As Node = nodeList.item(index)
-            If node.getNodeName().compareTo(nodeName) = 0 Then
-                Return node
+            Dim node_ As Node = nodeList.item(index)
+            If node_.getNodeName().compareTo(nodeName) = 0 Then
+                Return node_
             End If
         jcontinue1:
             index += 1
@@ -46,9 +46,9 @@ Namespace AllBinary
     
 
         Public Shared Overloads Function getNode(ByVal nodeName As String, ByVal nodeList As NodeList) As Node
-        Dim node As Node = DomSearchHelper.getNodeNoThrow(nodeName, nodeList)
-        If node IsNot Nothing Then
-            Return node
+        Dim node_ As Node = DomSearchHelper.getNodeNoThrow(nodeName, nodeList)
+        If node_ IsNot Nothing Then
+            Return node_
         Else
             Throw JR.toThrow(New JException(JR.str(nodeName) & " Node Not Found in search"))
         End If
@@ -56,17 +56,17 @@ Namespace AllBinary
     
 
         Public Shared Overloads Function getChildNodeList(ByVal nodeName As String, ByVal nodeList As NodeList) As NodeList
-        Dim node As Node = DomSearchHelper.getNode(nodeName, nodeList)
-        Return node.getChildNodes()
+        Dim node_ As Node = DomSearchHelper.getNode(nodeName, nodeList)
+        Return node_.getChildNodes()
         End Function
     
 
         Public Shared Overloads Function getAllNodes(ByVal nodeName As String, ByVal nodeList As NodeList) As BasicArrayList
-        Dim vector As BasicArrayList = DomSearchHelper.getAllNodesNoThrow(nodeName, nodeList)
-        If vector Is Nothing Then
+        Dim vector_ As BasicArrayList = DomSearchHelper.getAllNodesNoThrow(nodeName, nodeList)
+        If vector_ Is Nothing Then
             Throw JR.toThrow(New JException(JR.str(nodeName) & " Node Not Found in search"))
         Else
-            Return vector
+            Return vector_
         End If
         End Function
     
@@ -77,9 +77,9 @@ Namespace AllBinary
         If True Then
         Dim index As Integer = 0
         Do While index < numberOfNodes
-            Dim node As Node = nodeList.item(index)
-            If node.getNodeName().compareTo(nodeName) = 0 Then
-                nodeVector.add(node)
+            Dim node_ As Node = nodeList.item(index)
+            If node_.getNodeName().compareTo(nodeName) = 0 Then
+                nodeVector.add(node_)
             End If
         jcontinue2:
             index += 1

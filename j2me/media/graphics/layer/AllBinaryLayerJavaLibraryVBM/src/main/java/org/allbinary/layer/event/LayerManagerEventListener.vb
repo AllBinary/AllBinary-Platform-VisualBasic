@@ -31,11 +31,11 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Sub onCreateLayerManagerEvent(ByVal layerManagerEvent As LayerManagerEvent)
+        Public Overridable Overloads Sub onCreateLayerManagerEvent(ByVal layerManagerEvent_ As LayerManagerEvent)
         End Sub
     
 
-        Public Overridable Overloads Sub onDeleteLayerManagerEvent(ByVal layerManagerEvent As LayerManagerEvent)
+        Public Overridable Overloads Sub onDeleteLayerManagerEvent(ByVal layerManagerEvent_ As LayerManagerEvent)
         End Sub
 
         Private Sub jimpl_LayerManagerEventListenerInterface_onCreateLayerManagerEvent_1(ByVal jp0 As LayerManagerEvent) Implements LayerManagerEventListenerInterface.onCreateLayerManagerEvent

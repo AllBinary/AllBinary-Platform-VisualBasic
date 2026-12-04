@@ -36,7 +36,7 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Sub onVirtualKeyboardEvent(ByVal virtualKeyboardEvent As VirtualKeyboardEvent)
+        Public Overridable Overloads Sub onVirtualKeyboardEvent(ByVal virtualKeyboardEvent_ As VirtualKeyboardEvent)
         End Sub
     
 

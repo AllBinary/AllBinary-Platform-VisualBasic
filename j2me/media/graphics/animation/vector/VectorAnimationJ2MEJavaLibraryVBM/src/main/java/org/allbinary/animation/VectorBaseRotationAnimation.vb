@@ -30,12 +30,12 @@ Namespace AllBinary
         End Sub
     
 
-        Public Sub New(ByVal angleInfo As AngleInfo, ByVal currentPoints As Integer()()(), ByVal basicColor As BasicColor, ByVal animationBehavior As AnimationBehavior)
-            MyBase.New(angleInfo, CircularIndexUtil.createInstance(360 \ CInt(angleInfo.getAngleIncrementInfo().getAngleIncrement())), animationBehavior)
+        Public Sub New(ByVal angleInfo_ As AngleInfo, ByVal currentPoints As Integer()()(), ByVal basicColor_ As BasicColor, ByVal animationBehavior_ As AnimationBehavior)
+            MyBase.New(angleInfo_, CircularIndexUtil.createInstance(360 \ CInt(angleInfo_.getAngleIncrementInfo().getAngleIncrement())), animationBehavior_)
             Me.jfields_VectorBaseRotationAnimation()
         
         Me.setPoints(currentPoints)
-        Me.setBasicColorP(basicColor)
+        Me.setBasicColorP(basicColor_)
         End Sub
     
 
@@ -78,8 +78,8 @@ Namespace AllBinary
         End Function
     
 
-        Public Overloads Overrides Sub paintXY(ByVal graphics As Graphics, ByVal x As Integer, ByVal y As Integer)
-        Me.f_basicSetColorUtil.setBasicColorP(graphics, Me.f_basicColor)
+        Public Overloads Overrides Sub paintXY(ByVal graphics_ As Graphics, ByVal x As Integer, ByVal y As Integer)
+        Me.f_basicSetColorUtil.setBasicColorP(graphics_, Me.f_basicColor)
         Try
             Dim nextPointX As Integer = 0
             Dim nextPointY As Integer = 0
@@ -94,7 +94,7 @@ Namespace AllBinary
                 nextPointX = nextPoint(0)
                 nextPointY = nextPoint(1)
                 If nextPointX <> 1000 Then
-                    graphics.drawLine(point(0) + x, point(1) + y, nextPointX + x, nextPointY + y)
+                    graphics_.drawLine(point(0) + x, point(1) + y, nextPointX + x, nextPointY + y)
                 Else
                     index -= 1
                 End If
@@ -129,8 +129,8 @@ Namespace AllBinary
         End Function
     
 
-        Public Overloads Overrides Sub setBasicColorP(ByVal basicColor As BasicColor)
-        MyBase.setBasicColorP(basicColor)
+        Public Overloads Overrides Sub setBasicColorP(ByVal basicColor_ As BasicColor)
+        MyBase.setBasicColorP(basicColor_)
         End Sub
 
         Private Function jimpl_VectorAnimationInterface_getPoints_1(ByVal jp0 As Integer) As Integer()() Implements VectorAnimationInterface.getPoints

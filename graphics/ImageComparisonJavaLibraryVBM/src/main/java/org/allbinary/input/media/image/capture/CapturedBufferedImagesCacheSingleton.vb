@@ -26,19 +26,19 @@ Namespace AllBinary
 
         Shared Sub New()
             CapturedBufferedImagesCacheSingleton.f_cacheInterface = Nothing
-        Dim logUtil As LogUtil = LogUtil.getInstance()
-        Dim commonStrings As CommonStrings = CommonStrings.getInstance()
+        Dim logUtil_ As LogUtil = LogUtil.getInstance()
+        Dim commonStrings_ As CommonStrings = CommonStrings.getInstance()
         Dim STATIC_BLOCK As String = "Static Block"
         Dim instance As String = "CapturedBufferedImagesCacheSingleton"
         Try
-            logUtil.putF(commonStrings.f_START, instance, STATIC_BLOCK)
+            logUtil_.putF(commonStrings_.f_START, instance, STATIC_BLOCK)
             CapturedBufferedImagesCacheSingleton.f_cacheInterface = CType(CacheInterfaceFactory.getInstance((CacheTypeFactory.getInstance().f_SET), (CachePolicyFactory.getInstance().f_ONE_MINUTE_FIVE_MAX)), AutomaticCacheInterface)
-            logUtil.putF(commonStrings.f_END, instance, STATIC_BLOCK)
+            logUtil_.putF(commonStrings_.f_END, instance, STATIC_BLOCK)
         Catch jex1 As System.Exception
             Dim jt1 As Object = JR.throwable(jex1)
             If TypeOf jt1 Is JException Then
                 Dim e As JException = jt1
-            logUtil.put(commonStrings.f_EXCEPTION, instance, STATIC_BLOCK, e)
+            logUtil_.put(commonStrings_.f_EXCEPTION, instance, STATIC_BLOCK, e)
             Else
                 Throw
             End If

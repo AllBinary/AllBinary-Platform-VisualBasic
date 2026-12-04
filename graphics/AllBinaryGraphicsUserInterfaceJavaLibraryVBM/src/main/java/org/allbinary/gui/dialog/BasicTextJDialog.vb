@@ -58,10 +58,10 @@ Namespace AllBinary
         Me.f_jButton1.setText("OK")
         Me.f_jButton1.addActionListener(New BasicTextJDialog_jAnon1(Me))
         Me.f_textJLabel.setText("No Text Set")
-        Dim layout As GroupLayout = New GroupLayout(Me.getContentPane())
-        Me.getContentPane().setLayout(layout)
-        layout.setHorizontalGroup(layout.createParallelGroup(GroupLayout.f_Alignment.f_LEADING).addGroup(layout.createSequentialGroup().addGroup(layout.createParallelGroup(GroupLayout.f_Alignment.f_LEADING).addGroup(layout.createSequentialGroup().addGap(80, 80, 80).addComponent(Me.f_jButton1)).addGroup(layout.createSequentialGroup().addContainerGap().addComponent(Me.f_textJLabel, GroupLayout.f_DEFAULT_SIZE, 184, JShort.f_MAX_VALUE))).addContainerGap()))
-        layout.setVerticalGroup(layout.createParallelGroup(GroupLayout.f_Alignment.f_LEADING).addGroup(layout.createSequentialGroup().addGap(20, 20, 20).addComponent(Me.f_textJLabel, GroupLayout.f_PREFERRED_SIZE, 20, GroupLayout.f_PREFERRED_SIZE).addGap(30, 30, 30).addComponent(Me.f_jButton1)))
+        Dim layout_ As GroupLayout = New GroupLayout(Me.getContentPane())
+        Me.getContentPane().setLayout(layout_)
+        layout_.setHorizontalGroup(layout_.createParallelGroup(GroupLayout.f_Alignment.f_LEADING).addGroup(layout_.createSequentialGroup().addGroup(layout_.createParallelGroup(GroupLayout.f_Alignment.f_LEADING).addGroup(layout_.createSequentialGroup().addGap(80, 80, 80).addComponent(Me.f_jButton1)).addGroup(layout_.createSequentialGroup().addContainerGap().addComponent(Me.f_textJLabel, GroupLayout.f_DEFAULT_SIZE, 184, JShort.f_MAX_VALUE))).addContainerGap()))
+        layout_.setVerticalGroup(layout_.createParallelGroup(GroupLayout.f_Alignment.f_LEADING).addGroup(layout_.createSequentialGroup().addGap(20, 20, 20).addComponent(Me.f_textJLabel, GroupLayout.f_PREFERRED_SIZE, 20, GroupLayout.f_PREFERRED_SIZE).addGap(30, 30, 30).addComponent(Me.f_jButton1)))
         Me.pack()
         End Sub
     

@@ -25,8 +25,8 @@ Namespace AllBinary
         Public f_serviceReference As ServiceReference
     
 
-        Public Sub New(ByVal serviceReference As ServiceReference)
-        Me.f_serviceReference = serviceReference
+        Public Sub New(ByVal serviceReference_ As ServiceReference)
+        Me.f_serviceReference = serviceReference_
         End Sub
     
 
@@ -89,7 +89,7 @@ Namespace AllBinary
         End Function
     
 
-        Public Shared Overloads Function toString(ByVal map As Map) As String
+        Public Shared Overloads Function toString(ByVal map_ As Map) As String
         Dim stringBuffer As StringMaker = New StringMaker()
         Return JR.toString(stringBuffer)
         End Function

@@ -32,12 +32,12 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Sub create(ByVal geographicMapInterface As BasicGeographicMap, ByVal comingFromGeographicMapCellPosition As GeographicMapCellPosition, ByVal geographicMapCellPosition As GeographicMapCellPosition, ByVal costFromStart As Long, ByVal costToEnd As Long)
+        Public Overridable Overloads Sub create(ByVal geographicMapInterface_ As BasicGeographicMap, ByVal comingFromGeographicMapCellPosition As GeographicMapCellPosition, ByVal geographicMapCellPosition_ As GeographicMapCellPosition, ByVal costFromStart As Long, ByVal costToEnd As Long)
         Throw JR.toThrow(New JRuntimeException())
         End Sub
     
 
-        Public Overridable Overloads Function getTotalCost(ByVal geographicMapInterface As BasicGeographicMap, ByVal comingFromGeographicMapCellPosition As GeographicMapCellPosition, ByVal geographicMapCellPosition As GeographicMapCellPosition) As Long
+        Public Overridable Overloads Function getTotalCost(ByVal geographicMapInterface_ As BasicGeographicMap, ByVal comingFromGeographicMapCellPosition As GeographicMapCellPosition, ByVal geographicMapCellPosition_ As GeographicMapCellPosition) As Long
         Throw JR.toThrow(New JRuntimeException())
         End Function
 

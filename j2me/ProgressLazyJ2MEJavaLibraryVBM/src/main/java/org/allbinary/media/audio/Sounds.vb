@@ -33,37 +33,37 @@ Namespace AllBinary
         End Sub
     
 
-        Public Sub New(ByVal soundsFactoryInterface As SoundsFactoryInterface)
+        Public Sub New(ByVal soundsFactoryInterface_ As SoundsFactoryInterface)
             Me.jfields_Sounds()
-        Me.f_soundsFactoryInterface = soundsFactoryInterface
+        Me.f_soundsFactoryInterface = soundsFactoryInterface_
         End Sub
     
 
         Public Overridable Overloads Sub init()
         Me.f_logUtil.putF(Me.f_commonStrings.f_START, Me, Me.f_commonStrings.f_INIT)
-        Dim commonLabels As CommonLabels = CommonLabels.getInstance()
-        Dim progressCanvas As ProgressCanvas = ProgressCanvasFactory.getInstance()
+        Dim commonLabels_ As CommonLabels = CommonLabels.getInstance()
+        Dim progressCanvas_ As ProgressCanvas = ProgressCanvasFactory.getInstance()
         Me.f_soundsFactoryInterface.init()
         Dim soundInterfaceArray As Sound() = Me.f_soundsFactoryInterface.getSoundInterfaceArray()
-        Dim smallIntegerSingletonFactory As SmallIntegerSingletonFactory = SmallIntegerSingletonFactory.getInstance()
+        Dim smallIntegerSingletonFactory_ As SmallIntegerSingletonFactory = SmallIntegerSingletonFactory.getInstance()
         Dim indexInteger As Object = Nothing
         Dim indexString As String = Nothing
         Dim stringBuffer As StringMaker = New StringMaker()
         If True Then
         Dim i As Integer = 0
         Do While i < soundInterfaceArray.Length
-            Dim soundInterface As Sound = soundInterfaceArray(i)
-            If soundInterface IsNot Nothing Then
-                indexInteger = smallIntegerSingletonFactory.getAt(i)
+            Dim soundInterface_ As Sound = soundInterfaceArray(i)
+            If soundInterface_ IsNot Nothing Then
+                indexInteger = smallIntegerSingletonFactory_.getAt(i)
                 indexString = JR.toString(indexInteger)
                 stringBuffer.delete(0, stringBuffer.length())
-                stringBuffer.append(commonLabels.f_INDEX_LABEL)
+                stringBuffer.append(commonLabels_.f_INDEX_LABEL)
                 stringBuffer.append(indexString)
                 stringBuffer.append(Me.f_soundStrings.f_SOUND)
-                stringBuffer.append(JR.getClass(soundInterface))
+                stringBuffer.append(JR.getClass(soundInterface_))
                 Me.f_logUtil.putF(JR.toString(stringBuffer), Me, Me.f_commonStrings.f_INIT)
-                soundInterface.init()
-                progressCanvas.addNormalPortion(100, JR.toString(New StringMaker().append(Me.f_soundStrings.f_INIT_SOUND).append(indexString)))
+                soundInterface_.init()
+                progressCanvas_.addNormalPortion(100, JR.toString(New StringMaker().append(Me.f_soundStrings.f_INIT_SOUND).append(indexString)))
             End If
         jcontinue1:
             i += 1
@@ -78,16 +78,16 @@ Namespace AllBinary
         Public Overridable Overloads Sub stopAll()
         Me.f_logUtil.putF(Me.f_commonStrings.f_START, Me, Me.f_soundStrings.f_STOP_ALL)
         Dim soundInterfaceArray As Sound() = Me.f_soundsFactoryInterface.getSoundInterfaceArray()
-        Dim progressCanvas As ProgressCanvas = ProgressCanvasFactory.getInstance()
-        Dim player As Player = Nothing
+        Dim progressCanvas_ As ProgressCanvas = ProgressCanvasFactory.getInstance()
+        Dim player_ As Player = Nothing
         If True Then
         Dim index As Integer = 0
         Do While index < soundInterfaceArray.Length
             If soundInterfaceArray(index) IsNot Nothing Then
-                player = soundInterfaceArray(index).getPlayerP()
-                If player IsNot Nothing Then
-                    player.[stop]()
-                    progressCanvas.addPortion(100, Me.f_soundStrings.f_STOPPING_SOUND, index)
+                player_ = soundInterfaceArray(index).getPlayerP()
+                If player_ IsNot Nothing Then
+                    player_.[stop]()
+                    progressCanvas_.addPortion(100, Me.f_soundStrings.f_STOPPING_SOUND, index)
                 End If
             End If
         jcontinue2:
@@ -101,16 +101,16 @@ Namespace AllBinary
         Public Overridable Overloads Sub closeAll()
         Me.f_logUtil.putF(Me.f_commonStrings.f_START, Me, Me.f_soundStrings.f_CLOSE_ALL)
         Dim soundInterfaceArray As Sound() = Me.f_soundsFactoryInterface.getSoundInterfaceArray()
-        Dim progressCanvas As ProgressCanvas = ProgressCanvasFactory.getInstance()
-        Dim player As Player = Nothing
+        Dim progressCanvas_ As ProgressCanvas = ProgressCanvasFactory.getInstance()
+        Dim player_ As Player = Nothing
         If True Then
         Dim index As Integer = 0
         Do While index < soundInterfaceArray.Length
             If soundInterfaceArray(index) IsNot Nothing Then
-                player = soundInterfaceArray(index).getPlayerP()
-                If player IsNot Nothing Then
-                    player.close()
-                    progressCanvas.addPortion(100, Me.f_soundStrings.f_CLOSING_SOUND, index)
+                player_ = soundInterfaceArray(index).getPlayerP()
+                If player_ IsNot Nothing Then
+                    player_.close()
+                    progressCanvas_.addPortion(100, Me.f_soundStrings.f_CLOSING_SOUND, index)
                 End If
             End If
         jcontinue3:

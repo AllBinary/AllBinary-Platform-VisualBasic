@@ -58,10 +58,10 @@ Namespace AllBinary
         Me.f_jFileChooser1 = New JFileChooser()
         Me.setDefaultCloseOperation(WindowConstants.f_DISPOSE_ON_CLOSE)
         Me.f_jFileChooser1.addActionListener(New FileJDialog_jAnon1(Me))
-        Dim layout As GroupLayout = New GroupLayout(Me.getContentPane())
-        Me.getContentPane().setLayout(layout)
-        layout.setHorizontalGroup(layout.createParallelGroup(org.f_jdesktop.f_layout.f_GroupLayout.f_LEADING).add(org.f_jdesktop.f_layout.f_GroupLayout.f_TRAILING, layout.createSequentialGroup().addContainerGap(org.f_jdesktop.f_layout.f_GroupLayout.f_DEFAULT_SIZE, JShort.f_MAX_VALUE).add(Me.f_jFileChooser1, org.f_jdesktop.f_layout.f_GroupLayout.f_PREFERRED_SIZE, org.f_jdesktop.f_layout.f_GroupLayout.f_DEFAULT_SIZE, org.f_jdesktop.f_layout.f_GroupLayout.f_PREFERRED_SIZE).addContainerGap()))
-        layout.setVerticalGroup(layout.createParallelGroup(org.f_jdesktop.f_layout.f_GroupLayout.f_LEADING).add(layout.createSequentialGroup().addContainerGap().add(Me.f_jFileChooser1, org.f_jdesktop.f_layout.f_GroupLayout.f_PREFERRED_SIZE, 357, org.f_jdesktop.f_layout.f_GroupLayout.f_PREFERRED_SIZE).addContainerGap(org.f_jdesktop.f_layout.f_GroupLayout.f_DEFAULT_SIZE, JShort.f_MAX_VALUE)))
+        Dim layout_ As GroupLayout = New GroupLayout(Me.getContentPane())
+        Me.getContentPane().setLayout(layout_)
+        layout_.setHorizontalGroup(layout_.createParallelGroup(org.f_jdesktop.f_layout.f_GroupLayout.f_LEADING).add(org.f_jdesktop.f_layout.f_GroupLayout.f_TRAILING, layout_.createSequentialGroup().addContainerGap(org.f_jdesktop.f_layout.f_GroupLayout.f_DEFAULT_SIZE, JShort.f_MAX_VALUE).add(Me.f_jFileChooser1, org.f_jdesktop.f_layout.f_GroupLayout.f_PREFERRED_SIZE, org.f_jdesktop.f_layout.f_GroupLayout.f_DEFAULT_SIZE, org.f_jdesktop.f_layout.f_GroupLayout.f_PREFERRED_SIZE).addContainerGap()))
+        layout_.setVerticalGroup(layout_.createParallelGroup(org.f_jdesktop.f_layout.f_GroupLayout.f_LEADING).add(layout_.createSequentialGroup().addContainerGap().add(Me.f_jFileChooser1, org.f_jdesktop.f_layout.f_GroupLayout.f_PREFERRED_SIZE, 357, org.f_jdesktop.f_layout.f_GroupLayout.f_PREFERRED_SIZE).addContainerGap(org.f_jdesktop.f_layout.f_GroupLayout.f_DEFAULT_SIZE, JShort.f_MAX_VALUE)))
         Me.pack()
         End Sub
     
@@ -69,10 +69,10 @@ Namespace AllBinary
         Public Overloads Sub jFileChooser1ActionPerformed(ByVal evt As ActionEvent)
         Me.f_logUtil.putF("Starting Action Command: " & JR.str(evt.getActionCommand()), Me, "ActionPerformed")
         Dim files As File() = Me.getJFileChooser1().getSelectedFiles()
-        If evt.getActionCommand() = Me.getJFileChooser1().f_CANCEL_SELECTION Then
+        If JR.same(evt.getActionCommand(), Me.getJFileChooser1().f_CANCEL_SELECTION) Then
             Me.setVisible(False)
         End If
-        If evt.getActionCommand() = Me.getJFileChooser1().f_APPROVE_SELECTION Then
+        If JR.same(evt.getActionCommand(), Me.getJFileChooser1().f_APPROVE_SELECTION) Then
             If (files IsNot Nothing) AndAlso (files.Length > 0) Then
                 Me.f_finishedListenerInterface.onFiles(files)
             End If

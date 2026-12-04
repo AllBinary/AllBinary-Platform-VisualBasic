@@ -26,15 +26,15 @@ Namespace AllBinary
         Public f_ownerLayer As PathFindingLayerInterface
     
 
-        Public Sub New(ByVal ownerLayer As PathFindingLayerInterface, ByVal sound As Sound)
-            MyBase.New(sound)
+        Public Sub New(ByVal ownerLayer As PathFindingLayerInterface, ByVal sound_ As Sound)
+            MyBase.New(sound_)
         
         Me.f_ownerLayer = ownerLayer
         End Sub
     
 
-        Public Overloads Overrides Sub setAllBinaryGameLayerManager(ByVal allBinaryGameLayerManager As AllBinaryGameLayerManager)
-        MyBase.setAllBinaryGameLayerManager(allBinaryGameLayerManager)
+        Public Overloads Overrides Sub setAllBinaryGameLayerManager(ByVal allBinaryGameLayerManager_ As AllBinaryGameLayerManager)
+        MyBase.setAllBinaryGameLayerManager(allBinaryGameLayerManager_)
         End Sub
     
 
@@ -42,13 +42,13 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overloads Overrides Function getPathsListFromCacheOnly(ByVal geographicMapCellPosition As GeographicMapCellPosition) As BasicArrayList
+        Public Overloads Overrides Function getPathsListFromCacheOnly(ByVal geographicMapCellPosition_ As GeographicMapCellPosition) As BasicArrayList
         Return BasicArrayListUtil.getInstance().getImmutableInstance()
         End Function
     
 
-        Public Overloads Overrides Function getPathsListRunnable(ByVal geographicMapCellPosition As GeographicMapCellPosition) As BasicArrayList
-        Return Me.createPaths(geographicMapCellPosition)
+        Public Overloads Overrides Function getPathsListRunnable(ByVal geographicMapCellPosition_ As GeographicMapCellPosition) As BasicArrayList
+        Return Me.createPaths(geographicMapCellPosition_)
         End Function
     
 
@@ -85,17 +85,17 @@ Namespace AllBinary
                 Throw JR.toThrow(New JException("Start should not be End: " & JR.str(endGeographicMapCellPosition)))
             End If
         End If
-        Dim geographicMapCompositeInterface As GeographicMapCompositeInterface = CType(Me.f_allBinaryGameLayerManagerP, GeographicMapCompositeInterface)
-        Dim geographicMapInterface As BasicGeographicMap = geographicMapCompositeInterface.getGeographicMapInterface()(0)
-        Dim raceTrackGeographicMap As RaceTrackGeographicMap = CType(geographicMapInterface, RaceTrackGeographicMap)
-        Dim raceTrackGeographicMapCellTypeFactory As GeographicMapCellTypeFactory = raceTrackGeographicMap.getGeographicMapCellTypeFactory()
-        Dim customMapGenerator As CustomMapGenerator = CType(raceTrackGeographicMap.getCustomMapGenerator(), CustomMapGenerator)
-        customMapGenerator.copyMapIntoCustomMap()
-        Dim customMapArray As Integer()() = customMapGenerator.getCustomMapArray()
+        Dim geographicMapCompositeInterface_ As GeographicMapCompositeInterface = CType(Me.f_allBinaryGameLayerManagerP, GeographicMapCompositeInterface)
+        Dim geographicMapInterface_ As BasicGeographicMap = geographicMapCompositeInterface_.getGeographicMapInterface()(0)
+        Dim raceTrackGeographicMap_ As RaceTrackGeographicMap = CType(geographicMapInterface_, RaceTrackGeographicMap)
+        Dim raceTrackGeographicMapCellTypeFactory As GeographicMapCellTypeFactory = raceTrackGeographicMap_.getGeographicMapCellTypeFactory()
+        Dim customMapGenerator_ As CustomMapGenerator = CType(raceTrackGeographicMap_.getCustomMapGenerator(), CustomMapGenerator)
+        customMapGenerator_.copyMapIntoCustomMap()
+        Dim customMapArray As Integer()() = customMapGenerator_.getCustomMapArray()
         customMapArray(startGeographicMapCellPosition.getRow())(startGeographicMapCellPosition.getColumn()) = raceTrackGeographicMapCellTypeFactory.getStartType()
         customMapArray(endGeographicMapCellPosition.getRow())(endGeographicMapCellPosition.getColumn()) = raceTrackGeographicMapCellTypeFactory.getEndType()
-        Dim pathFindingInfo As PathFindingInfo = PathFindingInfoFactory.getInstance().getInstancePathFindingInfo(raceTrackGeographicMap, customMapArray)
-        Dim list As BasicArrayList = PathGenerator.getInstance().getInstanceNoCache(geographicMapInterface, pathFindingInfo, 2)
+        Dim pathFindingInfo_ As PathFindingInfo = PathFindingInfoFactory.getInstance().getInstancePathFindingInfo(raceTrackGeographicMap_, customMapArray)
+        Dim list As BasicArrayList = PathGenerator.getInstance().getInstanceNoCache(geographicMapInterface_, pathFindingInfo_, 2)
         If list.size() < 1 Then
             Throw JR.toThrow(New JException("Path may have been cleared by clearing caching"))
         End If
@@ -117,20 +117,20 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overloads Overrides Sub visit(ByVal unitLayer As PathFindingLayerInterface)
-        If unitLayer.getGroupInterface()(0) <> Me.f_ownerLayer.getGroupInterface()(0) Then
+        Public Overloads Overrides Sub visit(ByVal unitLayer_ As PathFindingLayerInterface)
+        If Not JR.same(unitLayer_.getGroupInterface()(0), Me.f_ownerLayer.getGroupInterface()(0)) Then
             Return
         End If
         Dim size As Integer = Me.getConnectedWaypointList().size()
         If size > 0 Then
-            Dim unitWaypointBehavior As UnitWaypointBehavior = CType(unitLayer.getWaypointBehavior(), UnitWaypointBehavior)
+            Dim unitWaypointBehavior_ As UnitWaypointBehavior = CType(unitLayer_.getWaypointBehavior(), UnitWaypointBehavior)
             Do While Me.getConnectedWaypointList().size() > 0
-                Dim rtsLayer As CollidableDestroyableDamageableLayer = CType(Me.getConnectedWaypointList().[get](0), CollidableDestroyableDamageableLayer)
-                If rtsLayer.isDestroyed() Then
-                    Me.getConnectedWaypointList().remove(rtsLayer)
+                Dim rtsLayer_ As CollidableDestroyableDamageableLayer = CType(Me.getConnectedWaypointList().[get](0), CollidableDestroyableDamageableLayer)
+                If rtsLayer_.isDestroyed() Then
+                    Me.getConnectedWaypointList().remove(rtsLayer_)
                 Else
-                    unitLayer.handleCost(Me.f_ownerLayer)
-                    unitWaypointBehavior.insertWaypoint(0, rtsLayer)
+                    unitLayer_.handleCost(Me.f_ownerLayer)
+                    unitWaypointBehavior_.insertWaypoint(0, rtsLayer_)
                     GoTo jbreak2
                 End If
             jcontinue2:

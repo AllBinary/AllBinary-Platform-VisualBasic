@@ -52,71 +52,71 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Sub change(ByVal gameOptionsForm As GameOptionsForm, ByVal gauge As GameConfigurationGauge)
-        Me.update(gauge)
-        Dim gameConfigurationSingleton As GameConfigurationSingleton = GameConfigurationSingleton.getInstance()
-        Dim gameConfiguration As GameConfiguration = gameConfigurationSingleton.getInstanceByName(gauge.getLabel())
-        Me.updateChallange(gameOptionsForm, gameConfiguration)
+        Public Overridable Overloads Sub change(ByVal gameOptionsForm_ As GameOptionsForm, ByVal gauge_ As GameConfigurationGauge)
+        Me.update(gauge_)
+        Dim gameConfigurationSingleton_ As GameConfigurationSingleton = GameConfigurationSingleton.getInstance()
+        Dim gameConfiguration_ As GameConfiguration = gameConfigurationSingleton_.getInstanceByName(gauge_.getLabel())
+        Me.updateChallange(gameOptionsForm_, gameConfiguration_)
         End Sub
     
 
-        Public Overridable Overloads Sub update(ByVal gauge As GameConfigurationGauge)
-        Dim gameConfigurationSingleton As GameConfigurationSingleton = GameConfigurationSingleton.getInstance()
-        Dim gameConfiguration As GameConfiguration = gameConfigurationSingleton.getInstanceByName(gauge.getLabel())
-        Dim smallIntegerSingletonFactory As SmallIntegerSingletonFactory = SmallIntegerSingletonFactory.getInstance()
-        Dim value As Object = smallIntegerSingletonFactory.getAt(gauge.getValue() + gameConfiguration.getMinValue().intValue())
+        Public Overridable Overloads Sub update(ByVal gauge_ As GameConfigurationGauge)
+        Dim gameConfigurationSingleton_ As GameConfigurationSingleton = GameConfigurationSingleton.getInstance()
+        Dim gameConfiguration_ As GameConfiguration = gameConfigurationSingleton_.getInstanceByName(gauge_.getLabel())
+        Dim smallIntegerSingletonFactory_ As SmallIntegerSingletonFactory = SmallIntegerSingletonFactory.getInstance()
+        Dim value As Object = smallIntegerSingletonFactory_.getAt(gauge_.getValue() + gameConfiguration_.getMinValue().intValue())
         Dim stringBuffer As StringMaker = New StringMaker()
         stringBuffer.append(Me.f_GAUGE_UPDATE)
-        stringBuffer.append(gameConfiguration.getName())
+        stringBuffer.append(gameConfiguration_.getName())
         stringBuffer.append(Me.f_FROM)
-        stringBuffer.appendint(gameConfiguration.getValue().intValue())
+        stringBuffer.appendint(gameConfiguration_.getValue().intValue())
         stringBuffer.append(Me.f_TO)
         stringBuffer.appendint(JR.intValue(value))
         Me.f_logUtil.putF(JR.toString(stringBuffer), Me, Me.f_commonStrings.f_UPDATE)
-        gameConfiguration.setValue(value)
+        gameConfiguration_.setValue(value)
         End Sub
     
 
-        Public Overridable Overloads Sub setDefault(ByVal gauge As GameConfigurationGauge)
-        Dim gameConfigurationSingleton As GameConfigurationSingleton = GameConfigurationSingleton.getInstance()
-        Dim gameConfiguration As GameConfiguration = gameConfigurationSingleton.getInstanceByName(gauge.getLabel())
+        Public Overridable Overloads Sub setDefault(ByVal gauge_ As GameConfigurationGauge)
+        Dim gameConfigurationSingleton_ As GameConfigurationSingleton = GameConfigurationSingleton.getInstance()
+        Dim gameConfiguration_ As GameConfiguration = gameConfigurationSingleton_.getInstanceByName(gauge_.getLabel())
         Dim stringBuffer As StringMaker = New StringMaker()
         stringBuffer.append("Gauge Default: ")
-        stringBuffer.append(gameConfiguration.getName())
+        stringBuffer.append(gameConfiguration_.getName())
         stringBuffer.append(Me.f_TO)
-        stringBuffer.appendint(gameConfiguration.getDefaultValue().intValue())
+        stringBuffer.appendint(gameConfiguration_.getDefaultValue().intValue())
         Me.f_logUtil.putF(JR.toString(stringBuffer), Me, "setDefault")
-        gauge.setValue(gameConfiguration.getDefaultValue().intValue() - gameConfiguration.getMinValue().intValue())
-        gameConfiguration.setValue(gameConfiguration.getDefaultValue())
+        gauge_.setValue(gameConfiguration_.getDefaultValue().intValue() - gameConfiguration_.getMinValue().intValue())
+        gameConfiguration_.setValue(gameConfiguration_.getDefaultValue())
         End Sub
     
 
-        Public Overridable Overloads Sub updateChallange(ByVal gameOptionsForm As GameOptionsForm, ByVal gameConfiguration As GameConfiguration)
-        Dim gameConfigurationSingleton As GameConfigurationSingleton = GameConfigurationSingleton.getInstance()
-        Dim gameConfigurationCentral As GameConfigurationCentral = GameConfigurationCentral.getInstance()
-        If JR.same(gameConfiguration, gameConfigurationCentral.f_CHALLENGE_LEVEL) Then
+        Public Overridable Overloads Sub updateChallange(ByVal gameOptionsForm_ As GameOptionsForm, ByVal gameConfiguration_ As GameConfiguration)
+        Dim gameConfigurationSingleton_ As GameConfigurationSingleton = GameConfigurationSingleton.getInstance()
+        Dim gameConfigurationCentral_ As GameConfigurationCentral = GameConfigurationCentral.getInstance()
+        If JR.same(gameConfiguration_, gameConfigurationCentral_.f_CHALLENGE_LEVEL) Then
             Me.f_logUtil.putF(Me.f_commonStrings.f_START, Me, "updateChallange")
-            gameConfigurationCentral.f_COLLIDE_DAMAGE.setValue(gameConfiguration.getValue())
-            gameConfigurationCentral.f_ATTACK_CHALLENGE_LEVEL.setValue(gameConfiguration.getValue())
-            gameConfigurationCentral.f_DURABILITY_CHALLENGE_LEVEL.setValue(gameConfiguration.getValue())
-            gameConfigurationCentral.f_SPEED_CHALLENGE_LEVEL.setValue(gameConfiguration.getValue())
-            Dim size As Integer = gameOptionsForm.size()
+            gameConfigurationCentral_.f_COLLIDE_DAMAGE.setValue(gameConfiguration_.getValue())
+            gameConfigurationCentral_.f_ATTACK_CHALLENGE_LEVEL.setValue(gameConfiguration_.getValue())
+            gameConfigurationCentral_.f_DURABILITY_CHALLENGE_LEVEL.setValue(gameConfiguration_.getValue())
+            gameConfigurationCentral_.f_SPEED_CHALLENGE_LEVEL.setValue(gameConfiguration_.getValue())
+            Dim size As Integer = gameOptionsForm_.size()
             If True Then
             Dim index As Integer = 0
             Do While index < size
-                Dim item As LcduiItem = gameOptionsForm.[get](index)
+                Dim item As LcduiItem = gameOptionsForm_.[get](index)
                 If TypeOf item Is GameConfigurationGauge Then
-                    Dim gauge As GameConfigurationGauge = CType(item, GameConfigurationGauge)
+                    Dim gauge_ As GameConfigurationGauge = CType(item, GameConfigurationGauge)
                     Dim name As String = item.getLabel()
-                    Dim nextGameConfiguration As GameConfiguration = gameConfigurationSingleton.getInstanceByName(name)
-                    If JR.same(nextGameConfiguration, gameConfigurationCentral.f_COLLIDE_DAMAGE) Then
-                        gauge.setValue(gameConfigurationCentral.f_COLLIDE_DAMAGE.getValue().intValue() - gameConfiguration.getMinValue().intValue())
-                    ElseIf JR.same(nextGameConfiguration, gameConfigurationCentral.f_DURABILITY_CHALLENGE_LEVEL) Then
-                        gauge.setValue(gameConfigurationCentral.f_DURABILITY_CHALLENGE_LEVEL.getValue().intValue() - gameConfiguration.getMinValue().intValue())
-                    ElseIf JR.same(nextGameConfiguration, gameConfigurationCentral.f_ATTACK_CHALLENGE_LEVEL) Then
-                        gauge.setValue(gameConfigurationCentral.f_ATTACK_CHALLENGE_LEVEL.getValue().intValue() - gameConfiguration.getMinValue().intValue())
-                    ElseIf JR.same(nextGameConfiguration, gameConfigurationCentral.f_SPEED_CHALLENGE_LEVEL) Then
-                        gauge.setValue(gameConfigurationCentral.f_SPEED_CHALLENGE_LEVEL.getValue().intValue() - gameConfiguration.getMinValue().intValue())
+                    Dim nextGameConfiguration As GameConfiguration = gameConfigurationSingleton_.getInstanceByName(name)
+                    If JR.same(nextGameConfiguration, gameConfigurationCentral_.f_COLLIDE_DAMAGE) Then
+                        gauge_.setValue(gameConfigurationCentral_.f_COLLIDE_DAMAGE.getValue().intValue() - gameConfiguration_.getMinValue().intValue())
+                    ElseIf JR.same(nextGameConfiguration, gameConfigurationCentral_.f_DURABILITY_CHALLENGE_LEVEL) Then
+                        gauge_.setValue(gameConfigurationCentral_.f_DURABILITY_CHALLENGE_LEVEL.getValue().intValue() - gameConfiguration_.getMinValue().intValue())
+                    ElseIf JR.same(nextGameConfiguration, gameConfigurationCentral_.f_ATTACK_CHALLENGE_LEVEL) Then
+                        gauge_.setValue(gameConfigurationCentral_.f_ATTACK_CHALLENGE_LEVEL.getValue().intValue() - gameConfiguration_.getMinValue().intValue())
+                    ElseIf JR.same(nextGameConfiguration, gameConfigurationCentral_.f_SPEED_CHALLENGE_LEVEL) Then
+                        gauge_.setValue(gameConfigurationCentral_.f_SPEED_CHALLENGE_LEVEL.getValue().intValue() - gameConfiguration_.getMinValue().intValue())
                     End If
                 End If
             jcontinue1:
@@ -130,8 +130,8 @@ Namespace AllBinary
 
         Public Overridable Overloads Sub updateCompetitionValue()
         Me.f_logUtil.putF(Me.f_commonStrings.f_START, Me, "updateCompetitionValue")
-        Dim gameConfigurationCentral As GameConfigurationCentral = GameConfigurationCentral.getInstance()
-        Me.f_COMPETITION_VALUE = ((gameConfigurationCentral.f_COLLIDE_DAMAGE.getValue().intValue() + gameConfigurationCentral.f_ATTACK_CHALLENGE_LEVEL.getValue().intValue()) + gameConfigurationCentral.f_DURABILITY_CHALLENGE_LEVEL.getValue().intValue()) + gameConfigurationCentral.f_SPEED_CHALLENGE_LEVEL.getValue().intValue()
+        Dim gameConfigurationCentral_ As GameConfigurationCentral = GameConfigurationCentral.getInstance()
+        Me.f_COMPETITION_VALUE = ((gameConfigurationCentral_.f_COLLIDE_DAMAGE.getValue().intValue() + gameConfigurationCentral_.f_ATTACK_CHALLENGE_LEVEL.getValue().intValue()) + gameConfigurationCentral_.f_DURABILITY_CHALLENGE_LEVEL.getValue().intValue()) + gameConfigurationCentral_.f_SPEED_CHALLENGE_LEVEL.getValue().intValue()
         Me.f_COMPETITION_VALUE = (Me.f_COMPETITION_VALUE >> 2)
         End Sub
     

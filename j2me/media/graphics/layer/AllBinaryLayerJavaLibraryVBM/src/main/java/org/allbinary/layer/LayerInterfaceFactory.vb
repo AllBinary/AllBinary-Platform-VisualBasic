@@ -51,17 +51,17 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Function getNexInstance(ByVal hashtable As ABHashtable, ByVal x As Integer, ByVal y As Integer, ByVal z As Integer) As AllBinaryLayer
-        Dim commonStrings As CommonStrings = CommonStrings.getInstance()
-        Me.f_logUtil.putF(JR.toString(New StringMaker().append(Me.f_HASHTABLE_LABEL).append(StringUtil.getInstance().toString(hashtable))), Me, commonStrings.f_GET_INSTANCE)
-        Dim typeInteger As Object = CObj(hashtable.[get](CObj(Layer.f_ID)))
-        Dim layerInterfaceFactoryInterface As LayerInterfaceFactoryInterface = CType(Me.f_list.f_objectArray(JR.intValue(typeInteger) - 1), LayerInterfaceFactoryInterface)
-        Return layerInterfaceFactoryInterface.getNextInstance(hashtable, x, y, z)
+        Public Overridable Overloads Function getNexInstance(ByVal hashtable_ As ABHashtable, ByVal x As Integer, ByVal y As Integer, ByVal z As Integer) As AllBinaryLayer
+        Dim commonStrings_ As CommonStrings = CommonStrings.getInstance()
+        Me.f_logUtil.putF(JR.toString(New StringMaker().append(Me.f_HASHTABLE_LABEL).append(StringUtil.getInstance().toString(hashtable_))), Me, commonStrings_.f_GET_INSTANCE)
+        Dim typeInteger As Object = CObj(hashtable_.[get](CObj(Layer.f_ID)))
+        Dim layerInterfaceFactoryInterface_ As LayerInterfaceFactoryInterface = CType(Me.f_list.f_objectArray(JR.intValue(typeInteger) - 1), LayerInterfaceFactoryInterface)
+        Return layerInterfaceFactoryInterface_.getNextInstance(hashtable_, x, y, z)
         End Function
     
 
-        Public Overridable Overloads Sub add(ByVal layerInterfaceFactoryInterface As LayerInterfaceFactoryInterface)
-        Me.f_list.add(layerInterfaceFactoryInterface)
+        Public Overridable Overloads Sub add(ByVal layerInterfaceFactoryInterface_ As LayerInterfaceFactoryInterface)
+        Me.f_list.add(layerInterfaceFactoryInterface_)
         End Sub
     End Class
 

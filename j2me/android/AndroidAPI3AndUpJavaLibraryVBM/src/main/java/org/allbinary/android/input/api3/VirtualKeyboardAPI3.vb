@@ -42,9 +42,9 @@ Namespace AllBinary
         Me.f_activity = activity
         Me.f_showVirtualKeyboardRunnable = New ShowVirtualKeyboardRunnable(Me.f_activity)
         Me.f_hideVirtualKeyboardRunnable = New HideVirtualKeyboardRunnable(Me.f_activity)
-        Dim virtualKeyboardEventHandler As VirtualKeyboardEventHandler = VirtualKeyboardEventHandler.getInstance()
-        virtualKeyboardEventHandler.removeAllListeners()
-        virtualKeyboardEventHandler.addListenerInterface(Me)
+        Dim virtualKeyboardEventHandler_ As VirtualKeyboardEventHandler = VirtualKeyboardEventHandler.getInstance()
+        virtualKeyboardEventHandler_.removeAllListeners()
+        virtualKeyboardEventHandler_.addListenerInterface(Me)
         End Sub
     
 
@@ -53,8 +53,8 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overloads Overrides Sub onVirtualKeyboardEvent(ByVal virtualKeyboardEvent As VirtualKeyboardEvent)
-        Dim isShow As Object = CObj(virtualKeyboardEvent.getSource())
+        Public Overloads Overrides Sub onVirtualKeyboardEvent(ByVal virtualKeyboardEvent_ As VirtualKeyboardEvent)
+        Dim isShow As Object = CObj(virtualKeyboardEvent_.getSource())
         If JR.booleanValue(isShow) Then
             Me.showVirtualKeyboard()
         Else

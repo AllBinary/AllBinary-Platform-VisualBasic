@@ -31,22 +31,22 @@ Namespace AllBinary
         End Sub
     
 
-        Public Sub New(ByVal ownerLayerInterface As AllBinaryLayer, ByVal gameInput As GameInput, ByVal layerBounds As LayerBounds, ByVal boundsVisitorInterface As BoundsVisitorInterface)
-            MyBase.New(ownerLayerInterface, gameInput)
+        Public Sub New(ByVal ownerLayerInterface As AllBinaryLayer, ByVal gameInput_ As GameInput, ByVal layerBounds_ As LayerBounds, ByVal boundsVisitorInterface_ As BoundsVisitorInterface)
+            MyBase.New(ownerLayerInterface, gameInput_)
             Me.jfields_BoundBounceAI()
         
-        Me.f_layerBounds = layerBounds
-        Me.f_boundsVisitorInterface = boundsVisitorInterface
+        Me.f_layerBounds = layerBounds_
+        Me.f_boundsVisitorInterface = boundsVisitorInterface_
         End Sub
     
 
-        Public Overridable Overloads Sub paint(ByVal graphics As Graphics)
+        Public Overridable Overloads Sub paint(ByVal graphics_ As Graphics)
         Dim rectange As Rectangle = Me.f_layerBounds.getRectangleP()
-        graphics.drawRect(rectange.getPoint().getX(), rectange.getPoint().getY(), rectange.getWidth(), rectange.getHeight())
+        graphics_.drawRect(rectange.getPoint().getX(), rectange.getPoint().getY(), rectange.getWidth(), rectange.getHeight())
         End Sub
     
 
-        Public Overloads Overrides Sub processAI(ByVal allBinaryLayerManager As AllBinaryLayerManager)
+        Public Overloads Overrides Sub processAI(ByVal allBinaryLayerManager_ As AllBinaryLayerManager)
         Me.f_layerBounds.visit(Me.f_boundsVisitorInterface)
         End Sub
     End Class

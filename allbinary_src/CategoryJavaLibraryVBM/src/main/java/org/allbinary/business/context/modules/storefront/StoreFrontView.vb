@@ -30,26 +30,26 @@ Namespace AllBinary
         End Sub
     
 
-        Public Sub New(ByVal storeFrontInterface As StoreFrontInterface)
+        Public Sub New(ByVal storeFrontInterface_ As StoreFrontInterface)
             Me.jfields_StoreFrontView()
         If LogConfigTypes.f_LOGGING.contains(LogConfigTypeFactory.getInstance().f_VIEW) Then
-            Dim commonStrings As CommonStrings = CommonStrings.getInstance()
-            Me.f_logUtil.putF("Constructing: StoreFrontView for: " & JR.str(storeFrontInterface.getName()), Me, commonStrings.f_GET_INSTANCE)
+            Dim commonStrings_ As CommonStrings = CommonStrings.getInstance()
+            Me.f_logUtil.putF("Constructing: StoreFrontView for: " & JR.str(storeFrontInterface_.getName()), Me, commonStrings_.f_GET_INSTANCE)
         End If
-        Me.f_storeFrontInterface = storeFrontInterface
+        Me.f_storeFrontInterface = storeFrontInterface_
         End Sub
     
 
-        Public Overridable Overloads Function toXmlNode(ByVal document As Document) As Node
+        Public Overridable Overloads Function toXmlNode(ByVal document_ As Document) As Node
         Dim hashMap As HashMap = Me.f_storeFrontInterface.toHashMap()
-        Dim storeFrontData As StoreFrontData = StoreFrontData.getInstance()
-        hashMap.put(storeFrontData.f_CURRENTHOMEHOSTNAME, Me.f_storeFrontInterface.getCurrentHomeHostName())
-        hashMap.put(storeFrontData.f_CURRENTHOMEHOSTNAMEPATH, Me.f_storeFrontInterface.getCurrentHomeHostNamePath())
-        hashMap.put(storeFrontData.f_CURRENTHOSTNAME, Me.f_storeFrontInterface.getCurrentHostName())
-        hashMap.put(storeFrontData.f_CURRENTHOSTNAMEPATH, Me.f_storeFrontInterface.getCurrentHostNamePath())
+        Dim storeFrontData_ As StoreFrontData = StoreFrontData.getInstance()
+        hashMap.put(storeFrontData_.f_CURRENTHOMEHOSTNAME, Me.f_storeFrontInterface.getCurrentHomeHostName())
+        hashMap.put(storeFrontData_.f_CURRENTHOMEHOSTNAMEPATH, Me.f_storeFrontInterface.getCurrentHomeHostNamePath())
+        hashMap.put(storeFrontData_.f_CURRENTHOSTNAME, Me.f_storeFrontInterface.getCurrentHostName())
+        hashMap.put(storeFrontData_.f_CURRENTHOSTNAMEPATH, Me.f_storeFrontInterface.getCurrentHostNamePath())
         hashMap.put(BasketData.f_NAME, Me.f_storeFrontInterface.getBasketName())
-        Dim node As Node = ModDomHelper.createNameValueNodes(document, storeFrontData.f_NAME, hashMap)
-        Return node
+        Dim node_ As Node = ModDomHelper.createNameValueNodes(document_, storeFrontData_.f_NAME, hashMap)
+        Return node_
         End Function
 
         Private Function jimpl_DomNodeInterface_toXmlNode_1(ByVal jp0 As Document) As Node Implements DomNodeInterface.toXmlNode

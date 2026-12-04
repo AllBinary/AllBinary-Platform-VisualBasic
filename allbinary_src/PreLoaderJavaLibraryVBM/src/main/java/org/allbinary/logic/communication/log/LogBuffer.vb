@@ -35,8 +35,8 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Sub add(ByVal log As Log)
-        Me.f_logEntryVector.add(log)
+        Public Overridable Overloads Sub add(ByVal log_ As Log)
+        Me.f_logEntryVector.add(log_)
         End Sub
     
 
@@ -45,8 +45,8 @@ Namespace AllBinary
         If True Then
         Dim index As Integer = 0
         Do While index < size
-            Dim log As Log = CType(Me.f_logEntryVector.[get](index), Log)
-            Me.f_logUtil.putL(log)
+            Dim log_ As Log = CType(Me.f_logEntryVector.[get](index), Log)
+            Me.f_logUtil.putL(log_)
         jcontinue1:
             index += 1
         Loop

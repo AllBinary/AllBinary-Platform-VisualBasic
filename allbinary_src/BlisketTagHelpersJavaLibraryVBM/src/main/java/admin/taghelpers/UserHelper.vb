@@ -47,13 +47,13 @@ Namespace AllBinary
         Public Overloads Overrides Function delete() As String
         Try
             Dim requestHashMap As HashMap = New RequestParams(Me.f_request).toHashMap()
-            Dim userName As UserName = New UserName(requestHashMap)
-            UserEntityFactory.getInstance().deleteWhere(UserData.f_USERNAME, userName.[get]())
+            Dim userName_ As UserName = New UserName(requestHashMap)
+            UserEntityFactory.getInstance().deleteWhere(UserData.f_USERNAME, userName_.[get]())
             Dim stringBuffer As StringMaker = New StringMaker()
             stringBuffer.append("Successfully Removed the user with ")
             stringBuffer.append(UserData.f_USERNAME)
             stringBuffer.append("=")
-            stringBuffer.append(userName.[get]())
+            stringBuffer.append(userName_.[get]())
             stringBuffer.append(" from to the user table")
             Dim success As String = JR.toString(stringBuffer)
             If LogConfigTypes.f_LOGGING.contains(LogConfigTypeFactory.getInstance().f_SQLTAGS) Then
@@ -78,12 +78,12 @@ Namespace AllBinary
 
         Public Overloads Overrides Function insert() As String
         Try
-            Dim userInterface As UserInterface = NewUserFactory.getInstance(Me.f_request, Me.f_hashMap)
+            Dim userInterface_ As UserInterface = NewUserFactory.getInstance(Me.f_request, Me.f_hashMap)
             Dim enable As String = CType(Me.f_hashMap.[get](EntryData.getInstance().f_ENABLE), String)
             If Not (StringValidationUtil.getInstance().isEmpty(enable)) Then
-                userInterface.setEnable(enable)
+                userInterface_.setEnable(enable)
             End If
-            Dim values As BasicArrayList = userInterface.toVector()
+            Dim values As BasicArrayList = userInterface_.toVector()
             UserEntityFactory.getInstance().insert(values)
             Dim success As String = "New User Successfully added to the Users Table"
             If LogConfigTypes.f_LOGGING.contains(LogConfigTypeFactory.getInstance().f_SQLTAGS) Then

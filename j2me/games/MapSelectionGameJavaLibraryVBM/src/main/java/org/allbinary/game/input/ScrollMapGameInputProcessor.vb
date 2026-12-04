@@ -25,8 +25,8 @@ Namespace AllBinary
         Public f_scrollMapPlayerGameInput As ScrollMapPlayerGameInput
     
 
-        Public Sub New(ByVal scrollMapPlayerGameInput As ScrollMapPlayerGameInput)
-        Me.f_scrollMapPlayerGameInput = scrollMapPlayerGameInput
+        Public Sub New(ByVal scrollMapPlayerGameInput_ As ScrollMapPlayerGameInput)
+        Me.f_scrollMapPlayerGameInput = scrollMapPlayerGameInput_
         End Sub
     End Class
 

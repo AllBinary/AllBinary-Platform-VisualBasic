@@ -33,9 +33,9 @@ Namespace AllBinary
         Public Sub New(ByVal candidate As String, ByVal tagName As String, ByVal index As Integer)
             Me.jfields_AcceptableResponse()
         Me.f_logUtil.putF(tagName, Me, Me.f_commonStrings.f_CONSTRUCTOR)
-        Dim acceptableResponseUtil As AcceptableResponseUtil = AcceptableResponseUtil.getInstance()
-        acceptableResponseUtil.f_candidateVector.addAt(index, candidate)
-        acceptableResponseUtil.f_tagNameVector.addAt(index, tagName)
+        Dim acceptableResponseUtil_ As AcceptableResponseUtil = AcceptableResponseUtil.getInstance()
+        acceptableResponseUtil_.f_candidateVector.addAt(index, candidate)
+        acceptableResponseUtil_.f_tagNameVector.addAt(index, tagName)
         End Sub
     End Class
 

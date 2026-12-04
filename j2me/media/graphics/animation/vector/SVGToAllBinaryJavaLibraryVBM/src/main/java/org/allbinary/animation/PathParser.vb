@@ -52,7 +52,7 @@ Namespace AllBinary
         Public Shared Overloads Function parsePath(ByVal d As String, ByVal outX As Integer(), ByVal outY As Integer(), ByVal maxPoints As Integer) As Integer
         Dim tokens As String() = PathParser.tokenize(d)
         Dim count As Integer() = New Integer() {0}
-        Dim fixedPoint As FixedPoint = FixedPoint.getInstance()
+        Dim fixedPoint_ As FixedPoint = FixedPoint.getInstance()
         Dim curX As Integer = 0
         Dim curY As Integer = 0
         Dim startX As Integer = 0
@@ -62,8 +62,8 @@ Namespace AllBinary
             Dim tok As String = tokens(JR.postInc(idx))
             Dim cmd As Char = JString.charAt(tok, 0)
             If (cmd = "M"c) OrElse (cmd = "m"c) Then
-                Dim x As Integer = fixedPoint.toFixed(JDouble.parseDouble(tokens(JR.postInc(idx))))
-                Dim y As Integer = fixedPoint.toFixed(JDouble.parseDouble(tokens(JR.postInc(idx))))
+                Dim x As Integer = fixedPoint_.toFixed(JDouble.parseDouble(tokens(JR.postInc(idx))))
+                Dim y As Integer = fixedPoint_.toFixed(JDouble.parseDouble(tokens(JR.postInc(idx))))
                 If cmd = "m"c Then
                     x = x + curX
                     y = y + curY
@@ -76,8 +76,8 @@ Namespace AllBinary
                 outY(count(0)) = curY
                 count(0) += 1
             ElseIf (cmd = "L"c) OrElse (cmd = "l"c) Then
-                Dim x As Integer = fixedPoint.toFixed(JDouble.parseDouble(tokens(JR.postInc(idx))))
-                Dim y As Integer = fixedPoint.toFixed(JDouble.parseDouble(tokens(JR.postInc(idx))))
+                Dim x As Integer = fixedPoint_.toFixed(JDouble.parseDouble(tokens(JR.postInc(idx))))
+                Dim y As Integer = fixedPoint_.toFixed(JDouble.parseDouble(tokens(JR.postInc(idx))))
                 If cmd = "l"c Then
                     x = x + curX
                     y = y + curY
@@ -88,7 +88,7 @@ Namespace AllBinary
                 outY(count(0)) = curY
                 count(0) += 1
             ElseIf (cmd = "V"c) OrElse (cmd = "v"c) Then
-                Dim y As Integer = fixedPoint.toFixed(JDouble.parseDouble(tokens(JR.postInc(idx))))
+                Dim y As Integer = fixedPoint_.toFixed(JDouble.parseDouble(tokens(JR.postInc(idx))))
                 If cmd = "v"c Then
                     y = y + curY
                 End If
@@ -97,12 +97,12 @@ Namespace AllBinary
                 outY(count(0)) = curY
                 count(0) += 1
             ElseIf (cmd = "C"c) OrElse (cmd = "c"c) Then
-                Dim x1 As Integer = fixedPoint.toFixed(JDouble.parseDouble(tokens(JR.postInc(idx))))
-                Dim y1 As Integer = fixedPoint.toFixed(JDouble.parseDouble(tokens(JR.postInc(idx))))
-                Dim x2 As Integer = fixedPoint.toFixed(JDouble.parseDouble(tokens(JR.postInc(idx))))
-                Dim y2 As Integer = fixedPoint.toFixed(JDouble.parseDouble(tokens(JR.postInc(idx))))
-                Dim x3 As Integer = fixedPoint.toFixed(JDouble.parseDouble(tokens(JR.postInc(idx))))
-                Dim y3 As Integer = fixedPoint.toFixed(JDouble.parseDouble(tokens(JR.postInc(idx))))
+                Dim x1 As Integer = fixedPoint_.toFixed(JDouble.parseDouble(tokens(JR.postInc(idx))))
+                Dim y1 As Integer = fixedPoint_.toFixed(JDouble.parseDouble(tokens(JR.postInc(idx))))
+                Dim x2 As Integer = fixedPoint_.toFixed(JDouble.parseDouble(tokens(JR.postInc(idx))))
+                Dim y2 As Integer = fixedPoint_.toFixed(JDouble.parseDouble(tokens(JR.postInc(idx))))
+                Dim x3 As Integer = fixedPoint_.toFixed(JDouble.parseDouble(tokens(JR.postInc(idx))))
+                Dim y3 As Integer = fixedPoint_.toFixed(JDouble.parseDouble(tokens(JR.postInc(idx))))
                 If cmd = "c"c Then
                     x1 = x1 + curX
                     y1 = y1 + curY
@@ -123,8 +123,8 @@ Namespace AllBinary
             End If
             Do While (idx < tokens.Length) AndAlso (Not (PathParser.isCommand(tokens(idx))))
                 If (((cmd = "M"c) OrElse (cmd = "m"c)) OrElse (cmd = "L"c)) OrElse (cmd = "l"c) Then
-                    Dim x As Integer = fixedPoint.toFixed(JDouble.parseDouble(tokens(JR.postInc(idx))))
-                    Dim y As Integer = fixedPoint.toFixed(JDouble.parseDouble(tokens(JR.postInc(idx))))
+                    Dim x As Integer = fixedPoint_.toFixed(JDouble.parseDouble(tokens(JR.postInc(idx))))
+                    Dim y As Integer = fixedPoint_.toFixed(JDouble.parseDouble(tokens(JR.postInc(idx))))
                     If (cmd = "m"c) OrElse (cmd = "l"c) Then
                         x = x + curX
                         y = y + curY
@@ -135,7 +135,7 @@ Namespace AllBinary
                     outY(count(0)) = curY
                     count(0) += 1
                 ElseIf (cmd = "V"c) OrElse (cmd = "v"c) Then
-                    Dim y As Integer = fixedPoint.toFixed(JDouble.parseDouble(tokens(JR.postInc(idx))))
+                    Dim y As Integer = fixedPoint_.toFixed(JDouble.parseDouble(tokens(JR.postInc(idx))))
                     If cmd = "v"c Then
                         y = y + curY
                     End If

@@ -42,11 +42,11 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Sub init(ByVal ROOT As String, ByVal SIZE As String())
+        Public Overridable Overloads Sub init(ByVal ROOT As String, ByVal SIZE_ As String())
         Try
             Dim scale As Integer = GameConfigurationCentral.getInstance().f_SCALE.getValue().intValue()
-            If (scale > 1) AndAlso ((scale - 1) < SIZE.Length) Then
-                Me.append(ROOT, SIZE(scale - 1))
+            If (scale > 1) AndAlso ((scale - 1) < SIZE_.Length) Then
+                Me.append(ROOT, SIZE_(scale - 1))
             Else
                 Throw JR.toThrow(New JException(JR.toString(New StringMaker().append("Invalid Value: ").appendint(scale))))
             End If
@@ -54,8 +54,8 @@ Namespace AllBinary
             Dim jt1 As Object = JR.throwable(jex1)
             If TypeOf jt1 Is JException Then
                 Dim e As JException = jt1
-            Dim commonStrings As CommonStrings = CommonStrings.getInstance()
-            Me.f_logUtil.put(commonStrings.f_EXCEPTION, Me, commonStrings.f_INIT, e)
+            Dim commonStrings_ As CommonStrings = CommonStrings.getInstance()
+            Me.f_logUtil.put(commonStrings_.f_EXCEPTION, Me, commonStrings_.f_INIT, e)
             Else
                 Throw
             End If
@@ -65,16 +65,16 @@ Namespace AllBinary
 
         Public Overridable Overloads Sub append(ByVal ROOT As String, ByVal sizeString As String)
         Dim DESTROY As String = "_destroy"
-        Dim [string] As String = Me.getString()
+        Dim string_ As String = Me.getString()
         BasicGameResources.f_stringBuffer.delete(0, BasicGameResources.f_stringBuffer.length())
         BasicGameResources.f_stringBuffer.append(ROOT)
-        BasicGameResources.f_stringBuffer.append([string])
+        BasicGameResources.f_stringBuffer.append(string_)
         BasicGameResources.f_stringBuffer.append(sizeString)
         Me.f_RESOURCE = JR.toString(BasicGameResources.f_stringBuffer)
         BasicGameResources.f_stringBuffer.delete(0, BasicGameResources.f_stringBuffer.length())
         BasicGameResources.f_stringBuffer.append(ROOT)
         BasicGameResources.f_stringBuffer.append(DESTROY)
-        BasicGameResources.f_stringBuffer.append([string])
+        BasicGameResources.f_stringBuffer.append(string_)
         BasicGameResources.f_stringBuffer.append(sizeString)
         Me.f_RESOURCE_DESTROY = JR.toString(BasicGameResources.f_stringBuffer)
         End Sub

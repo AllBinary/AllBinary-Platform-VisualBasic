@@ -24,13 +24,13 @@ Namespace AllBinary
         Inherits FileOutputStream
     
 
-        Public Shared Overloads Function createFromAbFile(ByVal file As AbFile) As AbFileOutputStream
-        Return New AbFileOutputStream(file.getPath(), False)
+        Public Shared Overloads Function createFromAbFile(ByVal file_ As AbFile) As AbFileOutputStream
+        Return New AbFileOutputStream(file_.getPath(), False)
         End Function
     
 
-        Public Shared Overloads Function createFromAbFileAppend(ByVal file As AbFile, ByVal append As Boolean) As AbFileOutputStream
-        Return New AbFileOutputStream(file.getPath(), append)
+        Public Shared Overloads Function createFromAbFileAppend(ByVal file_ As AbFile, ByVal append As Boolean) As AbFileOutputStream
+        Return New AbFileOutputStream(file_.getPath(), append)
         End Function
     
 

@@ -25,10 +25,10 @@ Namespace AllBinary
         Public f_securedNativeLibraryInterface As SecuredNativeLibraryInterface
     
 
-        Public Sub New(ByVal securedNativeLibraryInterface As SecuredNativeLibraryInterface)
-            MyBase.New(securedNativeLibraryInterface.getLibraryName())
+        Public Sub New(ByVal securedNativeLibraryInterface_ As SecuredNativeLibraryInterface)
+            MyBase.New(securedNativeLibraryInterface_.getLibraryName())
         
-        Me.f_securedNativeLibraryInterface = securedNativeLibraryInterface
+        Me.f_securedNativeLibraryInterface = securedNativeLibraryInterface_
         End Sub
     
 

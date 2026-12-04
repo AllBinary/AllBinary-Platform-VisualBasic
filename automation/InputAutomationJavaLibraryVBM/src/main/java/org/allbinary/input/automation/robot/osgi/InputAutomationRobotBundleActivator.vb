@@ -44,19 +44,19 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Sub registerAsService(ByVal bundleContext As BundleContext)
-        OSGIActivatorUtil.registerAsService(bundleContext, Me.getServiceFactory(), "InputAutomationRobotServiceInterface")
+        Public Overridable Overloads Sub registerAsService(ByVal bundleContext_ As BundleContext)
+        OSGIActivatorUtil.registerAsService(bundleContext_, Me.getServiceFactory(), "InputAutomationRobotServiceInterface")
         End Sub
     
 
         Public Overloads Function getInputAutomationRobotChangeListener(ByVal context As BundleContext) As InputAutomationRobotChangeListener
-        Dim serviceReference As ServiceReference = context.getServiceReference("InputAutomationRobotChangeListener")
-        If serviceReference IsNot Nothing Then
-            Dim inputAutomationRobotChangeListener As InputAutomationRobotChangeListener = CType(context.getService(serviceReference), InputAutomationRobotChangeListener)
-            If inputAutomationRobotChangeListener Is Nothing Then
+        Dim serviceReference_ As ServiceReference = context.getServiceReference("InputAutomationRobotChangeListener")
+        If serviceReference_ IsNot Nothing Then
+            Dim inputAutomationRobotChangeListener_ As InputAutomationRobotChangeListener = CType(context.getService(serviceReference_), InputAutomationRobotChangeListener)
+            If inputAutomationRobotChangeListener_ Is Nothing Then
             Throw JR.toThrow(New JException("No Service For ServiceReference"))
             End If
-            Return inputAutomationRobotChangeListener
+            Return inputAutomationRobotChangeListener_
         Else
             Me.f_logUtil.putF("No ServiceReference: " & "InputAutomationRobotChangeListener", Me, "getInputAutomationRobotChangeListener")
             Return Nothing
@@ -67,13 +67,13 @@ Namespace AllBinary
         Public Overloads Sub addRobots(ByVal context As BundleContext)
         Try
             Me.f_logUtil.putF(Me.f_commonStrings.f_START, Me, "addRobots")
-            Dim inputAutomationRobotChangeListener As InputAutomationRobotChangeListener = Me.getInputAutomationRobotChangeListener(context)
-            If inputAutomationRobotChangeListener IsNot Nothing Then
+            Dim inputAutomationRobotChangeListener_ As InputAutomationRobotChangeListener = Me.getInputAutomationRobotChangeListener(context)
+            If inputAutomationRobotChangeListener_ IsNot Nothing Then
                 If True Then
                 Dim index As Integer = 0
                 Do While index < Me.getInputRobotInterface().Length
-                    Dim inputAutomationRobotChangeEvent As InputAutomationRobotChangeEvent = InputAutomationRobotUtil.getChangeEvent(Me.getInputRobotInterface()(index))
-                    inputAutomationRobotChangeListener.onAdd(inputAutomationRobotChangeEvent)
+                    Dim inputAutomationRobotChangeEvent_ As InputAutomationRobotChangeEvent = InputAutomationRobotUtil.getChangeEvent(Me.getInputRobotInterface()(index))
+                    inputAutomationRobotChangeListener_.onAdd(inputAutomationRobotChangeEvent_)
                 jcontinue1:
                     index += 1
                 Loop
@@ -95,13 +95,13 @@ Namespace AllBinary
         Public Overloads Sub removeRobots(ByVal context As BundleContext)
         Try
             Me.f_logUtil.putF(Me.f_commonStrings.f_START, Me, "removeRobots")
-            Dim inputAutomationRobotChangeListener As InputAutomationRobotChangeListener = Me.getInputAutomationRobotChangeListener(context)
-            If inputAutomationRobotChangeListener IsNot Nothing Then
+            Dim inputAutomationRobotChangeListener_ As InputAutomationRobotChangeListener = Me.getInputAutomationRobotChangeListener(context)
+            If inputAutomationRobotChangeListener_ IsNot Nothing Then
                 If True Then
                 Dim index As Integer = 0
                 Do While index < Me.getInputRobotInterface().Length
-                    Dim inputAutomationRobotChangeEvent As InputAutomationRobotChangeEvent = InputAutomationRobotUtil.getChangeEvent(Me.getInputRobotInterface()(index))
-                    inputAutomationRobotChangeListener.onRemove(inputAutomationRobotChangeEvent)
+                    Dim inputAutomationRobotChangeEvent_ As InputAutomationRobotChangeEvent = InputAutomationRobotUtil.getChangeEvent(Me.getInputRobotInterface()(index))
+                    inputAutomationRobotChangeListener_.onRemove(inputAutomationRobotChangeEvent_)
                 jcontinue2:
                     index += 1
                 Loop
@@ -148,8 +148,8 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Sub setInputRobotInterface(ByVal inputRobotInterface As InputRobotInterface())
-        Me.f_inputRobotInterface = inputRobotInterface
+        Public Overridable Overloads Sub setInputRobotInterface(ByVal inputRobotInterface_ As InputRobotInterface())
+        Me.f_inputRobotInterface = inputRobotInterface_
         End Sub
     End Class
 

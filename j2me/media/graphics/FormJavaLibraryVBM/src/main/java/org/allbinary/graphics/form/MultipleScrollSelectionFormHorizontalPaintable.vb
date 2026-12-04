@@ -30,8 +30,8 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overloads Overrides Function paint(ByVal graphics As Graphics, ByVal index As Integer, ByVal item As ABCustomItem, ByVal dx As Integer, ByVal dy As Integer) As Integer
-        Return Me.f_multipleScrollSelectionForm.paintHorizontal(graphics, index, item, dx, dy)
+        Public Overloads Overrides Function paint(ByVal graphics_ As Graphics, ByVal index As Integer, ByVal item As ABCustomItem, ByVal dx As Integer, ByVal dy As Integer) As Integer
+        Return Me.f_multipleScrollSelectionForm.paintHorizontal(graphics_, index, item, dx, dy)
         End Function
     End Class
 

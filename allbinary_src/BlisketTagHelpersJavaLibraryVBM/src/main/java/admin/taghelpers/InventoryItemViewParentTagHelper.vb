@@ -39,8 +39,8 @@ Namespace AllBinary
         Public Overridable Overloads Function getInventoryItemView(ByVal inventoryTag As HelperTag) As InventoryItemView
         If inventoryTag IsNot Nothing Then
             Me.checkForValidationViewHelper(inventoryTag.getHelper())
-            Dim validationViewHelper As ValidationViewHelper = CType(inventoryTag.getHelper(), ValidationViewHelper)
-            Dim viewObject As TransformInterface = validationViewHelper.getViewObject()
+            Dim validationViewHelper_ As ValidationViewHelper = CType(inventoryTag.getHelper(), ValidationViewHelper)
+            Dim viewObject As TransformInterface = validationViewHelper_.getViewObject()
             If viewObject.getTypeId() <> InventoryItemView.f_TYPE_ID Then
                 Dim stringBuffer As StringMaker = New StringMaker()
                 stringBuffer.append("Must have ")
@@ -58,8 +58,8 @@ Namespace AllBinary
         Public Overridable Overloads Function getDownloadableInventoryItemView(ByVal inventoryTag As HelperTag) As DownloadableInventoryItemView
         If inventoryTag IsNot Nothing Then
             Me.checkForValidationViewHelper(inventoryTag.getHelper())
-            Dim validationViewHelper As ValidationViewHelper = CType(inventoryTag.getHelper(), ValidationViewHelper)
-            Dim viewObject As TransformInterface = validationViewHelper.getViewObject()
+            Dim validationViewHelper_ As ValidationViewHelper = CType(inventoryTag.getHelper(), ValidationViewHelper)
+            Dim viewObject As TransformInterface = validationViewHelper_.getViewObject()
             If viewObject.getTypeId() <> DownloadableInventoryItemView.f_TYPE_ID Then
                 Dim stringBuffer As StringMaker = New StringMaker()
                 stringBuffer.append("Must have ")
@@ -77,8 +77,8 @@ Namespace AllBinary
         Public Overridable Overloads Function getRequestMapInterface(ByVal inventoryTag As HelperTag) As RequestMapInterface
         If inventoryTag IsNot Nothing Then
             Me.checkForValidationViewHelper(inventoryTag.getHelper())
-            Dim validationViewHelper As ValidationViewHelper = CType(inventoryTag.getHelper(), ValidationViewHelper)
-            Dim viewObject As TransformInterface = validationViewHelper.getViewObject()
+            Dim validationViewHelper_ As ValidationViewHelper = CType(inventoryTag.getHelper(), ValidationViewHelper)
+            Dim viewObject As TransformInterface = validationViewHelper_.getViewObject()
             If (viewObject.getTypeId() <> InventoryItemView.f_TYPE_ID) AndAlso (viewObject.getTypeId() <> DownloadableInventoryItemView.f_TYPE_ID) Then
                 Dim stringBuffer As StringMaker = New StringMaker()
                 stringBuffer.append("Must have ")

@@ -31,7 +31,7 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Function paint(ByVal colorBitmap As OpenGLBitmap, ByVal originalBitmap As OpenGLBitmap, ByVal alpha As Integer, ByVal basicColor As BasicColor) As OpenGLBitmap
+        Public Overridable Overloads Function paint(ByVal colorBitmap As OpenGLBitmap, ByVal originalBitmap As OpenGLBitmap, ByVal alpha As Integer, ByVal basicColor_ As BasicColor) As OpenGLBitmap
         Throw JR.toThrow(New JRuntimeException())
         End Function
     
@@ -41,7 +41,7 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Function createImageFromInputStream(ByVal inputStream As InputStream) As OpenGLBitmap
+        Public Overridable Overloads Function createImageFromInputStream(ByVal inputStream_ As InputStream) As OpenGLBitmap
         Throw JR.toThrow(New JRuntimeException())
         End Function
     End Class

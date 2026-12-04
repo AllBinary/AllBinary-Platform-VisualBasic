@@ -19,7 +19,7 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Sub onCompleteMotionGestureInputEvent(ByVal completeMotionGestureInputEvent As CompleteMotionGestureInputEvent)
+        Public Overridable Overloads Sub onCompleteMotionGestureInputEvent(ByVal completeMotionGestureInputEvent_ As CompleteMotionGestureInputEvent)
         End Sub
 
         Private Sub jimpl_CompleteMotionGestureInputEventListenerInterface_onCompleteMotionGestureInputEvent_1(ByVal jp0 As CompleteMotionGestureInputEvent) Implements CompleteMotionGestureInputEventListenerInterface.onCompleteMotionGestureInputEvent

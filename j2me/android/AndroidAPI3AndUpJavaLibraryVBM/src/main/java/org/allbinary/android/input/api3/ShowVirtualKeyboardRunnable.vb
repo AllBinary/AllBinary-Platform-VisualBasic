@@ -39,18 +39,18 @@ Namespace AllBinary
         Public Overridable Overloads Sub run()
         Try
             Dim inputMethodManager As InputMethodManager = CType(Me.f_activity.getSystemService(Context.f_INPUT_METHOD_SERVICE), InputMethodManager)
-            Dim viewCompositeInterface As ViewCompositeInterface = CType(Me.f_activity, ViewCompositeInterface)
-            If viewCompositeInterface Is Nothing Then
+            Dim viewCompositeInterface_ As ViewCompositeInterface = CType(Me.f_activity, ViewCompositeInterface)
+            If viewCompositeInterface_ Is Nothing Then
                 ForcedLogUtil.log("Activity Null", Me)
             End If
-            Dim view As View = viewCompositeInterface.getView()
+            Dim view As View = viewCompositeInterface_.getView()
             inputMethodManager.toggleSoftInputFromWindow(view.getWindowToken(), InputMethodManager.f_SHOW_FORCED, 0)
         Catch jex1 As System.Exception
             Dim jt1 As Object = JR.throwable(jex1)
             If TypeOf jt1 Is JException Then
                 Dim e As JException = jt1
-            Dim commonStrings As CommonStrings = CommonStrings.getInstance()
-            Me.f_logUtil.put(commonStrings.f_EXCEPTION, Me, commonStrings.f_RUN, e)
+            Dim commonStrings_ As CommonStrings = CommonStrings.getInstance()
+            Me.f_logUtil.put(commonStrings_.f_EXCEPTION, Me, commonStrings_.f_RUN, e)
             Else
                 Throw
             End If

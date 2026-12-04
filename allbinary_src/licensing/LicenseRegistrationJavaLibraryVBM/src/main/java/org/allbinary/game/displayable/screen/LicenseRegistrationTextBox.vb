@@ -58,8 +58,8 @@ Namespace AllBinary
 
         Public Overloads Overrides Sub open()
         Try
-            Dim virtualKeyboardEventHandler As VirtualKeyboardEventHandler = VirtualKeyboardEventHandler.getInstance()
-            virtualKeyboardEventHandler.fireEvent(virtualKeyboardEventHandler.f_SHOW_EVENT)
+            Dim virtualKeyboardEventHandler_ As VirtualKeyboardEventHandler = VirtualKeyboardEventHandler.getInstance()
+            virtualKeyboardEventHandler_.fireEvent(virtualKeyboardEventHandler_.f_SHOW_EVENT)
         Catch jex1 As System.Exception
             Dim jt1 As Object = JR.throwable(jex1)
             If TypeOf jt1 Is JException Then
@@ -77,8 +77,8 @@ Namespace AllBinary
 
         Public Overloads Overrides Sub close()
         Try
-            Dim virtualKeyboardEventHandler As VirtualKeyboardEventHandler = VirtualKeyboardEventHandler.getInstance()
-            virtualKeyboardEventHandler.fireEvent(virtualKeyboardEventHandler.f_HIDE_EVENT)
+            Dim virtualKeyboardEventHandler_ As VirtualKeyboardEventHandler = VirtualKeyboardEventHandler.getInstance()
+            virtualKeyboardEventHandler_.fireEvent(virtualKeyboardEventHandler_.f_HIDE_EVENT)
         Catch jex2 As System.Exception
             Dim jt2 As Object = JR.throwable(jex2)
             If TypeOf jt2 Is JException Then
@@ -94,15 +94,15 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overloads Overrides Sub paint(ByVal graphics As Graphics)
-        MyBase.paint(graphics)
-        Me.f_paintable.paint(graphics)
+        Public Overloads Overrides Sub paint(ByVal graphics_ As Graphics)
+        MyBase.paint(graphics_)
+        Me.f_paintable.paint(graphics_)
         End Sub
     
 
         Public Overloads Overrides Sub submit()
-        Dim commandListener As CommandListener = Me.getCustomCommandListener()
-        commandListener.commandAction(LicenseRegistrationTextBox.f_SUBMIT_COMMAND, Me)
+        Dim commandListener_ As CommandListener = Me.getCustomCommandListener()
+        commandListener_.commandAction(LicenseRegistrationTextBox.f_SUBMIT_COMMAND, Me)
         End Sub
     End Class
 

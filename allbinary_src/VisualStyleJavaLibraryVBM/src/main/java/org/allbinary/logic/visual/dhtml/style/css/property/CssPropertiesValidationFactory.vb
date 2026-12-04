@@ -32,9 +32,9 @@ Namespace AllBinary
         If True Then
         Dim index As Integer = 0
         Do While index < nodeList.getLength()
-            Dim node As Node = nodeList.item(index)
-            If node.getNodeName().compareTo(CssPropertyData.getInstance().f_NAME) = 0 Then
-                Dim cssPropertyValidationInterface As ValidationInterface = CType(CssPropertyValidationFactory.getInstance(node), ValidationInterface)
+            Dim node_ As Node = nodeList.item(index)
+            If node_.getNodeName().compareTo(CssPropertyData.getInstance().f_NAME) = 0 Then
+                Dim cssPropertyValidationInterface As ValidationInterface = CType(CssPropertyValidationFactory.getInstance(node_), ValidationInterface)
                 propertiesVector.add(cssPropertyValidationInterface)
             End If
         jcontinue1:

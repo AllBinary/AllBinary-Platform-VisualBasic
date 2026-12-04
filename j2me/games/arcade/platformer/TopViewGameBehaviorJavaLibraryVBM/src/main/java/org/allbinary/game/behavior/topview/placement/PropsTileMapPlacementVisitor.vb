@@ -35,12 +35,12 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overloads Overrides Sub visit(ByVal lastMap As TiledMap, ByVal mapData As Integer()())
+        Public Overloads Overrides Sub visit(ByVal lastMap As TiledMap, ByVal mapData_ As Integer()())
         Dim layerIndex As Integer = 0
-        Dim tileLayer As TileLayer = (CType(lastMap.getLayer(layerIndex), TileLayer))
-        Dim mapArray As Integer()() = tileLayer.getMapArray()
-        Dim size As Integer = mapData.Length
-        Dim size2 As Integer = mapData(0).Length
+        Dim tileLayer_ As TileLayer = (CType(lastMap.getLayer(layerIndex), TileLayer))
+        Dim mapArray As Integer()() = tileLayer_.getMapArray()
+        Dim size As Integer = mapData_.Length
+        Dim size2 As Integer = mapData_(0).Length
         If True Then
         Dim index As Integer = 0
         Do While index < size
@@ -49,26 +49,26 @@ Namespace AllBinary
             Do While index2 < size2
                 If mapArray(index)(index2) = 14 Then
                 Else
-                    Me.visit2(mapArray, mapData, index, index2)
+                    Me.visit2(mapArray, mapData_, index, index2)
                 End If
                 If (index Mod 7) = 0 Then
                     If mapArray(index)(index2) = 19 Then
                         Dim randomInt As Integer = Me.f_randomFactory.getAbsoluteNextIntAllowZero(3)
                         If randomInt = 0 Then
-                            mapData(index)(index2) = 1
+                            mapData_(index)(index2) = 1
                         ElseIf randomInt = 1 Then
-                            mapData(index)(index2) = 81
+                            mapData_(index)(index2) = 81
                         ElseIf randomInt = 2 Then
-                            mapData(index)(index2) = 97
+                            mapData_(index)(index2) = 97
                         End If
                     ElseIf mapArray(index)(index2) = 17 Then
                         Dim randomInt As Integer = Me.f_randomFactory.getAbsoluteNextIntAllowZero(3)
                         If randomInt = 0 Then
-                            mapData(index)(index2) = 17
+                            mapData_(index)(index2) = 17
                         ElseIf randomInt = 1 Then
-                            mapData(index)(index2) = 81
+                            mapData_(index)(index2) = 81
                         ElseIf randomInt = 2 Then
-                            mapData(index)(index2) = 97
+                            mapData_(index)(index2) = 97
                         End If
                     End If
                 End If
@@ -76,13 +76,13 @@ Namespace AllBinary
                     If mapArray(index)(index2) = 34 Then
                         Dim randomInt As Integer = Me.f_randomFactory.getAbsoluteNextIntAllowZero(4)
                         If randomInt = 0 Then
-                            mapData(index)(index2) = 33
+                            mapData_(index)(index2) = 33
                         ElseIf randomInt = 1 Then
-                            mapData(index)(index2) = 65
+                            mapData_(index)(index2) = 65
                         ElseIf randomInt = 2 Then
-                            mapData(index)(index2) = 81
+                            mapData_(index)(index2) = 81
                         ElseIf randomInt = 3 Then
-                            mapData(index)(index2) = 97
+                            mapData_(index)(index2) = 97
                         End If
                     End If
                 End If
@@ -99,8 +99,8 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Sub visit2(ByVal mapArray As Integer()(), ByVal mapData As Integer()(), ByVal index As Integer, ByVal index2 As Integer)
-        Dim commonStrings As CommonStrings = CommonStrings.getInstance()
+        Public Overridable Overloads Sub visit2(ByVal mapArray As Integer()(), ByVal mapData_ As Integer()(), ByVal index As Integer, ByVal index2 As Integer)
+        Dim commonStrings_ As CommonStrings = CommonStrings.getInstance()
         Dim countX As Integer = 0
         Dim countY As Integer = 0
         Dim index3 As Integer = index - 1
@@ -111,7 +111,7 @@ Namespace AllBinary
             If (index3 < 0) OrElse (index4 < 0) Then
                 Return
             End If
-            If (mapArray(index3)(index4) <> 14) OrElse (mapData(index3)(index4) <> 0) Then
+            If (mapArray(index3)(index4) <> 14) OrElse (mapData_(index3)(index4) <> 0) Then
                 If (countX > 10) AndAlso (countY > 10) Then
                     If True Then
                     Dim index5 As Integer = index3 + 1
@@ -119,7 +119,7 @@ Namespace AllBinary
                         If True Then
                         Dim index6 As Integer = index4 + 1
                         Do While index6 < (index2 - 1)
-                            If (mapArray(index5)(index6) <> 14) OrElse (mapData(index5)(index6) <> 0) Then
+                            If (mapArray(index5)(index6) <> 14) OrElse (mapData_(index5)(index6) <> 0) Then
                                 Return
                             End If
                         jcontinue5:
@@ -134,7 +134,7 @@ Namespace AllBinary
                     jbreak4:
                     Dim x As Integer = index - (countX \ 2)
                     Dim y As Integer = index2 - (countY \ 2)
-                    If (((x >= 0) AndAlso (y >= 0)) AndAlso (x < mapData.Length)) AndAlso (y < mapData(0).Length) Then
+                    If (((x >= 0) AndAlso (y >= 0)) AndAlso (x < mapData_.Length)) AndAlso (y < mapData_(0).Length) Then
                     End If
                 End If
                 Return

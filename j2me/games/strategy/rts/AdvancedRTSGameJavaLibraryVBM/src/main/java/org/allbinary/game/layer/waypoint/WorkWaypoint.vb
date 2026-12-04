@@ -35,44 +35,44 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overloads Overrides Sub visit(ByVal unitLayer As UnitLayer)
-        If unitLayer.getGroupInterface()(0) <> Me.f_ownerLayer.getGroupInterface()(0) Then
+        Public Overloads Overrides Sub visit(ByVal unitLayer_ As UnitLayer)
+        If Not JR.same(unitLayer_.getGroupInterface()(0), Me.f_ownerLayer.getGroupInterface()(0)) Then
             Return
         End If
         Dim size As Integer = Me.getConnectedWaypointList().size()
         If size > 0 Then
             Dim occupyList As BasicArrayList = Me.f_ownerLayer.getGeographicMapCellPositionArea().getOccupyingGeographicMapCellPositionList()
             Dim outOfResources As Boolean = True
-            Dim geologicalGeographicMapCellPosition As GeologicalGeographicMapCellPosition = Nothing
-            Dim geologicalResource As GeologicalResource = Nothing
+            Dim geologicalGeographicMapCellPosition_ As GeologicalGeographicMapCellPosition = Nothing
+            Dim geologicalResource_ As GeologicalResource = Nothing
             If True Then
             Dim index As Integer = occupyList.size()
             Do While (JR.preDec(index)) >= 0
-                geologicalGeographicMapCellPosition = CType(occupyList.[get](index), GeologicalGeographicMapCellPosition)
-                geologicalResource = geologicalGeographicMapCellPosition.getGeologicalResource()
-                If geologicalResource.getTotal() >= 1 Then
+                geologicalGeographicMapCellPosition_ = CType(occupyList.[get](index), GeologicalGeographicMapCellPosition)
+                geologicalResource_ = geologicalGeographicMapCellPosition_.getGeologicalResource()
+                If geologicalResource_.getTotal() >= 1 Then
                     outOfResources = False
-                    Dim maxResourceLoad As Integer = CInt(unitLayer.getMaxResourceLoad())
-                    geologicalResource.remove(maxResourceLoad)
-                    unitLayer.setLoad(maxResourceLoad)
+                    Dim maxResourceLoad As Integer = CInt(unitLayer_.getMaxResourceLoad())
+                    geologicalResource_.remove(maxResourceLoad)
+                    unitLayer_.setLoad(maxResourceLoad)
                 End If
             jcontinue1:
             Loop
             End If
             jbreak1:
-            Dim waypointInfoHudPaintable As WaypointInfoHudPaintable = CType(Me.f_ownerLayer.getHudPaintable(), WaypointInfoHudPaintable)
-            If JR.same(Me.f_ownerLayer, waypointInfoHudPaintable.getRtsLayer()) Then
-                waypointInfoHudPaintable.updateSelectionInfo()
+            Dim waypointInfoHudPaintable_ As WaypointInfoHudPaintable = CType(Me.f_ownerLayer.getHudPaintable(), WaypointInfoHudPaintable)
+            If JR.same(Me.f_ownerLayer, waypointInfoHudPaintable_.getRtsLayer()) Then
+                waypointInfoHudPaintable_.updateSelectionInfo()
             End If
             If Not (outOfResources) Then
-                Dim unitWaypointBehavior As UnitWaypointBehavior = CType(unitLayer.getWaypointBehavior(), UnitWaypointBehavior)
-                Dim rtsLayer As RTSLayer = Nothing
+                Dim unitWaypointBehavior_ As UnitWaypointBehavior = CType(unitLayer_.getWaypointBehavior(), UnitWaypointBehavior)
+                Dim rtsLayer_ As RTSLayer = Nothing
                 Do While Me.getConnectedWaypointList().size() > 0
-                    rtsLayer = CType(Me.getConnectedWaypointList().[get](0), RTSLayer)
-                    If rtsLayer.isDestroyed() Then
-                        Me.getConnectedWaypointList().remove(rtsLayer)
+                    rtsLayer_ = CType(Me.getConnectedWaypointList().[get](0), RTSLayer)
+                    If rtsLayer_.isDestroyed() Then
+                        Me.getConnectedWaypointList().remove(rtsLayer_)
                     Else
-                        unitWaypointBehavior.insertWaypoint(0, rtsLayer)
+                        unitWaypointBehavior_.insertWaypoint(0, rtsLayer_)
                         GoTo jbreak2
                     End If
                 jcontinue2:

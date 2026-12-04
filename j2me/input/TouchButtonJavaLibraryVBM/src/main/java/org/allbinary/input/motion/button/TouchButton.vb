@@ -43,18 +43,18 @@ Namespace AllBinary
         End Sub
     
 
-        Public Shared Overloads Function createButton(ByVal touchButtonInput As TouchButtonInput, ByVal touchButtonResource As TouchButtonResource, ByVal rawRectangle As Rectangle, ByVal cellPosition As CellPosition, ByVal xBorder As Integer, ByVal yBorder As Integer) As TouchButton
-        Return New TouchButton(touchButtonInput, FeaturedAnimationInterfaceFactoryInterfaceFactory.getInstance().[get](touchButtonResource.f_RESOURCE).getInstance(0), FeaturedAnimationInterfaceFactoryInterfaceFactory.getInstance().[get](touchButtonResource.f_HINT).getInstance(0), rawRectangle, cellPosition, xBorder, yBorder)
+        Public Shared Overloads Function createButton(ByVal touchButtonInput_ As TouchButtonInput, ByVal touchButtonResource_ As TouchButtonResource, ByVal rawRectangle As Rectangle, ByVal cellPosition_ As CellPosition, ByVal xBorder As Integer, ByVal yBorder As Integer) As TouchButton
+        Return New TouchButton(touchButtonInput_, FeaturedAnimationInterfaceFactoryInterfaceFactory.getInstance().[get](touchButtonResource_.f_RESOURCE).getInstance(0), FeaturedAnimationInterfaceFactoryInterfaceFactory.getInstance().[get](touchButtonResource_.f_HINT).getInstance(0), rawRectangle, cellPosition_, xBorder, yBorder)
         End Function
     
 
-        Public Sub New(ByVal touchButtonInput As TouchButtonInput, ByVal animationInterface As Animation, ByVal hintAnimationInterface As Animation, ByVal rawRectangle As Rectangle, ByVal cellPosition As CellPosition, ByVal xBorder As Integer, ByVal yBorder As Integer)
+        Public Sub New(ByVal touchButtonInput_ As TouchButtonInput, ByVal animationInterface_ As Animation, ByVal hintAnimationInterface As Animation, ByVal rawRectangle As Rectangle, ByVal cellPosition_ As CellPosition, ByVal xBorder As Integer, ByVal yBorder As Integer)
             Me.jfields_TouchButton()
-        Me.f_touchButtonInput = touchButtonInput
-        Me.f_animationInterface = animationInterface
+        Me.f_touchButtonInput = touchButtonInput_
+        Me.f_animationInterface = animationInterface_
         Me.f_hintAnimationInterface = hintAnimationInterface
         Me.f_rawRectangle = rawRectangle
-        Me.f_cellPositionP = cellPosition
+        Me.f_cellPositionP = cellPosition_
         Me.f_xBorder = xBorder
         Me.f_yBorder = yBorder
         Me.updateRectangle()
@@ -62,25 +62,25 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Sub paintHint(ByVal graphics As Graphics)
-        Me.f_hintAnimationInterface.paintXY(graphics, Me.f_animationX, Me.f_hintAnimationY)
+        Public Overridable Overloads Sub paintHint(ByVal graphics_ As Graphics)
+        Me.f_hintAnimationInterface.paintXY(graphics_, Me.f_animationX, Me.f_hintAnimationY)
         End Sub
     
 
-        Public Overloads Overrides Sub paint(ByVal graphics As Graphics)
-        Me.f_animationInterface.paintXY(graphics, Me.f_animationX, Me.f_animationY)
+        Public Overloads Overrides Sub paint(ByVal graphics_ As Graphics)
+        Me.f_animationInterface.paintXY(graphics_, Me.f_animationX, Me.f_animationY)
         End Sub
     
 
         Public Overridable Overloads Sub updateRectangle()
         Try
-            Dim pointFactory As PointFactory = PointFactory.getInstance()
+            Dim pointFactory_ As PointFactory = PointFactory.getInstance()
             Dim x As Integer = Me.f_rawRectangle.getWidth() * Me.f_cellPositionP.getColumn()
             Dim y As Integer = Me.f_rawRectangle.getHeight() * Me.f_cellPositionP.getRow()
-            Me.f_rectangleP = New Rectangle(pointFactory.createXY(x + Me.f_xBorder, y + Me.f_yBorder), Me.f_rawRectangle.getWidth(), Me.f_rawRectangle.getHeight())
-            Dim point As GPoint = Me.f_rectangleP.getPoint()
-            Me.f_animationX = point.getX()
-            Me.f_animationY = point.getY()
+            Me.f_rectangleP = New Rectangle(pointFactory_.createXY(x + Me.f_xBorder, y + Me.f_yBorder), Me.f_rawRectangle.getWidth(), Me.f_rawRectangle.getHeight())
+            Dim point_ As GPoint = Me.f_rectangleP.getPoint()
+            Me.f_animationX = point_.getX()
+            Me.f_animationY = point_.getY()
             Me.f_hintAnimationY = Me.f_animationY - 32
         Catch jex1 As System.Exception
             Dim jt1 As Object = JR.throwable(jex1)
@@ -111,11 +111,11 @@ Namespace AllBinary
 
         Public Overrides Function ToString() As String
         Dim stringBuffer As StringMaker = New StringMaker()
-        Dim stringUtil As StringUtil = StringUtil.getInstance()
+        Dim stringUtil_ As StringUtil = StringUtil.getInstance()
         stringBuffer.append("TouchButton: ")
-        stringBuffer.append(stringUtil.toString(Me.getRectangle()))
+        stringBuffer.append(stringUtil_.toString(Me.getRectangle()))
         stringBuffer.append(" CellPosition: ")
-        stringBuffer.append(stringUtil.toString(Me.f_cellPositionP))
+        stringBuffer.append(stringUtil_.toString(Me.f_cellPositionP))
         stringBuffer.append(" xBorder: ")
         stringBuffer.appendint(Me.f_xBorder)
         stringBuffer.append(" yBorder: ")

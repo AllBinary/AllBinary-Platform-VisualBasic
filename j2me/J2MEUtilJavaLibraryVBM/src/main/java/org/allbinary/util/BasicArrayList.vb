@@ -110,10 +110,10 @@ Namespace AllBinary
 
         Public Overridable Overloads Function removeAll2(ByVal list As BasicArrayList) As Boolean
         Dim result As Boolean = True
-        Dim size As Integer = list.size()
+        Dim size_ As Integer = list.size()
         If True Then
         Dim index As Integer = 0
-        Do While index < size
+        Do While index < size_
             If Me.remove(list.[get](index)) Then
             Else
                 result = False
@@ -313,12 +313,12 @@ Namespace AllBinary
     
 
         Public Overridable Overloads Function clone() As Object
-        Dim size As Integer = Me.size()
-        Dim list As BasicArrayList = New BasicArrayListS(size)
+        Dim size_ As Integer = Me.size()
+        Dim list As BasicArrayList = New BasicArrayListS(size_)
         Dim anyType As Object = Nothing
         If True Then
         Dim index As Integer = 0
-        Do While index < size
+        Do While index < size_
             anyType = Me.f_objectArray(index)
             list.add(anyType)
         jcontinue10:

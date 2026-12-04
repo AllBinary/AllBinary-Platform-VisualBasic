@@ -51,11 +51,11 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Function scale(ByVal image As Image, ByVal width As Integer, ByVal height As Integer) As Image
-        Dim sourceWidth As Integer = image.getWidth()
-        Dim sourceHeight As Integer = image.getHeight()
-        Dim originalData As Integer() = New Integer((image.getWidth() * image.getHeight()) - 1) {}
-        image.getRGB(originalData, 0, image.getWidth(), 0, 0, image.getWidth(), image.getHeight())
+        Public Overridable Overloads Function scale(ByVal image_ As Image, ByVal width As Integer, ByVal height As Integer) As Image
+        Dim sourceWidth As Integer = image_.getWidth()
+        Dim sourceHeight As Integer = image_.getHeight()
+        Dim originalData As Integer() = New Integer((image_.getWidth() * image_.getHeight()) - 1) {}
+        image_.getRGB(originalData, 0, image_.getWidth(), 0, 0, image_.getWidth(), image_.getHeight())
         Dim scaledData As Integer() = New Integer((width * height) - 1) {}
         Dim heightRatioFactor As Integer = (8 * sourceHeight) \ height
         Dim widthRatioFactor As Integer = (8 * sourceWidth) \ width

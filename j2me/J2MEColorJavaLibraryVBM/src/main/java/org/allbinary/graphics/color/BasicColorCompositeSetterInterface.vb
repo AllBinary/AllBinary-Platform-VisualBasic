@@ -21,7 +21,7 @@ Imports Microsoft.VisualBasic
 Namespace AllBinary
 
     Public Interface BasicColorCompositeSetterInterface
-        Overloads Sub setBasicColorP(ByVal basicColor As BasicColor)
+        Overloads Sub setBasicColorP(ByVal basicColor_ As BasicColor)
     End Interface
 
 End Namespace

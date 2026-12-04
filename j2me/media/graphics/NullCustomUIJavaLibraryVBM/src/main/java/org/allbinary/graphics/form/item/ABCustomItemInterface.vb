@@ -12,8 +12,8 @@ Namespace AllBinary
         Overloads Function getMinimumWidth() As Integer
         Overloads Function getMinimumHeight() As Integer
         Overloads Function getLabel() As String
-        Overloads Sub paintXY(ByVal graphics As Graphics, ByVal x As Integer, ByVal y As Integer)
-        Overloads Sub paintUnselected(ByVal graphics As Graphics, ByVal x As Integer, ByVal y As Integer)
+        Overloads Sub paintXY(ByVal graphics_ As Graphics, ByVal x As Integer, ByVal y As Integer)
+        Overloads Sub paintUnselected(ByVal graphics_ As Graphics, ByVal x As Integer, ByVal y As Integer)
     End Interface
 
 End Namespace

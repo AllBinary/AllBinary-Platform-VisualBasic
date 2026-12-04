@@ -38,10 +38,10 @@ Namespace AllBinary
         End Sub
     
 
-        Public Sub New(ByVal imageComparatorConstraintsInterface As ImageComparatorConstraintsInterface)
+        Public Sub New(ByVal imageComparatorConstraintsInterface_ As ImageComparatorConstraintsInterface)
             Me.jfields_ImageComparisonWorker()
-        Me.f_imageComparatorConstraintsInterface = imageComparatorConstraintsInterface
-        Me.f_imageComparator = New ImageComparator(imageComparatorConstraintsInterface)
+        Me.f_imageComparatorConstraintsInterface = imageComparatorConstraintsInterface_
+        Me.f_imageComparator = New ImageComparator(imageComparatorConstraintsInterface_)
         End Sub
     
 
@@ -55,16 +55,16 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Sub onCaptureEvent(ByVal capturedImageWorkerResultsEvent As CapturedImageWorkerResultsEvent)
-        Me.f_bufferedImageVector.add(capturedImageWorkerResultsEvent)
+        Public Overridable Overloads Sub onCaptureEvent(ByVal capturedImageWorkerResultsEvent_ As CapturedImageWorkerResultsEvent)
+        Me.f_bufferedImageVector.add(capturedImageWorkerResultsEvent_)
         If Me.f_bufferedImageVector.size() > 1 Then
             Me.run()
         End If
         End Sub
     
 
-        Public Overridable Overloads Sub onEvent(ByVal allBinaryEventObject As AllBinaryEventObject)
-        Me.onCaptureEvent(CType(allBinaryEventObject, CapturedImageWorkerResultsEvent))
+        Public Overridable Overloads Sub onEvent(ByVal allBinaryEventObject_ As AllBinaryEventObject)
+        Me.onCaptureEvent(CType(allBinaryEventObject_, CapturedImageWorkerResultsEvent))
         End Sub
     
 
@@ -75,16 +75,16 @@ Namespace AllBinary
             Dim timeHelper As TimeDelayHelper = New TimeDelayHelper(1000)
             timeHelper.setStartTimeTNT()
             If Me.f_imageComparatorConstraintsInterface.isFrameAllowed(Me.f_index2) Then
-                Dim capturedImageWorkerResultsEvent As CapturedImageWorkerResultsEvent() = New CapturedImageWorkerResultsEvent((2) - 1) {}
-                capturedImageWorkerResultsEvent(0) = CType(Me.f_bufferedImageVector.[get](0), CapturedImageWorkerResultsEvent)
-                capturedImageWorkerResultsEvent(1) = CType(Me.f_bufferedImageVector.[get](1), CapturedImageWorkerResultsEvent)
-                If Me.f_imageComparatorConstraintsInterface.isImageValid(capturedImageWorkerResultsEvent(0).getBufferedImage()) AndAlso Me.f_imageComparatorConstraintsInterface.isImageValid(capturedImageWorkerResultsEvent(1).getBufferedImage()) Then
-                    Dim imageComparisonResult As ImageComparisonResult = Me.f_imageComparator.compare(capturedImageWorkerResultsEvent(0).getBufferedImage(), capturedImageWorkerResultsEvent(1).getBufferedImage(), capturedImageWorkerResultsEvent(0).getFrame(), capturedImageWorkerResultsEvent(1).getFrame(), 0)
-                    Dim frame As Object = capturedImageWorkerResultsEvent(1).getFrame()
-                    Dim imageComparisonResultFrameCacheable As ImageComparisonResultFrameCacheable = New ImageComparisonResultFrameCacheable(imageComparisonResult, frame)
-                    ImageComparisonResultCacheSingleton.getInstance().add(imageComparisonResultFrameCacheable)
-                    Me.fireEvent(New ImageComparisonResultsEvent(Me, imageComparisonResult))
-                    Me.f_logUtil.putF(JR.toString(New StringMaker().append("Image Comparison Result: ").append(JR.toString(imageComparisonResult)).append(" for frame: ").appendlong(frame)), Me, Me.f_commonStrings.f_RUN)
+                Dim capturedImageWorkerResultsEvent_ As CapturedImageWorkerResultsEvent() = New CapturedImageWorkerResultsEvent((2) - 1) {}
+                capturedImageWorkerResultsEvent_(0) = CType(Me.f_bufferedImageVector.[get](0), CapturedImageWorkerResultsEvent)
+                capturedImageWorkerResultsEvent_(1) = CType(Me.f_bufferedImageVector.[get](1), CapturedImageWorkerResultsEvent)
+                If Me.f_imageComparatorConstraintsInterface.isImageValid(capturedImageWorkerResultsEvent_(0).getBufferedImage()) AndAlso Me.f_imageComparatorConstraintsInterface.isImageValid(capturedImageWorkerResultsEvent_(1).getBufferedImage()) Then
+                    Dim imageComparisonResult_ As ImageComparisonResult = Me.f_imageComparator.compare(capturedImageWorkerResultsEvent_(0).getBufferedImage(), capturedImageWorkerResultsEvent_(1).getBufferedImage(), capturedImageWorkerResultsEvent_(0).getFrame(), capturedImageWorkerResultsEvent_(1).getFrame(), 0)
+                    Dim frame As Object = capturedImageWorkerResultsEvent_(1).getFrame()
+                    Dim imageComparisonResultFrameCacheable_ As ImageComparisonResultFrameCacheable = New ImageComparisonResultFrameCacheable(imageComparisonResult_, frame)
+                    ImageComparisonResultCacheSingleton.getInstance().add(imageComparisonResultFrameCacheable_)
+                    Me.fireEvent(New ImageComparisonResultsEvent(Me, imageComparisonResult_))
+                    Me.f_logUtil.putF(JR.toString(New StringMaker().append("Image Comparison Result: ").append(JR.toString(imageComparisonResult_)).append(" for frame: ").appendlong(frame)), Me, Me.f_commonStrings.f_RUN)
                 Else
                     Me.f_logUtil.putF("An Image Was Not Valid: Image Worker Event Processing terminated", Me, Me.f_commonStrings.f_RUN)
                 End If

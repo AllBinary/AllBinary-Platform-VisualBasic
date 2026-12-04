@@ -68,10 +68,10 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Function compareTo(ByVal pathFindingNodeCostInfo As PathFindingNodeCostInfo) As Integer
-        If Me.f_totalCostP < pathFindingNodeCostInfo.f_totalCostP Then
+        Public Overridable Overloads Function compareTo(ByVal pathFindingNodeCostInfo_ As PathFindingNodeCostInfo) As Integer
+        If Me.f_totalCostP < pathFindingNodeCostInfo_.f_totalCostP Then
             Return -1
-        ElseIf Me.f_totalCostP > pathFindingNodeCostInfo.f_totalCostP Then
+        ElseIf Me.f_totalCostP > pathFindingNodeCostInfo_.f_totalCostP Then
             Return 1
         End If
         Return 0

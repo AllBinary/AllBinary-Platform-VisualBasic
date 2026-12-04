@@ -24,8 +24,8 @@ Namespace AllBinary
         Inherits AllBinaryAndroidImageRotationAnimationFactory
     
 
-        Public Sub New(ByVal image As Image, ByVal width As Integer, ByVal height As Integer, ByVal angleIncrement As Short, ByVal animationBehaviorFactory As AnimationBehaviorFactory, ByVal resizeCanvasForRotation As Boolean)
-            MyBase.New(image, width, height, angleIncrement, animationBehaviorFactory, resizeCanvasForRotation)
+        Public Sub New(ByVal image_ As Image, ByVal width As Integer, ByVal height As Integer, ByVal angleIncrement As Short, ByVal animationBehaviorFactory_ As AnimationBehaviorFactory, ByVal resizeCanvasForRotation As Boolean)
+            MyBase.New(image_, width, height, angleIncrement, animationBehaviorFactory_, resizeCanvasForRotation)
         
         End Sub
     End Class

@@ -33,24 +33,24 @@ Namespace AllBinary
         End Sub
     
 
-        Public Sub New(ByVal raceTrackInfo As RaceTrackInfo, ByVal raceTrackData As RaceTrackData, ByVal tiledLayer As AllBinaryTiledLayer, ByVal miniGeographicMap As BasicGeographicMap, ByVal geographicMapCellPositionFactoryInterface As GeographicMapCellPositionFactoryInterface, ByVal geographicMapCellPositionBaseFactory As GeographicMapCellPositionBaseFactory, ByVal geographicMapCellTypeFactory As GeographicMapCellTypeFactory)
-            MyBase.New(raceTrackInfo.getId(), raceTrackInfo.getName(), raceTrackData.getCellTypeIdToGeographicMapCellTypeArray(), tiledLayer, raceTrackInfo.getForegroundBasicColor(), raceTrackInfo.getBackgroundBasicColor(), geographicMapCellPositionFactoryInterface, geographicMapCellPositionBaseFactory, geographicMapCellTypeFactory)
+        Public Sub New(ByVal raceTrackInfo_ As RaceTrackInfo, ByVal raceTrackData_ As RaceTrackData, ByVal tiledLayer As AllBinaryTiledLayer, ByVal miniGeographicMap As BasicGeographicMap, ByVal geographicMapCellPositionFactoryInterface_ As GeographicMapCellPositionFactoryInterface, ByVal geographicMapCellPositionBaseFactory_ As GeographicMapCellPositionBaseFactory, ByVal geographicMapCellTypeFactory_ As GeographicMapCellTypeFactory)
+            MyBase.New(raceTrackInfo_.getId(), raceTrackInfo_.getName(), raceTrackData_.getCellTypeIdToGeographicMapCellTypeArray(), tiledLayer, raceTrackInfo_.getForegroundBasicColor(), raceTrackInfo_.getBackgroundBasicColor(), geographicMapCellPositionFactoryInterface_, geographicMapCellPositionBaseFactory_, geographicMapCellTypeFactory_)
             Me.jfields_BaseRaceTrackGeographicMap()
         
-        Me.f_raceTrackInfo = raceTrackInfo
-        Me.f_raceTrackData = raceTrackData
+        Me.f_raceTrackInfo = raceTrackInfo_
+        Me.f_raceTrackData = raceTrackData_
         Me.f_miniGeographicMap = miniGeographicMap
         Dim miniTiledLayer As AllBinaryTiledLayer = Me.f_miniGeographicMap.getAllBinaryTiledLayer()
         If miniTiledLayer.getColumns() <> Me.getGeographicMapCellPositionFactory().getColumns() Then
             Dim [error] As String = JR.toString(New StringMaker().append("RaceTrackMap has incorrect Mini Map columns: ").appendint(miniTiledLayer.getColumns()).append(" != ").appendint(Me.getGeographicMapCellPositionFactory().getColumns()))
-            Dim commonStrings As CommonStrings = CommonStrings.getInstance()
-            Me.f_logUtil.putF(commonStrings.f_EXCEPTION, Me, commonStrings.f_CONSTRUCTOR)
+            Dim commonStrings_ As CommonStrings = CommonStrings.getInstance()
+            Me.f_logUtil.putF(commonStrings_.f_EXCEPTION, Me, commonStrings_.f_CONSTRUCTOR)
             Throw JR.toThrow(New JException([error]))
         End If
         If miniTiledLayer.getRows() <> Me.getGeographicMapCellPositionFactory().getRows() Then
             Dim [error] As String = "RaceTrackMap has incorrect Mini Map rows"
-            Dim commonStrings As CommonStrings = CommonStrings.getInstance()
-            Me.f_logUtil.putF(commonStrings.f_EXCEPTION, Me, commonStrings.f_CONSTRUCTOR)
+            Dim commonStrings_ As CommonStrings = CommonStrings.getInstance()
+            Me.f_logUtil.putF(commonStrings_.f_EXCEPTION, Me, commonStrings_.f_CONSTRUCTOR)
             Throw JR.toThrow(New JException([error]))
         End If
         End Sub
@@ -81,8 +81,8 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Sub setRaceTrackData(ByVal raceTrackData As RaceTrackData)
-        Me.f_raceTrackData = raceTrackData
+        Public Overridable Overloads Sub setRaceTrackData(ByVal raceTrackData_ As RaceTrackData)
+        Me.f_raceTrackData = raceTrackData_
         End Sub
     
 
@@ -111,8 +111,8 @@ Namespace AllBinary
         End Function
     
 
-        Public Overloads Overrides Function getCellTypeAt(ByVal cellPosition As GeographicMapCellPosition) As GeographicMapCellType
-        Return MyBase.getCellTypeAt(cellPosition)
+        Public Overloads Overrides Function getCellTypeAt(ByVal cellPosition_ As GeographicMapCellPosition) As GeographicMapCellType
+        Return MyBase.getCellTypeAt(cellPosition_)
         End Function
     
 

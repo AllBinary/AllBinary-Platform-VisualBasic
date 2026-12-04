@@ -33,13 +33,13 @@ Namespace AllBinary
         End Sub
     
 
-        Public Sub New(ByVal anyType As Object, ByVal [string] As String, ByVal seconds As Object, ByVal basicColor As BasicColor, ByVal permanent As Object)
+        Public Sub New(ByVal anyType As Object, ByVal string_ As String, ByVal seconds As Object, ByVal basicColor_ As BasicColor, ByVal permanent As Object)
             MyBase.New(anyType)
             Me.jfields_GameNotificationEvent()
         
-        Me.setString([string])
+        Me.setString(string_)
         Me.f_seconds = seconds
-        Me.setBasicColorP(basicColor)
+        Me.setBasicColorP(basicColor_)
         Me.f_removeable = permanent
         End Sub
     
@@ -64,13 +64,13 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Sub setString(ByVal [string] As String)
-        Me.f_string = [string]
+        Public Overridable Overloads Sub setString(ByVal string_ As String)
+        Me.f_string = string_
         End Sub
     
 
-        Public Overridable Overloads Sub setBasicColorP(ByVal basicColor As BasicColor)
-        Me.f_basicColor = basicColor
+        Public Overridable Overloads Sub setBasicColorP(ByVal basicColor_ As BasicColor)
+        Me.f_basicColor = basicColor_
         End Sub
     End Class
 

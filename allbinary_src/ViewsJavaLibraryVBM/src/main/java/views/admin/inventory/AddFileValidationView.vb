@@ -38,8 +38,8 @@ Namespace AllBinary
         End Sub
     
 
-        Public Sub New(ByVal transformInfoInterface As TransformInfoInterface)
-            MyBase.New(transformInfoInterface)
+        Public Sub New(ByVal transformInfoInterface_ As TransformInfoInterface)
+            MyBase.New(transformInfoInterface_)
             Me.jfields_AddFileValidationView()
         
         End Sub
@@ -61,16 +61,16 @@ Namespace AllBinary
                 End If
                 Return False
             End If
-            Dim basicItemValidation As BasicItemValidation = New BasicItemValidation(Me.f_itemInterface)
-            If JR.same(basicItemValidation.isValid(), False) Then
+            Dim basicItemValidation_ As BasicItemValidation = New BasicItemValidation(Me.f_itemInterface)
+            If JR.same(basicItemValidation_.isValid(), False) Then
                 If LogConfigTypes.f_LOGGING.contains(LogConfigTypeFactory.getInstance().f_VIEW) Then
-                    Me.f_logUtil.putF(basicItemValidation.validationInfo(), Me, Me.f_commonStrings.f_IS_VALID)
+                    Me.f_logUtil.putF(basicItemValidation_.validationInfo(), Me, Me.f_commonStrings.f_IS_VALID)
                 End If
                 Return False
             End If
-            Dim storeFrontInterface As StoreFrontInterface = StoreFrontFactory.getInstance(Me.getWeblisketSession().getStoreName())
-            Me.f_itemInterface.setCategory(JR.str(storeFrontInterface.getCategoryPath()) & JR.str(Me.f_itemInterface.getCategory()))
-            Dim fullCategory As String = JR.toString(New StringMaker().append(URLGLOBALS.getWebappPath()).append(storeFrontInterface.getCurrentHostNamePath()).append(Me.f_itemInterface.getCategory()))
+            Dim storeFrontInterface_ As StoreFrontInterface = StoreFrontFactory.getInstance(Me.getWeblisketSession().getStoreName())
+            Me.f_itemInterface.setCategory(JR.str(storeFrontInterface_.getCategoryPath()) & JR.str(Me.f_itemInterface.getCategory()))
+            Dim fullCategory As String = JR.toString(New StringMaker().append(URLGLOBALS.getWebappPath()).append(storeFrontInterface_.getCurrentHostNamePath()).append(Me.f_itemInterface.getCategory()))
             Dim categoryFile As AbFile = AbFile.createAbFile(fullCategory)
             If Not (categoryFile.isDirectory()) Then
                 If LogConfigTypes.f_LOGGING.contains(LogConfigTypeFactory.getInstance().f_VIEW) Then
@@ -115,7 +115,7 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Function toValidationInfoNode(ByVal document As Document) As Node
+        Public Overridable Overloads Function toValidationInfoNode(ByVal document_ As Document) As Node
         Return Nothing
         End Function
     
@@ -127,13 +127,13 @@ Namespace AllBinary
             If StringValidationUtil.getInstance().isEmpty(command) OrElse ((JString.compareTo(command, AddFileValidationView.f_ADDPRODUCT) <> 0) AndAlso (JString.compareTo(command, AddFileValidationView.f_NEXTSTEP) <> 0)) Then
                 Return StringUtil.getInstance().f_EMPTY_STRING
             End If
-            Dim basicItemValidation As BasicItemValidation = New BasicItemValidation(Me.f_itemInterface)
-            If JR.same(basicItemValidation.isValid(), False) Then
-                stringBuffer.append(basicItemValidation.validationInfo())
+            Dim basicItemValidation_ As BasicItemValidation = New BasicItemValidation(Me.f_itemInterface)
+            If JR.same(basicItemValidation_.isValid(), False) Then
+                stringBuffer.append(basicItemValidation_.validationInfo())
                 stringBuffer.append("<br/>")
             End If
-            Dim storeFrontInterface As StoreFrontInterface = StoreFrontFactory.getInstance(Me.getWeblisketSession().getStoreName())
-            Dim fullCategory As String = JR.toString(New StringMaker().append(URLGLOBALS.getWebappPath()).append(storeFrontInterface.getCurrentHostNamePath()).append(Me.f_itemInterface.getCategory()))
+            Dim storeFrontInterface_ As StoreFrontInterface = StoreFrontFactory.getInstance(Me.getWeblisketSession().getStoreName())
+            Dim fullCategory As String = JR.toString(New StringMaker().append(URLGLOBALS.getWebappPath()).append(storeFrontInterface_.getCurrentHostNamePath()).append(Me.f_itemInterface.getCategory()))
             If LogConfigTypes.f_LOGGING.contains(LogConfigTypeFactory.getInstance().f_VIEW) Then
                 Me.f_logUtil.putF("Category: " & JR.str(fullCategory), Me, "validationInfo()")
             End If
@@ -183,10 +183,10 @@ Namespace AllBinary
     
 
         Public Overloads Function isValid(ByVal fileName As String, ByVal size As Long) As Object
-        Dim fileData As FileData = FileData.getInstance()
-        If size > fileData.f_MINIMAGEFILESIZE Then
-            If size < fileData.f_MAXIMAGEFILESIZE Then
-                If Not (StringValidationUtil.getInstance().isValidRequired(fileName, fileData.f_MINLEN, fileData.f_MAXLEN)) Then
+        Dim fileData_ As FileData = FileData.getInstance()
+        If size > fileData_.f_MINIMAGEFILESIZE Then
+            If size < fileData_.f_MAXIMAGEFILESIZE Then
+                If Not (StringValidationUtil.getInstance().isValidRequired(fileName, fileData_.f_MINLEN, fileData_.f_MAXLEN)) Then
                     Return False
                 Else
                     Dim pathData As AbPathData = AbPathData.getInstance()
@@ -202,7 +202,7 @@ Namespace AllBinary
                     stringBuffer.append("File Size To Large: ")
                     stringBuffer.appendlong(size)
                     stringBuffer.append(">")
-                    stringBuffer.appendint(fileData.f_MAXIMAGEFILESIZE)
+                    stringBuffer.appendint(fileData_.f_MAXIMAGEFILESIZE)
                     Me.f_logUtil.putF(JR.toString(stringBuffer), Me, Me.f_commonStrings.f_IS_VALID)
                 End If
                 Return False
@@ -214,7 +214,7 @@ Namespace AllBinary
                 stringBuffer.append("File Size To Small: ")
                 stringBuffer.appendlong(size)
                 stringBuffer.append(">")
-                stringBuffer.appendint(fileData.f_MINIMAGEFILESIZE)
+                stringBuffer.appendint(fileData_.f_MINIMAGEFILESIZE)
                 Me.f_logUtil.putF(JR.toString(stringBuffer), Me, Me.f_commonStrings.f_IS_VALID)
             End If
             Return False
@@ -224,15 +224,15 @@ Namespace AllBinary
     
 
         Public Overloads Sub validationInfo(ByVal stringBuffer As StringMaker, ByVal fileName As String, ByVal fileItemFieldName As String, ByVal size As Long)
-        Dim fileData As FileData = FileData.getInstance()
-        If size > fileData.f_MINIMAGEFILESIZE Then
+        Dim fileData_ As FileData = FileData.getInstance()
+        If size > fileData_.f_MINIMAGEFILESIZE Then
             If JString.compareTo(fileItemFieldName, Me.f_basicItemData.f_IMAGE) = 0 Then
-                If size < fileData.f_MAXIMAGEFILESIZE Then
-                    If Not (StringValidationUtil.getInstance().isValidRequired(fileName, fileData.f_MINLEN, fileData.f_MAXLEN)) Then
+                If size < fileData_.f_MAXIMAGEFILESIZE Then
+                    If Not (StringValidationUtil.getInstance().isValidRequired(fileName, fileData_.f_MINLEN, fileData_.f_MAXLEN)) Then
                         stringBuffer.append("FileName must be >")
-                        stringBuffer.appendint(fileData.f_MINLEN)
+                        stringBuffer.appendint(fileData_.f_MINLEN)
                         stringBuffer.append(" and <")
-                        stringBuffer.appendint(fileData.f_MAXLEN)
+                        stringBuffer.appendint(fileData_.f_MAXLEN)
                         stringBuffer.append("<br/>")
                     Else
                         Dim pathData As AbPathData = AbPathData.getInstance()
@@ -246,17 +246,17 @@ Namespace AllBinary
                     End If
                 Else
                     stringBuffer.append("Image File Is To Large. ")
-                    stringBuffer.appendint(fileData.f_MINIMAGEFILESIZE)
+                    stringBuffer.appendint(fileData_.f_MINIMAGEFILESIZE)
                     stringBuffer.append(" < > ")
-                    stringBuffer.appendint(fileData.f_MAXIMAGEFILESIZE)
+                    stringBuffer.appendint(fileData_.f_MAXIMAGEFILESIZE)
                     stringBuffer.append("<br/>")
                 End If
             End If
         Else
             stringBuffer.append("Image File Is To Small. ")
-            stringBuffer.appendint(fileData.f_MINIMAGEFILESIZE)
+            stringBuffer.appendint(fileData_.f_MINIMAGEFILESIZE)
             stringBuffer.append(" < > ")
-            stringBuffer.appendint(fileData.f_MAXIMAGEFILESIZE)
+            stringBuffer.appendint(fileData_.f_MAXIMAGEFILESIZE)
             stringBuffer.append("<br/>")
         End If
         End Sub

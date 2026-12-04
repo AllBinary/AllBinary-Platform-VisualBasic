@@ -35,8 +35,8 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overloads Overrides Sub paint(ByVal graphics As Graphics)
-        Me.f_basicSetColorUtil.setBasicColorP(graphics, Me.f_BLACK)
+        Public Overloads Overrides Sub paint(ByVal graphics_ As Graphics)
+        Me.f_basicSetColorUtil.setBasicColorP(graphics_, Me.f_BLACK)
         End Sub
     End Class
 

@@ -21,10 +21,10 @@ Imports Microsoft.VisualBasic
 Namespace AllBinary
 
     Public Interface DirectionalInterface
-        Overloads Sub setFrameByDirection(ByVal direction As Direction)
-        Overloads Sub setFrameToAngle(ByVal angle As Angle)
+        Overloads Sub setFrameByDirection(ByVal direction_ As Direction)
+        Overloads Sub setFrameToAngle(ByVal angle_ As Angle)
         Overloads Sub adjustFrameToAngle(ByVal newAngle As Angle)
-        Overloads Sub adjustFrame(ByVal angle As Short)
+        Overloads Sub adjustFrame(ByVal angle_ As Short)
     End Interface
 
 End Namespace

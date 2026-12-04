@@ -59,8 +59,8 @@ Namespace AllBinary
     
 
         Public Overrides Function ToString() As String
-        Dim stringUtil As StringUtil = StringUtil.getInstance()
-        Dim result As String = stringUtil.f_EMPTY_STRING
+        Dim stringUtil_ As StringUtil = StringUtil.getInstance()
+        Dim result As String = stringUtil_.f_EMPTY_STRING
         Dim attributeKeys As Object() = Me.f_otherAttributes.keySet().toArray()
         Dim attributeSize As Integer = attributeKeys.Length
         result = Me.f_before
@@ -71,7 +71,7 @@ Namespace AllBinary
         Do While i < attributeSize
             Dim key As String = CType(attributeKeys(i), String)
             Dim value As String = CType(Me.f_otherAttributes.[get](key), String)
-            If (value IsNot Nothing) AndAlso (JString.compareTo(value, stringUtil.f_EMPTY_STRING) <> 0) Then
+            If (value IsNot Nothing) AndAlso (JString.compareTo(value, stringUtil_.f_EMPTY_STRING) <> 0) Then
                 result = JR.str(result) & JR.str(key)
                 result = JR.str(result) & JR.str(("=" & """" & ""))
                 result = JR.str(result) & JR.str(value)

@@ -29,9 +29,9 @@ Namespace AllBinary
     
 
         Public Overloads Overrides Sub init()
-        Dim inputAutomationGenericModuleServiceFactory As InputAutomationGenericModuleServiceFactory = InputAutomationGenericModuleServiceFactory.getInstance()
-        Me.setInputAutomationModuleInterface(inputAutomationGenericModuleServiceFactory.getInputAutomationModuleInterfaceArray())
-        Me.setServiceFactory(inputAutomationGenericModuleServiceFactory)
+        Dim inputAutomationGenericModuleServiceFactory_ As InputAutomationGenericModuleServiceFactory = InputAutomationGenericModuleServiceFactory.getInstance()
+        Me.setInputAutomationModuleInterface(inputAutomationGenericModuleServiceFactory_.getInputAutomationModuleInterfaceArray())
+        Me.setServiceFactory(inputAutomationGenericModuleServiceFactory_)
         End Sub
     End Class
 

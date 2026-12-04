@@ -26,8 +26,8 @@ Namespace AllBinary
         Public f_pixelDeltaVector As BasicArrayList
     
 
-        Public Sub New(ByVal rectangle As Rectangle)
-        Me.setRectangle(rectangle)
+        Public Sub New(ByVal rectangle_ As Rectangle)
+        Me.setRectangle(rectangle_)
         Me.setPixelDeltaVector(New BasicArrayListD())
         End Sub
     
@@ -37,8 +37,8 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Sub setRectangle(ByVal rectangle As Rectangle)
-        Me.f_rectangle = rectangle
+        Public Overridable Overloads Sub setRectangle(ByVal rectangle_ As Rectangle)
+        Me.f_rectangle = rectangle_
         End Sub
     
 
@@ -53,9 +53,9 @@ Namespace AllBinary
     
 
         Public Overridable Overloads Function clone() As Object
-        Dim motionRectangle As MotionRectangle = New MotionRectangle(CType(Me.getRectangle().clone(), Rectangle))
-        motionRectangle.setPixelDeltaVector(CType(Me.getPixelDeltaVector().clone(), BasicArrayList))
-        Return motionRectangle
+        Dim motionRectangle_ As MotionRectangle = New MotionRectangle(CType(Me.getRectangle().clone(), Rectangle))
+        motionRectangle_.setPixelDeltaVector(CType(Me.getPixelDeltaVector().clone(), BasicArrayList))
+        Return motionRectangle_
         End Function
     End Class
 

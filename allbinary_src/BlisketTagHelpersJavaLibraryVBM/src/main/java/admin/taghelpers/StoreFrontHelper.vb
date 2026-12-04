@@ -34,10 +34,10 @@ Namespace AllBinary
             Me.f_currentLocation = New Replace(CommonSeps.getInstance().f_SPACE, "%20").all(JR.str(Me.f_storeFrontInterface.getCurrentHostName()) & JR.str(Me.f_storeFrontInterface.getCurrentHostNamePath()))
             Me.f_currentHomeLocation = New Replace(CommonSeps.getInstance().f_SPACE, "%20").all(JR.str(Me.f_storeFrontInterface.getCurrentHomeHostName()) & JR.str(Me.f_storeFrontInterface.getCurrentHomeHostNamePath()))
         Else
-            Dim stringUtil As StringUtil = StringUtil.getInstance()
+            Dim stringUtil_ As StringUtil = StringUtil.getInstance()
             Me.f_storeFrontInterface = New StoreFront()
-            Me.f_currentLocation = stringUtil.f_EMPTY_STRING
-            Me.f_currentHomeLocation = stringUtil.f_EMPTY_STRING
+            Me.f_currentLocation = stringUtil_.f_EMPTY_STRING
+            Me.f_currentHomeLocation = stringUtil_.f_EMPTY_STRING
         End If
         End Sub
     

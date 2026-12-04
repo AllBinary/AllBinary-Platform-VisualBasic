@@ -25,10 +25,10 @@ Namespace AllBinary
         Public f_geologicalResource As GeologicalResource
     
 
-        Public Sub New(ByVal column As Integer, ByVal row As Integer, ByVal columns As Integer, ByVal rows As Integer, ByVal width As Integer, ByVal height As Integer, ByVal geologicalResource As GeologicalResource)
+        Public Sub New(ByVal column As Integer, ByVal row As Integer, ByVal columns As Integer, ByVal rows As Integer, ByVal width As Integer, ByVal height As Integer, ByVal geologicalResource_ As GeologicalResource)
             MyBase.New(column, row, columns, rows, width, height)
         
-        Me.f_geologicalResource = geologicalResource
+        Me.f_geologicalResource = geologicalResource_
         End Sub
     
 

@@ -21,7 +21,7 @@ Imports Microsoft.VisualBasic
 Namespace AllBinary
 
     Public Interface UpdateMyFontInterface
-        Overloads Sub updateMeasurement(ByVal graphics As Graphics)
+        Overloads Sub updateMeasurement(ByVal graphics_ As Graphics)
     End Interface
 
 End Namespace

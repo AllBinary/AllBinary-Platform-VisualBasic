@@ -47,59 +47,59 @@ Namespace AllBinary
 
         Public Overloads Overrides Function [get](ByVal caller As String, ByVal width As Integer, ByVal height As Integer) As Image
         Dim foundIndex As Integer = Me.getIndexWH(width, height)
-        Dim image As Image = Me.getFromAvailable(foundIndex, width, height)
-        If JR.same(image, NullImage.f_NULL_IMAGE) Then
+        Dim image_ As Image = Me.getFromAvailable(foundIndex, width, height)
+        If JR.same(image_, NullImage.f_NULL_IMAGE) Then
             Me.f_volume = Me.f_volume + (width * height)
             If Me.f_volume > 32000 Then
                 Me.f_tsUtil.gc()
                 Me.f_volume = 0
             End If
-            image = Me.createImage(caller, width, height)
+            image_ = Me.createImage(caller, width, height)
             If foundIndex = (-1) Then
                 foundIndex = Me.f_nextIndex
                 Me.f_widths(Me.f_nextIndex) = width
                 Me.f_heights(Me.f_nextIndex) = height
                 Me.f_nextIndex += 1
             End If
-            Me.f_listOfList(foundIndex).add(image)
+            Me.f_listOfList(foundIndex).add(image_)
         End If
-        Return image
+        Return image_
         End Function
     
 
         Public Overridable Overloads Function [get](ByVal key As Object) As Image
-        Dim resourceUtil As ResourceUtil = ResourceUtil.getInstance()
-        Dim resourceId As Object = resourceUtil.getResourceId(CType(key, String))
-        Dim image As Image = Me.getImage(resourceId)
-        If JR.same(image, NullImage.f_NULL_IMAGE) Then
-            Dim inputStream As InputStream = Nothing
+        Dim resourceUtil_ As ResourceUtil = ResourceUtil.getInstance()
+        Dim resourceId As Object = resourceUtil_.getResourceId(CType(key, String))
+        Dim image_ As Image = Me.getImage(resourceId)
+        If JR.same(image_, NullImage.f_NULL_IMAGE) Then
+            Dim inputStream_ As InputStream = Nothing
             Try
                 Me.f_logUtil.putF(Memory.getInfo(), Me, Me.f_commonStrings.f_GET)
-                image = Me.createImage(key, inputStream)
+                image_ = Me.createImage(key, inputStream_)
             Catch jex1 As System.Exception
                 Dim jt1 As Object = JR.throwable(jex1)
                 If TypeOf jt1 Is JException Then
                     Dim e As JException = jt1
                 Me.f_logUtil.put("Exception: Trying Again After GC", Me, Me.f_commonStrings.f_GET, e)
-                Me.f_logUtil.putF(JR.toString(New StringMaker().append("InputStream: ").append(JR.toString(inputStream))), Me, Me.f_commonStrings.f_GET)
+                Me.f_logUtil.putF(JR.toString(New StringMaker().append("InputStream: ").append(JR.toString(inputStream_))), Me, Me.f_commonStrings.f_GET)
                 Me.f_tsUtil.gc()
                 Me.f_tsUtil.gc()
                 Me.f_logUtil.putF(Memory.getInfo(), Me, Me.f_commonStrings.f_GET)
                 Thread.sleep(100)
-                image = Me.createImage(key, inputStream)
+                image_ = Me.createImage(key, inputStream_)
                 Else
                     Throw
                 End If
             End Try
-            Me.f_hashtable.put(resourceId, image)
+            Me.f_hashtable.put(resourceId, image_)
         End If
-        Return image
+        Return image_
         End Function
     
 
         Public Overridable Overloads Function getIndex(ByVal key As Object) As Integer
-        Dim gdResources As GDResources = GDResources.getInstance()
-        Dim resourceStringArray As String() = gdResources.f_resourceStringArray
+        Dim gdResources_ As GDResources = GDResources.getInstance()
+        Dim resourceStringArray As String() = gdResources_.f_resourceStringArray
         Dim size As Integer = resourceStringArray.Length
         If True Then
         Dim index As Integer = 0
@@ -117,7 +117,7 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Function createImage(ByVal key As Object, ByVal inputStream As InputStream) As Image
+        Public Overridable Overloads Function createImage(ByVal key As Object, ByVal inputStream_ As InputStream) As Image
         Return Image.createImageLater(CType(key, String), -1, -1)
         End Function
     

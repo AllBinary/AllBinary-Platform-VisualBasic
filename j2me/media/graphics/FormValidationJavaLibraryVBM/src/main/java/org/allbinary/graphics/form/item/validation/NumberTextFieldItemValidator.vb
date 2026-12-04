@@ -48,8 +48,8 @@ Namespace AllBinary
 
         Public Overloads Overrides Function isValid() As Object
         Dim result As Object = BooleanFactory.getInstance().f_TRUE
-        Dim [string] As String = Me.f_textFieldItem.getString()
-        Dim textLength As Integer = JString.length([string])
+        Dim string_ As String = Me.f_textFieldItem.getString()
+        Dim textLength As Integer = JString.length(string_)
         If (textLength > 0) AndAlso (textLength < Me.f_maxChars) Then
             Try
                 JInteger.parseInt(Me.f_textFieldItem.getString())
@@ -75,39 +75,39 @@ Namespace AllBinary
 
         Public Overloads Overrides Function toList() As BasicArrayList
         Dim list As BasicArrayList = New BasicArrayListD()
-        Dim [string] As String = Me.f_textFieldItem.getString()
-        Dim textLength As Integer = JString.length([string])
+        Dim string_ As String = Me.f_textFieldItem.getString()
+        Dim textLength As Integer = JString.length(string_)
         Dim label As String = Me.f_textFieldItem.getLabel()
         Dim name As String = JString.substring(label, 0, JString.length(label) - 2)
-        Dim smallIntegerSingletonFactory As SmallIntegerSingletonFactory = SmallIntegerSingletonFactory.getInstance()
-        Dim stringMaker As StringMaker = New StringMaker()
+        Dim smallIntegerSingletonFactory_ As SmallIntegerSingletonFactory = SmallIntegerSingletonFactory.getInstance()
+        Dim stringMaker_ As StringMaker = New StringMaker()
         If (textLength > 0) AndAlso (textLength < Me.f_maxChars) Then
             Try
-                Dim number As Object = smallIntegerSingletonFactory.createInstance(JInteger.parseInt(Me.f_textFieldItem.getString()))
+                Dim number As Object = smallIntegerSingletonFactory_.createInstance(JInteger.parseInt(Me.f_textFieldItem.getString()))
                 If JR.intValue(number) > Me.f_min Then
-                    stringMaker.delete(0, stringMaker.length())
-                    list.add(JR.toString(stringMaker.append(name).append(" is to small")))
+                    stringMaker_.delete(0, stringMaker_.length())
+                    list.add(JR.toString(stringMaker_.append(name).append(" is to small")))
                 ElseIf JR.intValue(number) > Me.f_max Then
-                    stringMaker.delete(0, stringMaker.length())
-                    list.add(JR.toString(stringMaker.append(name).append(" is to large")))
+                    stringMaker_.delete(0, stringMaker_.length())
+                    list.add(JR.toString(stringMaker_.append(name).append(" is to large")))
                 End If
             Catch jex2 As System.Exception
                 Dim jt2 As Object = JR.throwable(jex2)
                 If TypeOf jt2 Is JNumberFormatException Then
                     Dim e As JNumberFormatException = jt2
-                stringMaker.delete(0, stringMaker.length())
-                list.add(JR.toString(stringMaker.append(name).append(" is not a number")))
+                stringMaker_.delete(0, stringMaker_.length())
+                list.add(JR.toString(stringMaker_.append(name).append(" is not a number")))
                 Else
                     Throw
                 End If
             End Try
         Else
             If textLength < 1 Then
-                stringMaker.delete(0, stringMaker.length())
-                list.add(JR.toString(stringMaker.append(name).append(" is to short")))
+                stringMaker_.delete(0, stringMaker_.length())
+                list.add(JR.toString(stringMaker_.append(name).append(" is to short")))
             ElseIf textLength > Me.f_maxChars Then
-                stringMaker.delete(0, stringMaker.length())
-                list.add(JR.toString(stringMaker.append(name).append(" is to long")))
+                stringMaker_.delete(0, stringMaker_.length())
+                list.add(JR.toString(stringMaker_.append(name).append(" is to long")))
             End If
         End If
         Return list

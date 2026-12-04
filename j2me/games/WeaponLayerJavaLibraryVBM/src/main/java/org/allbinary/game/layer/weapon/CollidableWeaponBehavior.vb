@@ -56,7 +56,7 @@ Namespace AllBinary
 
         Public Overloads Overrides Function isCollision(ByVal ownerLayer As CollidableCompositeLayer, ByVal collisionLayer As CollidableCompositeLayer) As Boolean
         If Me.f_collisionHelper.isCollidable(collisionLayer) Then
-            If ownerLayer.getGroupInterface()(0) <> collisionLayer.getGroupInterface()(0) Then
+            If Not JR.same(ownerLayer.getGroupInterface()(0), collisionLayer.getGroupInterface()(0)) Then
                 Return MyBase.isCollision(ownerLayer, collisionLayer)
             End If
         End If
@@ -70,11 +70,11 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overloads Overrides Function isCollisionInterface(ByVal ownerLayer As CollidableCompositeLayer, ByVal collidableInterfaceCompositeInterface As CollidableInterfaceCompositeInterface) As Boolean
-        If Me.f_collisionHelper.isCollidable(CType(collidableInterfaceCompositeInterface, CollidableCompositeLayer)) Then
-            Dim layerInterface As AllBinaryLayer = CType(collidableInterfaceCompositeInterface, AllBinaryLayer)
-            If ownerLayer.getGroupInterface()(0) <> layerInterface.getGroupInterface()(0) Then
-                If Me.f_layerCollisionUtil.isCollision(ownerLayer, layerInterface) Then
+        Public Overloads Overrides Function isCollisionInterface(ByVal ownerLayer As CollidableCompositeLayer, ByVal collidableInterfaceCompositeInterface_ As CollidableInterfaceCompositeInterface) As Boolean
+        If Me.f_collisionHelper.isCollidable(CType(collidableInterfaceCompositeInterface_, CollidableCompositeLayer)) Then
+            Dim layerInterface_ As AllBinaryLayer = CType(collidableInterfaceCompositeInterface_, AllBinaryLayer)
+            If Not JR.same(ownerLayer.getGroupInterface()(0), layerInterface_.getGroupInterface()(0)) Then
+                If Me.f_layerCollisionUtil.isCollision(ownerLayer, layerInterface_) Then
                     Return True
                 End If
             End If
@@ -83,15 +83,15 @@ Namespace AllBinary
         End Function
     
 
-        Public Overloads Overrides Sub collideInterface(ByVal ownerLayer As CollidableCompositeLayer, ByVal collidableInterfaceCompositeInterface As CollidableInterfaceCompositeInterface)
+        Public Overloads Overrides Sub collideInterface(ByVal ownerLayer As CollidableCompositeLayer, ByVal collidableInterfaceCompositeInterface_ As CollidableInterfaceCompositeInterface)
         Dim ownerDamageableInterface As DamageableInterface = CType(ownerLayer, DamageableInterface)
-        Dim damageableInterface As DamageableInterface = CType(collidableInterfaceCompositeInterface, DamageableInterface)
-        Me.f_damageUtil.process(ownerDamageableInterface, damageableInterface)
+        Dim damageableInterface_ As DamageableInterface = CType(collidableInterfaceCompositeInterface_, DamageableInterface)
+        Me.f_damageUtil.process(ownerDamageableInterface, damageableInterface_)
         Me.f_collided = True
         End Sub
     
 
-        Public Overloads Overrides Function getCollisionTypeWith(ByVal layerInterface As AllBinaryLayer) As CollisionType
+        Public Overloads Overrides Function getCollisionTypeWith(ByVal layerInterface_ As AllBinaryLayer) As CollisionType
         Return CollisionTypeFactory.getInstance().f_COLLISION
         End Function
     

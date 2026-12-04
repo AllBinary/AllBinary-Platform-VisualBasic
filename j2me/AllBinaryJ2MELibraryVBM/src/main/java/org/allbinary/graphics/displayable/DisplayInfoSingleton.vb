@@ -161,24 +161,24 @@ Namespace AllBinary
     
 
         Public Overloads Sub setLastSizeForce(ByVal aLastWidth As Integer, ByVal aLastHeight As Integer, ByVal reason As String)
-        Dim stringMaker As StringMaker = New StringMaker()
-        Me.f_logUtil.putF(JR.toString(stringMaker.append(CommonLabels.getInstance().f_START_LABEL).append(reason)), Me, Me.f_SET_LAST_SIZE_METHOD_NAME)
+        Dim stringMaker_ As StringMaker = New StringMaker()
+        Me.f_logUtil.putF(JR.toString(stringMaker_.append(CommonLabels.getInstance().f_START_LABEL).append(reason)), Me, Me.f_SET_LAST_SIZE_METHOD_NAME)
         Dim aFullWidth As Integer = aLastWidth
         Dim aFullHeight As Integer = aLastHeight
-        stringMaker.delete(0, stringMaker.length())
-        Me.f_logUtil.putF(JR.toString(stringMaker.append(Me.f_FULL_WIDTH).appendint(aFullWidth).append(Me.f_FULL_HEIGHT).appendint(aFullHeight).append(JR.toString(Me))), Me, Me.f_SET_LAST_SIZE_METHOD_NAME)
-        Dim operatingSystemInterface As GenericOperatingSystem = OperatingSystemFactory.getInstance().getOperatingSystemInstance()
-        If operatingSystemInterface.isOverScan() Then
-            aLastWidth = (aLastWidth * operatingSystemInterface.getOverScanXPercent()) \ 100
-            aLastHeight = (aLastHeight * operatingSystemInterface.getOverScanYPercent()) \ 100
+        stringMaker_.delete(0, stringMaker_.length())
+        Me.f_logUtil.putF(JR.toString(stringMaker_.append(Me.f_FULL_WIDTH).appendint(aFullWidth).append(Me.f_FULL_HEIGHT).appendint(aFullHeight).append(JR.toString(Me))), Me, Me.f_SET_LAST_SIZE_METHOD_NAME)
+        Dim operatingSystemInterface_ As GenericOperatingSystem = OperatingSystemFactory.getInstance().getOperatingSystemInstance()
+        If operatingSystemInterface_.isOverScan() Then
+            aLastWidth = (aLastWidth * operatingSystemInterface_.getOverScanXPercent()) \ 100
+            aLastHeight = (aLastHeight * operatingSystemInterface_.getOverScanYPercent()) \ 100
         End If
-        If operatingSystemInterface.isScalable() Then
+        If operatingSystemInterface_.isScalable() Then
             If Me.isPortraitWH(aLastWidth, aLastHeight) Then
                 If aLastHeight > Me.f_scaleLargestTo Then
                     Me.f_displayRatio = Me.f_scaleLargestTo / aLastHeight
                     Me.f_ratio = aLastHeight / Me.f_scaleLargestTo
-                    stringMaker.delete(0, stringMaker.length())
-                    Me.f_logUtil.putF(JR.toString(stringMaker.append(Me.f_ADJUSTING_FOR_SCALING_IN_PORTRAIT).appendfloat(Me.f_displayRatio)), Me, Me.f_SET_LAST_SIZE_METHOD_NAME)
+                    stringMaker_.delete(0, stringMaker_.length())
+                    Me.f_logUtil.putF(JR.toString(stringMaker_.append(Me.f_ADJUSTING_FOR_SCALING_IN_PORTRAIT).appendfloat(Me.f_displayRatio)), Me, Me.f_SET_LAST_SIZE_METHOD_NAME)
                     aLastWidth = JR.d2i((aLastWidth * Me.f_displayRatio))
                     aLastHeight = JR.d2i((aLastHeight * Me.f_displayRatio))
                     Me.f_scalableListener.scale(Me.f_ratio)
@@ -190,8 +190,8 @@ Namespace AllBinary
                 If aLastWidth > Me.f_scaleLargestTo Then
                     Me.f_displayRatio = Me.f_scaleLargestTo / aLastWidth
                     Me.f_ratio = aLastWidth / Me.f_scaleLargestTo
-                    stringMaker.delete(0, stringMaker.length())
-                    Me.f_logUtil.putF(JR.toString(stringMaker.append(Me.f_ADJUSTING_FOR_SCALING_IN_LANDSCAPE).appendfloat(Me.f_displayRatio)), Me, Me.f_SET_LAST_SIZE_METHOD_NAME)
+                    stringMaker_.delete(0, stringMaker_.length())
+                    Me.f_logUtil.putF(JR.toString(stringMaker_.append(Me.f_ADJUSTING_FOR_SCALING_IN_LANDSCAPE).appendfloat(Me.f_displayRatio)), Me, Me.f_SET_LAST_SIZE_METHOD_NAME)
                     aLastWidth = JR.d2i((aLastWidth * Me.f_displayRatio))
                     aLastHeight = JR.d2i((aLastHeight * Me.f_displayRatio))
                     Me.f_scalableListener.scale(Me.f_ratio)
@@ -201,8 +201,8 @@ Namespace AllBinary
                 End If
             End If
         End If
-        stringMaker.delete(0, stringMaker.length())
-        Me.f_logUtil.putF(JR.toString(stringMaker.append(Me.f_LAST_WIDTH).appendint(aLastWidth).append(Me.f_LAST_HEIGHT).appendint(aLastHeight)), Me, Me.f_SET_LAST_SIZE_METHOD_NAME)
+        stringMaker_.delete(0, stringMaker_.length())
+        Me.f_logUtil.putF(JR.toString(stringMaker_.append(Me.f_LAST_WIDTH).appendint(aLastWidth).append(Me.f_LAST_HEIGHT).appendint(aLastHeight)), Me, Me.f_SET_LAST_SIZE_METHOD_NAME)
         Me.f_xOffset = aFullWidth - aLastWidth
         Me.f_yOffset = aFullHeight - aLastHeight
         Me.f_left = Me.f_scalableListener.getLeft(Me.f_xOffset)
@@ -233,10 +233,10 @@ Namespace AllBinary
     
 
         Public Overridable Overloads Sub add(ByVal reason As String)
-        Dim stringMaker As StringMaker = New StringMaker()
-        Me.f_logUtil.putF(JR.toString(stringMaker.append(Me.f_REASON).append(reason)), Me, Me.f_FIRE_METHOD_NAME)
-        stringMaker.delete(0, stringMaker.length())
-        Me.f_logUtil.putF(Me.toStringAppend(stringMaker), Me, Me.f_FIRE_METHOD_NAME)
+        Dim stringMaker_ As StringMaker = New StringMaker()
+        Me.f_logUtil.putF(JR.toString(stringMaker_.append(Me.f_REASON).append(reason)), Me, Me.f_FIRE_METHOD_NAME)
+        stringMaker_.delete(0, stringMaker_.length())
+        Me.f_logUtil.putF(Me.toStringAppend(stringMaker_), Me, Me.f_FIRE_METHOD_NAME)
         Me.f_list.add(reason)
         End Sub
     
@@ -261,11 +261,11 @@ Namespace AllBinary
 
         Public Overridable Overloads Sub processForced()
         Try
-            Dim swtJOGLProcessor As SWTJOGLProcessor = SWTJOGLProcessor.getInstance()
-            swtJOGLProcessor.clear()
+            Dim swtJOGLProcessor_ As SWTJOGLProcessor = SWTJOGLProcessor.getInstance()
+            swtJOGLProcessor_.clear()
             DisplayChangeEventHandler.getInstance().fireEvent(Me.f_displayChangeEvent)
             LastDisplayChangeEventHandler.getInstance().fireEvent(Me.f_displayChangeEvent)
-            swtJOGLProcessor.onSurfaceChanged()
+            swtJOGLProcessor_.onSurfaceChanged()
         Catch jex2 As System.Exception
             Dim jt2 As Object = JR.throwable(jex2)
             If TypeOf jt2 Is JException Then
@@ -278,31 +278,31 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Sub update(ByVal displayable As Displayable, ByVal reason As String)
-        Dim aLastWidth As Integer = displayable.getWidth()
-        Dim aLastHeight As Integer = displayable.getHeight()
+        Public Overridable Overloads Sub update(ByVal displayable_ As Displayable, ByVal reason As String)
+        Dim aLastWidth As Integer = displayable_.getWidth()
+        Dim aLastHeight As Integer = displayable_.getHeight()
         Dim aFullWidth As Integer = aLastWidth
         Dim aFullHeight As Integer = aLastHeight
-        Dim stringMaker As StringMaker = New StringMaker()
-        Me.f_logUtil.putF(JR.toString(stringMaker.append(CommonLabels.getInstance().f_START_LABEL).append(reason).append(Me.f_LAST_WIDTH).appendint(aLastWidth).append(Me.f_LAST_HEIGHT).appendint(aLastHeight).append(Me.f_commonSeps.f_SPACE).append(JR.toString(Me))), Me, Me.f_commonStrings.f_UPDATE)
+        Dim stringMaker_ As StringMaker = New StringMaker()
+        Me.f_logUtil.putF(JR.toString(stringMaker_.append(CommonLabels.getInstance().f_START_LABEL).append(reason).append(Me.f_LAST_WIDTH).appendint(aLastWidth).append(Me.f_LAST_HEIGHT).appendint(aLastHeight).append(Me.f_commonSeps.f_SPACE).append(JR.toString(Me))), Me, Me.f_commonStrings.f_UPDATE)
         If (aLastWidth > 0) AndAlso (aLastHeight > 0) Then
-            Dim features As Features = Features.getInstance()
-            Dim openGLFeatureFactory As OpenGLFeatureFactory = OpenGLFeatureFactory.getInstance()
-            If ((Not (features.isDefault(openGLFeatureFactory.f_OPENGL))) OrElse (Me.f_last_u0(Me.f_WIDTH) <> aLastWidth)) OrElse (Me.f_last_u0(Me.f_HEIGHT) <> aLastHeight) Then
-                stringMaker.delete(0, stringMaker.length())
-                Me.f_logUtil.putF(JR.toString(stringMaker.append(Me.f_UPDATE_FROM_ORIENTATION_CHANGE)), Me, Me.f_commonStrings.f_UPDATE)
-                Dim operatingSystemInterface As GenericOperatingSystem = OperatingSystemFactory.getInstance().getOperatingSystemInstance()
-                If operatingSystemInterface.isOverScan() Then
-                    aLastWidth = (aLastWidth * operatingSystemInterface.getOverScanXPercent()) \ 100
-                    aLastHeight = (aLastHeight * operatingSystemInterface.getOverScanYPercent()) \ 100
+            Dim features_ As Features = Features.getInstance()
+            Dim openGLFeatureFactory_ As OpenGLFeatureFactory = OpenGLFeatureFactory.getInstance()
+            If ((Not (features_.isDefault(openGLFeatureFactory_.f_OPENGL))) OrElse (Me.f_last_u0(Me.f_WIDTH) <> aLastWidth)) OrElse (Me.f_last_u0(Me.f_HEIGHT) <> aLastHeight) Then
+                stringMaker_.delete(0, stringMaker_.length())
+                Me.f_logUtil.putF(JR.toString(stringMaker_.append(Me.f_UPDATE_FROM_ORIENTATION_CHANGE)), Me, Me.f_commonStrings.f_UPDATE)
+                Dim operatingSystemInterface_ As GenericOperatingSystem = OperatingSystemFactory.getInstance().getOperatingSystemInstance()
+                If operatingSystemInterface_.isOverScan() Then
+                    aLastWidth = (aLastWidth * operatingSystemInterface_.getOverScanXPercent()) \ 100
+                    aLastHeight = (aLastHeight * operatingSystemInterface_.getOverScanYPercent()) \ 100
                 End If
-                If operatingSystemInterface.isScalable() Then
+                If operatingSystemInterface_.isScalable() Then
                     If Me.isPortraitWH(aLastWidth, aLastHeight) Then
                         If aLastHeight > Me.f_scaleLargestTo Then
                             Me.f_displayRatio = Me.f_scaleLargestTo / aLastHeight
                             Me.f_ratio = aLastHeight / Me.f_scaleLargestTo
-                            stringMaker.delete(0, stringMaker.length())
-                            Me.f_logUtil.putF(JR.toString(stringMaker.append(Me.f_ADJUSTING_FOR_SCALING_IN_PORTRAIT).appendfloat(Me.f_displayRatio)), Me, Me.f_commonStrings.f_UPDATE)
+                            stringMaker_.delete(0, stringMaker_.length())
+                            Me.f_logUtil.putF(JR.toString(stringMaker_.append(Me.f_ADJUSTING_FOR_SCALING_IN_PORTRAIT).appendfloat(Me.f_displayRatio)), Me, Me.f_commonStrings.f_UPDATE)
                             aLastWidth = JR.d2i((aLastWidth * Me.f_displayRatio))
                             aLastHeight = JR.d2i((aLastHeight * Me.f_displayRatio))
                             Me.f_scalableListener.scale(Me.f_ratio)
@@ -314,8 +314,8 @@ Namespace AllBinary
                         If aLastWidth > Me.f_scaleLargestTo Then
                             Me.f_displayRatio = Me.f_scaleLargestTo / aLastWidth
                             Me.f_ratio = aLastWidth / Me.f_scaleLargestTo
-                            stringMaker.delete(0, stringMaker.length())
-                            Me.f_logUtil.putF(JR.toString(stringMaker.append(Me.f_ADJUSTING_FOR_SCALING_IN_LANDSCAPE).appendfloat(Me.f_displayRatio)), Me, Me.f_commonStrings.f_UPDATE)
+                            stringMaker_.delete(0, stringMaker_.length())
+                            Me.f_logUtil.putF(JR.toString(stringMaker_.append(Me.f_ADJUSTING_FOR_SCALING_IN_LANDSCAPE).appendfloat(Me.f_displayRatio)), Me, Me.f_commonStrings.f_UPDATE)
                             aLastWidth = JR.d2i((aLastWidth * Me.f_displayRatio))
                             aLastHeight = JR.d2i((aLastHeight * Me.f_displayRatio))
                             Me.f_scalableListener.scale(Me.f_ratio)
@@ -325,8 +325,8 @@ Namespace AllBinary
                         End If
                     End If
                 End If
-                stringMaker.delete(0, stringMaker.length())
-                Me.f_logUtil.putF(JR.toString(stringMaker.append(Me.f_UPDATE_FROM_ORIENTATION_CHANGE).append(Me.f_LAST_WIDTH).appendint(aLastWidth).append(Me.f_LAST_HEIGHT).appendint(aLastHeight)), Me, Me.f_commonStrings.f_UPDATE)
+                stringMaker_.delete(0, stringMaker_.length())
+                Me.f_logUtil.putF(JR.toString(stringMaker_.append(Me.f_UPDATE_FROM_ORIENTATION_CHANGE).append(Me.f_LAST_WIDTH).appendint(aLastWidth).append(Me.f_LAST_HEIGHT).appendint(aLastHeight)), Me, Me.f_commonStrings.f_UPDATE)
                 Me.f_xOffset = aFullWidth - aLastWidth
                 Me.f_yOffset = aFullHeight - aLastHeight
                 Me.f_left = Me.f_scalableListener.getLeft(Me.f_xOffset)
@@ -439,8 +439,8 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Sub setScalableListener(ByVal scalableListener As BaseScalable)
-        Me.f_scalableListener = scalableListener
+        Public Overridable Overloads Sub setScalableListener(ByVal scalableListener_ As BaseScalable)
+        Me.f_scalableListener = scalableListener_
         End Sub
     
 

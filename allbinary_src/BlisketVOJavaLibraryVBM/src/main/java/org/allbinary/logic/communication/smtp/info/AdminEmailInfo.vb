@@ -34,18 +34,18 @@ Namespace AllBinary
             Me.jfields_AdminEmailInfo()
         
         If LogConfigTypes.f_LOGGING.contains(LogConfigTypeFactory.getInstance().f_EMAILLOGGING) Then
-            Dim commonStrings As CommonStrings = CommonStrings.getInstance()
-            Me.f_logUtil.putF(commonStrings.f_START, Me, commonStrings.f_CONSTRUCTOR)
+            Dim commonStrings_ As CommonStrings = CommonStrings.getInstance()
+            Me.f_logUtil.putF(commonStrings_.f_START, Me, commonStrings_.f_CONSTRUCTOR)
         End If
         Me.init()
         End Sub
     
 
         Public Overloads Overrides Sub init()
-        Dim adminConfigurationInterface As AdminConfigurationInterface = CType(New AdminConfiguration(), AdminConfigurationInterface)
-        Dim contextConfigurationInterface As ContextConfigurationInterface = adminConfigurationInterface.getContextConfigurationInterface()
-        Dim emailServerConfigurationInterface As EmailServerConfigurationInterface = contextConfigurationInterface.getEmailServerConfigurationInterface()
-        Me.setEmailServerConfigurationInterface(emailServerConfigurationInterface)
+        Dim adminConfigurationInterface_ As AdminConfigurationInterface = CType(New AdminConfiguration(), AdminConfigurationInterface)
+        Dim contextConfigurationInterface_ As ContextConfigurationInterface = adminConfigurationInterface_.getContextConfigurationInterface()
+        Dim emailServerConfigurationInterface_ As EmailServerConfigurationInterface = contextConfigurationInterface_.getEmailServerConfigurationInterface()
+        Me.setEmailServerConfigurationInterface(emailServerConfigurationInterface_)
         End Sub
     End Class
 

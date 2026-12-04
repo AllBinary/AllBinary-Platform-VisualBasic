@@ -30,8 +30,8 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overloads Overrides Sub processEvent(ByVal allbinaryLayerManager As AllBinaryLayerManager, ByVal gameKeyEvent As GameKeyEvent)
-        Me.f_specialGameInputInterface.special2(allbinaryLayerManager, gameKeyEvent)
+        Public Overloads Overrides Sub processEvent(ByVal allbinaryLayerManager_ As AllBinaryLayerManager, ByVal gameKeyEvent_ As GameKeyEvent)
+        Me.f_specialGameInputInterface.special2(allbinaryLayerManager_, gameKeyEvent_)
         End Sub
     End Class
 

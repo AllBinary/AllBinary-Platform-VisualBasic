@@ -49,27 +49,27 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overloads Overrides Sub init(ByVal rectangle As Rectangle, ByVal formType As FormType)
-        MyBase.init(rectangle, formType)
-        Dim formTypeFactory As FormTypeFactory = FormTypeFactory.getInstance()
-        If JR.same(formType, formTypeFactory.f_TEMP_HORIZONTAL_FORM) Then
+        Public Overloads Overrides Sub init(ByVal rectangle_ As Rectangle, ByVal formType_ As FormType)
+        MyBase.init(rectangle_, formType_)
+        Dim formTypeFactory_ As FormTypeFactory = FormTypeFactory.getInstance()
+        If JR.same(formType_, formTypeFactory_.f_TEMP_HORIZONTAL_FORM) Then
             Me.f_processor = New TempHorizontalFormProcessor(Me)
             Me.f_preItemIndexDx = New TempHorizontalItemIndexDx(Me)
-        ElseIf JR.same(formType, formTypeFactory.f_HORIZONTAL_FORM) Then
+        ElseIf JR.same(formType_, formTypeFactory_.f_HORIZONTAL_FORM) Then
             Me.f_processor = New HorizontalFormProcessor(Me)
             Me.f_preItemIndexDx = New HorizontalItemIndexDx(Me)
-        ElseIf JR.same(formType, formTypeFactory.f_VERTICAL_CENTER_FORM) Then
+        ElseIf JR.same(formType_, formTypeFactory_.f_VERTICAL_CENTER_FORM) Then
             Me.f_processor = New VerticalFormProcessor(Me)
             Me.f_preItemIndexDx = New VerticalItemIndexDx(Me)
-        ElseIf JR.same(formType, formTypeFactory.f_NULL_FORM_TYPE) Then
+        ElseIf JR.same(formType_, formTypeFactory_.f_NULL_FORM_TYPE) Then
         Else
-            Me.f_logUtil.putF(formTypeFactory.f_UNK, Me, Me.f_commonStrings.f_INIT)
+            Me.f_logUtil.putF(formTypeFactory_.f_UNK, Me, Me.f_commonStrings.f_INIT)
         End If
         Me.f_myFontProcessor = Me.f_updateMyFontProcessor
         End Sub
     
 
-        Public Overridable Overloads Sub updateMeasurement(ByVal graphics As Graphics)
+        Public Overridable Overloads Sub updateMeasurement(ByVal graphics_ As Graphics)
         Me.f_myFontProcessor = MyFontProcessor.getInstance()
         End Sub
     
@@ -167,14 +167,14 @@ Namespace AllBinary
         End Function
     
 
-        Public Overloads Overrides Sub paint(ByVal graphics As Graphics)
+        Public Overloads Overrides Sub paint(ByVal graphics_ As Graphics)
         Try
             Me.f_processor.process()
             Dim delta As Integer = 0
             Dim deltaX As Integer = Me.getDx()
             Dim deltaY As Integer = Me.getDy()
             Dim size As Integer = Me.size()
-            Dim formTypeFactory As FormTypeFactory = FormTypeFactory.getInstance()
+            Dim formTypeFactory_ As FormTypeFactory = FormTypeFactory.getInstance()
             Dim item As ABCustomItem = Nothing
             If True Then
             Dim index As Integer = 0
@@ -182,19 +182,19 @@ Namespace AllBinary
                 item = Me.[get](index)
                 Dim diffX As Integer = Me.f_preItemIndexDx.getDx(index, item, Me.f_dx, Me.f_dy)
                 If index = Me.getSelectedIndex() Then
-                    delta = Me.paintItem(graphics, index, item, deltaX + diffX, deltaY)
-                    Me.f_paintable.paint(graphics, index, deltaX + diffX, deltaY)
+                    delta = Me.paintItem(graphics_, index, item, deltaX + diffX, deltaY)
+                    Me.f_paintable.paint(graphics_, index, deltaX + diffX, deltaY)
                 Else
-                    delta = Me.paintUnselectedItem(graphics, index, item, deltaX + diffX, deltaY)
-                    Me.f_paintable.paint(graphics, index, deltaX + diffX, deltaY)
+                    delta = Me.paintUnselectedItem(graphics_, index, item, deltaX + diffX, deltaY)
+                    Me.f_paintable.paint(graphics_, index, deltaX + diffX, deltaY)
                 End If
-                If JR.same(Me.f_formType, formTypeFactory.f_TEMP_HORIZONTAL_FORM) Then
-                ElseIf JR.same(Me.f_formType, formTypeFactory.f_HORIZONTAL_FORM) Then
+                If JR.same(Me.f_formType, formTypeFactory_.f_TEMP_HORIZONTAL_FORM) Then
+                ElseIf JR.same(Me.f_formType, formTypeFactory_.f_HORIZONTAL_FORM) Then
                     deltaX = delta
-                ElseIf JR.same(Me.f_formType, formTypeFactory.f_VERTICAL_CENTER_FORM) Then
+                ElseIf JR.same(Me.f_formType, formTypeFactory_.f_VERTICAL_CENTER_FORM) Then
                     deltaY = delta
                 Else
-                    Throw JR.toThrow(New JException(formTypeFactory.f_UNK))
+                    Throw JR.toThrow(New JException(formTypeFactory_.f_UNK))
                 End If
             jcontinue3:
                 index += 1

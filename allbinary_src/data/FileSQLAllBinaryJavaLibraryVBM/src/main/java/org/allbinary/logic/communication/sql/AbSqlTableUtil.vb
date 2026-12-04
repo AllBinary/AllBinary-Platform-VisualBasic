@@ -105,8 +105,8 @@ Namespace AllBinary
                 backupFile.delete()
             End If
             backupFile.createNewFile()
-            Dim outputStream As OutputStream = New AbFileOutputStream(backupFile)
-            Return outputStream
+            Dim outputStream_ As OutputStream = New AbFileOutputStream(backupFile)
+            Return outputStream_
         Catch jex1 As System.Exception
             Dim jt1 As Object = JR.throwable(jex1)
             If TypeOf jt1 Is JException Then
@@ -124,8 +124,8 @@ Namespace AllBinary
 
         Public Overloads Function backupFile(ByVal path As AbPath, ByVal backupPath As String, ByVal tableName As String) As Boolean
         Try
-            Dim calendar As Calendar = Calendar.getInstance()
-            Dim timeLong As Object = JR.boxLong(calendar.getTimeInMillis())
+            Dim calendar_ As Calendar = Calendar.getInstance()
+            Dim timeLong As Object = JR.boxLong(calendar_.getTimeInMillis())
             Dim time As String = JR.toString(timeLong)
             Dim stringBuffer As StringMaker = New StringMaker()
             Dim fileName As String = JR.str(tableName) & JR.str(Me.f_EXTENSION)
@@ -185,8 +185,8 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Function backupTable(ByVal abSqlTable As AbSqlTable) As String
-        Dim tableName As String = abSqlTable.getTableName()
+        Public Overridable Overloads Function backupTable(ByVal abSqlTable_ As AbSqlTable) As String
+        Dim tableName As String = abSqlTable_.getTableName()
         Try
             Dim count As Integer = 0
             Dim sqlStatement As String = JR.str(Me.f_sqlStrings.f_SELECT_ALL_FROM) & JR.str(tableName)
@@ -196,12 +196,12 @@ Namespace AllBinary
                     Me.f_logUtil.putF(JR.str(Me.f_ERROR_CREATING) & JR.str(path), Me, Me.f_METHOD_BACKUP_TABLE)
                 End If
             End If
-            Dim rset As ResultSet = abSqlTable.executeSQLStatement(sqlStatement)
+            Dim rset As ResultSet = abSqlTable_.executeSQLStatement(sqlStatement)
             Dim rsmd As ResultSetMetaData = rset.getMetaData()
             Dim colNum As Integer = rsmd.getColumnCount()
             Dim QUERY_START As String = JR.toString(New StringBuilder().append(Me.f_sqlStrings.f_INSERT_INTO).append(tableName).append(Me.f_sqlStrings.f_VALUES))
             Dim stringBuffer As StringMaker = New StringMaker()
-            Dim outputStream As OutputStream = Me.getOutputStream(path, tableName)
+            Dim outputStream_ As OutputStream = Me.getOutputStream(path, tableName)
             Do While rset.[next]()
                 stringBuffer.delete(0, stringBuffer.length())
                 stringBuffer.append(QUERY_START)
@@ -222,11 +222,11 @@ Namespace AllBinary
                 If LogConfigTypes.f_LOGGING.contains(LogConfigTypeFactory.getInstance().f_SQLLOGGING) Then
                     Me.f_logUtil.putF(JR.str(Me.f_APPENDING) & JR.str(sqlStatementLine), Me, Me.f_METHOD_BACKUP_TABLE)
                 End If
-                outputStream.write(JString.getBytes(sqlStatementLine))
+                outputStream_.write(JString.getBytes(sqlStatementLine))
             jcontinue2:
             Loop
             jbreak2:
-            StreamUtil.getInstance().close(outputStream)
+            StreamUtil.getInstance().close(outputStream_)
             Return JR.str(Me.f_TABLE_LABEL) & JR.str(tableName) & JR.str(Me.f_BACKUP_SUCCESS)
         Catch jex3 As System.Exception
             Dim jt3 As Object = JR.throwable(jex3)
@@ -243,11 +243,11 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Function restoreTable(ByVal abSqlTable As AbSqlTable, ByVal portion As Portion) As String
-        Dim tableName As String = abSqlTable.getTableName()
+        Public Overridable Overloads Function restoreTable(ByVal abSqlTable_ As AbSqlTable, ByVal portion_ As Portion) As String
+        Dim tableName As String = abSqlTable_.getTableName()
         Try
             Dim path As String = JR.str(URLGLOBALS.getMainPath()) & JR.str(PATH_GLOBALS.getInstance().f_BACKUP_PATH)
-            Dim current As Integer = portion.getCurrent().intValue()
+            Dim current As Integer = portion_.getCurrent().intValue()
             If current = 0 Then
                 If Directory.create(New AbPath(path)) Then
                     If LogConfigTypes.f_LOGGING.contains(LogConfigTypeFactory.getInstance().f_SQLLOGGING) Then
@@ -256,9 +256,9 @@ Namespace AllBinary
                 End If
             End If
             Dim backupFile As AbFile = AbFile.createAbFile(path, JR.str(tableName) & JR.str(Me.f_EXTENSION))
-            Dim bufferedLineReader As BufferedLineReader = New BufferedLineReader(backupFile)
-            Dim size As Long = bufferedLineReader.getSize()
-            Dim section As Long = (size \ portion.getTotal().intValue()) + 1
+            Dim bufferedLineReader_ As BufferedLineReader = New BufferedLineReader(backupFile)
+            Dim size As Long = bufferedLineReader_.getSize()
+            Dim section As Long = (size \ portion_.getTotal().intValue()) + 1
             Dim start As Long = section * current
             Dim [end] As Long = start + section
             If [end] > size Then
@@ -274,12 +274,12 @@ Namespace AllBinary
             If LogConfigTypes.f_LOGGING.contains(LogConfigTypeFactory.getInstance().f_SQLLOGGING) Then
                 Me.f_logUtil.putF(JR.toString(stringBuffer), Me, Me.f_METHOD_RESTORE_TABLE)
             End If
-            bufferedLineReader.readUpToLines(start)
+            bufferedLineReader_.readUpToLines(start)
             Dim line As String = Me.f_stringUtil.f_EMPTY_STRING
-            Do While (bufferedLineReader.getCurrent() < [end]) AndAlso bufferedLineReader.ready()
-                line = bufferedLineReader.readLine()
+            Do While (bufferedLineReader_.getCurrent() < [end]) AndAlso bufferedLineReader_.ready()
+                line = bufferedLineReader_.readLine()
                 If JString.length(line) > 1 Then
-                    abSqlTable.executeSQLStatement(line)
+                    abSqlTable_.executeSQLStatement(line)
                 End If
             jcontinue4:
             Loop

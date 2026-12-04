@@ -29,25 +29,25 @@ Namespace AllBinary
         Public f_totalMoney As Money
     
 
-        Public Sub New(ByVal storeFrontInterface As StoreFrontInterface)
+        Public Sub New(ByVal storeFrontInterface_ As StoreFrontInterface)
         Me.f_subTotalMoney = New Money()
         Me.f_shippingCostMoney = New Money()
         Me.f_taxesMoney = New Money()
         Me.f_totalMoney = New Money()
-        Dim orderHistoryEntityInterface As OrderHistoryEntityInterface = OrderHistoryEntityFactory.getInstance()
-        Dim orderHistoryInterfaceVector As BasicArrayList = orderHistoryEntityInterface.getStoreOrders(storeFrontInterface)
+        Dim orderHistoryEntityInterface_ As OrderHistoryEntityInterface = OrderHistoryEntityFactory.getInstance()
+        Dim orderHistoryInterfaceVector As BasicArrayList = orderHistoryEntityInterface_.getStoreOrders(storeFrontInterface_)
         Dim numberOfOrders As Long = 0
-        Dim orderHistoryInterface As OrderHistoryInterface = Nothing
+        Dim orderHistoryInterface_ As OrderHistoryInterface = Nothing
         Dim size As Integer = orderHistoryInterfaceVector.size()
         If True Then
         Dim index As Integer = 0
         Do While index < size
-            orderHistoryInterface = CType(orderHistoryInterfaceVector.[get](index), OrderHistoryInterface)
+            orderHistoryInterface_ = CType(orderHistoryInterfaceVector.[get](index), OrderHistoryInterface)
             numberOfOrders = numberOfOrders + 1
-            Me.f_subTotalMoney.add(orderHistoryInterface.getSubTotal())
-            Me.f_shippingCostMoney.add(orderHistoryInterface.getShippingCost())
-            Me.f_taxesMoney.add(orderHistoryInterface.getTaxes())
-            Me.f_totalMoney.add(orderHistoryInterface.getTotal())
+            Me.f_subTotalMoney.add(orderHistoryInterface_.getSubTotal())
+            Me.f_shippingCostMoney.add(orderHistoryInterface_.getShippingCost())
+            Me.f_taxesMoney.add(orderHistoryInterface_.getTaxes())
+            Me.f_totalMoney.add(orderHistoryInterface_.getTotal())
         jcontinue1:
             index += 1
         Loop
@@ -84,12 +84,12 @@ Namespace AllBinary
 
         Public Overridable Overloads Function toHashMap() As HashMap
         Dim hashMap As HashMap = StdUtil.getInstance().createHashMap()
-        Dim storeFrontOrdersHistoryStatisticsData As StoreFrontOrdersHistoryStatisticsData = StoreFrontOrdersHistoryStatisticsData.getInstance()
-        hashMap.put(storeFrontOrdersHistoryStatisticsData.f_NUMBEROFORDERS, JR.toString(Me.getNumberOfOrders()))
-        hashMap.put(storeFrontOrdersHistoryStatisticsData.f_SUBTOTAL, JR.toString(Me.getSubTotal()))
-        hashMap.put(storeFrontOrdersHistoryStatisticsData.f_SHIPPINGCOST, JR.toString(Me.getShippingCost()))
-        hashMap.put(storeFrontOrdersHistoryStatisticsData.f_TAXES, JR.toString(Me.getTaxes()))
-        hashMap.put(storeFrontOrdersHistoryStatisticsData.f_TOTAL, JR.toString(Me.getTotal()))
+        Dim storeFrontOrdersHistoryStatisticsData_ As StoreFrontOrdersHistoryStatisticsData = StoreFrontOrdersHistoryStatisticsData.getInstance()
+        hashMap.put(storeFrontOrdersHistoryStatisticsData_.f_NUMBEROFORDERS, JR.toString(Me.getNumberOfOrders()))
+        hashMap.put(storeFrontOrdersHistoryStatisticsData_.f_SUBTOTAL, JR.toString(Me.getSubTotal()))
+        hashMap.put(storeFrontOrdersHistoryStatisticsData_.f_SHIPPINGCOST, JR.toString(Me.getShippingCost()))
+        hashMap.put(storeFrontOrdersHistoryStatisticsData_.f_TAXES, JR.toString(Me.getTaxes()))
+        hashMap.put(storeFrontOrdersHistoryStatisticsData_.f_TOTAL, JR.toString(Me.getTotal()))
         Return hashMap
         End Function
     

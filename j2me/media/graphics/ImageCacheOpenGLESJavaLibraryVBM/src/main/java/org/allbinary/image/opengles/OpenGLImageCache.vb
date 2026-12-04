@@ -49,15 +49,15 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Sub update(ByVal gl As GL10)
-        Me.f_gl = gl
+        Public Overridable Overloads Sub update(ByVal gl_ As GL10)
+        Me.f_gl = gl_
         If True Then
             If True Then
             Dim index As Integer = Me.f_list.size() - 1
             Do While index >= 0
-                Dim openGLESImage As OpenGLESImage = (CType(Me.f_list.f_objectArray(index), OpenGLESImage))
-                If Not JR.same(openGLESImage, OpenGLESImage.f_NULL_OPENGL_IMAGE) Then
-                    openGLESImage.[set](gl)
+                Dim openGLESImage_ As OpenGLESImage = (CType(Me.f_list.f_objectArray(index), OpenGLESImage))
+                If Not JR.same(openGLESImage_, OpenGLESImage.f_NULL_OPENGL_IMAGE) Then
+                    openGLESImage_.[set](gl_)
                 End If
             jcontinue1:
                 index -= 1
@@ -81,25 +81,25 @@ Namespace AllBinary
         width = textureSize
         height = textureSize
         Dim image2 As Image = Me.f_imageCache.[get](caller, width, height)
-        Dim image As Image = Me.f_preResourceImageUtil.encapsulate(image2)
+        Dim image_ As Image = Me.f_preResourceImageUtil.encapsulate(image2)
         If True Then
-            If Not JR.same(image, NullImage.f_NULL_IMAGE) Then
-                Me.f_list.add(image)
+            If Not JR.same(image_, NullImage.f_NULL_IMAGE) Then
+                Me.f_list.add(image_)
             End If
         End If
-        Return image
+        Return image_
         End Function
     
 
-        Public Overloads Overrides Function createImageFromInputStream(ByVal key As Object, ByVal inputStream As InputStream) As Image
+        Public Overloads Overrides Function createImageFromInputStream(ByVal key As Object, ByVal inputStream_ As InputStream) As Image
         Dim cachedImage As Image = Me.f_imageCache.getWithKey(key)
-        Dim image As Image = Me.f_preResourceImageUtil.encapsulate(cachedImage)
+        Dim image_ As Image = Me.f_preResourceImageUtil.encapsulate(cachedImage)
         If True Then
-            If Not JR.same(image, NullImage.f_NULL_IMAGE) Then
-                Me.f_list.add(image)
+            If Not JR.same(image_, NullImage.f_NULL_IMAGE) Then
+                Me.f_list.add(image_)
             End If
         End If
-        Return image
+        Return image_
         End Function
     
 
@@ -108,15 +108,15 @@ Namespace AllBinary
         End Function
     
 
-        Public Overloads Overrides Sub init(ByVal image As Image)
+        Public Overloads Overrides Sub init(ByVal image_ As Image)
         Try
             If True Then
-                If Me.f_list.contains(image) Then
+                If Me.f_list.contains(image_) Then
                     Throw JR.toThrow(New JRuntimeException())
                 End If
-                Me.f_list.add(image)
+                Me.f_list.add(image_)
             End If
-            Me.f_renderer.add(image)
+            Me.f_renderer.add(image_)
         Catch jex1 As System.Exception
             Dim jt1 As Object = JR.throwable(jex1)
             If TypeOf jt1 Is JException Then

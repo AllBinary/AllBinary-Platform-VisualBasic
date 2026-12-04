@@ -25,11 +25,11 @@ Namespace AllBinary
         Public f_rotationAnimationInterface As IndexedAnimation
     
 
-        Public Sub New(ByVal ownerLayerInterface As AllBinaryLayer, ByVal gameInput As GameInput)
-            MyBase.New(ownerLayerInterface, gameInput)
+        Public Sub New(ByVal ownerLayerInterface As AllBinaryLayer, ByVal gameInput_ As GameInput)
+            MyBase.New(ownerLayerInterface, gameInput_)
         
-        Dim rotationAnimationInterfaceCompositeInterface As RotationAnimationInterfaceCompositeInterface = CType(Me.getOwnerLayerInterface(), RotationAnimationInterfaceCompositeInterface)
-        Me.f_rotationAnimationInterface = rotationAnimationInterfaceCompositeInterface.getRotationAnimationInterface()
+        Dim rotationAnimationInterfaceCompositeInterface_ As RotationAnimationInterfaceCompositeInterface = CType(Me.getOwnerLayerInterface(), RotationAnimationInterfaceCompositeInterface)
+        Me.f_rotationAnimationInterface = rotationAnimationInterfaceCompositeInterface_.getRotationAnimationInterface()
         Me.update()
         End Sub
     
@@ -42,15 +42,15 @@ Namespace AllBinary
 
         Public Overloads Sub update()
         If Me.f_currentRelativeAngle = 0 Then
-            Dim rotationAnimationInterface As RotationAnimationInterface = CType(Me.f_rotationAnimationInterface, RotationAnimationInterface)
-            Dim angleIncrementInfo As AngleIncrementInfo = rotationAnimationInterface.getAngleInfoP().getAngleIncrementInfo()
-            Dim rotationAnimationInterfaceCompositeInterface As RotationAnimationInterfaceCompositeInterface = CType(Me.getOwnerLayerInterface(), RotationAnimationInterfaceCompositeInterface)
-            rotationAnimationInterfaceCompositeInterface.setFrame(angleIncrementInfo.f_RIGHT_FRAME.intValue())
+            Dim rotationAnimationInterface_ As RotationAnimationInterface = CType(Me.f_rotationAnimationInterface, RotationAnimationInterface)
+            Dim angleIncrementInfo_ As AngleIncrementInfo = rotationAnimationInterface_.getAngleInfoP().getAngleIncrementInfo()
+            Dim rotationAnimationInterfaceCompositeInterface_ As RotationAnimationInterfaceCompositeInterface = CType(Me.getOwnerLayerInterface(), RotationAnimationInterfaceCompositeInterface)
+            rotationAnimationInterfaceCompositeInterface_.setFrame(angleIncrementInfo_.f_RIGHT_FRAME.intValue())
         ElseIf Me.f_currentRelativeAngle = 180 Then
-            Dim rotationAnimationInterface As RotationAnimationInterface = CType(Me.f_rotationAnimationInterface, RotationAnimationInterface)
-            Dim angleIncrementInfo As AngleIncrementInfo = rotationAnimationInterface.getAngleInfoP().getAngleIncrementInfo()
-            Dim rotationAnimationInterfaceCompositeInterface As RotationAnimationInterfaceCompositeInterface = CType(Me.getOwnerLayerInterface(), RotationAnimationInterfaceCompositeInterface)
-            rotationAnimationInterfaceCompositeInterface.setFrame(angleIncrementInfo.f_LEFT_FRAME.intValue())
+            Dim rotationAnimationInterface_ As RotationAnimationInterface = CType(Me.f_rotationAnimationInterface, RotationAnimationInterface)
+            Dim angleIncrementInfo_ As AngleIncrementInfo = rotationAnimationInterface_.getAngleInfoP().getAngleIncrementInfo()
+            Dim rotationAnimationInterfaceCompositeInterface_ As RotationAnimationInterfaceCompositeInterface = CType(Me.getOwnerLayerInterface(), RotationAnimationInterfaceCompositeInterface)
+            rotationAnimationInterfaceCompositeInterface_.setFrame(angleIncrementInfo_.f_LEFT_FRAME.intValue())
         End If
         End Sub
     End Class

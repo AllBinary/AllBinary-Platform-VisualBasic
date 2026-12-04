@@ -43,7 +43,7 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Sub processTick(ByVal allBinaryLayerManager As AllBinaryLayerManager)
+        Public Overridable Overloads Sub processTick(ByVal allBinaryLayerManager_ As AllBinaryLayerManager)
         End Sub
     
 

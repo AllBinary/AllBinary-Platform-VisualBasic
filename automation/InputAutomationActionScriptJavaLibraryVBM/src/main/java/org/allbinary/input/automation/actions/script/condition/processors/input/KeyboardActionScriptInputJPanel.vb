@@ -205,16 +205,16 @@ Namespace AllBinary
         Me.f_keyActionJButton.setText("Edit")
         Me.f_keyActionJButton.addActionListener(New KeyboardActionScriptInputJPanel_jAnon9(Me))
         Me.f_jLabel1.setText("Key:")
-        Dim layout As GroupLayout = New GroupLayout(Me)
-        Me.setLayout(layout)
-        layout.setHorizontalGroup(layout.createParallelGroup(GroupLayout.f_Alignment.f_LEADING).addGroup(layout.createSequentialGroup().addComponent(Me.f_jLabel1).addPreferredGap(LayoutStyle.f_ComponentPlacement.f_RELATED, 49, JShort.f_MAX_VALUE).addComponent(Me.f_keyActionJButton)))
-        layout.setVerticalGroup(layout.createParallelGroup(GroupLayout.f_Alignment.f_LEADING).addGroup(layout.createParallelGroup(GroupLayout.f_Alignment.f_BASELINE).addComponent(Me.f_jLabel1).addComponent(Me.f_keyActionJButton)))
+        Dim layout_ As GroupLayout = New GroupLayout(Me)
+        Me.setLayout(layout_)
+        layout_.setHorizontalGroup(layout_.createParallelGroup(GroupLayout.f_Alignment.f_LEADING).addGroup(layout_.createSequentialGroup().addComponent(Me.f_jLabel1).addPreferredGap(LayoutStyle.f_ComponentPlacement.f_RELATED, 49, JShort.f_MAX_VALUE).addComponent(Me.f_keyActionJButton)))
+        layout_.setVerticalGroup(layout_.createParallelGroup(GroupLayout.f_Alignment.f_LEADING).addGroup(layout_.createParallelGroup(GroupLayout.f_Alignment.f_BASELINE).addComponent(Me.f_jLabel1).addComponent(Me.f_keyActionJButton)))
         End Sub
     
 
-        Public Overloads Sub prependText(ByVal [integer] As Object)
-        If [integer] IsNot Nothing Then
-            Dim newKey As String = "&#" & JR.str(JR.toString([integer])) & ";"
+        Public Overloads Sub prependText(ByVal integer_ As Object)
+        If integer_ IsNot Nothing Then
+            Dim newKey As String = "&#" & JR.str(JR.toString(integer_)) & ";"
             Me.f_textJTextField.setText(JR.str(newKey) & JR.str(Me.f_textJTextField.getText()))
         End If
         End Sub
@@ -243,8 +243,8 @@ Namespace AllBinary
     
 
         Public Overloads Sub keyNameJComboBoxActionPerformed(ByVal evt As ActionEvent)
-        Dim [integer] As Object = Me.getSelectedKey()
-        Me.prependText([integer])
+        Dim integer_ As Object = Me.getSelectedKey()
+        Me.prependText(integer_)
         Me.f_keyIntegerJComboBox.setSelectedIndex(Me.f_keyNameJComboBox.getSelectedIndex())
         End Sub
     

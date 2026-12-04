@@ -29,9 +29,9 @@ Namespace AllBinary
     
 
         Public Overridable Overloads Function compare(ByVal anyType As Object, ByVal object2 As Object) As Integer
-        Dim [string] As String = CType(anyType, String)
+        Dim string_ As String = CType(anyType, String)
         Dim string2 As String = CType(object2, String)
-        Return JString.compareTo([string], string2)
+        Return JString.compareTo(string_, string2)
         End Function
 
         Private Function jimpl_Comparator_compare_1(ByVal jp0 As Object, ByVal jp1 As Object) As Integer Implements Comparator.compare

@@ -24,16 +24,16 @@ Namespace AllBinary
         Inherits HealthBarAnimation
     
 
-        Public Sub New(ByVal layerInterface As AllBinaryLayer, ByVal location As Integer)
-            MyBase.New(layerInterface, location)
+        Public Sub New(ByVal layerInterface_ As AllBinaryLayer, ByVal location As Integer)
+            MyBase.New(layerInterface_, location)
         
         End Sub
     
 
-        Public Overloads Overrides Sub paintXY(ByVal graphics As Graphics, ByVal x As Integer, ByVal y As Integer)
+        Public Overloads Overrides Sub paintXY(ByVal graphics_ As Graphics, ByVal x As Integer, ByVal y As Integer)
         Dim ax As Integer = Me.f_allbinaryLayer.getViewPosition().getX()
-        Me.f_basicSetColorUtil.setBasicColorP3(graphics, Me.f_basicColor, Me.f_colorP)
-        graphics.fillRect(ax, Me.getY() - 1, Me.f_x2, Me.f_thickness)
+        Me.f_basicSetColorUtil.setBasicColorP3(graphics_, Me.f_basicColor, Me.f_colorP)
+        graphics_.fillRect(ax, Me.getY() - 1, Me.f_x2, Me.f_thickness)
         End Sub
     End Class
 

@@ -127,8 +127,8 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Function isEmpty(ByVal [string] As String) As Boolean
-        If (Me.f_tsUtil.compareTo([string], Me.f_stringUtil.f_NULL_STRING) <> 0) AndAlso (Me.f_tsUtil.compareTo([string], Me.f_stringUtil.f_EMPTY_STRING) <> 0) Then
+        Public Overridable Overloads Function isEmpty(ByVal string_ As String) As Boolean
+        If (Me.f_tsUtil.compareTo(string_, Me.f_stringUtil.f_NULL_STRING) <> 0) AndAlso (Me.f_tsUtil.compareTo(string_, Me.f_stringUtil.f_EMPTY_STRING) <> 0) Then
             Return False
         Else
             Return True

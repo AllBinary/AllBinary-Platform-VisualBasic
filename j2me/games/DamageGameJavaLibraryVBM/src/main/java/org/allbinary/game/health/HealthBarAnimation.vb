@@ -33,17 +33,17 @@ Namespace AllBinary
         End Sub
     
 
-        Public Sub New(ByVal layerInterface As AllBinaryLayer, ByVal location As Integer)
+        Public Sub New(ByVal layerInterface_ As AllBinaryLayer, ByVal location As Integer)
             Me.jfields_HealthBarAnimation()
-        Me.f_allbinaryLayer = layerInterface
+        Me.f_allbinaryLayer = layerInterface_
         Me.f_location = location
-        Dim basicHudFactory As BasicHudFactory = BasicHudFactory.getInstance()
-        If (Me.f_location <> basicHudFactory.f_TOPLEFT) AndAlso (Me.f_location <> basicHudFactory.f_BOTTOMLEFT) Then
+        Dim basicHudFactory_ As BasicHudFactory = BasicHudFactory.getInstance()
+        If (Me.f_location <> basicHudFactory_.f_TOPLEFT) AndAlso (Me.f_location <> basicHudFactory_.f_BOTTOMLEFT) Then
             Throw JR.toThrow(New JException("Location Not Valid"))
         End If
-        If layerInterface.getWidth() > 40 Then
+        If layerInterface_.getWidth() > 40 Then
             Me.f_thickness = 3
-        ElseIf layerInterface.getWidth() > 20 Then
+        ElseIf layerInterface_.getWidth() > 20 Then
             Me.f_thickness = 2
         Else
             Me.f_thickness = 1
@@ -71,10 +71,10 @@ Namespace AllBinary
     
 
         Public Overridable Overloads Function getY() As Integer
-        Dim basicHudFactory As BasicHudFactory = BasicHudFactory.getInstance()
-        If Me.f_location = basicHudFactory.f_TOPLEFT Then
+        Dim basicHudFactory_ As BasicHudFactory = BasicHudFactory.getInstance()
+        If Me.f_location = basicHudFactory_.f_TOPLEFT Then
             Return Me.f_allbinaryLayer.getViewPosition().getY() - 4
-        ElseIf Me.f_location = basicHudFactory.f_BOTTOMLEFT Then
+        ElseIf Me.f_location = basicHudFactory_.f_BOTTOMLEFT Then
             Return Me.f_allbinaryLayer.getViewPosition().getY2() + 4
         End If
         Return -1

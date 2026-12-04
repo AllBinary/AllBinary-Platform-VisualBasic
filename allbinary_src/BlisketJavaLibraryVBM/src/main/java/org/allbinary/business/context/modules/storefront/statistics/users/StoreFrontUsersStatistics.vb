@@ -26,17 +26,17 @@ Namespace AllBinary
         Public f_totalUsersByRoleHashMap As HashMap
     
 
-        Public Sub New(ByVal storeFrontInterface As StoreFrontInterface)
+        Public Sub New(ByVal storeFrontInterface_ As StoreFrontInterface)
         Me.f_totalUsersByRoleHashMap = StdUtil.getInstance().createHashMap()
-        Dim userEntityInterface As UserEntityInterface = UserEntityFactory.getInstance()
-        Dim userVector As BasicArrayList = userEntityInterface.getCustomers()
+        Dim userEntityInterface_ As UserEntityInterface = UserEntityFactory.getInstance()
+        Dim userVector As BasicArrayList = userEntityInterface_.getCustomers()
         Me.f_totalNumberOfUsers = JR.boxLong(userVector.size())
         Dim size As Integer = userVector.size()
         If True Then
         Dim index As Integer = 0
         Do While index < size
-            Dim userInterface As UserInterface = CType(userVector.[get](index), UserInterface)
-            Dim nextUserRole As UserRole = userInterface.getRole()
+            Dim userInterface_ As UserInterface = CType(userVector.[get](index), UserInterface)
+            Dim nextUserRole As UserRole = userInterface_.getRole()
             Dim currentNumberOfUsersForRole As Object = Me.getNewTotal(nextUserRole)
             Me.f_totalUsersByRoleHashMap.put(nextUserRole, currentNumberOfUsersForRole)
         jcontinue1:
@@ -47,8 +47,8 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overloads Function getNewTotal(ByVal userRole As UserRole) As Object
-        Dim numberOfUsersForRoleLong As Object = CObj(Me.f_totalUsersByRoleHashMap.[get](userRole))
+        Public Overloads Function getNewTotal(ByVal userRole_ As UserRole) As Object
+        Dim numberOfUsersForRoleLong As Object = CObj(Me.f_totalUsersByRoleHashMap.[get](userRole_))
         If numberOfUsersForRoleLong Is Nothing Then
             numberOfUsersForRoleLong = JR.boxLong(0)
         End If

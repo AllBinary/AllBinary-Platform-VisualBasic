@@ -28,9 +28,9 @@ Namespace AllBinary
         End Sub
     
 
-        Public Shared Overloads Function getCenterPoint(ByVal rectangle As Rectangle) As Point
-        Dim x As Double = rectangle.getX() + (rectangle.getWidth() / PointHelper.f_two)
-        Dim y As Double = rectangle.getY() + (rectangle.getHeight() / PointHelper.f_two)
+        Public Shared Overloads Function getCenterPoint(ByVal rectangle_ As Rectangle) As Point
+        Dim x As Double = rectangle_.getX() + (rectangle_.getWidth() / PointHelper.f_two)
+        Dim y As Double = rectangle_.getY() + (rectangle_.getHeight() / PointHelper.f_two)
         Return PointFactory.getInstance(JR.d2i(x), JR.d2i(y))
         End Function
     End Class

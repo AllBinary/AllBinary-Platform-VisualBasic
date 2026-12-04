@@ -30,16 +30,16 @@ Namespace AllBinary
         End Sub
     
 
-        Public Sub New(ByVal abeClientInformation As AbeClientInformationInterface, ByVal transformInfoInterface As TransformInfoInterface)
-            MyBase.New(transformInfoInterface)
+        Public Sub New(ByVal abeClientInformation As AbeClientInformationInterface, ByVal transformInfoInterface_ As TransformInfoInterface)
+            MyBase.New(transformInfoInterface_)
             Me.jfields_GenericStoreTransformInfoObjectConfig()
         
         Me.f_abeClientInformation = abeClientInformation
         End Sub
     
 
-        Public Sub New(ByVal abeClientInformation As AbeClientInformationInterface, ByVal transformInfoInterface As TransformInfoInterface, ByVal document As Document)
-            MyBase.New(transformInfoInterface, document)
+        Public Sub New(ByVal abeClientInformation As AbeClientInformationInterface, ByVal transformInfoInterface_ As TransformInfoInterface, ByVal document_ As Document)
+            MyBase.New(transformInfoInterface_, document_)
             Me.jfields_GenericStoreTransformInfoObjectConfig()
         
         Me.f_abeClientInformation = abeClientInformation
@@ -47,8 +47,8 @@ Namespace AllBinary
         End Sub
     
 
-        Public Sub New(ByVal abeClientInformation As AbeClientInformationInterface, ByVal transformInfoInterface As TransformInfoInterface, ByVal name As String, ByVal type As String)
-            MyBase.New(transformInfoInterface, name, type)
+        Public Sub New(ByVal abeClientInformation As AbeClientInformationInterface, ByVal transformInfoInterface_ As TransformInfoInterface, ByVal name As String, ByVal type As String)
+            MyBase.New(transformInfoInterface_, name, type)
             Me.jfields_GenericStoreTransformInfoObjectConfig()
         
         Me.f_abeClientInformation = abeClientInformation
@@ -77,10 +77,10 @@ Namespace AllBinary
         Public Overloads Function createReplaceHashMap(ByVal transformInfoHttpStoreInterface As TransformInfoHttp, ByVal objectConfigDocumentString As String) As HashMap
         Dim storeName As String = transformInfoHttpStoreInterface.getStoreName()
         Dim hashMap As HashMap = Me.createHashMap(transformInfoHttpStoreInterface, objectConfigDocumentString)
-        Dim transformInfoObjectConfigData As TransformInfoObjectConfigData = TransformInfoObjectConfigData.getInstance()
-        hashMap.put(JR.str(transformInfoObjectConfigData.f_VARKEY) & JR.str(StoreFrontData.getInstance().f_NAME), storeName)
+        Dim transformInfoObjectConfigData_ As TransformInfoObjectConfigData = TransformInfoObjectConfigData.getInstance()
+        hashMap.put(JR.str(transformInfoObjectConfigData_.f_VARKEY) & JR.str(StoreFrontData.getInstance().f_NAME), storeName)
         Dim pageName As String = TransformTemplateCustomizerUtil.getInstance().getPageNameHack(Me.getTransformInfoInterface().getName(), storeName)
-        hashMap.put(JR.str(transformInfoObjectConfigData.f_VARKEY) & JR.str(TransformInfoData.getInstance().f_PARTIAL), pageName)
+        hashMap.put(JR.str(transformInfoObjectConfigData_.f_VARKEY) & JR.str(TransformInfoData.getInstance().f_PARTIAL), pageName)
         Return hashMap
         End Function
     
@@ -109,8 +109,8 @@ Namespace AllBinary
     
 
         Public Overloads Function generate(ByVal objectConfigDocumentString As String, ByVal hashMap As HashMap) As Document
-        Dim replace As Replace = New Replace(hashMap)
-        Dim newObjectConfigDocument As Document = DomDocumentHelper.create(replace.all(objectConfigDocumentString))
+        Dim replace_ As Replace = New Replace(hashMap)
+        Dim newObjectConfigDocument As Document = DomDocumentHelper.create(replace_.all(objectConfigDocumentString))
         If LogConfigTypes.f_LOGGING.contains(LogConfigTypeFactory.getInstance().f_VIEW) Then
             Me.f_logUtil.putF("Final ObjectConfig: " & JR.str(XmlDocumentHelper.toString(newObjectConfigDocument)), Me, "generate()")
         End If

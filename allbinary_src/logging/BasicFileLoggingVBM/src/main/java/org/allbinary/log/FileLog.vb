@@ -76,12 +76,12 @@ Namespace AllBinary
 
         Public Shared Overloads Function createLogFileBackup() As Boolean
         Try
-            Dim stringMaker As StringMaker = New StringMaker()
-            FileLog.f_logFileBak = New File(FileLog.f_logPath, JR.toString(stringMaker.append(FileLog.f_backupFileName).append(CommonSeps.getInstance().f_PERIOD).appendint(FileLog.f_backupIndex)))
+            Dim stringMaker_ As StringMaker = New StringMaker()
+            FileLog.f_logFileBak = New File(FileLog.f_logPath, JR.toString(stringMaker_.append(FileLog.f_backupFileName).append(CommonSeps.getInstance().f_PERIOD).appendint(FileLog.f_backupIndex)))
             Do While FileLog.f_logFileBak.isFile()
                 FileLog.f_backupIndex += 1
-                stringMaker.delete(0, stringMaker.length())
-                FileLog.f_logFileBak = New File(FileLog.f_logPath, JR.toString(stringMaker.append(FileLog.f_backupFileName).append(CommonSeps.getInstance().f_PERIOD).appendint(FileLog.f_backupIndex)))
+                stringMaker_.delete(0, stringMaker_.length())
+                FileLog.f_logFileBak = New File(FileLog.f_logPath, JR.toString(stringMaker_.append(FileLog.f_backupFileName).append(CommonSeps.getInstance().f_PERIOD).appendint(FileLog.f_backupIndex)))
             jcontinue1:
             Loop
             jbreak1:
@@ -118,7 +118,7 @@ Namespace AllBinary
         End Function
     
 
-        Public Shared Overloads Function put(ByVal specialMessage As String, ByVal anyType As Object, ByVal functionName As String, ByVal exception As JThrowable) As String
+        Public Shared Overloads Function put(ByVal specialMessage As String, ByVal anyType As Object, ByVal functionName As String, ByVal exception_ As JThrowable) As String
         Try
             If FileLog.f_firstTime = True Then
                 FileLog.createLogFileBackup()
@@ -142,7 +142,7 @@ Namespace AllBinary
             If JR.getClass(anyType) IsNot Nothing Then
             className = JString.newString(JR.getClass(anyType))
             End If
-            Dim message As String = LogFormatUtil.getInstance().[get](className, functionName, specialMessage, exception)
+            Dim message As String = LogFormatUtil.getInstance().[get](className, functionName, specialMessage, exception_)
             FileLog.f_fileOut.write(message, 0, JString.length(message))
             FileLog.f_fileOut.newLine()
             FileLog.f_fileOut.flush()
@@ -164,7 +164,7 @@ Namespace AllBinary
         End Function
     
 
-        Public Shared Overloads Function put(ByVal specialMessage As String, ByVal className As String, ByVal functionName As String, ByVal exception As JException) As String
+        Public Shared Overloads Function put(ByVal specialMessage As String, ByVal className As String, ByVal functionName As String, ByVal exception_ As JException) As String
         Try
             If FileLog.f_firstTime = True Then
                 FileLog.createLogFileBackup()
@@ -184,7 +184,7 @@ Namespace AllBinary
             If specialMessage Is Nothing Then
             specialMessage = JString.newString(FileLog.f_stringUtil.f_NULL_STRING)
             End If
-            Dim message As String = LogFormatUtil.getInstance().[get](className, functionName, specialMessage, exception)
+            Dim message As String = LogFormatUtil.getInstance().[get](className, functionName, specialMessage, exception_)
             FileLog.f_fileOut.write(message, 0, JString.length(message))
             FileLog.f_fileOut.newLine()
             FileLog.f_fileOut.flush()

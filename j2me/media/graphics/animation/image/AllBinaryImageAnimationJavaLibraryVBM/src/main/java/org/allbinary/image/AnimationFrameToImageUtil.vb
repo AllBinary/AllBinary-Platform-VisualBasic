@@ -36,23 +36,23 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Function getInstanceTranslate(ByVal width As Integer, ByVal height As Integer, ByVal animationInterface As Animation) As Image
-        Dim image As Image = GameFeatureImageCacheFactory.getInstance().[get](JR.getClass(AnimationFrameToImageUtil.f_instance), ((width * 3) >> 1), ((height * 3) >> 1))
-        Dim graphics As Graphics = image.getGraphics()
+        Public Overridable Overloads Function getInstanceTranslate(ByVal width As Integer, ByVal height As Integer, ByVal animationInterface_ As Animation) As Image
+        Dim image_ As Image = GameFeatureImageCacheFactory.getInstance().[get](JR.getClass(AnimationFrameToImageUtil.f_instance), ((width * 3) >> 1), ((height * 3) >> 1))
+        Dim graphics_ As Graphics = image_.getGraphics()
         Dim tranlateX As Integer = (width >> 2)
         Dim tranlateY As Integer = (height >> 2)
-        graphics.translate(tranlateX, tranlateY)
-        animationInterface.paintXY(graphics, 0, 0)
-        graphics.translate(-(tranlateX), -(tranlateY))
-        Return image
+        graphics_.translate(tranlateX, tranlateY)
+        animationInterface_.paintXY(graphics_, 0, 0)
+        graphics_.translate(-(tranlateX), -(tranlateY))
+        Return image_
         End Function
     
 
-        Public Overridable Overloads Function getInstanceWH(ByVal width As Integer, ByVal height As Integer, ByVal animationInterface As Animation) As Image
-        Dim image As Image = GameFeatureImageCacheFactory.getInstance().[get](JR.getClass(AnimationFrameToImageUtil.f_instance), width, height)
-        Dim graphics As Graphics = image.getGraphics()
-        animationInterface.paintXY(graphics, 0, 0)
-        Return image
+        Public Overridable Overloads Function getInstanceWH(ByVal width As Integer, ByVal height As Integer, ByVal animationInterface_ As Animation) As Image
+        Dim image_ As Image = GameFeatureImageCacheFactory.getInstance().[get](JR.getClass(AnimationFrameToImageUtil.f_instance), width, height)
+        Dim graphics_ As Graphics = image_.getGraphics()
+        animationInterface_.paintXY(graphics_, 0, 0)
+        Return image_
         End Function
     End Class
 

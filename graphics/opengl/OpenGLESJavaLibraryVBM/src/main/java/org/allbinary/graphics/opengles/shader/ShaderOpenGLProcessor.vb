@@ -16,23 +16,23 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Sub process0(ByVal gl As GL10)
+        Public Overridable Overloads Sub process0(ByVal gl_ As GL10)
         End Sub
     
 
-        Public Overridable Overloads Sub process1(ByVal gl As GL10)
+        Public Overridable Overloads Sub process1(ByVal gl_ As GL10)
         End Sub
     
 
-        Public Overloads Overrides Sub process(ByVal gl As GL10)
+        Public Overloads Overrides Sub process(ByVal gl_ As GL10)
         End Sub
     
 
-        Public Overridable Overloads Sub process2(ByVal gl As GL10)
+        Public Overridable Overloads Sub process2(ByVal gl_ As GL10)
         End Sub
     
 
-        Public Overridable Overloads Sub process3(ByVal gl As GL10)
+        Public Overridable Overloads Sub process3(ByVal gl_ As GL10)
         End Sub
     End Class
 

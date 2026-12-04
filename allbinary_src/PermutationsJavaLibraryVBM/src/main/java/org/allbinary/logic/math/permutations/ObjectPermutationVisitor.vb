@@ -38,12 +38,12 @@ Namespace AllBinary
     
 
         Public Overridable Overloads Sub print(ByVal data As Object(), ByVal stringBuilder As StringMaker)
-        Dim tsUtil As TsUtil = TsUtil.getInstance()
+        Dim tsUtil_ As TsUtil = TsUtil.getInstance()
         Dim size As Integer = data.Length
         If True Then
         Dim i As Integer = 0
         Do While i < size
-            stringBuilder.appendint(tsUtil.hashCode(data(i)))
+            stringBuilder.appendint(tsUtil_.hashCode(data(i)))
             stringBuilder.append(CommonSeps.getInstance().f_SPACE)
         jcontinue1:
             i += 1

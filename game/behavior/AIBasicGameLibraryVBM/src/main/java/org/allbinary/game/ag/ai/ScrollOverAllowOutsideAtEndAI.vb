@@ -24,13 +24,13 @@ Namespace AllBinary
         Inherits BasicAI
     
 
-        Public Sub New(ByVal ownerLayerInterface As AllBinaryLayer, ByVal gameInput As GameInput)
-            MyBase.New(ownerLayerInterface, gameInput)
+        Public Sub New(ByVal ownerLayerInterface As AllBinaryLayer, ByVal gameInput_ As GameInput)
+            MyBase.New(ownerLayerInterface, gameInput_)
         
         End Sub
     
 
-        Public Overloads Overrides Sub processAI(ByVal allBinaryLayerManager As AllBinaryLayerManager)
+        Public Overloads Overrides Sub processAI(ByVal allBinaryLayerManager_ As AllBinaryLayerManager)
         Dim ownerLayerInterface As AllBinaryLayer = Me.getOwnerLayerInterface()
         Dim x As Integer = ownerLayerInterface.getXP()
         Dim y As Integer = ownerLayerInterface.getYP()

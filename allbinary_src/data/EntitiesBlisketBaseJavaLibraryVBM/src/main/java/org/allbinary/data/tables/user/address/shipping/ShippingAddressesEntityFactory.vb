@@ -50,9 +50,9 @@ Namespace AllBinary
             Dim jt1 As Object = JR.throwable(jex1)
             If TypeOf jt1 Is JException Then
                 Dim e As JException = jt1
-            Dim commonStrings As CommonStrings = CommonStrings.getInstance()
+            Dim commonStrings_ As CommonStrings = CommonStrings.getInstance()
             If LogConfigTypes.f_LOGGING.contains(LogConfigTypeFactory.getInstance().f_ENTITYFACTORYERROR) Then
-                Me.f_logUtil.put(commonStrings.f_EXCEPTION, Me, "getShippingAddressesEntityInstance()", e)
+                Me.f_logUtil.put(commonStrings_.f_EXCEPTION, Me, "getShippingAddressesEntityInstance()", e)
             End If
             Return Nothing
             Else

@@ -21,13 +21,13 @@ Imports Microsoft.VisualBasic
 Namespace AllBinary
 
     Public Interface PaymentTransactionInterfaceFactoryInterface
-        Overloads Function getInstance(ByVal orderHistory As OrderHistory) As PaymentTransactionInterface
-        Overloads Function getSaleTransaction(ByVal tenderType As TenderType) As PaymentTransactionInterface
-        Overloads Function getCreditTransaction(ByVal tenderType As TenderType) As PaymentTransactionInterface
-        Overloads Function getAuthorizationTransaction(ByVal tenderType As TenderType) As PaymentTransactionInterface
-        Overloads Function getCaptureDelayedTransaction(ByVal tenderType As TenderType) As PaymentTransactionInterface
-        Overloads Function getVoidTransaction(ByVal tenderType As TenderType) As PaymentTransactionInterface
-        Overloads Function getInquiryTransaction(ByVal tenderType As TenderType) As PaymentTransactionInterface
+        Overloads Function getInstance(ByVal orderHistory_ As OrderHistory) As PaymentTransactionInterface
+        Overloads Function getSaleTransaction(ByVal tenderType_ As TenderType) As PaymentTransactionInterface
+        Overloads Function getCreditTransaction(ByVal tenderType_ As TenderType) As PaymentTransactionInterface
+        Overloads Function getAuthorizationTransaction(ByVal tenderType_ As TenderType) As PaymentTransactionInterface
+        Overloads Function getCaptureDelayedTransaction(ByVal tenderType_ As TenderType) As PaymentTransactionInterface
+        Overloads Function getVoidTransaction(ByVal tenderType_ As TenderType) As PaymentTransactionInterface
+        Overloads Function getInquiryTransaction(ByVal tenderType_ As TenderType) As PaymentTransactionInterface
     End Interface
 
 End Namespace

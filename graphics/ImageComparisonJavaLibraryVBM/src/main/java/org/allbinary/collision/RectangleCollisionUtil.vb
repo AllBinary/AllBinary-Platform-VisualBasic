@@ -27,8 +27,8 @@ Namespace AllBinary
         End Sub
     
 
-        Public Shared Overloads Function isCollision(ByVal rectangle As Rectangle, ByVal point As GPoint) As Boolean
-        If (((point.getX() > ((rectangle.f_x) + rectangle.getWidth())) OrElse (point.getY() > ((rectangle.f_y) + rectangle.getHeight()))) OrElse (point.getX() < rectangle.f_x)) OrElse (point.getY() < rectangle.f_y) Then
+        Public Shared Overloads Function isCollision(ByVal rectangle_ As Rectangle, ByVal point As GPoint) As Boolean
+        If (((point.getX() > ((rectangle_.f_x) + rectangle_.getWidth())) OrElse (point.getY() > ((rectangle_.f_y) + rectangle_.getHeight()))) OrElse (point.getX() < rectangle_.f_x)) OrElse (point.getY() < rectangle_.f_y) Then
             Return False
         Else
             Return True

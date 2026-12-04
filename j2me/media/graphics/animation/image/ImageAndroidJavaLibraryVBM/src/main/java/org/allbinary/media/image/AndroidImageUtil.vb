@@ -38,28 +38,28 @@ Namespace AllBinary
 
         Public Overridable Overloads Sub paintBitmap(ByVal bitmap As Bitmap, ByVal originalBitmap As Bitmap, ByVal paint As Paint)
         bitmap.eraseColor(Color.f_TRANSPARENT)
-        Dim canvas As Canvas = New Canvas()
-        canvas.setBitmap(bitmap)
-        canvas.drawBitmap(originalBitmap, 0.0F, 0.0F, paint)
+        Dim canvas_ As Canvas = New Canvas()
+        canvas_.setBitmap(bitmap)
+        canvas_.drawBitmap(originalBitmap, 0.0F, 0.0F, paint)
         End Sub
     
 
-        Public Overridable Overloads Sub paint(ByVal image As Image, ByVal originalImage As Image, ByVal paint_ As Paint)
-        Dim androidImage As AndroidImageInterface = CType(image, AndroidImageInterface)
+        Public Overridable Overloads Sub paint(ByVal image_ As Image, ByVal originalImage As Image, ByVal paint_ As Paint)
+        Dim androidImage As AndroidImageInterface = CType(image_, AndroidImageInterface)
         androidImage.getBitmap().eraseColor(Color.f_TRANSPARENT)
-        Dim canvas As Canvas = androidImage.getCanvas()
+        Dim canvas_ As Canvas = androidImage.getCanvas()
         Dim originalAndroidImage As AndroidImageInterface = CType(originalImage, AndroidImageInterface)
-        canvas.drawBitmap(originalAndroidImage.getBitmap(), 0.0F, 0.0F, paint_)
+        canvas_.drawBitmap(originalAndroidImage.getBitmap(), 0.0F, 0.0F, paint_)
         End Sub
     
 
-        Public Overridable Overloads Sub rotate(ByVal image As Image, ByVal originalImage As Image, ByVal matrix As Matrix, ByVal paint As Paint)
-        Dim androidImage As AndroidImageInterface = CType(image, AndroidImageInterface)
+        Public Overridable Overloads Sub rotate(ByVal image_ As Image, ByVal originalImage As Image, ByVal matrix_ As Matrix, ByVal paint As Paint)
+        Dim androidImage As AndroidImageInterface = CType(image_, AndroidImageInterface)
         androidImage.getBitmap().eraseColor(Color.f_TRANSPARENT)
-        Dim canvas As Canvas = androidImage.getCanvas()
-        canvas.concat(matrix)
+        Dim canvas_ As Canvas = androidImage.getCanvas()
+        canvas_.concat(matrix_)
         Dim originalAndroidImage As AndroidImageInterface = CType(originalImage, AndroidImageInterface)
-        canvas.drawBitmap(originalAndroidImage.getBitmap(), 0.0F, 0.0F, paint)
+        canvas_.drawBitmap(originalAndroidImage.getBitmap(), 0.0F, 0.0F, paint)
         End Sub
     End Class
 

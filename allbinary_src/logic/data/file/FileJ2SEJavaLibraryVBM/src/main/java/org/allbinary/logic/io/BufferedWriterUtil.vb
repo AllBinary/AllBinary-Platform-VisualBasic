@@ -49,10 +49,10 @@ Namespace AllBinary
     
 
         Public Overridable Overloads Sub overwrite(ByVal path As String, ByVal data As String)
-        Dim abFile As AbFile = AbFile.createAbFile(path)
-        If abFile.exists() Then
+        Dim abFile_ As AbFile = AbFile.createAbFile(path)
+        If abFile_.exists() Then
             Me.f_logUtil.putF(JR.str(Me.f_REMOVING_OLD) & JR.str(path), Me, Me.f_commonStrings.f_CREATE)
-            abFile.delete()
+            abFile_.delete()
         Else
             Dim name As String = AbPathData.getInstance().removeNameFromPath(path)
             Dim abFileDirectory As AbFile = AbFile.createAbFile(name)
@@ -65,16 +65,16 @@ Namespace AllBinary
                 Me.f_logUtil.putF(JR.toString(stringBuilder.append(Me.f_commonLabels.f_RESULT_).appendboolean(result)), Me, Me.f_commonStrings.f_CREATE)
             End If
         End If
-        Me.write(abFile, data)
+        Me.write(abFile_, data)
         End Sub
     
 
-        Public Overridable Overloads Sub overwrite(ByVal abFile As AbFile, ByVal data As String)
-        If abFile.exists() Then
-            Me.f_logUtil.putF(JR.str(Me.f_REMOVING_OLD) & JR.str(abFile.getPath()), Me, Me.f_commonStrings.f_CREATE)
-            abFile.delete()
+        Public Overridable Overloads Sub overwrite(ByVal abFile_ As AbFile, ByVal data As String)
+        If abFile_.exists() Then
+            Me.f_logUtil.putF(JR.str(Me.f_REMOVING_OLD) & JR.str(abFile_.getPath()), Me, Me.f_commonStrings.f_CREATE)
+            abFile_.delete()
         Else
-            Dim name As String = AbPathData.getInstance().removeNameFromPath(abFile.getAbsolutePath())
+            Dim name As String = AbPathData.getInstance().removeNameFromPath(abFile_.getAbsolutePath())
             Dim abFileDirectory As AbFile = AbFile.createAbFile(name)
             If abFileDirectory.exists() Then
             Else
@@ -85,12 +85,12 @@ Namespace AllBinary
                 Me.f_logUtil.putF(JR.toString(stringBuilder.append(Me.f_commonLabels.f_RESULT_).appendboolean(result)), Me, Me.f_commonStrings.f_CREATE)
             End If
         End If
-        Me.write(abFile, data)
+        Me.write(abFile_, data)
         End Sub
     
 
-        Public Overridable Overloads Sub write(ByVal abFile As AbFile, ByVal data As String)
-        Dim fileOut As BufferedWriter = New BufferedWriter(New FileWriter(AbFileNativeUtil.[get](abFile)))
+        Public Overridable Overloads Sub write(ByVal abFile_ As AbFile, ByVal data As String)
+        Dim fileOut As BufferedWriter = New BufferedWriter(New FileWriter(AbFileNativeUtil.[get](abFile_)))
         fileOut.write(data, 0, JString.length(data))
         fileOut.newLine()
         fileOut.flush()

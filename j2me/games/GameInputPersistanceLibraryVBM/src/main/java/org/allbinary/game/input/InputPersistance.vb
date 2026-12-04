@@ -39,45 +39,45 @@ Namespace AllBinary
     
 
         Public Overridable Overloads Sub loadAll(ByVal abeClientInformation As AbeClientInformationInterface)
-        Dim recordStore As RecordStore = NullRecordStore.f_NULL_RECORD_STORE
+        Dim recordStore_ As RecordStore = NullRecordStore.f_NULL_RECORD_STORE
         Try
-            recordStore = RecordStore.openRecordStore(Me.getRecordId(abeClientInformation), True)
-            Dim recordEnum As RecordEnumeration = recordStore.enumerateRecords(NullRecordFilter.f_NULL_RECORD_FILTER, NullRecordComparator.f_NULL_RECORD_COMPARATOR, True)
+            recordStore_ = RecordStore.openRecordStore(Me.getRecordId(abeClientInformation), True)
+            Dim recordEnum As RecordEnumeration = recordStore_.enumerateRecords(NullRecordFilter.f_NULL_RECORD_FILTER, NullRecordComparator.f_NULL_RECORD_COMPARATOR, True)
             Dim gameActionInputId As Long = 0L
             Dim inputId As Long = 0L
             Dim gameActionInput As Input = Nothing
-            Dim input As Input = Nothing
-            Dim hashtable As ABHashtable = Nothing
+            Dim input_ As Input = Nothing
+            Dim hashtable_ As ABHashtable = Nothing
             Dim gameKeyFactory As GameKeyMappingFactory = GameKeyMappingFactory.getInstance()
             Dim stringBuffer As StringMaker = New StringMaker()
-            Dim inputFactory As InputFactory = InputFactory.getInstance()
-            Dim smallIntegerSingletonFactory As SmallIntegerSingletonFactory = SmallIntegerSingletonFactory.getInstance()
-            Dim stdUtil As StdUtil = StdUtil.getInstance()
+            Dim inputFactory_ As InputFactory = InputFactory.getInstance()
+            Dim smallIntegerSingletonFactory_ As SmallIntegerSingletonFactory = SmallIntegerSingletonFactory.getInstance()
+            Dim stdUtil_ As StdUtil = StdUtil.getInstance()
             Dim recordAsBytes As SByte() = Nothing
-            Dim byteArrayInputStream As ByteArrayInputStream = Nothing
-            Dim inputStream As DataInputStream = Nothing
+            Dim byteArrayInputStream_ As ByteArrayInputStream = Nothing
+            Dim inputStream_ As DataInputStream = Nothing
             Do While recordEnum.hasNextElement()
-                Dim id As Integer = recordEnum.nextRecordId()
+                Dim id_ As Integer = recordEnum.nextRecordId()
                 stringBuffer.delete(0, stringBuffer.length())
-                Me.f_logUtil.putF(JR.toString(stringBuffer.append(Me.f_persistanceStrings.f_LOADING_ID).appendint(id)), Me, Me.f_persistanceStrings.f_LOAD_ALL)
-                recordAsBytes = Me.f_tsUtil.getRecord(recordStore, id)
+                Me.f_logUtil.putF(JR.toString(stringBuffer.append(Me.f_persistanceStrings.f_LOADING_ID).appendint(id_)), Me, Me.f_persistanceStrings.f_LOAD_ALL)
+                recordAsBytes = Me.f_tsUtil.getRecord(recordStore_, id_)
                 If recordAsBytes IsNot Nothing Then
-                    byteArrayInputStream = New ByteArrayInputStream(recordAsBytes)
-                    inputStream = New DataInputStream(byteArrayInputStream)
-                    hashtable = stdUtil.createHashtable()
+                    byteArrayInputStream_ = New ByteArrayInputStream(recordAsBytes)
+                    inputStream_ = New DataInputStream(byteArrayInputStream_)
+                    hashtable_ = stdUtil_.createHashtable()
                     Dim value As Integer = 0
-                    Do While inputStream.available() > 0
-                        Dim gameActionInputIdAsString As String = inputStream.readUTF()
+                    Do While inputStream_.available() > 0
+                        Dim gameActionInputIdAsString As String = inputStream_.readUTF()
                         value = JInteger.parseInt(gameActionInputIdAsString)
                         gameActionInputId = CLng(value)
-                        inputStream.readUTF()
-                        value = JInteger.parseInt(inputStream.readUTF())
+                        inputStream_.readUTF()
+                        value = JInteger.parseInt(inputStream_.readUTF())
                         inputId = CLng(value)
                         gameActionInput = gameKeyFactory.getGameKey(CInt(gameActionInputId))
-                        input = inputFactory.getInstanceById(CInt(inputId))
-                        If (JR.same(input, inputFactory.f_NO_INPUT)) OrElse (gameActionInput Is Nothing) Then
+                        input_ = inputFactory_.getInstanceById(CInt(inputId))
+                        If (JR.same(input_, inputFactory_.f_NO_INPUT)) OrElse (gameActionInput Is Nothing) Then
                             stringBuffer.delete(0, stringBuffer.length())
-                            If JR.same(input, inputFactory.f_NO_INPUT) Then
+                            If JR.same(input_, inputFactory_.f_NO_INPUT) Then
                                 stringBuffer.append(Me.f_persistanceStrings.f_ERROR_LOADING_ID)
                                 stringBuffer.appendlong(inputId)
                                 stringBuffer.append(Me.f_persistanceStrings.f_GAME_ACTION_INPUT)
@@ -94,12 +94,12 @@ Namespace AllBinary
                             End If
                         Else
                         End If
-                        hashtable.put(input, gameActionInput)
+                        hashtable_.put(input_, gameActionInput)
                     jcontinue2:
                     Loop
                     jbreak2:
-                    Me.f_valueList.add(hashtable)
-                    Me.f_idList.add(smallIntegerSingletonFactory.getAt(id))
+                    Me.f_valueList.add(hashtable_)
+                    Me.f_idList.add(smallIntegerSingletonFactory_.getAt(id_))
                 Else
                 End If
             jcontinue1:
@@ -114,43 +114,43 @@ Namespace AllBinary
                 Throw
             End If
         Finally
-            If recordStore IsNot Nothing Then
+            If recordStore_ IsNot Nothing Then
                 PreLogUtil.put(Me.f_persistanceStrings.f_CLOSING_RECORDSTORE, Me, Me.f_persistanceStrings.f_LOAD_ALL)
-                recordStore.closeRecordStore()
+                recordStore_.closeRecordStore()
             End If
         End Try
         End Sub
     
 
-        Public Overridable Overloads Sub save(ByVal abeClientInformation As AbeClientInformationInterface, ByVal hashtable As ABHashtable)
-        Dim recordStore As RecordStore = NullRecordStore.f_NULL_RECORD_STORE
+        Public Overridable Overloads Sub save(ByVal abeClientInformation As AbeClientInformationInterface, ByVal hashtable_ As ABHashtable)
+        Dim recordStore_ As RecordStore = NullRecordStore.f_NULL_RECORD_STORE
         Try
             Dim stringBuffer As StringMaker = New StringMaker()
-            PreLogUtil.put(JR.toString(stringBuffer.append(Me.f_persistanceStrings.f_SAVING).append(StringUtil.getInstance().toString(hashtable))), Me, Me.f_commonStrings.f_SAVE)
-            recordStore = RecordStore.openRecordStore(Me.getRecordId(abeClientInformation), True)
-            Dim byteArrayOutputStream As ByteArrayOutputStream = New ByteArrayOutputStream()
-            Dim outputStream As DataOutputStream = New DataOutputStream(byteArrayOutputStream)
+            PreLogUtil.put(JR.toString(stringBuffer.append(Me.f_persistanceStrings.f_SAVING).append(StringUtil.getInstance().toString(hashtable_))), Me, Me.f_commonStrings.f_SAVE)
+            recordStore_ = RecordStore.openRecordStore(Me.getRecordId(abeClientInformation), True)
+            Dim byteArrayOutputStream_ As ByteArrayOutputStream = New ByteArrayOutputStream()
+            Dim outputStream As DataOutputStream = New DataOutputStream(byteArrayOutputStream_)
             Dim gameActionInput As Input = Nothing
             Dim list As BasicArrayList = Nothing
-            Dim input As Input = Nothing
+            Dim input_ As Input = Nothing
             Dim savedGameBytes As SByte() = Nothing
-            Dim commonSeps As CommonSeps = CommonSeps.getInstance()
-            Dim smallIntegerSingletonFactory As SmallIntegerSingletonFactory = SmallIntegerSingletonFactory.getInstance()
-            Dim inputObjectArray As Object() = Me.f_hashtableUtil.getKeysAsArray(hashtable)
+            Dim commonSeps_ As CommonSeps = CommonSeps.getInstance()
+            Dim smallIntegerSingletonFactory_ As SmallIntegerSingletonFactory = SmallIntegerSingletonFactory.getInstance()
+            Dim inputObjectArray As Object() = Me.f_hashtableUtil.getKeysAsArray(hashtable_)
             Dim size As Integer = inputObjectArray.Length
             If True Then
             Dim index As Integer = 0
             Do While index < size
                 gameActionInput = CType(inputObjectArray(index), Input)
-                list = CType(hashtable.[get](CObj(inputObjectArray(index))), BasicArrayList)
+                list = CType(hashtable_.[get](CObj(inputObjectArray(index))), BasicArrayList)
                 If True Then
                 Dim index2 As Integer = 0
                 Do While index2 < list.size()
-                    Dim gameActionInputIdAsString As String = JR.toString(smallIntegerSingletonFactory.getAt(gameActionInput.getId()))
+                    Dim gameActionInputIdAsString As String = JR.toString(smallIntegerSingletonFactory_.getAt(gameActionInput.getId()))
                     outputStream.writeUTF(gameActionInputIdAsString)
-                    outputStream.writeUTF(commonSeps.f_EQUALS)
-                    input = CType(list.f_objectArray(index2), Input)
-                    Dim inputIdAsString As String = JR.toString(smallIntegerSingletonFactory.getAt(input.getId()))
+                    outputStream.writeUTF(commonSeps_.f_EQUALS)
+                    input_ = CType(list.f_objectArray(index2), Input)
+                    Dim inputIdAsString As String = JR.toString(smallIntegerSingletonFactory_.getAt(input_.getId()))
                     outputStream.writeUTF(inputIdAsString)
                 jcontinue4:
                     index2 += 1
@@ -162,8 +162,8 @@ Namespace AllBinary
             Loop
             End If
             jbreak3:
-            savedGameBytes = byteArrayOutputStream.toByteArray()
-            recordStore.addRecord(savedGameBytes, 0, savedGameBytes.Length)
+            savedGameBytes = byteArrayOutputStream_.toByteArray()
+            recordStore_.addRecord(savedGameBytes, 0, savedGameBytes.Length)
         Catch jex2 As System.Exception
             Dim jt2 As Object = JR.throwable(jex2)
             If TypeOf jt2 Is JException Then
@@ -173,9 +173,9 @@ Namespace AllBinary
                 Throw
             End If
         Finally
-            If recordStore IsNot Nothing Then
+            If recordStore_ IsNot Nothing Then
                 PreLogUtil.put(Me.f_persistanceStrings.f_CLOSING_RECORDSTORE, Me, Me.f_commonStrings.f_SAVE)
-                recordStore.closeRecordStore()
+                recordStore_.closeRecordStore()
             End If
         End Try
         End Sub

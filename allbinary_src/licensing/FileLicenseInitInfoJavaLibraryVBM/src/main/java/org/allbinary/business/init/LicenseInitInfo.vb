@@ -76,7 +76,7 @@ Namespace AllBinary
     
 
         Public Overridable Overloads Sub setServerList(ByVal servers As BasicArrayList)
-        If DebugFactory.getInstance() = NoDebug.getInstance() Then
+        If JR.same(DebugFactory.getInstance(), NoDebug.getInstance()) Then
             Me.f_serverVector = servers
         End If
         End Sub

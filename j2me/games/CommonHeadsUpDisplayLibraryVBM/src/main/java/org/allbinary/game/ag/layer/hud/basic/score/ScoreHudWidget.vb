@@ -29,17 +29,17 @@ Namespace AllBinary
         End Function
     
 
-        Public Sub New(ByVal maxscore As Integer, ByVal location As Integer, ByVal direction As Integer, ByVal bufferZone As Integer, ByVal basicColor As BasicColor)
-            MyBase.New("Pts ", maxscore, location, direction, bufferZone, basicColor)
+        Public Sub New(ByVal maxscore As Integer, ByVal location As Integer, ByVal direction As Integer, ByVal bufferZone As Integer, ByVal basicColor_ As BasicColor)
+            MyBase.New("Pts ", maxscore, location, direction, bufferZone, basicColor_)
         
         Me.f_updateMaxHeight = 14
         End Sub
     
 
-        Public Overloads Overrides Sub updateMeasurement(ByVal graphics As Graphics)
-        Dim font As Font = graphics.getFont()
-        Me.f_updateMaxWidth = font.getSize() * 5
-        MyBase.updateMeasurement(graphics)
+        Public Overloads Overrides Sub updateMeasurement(ByVal graphics_ As Graphics)
+        Dim font_ As Font = graphics_.getFont()
+        Me.f_updateMaxWidth = font_.getSize() * 5
+        MyBase.updateMeasurement(graphics_)
         End Sub
     End Class
 

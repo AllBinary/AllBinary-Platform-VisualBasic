@@ -38,7 +38,7 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overloads Overrides Sub onCompleteMotionGestureInputEvent(ByVal completeMotionGestureInputEvent As CompleteMotionGestureInputEvent)
+        Public Overloads Overrides Sub onCompleteMotionGestureInputEvent(ByVal completeMotionGestureInputEvent_ As CompleteMotionGestureInputEvent)
         End Sub
     
 

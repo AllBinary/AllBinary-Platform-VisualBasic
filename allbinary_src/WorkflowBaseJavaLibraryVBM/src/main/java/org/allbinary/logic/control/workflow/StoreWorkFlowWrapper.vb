@@ -39,8 +39,8 @@ Namespace AllBinary
         Public Overloads Overrides Function getStoreName() As String
         Try
             Dim helperClass As String = JR.getClass(Me.getWorkFlowObject())
-            Dim method As Method = helperClass.getMethod("getStoreName", Nothing)
-            Dim result As String = CType(method.invoke(Me.getWorkFlowObject(), Nothing), String)
+            Dim method_ As Method = helperClass.getMethod("getStoreName", Nothing)
+            Dim result As String = CType(method_.invoke(Me.getWorkFlowObject(), Nothing), String)
             Return result
         Catch jex1 As System.Exception
             Dim jt1 As Object = JR.throwable(jex1)
@@ -48,8 +48,8 @@ Namespace AllBinary
                 Dim e As JException = jt1
             Dim [error] As String = "Reflection Exception"
             If LogConfigTypes.f_LOGGING.contains(LogConfigTypeFactory.getInstance().f_SQLTAGSERROR) Then
-                Dim commonStrings As CommonStrings = CommonStrings.getInstance()
-                Me.f_logUtil.put(commonStrings.f_EXCEPTION, Me, "getStoreName()", e)
+                Dim commonStrings_ As CommonStrings = CommonStrings.getInstance()
+                Me.f_logUtil.put(commonStrings_.f_EXCEPTION, Me, "getStoreName()", e)
             End If
             Throw JR.toThrow(New JException([error]))
             Else

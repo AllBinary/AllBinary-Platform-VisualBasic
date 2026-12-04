@@ -42,23 +42,23 @@ Namespace AllBinary
         Public f_time As Integer
         
 
-        Public Sub New(ByVal context As Context, ByVal [string] As String, ByVal time As Integer)
+        Public Sub New(ByVal context As Context, ByVal string_ As String, ByVal time As Integer)
             Me.f_context = context
-            Me.f_string = [string]
+            Me.f_string = string_
             Me.f_time = time
         End Sub
         
 
         Public Overridable Overloads Sub run()
-            Dim logUtil As LogUtil = LogUtil.getInstance()
+            Dim logUtil_ As LogUtil = LogUtil.getInstance()
             Try
                 Toast.makeText(Me.f_context, Me.f_string, Me.f_time).show()
             Catch jex1 As System.Exception
                 Dim jt1 As Object = JR.throwable(jex1)
                 If TypeOf jt1 Is JException Then
                     Dim e As JException = jt1
-                Dim commonStrings As CommonStrings = CommonStrings.getInstance()
-                logUtil.put(commonStrings.f_EXCEPTION, Me, commonStrings.f_RUN, e)
+                Dim commonStrings_ As CommonStrings = CommonStrings.getInstance()
+                logUtil_.put(commonStrings_.f_EXCEPTION, Me, commonStrings_.f_RUN, e)
                 Else
                     Throw
                 End If

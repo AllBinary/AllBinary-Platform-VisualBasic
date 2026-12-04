@@ -33,8 +33,8 @@ Namespace AllBinary
         End Sub
     
 
-        Public Sub New(ByVal location As Integer, ByVal direction As Integer, ByVal basicColor As BasicColor)
-            MyBase.New(location, direction, 2, basicColor)
+        Public Sub New(ByVal location As Integer, ByVal direction As Integer, ByVal basicColor_ As BasicColor)
+            MyBase.New(location, direction, 2, basicColor_)
             Me.jfields_LapWidget()
         
         Me.f_updateMaxHeight = 15
@@ -42,19 +42,19 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Sub update(ByVal lapInfo As LapInfo)
+        Public Overridable Overloads Sub update(ByVal lapInfo_ As LapInfo)
         Dim stringBuffer As StringMaker = New StringMaker()
         stringBuffer.delete(0, stringBuffer.length())
         stringBuffer.append(Me.f_LAP_STR)
-        stringBuffer.appendint(lapInfo.getCurrentLap())
+        stringBuffer.appendint(lapInfo_.getCurrentLap())
         stringBuffer.append(Me.f_OF_STR)
-        stringBuffer.appendint(lapInfo.getTotalLaps())
+        stringBuffer.appendint(lapInfo_.getTotalLaps())
         Me.f_string = JR.toString(stringBuffer)
         End Sub
     
 
-        Public Overridable Overloads Sub paint(ByVal graphics As Graphics)
-        MyBase.paintString(graphics, Me.f_string)
+        Public Overridable Overloads Sub paint(ByVal graphics_ As Graphics)
+        MyBase.paintString(graphics_, Me.f_string)
         End Sub
     End Class
 

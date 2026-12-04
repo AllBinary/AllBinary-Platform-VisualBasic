@@ -40,19 +40,19 @@ Namespace AllBinary
     
 
         Public Overridable Overloads Function getCurrentOverCellType(ByVal geographicMap As BasicGeographicMap) As GeographicMapCellType
-        Dim geographicMapCellPosition As GeographicMapCellPosition = Me.f_currentGeographicMapCellPosition
-        If Not JR.same(geographicMapCellPosition, Me.f_previousGeographicMapCellPosition) Then
-            Me.f_currentCellType = geographicMap.getCellTypeAt(geographicMapCellPosition)
+        Dim geographicMapCellPosition_ As GeographicMapCellPosition = Me.f_currentGeographicMapCellPosition
+        If Not JR.same(geographicMapCellPosition_, Me.f_previousGeographicMapCellPosition) Then
+            Me.f_currentCellType = geographicMap.getCellTypeAt(geographicMapCellPosition_)
         End If
         Return Me.f_currentCellType
         End Function
     
 
-        Public Overridable Overloads Function updateStart(ByVal gameCanvasInterface As AllBinaryGameCanvasInterface, ByVal layer As AllBinaryLayer) As Boolean
+        Public Overridable Overloads Function updateStart(ByVal gameCanvasInterface As AllBinaryGameCanvasInterface, ByVal layer_ As AllBinaryLayer) As Boolean
         If Not JR.same(gameCanvasInterface, SimpleGeographicMapCellPositionFactory.f_NULL_GEOGRAPHIC_MAP_CELL_POSITION) Then
-            Dim geographicMapCompositeInterface As GeographicMapCompositeInterface = CType(gameCanvasInterface.getLayerManager(), GeographicMapCompositeInterface)
-            Dim geographicMapInterface As BasicGeographicMap = geographicMapCompositeInterface.getGeographicMapInterface()(0)
-            Me.f_newGeographicMapCellPosition = geographicMapInterface.getCellPositionAtXY(layer.getXP() + layer.getHalfWidth(), layer.getYP() + layer.getHalfHeight())
+            Dim geographicMapCompositeInterface_ As GeographicMapCompositeInterface = CType(gameCanvasInterface.getLayerManager(), GeographicMapCompositeInterface)
+            Dim geographicMapInterface_ As BasicGeographicMap = geographicMapCompositeInterface_.getGeographicMapInterface()(0)
+            Me.f_newGeographicMapCellPosition = geographicMapInterface_.getCellPositionAtXY(layer_.getXP() + layer_.getHalfWidth(), layer_.getYP() + layer_.getHalfHeight())
             If Not JR.same(Me.f_newGeographicMapCellPosition, Me.f_currentGeographicMapCellPosition) Then
                 Me.f_currentGeographicMapCellPosition = Me.f_newGeographicMapCellPosition
                 Return True

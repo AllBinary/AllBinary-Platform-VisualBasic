@@ -38,18 +38,18 @@ Namespace AllBinary
         End Function
     
 
-        Public Overloads Overrides Sub process(ByVal allBinaryLayerManager As AllBinaryLayerManager)
+        Public Overloads Overrides Sub process(ByVal allBinaryLayerManager_ As AllBinaryLayerManager)
         Dim list As BasicArrayList = Me.getList()
         Dim size As Integer = list.size()
-        Dim layerInterface As AllBinaryLayer = Nothing
-        Dim dropLayerInterface As DropLayerInterface = Nothing
+        Dim layerInterface_ As AllBinaryLayer = Nothing
+        Dim dropLayerInterface_ As DropLayerInterface = Nothing
         If True Then
         Dim index As Integer = 0
         Do While index < size
-            layerInterface = CType(list.f_objectArray(index), AllBinaryLayer)
-            dropLayerInterface = CType(layerInterface, DropLayerInterface)
-            layerInterface = CType(dropLayerInterface.getDroppedLayer(), AllBinaryLayer)
-            allBinaryLayerManager.append(layerInterface)
+            layerInterface_ = CType(list.f_objectArray(index), AllBinaryLayer)
+            dropLayerInterface_ = CType(layerInterface_, DropLayerInterface)
+            layerInterface_ = CType(dropLayerInterface_.getDroppedLayer(), AllBinaryLayer)
+            allBinaryLayerManager_.append(layerInterface_)
         jcontinue1:
             index += 1
         Loop

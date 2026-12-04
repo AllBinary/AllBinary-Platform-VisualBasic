@@ -47,69 +47,69 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overloads Sub emailUser(ByVal quoteRequest As QuoteRequest)
-        Dim user As UserInterface = UserEntityFactory.getInstance().getUser(quoteRequest.getUserName())
+        Public Overloads Sub emailUser(ByVal quoteRequest_ As QuoteRequest)
+        Dim user As UserInterface = UserEntityFactory.getInstance().getUser(quoteRequest_.getUserName())
         Dim userEmailSubject As String = "Quote Request Receipt"
         Dim stringBuffer As StringMaker = New StringMaker()
         stringBuffer.append("This is just a verification email. ")
         stringBuffer.append("We usually respond to quote request within 24 hours.")
         stringBuffer.append(("" & ChrW(10) & "" & ChrW(10) & "Thank You For Your Business."))
         Dim userEmailTextBody As String = JR.toString(stringBuffer)
-        Dim basicEmailInfo As BasicEmailInfo = CType(New StoreEmailInfo(Me.f_storeFrontInterface, userEmailSubject, userEmailTextBody), BasicEmailInfo)
-        Dim emailInfo As EmailInfo = New EmailInfo(basicEmailInfo)
-        Dim userEmailEventHandler As UserEmailEventHandler = UserEmailEventHandlerSingletons.getInstance().getInstance(Me.f_abeClientInformation, UserEmailEventNameData.f_QUOTEREQUEST, user)
-        userEmailEventHandler.receiveEmailInfo(UserEmailEventNameData.f_QUOTEREQUEST, emailInfo)
+        Dim basicEmailInfo_ As BasicEmailInfo = CType(New StoreEmailInfo(Me.f_storeFrontInterface, userEmailSubject, userEmailTextBody), BasicEmailInfo)
+        Dim emailInfo_ As EmailInfo = New EmailInfo(basicEmailInfo_)
+        Dim userEmailEventHandler_ As UserEmailEventHandler = UserEmailEventHandlerSingletons.getInstance().getInstance(Me.f_abeClientInformation, UserEmailEventNameData.f_QUOTEREQUEST, user)
+        userEmailEventHandler_.receiveEmailInfo(UserEmailEventNameData.f_QUOTEREQUEST, emailInfo_)
         End Sub
     
 
-        Public Overloads Sub emailAdmins(ByVal quoteRequest As QuoteRequest)
+        Public Overloads Sub emailAdmins(ByVal quoteRequest_ As QuoteRequest)
         Dim adminEmailSubject As String = "Quote Request"
         Dim stringBuffer As StringMaker = New StringMaker()
         stringBuffer.append(("" & ChrW(10) & "UserName: "))
-        stringBuffer.append(quoteRequest.getUserName())
+        stringBuffer.append(quoteRequest_.getUserName())
         stringBuffer.append(("" & ChrW(10) & "Project Info: " & ChrW(10) & ""))
-        stringBuffer.append(quoteRequest.getProjectInfo())
+        stringBuffer.append(quoteRequest_.getProjectInfo())
         stringBuffer.append(("" & ChrW(10) & "User Comments: " & ChrW(10) & ""))
-        stringBuffer.append(quoteRequest.getUserComments())
+        stringBuffer.append(quoteRequest_.getUserComments())
         stringBuffer.append(("" & ChrW(10) & "Budget: " & ChrW(10) & ""))
-        stringBuffer.append(quoteRequest.getBudget())
+        stringBuffer.append(quoteRequest_.getBudget())
         stringBuffer.append(("" & ChrW(10) & "Time Frame: " & ChrW(10) & ""))
-        stringBuffer.append(quoteRequest.getTimeFrame())
+        stringBuffer.append(quoteRequest_.getTimeFrame())
         stringBuffer.append(("" & ChrW(10) & "Comments: " & ChrW(10) & ""))
-        stringBuffer.append(quoteRequest.getComments())
+        stringBuffer.append(quoteRequest_.getComments())
         Dim adminEmailTextBody As String = JR.toString(stringBuffer)
-        Dim basicEmailInfo As BasicEmailInfo = CType(New StoreEmailInfo(Me.f_storeFrontInterface, adminEmailSubject, adminEmailTextBody), BasicEmailInfo)
-        Dim emailInfo As EmailInfo = New EmailInfo(basicEmailInfo)
+        Dim basicEmailInfo_ As BasicEmailInfo = CType(New StoreEmailInfo(Me.f_storeFrontInterface, adminEmailSubject, adminEmailTextBody), BasicEmailInfo)
+        Dim emailInfo_ As EmailInfo = New EmailInfo(basicEmailInfo_)
         Dim storeAdminUserEmailEventHandler As UserEmailEventHandler = AdminUserEmailEventHandlerSingletons.getInstance().getInstance(Me.f_abeClientInformation, UserEmailEventNameData.f_QUOTEREQUEST)
         Dim adminUserEmailEventHandler As UserEmailEventHandler = StoreAdminUserEmailEventHandlerSingletons.getInstance().getInstance(UserEmailEventNameData.f_QUOTEREQUEST, Me.f_abeClientInformation, Me.f_storeFrontInterface)
-        storeAdminUserEmailEventHandler.receiveEmailInfo(UserEmailEventNameData.f_QUOTEREQUEST, emailInfo)
-        adminUserEmailEventHandler.receiveEmailInfo(UserEmailEventNameData.f_QUOTEREQUEST, emailInfo)
+        storeAdminUserEmailEventHandler.receiveEmailInfo(UserEmailEventNameData.f_QUOTEREQUEST, emailInfo_)
+        adminUserEmailEventHandler.receiveEmailInfo(UserEmailEventNameData.f_QUOTEREQUEST, emailInfo_)
         End Sub
     
 
         Public Overridable Overloads Function email() As String
         Try
-            Dim quoteRequestEntity As QuoteRequestEntity = QuoteRequestEntityFactory.getInstance().getQuoteRequestEntityInstance()
+            Dim quoteRequestEntity_ As QuoteRequestEntity = QuoteRequestEntityFactory.getInstance().getQuoteRequestEntityInstance()
             Dim userName As String = Me.f_weblisketSession.getUserName()
-            Dim vector As BasicArrayList = quoteRequestEntity.getIds(userName)
-            Dim id As Integer = 0
+            Dim vector As BasicArrayList = quoteRequestEntity_.getIds(userName)
+            Dim id_ As Integer = 0
             Dim size As Integer = vector.size()
             If True Then
             Dim index As Integer = 0
             Do While index < size
                 Dim nextId As Integer = JR.intValue((CObj(vector.[get](index))))
-                If id < nextId Then
-                    id = nextId
+                If id_ < nextId Then
+                    id_ = nextId
                 End If
             jcontinue1:
                 index += 1
             Loop
             End If
             jbreak1:
-            Dim quoteRequest As QuoteRequest = quoteRequestEntity.[get](userName, id)
-            If quoteRequest IsNot Nothing Then
-                Me.emailUser(quoteRequest)
-                Me.emailAdmins(quoteRequest)
+            Dim quoteRequest_ As QuoteRequest = quoteRequestEntity_.[get](userName, id_)
+            If quoteRequest_ IsNot Nothing Then
+                Me.emailUser(quoteRequest_)
+                Me.emailAdmins(quoteRequest_)
                 Return "Thank You For Your Business.<p/>"
             Else
                 Throw JR.toThrow(New JException("No Quote Request"))

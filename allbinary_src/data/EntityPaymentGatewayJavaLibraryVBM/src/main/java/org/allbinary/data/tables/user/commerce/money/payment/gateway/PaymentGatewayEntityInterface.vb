@@ -25,8 +25,8 @@ Namespace AllBinary
         Overloads Function getPaymentGatewayInterface(ByVal storeName As String, ByVal paymentType As BasicPaymentType) As PaymentGatewayInterface
         Overloads Function findPaymentTypeVectorByStore(ByVal storeName As String) As BasicArrayList
         Overloads Sub remove(ByVal storeName As String, ByVal paymentType As BasicPaymentType)
-        Overloads Sub add(ByVal paymentGatewayInterface As PaymentGatewayInterface)
-        Overloads Sub update(ByVal paymentGatewayInterface As PaymentGatewayInterface)
+        Overloads Sub add(ByVal paymentGatewayInterface_ As PaymentGatewayInterface)
+        Overloads Sub update(ByVal paymentGatewayInterface_ As PaymentGatewayInterface)
     End Interface
 
 End Namespace

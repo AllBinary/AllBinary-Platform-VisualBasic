@@ -29,17 +29,17 @@ Namespace AllBinary
 
         Public Shared Overloads Function viewAll(ByVal [myClass] As String, ByVal lineBreak As String) As String
         Dim stringBuffer As StringMaker = New StringMaker()
-        Dim method As Method() = [myClass].getMethods()
+        Dim method_ As Method() = [myClass].getMethods()
         stringBuffer.append("Methods: ")
         stringBuffer.append(lineBreak)
         If True Then
         Dim index As Integer = 0
-        Do While index < method.Length
-            stringBuffer.append(method(index).getReturnType().getName())
+        Do While index < method_.Length
+            stringBuffer.append(method_(index).getReturnType().getName())
             stringBuffer.append(" ")
-            stringBuffer.append(method(index).getName())
+            stringBuffer.append(method_(index).getName())
             stringBuffer.append("(")
-            ParamsUtil.viewParams(method(index).getParameterTypes())
+            ParamsUtil.viewParams(method_(index).getParameterTypes())
             stringBuffer.append(")")
             stringBuffer.append(lineBreak)
         jcontinue1:

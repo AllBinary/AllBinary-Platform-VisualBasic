@@ -46,8 +46,8 @@ Namespace AllBinary
 
         Public Sub New(ByVal pathFinderGraphVisitorFactoryInterface As PathFinderGraphVisitorFactoryBase, ByVal max As Integer)
             Me.jfields_PathFindingInfoFactory()
-        Dim commonStrings As CommonStrings = CommonStrings.getInstance()
-        PreLogUtil.put("Using Dynamic Path Finding", Me, commonStrings.f_GET_INSTANCE)
+        Dim commonStrings_ As CommonStrings = CommonStrings.getInstance()
+        PreLogUtil.put("Using Dynamic Path Finding", Me, commonStrings_.f_GET_INSTANCE)
         Me.f_basicGeographicMapPathFinder = New BasicGeographicMapPathFinder(max)
         Me.f_pathFindingInfo = New PathFindingInfo(New PathFindingNodeCostInfoFactory(max), New BasicArrayListS(1), New BasicArrayListS(1))
         Me.f_basicGeographicMapGraph = New BasicGeographicMapGraph(CType(Me.f_pathFindingInfo.getPathFindingNodeCostInfoFactoryInterface(), PathFindingNodeCostInfoFactory))
@@ -55,30 +55,30 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overloads Overrides Function getInstancePathFindingInfo(ByVal geographicMapInterface As BasicGeographicMap, ByVal mapArray As Integer()()) As PathFindingInfo
-        Dim pathFindingInfo As PathFindingInfo = New PathFindingInfo(Me.f_pathFindingInfo.getPathFindingNodeCostInfoFactoryInterface(), New BasicArrayListS(1), New BasicArrayListS(1))
+        Public Overloads Overrides Function getInstancePathFindingInfo(ByVal geographicMapInterface_ As BasicGeographicMap, ByVal mapArray As Integer()()) As PathFindingInfo
+        Dim pathFindingInfo_ As PathFindingInfo = New PathFindingInfo(Me.f_pathFindingInfo.getPathFindingNodeCostInfoFactoryInterface(), New BasicArrayListS(1), New BasicArrayListS(1))
         RaceTrackRoadsGeographicMapCellHistoryFactory.getInstance().init()
-        Me.init(geographicMapInterface, pathFindingInfo, mapArray)
-        Me.f_basicGeographicMapPathFinder.init(geographicMapInterface, Me.f_basicGeographicMapGraph, Me.f_pathFinderGraphVisitorFactoryInterface.getInstance(geographicMapInterface))
-        pathFindingInfo.setPathFinder(Me.f_basicGeographicMapPathFinder)
-        Return pathFindingInfo
+        Me.init(geographicMapInterface_, pathFindingInfo_, mapArray)
+        Me.f_basicGeographicMapPathFinder.init(geographicMapInterface_, Me.f_basicGeographicMapGraph, Me.f_pathFinderGraphVisitorFactoryInterface.getInstance(geographicMapInterface_))
+        pathFindingInfo_.setPathFinder(Me.f_basicGeographicMapPathFinder)
+        Return pathFindingInfo_
         End Function
     
 
-        Public Overloads Overrides Sub init(ByVal geographicMapInterface As BasicGeographicMap, ByVal pathFindingInfo As PathFindingInfo, ByVal mapArray As Integer()())
-        MyBase.init(geographicMapInterface, pathFindingInfo, mapArray)
-        Me.buildPathFindingNodes(geographicMapInterface, pathFindingInfo, mapArray)
+        Public Overloads Overrides Sub init(ByVal geographicMapInterface_ As BasicGeographicMap, ByVal pathFindingInfo_ As PathFindingInfo, ByVal mapArray As Integer()())
+        MyBase.init(geographicMapInterface_, pathFindingInfo_, mapArray)
+        Me.buildPathFindingNodes(geographicMapInterface_, pathFindingInfo_, mapArray)
         End Sub
     
 
-        Public Overloads Sub buildPathFindingNodesForCellPosition(ByVal geographicMapInterface As BasicGeographicMap, ByVal pathFindingInfo As PathFindingInfo, ByVal mapArray As Integer()(), ByVal cellPosition As GeographicMapCellPosition)
-        Dim geographicMapCellPositionFactory As BasicGeographicMapCellPositionFactory = geographicMapInterface.getGeographicMapCellPositionFactory()
-        Dim cellTypeId As Integer = mapArray(cellPosition.getRow())(cellPosition.getColumn())
-        Dim geographicMapCellType As GeographicMapCellType = GeographicMapCellTypeFactory.getInstance().[get](geographicMapInterface.getCellTypeFromMapCellTypeInt(cellTypeId))
-        Dim raceTrackGeographicMapCellType As RaceTrackGeographicMapCellType = CType(geographicMapCellType, RaceTrackGeographicMapCellType)
-        Dim allBinaryTiledLayer As AllBinaryTiledLayer = geographicMapInterface.getAllBinaryTiledLayer()
-        Dim pathFindingNodeCostInfoFactoryInterface As PathFindingNodeCostInfoFactoryBase = pathFindingInfo.getPathFindingNodeCostInfoFactoryInterface()
-        Dim basicGeographicMapUtil As BasicGeographicMapUtil = BasicGeographicMapUtil.getInstance()
+        Public Overloads Sub buildPathFindingNodesForCellPosition(ByVal geographicMapInterface_ As BasicGeographicMap, ByVal pathFindingInfo_ As PathFindingInfo, ByVal mapArray As Integer()(), ByVal cellPosition_ As GeographicMapCellPosition)
+        Dim geographicMapCellPositionFactory As BasicGeographicMapCellPositionFactory = geographicMapInterface_.getGeographicMapCellPositionFactory()
+        Dim cellTypeId As Integer = mapArray(cellPosition_.getRow())(cellPosition_.getColumn())
+        Dim geographicMapCellType_ As GeographicMapCellType = GeographicMapCellTypeFactory.getInstance().[get](geographicMapInterface_.getCellTypeFromMapCellTypeInt(cellTypeId))
+        Dim raceTrackGeographicMapCellType_ As RaceTrackGeographicMapCellType = CType(geographicMapCellType_, RaceTrackGeographicMapCellType)
+        Dim allBinaryTiledLayer_ As AllBinaryTiledLayer = geographicMapInterface_.getAllBinaryTiledLayer()
+        Dim pathFindingNodeCostInfoFactoryInterface As PathFindingNodeCostInfoFactoryBase = pathFindingInfo_.getPathFindingNodeCostInfoFactoryInterface()
+        Dim basicGeographicMapUtil_ As BasicGeographicMapUtil = BasicGeographicMapUtil.getInstance()
         Dim row As Integer = 0
         Dim column As Integer = 0
         Dim goingToGeographicMapCellPosition As GeographicMapCellPosition = Nothing
@@ -87,13 +87,13 @@ Namespace AllBinary
         If True Then
         Dim index As Integer = 0
         Do While index < Me.f_MAX_DIRECTIONS
-            row = basicGeographicMapUtil.getBorderingRow(index, cellPosition)
-            column = basicGeographicMapUtil.getBorderingColumn(index, cellPosition)
-            If (((row < allBinaryTiledLayer.getRows()) AndAlso (column < allBinaryTiledLayer.getColumns())) AndAlso (row >= 0)) AndAlso (column >= 0) Then
+            row = basicGeographicMapUtil_.getBorderingRow(index, cellPosition_)
+            column = basicGeographicMapUtil_.getBorderingColumn(index, cellPosition_)
+            If (((row < allBinaryTiledLayer_.getRows()) AndAlso (column < allBinaryTiledLayer_.getColumns())) AndAlso (row >= 0)) AndAlso (column >= 0) Then
                 goingToGeographicMapCellPosition = geographicMapCellPositionFactory.getAt(column, row)
-                costFromStart = raceTrackGeographicMapCellType.getTravelCost()
+                costFromStart = raceTrackGeographicMapCellType_.getTravelCost()
                 costToEnd = costFromStart
-                pathFindingNodeCostInfoFactoryInterface.create(geographicMapInterface, goingToGeographicMapCellPosition, cellPosition, costFromStart, costToEnd)
+                pathFindingNodeCostInfoFactoryInterface.create(geographicMapInterface_, goingToGeographicMapCellPosition, cellPosition_, costFromStart, costToEnd)
             End If
         jcontinue1:
             index += 1
@@ -103,18 +103,18 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overloads Sub buildPathFindingNodes(ByVal geographicMapInterface As BasicGeographicMap, ByVal pathFindingInfo As PathFindingInfo, ByVal mapArray As Integer()())
-        Dim geographicMapCellPositionFactory As BasicGeographicMapCellPositionFactory = geographicMapInterface.getGeographicMapCellPositionFactory()
-        Dim allBinaryTiledLayer As AllBinaryTiledLayer = geographicMapInterface.getAllBinaryTiledLayer()
-        Dim totalColumns As Integer = allBinaryTiledLayer.getColumns()
-        Dim totalRows As Integer = allBinaryTiledLayer.getRows()
+        Public Overloads Sub buildPathFindingNodes(ByVal geographicMapInterface_ As BasicGeographicMap, ByVal pathFindingInfo_ As PathFindingInfo, ByVal mapArray As Integer()())
+        Dim geographicMapCellPositionFactory As BasicGeographicMapCellPositionFactory = geographicMapInterface_.getGeographicMapCellPositionFactory()
+        Dim allBinaryTiledLayer_ As AllBinaryTiledLayer = geographicMapInterface_.getAllBinaryTiledLayer()
+        Dim totalColumns As Integer = allBinaryTiledLayer_.getColumns()
+        Dim totalRows As Integer = allBinaryTiledLayer_.getRows()
         If True Then
         Dim column As Integer = 0
         Do While column < totalColumns
             If True Then
             Dim row As Integer = 0
             Do While row < totalRows
-                Me.buildPathFindingNodesForCellPosition(geographicMapInterface, pathFindingInfo, mapArray, geographicMapCellPositionFactory.getAt(column, row))
+                Me.buildPathFindingNodesForCellPosition(geographicMapInterface_, pathFindingInfo_, mapArray, geographicMapCellPositionFactory.getAt(column, row))
             jcontinue3:
                 row += 1
             Loop

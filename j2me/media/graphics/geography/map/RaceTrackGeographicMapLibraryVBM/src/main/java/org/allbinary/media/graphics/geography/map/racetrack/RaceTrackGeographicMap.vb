@@ -25,10 +25,10 @@ Namespace AllBinary
         Public f_customMapGenerator As CustomMapGeneratorBase
     
 
-        Public Sub New(ByVal raceTrackInfo As RaceTrackInfo, ByVal raceTrackData As RaceTrackData, ByVal tiledLayerFactoryInterface As AllBinaryTiledLayerFactoryInterface, ByVal geographicMapCellPositionFactoryInterface As GeographicMapCellPositionFactoryInterface, ByVal geographicMapCellPositionBaseFactory As GeographicMapCellPositionBaseFactory, ByVal geographicMapCellTypeFactory As GeographicMapCellTypeFactory, ByVal customMapGeneratorBaseFactory As CustomMapGeneratorBaseFactory)
-            MyBase.New(raceTrackInfo, raceTrackData, tiledLayerFactoryInterface.getInstance(raceTrackInfo, raceTrackData), New BasicGeographicMapFactory().getInstance(raceTrackInfo, raceTrackData, tiledLayerFactoryInterface, geographicMapCellPositionFactoryInterface, geographicMapCellTypeFactory), geographicMapCellPositionFactoryInterface, geographicMapCellPositionBaseFactory, geographicMapCellTypeFactory)
+        Public Sub New(ByVal raceTrackInfo_ As RaceTrackInfo, ByVal raceTrackData_ As RaceTrackData, ByVal tiledLayerFactoryInterface As AllBinaryTiledLayerFactoryInterface, ByVal geographicMapCellPositionFactoryInterface_ As GeographicMapCellPositionFactoryInterface, ByVal geographicMapCellPositionBaseFactory_ As GeographicMapCellPositionBaseFactory, ByVal geographicMapCellTypeFactory_ As GeographicMapCellTypeFactory, ByVal customMapGeneratorBaseFactory_ As CustomMapGeneratorBaseFactory)
+            MyBase.New(raceTrackInfo_, raceTrackData_, tiledLayerFactoryInterface.getInstance(raceTrackInfo_, raceTrackData_), New BasicGeographicMapFactory().getInstance(raceTrackInfo_, raceTrackData_, tiledLayerFactoryInterface, geographicMapCellPositionFactoryInterface_, geographicMapCellTypeFactory_), geographicMapCellPositionFactoryInterface_, geographicMapCellPositionBaseFactory_, geographicMapCellTypeFactory_)
         
-        Me.f_customMapGenerator = customMapGeneratorBaseFactory.create(Me)
+        Me.f_customMapGenerator = customMapGeneratorBaseFactory_.create(Me)
         End Sub
     
 
@@ -37,28 +37,28 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Function isValid(ByVal geographicMapCellPosition As GeographicMapCellPosition) As Boolean
+        Public Overridable Overloads Function isValid(ByVal geographicMapCellPosition_ As GeographicMapCellPosition) As Boolean
         Dim customMapArray As Integer()() = Me.f_customMapGenerator.getCustomMapArray()
-        If geographicMapCellPosition.getColumn() >= customMapArray(0).Length Then
+        If geographicMapCellPosition_.getColumn() >= customMapArray(0).Length Then
             Dim stringBuffer As StringMaker = New StringMaker()
             stringBuffer.append("Column: ")
-            stringBuffer.appendint(geographicMapCellPosition.getColumn())
+            stringBuffer.appendint(geographicMapCellPosition_.getColumn())
             stringBuffer.append(" not in: ")
             stringBuffer.appendint(customMapArray(0).Length)
             Me.f_logUtil.putF(JR.toString(stringBuffer), Me, Me.f_commonStrings.f_IS_VALID)
-            If geographicMapCellPosition.getColumn() = customMapArray(0).Length Then
+            If geographicMapCellPosition_.getColumn() = customMapArray(0).Length Then
                 Return True
             Else
                 Return False
             End If
-        ElseIf geographicMapCellPosition.getRow() > customMapArray.Length Then
+        ElseIf geographicMapCellPosition_.getRow() > customMapArray.Length Then
             Dim stringBuffer As StringMaker = New StringMaker()
             stringBuffer.append("Row: ")
-            stringBuffer.appendint(geographicMapCellPosition.getRow())
+            stringBuffer.appendint(geographicMapCellPosition_.getRow())
             stringBuffer.append(" not in: ")
             stringBuffer.appendint(customMapArray.Length)
             Me.f_logUtil.putF(JR.toString(stringBuffer), Me, Me.f_commonStrings.f_IS_VALID)
-            If geographicMapCellPosition.getRow() = customMapArray.Length Then
+            If geographicMapCellPosition_.getRow() = customMapArray.Length Then
                 Return True
             Else
                 Return False

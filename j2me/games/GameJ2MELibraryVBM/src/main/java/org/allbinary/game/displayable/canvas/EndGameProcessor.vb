@@ -43,10 +43,10 @@ Namespace AllBinary
             If Me.f_gameCanvas.getGameStateTimeHelper().isElapsedTNT(Me.f_WAIT) Then
                 If JR.same(Me.f_gameCanvas.getGameState(), Me.f_gameStateFactory.f_SHOW_END_RESULT_GAME_STATE) Then
                     Dim highScoresBase As HighScoresHelperBase = CType(Me.f_gameCanvas.f_highScoresHelper, HighScoresHelperBase)
-                    Dim highScores As HighScores = highScoresBase.getSelectedHighScores()
-                    If Not JR.same(highScores, NullHighScoresSingletonFactory.getInstance()) Then
+                    Dim highScores_ As HighScores = highScoresBase.getSelectedHighScores()
+                    If Not JR.same(highScores_, NullHighScoresSingletonFactory.getInstance()) Then
                         highScoresBase.selectHighScores()
-                        Me.f_gameCanvas.getRealHighScoresPaintable().setHighScores(highScores)
+                        Me.f_gameCanvas.getRealHighScoresPaintable().setHighScores(highScores_)
                         Me.f_gameCanvas.setGameState(Me.f_gameStateFactory.f_SHOW_HIGH_SCORE_GAME_STATE)
                         Me.f_gameCanvas.setHighScoresPaintable(Me.f_gameCanvas.getRealHighScoresPaintable())
                     End If

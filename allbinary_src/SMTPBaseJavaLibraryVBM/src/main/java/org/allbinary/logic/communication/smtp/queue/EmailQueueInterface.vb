@@ -21,7 +21,7 @@ Imports Microsoft.VisualBasic
 Namespace AllBinary
 
     Public Interface EmailQueueInterface
-        Overloads Function offer(ByVal emailInterface As EmailInterface) As Boolean
+        Overloads Function offer(ByVal emailInterface_ As EmailInterface) As Boolean
         Overloads Function remove() As EmailInterface
     End Interface
 

@@ -30,8 +30,8 @@ Namespace AllBinary
             MyBase.New(StringUtil.getInstance().f_EMPTY_STRING, New Rectangle(PointFactory.getInstance().f_ZERO_ZERO, 0, 0), New StaticViewPosition(0, 0, 0))
         
         Me.f_playerGameInput = New PlayerGameInput(Me.getGameKeyEventList(), New BasicArrayListD(), playerInputId)
-        Dim canvasStrings As CanvasStrings = CanvasStrings.getInstance()
-        Me.f_logUtil.putF("Danger Danger Danger: Should Not Be Called Except For Testing Input", Me, canvasStrings.f_PAINT)
+        Dim canvasStrings_ As CanvasStrings = CanvasStrings.getInstance()
+        Me.f_logUtil.putF("Danger Danger Danger: Should Not Be Called Except For Testing Input", Me, canvasStrings_.f_PAINT)
         End Sub
     
 
@@ -48,7 +48,7 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overloads Overrides Sub paint(ByVal graphics As Graphics)
+        Public Overloads Overrides Sub paint(ByVal graphics_ As Graphics)
         End Sub
 
         Private Function jimpl_PlayerGameInputCompositeInterface_getPlayerGameInput_1() As PlayerGameInput Implements PlayerGameInputCompositeInterface.getPlayerGameInput

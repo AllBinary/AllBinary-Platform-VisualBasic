@@ -24,8 +24,8 @@ Namespace AllBinary
         Inherits AllBinaryEventObject
     
 
-        Public Sub New(ByVal rectangle As Rectangle)
-            MyBase.New(rectangle)
+        Public Sub New(ByVal rectangle_ As Rectangle)
+            MyBase.New(rectangle_)
         
         End Sub
     

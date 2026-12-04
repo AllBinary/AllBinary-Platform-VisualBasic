@@ -51,8 +51,8 @@ Namespace AllBinary
             Dim length As Integer = idFile.read(bytes)
             Dim data As String = JString.newString(bytes)
             Dim endIndex As Integer = JString.lastIndexOf(data, AscW(">"c))
-            Dim document As Document = DomDocumentHelper.create(JString.substring(data, 0, endIndex + 1))
-            Dim nodeList As NodeList = document.getElementsByTagName(GenericProfilesData.f_NAME)
+            Dim document_ As Document = DomDocumentHelper.create(JString.substring(data, 0, endIndex + 1))
+            Dim nodeList As NodeList = document_.getElementsByTagName(GenericProfilesData.f_NAME)
             Me.f_logUtil.putF("Number Of Profiles Specified: " & JR.str(nodeList.getLength()), Me, "Contructor")
             If nodeList IsNot Nothing Then
                 Me.initProfiles(nodeList.item(0))
@@ -67,16 +67,16 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overloads Sub initProfiles(ByVal node As Node)
-        Dim nodeList As NodeList = node.getChildNodes()
+        Public Overloads Sub initProfiles(ByVal node_ As Node)
+        Dim nodeList As NodeList = node_.getChildNodes()
         If True Then
         Dim index As Integer = 0
         Do While index < nodeList.getLength()
             Dim profileNameNode As Node = nodeList.item(index)
             If profileNameNode.getNodeName().compareTo(GenericProfileData.f_NAME) = 0 Then
-                Dim genericProfile As GenericProfile = New GenericProfile(profileNameNode)
-                Me.f_hashMap.put(genericProfile.getName(), genericProfile)
-                Me.getDefaultListModelHelper().add(genericProfile.getName())
+                Dim genericProfile_ As GenericProfile = New GenericProfile(profileNameNode)
+                Me.f_hashMap.put(genericProfile_.getName(), genericProfile_)
+                Me.getDefaultListModelHelper().add(genericProfile_.getName())
             End If
         jcontinue1:
             index += 1
@@ -92,12 +92,12 @@ Namespace AllBinary
     
 
         Public Overridable Overloads Function [get](ByVal name As String) As GenericProfile
-        Dim genericProfile As GenericProfile = CType(Me.f_hashMap.[get](name), GenericProfile)
-        If genericProfile Is Nothing Then
-            Dim commonStrings As CommonStrings = CommonStrings.getInstance()
-            Me.f_logUtil.putF("No Generic Profile Named: " & JR.str(name) & " availability was: " & JR.str(Me.f_hashMap), Me, commonStrings.f_GET)
+        Dim genericProfile_ As GenericProfile = CType(Me.f_hashMap.[get](name), GenericProfile)
+        If genericProfile_ Is Nothing Then
+            Dim commonStrings_ As CommonStrings = CommonStrings.getInstance()
+            Me.f_logUtil.putF("No Generic Profile Named: " & JR.str(name) & " availability was: " & JR.str(Me.f_hashMap), Me, commonStrings_.f_GET)
         End If
-        Return genericProfile
+        Return genericProfile_
         End Function
     
 
@@ -117,30 +117,30 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Function toXmlNode(ByVal document As Document) As Node
-        Dim node As Node = document.createElement(GenericProfilesData.f_NAME)
+        Public Overridable Overloads Function toXmlNode(ByVal document_ As Document) As Node
+        Dim node_ As Node = document_.createElement(GenericProfilesData.f_NAME)
         Dim [set] As [Set] = Me.f_hashMap.keySet()
         Dim nameArray As Object() = [set].toArray()
         Dim size As Integer = nameArray.Length
         If True Then
         Dim index As Integer = 0
         Do While index < size
-            Dim genericProfile As GenericProfile = CType(Me.f_hashMap.[get](CType(nameArray(index), String)), GenericProfile)
-            node.appendChild(genericProfile.toXmlNode(document))
+            Dim genericProfile_ As GenericProfile = CType(Me.f_hashMap.[get](CType(nameArray(index), String)), GenericProfile)
+            node_.appendChild(genericProfile_.toXmlNode(document_))
         jcontinue2:
             index += 1
         Loop
         End If
         jbreak2:
-        Return node
+        Return node_
         End Function
     
 
         Public Overridable Overloads Function toXmlDoc() As Document
-        Dim document As Document = DomDocumentHelper.create()
-        Dim node As Node = Me.toXmlNode(document)
-        document.appendChild(node)
-        Return document
+        Dim document_ As Document = DomDocumentHelper.create()
+        Dim node_ As Node = Me.toXmlNode(document_)
+        document_.appendChild(node_)
+        Return document_
         End Function
     
 

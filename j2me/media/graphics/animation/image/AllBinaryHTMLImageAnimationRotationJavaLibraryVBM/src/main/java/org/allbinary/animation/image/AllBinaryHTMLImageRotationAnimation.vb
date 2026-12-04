@@ -40,21 +40,21 @@ Namespace AllBinary
         End Sub
     
 
-        Public Sub New(ByVal originalImage As Image, ByVal image As Image, ByVal angleInfo As AngleInfo, ByVal totalAngle As Short, ByVal animationBehavior As AnimationBehavior)
-            MyBase.New(image, angleInfo, totalAngle, animationBehavior)
+        Public Sub New(ByVal originalImage As Image, ByVal image_ As Image, ByVal angleInfo_ As AngleInfo, ByVal totalAngle As Short, ByVal animationBehavior_ As AnimationBehavior)
+            MyBase.New(image_, angleInfo_, totalAngle, animationBehavior_)
             Me.jfields_AllBinaryHTMLImageRotationAnimation()
         
         Me.f_originalImage = originalImage
-        Me.f_imageToShow = image
-        Me.f_twoImages(0) = image
-        Me.f_twoImages(1) = ImageCopyUtil.getInstance().createImage(image)
+        Me.f_imageToShow = image_
+        Me.f_twoImages(0) = image_
+        Me.f_twoImages(1) = ImageCopyUtil.getInstance().createImage(image_)
         Me.f_canvasSurfaceArray(0) = Me.getCanvasSurface(Me.f_twoImages(0))
         Me.f_canvasSurfaceArray(1) = Me.getCanvasSurface(Me.f_twoImages(1))
         End Sub
     
 
-        Public Overridable Overloads Function getCanvasSurface(ByVal image As Image) As CanvasSurface
-        Dim htmlImage As PlaynMutableImage = CType(image, PlaynMutableImage)
+        Public Overridable Overloads Function getCanvasSurface(ByVal image_ As Image) As CanvasSurface
+        Dim htmlImage As PlaynMutableImage = CType(image_, PlaynMutableImage)
         Dim canvasImage As CanvasImage = CType(htmlImage.getImage(), CanvasImage)
         Dim canvasSurface As CanvasSurface = htmlImage.getCanvasSurface(canvasImage)
         canvasSurface.translate(Me.f_originalImage.getWidth() \ 2, Me.f_originalImage.getHeight() \ 2)
@@ -62,12 +62,12 @@ Namespace AllBinary
         End Function
     
 
-        Public Overloads Overrides Sub setBasicColorP(ByVal basicColor As BasicColor)
+        Public Overloads Overrides Sub setBasicColorP(ByVal basicColor_ As BasicColor)
         Dim changed As Boolean = False
-        If (Me.getBasicColorP() Is Nothing) OrElse (Me.getBasicColorP().intValue() <> basicColor.intValue()) Then
+        If (Me.getBasicColorP() Is Nothing) OrElse (Me.getBasicColorP().intValue() <> basicColor_.intValue()) Then
             changed = True
         End If
-        MyBase.setBasicColorP(basicColor)
+        MyBase.setBasicColorP(basicColor_)
         If changed Then
             Me.updateImage()
         End If
@@ -126,8 +126,8 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overloads Overrides Sub paintXY(ByVal graphics As Graphics, ByVal x As Integer, ByVal y As Integer)
-        graphics.drawImage(Me.f_imageToShow, x, y, Me.f_anchor)
+        Public Overloads Overrides Sub paintXY(ByVal graphics_ As Graphics, ByVal x As Integer, ByVal y As Integer)
+        graphics_.drawImage(Me.f_imageToShow, x, y, Me.f_anchor)
         End Sub
     End Class
 

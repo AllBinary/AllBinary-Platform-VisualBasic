@@ -36,8 +36,8 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Sub addCommands(ByVal canvas As MyCanvas)
-        MultiPlayerGameFeatureFactory.getInstance().addCommands(canvas)
+        Public Overridable Overloads Sub addCommands(ByVal canvas_ As MyCanvas)
+        MultiPlayerGameFeatureFactory.getInstance().addCommands(canvas_)
         End Sub
     End Class
 

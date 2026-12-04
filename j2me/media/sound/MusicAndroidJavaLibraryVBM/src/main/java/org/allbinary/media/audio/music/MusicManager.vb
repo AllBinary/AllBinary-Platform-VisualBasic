@@ -93,9 +93,9 @@ Namespace AllBinary
         If True Then
         Dim index As Integer = Me.f_songList.size()
         Do While (JR.preDec(index)) >= 0
-            Dim sound As Sound = CType(Me.f_songList.[get](index), Sound)
-            Dim duration As Long = CLng(sound.getDuration())
-            PreLogUtil.put(JR.toString(New StringMaker().append(Me.f_PLAY).append(sound.getResource()).append(Me.f_FOR).appendlong(duration)), Me, Me.f_commonStrings.f_PROCESS)
+            Dim sound_ As Sound = CType(Me.f_songList.[get](index), Sound)
+            Dim duration As Long = CLng(sound_.getDuration())
+            PreLogUtil.put(JR.toString(New StringMaker().append(Me.f_PLAY).append(sound_.getResource()).append(Me.f_FOR).appendlong(duration)), Me, Me.f_commonStrings.f_PROCESS)
         jcontinue1:
         Loop
         End If
@@ -141,18 +141,18 @@ Namespace AllBinary
     
 
         Public Shared Overloads Sub pause(ByVal activity As Activity, ByVal musicServiceClass As String)
-        Dim commonStateStrings As CommonStateStrings = CommonStateStrings.getInstance()
+        Dim commonStateStrings_ As CommonStateStrings = CommonStateStrings.getInstance()
         Dim musicPauseIntent As Intent = New Intent(CType(activity, Context), musicServiceClass)
-        musicPauseIntent.putExtra(commonStateStrings.f_ON_START_COMMAND, 1)
+        musicPauseIntent.putExtra(commonStateStrings_.f_ON_START_COMMAND, 1)
         activity.startService(musicPauseIntent)
         End Sub
     
 
         Public Shared Overloads Sub [resume](ByVal activity As Activity, ByVal musicServiceClass As String)
         If AndroidServicesUtil.getInstance().isServiceRunning(musicServiceClass) Then
-            Dim commonStateStrings As CommonStateStrings = CommonStateStrings.getInstance()
+            Dim commonStateStrings_ As CommonStateStrings = CommonStateStrings.getInstance()
             Dim musicResumeIntent As Intent = New Intent(activity, musicServiceClass)
-            musicResumeIntent.putExtra(commonStateStrings.f_ON_START_COMMAND, 2)
+            musicResumeIntent.putExtra(commonStateStrings_.f_ON_START_COMMAND, 2)
             activity.startService(musicResumeIntent)
         End If
         End Sub

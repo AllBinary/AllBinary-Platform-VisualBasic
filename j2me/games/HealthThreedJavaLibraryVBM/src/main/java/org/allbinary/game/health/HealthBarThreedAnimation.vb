@@ -32,8 +32,8 @@ Namespace AllBinary
         End Sub
     
 
-        Public Sub New(ByVal layerInterface As AllBinaryLayer, ByVal location As Integer)
-            MyBase.New(layerInterface, location)
+        Public Sub New(ByVal layerInterface_ As AllBinaryLayer, ByVal location As Integer)
+            MyBase.New(layerInterface_, location)
             Me.jfields_HealthBarThreedAnimation()
         
         Me.f_basicColor = Me.f_basicColorFactory.f_GREEN
@@ -46,12 +46,12 @@ Namespace AllBinary
     
 
         Public Overloads Sub updateColor()
-        Dim colorBufferList As ColorBufferList = Me.f_rectangle.getVertices().getColor4BufferList()
-        Dim size As Integer = colorBufferList.size()
+        Dim colorBufferList_ As ColorBufferList = Me.f_rectangle.getVertices().getColor4BufferList()
+        Dim size As Integer = colorBufferList_.size()
         If True Then
         Dim index As Integer = size
         Do While (JR.preDec(index)) >= 0
-            colorBufferList.[set](index, Me.f_basicColor)
+            colorBufferList_.[set](index, Me.f_basicColor)
         jcontinue1:
         Loop
         End If
@@ -60,7 +60,7 @@ Namespace AllBinary
     
 
         Public Overloads Sub updateSize()
-        Dim number3dBufferList As Number3dBufferList = Me.f_rectangle.getVertices().getPointsOnFacesNumber3dBufferList()
+        Dim number3dBufferList_ As Number3dBufferList = Me.f_rectangle.getVertices().getPointsOnFacesNumber3dBufferList()
         Dim width As Integer = Me.f_x2
         Dim height As Integer = Me.f_thickness * 2
         Dim segsH As Integer = 1
@@ -76,7 +76,7 @@ Namespace AllBinary
         Do While row <= segsH
             col = 0
             Do While col <= segsW
-                number3dBufferList.[set](JR.postInc(index), ((CSng(col)) * w) - width5, ((CSng(row)) * h) - height5, 0.0F)
+                number3dBufferList_.[set](JR.postInc(index), ((CSng(col)) * w) - width5, ((CSng(row)) * h) - height5, 0.0F)
             jcontinue3:
                 col += 1
             Loop
@@ -95,15 +95,15 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overloads Overrides Sub paintThreedXYZ(ByVal graphics As Graphics, ByVal x As Integer, ByVal y As Integer, ByVal z As Integer)
-        Dim openGLESGraphics As OpenGLESGraphics = CType(graphics, OpenGLESGraphics)
-        Dim gl As GL10 = openGLESGraphics.getGl10()
+        Public Overloads Overrides Sub paintThreedXYZ(ByVal graphics_ As Graphics, ByVal x As Integer, ByVal y As Integer, ByVal z As Integer)
+        Dim openGLESGraphics_ As OpenGLESGraphics = CType(graphics_, OpenGLESGraphics)
+        Dim gl_ As GL10 = openGLESGraphics_.getGl10()
         Dim viewPosition As ViewPositionBase = Me.f_allbinaryLayer.getViewPosition()
         Dim positionNumber3d As Number3d = Me.f_rectangle.getPosition()
         positionNumber3d.f_x = -((CSng(viewPosition.getX())))
         positionNumber3d.f_z = -((CSng(viewPosition.getY())))
         positionNumber3d.f_y = viewPosition.getZ() + Me.f_allbinaryLayer.getHeight()
-        Me.f_object3dProcessor.drawObject(gl, Me.f_rectangle)
+        Me.f_object3dProcessor.drawObject(gl_, Me.f_rectangle)
         End Sub
     End Class
 

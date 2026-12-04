@@ -30,8 +30,8 @@ Namespace AllBinary
         End Sub
     
 
-        Public Sub New(ByVal layerManager As LayerManager, ByVal crud As String)
-            MyBase.New(layerManager)
+        Public Sub New(ByVal layerManager_ As LayerManager, ByVal crud As String)
+            MyBase.New(layerManager_)
             Me.jfields_LayerManagerEvent()
         
         Me.f_crud = crud
@@ -43,8 +43,8 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Sub setLayerInterface(ByVal layerInterface As AllBinaryLayer)
-        Me.f_layerInterface = layerInterface
+        Public Overridable Overloads Sub setLayerInterface(ByVal layerInterface_ As AllBinaryLayer)
+        Me.f_layerInterface = layerInterface_
         End Sub
     
 

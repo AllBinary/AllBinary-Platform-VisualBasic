@@ -63,58 +63,58 @@ Namespace AllBinary
         End Function
     
 
-        Public Overloads Overrides Sub append(ByVal layerInterface As AllBinaryLayer)
+        Public Overloads Overrides Sub append(ByVal layerInterface_ As AllBinaryLayer)
         Me.f_stringBuilder.delete(0, Me.f_stringBuilder.length())
-        Me.f_logUtil.putF(JR.toString(Me.f_stringBuilder.appendint(TsUtil.getInstance().hashCode(Me)).append(Me.f_APPEND_).append(layerInterface.getName())), Me, Me.f_APPEND)
+        Me.f_logUtil.putF(JR.toString(Me.f_stringBuilder.appendint(TsUtil.getInstance().hashCode(Me)).append(Me.f_APPEND_).append(layerInterface_.getName())), Me, Me.f_APPEND)
         End Sub
     
 
-        Public Overloads Overrides Sub appendAt(ByVal layerInterface As AllBinaryLayer, ByVal index As Integer)
+        Public Overloads Overrides Sub appendAt(ByVal layerInterface_ As AllBinaryLayer, ByVal index As Integer)
         Me.f_stringBuilder.delete(0, Me.f_stringBuilder.length())
-        Me.f_logUtil.putF(JR.toString(Me.f_stringBuilder.appendint(TsUtil.getInstance().hashCode(Me)).append(Me.f_APPEND_).append(layerInterface.getName()).append(Me.f__AT_).appendint(index)), Me, Me.f_APPEND)
+        Me.f_logUtil.putF(JR.toString(Me.f_stringBuilder.appendint(TsUtil.getInstance().hashCode(Me)).append(Me.f_APPEND_).append(layerInterface_.getName()).append(Me.f__AT_).appendint(index)), Me, Me.f_APPEND)
         End Sub
     
 
-        Public Overloads Overrides Sub remove(ByVal layerInterface As AllBinaryLayer)
-        If layerInterface Is Nothing Then
+        Public Overloads Overrides Sub remove(ByVal layerInterface_ As AllBinaryLayer)
+        If layerInterface_ Is Nothing Then
             Me.f_stringBuilder.delete(0, Me.f_stringBuilder.length())
-            Me.f_logUtil.putF(JR.toString(Me.f_stringBuilder.appendint(TsUtil.getInstance().hashCode(Me)).append(Me.f_ATTEMPT_REMOVE_).append(StringUtil.getInstance().toString(layerInterface))), Me, Me.f_REMOVE)
+            Me.f_logUtil.putF(JR.toString(Me.f_stringBuilder.appendint(TsUtil.getInstance().hashCode(Me)).append(Me.f_ATTEMPT_REMOVE_).append(StringUtil.getInstance().toString(layerInterface_))), Me, Me.f_REMOVE)
         Else
             Me.f_stringBuilder.delete(0, Me.f_stringBuilder.length())
-            Me.f_logUtil.putF(JR.toString(Me.f_stringBuilder.appendint(TsUtil.getInstance().hashCode(Me)).append(Me.f_ATTEMPT_REMOVE_).append(layerInterface.getName())), Me, Me.f_REMOVE)
+            Me.f_logUtil.putF(JR.toString(Me.f_stringBuilder.appendint(TsUtil.getInstance().hashCode(Me)).append(Me.f_ATTEMPT_REMOVE_).append(layerInterface_.getName())), Me, Me.f_REMOVE)
         End If
         End Sub
     
 
-        Public Overloads Overrides Sub removeResult(ByVal layerManager As LayerManager, ByVal layerInterface As AllBinaryLayer, ByVal result As Boolean)
-        If layerInterface Is Nothing Then
+        Public Overloads Overrides Sub removeResult(ByVal layerManager_ As LayerManager, ByVal layerInterface_ As AllBinaryLayer, ByVal result As Boolean)
+        If layerInterface_ Is Nothing Then
             Me.f_stringBuilder.delete(0, Me.f_stringBuilder.length())
-            Me.f_logUtil.putF(JR.toString(Me.f_stringBuilder.appendint(TsUtil.getInstance().hashCode(Me)).append(Me.f_REMOVE_).append(StringUtil.getInstance().toString(layerInterface))), Me, Me.f_REMOVE)
+            Me.f_logUtil.putF(JR.toString(Me.f_stringBuilder.appendint(TsUtil.getInstance().hashCode(Me)).append(Me.f_REMOVE_).append(StringUtil.getInstance().toString(layerInterface_))), Me, Me.f_REMOVE)
         ElseIf result Then
             If LayerManagerLogging.f_removeFailed Then
                 Me.f_stringBuilder.delete(0, Me.f_stringBuilder.length())
-                Me.f_logUtil.putF(JR.toString(Me.f_stringBuilder.appendint(TsUtil.getInstance().hashCode(Me)).append(Me.f_REMOVE_).append(layerInterface.getName())), Me, Me.f_REMOVE)
+                Me.f_logUtil.putF(JR.toString(Me.f_stringBuilder.appendint(TsUtil.getInstance().hashCode(Me)).append(Me.f_REMOVE_).append(layerInterface_.getName())), Me, Me.f_REMOVE)
             End If
         Else
             Me.f_stringBuilder.delete(0, Me.f_stringBuilder.length())
-            Me.f_logUtil.putF(JR.toString(Me.f_stringBuilder.appendint(TsUtil.getInstance().hashCode(Me)).append(Me.f_DID_NOT_REMOVE).append(layerInterface.getName())), Me, Me.f_REMOVE)
+            Me.f_logUtil.putF(JR.toString(Me.f_stringBuilder.appendint(TsUtil.getInstance().hashCode(Me)).append(Me.f_DID_NOT_REMOVE).append(layerInterface_.getName())), Me, Me.f_REMOVE)
             LayerManagerLogging.f_removeFailed = True
         End If
         End Sub
     
 
-        Public Overloads Sub log(ByVal layerManager As LayerManager)
+        Public Overloads Sub log(ByVal layerManager_ As LayerManager)
         Me.f_stringBuilder.delete(0, Me.f_stringBuilder.length())
-        Dim size As Integer = layerManager.getSize()
-        Dim commonSeps As CommonSeps = CommonSeps.getInstance()
-        Me.f_stringBuilder.append(JInteger.toHexString(TsUtil.getInstance().hashCode(layerManager))).append(commonSeps.f_COLON_SEP)
-        Me.f_stringBuilder.appendint(size).append(commonSeps.f_COLON_SEP)
-        Dim allBinaryLayer As AllBinaryLayer = Nothing
+        Dim size As Integer = layerManager_.getSize()
+        Dim commonSeps_ As CommonSeps = CommonSeps.getInstance()
+        Me.f_stringBuilder.append(JInteger.toHexString(TsUtil.getInstance().hashCode(layerManager_))).append(commonSeps_.f_COLON_SEP)
+        Me.f_stringBuilder.appendint(size).append(commonSeps_.f_COLON_SEP)
+        Dim allBinaryLayer_ As AllBinaryLayer = Nothing
         If True Then
         Dim index As Integer = 0
         Do While index < size
-            allBinaryLayer = (CType(layerManager.getLayerAt(index), AllBinaryLayer))
-            Me.f_stringBuilder.append(allBinaryLayer.getName()).append(commonSeps.f_COMMA)
+            allBinaryLayer_ = (CType(layerManager_.getLayerAt(index), AllBinaryLayer))
+            Me.f_stringBuilder.append(allBinaryLayer_.getName()).append(commonSeps_.f_COMMA)
         jcontinue1:
             index += 1
         Loop

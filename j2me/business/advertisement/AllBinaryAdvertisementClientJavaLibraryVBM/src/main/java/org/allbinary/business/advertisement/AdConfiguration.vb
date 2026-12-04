@@ -38,7 +38,7 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Sub process(ByVal gameState As GameState)
+        Public Overridable Overloads Sub process(ByVal gameState_ As GameState)
         End Sub
     
 

@@ -29,38 +29,38 @@ Namespace AllBinary
         Public f_licenseType As LicenseType
     
 
-        Public Sub New(ByVal hashtable As ABHashtable)
+        Public Sub New(ByVal hashtable_ As ABHashtable)
         Me.f_hashtable = StdUtil.getInstance().createHashtable()
-        Dim abeClientInformationData As AbeClientInformationData = AbeClientInformationData.getInstance()
-        Dim keyValue As Object = hashtable.[get](abeClientInformationData.f_KEY)
+        Dim abeClientInformationData_ As AbeClientInformationData = AbeClientInformationData.getInstance()
+        Dim keyValue As Object = hashtable_.[get](abeClientInformationData_.f_KEY)
         If keyValue IsNot Nothing Then
             If TypeOf keyValue Is String Then
-                Me.f_hashtable.put(abeClientInformationData.f_KEY, keyValue)
+                Me.f_hashtable.put(abeClientInformationData_.f_KEY, keyValue)
             End If
         End If
-        Me.f_id = CType(hashtable.[get](abeClientInformationData.f_LICENSEID), String)
-        Dim vector As BasicArrayList = CType(hashtable.[get](abeClientInformationData.f_LICENSESERVERS), BasicArrayList)
+        Me.f_id = CType(hashtable_.[get](abeClientInformationData_.f_LICENSEID), String)
+        Dim vector_ As BasicArrayList = CType(hashtable_.[get](abeClientInformationData_.f_LICENSESERVERS), BasicArrayList)
         Me.f_servers = New BasicArrayListD()
-        Dim size As Integer = vector.size()
+        Dim size As Integer = vector_.size()
         If True Then
         Dim index As Integer = 0
         Do While index < size
-            Me.f_servers.add(vector.[get](index))
+            Me.f_servers.add(vector_.[get](index))
         jcontinue1:
             index += 1
         Loop
         End If
         jbreak1:
-        Dim stringUtil As StringUtil = StringUtil.getInstance()
-        Me.setSpecial(stringUtil.getNonNull(CType(hashtable.[get](abeClientInformationData.f_SPECIAL), String)))
-        Dim licenseTypeString As String = stringUtil.getNonNull(CType(hashtable.[get](abeClientInformationData.f_LICENSE_TYPE), String))
+        Dim stringUtil_ As StringUtil = StringUtil.getInstance()
+        Me.setSpecial(stringUtil_.getNonNull(CType(hashtable_.[get](abeClientInformationData_.f_SPECIAL), String)))
+        Dim licenseTypeString As String = stringUtil_.getNonNull(CType(hashtable_.[get](abeClientInformationData_.f_LICENSE_TYPE), String))
         Me.f_licenseType = LicenseTypeFactory.getInstance().getInstance(licenseTypeString)
         End Sub
     
 
         Public Shared Overloads Function hasRequiredKeys(ByVal resultHashtable As ABHashtable) As Boolean
-        Dim abeClientInformationData As AbeClientInformationData = AbeClientInformationData.getInstance()
-        If ((resultHashtable.containsKey(abeClientInformationData.f_LICENSEID) AndAlso resultHashtable.containsKey(abeClientInformationData.f_LICENSESERVERS)) AndAlso resultHashtable.containsKey(abeClientInformationData.f_KEY)) AndAlso resultHashtable.containsKey(abeClientInformationData.f_LICENSE_TYPE) Then
+        Dim abeClientInformationData_ As AbeClientInformationData = AbeClientInformationData.getInstance()
+        If ((resultHashtable.containsKey(abeClientInformationData_.f_LICENSEID) AndAlso resultHashtable.containsKey(abeClientInformationData_.f_LICENSESERVERS)) AndAlso resultHashtable.containsKey(abeClientInformationData_.f_KEY)) AndAlso resultHashtable.containsKey(abeClientInformationData_.f_LICENSE_TYPE) Then
             Return True
         Else
             Return False
@@ -89,8 +89,8 @@ Namespace AllBinary
     
 
         Public Overridable Overloads Function isValid() As Boolean
-        Dim stringValidationUtil As StringValidationUtil = StringValidationUtil.getInstance()
-        If Not (stringValidationUtil.isEmpty(Me.getKey(AbeClientInformationData.getInstance().f_KEY))) Then
+        Dim stringValidationUtil_ As StringValidationUtil = StringValidationUtil.getInstance()
+        If Not (stringValidationUtil_.isEmpty(Me.getKey(AbeClientInformationData.getInstance().f_KEY))) Then
             Return True
         End If
         Return False

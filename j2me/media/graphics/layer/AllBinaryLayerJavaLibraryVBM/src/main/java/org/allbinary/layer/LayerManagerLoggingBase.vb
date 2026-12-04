@@ -26,19 +26,19 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Sub append(ByVal layerInterface As AllBinaryLayer)
+        Public Overridable Overloads Sub append(ByVal layerInterface_ As AllBinaryLayer)
         End Sub
     
 
-        Public Overridable Overloads Sub appendAt(ByVal layerInterface As AllBinaryLayer, ByVal index As Integer)
+        Public Overridable Overloads Sub appendAt(ByVal layerInterface_ As AllBinaryLayer, ByVal index As Integer)
         End Sub
     
 
-        Public Overridable Overloads Sub remove(ByVal layerInterface As AllBinaryLayer)
+        Public Overridable Overloads Sub remove(ByVal layerInterface_ As AllBinaryLayer)
         End Sub
     
 
-        Public Overridable Overloads Sub removeResult(ByVal layerManager As LayerManager, ByVal layerInterface As AllBinaryLayer, ByVal result As Boolean)
+        Public Overridable Overloads Sub removeResult(ByVal layerManager_ As LayerManager, ByVal layerInterface_ As AllBinaryLayer, ByVal result As Boolean)
         End Sub
     
 

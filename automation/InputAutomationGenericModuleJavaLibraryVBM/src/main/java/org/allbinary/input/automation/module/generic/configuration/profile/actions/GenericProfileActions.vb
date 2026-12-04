@@ -40,32 +40,32 @@ Namespace AllBinary
         End Sub
     
 
-        Public Sub New(ByVal genericProfileActionsJPanel As GenericProfileActionsJPanel, ByVal name As String)
+        Public Sub New(ByVal genericProfileActionsJPanel_ As GenericProfileActionsJPanel, ByVal name As String)
             Me.jfields_GenericProfileActions()
         Me.setName(name)
-        Me.init(genericProfileActionsJPanel)
+        Me.init(genericProfileActionsJPanel_)
         Me.load()
         End Sub
     
 
-        Public Sub New(ByVal genericProfileActionsJPanel As GenericProfileActionsJPanel, ByVal abPath As AbPath, ByVal name As String)
+        Public Sub New(ByVal genericProfileActionsJPanel_ As GenericProfileActionsJPanel, ByVal abPath_ As AbPath, ByVal name As String)
             Me.jfields_GenericProfileActions()
         Me.setName(name)
-        Me.init(genericProfileActionsJPanel)
+        Me.init(genericProfileActionsJPanel_)
         Me.load()
         End Sub
     
 
-        Public Sub New(ByVal genericProfileActionsJPanel As GenericProfileActionsJPanel, ByVal fileInputStream As FileInputStream, ByVal name As String)
+        Public Sub New(ByVal genericProfileActionsJPanel_ As GenericProfileActionsJPanel, ByVal fileInputStream As FileInputStream, ByVal name As String)
             Me.jfields_GenericProfileActions()
         Me.setName(name)
-        Me.init(genericProfileActionsJPanel)
+        Me.init(genericProfileActionsJPanel_)
         Me.fileInit(fileInputStream)
         End Sub
     
 
-        Public Overloads Sub init(ByVal genericProfileActionsJPanel As GenericProfileActionsJPanel)
-        Me.setGenericProfileActionsJPanel(genericProfileActionsJPanel)
+        Public Overloads Sub init(ByVal genericProfileActionsJPanel_ As GenericProfileActionsJPanel)
+        Me.setGenericProfileActionsJPanel(genericProfileActionsJPanel_)
         Me.f_actionsDefaultListModelHelper = New DefaultListModelHelper()
         Me.setHashMap(New HashMap())
         End Sub
@@ -85,12 +85,12 @@ Namespace AllBinary
     
 
         Public Overloads Sub load()
-        Dim file As File = Me.getFile(Me.getName())
-        If file.isFile() Then
-            Dim idFile As FileInputStream = New FileInputStream(file)
+        Dim file_ As File = Me.getFile(Me.getName())
+        If file_.isFile() Then
+            Dim idFile As FileInputStream = New FileInputStream(file_)
             Me.fileInit(idFile)
         Else
-            Me.f_logUtil.putF("No Profile: " & JR.str(file.getAbsolutePath()), Me, "Contructor")
+            Me.f_logUtil.putF("No Profile: " & JR.str(file_.getAbsolutePath()), Me, "Contructor")
         End If
         End Sub
     
@@ -100,14 +100,14 @@ Namespace AllBinary
         Dim length As Integer = fileInputStream.read(bytes)
         Dim data As String = JString.newString(bytes)
         Dim endIndex As Integer = JString.lastIndexOf(data, AscW(">"c))
-        Dim document As Document = DomDocumentHelper.create(JString.substring(data, 0, endIndex + 1))
-        Dim nameNodeList As NodeList = document.getElementsByTagName(GenericProfileActionsData.f_NAME)
+        Dim document_ As Document = DomDocumentHelper.create(JString.substring(data, 0, endIndex + 1))
+        Dim nameNodeList As NodeList = document_.getElementsByTagName(GenericProfileActionsData.f_NAME)
         Me.f_logUtil.putF("Number Of Profiles Specified: " & JR.str(nameNodeList.getLength()), Me, "Contructor")
         If True Then
         Dim index As Integer = 0
         Do While index < nameNodeList.getLength()
-            Dim node As Node = nameNodeList.item(index)
-            Dim nodeList As NodeList = node.getChildNodes()
+            Dim node_ As Node = nameNodeList.item(index)
+            Dim nodeList As NodeList = node_.getChildNodes()
             If nodeList IsNot Nothing Then
                 Me.initActions(nodeList)
             Else
@@ -148,15 +148,15 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Function getAction(ByVal [string] As String) As GenericProfileAction
-        Return CType(Me.getHashMap().[get]([string]), GenericProfileAction)
+        Public Overridable Overloads Function getAction(ByVal string_ As String) As GenericProfileAction
+        Return CType(Me.getHashMap().[get](string_), GenericProfileAction)
         End Function
     
 
         Public Overridable Overloads Sub add(ByVal name As String)
-        Dim genericProfileAction As GenericProfileAction = New GenericProfileAction(name)
-        Me.getHashMap().put(genericProfileAction.getName(), genericProfileAction)
-        Me.getDefaultListModelHelper().add(genericProfileAction.getName())
+        Dim genericProfileAction_ As GenericProfileAction = New GenericProfileAction(name)
+        Me.getHashMap().put(genericProfileAction_.getName(), genericProfileAction_)
+        Me.getDefaultListModelHelper().add(genericProfileAction_.getName())
         Me.getDefaultListModelHelper().initDefaultModelList()
         Me.save()
         End Sub
@@ -177,8 +177,8 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Function toXmlNode(ByVal document As Document) As Node
-        Dim node As Node = document.createElement(GenericProfileActionsData.f_NAME)
+        Public Overridable Overloads Function toXmlNode(ByVal document_ As Document) As Node
+        Dim node_ As Node = document_.createElement(GenericProfileActionsData.f_NAME)
         Dim [set] As [Set] = Me.getHashMap().keySet()
         Dim actionNameArray As Object() = [set].toArray()
         Dim size As Integer = actionNameArray.Length
@@ -187,21 +187,21 @@ Namespace AllBinary
         Do While index < size
             Dim nextActionName As String = CType(actionNameArray(index), String)
             Dim nextGenericProfileAction As GenericProfileAction = CType(Me.getAction(nextActionName), GenericProfileAction)
-            node.appendChild(nextGenericProfileAction.toXmlNode(document))
+            node_.appendChild(nextGenericProfileAction.toXmlNode(document_))
         jcontinue3:
             index += 1
         Loop
         End If
         jbreak3:
-        Return node
+        Return node_
         End Function
     
 
         Public Overridable Overloads Function toXmlDoc() As Document
-        Dim document As Document = DomDocumentHelper.create()
-        Dim node As Node = Me.toXmlNode(document)
-        document.appendChild(node)
-        Return document
+        Dim document_ As Document = DomDocumentHelper.create()
+        Dim node_ As Node = Me.toXmlNode(document_)
+        document_.appendChild(node_)
+        Return document_
         End Function
     
 
@@ -210,8 +210,8 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Sub setGenericProfileActionsJPanel(ByVal genericProfileActionsJPanel As GenericProfileActionsJPanel)
-        Me.f_genericProfileActionsJPanel = genericProfileActionsJPanel
+        Public Overridable Overloads Sub setGenericProfileActionsJPanel(ByVal genericProfileActionsJPanel_ As GenericProfileActionsJPanel)
+        Me.f_genericProfileActionsJPanel = genericProfileActionsJPanel_
         End Sub
     
 

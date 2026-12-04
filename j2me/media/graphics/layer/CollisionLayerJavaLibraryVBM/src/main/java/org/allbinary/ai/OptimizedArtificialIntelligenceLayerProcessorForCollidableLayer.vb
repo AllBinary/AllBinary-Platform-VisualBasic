@@ -30,14 +30,14 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overloads Overrides Sub processAt(ByVal allBinaryLayerManager As AllBinaryLayerManager, ByVal layerInterface As AllBinaryLayer, ByVal index As Integer)
-        Dim artificialIntelligenceCompositeInterface As CollidableCompositeLayer = CType(layerInterface, CollidableCompositeLayer)
-        artificialIntelligenceCompositeInterface.getArtificialIntelligenceInterface().processAI(allBinaryLayerManager)
+        Public Overloads Overrides Sub processAt(ByVal allBinaryLayerManager_ As AllBinaryLayerManager, ByVal layerInterface_ As AllBinaryLayer, ByVal index As Integer)
+        Dim artificialIntelligenceCompositeInterface As CollidableCompositeLayer = CType(layerInterface_, CollidableCompositeLayer)
+        artificialIntelligenceCompositeInterface.getArtificialIntelligenceInterface().processAI(allBinaryLayerManager_)
         End Sub
     
 
-        Public Overloads Overrides Function isProcessorLayer(ByVal layerInterface As AllBinaryLayer) As Boolean
-        If layerInterface.implmentsArtificialIntelligenceCompositeInterface() Then
+        Public Overloads Overrides Function isProcessorLayer(ByVal layerInterface_ As AllBinaryLayer) As Boolean
+        If layerInterface_.implmentsArtificialIntelligenceCompositeInterface() Then
             Return True
         Else
             Return False

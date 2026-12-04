@@ -35,8 +35,8 @@ Namespace AllBinary
         Public Sub New()
             Me.jfields_EmailServerConfiguration()
         If LogConfigTypes.f_LOGGING.contains(LogConfigTypeFactory.getInstance().f_EMAILLOGGING) Then
-            Dim commonStrings As CommonStrings = CommonStrings.getInstance()
-            Me.f_logUtil.putF(commonStrings.f_START, Me, commonStrings.f_CONSTRUCTOR)
+            Dim commonStrings_ As CommonStrings = CommonStrings.getInstance()
+            Me.f_logUtil.putF(commonStrings_.f_START, Me, commonStrings_.f_CONSTRUCTOR)
         End If
         Me.setSmtpServer(StringUtil.getInstance().f_EMPTY_STRING)
         End Sub
@@ -45,8 +45,8 @@ Namespace AllBinary
         Public Sub New(ByVal hashMap As HashMap)
             Me.jfields_EmailServerConfiguration()
         If LogConfigTypes.f_LOGGING.contains(LogConfigTypeFactory.getInstance().f_EMAILLOGGING) Then
-            Dim commonStrings As CommonStrings = CommonStrings.getInstance()
-            Me.f_logUtil.putF(commonStrings.f_START, Me, "EmailServerConfiguration(HashMap)")
+            Dim commonStrings_ As CommonStrings = CommonStrings.getInstance()
+            Me.f_logUtil.putF(commonStrings_.f_START, Me, "EmailServerConfiguration(HashMap)")
         End If
         Me.setAccountName(CType(hashMap.[get](EmailServerConfigurationData.f_ACCOUNT), String))
         Me.setPassword(CType(hashMap.[get](EmailServerConfigurationData.f_PASSWORD), String))
@@ -58,8 +58,8 @@ Namespace AllBinary
         Public Sub New(ByVal account As String, ByVal password As String, ByVal server As String)
             Me.jfields_EmailServerConfiguration()
         If LogConfigTypes.f_LOGGING.contains(LogConfigTypeFactory.getInstance().f_EMAILLOGGING) Then
-            Dim commonStrings As CommonStrings = CommonStrings.getInstance()
-            Me.f_logUtil.putF(commonStrings.f_START, Me, "EmailServerConfiguration(HashMap)")
+            Dim commonStrings_ As CommonStrings = CommonStrings.getInstance()
+            Me.f_logUtil.putF(commonStrings_.f_START, Me, "EmailServerConfiguration(HashMap)")
         End If
         Me.setAccountName(account)
         Me.setPassword(password)

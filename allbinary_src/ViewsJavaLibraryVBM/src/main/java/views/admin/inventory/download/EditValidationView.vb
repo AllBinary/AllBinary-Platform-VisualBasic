@@ -26,8 +26,8 @@ Namespace AllBinary
         Public f_downloadItemId As String
     
 
-        Public Sub New(ByVal transformInfoInterface As TransformInfoInterface)
-            MyBase.New(transformInfoInterface, StringUtil.getInstance().f_EMPTY_STRING)
+        Public Sub New(ByVal transformInfoInterface_ As TransformInfoInterface)
+            MyBase.New(transformInfoInterface_, StringUtil.getInstance().f_EMPTY_STRING)
         
         Me.getFormData()
         End Sub
@@ -53,12 +53,12 @@ Namespace AllBinary
         End If
         Dim downloadable As Integer = JInteger.parseInt(Me.f_itemInterface.getDownloads())
         If downloadable <> 0 Then
-            Dim downloadItemsEntity As DownloadItemsEntity = DownloadItemsEntityFactory.getInstance().getDownloadItemsEntityInstance()
-            Dim vector As BasicArrayList = downloadItemsEntity.getForItem(Me.f_id, Me.f_downloadItemId)
-            If vector.size() <> 1 Then
+            Dim downloadItemsEntity_ As DownloadItemsEntity = DownloadItemsEntityFactory.getInstance().getDownloadItemsEntityInstance()
+            Dim vector_ As BasicArrayList = downloadItemsEntity_.getForItem(Me.f_id, Me.f_downloadItemId)
+            If vector_.size() <> 1 Then
                 Return False
             End If
-            Me.f_downloadableItem = CType(vector.[get](0), DownloadableItem)
+            Me.f_downloadableItem = CType(vector_.[get](0), DownloadableItem)
         Else
             Return False
         End If
@@ -71,7 +71,7 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Function toValidationInfoNode(ByVal document As Document) As Node
+        Public Overridable Overloads Function toValidationInfoNode(ByVal document_ As Document) As Node
         Return Nothing
         End Function
     

@@ -41,10 +41,10 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Function visit(ByVal osgiServiceInterface As OSGIServiceInterface) As Object
+        Public Overridable Overloads Function visit(ByVal osgiServiceInterface_ As OSGIServiceInterface) As Object
         Try
-            Dim inputAutomationModuleService As InputAutomationModuleService = CType(osgiServiceInterface, InputAutomationModuleService)
-            Dim inputAutomationModuleInterfaceArray As InputAutomationModuleFactoryInterface() = inputAutomationModuleService.getInputAutomationModuleInterfaceArray()
+            Dim inputAutomationModuleService_ As InputAutomationModuleService = CType(osgiServiceInterface_, InputAutomationModuleService)
+            Dim inputAutomationModuleInterfaceArray As InputAutomationModuleFactoryInterface() = inputAutomationModuleService_.getInputAutomationModuleInterfaceArray()
             If True Then
             Dim index As Integer = 0
             Do While index < inputAutomationModuleInterfaceArray.Length

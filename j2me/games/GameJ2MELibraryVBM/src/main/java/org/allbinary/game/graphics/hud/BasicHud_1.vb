@@ -54,18 +54,18 @@ Namespace AllBinary
         End Sub
     
 
-        Public Sub New(ByVal location As Integer, ByVal direction As Integer, ByVal bufferZone As Integer, ByVal basicColor As BasicColor)
+        Public Sub New(ByVal location As Integer, ByVal direction As Integer, ByVal bufferZone As Integer, ByVal basicColor_ As BasicColor)
             Me.jfields_BasicHud_1()
         Me.setLocation(location)
         Me.setDirection(direction)
         Me.setBufferZone(bufferZone)
         Me.onDisplayChangeEvent(DisplayInfoSingleton.getInstance().f_displayChangeEvent)
-        Me.setBasicColorP(basicColor)
-        Me.f_color = basicColor.intValue()
+        Me.setBasicColorP(basicColor_)
+        Me.f_color = basicColor_.intValue()
         End Sub
     
 
-        Public Overridable Overloads Sub updateMeasurement(ByVal graphics As Graphics)
+        Public Overridable Overloads Sub updateMeasurement(ByVal graphics_ As Graphics)
         Try
             Me.f_hudGraphicsPosition = Me.getHudGraphicsPositionWH(Me.f_displayInfo.getLastWidth(), Me.f_displayInfo.getLastHeight(), Me.f_updateMaxWidth, Me.f_updateMaxHeight)
             Me.f_x = Me.f_hudGraphicsPosition.getPoint().getX()
@@ -74,8 +74,8 @@ Namespace AllBinary
             Dim jt1 As Object = JR.throwable(jex1)
             If TypeOf jt1 Is JException Then
                 Dim e As JException = jt1
-            Dim commonStrings As CommonStrings = CommonStrings.getInstance()
-            Me.f_logUtil.put(commonStrings.f_EXCEPTION, Me, Me.f_canvasStrings.f_ON_DISPLAY_CHANGE_EVENT, e)
+            Dim commonStrings_ As CommonStrings = CommonStrings.getInstance()
+            Me.f_logUtil.put(commonStrings_.f_EXCEPTION, Me, Me.f_canvasStrings.f_ON_DISPLAY_CHANGE_EVENT, e)
             Else
                 Throw
             End If
@@ -97,38 +97,38 @@ Namespace AllBinary
         Public Overridable Overloads Function getHudGraphicsPositionWH(ByVal width As Integer, ByVal height As Integer, ByVal maxWidth As Integer, ByVal maxHeight As Integer) As HudGraphicsPosition
         Dim x As Integer = 0
         Dim y As Integer = 0
-        Dim anchor As Integer = 0
-        Dim basicHudFactory As BasicHudFactory = BasicHudFactory.getInstance()
-        If basicHudFactory.f_BOTTOMLEFT = Me.getLocation() Then
+        Dim anchor_ As Integer = 0
+        Dim basicHudFactory_ As BasicHudFactory = BasicHudFactory.getInstance()
+        If basicHudFactory_.f_BOTTOMLEFT = Me.getLocation() Then
             x = Me.f_bufferZone + 2
             y = (height - maxHeight) - Me.f_bufferZone
-            anchor = Graphics.f_BOTTOM And Graphics.f_LEFT
-        ElseIf basicHudFactory.f_BOTTOMRIGHT = Me.getLocation() Then
+            anchor_ = Graphics.f_BOTTOM And Graphics.f_LEFT
+        ElseIf basicHudFactory_.f_BOTTOMRIGHT = Me.getLocation() Then
             x = width - maxWidth
             y = (height - maxHeight) - Me.f_bufferZone
-            anchor = Graphics.f_BOTTOM And Graphics.f_RIGHT
-        ElseIf basicHudFactory.f_TOPLEFT = Me.getLocation() Then
+            anchor_ = Graphics.f_BOTTOM And Graphics.f_RIGHT
+        ElseIf basicHudFactory_.f_TOPLEFT = Me.getLocation() Then
             x = Me.f_bufferZone + 2
             y = Me.f_bufferZone + 5
-            anchor = Anchor.f_TOP_LEFT
-        ElseIf basicHudFactory.f_TOPRIGHT = Me.getLocation() Then
+            anchor_ = Anchor.f_TOP_LEFT
+        ElseIf basicHudFactory_.f_TOPRIGHT = Me.getLocation() Then
             x = width - maxWidth
             y = Me.f_bufferZone + 5
-            anchor = Graphics.f_TOP And Graphics.f_RIGHT
-        ElseIf basicHudFactory.f_TOPCENTER = Me.getLocation() Then
+            anchor_ = Graphics.f_TOP And Graphics.f_RIGHT
+        ElseIf basicHudFactory_.f_TOPCENTER = Me.getLocation() Then
             x = ((width - maxWidth) \ 2)
             y = Me.f_bufferZone + 5
-            anchor = Graphics.f_TOP And Graphics.f_HCENTER
-        ElseIf basicHudFactory.f_BOTTOMCENTER = Me.getLocation() Then
+            anchor_ = Graphics.f_TOP And Graphics.f_HCENTER
+        ElseIf basicHudFactory_.f_BOTTOMCENTER = Me.getLocation() Then
             x = ((width - maxWidth) \ 2)
             y = (height - maxHeight) - Me.f_bufferZone
-            anchor = Graphics.f_BOTTOM And Graphics.f_HCENTER
-        ElseIf basicHudFactory.f_ABSOLUTE = Me.getLocation() Then
+            anchor_ = Graphics.f_BOTTOM And Graphics.f_HCENTER
+        ElseIf basicHudFactory_.f_ABSOLUTE = Me.getLocation() Then
             x = maxHeight
             y = maxWidth
-            anchor = 0
+            anchor_ = 0
         End If
-        Return New HudGraphicsPosition(Me.getPoint(x, y), anchor)
+        Return New HudGraphicsPosition(Me.getPoint(x, y), anchor_)
         End Function
     
 
@@ -137,7 +137,7 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Sub onDisplayChangeEvent(ByVal displayChangeEvent As DisplayChangeEvent)
+        Public Overridable Overloads Sub onDisplayChangeEvent(ByVal displayChangeEvent_ As DisplayChangeEvent)
         Me.f_myFontProcessor = Me.f_updateMyFontProcessor
         End Sub
     
@@ -187,8 +187,8 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Sub setBasicColorP(ByVal basicColor As BasicColor)
-        Me.f_basicColor = basicColor
+        Public Overridable Overloads Sub setBasicColorP(ByVal basicColor_ As BasicColor)
+        Me.f_basicColor = basicColor_
         End Sub
     
 
@@ -207,53 +207,53 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Sub paintSSO(ByVal graphics As Graphics, ByVal [string] As String, ByVal string2 As String, ByVal offset As Integer)
-        Me.f_myFontProcessor.process(graphics)
-        Me.f_basicSetColorUtil.setBasicColorP(graphics, Me.getBasicColorP())
-        graphics.drawString([string], Me.f_x, Me.getY(), Me.f_hudGraphicsPosition.getAnchor())
-        graphics.drawString(string2, Me.f_x + offset, Me.getY(), Me.f_hudGraphicsPosition.getAnchor())
+        Public Overridable Overloads Sub paintSSO(ByVal graphics_ As Graphics, ByVal string_ As String, ByVal string2 As String, ByVal offset As Integer)
+        Me.f_myFontProcessor.process(graphics_)
+        Me.f_basicSetColorUtil.setBasicColorP(graphics_, Me.getBasicColorP())
+        graphics_.drawString(string_, Me.f_x, Me.getY(), Me.f_hudGraphicsPosition.getAnchor())
+        graphics_.drawString(string2, Me.f_x + offset, Me.getY(), Me.f_hudGraphicsPosition.getAnchor())
         End Sub
     
 
-        Public Overridable Overloads Sub paintSSOO(ByVal graphics As Graphics, ByVal [string] As String, ByVal string2 As String, ByVal offset As Integer, ByVal offset2 As Integer)
-        Me.f_myFontProcessor.process(graphics)
-        graphics.setColor(Me.getColor())
-        graphics.drawString([string], Me.f_x + offset, Me.getY(), Me.f_hudGraphicsPosition.getAnchor())
-        graphics.drawString(string2, Me.f_x + offset2, Me.getY(), Me.f_hudGraphicsPosition.getAnchor())
+        Public Overridable Overloads Sub paintSSOO(ByVal graphics_ As Graphics, ByVal string_ As String, ByVal string2 As String, ByVal offset As Integer, ByVal offset2 As Integer)
+        Me.f_myFontProcessor.process(graphics_)
+        graphics_.setColor(Me.getColor())
+        graphics_.drawString(string_, Me.f_x + offset, Me.getY(), Me.f_hudGraphicsPosition.getAnchor())
+        graphics_.drawString(string2, Me.f_x + offset2, Me.getY(), Me.f_hudGraphicsPosition.getAnchor())
         End Sub
     
 
-        Public Overridable Overloads Sub paintDXY(ByVal graphics As Graphics, ByVal charArray As Char(), ByVal offset As Integer, ByVal len As Integer, ByVal charArray2 As Char(), ByVal offset2 As Integer, ByVal len2 As Integer, ByVal xOffset As Integer, ByVal xOffset2 As Integer)
-        Me.f_myFontProcessor.process(graphics)
-        Me.f_basicSetColorUtil.setBasicColorP(graphics, Me.getBasicColorP())
+        Public Overridable Overloads Sub paintDXY(ByVal graphics_ As Graphics, ByVal charArray As Char(), ByVal offset As Integer, ByVal len As Integer, ByVal charArray2 As Char(), ByVal offset2 As Integer, ByVal len2 As Integer, ByVal xOffset As Integer, ByVal xOffset2 As Integer)
+        Me.f_myFontProcessor.process(graphics_)
+        Me.f_basicSetColorUtil.setBasicColorP(graphics_, Me.getBasicColorP())
         Dim y As Integer = Me.getY()
-        graphics.drawChars(charArray, offset, len, Me.f_x + xOffset, y, Me.f_hudGraphicsPosition.getAnchor())
-        graphics.drawChars(charArray2, offset2, len2, Me.f_x + xOffset2, y, Me.f_hudGraphicsPosition.getAnchor())
+        graphics_.drawChars(charArray, offset, len, Me.f_x + xOffset, y, Me.f_hudGraphicsPosition.getAnchor())
+        graphics_.drawChars(charArray2, offset2, len2, Me.f_x + xOffset2, y, Me.f_hudGraphicsPosition.getAnchor())
         End Sub
     
 
-        Public Overridable Overloads Sub paintDX(ByVal graphics As Graphics, ByVal charArray As Char(), ByVal offset As Integer, ByVal len As Integer, ByVal charArray2 As Char(), ByVal offset2 As Integer, ByVal len2 As Integer, ByVal xOffset As Integer)
-        Me.f_myFontProcessor.process(graphics)
-        Me.f_basicSetColorUtil.setBasicColorP(graphics, Me.getBasicColorP())
+        Public Overridable Overloads Sub paintDX(ByVal graphics_ As Graphics, ByVal charArray As Char(), ByVal offset As Integer, ByVal len As Integer, ByVal charArray2 As Char(), ByVal offset2 As Integer, ByVal len2 As Integer, ByVal xOffset As Integer)
+        Me.f_myFontProcessor.process(graphics_)
+        Me.f_basicSetColorUtil.setBasicColorP(graphics_, Me.getBasicColorP())
         Dim y As Integer = Me.getY()
-        graphics.drawChars(charArray, offset, len, Me.f_x, y, Me.f_hudGraphicsPosition.getAnchor())
-        graphics.drawChars(charArray2, offset2, len2, Me.f_x + xOffset, y, Me.f_hudGraphicsPosition.getAnchor())
+        graphics_.drawChars(charArray, offset, len, Me.f_x, y, Me.f_hudGraphicsPosition.getAnchor())
+        graphics_.drawChars(charArray2, offset2, len2, Me.f_x + xOffset, y, Me.f_hudGraphicsPosition.getAnchor())
         End Sub
     
 
-        Public Overridable Overloads Sub paintOffsetAndLength(ByVal graphics As Graphics, ByVal charArray As Char(), ByVal offset As Integer, ByVal len As Integer)
-        Me.f_myFontProcessor.process(graphics)
-        Me.f_basicSetColorUtil.setBasicColorP(graphics, Me.getBasicColorP())
+        Public Overridable Overloads Sub paintOffsetAndLength(ByVal graphics_ As Graphics, ByVal charArray As Char(), ByVal offset As Integer, ByVal len As Integer)
+        Me.f_myFontProcessor.process(graphics_)
+        Me.f_basicSetColorUtil.setBasicColorP(graphics_, Me.getBasicColorP())
         Dim y As Integer = Me.getY()
-        graphics.drawChars(charArray, offset, len, Me.f_x, y, Me.f_hudGraphicsPosition.getAnchor())
+        graphics_.drawChars(charArray, offset, len, Me.f_x, y, Me.f_hudGraphicsPosition.getAnchor())
         End Sub
     
 
-        Public Overridable Overloads Sub paintString(ByVal graphics As Graphics, ByVal [string] As String)
-        Me.f_myFontProcessor.process(graphics)
-        Me.f_basicSetColorUtil.setBasicColorP(graphics, Me.getBasicColorP())
+        Public Overridable Overloads Sub paintString(ByVal graphics_ As Graphics, ByVal string_ As String)
+        Me.f_myFontProcessor.process(graphics_)
+        Me.f_basicSetColorUtil.setBasicColorP(graphics_, Me.getBasicColorP())
         Dim y As Integer = Me.getY() + Me.f_offsetY
-        graphics.drawString([string], Me.f_x, y, Me.f_hudGraphicsPosition.getAnchor())
+        graphics_.drawString(string_, Me.f_x, y, Me.f_hudGraphicsPosition.getAnchor())
         End Sub
 
         Private Sub jimpl_UpdateMyFontInterface_updateMeasurement_1(ByVal jp0 As Graphics) Implements UpdateMyFontInterface.updateMeasurement

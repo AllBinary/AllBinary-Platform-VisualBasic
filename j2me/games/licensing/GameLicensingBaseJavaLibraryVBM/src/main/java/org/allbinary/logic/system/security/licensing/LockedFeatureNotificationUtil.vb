@@ -48,9 +48,9 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Sub fireWithColor(ByVal basicColor As BasicColor)
+        Public Overridable Overloads Sub fireWithColor(ByVal basicColor_ As BasicColor)
         PrimaryPlayerQueueFactory.getInstance().add(ErrorSound.getInstance())
-        Me.f_gameNotificationEvent.setBasicColorP(basicColor)
+        Me.f_gameNotificationEvent.setBasicColorP(basicColor_)
         GameNotificationEventHandler.getInstance().fireEvent(Me.f_gameNotificationEvent)
         End Sub
     End Class

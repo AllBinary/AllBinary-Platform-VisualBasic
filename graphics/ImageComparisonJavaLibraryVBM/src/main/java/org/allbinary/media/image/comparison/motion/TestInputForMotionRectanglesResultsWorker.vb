@@ -51,8 +51,8 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Sub onEvent(ByVal allBinaryEventObject As AllBinaryEventObject)
-        Me.onMotionRectanglesImageComparisonResultsEvent(CType(allBinaryEventObject, MotionRectanglesResultsEvent))
+        Public Overridable Overloads Sub onEvent(ByVal allBinaryEventObject_ As AllBinaryEventObject)
+        Me.onMotionRectanglesImageComparisonResultsEvent(CType(allBinaryEventObject_, MotionRectanglesResultsEvent))
         End Sub
     
 
@@ -72,10 +72,10 @@ Namespace AllBinary
             Me.setRunning(True)
             Dim timeHelper As TimeDelayHelper = New TimeDelayHelper(1000)
             timeHelper.setStartTimeTNT()
-            Dim motionRectangles As MotionRectangles = CType(Me.getMotionRectanglesVector().[get](0), MotionRectangles)
-            Dim motionRectangleVector As BasicArrayList = motionRectangles.getVector()
+            Dim motionRectangles_ As MotionRectangles = CType(Me.getMotionRectanglesVector().[get](0), MotionRectangles)
+            Dim motionRectangleVector As BasicArrayList = motionRectangles_.getVector()
             If motionRectangleVector.size() > 0 Then
-                Dim rectangle As Rectangle = CType(motionRectangleVector.[get](0), Rectangle)
+                Dim rectangle_ As Rectangle = CType(motionRectangleVector.[get](0), Rectangle)
                 Dim robotHashtable As ABHashtable = InputRobotFactory.getInstance().[get]()
                 Dim inputTypeNameArray As Object() = robotHashtable.keySet().toArray()
                 Dim size As Integer = inputTypeNameArray.Length
@@ -83,33 +83,33 @@ Namespace AllBinary
                 Dim index As Integer = 0
                 Do While index < size
                     Dim inputTypeNameString As String = CType(inputTypeNameArray(index), String)
-                    Dim inputRobotInterface As InputRobotInterface = CType(robotHashtable.[get](inputTypeNameString), InputRobotInterface)
-                    inputRobotInterface.mouseMoveToTarget(rectangle)
-                    If JString.compareTo(inputRobotInterface.getName(), TempInputRobotNames.f_DX_NAME) = 0 Then
-                        inputRobotInterface.mousePress(InputEvent.f_BUTTON1_MASK)
+                    Dim inputRobotInterface_ As InputRobotInterface = CType(robotHashtable.[get](inputTypeNameString), InputRobotInterface)
+                    inputRobotInterface_.mouseMoveToTarget(rectangle_)
+                    If JString.compareTo(inputRobotInterface_.getName(), TempInputRobotNames.f_DX_NAME) = 0 Then
+                        inputRobotInterface_.mousePress(InputEvent.f_BUTTON1_MASK)
                         Thread.sleep(300)
-                        inputRobotInterface.mouseRelease(InputEvent.f_BUTTON1_MASK)
-                        inputRobotInterface.mousePress(InputEvent.f_BUTTON2_MASK)
+                        inputRobotInterface_.mouseRelease(InputEvent.f_BUTTON1_MASK)
+                        inputRobotInterface_.mousePress(InputEvent.f_BUTTON2_MASK)
                         Thread.sleep(300)
-                        inputRobotInterface.mouseRelease(InputEvent.f_BUTTON2_MASK)
-                        inputRobotInterface.mousePress(InputEvent.f_BUTTON3_MASK)
+                        inputRobotInterface_.mouseRelease(InputEvent.f_BUTTON2_MASK)
+                        inputRobotInterface_.mousePress(InputEvent.f_BUTTON3_MASK)
                         Thread.sleep(300)
-                        inputRobotInterface.mouseRelease(InputEvent.f_BUTTON3_MASK)
-                        inputRobotInterface.keyPress(KeyEvent.f_VK_1)
+                        inputRobotInterface_.mouseRelease(InputEvent.f_BUTTON3_MASK)
+                        inputRobotInterface_.keyPress(KeyEvent.f_VK_1)
                         Thread.sleep(300)
-                        inputRobotInterface.keyRelease(KeyEvent.f_VK_1)
-                        inputRobotInterface.keyPress(KeyEvent.f_VK_2)
+                        inputRobotInterface_.keyRelease(KeyEvent.f_VK_1)
+                        inputRobotInterface_.keyPress(KeyEvent.f_VK_2)
                         Thread.sleep(300)
-                        inputRobotInterface.keyRelease(KeyEvent.f_VK_2)
-                        inputRobotInterface.keyPress(KeyEvent.f_VK_3)
+                        inputRobotInterface_.keyRelease(KeyEvent.f_VK_2)
+                        inputRobotInterface_.keyPress(KeyEvent.f_VK_3)
                         Thread.sleep(300)
-                        inputRobotInterface.keyRelease(KeyEvent.f_VK_3)
-                        inputRobotInterface.keyPress(KeyEvent.f_VK_4)
+                        inputRobotInterface_.keyRelease(KeyEvent.f_VK_3)
+                        inputRobotInterface_.keyPress(KeyEvent.f_VK_4)
                         Thread.sleep(300)
-                        inputRobotInterface.keyRelease(KeyEvent.f_VK_4)
-                        inputRobotInterface.keyPress(KeyEvent.f_VK_F1)
+                        inputRobotInterface_.keyRelease(KeyEvent.f_VK_4)
+                        inputRobotInterface_.keyPress(KeyEvent.f_VK_F1)
                         Thread.sleep(300)
-                        inputRobotInterface.keyRelease(KeyEvent.f_VK_F1)
+                        inputRobotInterface_.keyRelease(KeyEvent.f_VK_F1)
                     End If
                 jcontinue1:
                     index += 1
@@ -118,7 +118,7 @@ Namespace AllBinary
                 jbreak1:
             End If
             Me.f_index += 1L
-            Me.getMotionRectanglesVector().remove(motionRectangles)
+            Me.getMotionRectanglesVector().remove(motionRectangles_)
             Me.f_logUtil.putF(JR.str(CommonLabels.getInstance().f_ELAPSED) & JR.str(timeHelper.getElapsedTNT()), Me, Me.f_commonStrings.f_RUN)
             Me.f_logUtil.putF(Me.f_commonStrings.f_END, Me, Me.f_commonStrings.f_RUN)
         Catch jex1 As System.Exception

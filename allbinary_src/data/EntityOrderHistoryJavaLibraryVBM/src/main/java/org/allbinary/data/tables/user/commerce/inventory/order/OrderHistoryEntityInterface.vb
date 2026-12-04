@@ -22,13 +22,13 @@ Namespace AllBinary
 
     Public Interface OrderHistoryEntityInterface
         Inherits BasicDataTableInterface
-        Overloads Sub insert(ByVal userName As String, ByVal order As Order)
+        Overloads Sub insert(ByVal userName As String, ByVal order_ As Order)
         Overloads Sub setStatus(ByVal orderId As String, ByVal status As String)
         Overloads Sub setPaymentMethod(ByVal orderId As String, ByVal status As String)
-        Overloads Function getStoreOrders(ByVal storeFrontInterface As StoreFrontInterface) As BasicArrayList
+        Overloads Function getStoreOrders(ByVal storeFrontInterface_ As StoreFrontInterface) As BasicArrayList
         Overloads Function getOrders(ByVal userName As String) As BasicArrayList
         Overloads Function getOrders(ByVal status As String, ByVal fromDate As String, ByVal toDate As String) As BasicArrayList
-        Overloads Function getOrder(ByVal id As String) As OrderHistory
+        Overloads Function getOrder(ByVal id_ As String) As OrderHistory
         Overloads Sub update(ByVal whereHashMap As HashMap, ByVal orderHashMap As HashMap)
     End Interface
 

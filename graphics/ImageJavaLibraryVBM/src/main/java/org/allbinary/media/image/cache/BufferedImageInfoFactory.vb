@@ -38,12 +38,12 @@ Namespace AllBinary
         stringbuffer.appendint(height)
         stringbuffer.appendint(type)
         Dim key As String = JR.toString(stringbuffer)
-        Dim bufferedImageInfo As BufferedImageInfo = CType(BufferedImageInfoFactory.f_hashMap.[get](key), BufferedImageInfo)
-        If bufferedImageInfo Is Nothing Then
-            bufferedImageInfo = New BufferedImageInfo(width, height, type)
-            BufferedImageInfoFactory.f_hashMap.put(key, bufferedImageInfo)
+        Dim bufferedImageInfo_ As BufferedImageInfo = CType(BufferedImageInfoFactory.f_hashMap.[get](key), BufferedImageInfo)
+        If bufferedImageInfo_ Is Nothing Then
+            bufferedImageInfo_ = New BufferedImageInfo(width, height, type)
+            BufferedImageInfoFactory.f_hashMap.put(key, bufferedImageInfo_)
         End If
-        Return bufferedImageInfo
+        Return bufferedImageInfo_
         End Function
     End Class
 

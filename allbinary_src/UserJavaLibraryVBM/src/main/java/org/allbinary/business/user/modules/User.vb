@@ -75,39 +75,39 @@ Namespace AllBinary
 
         Public Overridable Overloads Sub getFormData(ByVal userHashMap As HashMap)
         Me.f_userName = New UserName(userHashMap).[get]()
-        Dim stringUtil As StringUtil = StringUtil.getInstance()
-        Dim passwordString As String = stringUtil.getNonNull(CType(userHashMap.[get](UserData.f_PASSWORD), String))
-        Dim stringValidationUtil As StringValidationUtil = StringValidationUtil.getInstance()
-        If stringValidationUtil.isEmpty(Me.f_userName) AndAlso stringValidationUtil.isEmpty(passwordString) Then
-            Me.f_userName = stringUtil.getNonNull(CType(userHashMap.[get](WeblisketSessionData.f_REMOVABLEUSERNAME), String))
-            passwordString = stringUtil.getNonNull(CType(userHashMap.[get](WeblisketSessionData.f_REMOVABLEPASSWORD), String))
+        Dim stringUtil_ As StringUtil = StringUtil.getInstance()
+        Dim passwordString As String = stringUtil_.getNonNull(CType(userHashMap.[get](UserData.f_PASSWORD), String))
+        Dim stringValidationUtil_ As StringValidationUtil = StringValidationUtil.getInstance()
+        If stringValidationUtil_.isEmpty(Me.f_userName) AndAlso stringValidationUtil_.isEmpty(passwordString) Then
+            Me.f_userName = stringUtil_.getNonNull(CType(userHashMap.[get](WeblisketSessionData.f_REMOVABLEUSERNAME), String))
+            passwordString = stringUtil_.getNonNull(CType(userHashMap.[get](WeblisketSessionData.f_REMOVABLEPASSWORD), String))
         End If
-        Dim encryption As String = stringUtil.getNonNull(CType(userHashMap.[get](EntryData.getInstance().f_ENCRYPTION), String))
-        Dim secret As String = stringUtil.getNonNull(CType(userHashMap.[get](UserData.f_SECRET), String))
+        Dim encryption As String = stringUtil_.getNonNull(CType(userHashMap.[get](EntryData.getInstance().f_ENCRYPTION), String))
+        Dim secret As String = stringUtil_.getNonNull(CType(userHashMap.[get](UserData.f_SECRET), String))
         Me.f_password = New Password(passwordString)
-        Me.f_prefixName = stringUtil.getNonNull(CType(userHashMap.[get](UserData.f_PREFIXNAME), String))
-        Me.f_firstName = stringUtil.getNonNull(CType(userHashMap.[get](UserData.f_FIRSTNAME), String))
-        Me.f_lastName = stringUtil.getNonNull(CType(userHashMap.[get](UserData.f_LASTNAME), String))
-        Me.f_middleName = stringUtil.getNonNull(CType(userHashMap.[get](UserData.f_MIDDLENAME), String))
-        Me.f_suffixName = stringUtil.getNonNull(CType(userHashMap.[get](UserData.f_SUFFIXNAME), String))
-        Me.f_company = stringUtil.getNonNull(CType(userHashMap.[get](UserData.f_COMPANY), String))
-        Me.f_positionAtCompany = stringUtil.getNonNull(CType(userHashMap.[get](UserData.f_POSITIONATCOMPANY), String))
-        Me.f_mainEmail = stringUtil.getNonNull(CType(userHashMap.[get](UserData.f_MAINEMAIL), String))
-        Me.f_secondaryEmail = stringUtil.getNonNull(CType(userHashMap.[get](UserData.f_SECONDARYEMAIL), String))
-        Me.f_homePhone = stringUtil.getNonNull(CType(userHashMap.[get](UserData.f_HOMEPHONE), String))
-        Me.f_cellPhone = stringUtil.getNonNull(CType(userHashMap.[get](UserData.f_CELLPHONE), String))
-        Me.f_workPhone = stringUtil.getNonNull(CType(userHashMap.[get](UserData.f_WORKPHONE), String))
-        Me.f_otherContact = stringUtil.getNonNull(CType(userHashMap.[get](UserData.f_OTHERCONTACT), String))
-        Me.f_electronicDevice = stringUtil.getNonNull(CType(userHashMap.[get](UserData.f_ELECTRONICDEVICE), String))
-        Me.f_fax = stringUtil.getNonNull(CType(userHashMap.[get](UserData.f_FAX), String))
+        Me.f_prefixName = stringUtil_.getNonNull(CType(userHashMap.[get](UserData.f_PREFIXNAME), String))
+        Me.f_firstName = stringUtil_.getNonNull(CType(userHashMap.[get](UserData.f_FIRSTNAME), String))
+        Me.f_lastName = stringUtil_.getNonNull(CType(userHashMap.[get](UserData.f_LASTNAME), String))
+        Me.f_middleName = stringUtil_.getNonNull(CType(userHashMap.[get](UserData.f_MIDDLENAME), String))
+        Me.f_suffixName = stringUtil_.getNonNull(CType(userHashMap.[get](UserData.f_SUFFIXNAME), String))
+        Me.f_company = stringUtil_.getNonNull(CType(userHashMap.[get](UserData.f_COMPANY), String))
+        Me.f_positionAtCompany = stringUtil_.getNonNull(CType(userHashMap.[get](UserData.f_POSITIONATCOMPANY), String))
+        Me.f_mainEmail = stringUtil_.getNonNull(CType(userHashMap.[get](UserData.f_MAINEMAIL), String))
+        Me.f_secondaryEmail = stringUtil_.getNonNull(CType(userHashMap.[get](UserData.f_SECONDARYEMAIL), String))
+        Me.f_homePhone = stringUtil_.getNonNull(CType(userHashMap.[get](UserData.f_HOMEPHONE), String))
+        Me.f_cellPhone = stringUtil_.getNonNull(CType(userHashMap.[get](UserData.f_CELLPHONE), String))
+        Me.f_workPhone = stringUtil_.getNonNull(CType(userHashMap.[get](UserData.f_WORKPHONE), String))
+        Me.f_otherContact = stringUtil_.getNonNull(CType(userHashMap.[get](UserData.f_OTHERCONTACT), String))
+        Me.f_electronicDevice = stringUtil_.getNonNull(CType(userHashMap.[get](UserData.f_ELECTRONICDEVICE), String))
+        Me.f_fax = stringUtil_.getNonNull(CType(userHashMap.[get](UserData.f_FAX), String))
         Me.f_role = UserRoleB.getRole(CType(userHashMap.[get](JString.toString(UserRoleData.f_NAME)), String))
-        Me.f_permissions = stringUtil.getNonNull(CType(userHashMap.[get](UserData.f_PERMISSIONS), String))
-        If (Not (stringValidationUtil.isEmpty(Me.f_permissions))) AndAlso (JString.compareTo(Me.f_permissions, StoreFrontData.getInstance().f_NAME) = 0) Then
-        Me.f_permissions = stringUtil.getNonNull(CType(userHashMap.[get](StoreFrontData.getInstance().f_NAME), String))
+        Me.f_permissions = stringUtil_.getNonNull(CType(userHashMap.[get](UserData.f_PERMISSIONS), String))
+        If (Not (stringValidationUtil_.isEmpty(Me.f_permissions))) AndAlso (JString.compareTo(Me.f_permissions, StoreFrontData.getInstance().f_NAME) = 0) Then
+        Me.f_permissions = stringUtil_.getNonNull(CType(userHashMap.[get](StoreFrontData.getInstance().f_NAME), String))
         ElseIf Me.f_permissions Is Nothing Then
             Me.f_permissions = "No Permissions"
         End If
-        Me.f_enable = stringUtil.getNonNull(CType(userHashMap.[get](EntryData.getInstance().f_ENABLE), String))
+        Me.f_enable = stringUtil_.getNonNull(CType(userHashMap.[get](EntryData.getInstance().f_ENABLE), String))
         End Sub
     
 
@@ -120,14 +120,14 @@ Namespace AllBinary
             If Not (Me.f_password.isValid().booleanValue()) Then
                 valid = False
             End If
-            Dim stringValidationUtil As StringValidationUtil = StringValidationUtil.getInstance()
-            If Not (stringValidationUtil.isValidRequired(Me.f_firstName, 1, UserData.f_MAXLEN)) Then
+            Dim stringValidationUtil_ As StringValidationUtil = StringValidationUtil.getInstance()
+            If Not (stringValidationUtil_.isValidRequired(Me.f_firstName, 1, UserData.f_MAXLEN)) Then
                 valid = False
             End If
-            If Not (stringValidationUtil.isValidRequired(Me.f_lastName, 1, UserData.f_MAXLEN)) Then
+            If Not (stringValidationUtil_.isValidRequired(Me.f_lastName, 1, UserData.f_MAXLEN)) Then
                 valid = False
             End If
-            If (Not (stringValidationUtil.isValidRequired(Me.f_mainEmail, 1, UserData.f_MAXLEN))) OrElse (JString.indexOf(Me.f_mainEmail, "@") = (-1)) Then
+            If (Not (stringValidationUtil_.isValidRequired(Me.f_mainEmail, 1, UserData.f_MAXLEN))) OrElse (JString.indexOf(Me.f_mainEmail, "@") = (-1)) Then
                 valid = False
             End If
             Return valid
@@ -136,8 +136,8 @@ Namespace AllBinary
             If TypeOf jt1 Is JException Then
                 Dim e As JException = jt1
             If LogConfigTypes.f_LOGGING.contains(LogConfigTypeFactory.getInstance().f_VALIDATIONERROR) Then
-                Dim commonStrings As CommonStrings = CommonStrings.getInstance()
-                Me.f_logUtil.put("Failed to validate form", Me, commonStrings.f_IS_VALID, e)
+                Dim commonStrings_ As CommonStrings = CommonStrings.getInstance()
+                Me.f_logUtil.put("Failed to validate form", Me, commonStrings_.f_IS_VALID, e)
             End If
             Return False
             Else
@@ -149,17 +149,17 @@ Namespace AllBinary
 
         Public Overridable Overloads Function validationInfo() As String
         Try
-            Dim stringValidationUtil As StringValidationUtil = StringValidationUtil.getInstance()
+            Dim stringValidationUtil_ As StringValidationUtil = StringValidationUtil.getInstance()
             Dim stringBuffer As StringMaker = New StringMaker()
             stringBuffer.append(UserName.getValidationInfo(Me.f_userName))
             stringBuffer.append(Me.f_password.getValidationInfo())
-            If Not (stringValidationUtil.isValidRequired(Me.f_firstName, 1, UserData.f_MAXLEN)) Then
+            If Not (stringValidationUtil_.isValidRequired(Me.f_firstName, 1, UserData.f_MAXLEN)) Then
                 stringBuffer.append("Please enter a valid First Name.<br />")
             End If
-            If Not (stringValidationUtil.isValidRequired(Me.f_lastName, 1, UserData.f_MAXLEN)) Then
+            If Not (stringValidationUtil_.isValidRequired(Me.f_lastName, 1, UserData.f_MAXLEN)) Then
                 stringBuffer.append("Please enter a valid Last Name.<br />")
             End If
-            If (Not (stringValidationUtil.isValidRequired(Me.f_mainEmail, 1, UserData.f_MAXLEN))) OrElse (JString.indexOf(Me.f_mainEmail, "@") = (-1)) Then
+            If (Not (stringValidationUtil_.isValidRequired(Me.f_mainEmail, 1, UserData.f_MAXLEN))) OrElse (JString.indexOf(Me.f_mainEmail, "@") = (-1)) Then
                 stringBuffer.append("Please enter a valid email address.<br />")
             End If
             Return JR.toString(stringBuffer)
@@ -422,15 +422,15 @@ Namespace AllBinary
         values.add(Me.f_electronicDevice)
         values.add(Me.f_fax)
         values.add(JR.toString(Me.getRole()))
-        Dim userConfigurationDomDocumentMapping As UserConfigurationDomDocumentMapping = New UserConfigurationDomDocumentMapping(Me.getUserConfigurationInterface())
-        values.add(userConfigurationDomDocumentMapping.toDomDocumentString())
+        Dim userConfigurationDomDocumentMapping_ As UserConfigurationDomDocumentMapping = New UserConfigurationDomDocumentMapping(Me.getUserConfigurationInterface())
+        values.add(userConfigurationDomDocumentMapping_.toDomDocumentString())
         values.add(Me.f_permissions)
         values.addAllList(Me.f_password.toVector(Me.f_secret))
         values.add(Me.f_enable)
-        Dim calendar As Calendar = Calendar.getInstance()
-        Dim time As String = JString.newString(JR.toString(JR.boxLong(calendar.getTimeInMillis())))
-        values.add(time)
-        values.add(time)
+        Dim calendar_ As Calendar = Calendar.getInstance()
+        Dim time_ As String = JString.newString(JR.toString(JR.boxLong(calendar_.getTimeInMillis())))
+        values.add(time_)
+        values.add(time_)
         Return values
         End Function
     
@@ -456,14 +456,14 @@ Namespace AllBinary
         If Me.getRole() IsNot Nothing Then
             values.put(JString.toString(UserRoleData.f_NAME), JR.toString(Me.getRole()))
         End If
-        Dim userConfigurationDomDocumentMapping As UserConfigurationDomDocumentMapping = New UserConfigurationDomDocumentMapping(Me.getUserConfigurationInterface())
-        values.put(UserData.f_CONFIGURATION, userConfigurationDomDocumentMapping.toDomDocumentString())
+        Dim userConfigurationDomDocumentMapping_ As UserConfigurationDomDocumentMapping = New UserConfigurationDomDocumentMapping(Me.getUserConfigurationInterface())
+        values.put(UserData.f_CONFIGURATION, userConfigurationDomDocumentMapping_.toDomDocumentString())
         values.put(UserData.f_PERMISSIONS, Me.f_permissions)
         values.putAll(Me.f_password.toHashMap(Me.f_secret))
         values.put(EntryData.getInstance().f_ENABLE, Me.f_enable)
-        Dim calendar As Calendar = Calendar.getInstance()
-        Dim time As String = JString.newString(JR.toString(JR.boxLong(calendar.getTimeInMillis())))
-        values.put(EntryData.getInstance().f_LASTMODIFIED, time)
+        Dim calendar_ As Calendar = Calendar.getInstance()
+        Dim time_ As String = JString.newString(JR.toString(JR.boxLong(calendar_.getTimeInMillis())))
+        values.put(EntryData.getInstance().f_LASTMODIFIED, time_)
         Return values
         End Function
     
@@ -499,7 +499,7 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Function toValidationInfoNode(ByVal document As Document) As Node
+        Public Overridable Overloads Function toValidationInfoNode(ByVal document_ As Document) As Node
         Return Nothing
         End Function
     
@@ -509,8 +509,8 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Sub setUserConfigurationInterface(ByVal userConfigurationInterface As UserConfigurationInterface)
-        Me.f_userConfigurationInterface = userConfigurationInterface
+        Public Overridable Overloads Sub setUserConfigurationInterface(ByVal userConfigurationInterface_ As UserConfigurationInterface)
+        Me.f_userConfigurationInterface = userConfigurationInterface_
         End Sub
 
         Private Sub jimpl_UserInterface_setUserName_1(ByVal jp0 As String) Implements UserInterface.setUserName

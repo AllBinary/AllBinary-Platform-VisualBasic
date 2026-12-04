@@ -36,7 +36,7 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Sub notify(ByVal command As Command, ByVal resource As String, ByVal message As String)
+        Public Overridable Overloads Sub notify(ByVal command_ As Command, ByVal resource As String, ByVal message As String)
         End Sub
     End Class
 

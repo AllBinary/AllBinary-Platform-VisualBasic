@@ -18,10 +18,10 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Function append(ByVal [string] As String) As StringMaker
-        Dim stringLength As Integer = JString.length([string])
+        Public Overridable Overloads Function append(ByVal string_ As String) As StringMaker
+        Dim stringLength As Integer = JString.length(string_)
         Me.ensureCapacity(Me.f_currentLength + stringLength)
-        JString.getChars([string], 0, stringLength, Me.f_charArray, Me.f_currentLength)
+        JString.getChars(string_, 0, stringLength, Me.f_charArray, Me.f_currentLength)
         Me.f_currentLength = Me.f_currentLength + stringLength
         Return Me
         End Function

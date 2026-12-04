@@ -29,8 +29,8 @@ Namespace AllBinary
         End Sub
     
 
-        Public Sub New(ByVal basicDecimal As BasicDecimal, ByVal velocityProperties As BasicVelocityProperties)
-            MyBase.New(basicDecimal, velocityProperties)
+        Public Sub New(ByVal basicDecimal_ As BasicDecimal, ByVal velocityProperties As BasicVelocityProperties)
+            MyBase.New(basicDecimal_, velocityProperties)
             Me.jfields_DelayedConstantVelocityMovement()
         
         End Sub
@@ -40,9 +40,9 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overloads Overrides Sub process(ByVal layer As AllBinaryGameLayer)
+        Public Overloads Overrides Sub process(ByVal layer_ As AllBinaryGameLayer)
         If Me.f_timeDelayHelper.isTime(GameTickTimeDelayHelperFactory.getInstance().f_startTime) Then
-            MyBase.process(layer)
+            MyBase.process(layer_)
         End If
         End Sub
     End Class

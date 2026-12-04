@@ -30,19 +30,19 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overloads Overrides Sub collide(ByVal ownerLayer As CollidableCompositeLayer, ByVal collidableInterfaceCompositeInterface As CollidableCompositeLayer)
-        Dim collisionTypeFactory As CollisionTypeFactory = CollisionTypeFactory.getInstance()
-        Dim collisionType As CollisionType = collidableInterfaceCompositeInterface.getCollidableInferface().getCollisionTypeWith(ownerLayer)
-        If JR.same(collisionType, collisionTypeFactory.f_PICKUP) Then
-            Dim collidableDestroyableDamageableLayer As CollidableDestroyableDamageableLayer = CType(ownerLayer, CollidableDestroyableDamageableLayer)
-            collidableDestroyableDamageableLayer.getPickupBehavior().doPickupLayer(CType(collidableInterfaceCompositeInterface, PickedUpLayerInterface))
+        Public Overloads Overrides Sub collide(ByVal ownerLayer As CollidableCompositeLayer, ByVal collidableInterfaceCompositeInterface_ As CollidableCompositeLayer)
+        Dim collisionTypeFactory_ As CollisionTypeFactory = CollisionTypeFactory.getInstance()
+        Dim collisionType_ As CollisionType = collidableInterfaceCompositeInterface_.getCollidableInferface().getCollisionTypeWith(ownerLayer)
+        If JR.same(collisionType_, collisionTypeFactory_.f_PICKUP) Then
+            Dim collidableDestroyableDamageableLayer_ As CollidableDestroyableDamageableLayer = CType(ownerLayer, CollidableDestroyableDamageableLayer)
+            collidableDestroyableDamageableLayer_.getPickupBehavior().doPickupLayer(CType(collidableInterfaceCompositeInterface_, PickedUpLayerInterface))
         Else
-            MyBase.collide(ownerLayer, collidableInterfaceCompositeInterface)
+            MyBase.collide(ownerLayer, collidableInterfaceCompositeInterface_)
         End If
         End Sub
     
 
-        Public Overloads Overrides Sub collideInterface(ByVal ownerLayer As CollidableCompositeLayer, ByVal collidableInterfaceCompositeInterface As CollidableInterfaceCompositeInterface)
+        Public Overloads Overrides Sub collideInterface(ByVal ownerLayer As CollidableCompositeLayer, ByVal collidableInterfaceCompositeInterface_ As CollidableInterfaceCompositeInterface)
         ForcedLogUtil.log(Me.f_commonStrings.f_NOT_IMPLEMENTED, Me)
         End Sub
     End Class

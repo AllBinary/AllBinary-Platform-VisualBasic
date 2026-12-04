@@ -42,18 +42,18 @@ Namespace AllBinary
         End Function
     
 
-        Public Shared Overloads Sub init(ByVal soundsFactoryInterface As SoundsFactoryInterface)
-        Dim logUtil As LogUtil = LogUtil.getInstance()
+        Public Shared Overloads Sub init(ByVal soundsFactoryInterface_ As SoundsFactoryInterface)
+        Dim logUtil_ As LogUtil = LogUtil.getInstance()
         Dim commonString As CommonStrings = CommonStrings.getInstance()
-        logUtil.putF(commonString.f_START, AllBinaryMediaManager.f_THIS, commonString.f_INIT)
+        logUtil_.putF(commonString.f_START, AllBinaryMediaManager.f_THIS, commonString.f_INIT)
         ProgressCanvasFactory.getInstance().addNormalPortion(50, "Media Manager")
-        Call New Sounds(soundsFactoryInterface).init()
+        Call New Sounds(soundsFactoryInterface_).init()
         End Sub
     
 
-        Public Shared Overloads Sub shutdown(ByVal soundsFactoryInterface As SoundsFactoryInterface)
-        Call New Sounds(soundsFactoryInterface).stopAll()
-        Call New Sounds(soundsFactoryInterface).closeAll()
+        Public Shared Overloads Sub shutdown(ByVal soundsFactoryInterface_ As SoundsFactoryInterface)
+        Call New Sounds(soundsFactoryInterface_).stopAll()
+        Call New Sounds(soundsFactoryInterface_).closeAll()
         TsUtil.getInstance().gc()
         End Sub
     
@@ -63,8 +63,8 @@ Namespace AllBinary
             If TsUtil.getInstance().compareTo(resource, Manager.f_TONE_DEVICE_LOCATOR) = 0 Then
                 Return Manager.createPlayer(resource)
             Else
-                Dim inputStream As InputStream = ResourceUtil.getInstance().getResourceAsStream(resource)
-                Return MIDPUtil.getInstance().createPlayerFromInputStream(inputStream, AudioContentTypeDataFactory.getInstance().f_MIME_AUDIO_WAV.getName())
+                Dim inputStream_ As InputStream = ResourceUtil.getInstance().getResourceAsStream(resource)
+                Return MIDPUtil.getInstance().createPlayerFromInputStream(inputStream_, AudioContentTypeDataFactory.getInstance().f_MIME_AUDIO_WAV.getName())
             End If
         Else
             Return NoPlayer.f_NO_PLAYER

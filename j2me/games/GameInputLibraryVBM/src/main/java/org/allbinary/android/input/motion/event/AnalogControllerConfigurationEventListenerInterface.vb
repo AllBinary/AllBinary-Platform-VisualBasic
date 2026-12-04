@@ -22,7 +22,7 @@ Namespace AllBinary
 
     Public Interface AnalogControllerConfigurationEventListenerInterface
         Inherits EventListenerInterface
-        Overloads Sub onAnalogControllerConfigurationEvent(ByVal analogControllerConfigurationEvent As AnalogControllerConfigurationEvent)
+        Overloads Sub onAnalogControllerConfigurationEvent(ByVal analogControllerConfigurationEvent_ As AnalogControllerConfigurationEvent)
     End Interface
 
 End Namespace

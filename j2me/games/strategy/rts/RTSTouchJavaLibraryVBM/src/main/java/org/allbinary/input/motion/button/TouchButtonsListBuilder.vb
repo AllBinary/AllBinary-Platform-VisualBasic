@@ -35,12 +35,12 @@ Namespace AllBinary
 
         Public Overridable Overloads Sub addList(ByVal list As BasicArrayList)
         Dim size As Integer = Me.f_baseTouchInputList.size()
-        Dim baseTouchInput As BaseTouchInput = Nothing
+        Dim baseTouchInput_ As BaseTouchInput = Nothing
         If True Then
         Dim index As Integer = 0
         Do While index < size
-            baseTouchInput = CType(Me.f_baseTouchInputList.[get](index), BaseTouchInput)
-            list.addAllList(baseTouchInput.getList())
+            baseTouchInput_ = CType(Me.f_baseTouchInputList.[get](index), BaseTouchInput)
+            list.addAllList(baseTouchInput_.getList())
         jcontinue1:
             index += 1
         Loop
@@ -49,8 +49,8 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Sub add(ByVal baseTouchInput As BaseTouchInput)
-        Me.f_baseTouchInputList.add(baseTouchInput)
+        Public Overridable Overloads Sub add(ByVal baseTouchInput_ As BaseTouchInput)
+        Me.f_baseTouchInputList.add(baseTouchInput_)
         End Sub
     End Class
 

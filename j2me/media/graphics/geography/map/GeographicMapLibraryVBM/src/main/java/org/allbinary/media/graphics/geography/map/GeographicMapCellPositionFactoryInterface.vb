@@ -21,7 +21,7 @@ Imports Microsoft.VisualBasic
 Namespace AllBinary
 
     Public Interface GeographicMapCellPositionFactoryInterface
-        Overloads Function getInstance(ByVal geographicMapInterface As BasicGeographicMap, ByVal i_column As Integer, ByVal i_row As Integer, ByVal columns As Integer, ByVal rows As Integer, ByVal width As Integer, ByVal height As Integer) As GeographicMapCellPosition
+        Overloads Function getInstance(ByVal geographicMapInterface_ As BasicGeographicMap, ByVal i_column As Integer, ByVal i_row As Integer, ByVal columns As Integer, ByVal rows As Integer, ByVal width As Integer, ByVal height As Integer) As GeographicMapCellPosition
     End Interface
 
 End Namespace

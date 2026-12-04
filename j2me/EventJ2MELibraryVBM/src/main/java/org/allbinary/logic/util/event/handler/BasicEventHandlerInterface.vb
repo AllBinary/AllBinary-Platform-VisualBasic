@@ -21,11 +21,11 @@ Imports Microsoft.VisualBasic
 Namespace AllBinary
 
     Public Interface BasicEventHandlerInterface
-        Overloads Sub addListenerInterface(ByVal eventListenerInterface As EventListenerInterface)
-        Overloads Sub addListeners(ByVal basicArrayList As BasicArrayList)
+        Overloads Sub addListenerInterface(ByVal eventListenerInterface_ As EventListenerInterface)
+        Overloads Sub addListeners(ByVal basicArrayList_ As BasicArrayList)
         Overloads Sub fireEvent(ByVal eventObject As AllBinaryEventObject)
         Overloads Sub removeAllListeners()
-        Overloads Sub removeListener(ByVal eventListenerInterface As EventListenerInterface)
+        Overloads Sub removeListener(ByVal eventListenerInterface_ As EventListenerInterface)
     End Interface
 
 End Namespace

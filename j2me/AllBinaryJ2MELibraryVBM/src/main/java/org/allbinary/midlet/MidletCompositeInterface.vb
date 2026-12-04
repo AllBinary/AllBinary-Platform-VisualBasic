@@ -21,7 +21,7 @@ Imports Microsoft.VisualBasic
 Namespace AllBinary
 
     Public Interface MidletCompositeInterface
-        Overloads Sub setMidlet(ByVal midlet As MIDlet)
+        Overloads Sub setMidlet(ByVal midlet_ As MIDlet)
         Overloads Function getMidlet() As AllBinaryMidlet
         Overloads Function getDisplayable() As Displayable
     End Interface

@@ -34,9 +34,9 @@ Namespace AllBinary
         End Sub
     
 
-        Public Sub New(ByVal allBinaryGameCanvas As AllBinaryGameCanvas)
+        Public Sub New(ByVal allBinaryGameCanvas_ As AllBinaryGameCanvas)
             Me.jfields_GameCanvasRunnable()
-        Me.f_allBinaryGameCanvas = allBinaryGameCanvas
+        Me.f_allBinaryGameCanvas = allBinaryGameCanvas_
         End Sub
     
 
@@ -49,8 +49,8 @@ Namespace AllBinary
             Dim jt1 As Object = JR.throwable(jex1)
             If TypeOf jt1 Is JException Then
                 Dim e As JException = jt1
-            Dim commonStrings As CommonStrings = CommonStrings.getInstance()
-            Me.f_logUtil.put(commonStrings.f_EXCEPTION, Me, commonStrings.f_RUN, e)
+            Dim commonStrings_ As CommonStrings = CommonStrings.getInstance()
+            Me.f_logUtil.put(commonStrings_.f_EXCEPTION, Me, commonStrings_.f_RUN, e)
             Else
                 Throw
             End If

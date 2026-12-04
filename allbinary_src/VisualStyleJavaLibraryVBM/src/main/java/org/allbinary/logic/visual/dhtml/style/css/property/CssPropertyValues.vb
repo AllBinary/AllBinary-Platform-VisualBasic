@@ -36,11 +36,11 @@ Namespace AllBinary
         End Sub
     
 
-        Public Sub New(ByVal node As Node)
+        Public Sub New(ByVal node_ As Node)
             Me.jfields_CssPropertyValues()
         Dim indexPropertyValueHashMap As HashMap = StdUtil.getInstance().createHashMap()
         Me.f_propertyValueVector = New BasicArrayListD()
-        Dim cssPropertyNodeVector As BasicArrayList = DomSearchHelper.getAllNodes(CssPropertyValueData.getInstance().f_NAME, node.getChildNodes())
+        Dim cssPropertyNodeVector As BasicArrayList = DomSearchHelper.getAllNodes(CssPropertyValueData.getInstance().f_NAME, node_.getChildNodes())
         If LogConfigTypes.f_LOGGING.contains(LogConfigTypeFactory.getInstance().f_STYLE) Then
             Me.f_logUtil.putF("Number Of Properties: " & JR.str(cssPropertyNodeVector.size()), Me, "CssProperties()")
         End If
@@ -78,8 +78,8 @@ Namespace AllBinary
     
 
         Public Overridable Overloads Function toHashMap() As HashMap
-        Dim commonSeps As CommonSeps = CommonSeps.getInstance()
-        Dim cssPropertyValueData As CssPropertyValueData = CssPropertyValueData.getInstance()
+        Dim commonSeps_ As CommonSeps = CommonSeps.getInstance()
+        Dim cssPropertyValueData_ As CssPropertyValueData = CssPropertyValueData.getInstance()
         Dim hashMap As HashMap = StdUtil.getInstance().createHashMap()
         Dim stringBuffer As StringMaker = New StringMaker()
         Dim size As Integer = Me.f_propertyValueVector.size()
@@ -88,10 +88,10 @@ Namespace AllBinary
         Do While index < size
             Dim value As String = CType(Me.f_propertyValueVector.[get](index), String)
             stringBuffer.delete(0, stringBuffer.length())
-            stringBuffer.append(cssPropertyValueData.f_NAME)
-            stringBuffer.append(commonSeps.f_BRACKET_OPEN)
+            stringBuffer.append(cssPropertyValueData_.f_NAME)
+            stringBuffer.append(commonSeps_.f_BRACKET_OPEN)
             stringBuffer.appendint(index)
-            stringBuffer.append(commonSeps.f_BRACKET_CLOSE)
+            stringBuffer.append(commonSeps_.f_BRACKET_CLOSE)
             hashMap.put(JR.toString(stringBuffer), value)
             index += 1
         jcontinue3:
@@ -103,12 +103,12 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Function toXmlNode(ByVal document As Document) As Node
+        Public Overridable Overloads Function toXmlNode(ByVal document_ As Document) As Node
         If LogConfigTypes.f_LOGGING.contains(LogConfigTypeFactory.getInstance().f_VIEW) Then
             Dim hashMap As HashMap = Me.toHashMap()
             Me.f_logUtil.putF("CssPropertyValues HashMap: " & JR.str(JR.toString(hashMap)), Me, "toXmlNode()")
         End If
-        Return ModDomHelper.createNameValueIndexNodes(document, CssPropertyData.getInstance().f_VALUES, CssPropertyValueData.getInstance().f_NAME, Me.f_propertyValueVector)
+        Return ModDomHelper.createNameValueIndexNodes(document_, CssPropertyData.getInstance().f_VALUES, CssPropertyValueData.getInstance().f_NAME, Me.f_propertyValueVector)
         End Function
 
         Private Function jimpl_DomNodeInterface_toXmlNode_1(ByVal jp0 As Document) As Node Implements DomNodeInterface.toXmlNode

@@ -47,7 +47,7 @@ Namespace AllBinary
 
         Public Overridable Overloads Function getInstance(ByVal points As Integer()()(), ByVal width As Integer) As Integer()()()
         Try
-            Dim pointFactory As PointFactory = PointFactory.getInstance()
+            Dim pointFactory_ As PointFactory = PointFactory.getInstance()
             Dim pointBasicArrayList As BasicArrayList = Nothing
             Dim nextPoints As Integer()() = Nothing
             Dim size2 As Integer = 0
@@ -62,7 +62,7 @@ Namespace AllBinary
                 If True Then
                 Dim index As Integer = 0
                 Do While index < size2
-                    pointBasicArrayList.add(pointFactory.createXY(nextPoints(index)(0), nextPoints(index)(1)))
+                    pointBasicArrayList.add(pointFactory_.createXY(nextPoints(index)(0), nextPoints(index)(1)))
                 jcontinue2:
                     index += 1
                 Loop
@@ -89,8 +89,8 @@ Namespace AllBinary
             Dim jt1 As Object = JR.throwable(jex1)
             If TypeOf jt1 Is JException Then
                 Dim e As JException = jt1
-            Dim commonStrings As CommonStrings = CommonStrings.getInstance()
-            Me.f_logUtil.put(commonStrings.f_EXCEPTION, Me, commonStrings.f_GET_INSTANCE, e)
+            Dim commonStrings_ As CommonStrings = CommonStrings.getInstance()
+            Me.f_logUtil.put(commonStrings_.f_EXCEPTION, Me, commonStrings_.f_GET_INSTANCE, e)
             Return NullUtil.getInstance().f_NULL_INT_ARRAY_ARRAY_ARRAY
             Else
                 Throw

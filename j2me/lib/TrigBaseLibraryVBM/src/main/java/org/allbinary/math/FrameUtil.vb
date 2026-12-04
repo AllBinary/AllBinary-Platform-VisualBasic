@@ -37,8 +37,8 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Function getFrameForAngle(ByVal angle As Short, ByVal angleIncrement As Integer) As Integer
-        Return Me.adjustAngleToFrameAngle(CInt(angle)) \ angleIncrement
+        Public Overridable Overloads Function getFrameForAngle(ByVal angle_ As Short, ByVal angleIncrement As Integer) As Integer
+        Return Me.adjustAngleToFrameAngle(CInt(angle_)) \ angleIncrement
         End Function
     
 
@@ -49,19 +49,19 @@ Namespace AllBinary
     
 
         Public Overridable Overloads Function adjustAngleToFrameAngle(ByVal currentAngle As Integer) As Integer
-        Dim angleFactory As AngleFactory = AngleFactory.getInstance()
+        Dim angleFactory_ As AngleFactory = AngleFactory.getInstance()
         If currentAngle > 359 Then
-            currentAngle = (currentAngle - CInt(angleFactory.f_TOTAL_ANGLE))
+            currentAngle = (currentAngle - CInt(angleFactory_.f_TOTAL_ANGLE))
             Do While currentAngle > 359
-                currentAngle = (currentAngle - CInt(angleFactory.f_TOTAL_ANGLE))
+                currentAngle = (currentAngle - CInt(angleFactory_.f_TOTAL_ANGLE))
             jcontinue1:
             Loop
             jbreak1:
         End If
         If currentAngle < 0 Then
-            currentAngle = (currentAngle + CInt(angleFactory.f_TOTAL_ANGLE))
+            currentAngle = (currentAngle + CInt(angleFactory_.f_TOTAL_ANGLE))
             Do While currentAngle < 0
-                currentAngle = (currentAngle + CInt(angleFactory.f_TOTAL_ANGLE))
+                currentAngle = (currentAngle + CInt(angleFactory_.f_TOTAL_ANGLE))
             jcontinue2:
             Loop
             jbreak2:

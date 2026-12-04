@@ -31,8 +31,8 @@ Namespace AllBinary
 
         Public Sub New()
             Me.jfields_NullCompleteMotionGestureReceiver()
-        Dim commonStrings As CommonStrings = CommonStrings.getInstance()
-        Me.f_logUtil.putF("Null Gesture Reciever", Me, commonStrings.f_CONSTRUCTOR)
+        Dim commonStrings_ As CommonStrings = CommonStrings.getInstance()
+        Me.f_logUtil.putF("Null Gesture Reciever", Me, commonStrings_.f_CONSTRUCTOR)
         End Sub
     
 

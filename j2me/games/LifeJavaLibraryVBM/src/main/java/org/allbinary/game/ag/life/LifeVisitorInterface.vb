@@ -21,7 +21,7 @@ Imports Microsoft.VisualBasic
 Namespace AllBinary
 
     Public Interface LifeVisitorInterface
-        Overloads Sub visit(ByVal lifeInterface As Life)
+        Overloads Sub visit(ByVal lifeInterface_ As Life)
     End Interface
 
 End Namespace

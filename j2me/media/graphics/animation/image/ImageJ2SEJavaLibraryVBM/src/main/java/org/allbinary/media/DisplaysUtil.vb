@@ -47,7 +47,7 @@ Namespace AllBinary
         Dim graphicsDeviceArray As GraphicsDevice() = graphicsEnvironment.getScreenDevices()
         Dim graphicsDevice As GraphicsDevice = Nothing
         Dim displayMode As DisplayMode = Nothing
-        Dim rectangle As Rectangle = Nothing
+        Dim rectangle_ As Rectangle = Nothing
         Dim size As Integer = graphicsDeviceArray.Length
         Dim rectangleArray As Rectangle() = New Rectangle((size) - 1) {}
         If True Then
@@ -55,8 +55,8 @@ Namespace AllBinary
         Do While index < size
             graphicsDevice = graphicsDeviceArray(index)
             displayMode = graphicsDevice.getDisplayMode()
-            rectangle = New Rectangle(PointFactory.getInstance().f_ZERO_ZERO, displayMode.getWidth(), displayMode.getHeight())
-            rectangleArray(index) = rectangle
+            rectangle_ = New Rectangle(PointFactory.getInstance().f_ZERO_ZERO, displayMode.getWidth(), displayMode.getHeight())
+            rectangleArray(index) = rectangle_
         jcontinue1:
             index += 1
         Loop

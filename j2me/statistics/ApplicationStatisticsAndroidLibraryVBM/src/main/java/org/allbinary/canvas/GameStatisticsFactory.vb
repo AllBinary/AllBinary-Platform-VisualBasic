@@ -43,12 +43,12 @@ Namespace AllBinary
         End Function
     
 
-        Public Overloads Overrides Sub add(ByVal [string] As String)
+        Public Overloads Overrides Sub add(ByVal string_ As String)
         If Me.f_stringBuffer.length() > 12000 Then
             Me.f_stringBuffer.delete(0, Me.f_stringBuffer.length())
             Me.f_stringBuffer.append("Old Stats Cleared")
         End If
-        Me.f_stringBuffer.append([string])
+        Me.f_stringBuffer.append(string_)
         End Sub
     
 

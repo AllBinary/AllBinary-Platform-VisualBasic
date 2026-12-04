@@ -23,8 +23,8 @@ Namespace AllBinary
     Public Class BasicProfileActionScriptProcessorNode
     
 
-        Public Sub New(ByVal node As Node)
-        Dim actionNode As Node = DomSearchHelper.getNode(GenericProfileActionScriptProcessorData.f_NAME, node.getChildNodes())
+        Public Sub New(ByVal node_ As Node)
+        Dim actionNode As Node = DomSearchHelper.getNode(GenericProfileActionScriptProcessorData.f_NAME, node_.getChildNodes())
         End Sub
     
 
@@ -32,9 +32,9 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Function toXmlNode(ByVal document As Document) As Node
-        Dim node As Node = document.createElement(GenericProfileActionScriptProcessorData.f_NAME)
-        Return node
+        Public Overridable Overloads Function toXmlNode(ByVal document_ As Document) As Node
+        Dim node_ As Node = document_.createElement(GenericProfileActionScriptProcessorData.f_NAME)
+        Return node_
         End Function
     End Class
 

@@ -40,14 +40,14 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Sub add(ByVal layerInterface As AllBinaryLayer)
-        If Not (Me.f_list.contains(layerInterface)) Then
-            Me.f_list.add(layerInterface)
+        Public Overridable Overloads Sub add(ByVal layerInterface_ As AllBinaryLayer)
+        If Not (Me.f_list.contains(layerInterface_)) Then
+            Me.f_list.add(layerInterface_)
         End If
         End Sub
     
 
-        Public Overridable Overloads Sub process(ByVal allBinaryLayerManager As AllBinaryLayerManager)
+        Public Overridable Overloads Sub process(ByVal allBinaryLayerManager_ As AllBinaryLayerManager)
         Throw JR.toThrow(New JException(CommonStrings.getInstance().f_NOT_IMPLEMENTED))
         End Sub
     

@@ -108,9 +108,9 @@ Namespace AllBinary
         Public Overloads Function convertUsdToUnits(ByVal usDollarStr As String) As Long
         Dim localUnit As Long = 0
         Dim index As Integer = JString.indexOf(usDollarStr, AbPathData.getInstance().f_EXTENSION_SEP)
-        Dim stringUtil As StringUtil = StringUtil.getInstance()
-        Dim dollarStr As String = stringUtil.f_EMPTY_STRING
-        Dim centsStr As String = stringUtil.f_EMPTY_STRING
+        Dim stringUtil_ As StringUtil = StringUtil.getInstance()
+        Dim dollarStr As String = stringUtil_.f_EMPTY_STRING
+        Dim centsStr As String = stringUtil_.f_EMPTY_STRING
         If index < 1 Then
             dollarStr = JString.newString(usDollarStr)
             centsStr = "00"

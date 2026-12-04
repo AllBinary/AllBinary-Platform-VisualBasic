@@ -25,10 +25,10 @@ Namespace AllBinary
         Public f_command As Command
     
 
-        Public Sub New(ByVal command As Command, ByVal layout As Integer, ByVal altText As String, ByVal backgroundBasicColor As BasicColor, ByVal foregroundBasicColor As BasicColor)
-            MyBase.New(command.getLabel(), layout, altText, backgroundBasicColor, foregroundBasicColor)
+        Public Sub New(ByVal command_ As Command, ByVal layout_ As Integer, ByVal altText As String, ByVal backgroundBasicColor As BasicColor, ByVal foregroundBasicColor As BasicColor)
+            MyBase.New(command_.getLabel(), layout_, altText, backgroundBasicColor, foregroundBasicColor)
         
-        Me.f_command = command
+        Me.f_command = command_
         End Sub
     
 

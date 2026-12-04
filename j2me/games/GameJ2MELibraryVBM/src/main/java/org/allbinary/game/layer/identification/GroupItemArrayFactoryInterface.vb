@@ -21,7 +21,7 @@ Imports Microsoft.VisualBasic
 Namespace AllBinary
 
     Public Interface GroupItemArrayFactoryInterface
-        Overloads Function getInstance(ByVal groupInterface As Group) As ABCustomItem()
+        Overloads Function getInstance(ByVal groupInterface_ As Group) As ABCustomItem()
     End Interface
 
 End Namespace

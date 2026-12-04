@@ -254,72 +254,72 @@ Namespace AllBinary
     
 
         Public Overridable Overloads Sub init()
-        Dim commonStrings As CommonStrings = CommonStrings.getInstance()
-        Me.f_logUtil.putF("Start/End", Me, commonStrings.f_INIT)
+        Dim commonStrings_ As CommonStrings = CommonStrings.getInstance()
+        Me.f_logUtil.putF("Start/End", Me, commonStrings_.f_INIT)
         End Sub
     
 
-        Public Overridable Overloads Function isSubmission(ByVal input As Input) As Boolean
-        If JR.same(input, Me.f_ENTER) Then
+        Public Overridable Overloads Function isSubmission(ByVal input_ As Input) As Boolean
+        If JR.same(input_, Me.f_ENTER) Then
             Return True
-        ElseIf JR.same(input, Me.f_DPAD_CENTER) Then
-            Return True
-        End If
-        Return False
-        End Function
-    
-
-        Public Overridable Overloads Function isDelete(ByVal input As Input) As Boolean
-        Return False
-        End Function
-    
-
-        Public Overridable Overloads Function isBackSpace(ByVal input As Input) As Boolean
-        If JR.same(input, Me.f_DEL) Then
+        ElseIf JR.same(input_, Me.f_DPAD_CENTER) Then
             Return True
         End If
         Return False
         End Function
     
 
-        Public Overridable Overloads Function isLeft(ByVal input As Input) As Boolean
-        If JR.same(input, Me.f_DPAD_LEFT) Then
+        Public Overridable Overloads Function isDelete(ByVal input_ As Input) As Boolean
+        Return False
+        End Function
+    
+
+        Public Overridable Overloads Function isBackSpace(ByVal input_ As Input) As Boolean
+        If JR.same(input_, Me.f_DEL) Then
             Return True
         End If
         Return False
         End Function
     
 
-        Public Overridable Overloads Function isRight(ByVal input As Input) As Boolean
-        If JR.same(input, Me.f_DPAD_RIGHT) Then
+        Public Overridable Overloads Function isLeft(ByVal input_ As Input) As Boolean
+        If JR.same(input_, Me.f_DPAD_LEFT) Then
             Return True
         End If
         Return False
         End Function
     
 
-        Public Overridable Overloads Function isUp(ByVal input As Input) As Boolean
-        If JR.same(input, Me.f_DPAD_UP) Then
+        Public Overridable Overloads Function isRight(ByVal input_ As Input) As Boolean
+        If JR.same(input_, Me.f_DPAD_RIGHT) Then
             Return True
         End If
         Return False
         End Function
     
 
-        Public Overridable Overloads Function isDown(ByVal input As Input) As Boolean
-        If JR.same(input, Me.f_DPAD_DOWN) Then
+        Public Overridable Overloads Function isUp(ByVal input_ As Input) As Boolean
+        If JR.same(input_, Me.f_DPAD_UP) Then
             Return True
         End If
         Return False
         End Function
     
 
-        Public Overridable Overloads Function isEnter(ByVal input As Input) As Boolean
-        If JR.same(input, Me.f_DPAD_CENTER) Then
+        Public Overridable Overloads Function isDown(ByVal input_ As Input) As Boolean
+        If JR.same(input_, Me.f_DPAD_DOWN) Then
             Return True
-        ElseIf JR.same(input, Me.f_ENTER) Then
+        End If
+        Return False
+        End Function
+    
+
+        Public Overridable Overloads Function isEnter(ByVal input_ As Input) As Boolean
+        If JR.same(input_, Me.f_DPAD_CENTER) Then
             Return True
-        ElseIf JR.same(input, Me.f_CALL) Then
+        ElseIf JR.same(input_, Me.f_ENTER) Then
+            Return True
+        ElseIf JR.same(input_, Me.f_CALL) Then
             Return True
         End If
         Return False

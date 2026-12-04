@@ -42,7 +42,7 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Function isCustomScaling(ByVal image As Image) As Boolean
+        Public Overridable Overloads Function isCustomScaling(ByVal image_ As Image) As Boolean
         Return False
         End Function
     End Class

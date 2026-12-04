@@ -51,12 +51,12 @@ Namespace AllBinary
         End Sub
     
 
-        Public Sub New(ByVal imageProcessorInput As ImageProcessorInput)
+        Public Sub New(ByVal imageProcessorInput_ As ImageProcessorInput)
             MyBase.New()
             Me.jfields_CanvasImageJPanel()
         
         Me.initComponents()
-        Me.f_imageProcessorInput = imageProcessorInput
+        Me.f_imageProcessorInput = imageProcessorInput_
         End Sub
     
 
@@ -103,10 +103,10 @@ Namespace AllBinary
         Me.f_jPanel2.setLayout(jPanel2Layout)
         jPanel2Layout.setHorizontalGroup(jPanel2Layout.createParallelGroup(GroupLayout.f_Alignment.f_LEADING).addGroup(jPanel2Layout.createSequentialGroup().addContainerGap().addComponent(Me.f_jLabel8).addPreferredGap(LayoutStyle.f_ComponentPlacement.f_RELATED).addComponent(Me.f_widthReductionTextField1, GroupLayout.f_PREFERRED_SIZE, 41, GroupLayout.f_PREFERRED_SIZE).addPreferredGap(LayoutStyle.f_ComponentPlacement.f_RELATED).addComponent(Me.f_jLabel5).addPreferredGap(LayoutStyle.f_ComponentPlacement.f_RELATED).addComponent(Me.f_widthReductionTextField, GroupLayout.f_PREFERRED_SIZE, 41, GroupLayout.f_PREFERRED_SIZE).addPreferredGap(LayoutStyle.f_ComponentPlacement.f_RELATED).addComponent(Me.f_jLabel7).addPreferredGap(LayoutStyle.f_ComponentPlacement.f_RELATED).addComponent(Me.f_heightReductionTextField1, GroupLayout.f_PREFERRED_SIZE, 46, GroupLayout.f_PREFERRED_SIZE).addPreferredGap(LayoutStyle.f_ComponentPlacement.f_RELATED).addComponent(Me.f_jLabel6).addPreferredGap(LayoutStyle.f_ComponentPlacement.f_RELATED).addComponent(Me.f_heightReductionTextField, GroupLayout.f_PREFERRED_SIZE, 46, GroupLayout.f_PREFERRED_SIZE).addContainerGap(140, JShort.f_MAX_VALUE)))
         jPanel2Layout.setVerticalGroup(jPanel2Layout.createParallelGroup(GroupLayout.f_Alignment.f_LEADING).addGroup(GroupLayout.f_Alignment.f_TRAILING, jPanel2Layout.createSequentialGroup().addGap(0, 16, JShort.f_MAX_VALUE).addGroup(jPanel2Layout.createParallelGroup(GroupLayout.f_Alignment.f_LEADING).addGroup(jPanel2Layout.createParallelGroup(GroupLayout.f_Alignment.f_BASELINE).addComponent(Me.f_jLabel6).addComponent(Me.f_heightReductionTextField, GroupLayout.f_PREFERRED_SIZE, GroupLayout.f_DEFAULT_SIZE, GroupLayout.f_PREFERRED_SIZE)).addGroup(jPanel2Layout.createParallelGroup(GroupLayout.f_Alignment.f_BASELINE).addComponent(Me.f_jLabel8).addComponent(Me.f_widthReductionTextField1, GroupLayout.f_PREFERRED_SIZE, 22, GroupLayout.f_PREFERRED_SIZE).addComponent(Me.f_jLabel7).addComponent(Me.f_heightReductionTextField1, GroupLayout.f_PREFERRED_SIZE, GroupLayout.f_DEFAULT_SIZE, GroupLayout.f_PREFERRED_SIZE)).addGroup(jPanel2Layout.createParallelGroup(GroupLayout.f_Alignment.f_BASELINE).addComponent(Me.f_jLabel5).addComponent(Me.f_widthReductionTextField, GroupLayout.f_PREFERRED_SIZE, 22, GroupLayout.f_PREFERRED_SIZE)))))
-        Dim layout As GroupLayout = New GroupLayout(Me)
-        Me.setLayout(layout)
-        layout.setHorizontalGroup(layout.createParallelGroup(GroupLayout.f_Alignment.f_LEADING).addGroup(layout.createSequentialGroup().addComponent(Me.f_jPanel2, GroupLayout.f_DEFAULT_SIZE, GroupLayout.f_DEFAULT_SIZE, JShort.f_MAX_VALUE).addGap(78, 78, 78)).addGroup(layout.createSequentialGroup().addGroup(layout.createParallelGroup(GroupLayout.f_Alignment.f_LEADING).addGroup(layout.createSequentialGroup().addContainerGap().addComponent(Me.f_jPanel1, GroupLayout.f_DEFAULT_SIZE, GroupLayout.f_DEFAULT_SIZE, JShort.f_MAX_VALUE)).addGroup(layout.createSequentialGroup().addGroup(layout.createParallelGroup(GroupLayout.f_Alignment.f_LEADING).addComponent(Me.f_jLabel4).addGroup(layout.createSequentialGroup().addComponent(Me.f_writeOverOriginalJCheckBox).addPreferredGap(LayoutStyle.f_ComponentPlacement.f_RELATED).addComponent(Me.f_generateJButton))).addGap(0, 0, JShort.f_MAX_VALUE))).addContainerGap()))
-        layout.setVerticalGroup(layout.createParallelGroup(GroupLayout.f_Alignment.f_LEADING).addGroup(layout.createSequentialGroup().addComponent(Me.f_jPanel2, GroupLayout.f_PREFERRED_SIZE, GroupLayout.f_DEFAULT_SIZE, GroupLayout.f_PREFERRED_SIZE).addPreferredGap(LayoutStyle.f_ComponentPlacement.f_RELATED).addGroup(layout.createParallelGroup(GroupLayout.f_Alignment.f_LEADING).addComponent(Me.f_generateJButton).addComponent(Me.f_writeOverOriginalJCheckBox)).addPreferredGap(LayoutStyle.f_ComponentPlacement.f_RELATED).addComponent(Me.f_jLabel4).addPreferredGap(LayoutStyle.f_ComponentPlacement.f_RELATED).addComponent(Me.f_jPanel1, GroupLayout.f_DEFAULT_SIZE, GroupLayout.f_DEFAULT_SIZE, JShort.f_MAX_VALUE)))
+        Dim layout_ As GroupLayout = New GroupLayout(Me)
+        Me.setLayout(layout_)
+        layout_.setHorizontalGroup(layout_.createParallelGroup(GroupLayout.f_Alignment.f_LEADING).addGroup(layout_.createSequentialGroup().addComponent(Me.f_jPanel2, GroupLayout.f_DEFAULT_SIZE, GroupLayout.f_DEFAULT_SIZE, JShort.f_MAX_VALUE).addGap(78, 78, 78)).addGroup(layout_.createSequentialGroup().addGroup(layout_.createParallelGroup(GroupLayout.f_Alignment.f_LEADING).addGroup(layout_.createSequentialGroup().addContainerGap().addComponent(Me.f_jPanel1, GroupLayout.f_DEFAULT_SIZE, GroupLayout.f_DEFAULT_SIZE, JShort.f_MAX_VALUE)).addGroup(layout_.createSequentialGroup().addGroup(layout_.createParallelGroup(GroupLayout.f_Alignment.f_LEADING).addComponent(Me.f_jLabel4).addGroup(layout_.createSequentialGroup().addComponent(Me.f_writeOverOriginalJCheckBox).addPreferredGap(LayoutStyle.f_ComponentPlacement.f_RELATED).addComponent(Me.f_generateJButton))).addGap(0, 0, JShort.f_MAX_VALUE))).addContainerGap()))
+        layout_.setVerticalGroup(layout_.createParallelGroup(GroupLayout.f_Alignment.f_LEADING).addGroup(layout_.createSequentialGroup().addComponent(Me.f_jPanel2, GroupLayout.f_PREFERRED_SIZE, GroupLayout.f_DEFAULT_SIZE, GroupLayout.f_PREFERRED_SIZE).addPreferredGap(LayoutStyle.f_ComponentPlacement.f_RELATED).addGroup(layout_.createParallelGroup(GroupLayout.f_Alignment.f_LEADING).addComponent(Me.f_generateJButton).addComponent(Me.f_writeOverOriginalJCheckBox)).addPreferredGap(LayoutStyle.f_ComponentPlacement.f_RELATED).addComponent(Me.f_jLabel4).addPreferredGap(LayoutStyle.f_ComponentPlacement.f_RELATED).addComponent(Me.f_jPanel1, GroupLayout.f_DEFAULT_SIZE, GroupLayout.f_DEFAULT_SIZE, JShort.f_MAX_VALUE)))
         End Sub
     
 
@@ -132,8 +132,8 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Sub setImageProcessorInput(ByVal imageProcessorInput As ImageProcessorInput)
-        Me.f_imageProcessorInput = imageProcessorInput
+        Public Overridable Overloads Sub setImageProcessorInput(ByVal imageProcessorInput_ As ImageProcessorInput)
+        Me.f_imageProcessorInput = imageProcessorInput_
         End Sub
     
 
@@ -141,15 +141,15 @@ Namespace AllBinary
         Me.f_logUtil.putF(Me.f_commonStrings.f_VISIT, Me, Me.f_commonStrings.f_VISIT)
         Me.f_result = generatedBufferedImage
         Me.getParent().repaint()
-        Dim file As File = Me.f_imageProcessorInput.getFiles()(index)
+        Dim file_ As File = Me.f_imageProcessorInput.getFiles()(index)
         If Not (Me.f_writeOverOriginalJCheckBox.isSelected()) Then
-            Dim filePath As String = file.getAbsolutePath()
+            Dim filePath As String = file_.getAbsolutePath()
             Dim extensionIndex As Integer = JString.indexOf(filePath, Me.f_imageStrings.f_PNG_EXTENSION)
             filePath = JR.toString(New StringMaker().append(JString.substring(filePath, 0, extensionIndex)).append(Me.f_commonSeps.f_UNDERSCORE).append(name).append(Me.f_imageStrings.f_PNG_EXTENSION))
-            file = New File(filePath)
+            file_ = New File(filePath)
         End If
-        Dim isWritten As Boolean = ImageIO.write(CType(Me.f_result, RenderedImage), Me.f_imageStrings.f_PNG, file)
-        Me.f_logUtil.putF(JR.toString(New StringMaker().append("File: ").append(StringUtil.getInstance().toString(file)).append(" Wrote: ").appendboolean(isWritten)), Me, Me.f_commonStrings.f_RUN)
+        Dim isWritten As Boolean = ImageIO.write(CType(Me.f_result, RenderedImage), Me.f_imageStrings.f_PNG, file_)
+        Me.f_logUtil.putF(JR.toString(New StringMaker().append("File: ").append(StringUtil.getInstance().toString(file_)).append(" Wrote: ").appendboolean(isWritten)), Me, Me.f_commonStrings.f_RUN)
         End Sub
 
         Private Sub jimpl_ImageProcessedVisitor_visit_1(ByVal jp0 As BufferedImage, ByVal jp1 As String, ByVal jp2 As Integer) Implements ImageProcessedVisitor.visit
@@ -175,24 +175,24 @@ Namespace AllBinary
         End Sub
 
         Public Overloads Overrides Sub run()
-                Dim logUtil As LogUtil = LogUtil.getInstance()
+                Dim logUtil_ As LogUtil = LogUtil.getInstance()
                 Try
-                    Dim canvasTrimUtil As CanvasTrimUtil = CanvasTrimUtil.getInstance()
-                    Dim canvasExpandUtil As CanvasExpandUtil = CanvasExpandUtil.getInstance()
+                    Dim canvasTrimUtil_ As CanvasTrimUtil = CanvasTrimUtil.getInstance()
+                    Dim canvasExpandUtil_ As CanvasExpandUtil = CanvasExpandUtil.getInstance()
                     Dim leftReduction As Integer = JInteger.valueOf(Me.jouter.f_widthReductionTextField1.getText())
                     Dim topReduction As Integer = JInteger.valueOf(Me.jouter.f_heightReductionTextField1.getText())
                     Dim widthReduction As Integer = JInteger.valueOf(Me.jouter.f_widthReductionTextField.getText())
                     Dim heightReduction As Integer = JInteger.valueOf(Me.jouter.f_heightReductionTextField.getText())
                     If (((leftReduction <= 0) OrElse (topReduction <= 0)) OrElse (widthReduction <= 0)) OrElse (heightReduction <= 0) Then
-                        canvasTrimUtil.process(Me.jouter.getImageProcessorInput(), -(leftReduction), -(topReduction), -(widthReduction), -(heightReduction), Me.jouter)
+                        canvasTrimUtil_.process(Me.jouter.getImageProcessorInput(), -(leftReduction), -(topReduction), -(widthReduction), -(heightReduction), Me.jouter)
                     Else
-                        canvasExpandUtil.process(Me.jouter.getImageProcessorInput(), leftReduction, topReduction, Me.jouter)
+                        canvasExpandUtil_.process(Me.jouter.getImageProcessorInput(), leftReduction, topReduction, Me.jouter)
                     End If
                 Catch jex1 As System.Exception
                     Dim jt1 As Object = JR.throwable(jex1)
                     If TypeOf jt1 Is JException Then
                         Dim e As JException = jt1
-                    logUtil.put(Me.jouter.f_commonStrings.f_EXCEPTION, Me, Me.jouter.f_commonStrings.f_RUN, e)
+                    logUtil_.put(Me.jouter.f_commonStrings.f_EXCEPTION, Me, Me.jouter.f_commonStrings.f_RUN, e)
                     Else
                         Throw
                     End If
@@ -209,9 +209,9 @@ Namespace AllBinary
             Me.jouter = jouter
         End Sub
 
-        Public Overloads Sub paint(ByVal graphics As Graphics)
+        Public Overloads Sub paint(ByVal graphics_ As Graphics)
                 If Me.jouter.f_result IsNot Nothing Then
-                    graphics.drawImage(Me.jouter.f_result, 0, 0, Me.jouter.f_result.getWidth(Nothing), Me.jouter.f_result.getHeight(Nothing), Nothing)
+                    graphics_.drawImage(Me.jouter.f_result, 0, 0, Me.jouter.f_result.getWidth(Nothing), Me.jouter.f_result.getHeight(Nothing), Nothing)
                 End If
         End Sub
     End Class

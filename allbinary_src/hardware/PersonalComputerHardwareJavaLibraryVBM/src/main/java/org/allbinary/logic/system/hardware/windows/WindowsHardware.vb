@@ -75,20 +75,20 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overloads Function getComponentType(ByVal component As String) As String
-        If JString.indexOf(component, JR.toString(Me.f_componentFactory.f_ETHERNET)) >= 0 Then
+        Public Overloads Function getComponentType(ByVal component_ As String) As String
+        If JString.indexOf(component_, JR.toString(Me.f_componentFactory.f_ETHERNET)) >= 0 Then
             Return JR.toString(Me.f_componentFactory.f_ETHERNET)
-        ElseIf JString.indexOf(component, JR.toString(Me.f_componentFactory.f_BRIDGE)) >= 0 Then
+        ElseIf JString.indexOf(component_, JR.toString(Me.f_componentFactory.f_BRIDGE)) >= 0 Then
             Return JR.toString(Me.f_componentFactory.f_BRIDGE)
-        ElseIf JString.indexOf(component, JR.toString(Me.f_componentFactory.f_IDE)) >= 0 Then
+        ElseIf JString.indexOf(component_, JR.toString(Me.f_componentFactory.f_IDE)) >= 0 Then
             Return JR.toString(Me.f_componentFactory.f_IDE)
-        ElseIf JString.indexOf(component, JR.toString(Me.f_componentFactory.f_MULTIMEDIA)) >= 0 Then
+        ElseIf JString.indexOf(component_, JR.toString(Me.f_componentFactory.f_MULTIMEDIA)) >= 0 Then
             Return JR.toString(Me.f_componentFactory.f_MULTIMEDIA)
-        ElseIf JString.indexOf(component, JR.toString(Me.f_componentFactory.f_SCSI)) >= 0 Then
+        ElseIf JString.indexOf(component_, JR.toString(Me.f_componentFactory.f_SCSI)) >= 0 Then
             Return JR.toString(Me.f_componentFactory.f_SCSI)
-        ElseIf JString.indexOf(component, JR.toString(Me.f_componentFactory.f_USB)) >= 0 Then
+        ElseIf JString.indexOf(component_, JR.toString(Me.f_componentFactory.f_USB)) >= 0 Then
             Return JR.toString(Me.f_componentFactory.f_USB)
-        ElseIf JString.indexOf(component, JR.toString(Me.f_componentFactory.f_VGA)) >= 0 Then
+        ElseIf JString.indexOf(component_, JR.toString(Me.f_componentFactory.f_VGA)) >= 0 Then
             Return JR.toString(Me.f_componentFactory.f_VGA)
         Else
         Return Nothing
@@ -174,12 +174,12 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Function compareTo(ByVal hardwareInterface As HardwareInterface) As Boolean
+        Public Overridable Overloads Function compareTo(ByVal hardwareInterface_ As HardwareInterface) As Boolean
         Return True
         End Function
     
 
-        Public Overridable Overloads Function difference(ByVal hardwareInterface As HardwareInterface) As ABHashtable
+        Public Overridable Overloads Function difference(ByVal hardwareInterface_ As HardwareInterface) As ABHashtable
         Return StdUtil.getInstance().f_NULL_TABLE
         End Function
 

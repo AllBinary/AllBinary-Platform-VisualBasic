@@ -78,11 +78,11 @@ Namespace AllBinary
     
 
         Public Overloads Sub read()
-        Dim openGLFeatureFactory As OpenGLFeatureFactory = OpenGLFeatureFactory.getInstance()
+        Dim openGLFeatureFactory_ As OpenGLFeatureFactory = OpenGLFeatureFactory.getInstance()
         Dim fileInputStreamFactory As FileStreamFactory = FileStreamFactory.getInstance()
         Dim fileInputStream As InputStream = fileInputStreamFactory.getFileInputStreamInstance(StringUtil.getInstance().f_EMPTY_STRING, Me.f_FILE)
-        Dim dataInputStream As DataInputStream = New DataInputStream(fileInputStream)
-        Dim openGLValue As Integer = dataInputStream.readInt()
+        Dim dataInputStream_ As DataInputStream = New DataInputStream(fileInputStream)
+        Dim openGLValue As Integer = dataInputStream_.readInt()
         If openGLValue = 0 Then
             Me.setOpenGL(False)
         ElseIf openGLValue = 1 Then
@@ -90,39 +90,39 @@ Namespace AllBinary
         Else
             Throw JR.toThrow(New JException("Invalid OpenGL Setting"))
         End If
-        Dim version As String = dataInputStream.readUTF()
-        If Me.f_tsUtil.compareTo(version, openGLFeatureFactory.f_OPENGL_AUTO_SELECT.getName()) = 0 Then
-            Me.setVersionSelector(openGLFeatureFactory.f_OPENGL_AUTO_SELECT)
-        ElseIf Me.f_tsUtil.compareTo(version, openGLFeatureFactory.f_OPENGL_MINIMUM.getName()) = 0 Then
-            Me.setVersionSelector(openGLFeatureFactory.f_OPENGL_MINIMUM)
+        Dim version As String = dataInputStream_.readUTF()
+        If Me.f_tsUtil.compareTo(version, openGLFeatureFactory_.f_OPENGL_AUTO_SELECT.getName()) = 0 Then
+            Me.setVersionSelector(openGLFeatureFactory_.f_OPENGL_AUTO_SELECT)
+        ElseIf Me.f_tsUtil.compareTo(version, openGLFeatureFactory_.f_OPENGL_MINIMUM.getName()) = 0 Then
+            Me.setVersionSelector(openGLFeatureFactory_.f_OPENGL_MINIMUM)
         Else
             Throw JR.toThrow(New JException("OpenGLConfiguration: Error reading version selector: " & JR.str(version)))
         End If
-        Dim type As String = dataInputStream.readUTF()
-        If Me.f_tsUtil.compareTo(type, openGLFeatureFactory.f_OPENGL_AS_GAME_THREAD.getName()) = 0 Then
-            Me.setType(openGLFeatureFactory.f_OPENGL_AS_GAME_THREAD)
-        ElseIf Me.f_tsUtil.compareTo(type, openGLFeatureFactory.f_OPENGL_AND_GAME_HAVE_DIFFERENT_THREADS.getName()) = 0 Then
-            Me.setType(openGLFeatureFactory.f_OPENGL_AND_GAME_HAVE_DIFFERENT_THREADS)
+        Dim type As String = dataInputStream_.readUTF()
+        If Me.f_tsUtil.compareTo(type, openGLFeatureFactory_.f_OPENGL_AS_GAME_THREAD.getName()) = 0 Then
+            Me.setType(openGLFeatureFactory_.f_OPENGL_AS_GAME_THREAD)
+        ElseIf Me.f_tsUtil.compareTo(type, openGLFeatureFactory_.f_OPENGL_AND_GAME_HAVE_DIFFERENT_THREADS.getName()) = 0 Then
+            Me.setType(openGLFeatureFactory_.f_OPENGL_AND_GAME_HAVE_DIFFERENT_THREADS)
         Else
             Throw JR.toThrow(New JException("OpenGLConfiguration: Error reading image color"))
         End If
-        Dim imageColor As String = dataInputStream.readUTF()
-        If Me.f_tsUtil.compareTo(imageColor, openGLFeatureFactory.f_IMAGE_COLOR_DEPTH_4444.getName()) = 0 Then
-            Me.setImageColor(openGLFeatureFactory.f_IMAGE_COLOR_DEPTH_4444)
-        ElseIf Me.f_tsUtil.compareTo(imageColor, openGLFeatureFactory.f_IMAGE_COLOR_DEPTH_4444.getName()) = 0 Then
-            Me.setImageColor(openGLFeatureFactory.f_IMAGE_COLOR_DEPTH_4444)
-        ElseIf Me.f_tsUtil.compareTo(imageColor, openGLFeatureFactory.f_IMAGE_COLOR_DEPTH_4444.getName()) = 0 Then
-            Me.setImageColor(openGLFeatureFactory.f_IMAGE_COLOR_DEPTH_4444)
+        Dim imageColor As String = dataInputStream_.readUTF()
+        If Me.f_tsUtil.compareTo(imageColor, openGLFeatureFactory_.f_IMAGE_COLOR_DEPTH_4444.getName()) = 0 Then
+            Me.setImageColor(openGLFeatureFactory_.f_IMAGE_COLOR_DEPTH_4444)
+        ElseIf Me.f_tsUtil.compareTo(imageColor, openGLFeatureFactory_.f_IMAGE_COLOR_DEPTH_4444.getName()) = 0 Then
+            Me.setImageColor(openGLFeatureFactory_.f_IMAGE_COLOR_DEPTH_4444)
+        ElseIf Me.f_tsUtil.compareTo(imageColor, openGLFeatureFactory_.f_IMAGE_COLOR_DEPTH_4444.getName()) = 0 Then
+            Me.setImageColor(openGLFeatureFactory_.f_IMAGE_COLOR_DEPTH_4444)
         Else
             Throw JR.toThrow(New JException("OpenGLConfiguration: Error reading image color: " & JR.str(imageColor)))
         End If
-        Dim color As String = dataInputStream.readUTF()
-        If Me.f_tsUtil.compareTo(color, openGLFeatureFactory.f_OPENGL_COLOR_DEPTH_4444.getName()) = 0 Then
-            Me.setColor(openGLFeatureFactory.f_OPENGL_COLOR_DEPTH_4444)
-        ElseIf Me.f_tsUtil.compareTo(color, openGLFeatureFactory.f_OPENGL_COLOR_DEPTH_565.getName()) = 0 Then
-            Me.setColor(openGLFeatureFactory.f_OPENGL_COLOR_DEPTH_565)
-        ElseIf Me.f_tsUtil.compareTo(color, openGLFeatureFactory.f_OPENGL_COLOR_DEPTH_8888.getName()) = 0 Then
-            Me.setColor(openGLFeatureFactory.f_OPENGL_COLOR_DEPTH_8888)
+        Dim color As String = dataInputStream_.readUTF()
+        If Me.f_tsUtil.compareTo(color, openGLFeatureFactory_.f_OPENGL_COLOR_DEPTH_4444.getName()) = 0 Then
+            Me.setColor(openGLFeatureFactory_.f_OPENGL_COLOR_DEPTH_4444)
+        ElseIf Me.f_tsUtil.compareTo(color, openGLFeatureFactory_.f_OPENGL_COLOR_DEPTH_565.getName()) = 0 Then
+            Me.setColor(openGLFeatureFactory_.f_OPENGL_COLOR_DEPTH_565)
+        ElseIf Me.f_tsUtil.compareTo(color, openGLFeatureFactory_.f_OPENGL_COLOR_DEPTH_8888.getName()) = 0 Then
+            Me.setColor(openGLFeatureFactory_.f_OPENGL_COLOR_DEPTH_8888)
         Else
             Throw JR.toThrow(New JException("OpenGLConfiguration: Error reading color: " & JR.str(color)))
         End If
@@ -131,23 +131,23 @@ Namespace AllBinary
     
 
         Public Overridable Overloads Sub write()
-        Dim closeable As Closeable = NullCloseable.f_NULL_CLOSEABLE
+        Dim closeable_ As Closeable = NullCloseable.f_NULL_CLOSEABLE
         Try
             PreLogUtil.put("Write Configuration: " & JR.str(JR.toString(Me)), Me, "write")
             Dim fileInputStreamFactory As FileStreamFactory = FileStreamFactory.getInstance()
             Dim fileOutputStream As OutputStream = fileInputStreamFactory.getFileOutputStreamInstance(StringUtil.getInstance().f_EMPTY_STRING, Me.f_FILE)
-            Dim dataOutputStream As AbDataOutputStream = New AbDataOutputStream(fileOutputStream)
-            closeable = dataOutputStream
+            Dim dataOutputStream_ As AbDataOutputStream = New AbDataOutputStream(fileOutputStream)
+            closeable_ = dataOutputStream_
             If Me.isOpenGL() Then
-                dataOutputStream.writeInt(1)
+                dataOutputStream_.writeInt(1)
             Else
-                dataOutputStream.writeInt(0)
+                dataOutputStream_.writeInt(0)
             End If
-            dataOutputStream.writeUTF(Me.getVersionSelector().getName())
-            dataOutputStream.writeUTF(Me.[getType]().getName())
-            dataOutputStream.writeUTF(Me.getImageColor().getName())
-            dataOutputStream.writeUTF(Me.getColor().getName())
-            dataOutputStream.flush()
+            dataOutputStream_.writeUTF(Me.getVersionSelector().getName())
+            dataOutputStream_.writeUTF(Me.[getType]().getName())
+            dataOutputStream_.writeUTF(Me.getImageColor().getName())
+            dataOutputStream_.writeUTF(Me.getColor().getName())
+            dataOutputStream_.flush()
         Catch jex2 As System.Exception
             Dim jt2 As Object = JR.throwable(jex2)
             If TypeOf jt2 Is JException Then
@@ -157,28 +157,28 @@ Namespace AllBinary
                 Throw
             End If
         Finally
-            StreamUtil.getInstance().close(closeable)
+            StreamUtil.getInstance().close(closeable_)
         End Try
         End Sub
     
 
         Public Overridable Overloads Sub init()
-        Dim features As Features = Features.getInstance()
+        Dim features_ As Features = Features.getInstance()
         If ChangedGameFeatureListener.getInstance().isChangedFeature(MainFeatureFactory.getInstance().f_STATIC) Then
-            Dim openGLFeatureFactory As OpenGLFeatureFactory = OpenGLFeatureFactory.getInstance()
+            Dim openGLFeatureFactory_ As OpenGLFeatureFactory = OpenGLFeatureFactory.getInstance()
             If Me.isOpenGL() Then
-                If (features.isFeature(openGLFeatureFactory.f_OPENGL_2D) OrElse features.isFeature(openGLFeatureFactory.f_OPENGL_3D)) OrElse features.isFeature(openGLFeatureFactory.f_OPENGL_2D_AND_3D) Then
-                    If Not (features.isDefault(OpenGLFeatureFactory.getInstance().f_OPENGL)) Then
+                If (features_.isFeature(openGLFeatureFactory_.f_OPENGL_2D) OrElse features_.isFeature(openGLFeatureFactory_.f_OPENGL_3D)) OrElse features_.isFeature(openGLFeatureFactory_.f_OPENGL_2D_AND_3D) Then
+                    If Not (features_.isDefault(OpenGLFeatureFactory.getInstance().f_OPENGL)) Then
                         Me.f_logUtil.putF("Turning on OpenGL as Default", Me, Me.f_commonStrings.f_INIT)
-                        features.addDefault(OpenGLFeatureFactory.getInstance().f_OPENGL)
+                        features_.addDefault(OpenGLFeatureFactory.getInstance().f_OPENGL)
                         Me.f_logUtil.putF("Using OpenGL Type Feature: " & JR.str(Me.[getType]()), Me, Me.f_commonStrings.f_INIT)
-                        features.addDefault(Me.[getType]())
+                        features_.addDefault(Me.[getType]())
                         Me.f_logUtil.putF("Using OpenGL ImageColor Feature: " & JR.str(Me.getImageColor()), Me, Me.f_commonStrings.f_INIT)
-                        features.addDefault(Me.getImageColor())
+                        features_.addDefault(Me.getImageColor())
                         Me.f_logUtil.putF("Using OpenGL Color Feature: " & JR.str(Me.getColor()), Me, Me.f_commonStrings.f_INIT)
-                        features.addDefault(Me.getColor())
+                        features_.addDefault(Me.getColor())
                         Me.f_logUtil.putF("Using OpenGL Version Selector Feature: " & JR.str(Me.getVersionSelector()), Me, Me.f_commonStrings.f_INIT)
-                        features.addDefault(Me.getVersionSelector())
+                        features_.addDefault(Me.getVersionSelector())
                     End If
                 Else
                     Me.f_logUtil.putF("OpenGL is enabled, but this game does not support OpenGL (Probably from installing with the same package name from a game that had OpenGL available)", Me, Me.f_commonStrings.f_INIT)
@@ -187,7 +187,7 @@ Namespace AllBinary
                 Me.f_logUtil.putF("OpenGL is Off", Me, Me.f_commonStrings.f_INIT)
             End If
         Else
-            If Me.isOpenGL() AndAlso (Not (features.isDefault(OpenGLFeatureFactory.getInstance().f_OPENGL))) Then
+            If Me.isOpenGL() AndAlso (Not (features_.isDefault(OpenGLFeatureFactory.getInstance().f_OPENGL))) Then
                 PreLogUtil.put("OpenGL is set but not Enabled since statics where not cleared (Reboot or Complete exit is Required)", Me, Me.f_commonStrings.f_INIT)
             End If
         End If
@@ -196,11 +196,11 @@ Namespace AllBinary
     
 
         Public Overridable Overloads Sub update(ByVal gameFeature As Feature, ByVal colorLocked As Boolean)
-        Dim features As Features = Features.getInstance()
-        Dim openGLFeatureFactory As OpenGLFeatureFactory = OpenGLFeatureFactory.getInstance()
+        Dim features_ As Features = Features.getInstance()
+        Dim openGLFeatureFactory_ As OpenGLFeatureFactory = OpenGLFeatureFactory.getInstance()
         Dim modified As Boolean = False
-        If JR.same(gameFeature, openGLFeatureFactory.f_OPENGL) Then
-            If features.isFeature(gameFeature) Then
+        If JR.same(gameFeature, openGLFeatureFactory_.f_OPENGL) Then
+            If features_.isFeature(gameFeature) Then
                 If Not (Me.isOpenGL()) Then
                     Me.setOpenGL(True)
                     modified = True
@@ -212,41 +212,41 @@ Namespace AllBinary
                 End If
             End If
         End If
-        If (JR.same(gameFeature, openGLFeatureFactory.f_OPENGL_AND_GAME_HAVE_DIFFERENT_THREADS)) OrElse (JR.same(gameFeature, openGLFeatureFactory.f_OPENGL_AS_GAME_THREAD)) Then
-            If features.isFeature(gameFeature) Then
+        If (JR.same(gameFeature, openGLFeatureFactory_.f_OPENGL_AND_GAME_HAVE_DIFFERENT_THREADS)) OrElse (JR.same(gameFeature, openGLFeatureFactory_.f_OPENGL_AS_GAME_THREAD)) Then
+            If features_.isFeature(gameFeature) Then
                 If Not JR.same(gameFeature, Me.[getType]()) Then
                     Me.setType(CType(gameFeature, OpenGLFeature))
                     modified = True
                 End If
             End If
         End If
-        If ((JR.same(gameFeature, openGLFeatureFactory.f_IMAGE_COLOR_DEPTH_4444)) OrElse (JR.same(gameFeature, openGLFeatureFactory.f_IMAGE_COLOR_DEPTH_565))) OrElse (JR.same(gameFeature, openGLFeatureFactory.f_IMAGE_COLOR_DEPTH_8888)) Then
-            If features.isFeature(gameFeature) Then
+        If ((JR.same(gameFeature, openGLFeatureFactory_.f_IMAGE_COLOR_DEPTH_4444)) OrElse (JR.same(gameFeature, openGLFeatureFactory_.f_IMAGE_COLOR_DEPTH_565))) OrElse (JR.same(gameFeature, openGLFeatureFactory_.f_IMAGE_COLOR_DEPTH_8888)) Then
+            If features_.isFeature(gameFeature) Then
                 If Not JR.same(Me.getImageColor(), gameFeature) Then
                     Me.setImageColor(CType(gameFeature, OpenGLFeature))
                     If colorLocked Then
-                        If JR.same(gameFeature, openGLFeatureFactory.f_IMAGE_COLOR_DEPTH_4444) Then
-                            Me.setColor(openGLFeatureFactory.f_OPENGL_COLOR_DEPTH_4444)
-                        ElseIf JR.same(gameFeature, openGLFeatureFactory.f_IMAGE_COLOR_DEPTH_565) Then
-                            Me.setColor(openGLFeatureFactory.f_OPENGL_COLOR_DEPTH_565)
-                        ElseIf JR.same(gameFeature, openGLFeatureFactory.f_IMAGE_COLOR_DEPTH_8888) Then
-                            Me.setColor(openGLFeatureFactory.f_OPENGL_COLOR_DEPTH_8888)
+                        If JR.same(gameFeature, openGLFeatureFactory_.f_IMAGE_COLOR_DEPTH_4444) Then
+                            Me.setColor(openGLFeatureFactory_.f_OPENGL_COLOR_DEPTH_4444)
+                        ElseIf JR.same(gameFeature, openGLFeatureFactory_.f_IMAGE_COLOR_DEPTH_565) Then
+                            Me.setColor(openGLFeatureFactory_.f_OPENGL_COLOR_DEPTH_565)
+                        ElseIf JR.same(gameFeature, openGLFeatureFactory_.f_IMAGE_COLOR_DEPTH_8888) Then
+                            Me.setColor(openGLFeatureFactory_.f_OPENGL_COLOR_DEPTH_8888)
                         End If
                     End If
                     modified = True
                 End If
             End If
         End If
-        If ((JR.same(gameFeature, openGLFeatureFactory.f_OPENGL_COLOR_DEPTH_4444)) OrElse (JR.same(gameFeature, openGLFeatureFactory.f_OPENGL_COLOR_DEPTH_565))) OrElse (JR.same(gameFeature, openGLFeatureFactory.f_OPENGL_COLOR_DEPTH_8888)) Then
-            If features.isFeature(gameFeature) Then
+        If ((JR.same(gameFeature, openGLFeatureFactory_.f_OPENGL_COLOR_DEPTH_4444)) OrElse (JR.same(gameFeature, openGLFeatureFactory_.f_OPENGL_COLOR_DEPTH_565))) OrElse (JR.same(gameFeature, openGLFeatureFactory_.f_OPENGL_COLOR_DEPTH_8888)) Then
+            If features_.isFeature(gameFeature) Then
                 If Not JR.same(Me.getColor(), gameFeature) Then
                     Me.setColor(CType(gameFeature, OpenGLFeature))
                     modified = True
                 End If
             End If
         End If
-        If (JR.same(gameFeature, openGLFeatureFactory.f_OPENGL_AUTO_SELECT)) OrElse (JR.same(gameFeature, openGLFeatureFactory.f_OPENGL_MINIMUM)) Then
-            If features.isFeature(gameFeature) Then
+        If (JR.same(gameFeature, openGLFeatureFactory_.f_OPENGL_AUTO_SELECT)) OrElse (JR.same(gameFeature, openGLFeatureFactory_.f_OPENGL_MINIMUM)) Then
+            If features_.isFeature(gameFeature) Then
                 Me.setVersionSelector(CType(gameFeature, OpenGLFeature))
             End If
             modified = True
@@ -309,17 +309,17 @@ Namespace AllBinary
 
         Public Overrides Function ToString() As String
         Dim stringBuffer As StringMaker = New StringMaker()
-        Dim stringUtil As StringUtil = StringUtil.getInstance()
+        Dim stringUtil_ As StringUtil = StringUtil.getInstance()
         stringBuffer.append(" isOpenGL: ")
         stringBuffer.appendboolean(Me.isOpenGL())
         stringBuffer.append(" VersionSelector: ")
-        stringBuffer.append(stringUtil.toString(Me.getVersionSelector()))
+        stringBuffer.append(stringUtil_.toString(Me.getVersionSelector()))
         stringBuffer.append(" Type: ")
-        stringBuffer.append(stringUtil.toString(Me.[getType]()))
+        stringBuffer.append(stringUtil_.toString(Me.[getType]()))
         stringBuffer.append(" Image Color: ")
-        stringBuffer.append(stringUtil.toString(Me.getImageColor()))
+        stringBuffer.append(stringUtil_.toString(Me.getImageColor()))
         stringBuffer.append(" Color: ")
-        stringBuffer.append(stringUtil.toString(Me.getColor()))
+        stringBuffer.append(stringUtil_.toString(Me.getColor()))
         Return JR.toString(stringBuffer)
         End Function
     End Class

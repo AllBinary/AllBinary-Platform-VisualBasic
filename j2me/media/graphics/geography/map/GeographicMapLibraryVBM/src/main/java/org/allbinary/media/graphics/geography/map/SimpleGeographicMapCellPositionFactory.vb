@@ -32,7 +32,7 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Function getInstance(ByVal geographicMapInterface As BasicGeographicMap, ByVal i_column As Integer, ByVal i_row As Integer, ByVal columns As Integer, ByVal rows As Integer, ByVal width As Integer, ByVal height As Integer) As GeographicMapCellPosition
+        Public Overridable Overloads Function getInstance(ByVal geographicMapInterface_ As BasicGeographicMap, ByVal i_column As Integer, ByVal i_row As Integer, ByVal columns As Integer, ByVal rows As Integer, ByVal width As Integer, ByVal height As Integer) As GeographicMapCellPosition
         Return New GeographicMapCellPosition(i_column, i_row, columns, rows, width, height)
         End Function
 

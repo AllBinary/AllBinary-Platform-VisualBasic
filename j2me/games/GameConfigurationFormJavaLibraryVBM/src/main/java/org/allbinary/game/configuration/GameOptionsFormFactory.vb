@@ -43,15 +43,15 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Function init(ByVal commandListener As CommandListener, ByVal title As String, ByVal backgrounBasicColor As BasicColor, ByVal foregroundBasicColor As BasicColor) As CommandForm
+        Public Overridable Overloads Function init(ByVal commandListener_ As CommandListener, ByVal title As String, ByVal backgrounBasicColor As BasicColor, ByVal foregroundBasicColor As BasicColor) As CommandForm
         Try
-            Return New GameOptionsForm(commandListener, title, backgrounBasicColor, foregroundBasicColor)
+            Return New GameOptionsForm(commandListener_, title, backgrounBasicColor, foregroundBasicColor)
         Catch jex1 As System.Exception
             Dim jt1 As Object = JR.throwable(jex1)
             If TypeOf jt1 Is JException Then
                 Dim e As JException = jt1
-            Dim commonStrings As CommonStrings = CommonStrings.getInstance()
-            Me.f_logUtil.put(commonStrings.f_EXCEPTION, Me, commonStrings.f_INIT, e)
+            Dim commonStrings_ As CommonStrings = CommonStrings.getInstance()
+            Me.f_logUtil.put(commonStrings_.f_EXCEPTION, Me, commonStrings_.f_INIT, e)
             Return CommandForm.getNullCommandForm()
             Else
                 Throw

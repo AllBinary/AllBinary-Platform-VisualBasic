@@ -42,19 +42,19 @@ Namespace AllBinary
         Dim LISTENER As String = " Listener: "
         stringBuffer.append("Total Listeners: ")
         stringBuffer.appendint(Me.f_eventListenerInterfaceList.size())
-        Dim eventListenerInterface As EventListenerInterface = Nothing
+        Dim eventListenerInterface_ As EventListenerInterface = Nothing
         Dim index As Integer = 0
         Do While index < Me.f_eventListenerInterfaceList.size()
             Try
-                eventListenerInterface = CType(Me.f_eventListenerInterfaceList.f_objectArray(index), EventListenerInterface)
+                eventListenerInterface_ = CType(Me.f_eventListenerInterfaceList.f_objectArray(index), EventListenerInterface)
                 stringBuffer.append(LISTENER)
-                stringBuffer.append(StringUtil.getInstance().toString(eventListenerInterface))
+                stringBuffer.append(StringUtil.getInstance().toString(eventListenerInterface_))
             Catch jex1 As System.Exception
                 Dim jt1 As Object = JR.throwable(jex1)
                 If TypeOf jt1 Is JException Then
                     Dim e As JException = jt1
-                Dim commonStrings As CommonStrings = CommonStrings.getInstance()
-                Me.f_logUtil.put(commonStrings.f_EXCEPTION, Me, commonStrings.f_TOSTRING, e)
+                Dim commonStrings_ As CommonStrings = CommonStrings.getInstance()
+                Me.f_logUtil.put(commonStrings_.f_EXCEPTION, Me, commonStrings_.f_TOSTRING, e)
                 Else
                     Throw
                 End If
@@ -72,43 +72,43 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Sub addListenerSingleThreaded(ByVal eventListenerInterface As EventListenerInterface)
-        If Not (Me.f_eventListenerInterfaceList.contains(eventListenerInterface)) Then
-            Me.f_eventListenerInterfaceList.add(eventListenerInterface)
+        Public Overridable Overloads Sub addListenerSingleThreaded(ByVal eventListenerInterface_ As EventListenerInterface)
+        If Not (Me.f_eventListenerInterfaceList.contains(eventListenerInterface_)) Then
+            Me.f_eventListenerInterfaceList.add(eventListenerInterface_)
         End If
         End Sub
     
 
-        Public Overridable Overloads Sub addListenerInterface(ByVal eventListenerInterface As EventListenerInterface)
-        If Not (Me.f_eventListenerInterfaceList.contains(eventListenerInterface)) Then
-            Me.f_eventListenerInterfaceList.add(eventListenerInterface)
+        Public Overridable Overloads Sub addListenerInterface(ByVal eventListenerInterface_ As EventListenerInterface)
+        If Not (Me.f_eventListenerInterfaceList.contains(eventListenerInterface_)) Then
+            Me.f_eventListenerInterfaceList.add(eventListenerInterface_)
         End If
         End Sub
     
 
-        Public Overridable Overloads Sub removeListenerSingleThreaded(ByVal eventListenerInterface As EventListenerInterface)
-        Me.f_eventListenerInterfaceList.remove(eventListenerInterface)
+        Public Overridable Overloads Sub removeListenerSingleThreaded(ByVal eventListenerInterface_ As EventListenerInterface)
+        Me.f_eventListenerInterfaceList.remove(eventListenerInterface_)
         End Sub
     
 
-        Public Overridable Overloads Sub removeListener(ByVal eventListenerInterface As EventListenerInterface)
-        Me.f_eventListenerInterfaceList.remove(eventListenerInterface)
+        Public Overridable Overloads Sub removeListener(ByVal eventListenerInterface_ As EventListenerInterface)
+        Me.f_eventListenerInterfaceList.remove(eventListenerInterface_)
         End Sub
     
 
         Public Overridable Overloads Sub fireEvent(ByVal eventObject As AllBinaryEventObject)
         Dim index As Integer = 0
-        Dim eventListenerInterface As EventListenerInterface = Nothing
+        Dim eventListenerInterface_ As EventListenerInterface = Nothing
         Do While index < Me.f_eventListenerInterfaceList.size()
             Try
-                eventListenerInterface = CType(Me.f_eventListenerInterfaceList.f_objectArray(index), EventListenerInterface)
-                Me.process(eventObject, eventListenerInterface)
+                eventListenerInterface_ = CType(Me.f_eventListenerInterfaceList.f_objectArray(index), EventListenerInterface)
+                Me.process(eventObject, eventListenerInterface_)
             Catch jex2 As System.Exception
                 Dim jt2 As Object = JR.throwable(jex2)
                 If TypeOf jt2 Is JException Then
                     Dim e As JException = jt2
-                Dim commonStrings As CommonStrings = CommonStrings.getInstance()
-                Me.f_logUtil.put(commonStrings.f_EXCEPTION, Me, EventStrings.getInstance().f_FIRE_EVENT, e)
+                Dim commonStrings_ As CommonStrings = CommonStrings.getInstance()
+                Me.f_logUtil.put(commonStrings_.f_EXCEPTION, Me, EventStrings.getInstance().f_FIRE_EVENT, e)
                 Else
                     Throw
                 End If
@@ -120,8 +120,8 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Sub process(ByVal eventObject As AllBinaryEventObject, ByVal eventListenerInterface As EventListenerInterface)
-        eventListenerInterface.onEvent(eventObject)
+        Public Overridable Overloads Sub process(ByVal eventObject As AllBinaryEventObject, ByVal eventListenerInterface_ As EventListenerInterface)
+        eventListenerInterface_.onEvent(eventObject)
         End Sub
     
 
@@ -131,10 +131,6 @@ Namespace AllBinary
 
         Private Sub jimpl_BasicEventHandlerInterface_addListenerInterface_1(ByVal jp0 As EventListenerInterface) Implements BasicEventHandlerInterface.addListenerInterface
             Me.addListenerInterface(jp0)
-        End Sub
-
-        Private Sub jimpl_BasicEventHandlerInterface_addListeners_2(ByVal jp0 As BasicArrayList) Implements BasicEventHandlerInterface.addListeners
-            Throw New JUnsupportedOperationException()
         End Sub
 
         Private Sub jimpl_BasicEventHandlerInterface_fireEvent_3(ByVal jp0 As AllBinaryEventObject) Implements BasicEventHandlerInterface.fireEvent

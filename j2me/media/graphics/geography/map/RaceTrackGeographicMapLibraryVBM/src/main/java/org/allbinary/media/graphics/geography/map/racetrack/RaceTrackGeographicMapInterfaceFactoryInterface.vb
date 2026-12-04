@@ -21,8 +21,8 @@ Imports Microsoft.VisualBasic
 Namespace AllBinary
 
     Public Interface RaceTrackGeographicMapInterfaceFactoryInterface
-        Overloads Function getLevelInstance(ByVal id As Object) As RaceTrackGeographicMap
-        Overloads Function getTrackInstance(ByVal id As Object) As RaceTrackGeographicMap
+        Overloads Function getLevelInstance(ByVal id_ As Object) As RaceTrackGeographicMap
+        Overloads Function getTrackInstance(ByVal id_ As Object) As RaceTrackGeographicMap
     End Interface
 
 End Namespace

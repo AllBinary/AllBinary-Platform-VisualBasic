@@ -29,8 +29,8 @@ Namespace AllBinary
         End Sub
     
 
-        Public Sub New(ByVal tagHelperFactoryInterface As TagHelperFactoryInterface)
-            MyBase.New(tagHelperFactoryInterface)
+        Public Sub New(ByVal tagHelperFactoryInterface_ As TagHelperFactoryInterface)
+            MyBase.New(tagHelperFactoryInterface_)
             Me.jfields_ModifyTag()
         
         If LogConfigTypes.f_LOGGING.contains(LogConfigTypeFactory.getInstance().f_JSPTAG) Then
@@ -42,8 +42,8 @@ Namespace AllBinary
         Public Overridable Overloads Function insert() As String
         Try
             Dim helperClass As String = JR.getClass(Me.getHelper())
-            Dim method As Method = helperClass.getMethod("insert", Nothing)
-            Dim result As String = CType(method.invoke(Me.getHelper(), Nothing), String)
+            Dim method_ As Method = helperClass.getMethod("insert", Nothing)
+            Dim result As String = CType(method_.invoke(Me.getHelper(), Nothing), String)
             Return result
         Catch jex1 As System.Exception
             Dim jt1 As Object = JR.throwable(jex1)
@@ -64,8 +64,8 @@ Namespace AllBinary
         Public Overridable Overloads Function delete() As String
         Try
             Dim helperClass As String = JR.getClass(Me.getHelper())
-            Dim method As Method = helperClass.getMethod(Me.f_commonStrings.f_delete_u0, Nothing)
-            Dim result As String = CType(method.invoke(Me.getHelper(), Nothing), String)
+            Dim method_ As Method = helperClass.getMethod(Me.f_commonStrings.f_delete_u0, Nothing)
+            Dim result As String = CType(method_.invoke(Me.getHelper(), Nothing), String)
             Return result
         Catch jex2 As System.Exception
             Dim jt2 As Object = JR.throwable(jex2)
@@ -86,8 +86,8 @@ Namespace AllBinary
         Public Overridable Overloads Function update() As String
         Try
             Dim helperClass As String = JR.getClass(Me.getHelper())
-            Dim method As Method = helperClass.getMethod("update", Nothing)
-            Dim result As String = CType(method.invoke(Me.getHelper(), Nothing), String)
+            Dim method_ As Method = helperClass.getMethod("update", Nothing)
+            Dim result As String = CType(method_.invoke(Me.getHelper(), Nothing), String)
             Return result
         Catch jex3 As System.Exception
             Dim jt3 As Object = JR.throwable(jex3)
@@ -120,18 +120,18 @@ Namespace AllBinary
             End If
             If Me.getCommand() IsNot Nothing Then
                 Me.setHelper()
-                Dim commonStrings As CommonStrings = CommonStrings.getInstance()
-                If JString.compareTo(Me.getCommand(), commonStrings.f_INSERT) = 0 Then
+                Dim commonStrings_ As CommonStrings = CommonStrings.getInstance()
+                If JString.compareTo(Me.getCommand(), commonStrings_.f_INSERT) = 0 Then
                     Dim output As String = Me.insert()
                     If LogConfigTypes.f_LOGGING.contains(LogConfigTypeFactory.getInstance().f_JSPTAGEXTRAOUTPUT) Then
                         Me.f_pageContext.getOut().print(JR.str(output) & "<br />")
                     End If
-                ElseIf JString.compareTo(Me.getCommand(), commonStrings.f_DELETE_u6) = 0 Then
+                ElseIf JString.compareTo(Me.getCommand(), commonStrings_.f_DELETE_u6) = 0 Then
                     Dim output As String = Me.delete()
                     If LogConfigTypes.f_LOGGING.contains(LogConfigTypeFactory.getInstance().f_JSPTAGEXTRAOUTPUT) Then
                         Me.f_pageContext.getOut().print(JR.str(output) & "<br />")
                     End If
-                ElseIf JString.compareTo(Me.getCommand(), commonStrings.f_UPDATE) = 0 Then
+                ElseIf JString.compareTo(Me.getCommand(), commonStrings_.f_UPDATE) = 0 Then
                     Dim output As String = Me.update()
                     If LogConfigTypes.f_LOGGING.contains(LogConfigTypeFactory.getInstance().f_JSPTAGEXTRAOUTPUT) Then
                         Me.f_pageContext.getOut().print(JR.str(output) & "<br />")

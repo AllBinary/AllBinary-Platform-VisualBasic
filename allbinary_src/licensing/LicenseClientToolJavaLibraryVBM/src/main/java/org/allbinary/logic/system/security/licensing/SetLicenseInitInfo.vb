@@ -49,9 +49,9 @@ Namespace AllBinary
     
 
         Public Overridable Overloads Function getLicenseInitInfo() As LicenseInitInfo
-        Dim licenseInitInfoUtil As LicenseInitInfoUtil = LicenseInitInfoUtil.getInstance()
-        If FileFactory.getInstance().isFile(licenseInitInfoUtil.f_INITFILENAME) Then
-            Return licenseInitInfoUtil.read()
+        Dim licenseInitInfoUtil_ As LicenseInitInfoUtil = LicenseInitInfoUtil.getInstance()
+        If FileFactory.getInstance().isFile(licenseInitInfoUtil_.f_INITFILENAME) Then
+            Return licenseInitInfoUtil_.read()
         Else
             Return New LicenseInitInfo()
         End If
@@ -63,18 +63,18 @@ Namespace AllBinary
             If licenceServerVector Is Nothing Then
                 Throw JR.toThrow(New JException("null BasicArrayList Passed - Just Make Empty if you want"))
             End If
-            Dim licenseInitInfo As LicenseInitInfo = Me.getLicenseInitInfo()
+            Dim licenseInitInfo_ As LicenseInitInfo = Me.getLicenseInitInfo()
             JSystem.f_out.println("License Serv Example: http://www.dartstatistics.com/LicServ/serverssl.php")
-            licenseInitInfo.clearServers()
-            Dim file As File = New File(JR.str(PrintLicenseInitInfo.f_PATH) & "licenseservers.txt")
-            Dim reader As FileReader = New FileReader(file)
-            Dim lineNumberReader As LineNumberReader = New LineNumberReader(reader)
+            licenseInitInfo_.clearServers()
+            Dim file_ As File = New File(JR.str(PrintLicenseInitInfo.f_PATH) & "licenseservers.txt")
+            Dim reader_ As FileReader = New FileReader(file_)
+            Dim lineNumberReader As LineNumberReader = New LineNumberReader(reader_)
             Do While lineNumberReader.ready()
-                licenseInitInfo.addServer(lineNumberReader.readLine())
+                licenseInitInfo_.addServer(lineNumberReader.readLine())
             jcontinue2:
             Loop
             jbreak2:
-            LicenseInitInfoUtil.getInstance().write(licenseInitInfo)
+            LicenseInitInfoUtil.getInstance().write(licenseInitInfo_)
             LicenseInitInfoUtil.getInstance().read()
         Catch jex1 As System.Exception
             Dim jt1 As Object = JR.throwable(jex1)

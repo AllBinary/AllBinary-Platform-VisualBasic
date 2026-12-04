@@ -45,11 +45,11 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Sub init(ByVal geographicMapInterface As BasicGeographicMap)
-        Me.f_geographicMapInterface = geographicMapInterface
-        Dim tiledLayer As AllBinaryTiledLayer = geographicMapInterface.getAllBinaryTiledLayer()
+        Public Overridable Overloads Sub init(ByVal geographicMapInterface_ As BasicGeographicMap)
+        Me.f_geographicMapInterface = geographicMapInterface_
+        Dim tiledLayer As AllBinaryTiledLayer = geographicMapInterface_.getAllBinaryTiledLayer()
         Me.f_costArray = JR.newArray2(Of PathFindingNodeCost)(tiledLayer.getColumns(), tiledLayer.getRows())
-        Dim basicGeographicMapCellPositionFactory As BasicGeographicMapCellPositionFactory = geographicMapInterface.getGeographicMapCellPositionFactory()
+        Dim basicGeographicMapCellPositionFactory_ As BasicGeographicMapCellPositionFactory = geographicMapInterface_.getGeographicMapCellPositionFactory()
         Dim node As PathFindingNodeCost = Nothing
         Dim sizeX As Integer = Me.f_costArray.Length
         Dim sizeY As Integer = Me.f_costArray(0).Length
@@ -59,9 +59,9 @@ Namespace AllBinary
             If True Then
             Dim row As Integer = 0
             Do While row < sizeY
-                Dim geographicMapCellType As GeographicMapCellType = geographicMapInterface.getCellTypeAt(basicGeographicMapCellPositionFactory.getAt(column, row))
-                Dim raceTrackGeographicMapCellType As RaceTrackGeographicMapCellType = CType(geographicMapCellType, RaceTrackGeographicMapCellType)
-                node = New PathFindingNodeCost(NullUtil.getInstance().f_NULL_OBJECT, basicGeographicMapCellPositionFactory.getAt(column, row), New PathFindingNodeCostInfo(CLng(raceTrackGeographicMapCellType.getTravelCost()), CLng(-1)))
+                Dim geographicMapCellType_ As GeographicMapCellType = geographicMapInterface_.getCellTypeAt(basicGeographicMapCellPositionFactory_.getAt(column, row))
+                Dim raceTrackGeographicMapCellType_ As RaceTrackGeographicMapCellType = CType(geographicMapCellType_, RaceTrackGeographicMapCellType)
+                node = New PathFindingNodeCost(NullUtil.getInstance().f_NULL_OBJECT, basicGeographicMapCellPositionFactory_.getAt(column, row), New PathFindingNodeCostInfo(CLng(raceTrackGeographicMapCellType_.getTravelCost()), CLng(-1)))
                 Me.f_costArray(column)(row) = node
             jcontinue2:
                 row += 1
@@ -83,8 +83,8 @@ Namespace AllBinary
             Dim jt1 As Object = JR.throwable(jex1)
             If TypeOf jt1 Is JException Then
                 Dim e As JException = jt1
-            Dim commonStrings As CommonStrings = CommonStrings.getInstance()
-            Me.f_logUtil.put(commonStrings.f_EXCEPTION, Me, "search", e)
+            Dim commonStrings_ As CommonStrings = CommonStrings.getInstance()
+            Me.f_logUtil.put(commonStrings_.f_EXCEPTION, Me, "search", e)
             Return Me.f_basicArrayListUtil.getImmutableInstance()
             Else
                 Throw
@@ -93,13 +93,13 @@ Namespace AllBinary
         End Function
     
 
-        Public Overloads Overrides Function searchTotalPathN(ByVal startPathFindingNodeList As BasicArrayList, ByVal endPathFindingNodeList As BasicArrayList, ByVal totalPaths As Integer, ByVal multipassState As MultipassState) As BasicArrayList
-        If multipassState.f_step = 0 Then
-            multipassState.f_step += 1
-        ElseIf multipassState.f_step = 1 Then
-            Me.searchStart(CType(startPathFindingNodeList.[get](0), PathFindingNode), CType(endPathFindingNodeList.[get](0), PathFindingNode), multipassState)
-        ElseIf multipassState.f_step = 2 Then
-            Return Me.searchN(CType(startPathFindingNodeList.[get](0), PathFindingNode), CType(endPathFindingNodeList.[get](0), PathFindingNode), multipassState)
+        Public Overloads Overrides Function searchTotalPathN(ByVal startPathFindingNodeList As BasicArrayList, ByVal endPathFindingNodeList As BasicArrayList, ByVal totalPaths As Integer, ByVal multipassState_ As MultipassState) As BasicArrayList
+        If multipassState_.f_step = 0 Then
+            multipassState_.f_step += 1
+        ElseIf multipassState_.f_step = 1 Then
+            Me.searchStart(CType(startPathFindingNodeList.[get](0), PathFindingNode), CType(endPathFindingNodeList.[get](0), PathFindingNode), multipassState_)
+        ElseIf multipassState_.f_step = 2 Then
+            Return Me.searchN(CType(startPathFindingNodeList.[get](0), PathFindingNode), CType(endPathFindingNodeList.[get](0), PathFindingNode), multipassState_)
         End If
         Return Me.f_basicArrayListUtil.getImmutableInstance()
         End Function
@@ -113,20 +113,20 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Sub searchStart(ByVal startPathFindingNode As PathFindingNode, ByVal endPathFindingNode As PathFindingNode, ByVal multipassState As MultipassState)
-        Me.findPathStart(startPathFindingNode.f_geographicMapCellPosition, endPathFindingNode.f_geographicMapCellPosition, multipassState)
+        Public Overridable Overloads Sub searchStart(ByVal startPathFindingNode As PathFindingNode, ByVal endPathFindingNode As PathFindingNode, ByVal multipassState_ As MultipassState)
+        Me.findPathStart(startPathFindingNode.f_geographicMapCellPosition, endPathFindingNode.f_geographicMapCellPosition, multipassState_)
         End Sub
     
 
-        Public Overridable Overloads Function searchN(ByVal startPathFindingNode As PathFindingNode, ByVal endPathFindingNode As PathFindingNode, ByVal multipassState As MultipassState) As BasicArrayList
-        Dim list As BasicArrayList = Me.findPathEnd(startPathFindingNode.f_geographicMapCellPosition, endPathFindingNode.f_geographicMapCellPosition, multipassState)
+        Public Overridable Overloads Function searchN(ByVal startPathFindingNode As PathFindingNode, ByVal endPathFindingNode As PathFindingNode, ByVal multipassState_ As MultipassState) As BasicArrayList
+        Dim list As BasicArrayList = Me.findPathEnd(startPathFindingNode.f_geographicMapCellPosition, endPathFindingNode.f_geographicMapCellPosition, multipassState_)
         If list Is Nothing Then
             Return Me.f_basicArrayListUtil.getImmutableInstance()
         End If
         Dim pathList As BasicArrayList = New BasicArrayListD()
         pathList.add(list)
-        multipassState.f_iteration = 0
-        multipassState.f_step = 0
+        multipassState_.f_iteration = 0
+        multipassState_.f_step = 0
         Return pathList
         End Function
     
@@ -162,9 +162,9 @@ Namespace AllBinary
         jbreak3:
         Dim startNode As PathFindingNodeCost = Me.f_costArray(start.getColumn())(start.getRow())
         Me.f_openPriorityQueue.add(startNode)
-        Dim geographicMapInterface As BasicGeographicMap = CType(Me.f_geographicMapInterface, BasicGeographicMap)
-        Dim basicGeographicMapCellPositionFactory As BasicGeographicMapCellPositionFactory = geographicMapInterface.getGeographicMapCellPositionFactory()
-        Dim allBinaryTiledLayer As AllBinaryTiledLayer = geographicMapInterface.getAllBinaryTiledLayer()
+        Dim geographicMapInterface_ As BasicGeographicMap = CType(Me.f_geographicMapInterface, BasicGeographicMap)
+        Dim basicGeographicMapCellPositionFactory_ As BasicGeographicMapCellPositionFactory = geographicMapInterface_.getGeographicMapCellPositionFactory()
+        Dim allBinaryTiledLayer_ As AllBinaryTiledLayer = geographicMapInterface_.getAllBinaryTiledLayer()
         Dim targetNode As PathFindingNodeCost = Me.f_costArray(target.getColumn())(target.getRow())
         Dim current As PathFindingNodeCost = Nothing
         Do
@@ -182,7 +182,7 @@ Namespace AllBinary
                 If True Then
                 Dim row As Integer = current.f_geographicMapCellPosition.getRow() - 1
                 Do While row < (current.f_geographicMapCellPosition.getRow() + 2)
-                    If ((((column > 0) AndAlso (row > 0)) AndAlso (column < allBinaryTiledLayer.getColumns())) AndAlso (row < allBinaryTiledLayer.getRows())) AndAlso geographicMapInterface.isOnMap(basicGeographicMapCellPositionFactory.getAt(column, row)) Then
+                    If ((((column > 0) AndAlso (row > 0)) AndAlso (column < allBinaryTiledLayer_.getColumns())) AndAlso (row < allBinaryTiledLayer_.getRows())) AndAlso geographicMapInterface_.isOnMap(basicGeographicMapCellPositionFactory_.getAt(column, row)) Then
                         neighbor = Me.f_costArray(column)(row)
                         If Me.f_closedSet.contains(neighbor) Then
                             GoTo jcontinue7
@@ -193,7 +193,7 @@ Namespace AllBinary
                             neighborInfo.f_totalCostP = calculatedCost
                             neighbor.f_parent = current
                             If Not (Me.f_openPriorityQueue.contains(neighbor)) Then
-                                If geographicMapInterface.isOfFourDirections(current.f_geographicMapCellPosition, neighbor.f_geographicMapCellPosition) Then
+                                If geographicMapInterface_.isOfFourDirections(current.f_geographicMapCellPosition, neighbor.f_geographicMapCellPosition) Then
                                     Me.f_openPriorityQueue.add(neighbor)
                                 End If
                             End If
@@ -216,7 +216,7 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Sub findPathStart(ByVal start As GeographicMapCellPosition, ByVal target As GeographicMapCellPosition, ByVal multipassState As MultipassState)
+        Public Overridable Overloads Sub findPathStart(ByVal start As GeographicMapCellPosition, ByVal target As GeographicMapCellPosition, ByVal multipassState_ As MultipassState)
         Me.f_openPriorityQueue.clear()
         Me.f_closedSet.clear()
         Dim discoveryCalculation As Long = 0L
@@ -247,14 +247,14 @@ Namespace AllBinary
         jbreak8:
         Dim startNode As PathFindingNodeCost = Me.f_costArray(start.getColumn())(start.getRow())
         Me.f_openPriorityQueue.add(startNode)
-        multipassState.f_step += 1
+        multipassState_.f_step += 1
         End Sub
     
 
-        Public Overridable Overloads Function findPathEnd(ByVal start As GeographicMapCellPosition, ByVal target As GeographicMapCellPosition, ByVal multipassState As MultipassState) As BasicArrayList
-        Dim geographicMapInterface As BasicGeographicMap = CType(Me.f_geographicMapInterface, BasicGeographicMap)
-        Dim basicGeographicMapCellPositionFactory As BasicGeographicMapCellPositionFactory = geographicMapInterface.getGeographicMapCellPositionFactory()
-        Dim allBinaryTiledLayer As AllBinaryTiledLayer = geographicMapInterface.getAllBinaryTiledLayer()
+        Public Overridable Overloads Function findPathEnd(ByVal start As GeographicMapCellPosition, ByVal target As GeographicMapCellPosition, ByVal multipassState_ As MultipassState) As BasicArrayList
+        Dim geographicMapInterface_ As BasicGeographicMap = CType(Me.f_geographicMapInterface, BasicGeographicMap)
+        Dim basicGeographicMapCellPositionFactory_ As BasicGeographicMapCellPositionFactory = geographicMapInterface_.getGeographicMapCellPositionFactory()
+        Dim allBinaryTiledLayer_ As AllBinaryTiledLayer = geographicMapInterface_.getAllBinaryTiledLayer()
         Dim targetNode As PathFindingNodeCost = Me.f_costArray(target.getColumn())(target.getRow())
         Dim current As PathFindingNodeCost = Nothing
         Dim total As Integer = 0
@@ -273,7 +273,7 @@ Namespace AllBinary
                 If True Then
                 Dim row As Integer = current.f_geographicMapCellPosition.getRow() - 1
                 Do While row < (current.f_geographicMapCellPosition.getRow() + 2)
-                    If ((((column > 0) AndAlso (row > 0)) AndAlso (column < allBinaryTiledLayer.getColumns())) AndAlso (row < allBinaryTiledLayer.getRows())) AndAlso geographicMapInterface.isOnMap(basicGeographicMapCellPositionFactory.getAt(column, row)) Then
+                    If ((((column > 0) AndAlso (row > 0)) AndAlso (column < allBinaryTiledLayer_.getColumns())) AndAlso (row < allBinaryTiledLayer_.getRows())) AndAlso geographicMapInterface_.isOnMap(basicGeographicMapCellPositionFactory_.getAt(column, row)) Then
                         neighbor = Me.f_costArray(column)(row)
                         If Me.f_closedSet.contains(neighbor) Then
                             GoTo jcontinue12
@@ -284,7 +284,7 @@ Namespace AllBinary
                             neighborInfo.f_totalCostP = calculatedCost
                             neighbor.f_parent = current
                             If Not (Me.f_openPriorityQueue.contains(neighbor)) Then
-                                If geographicMapInterface.isOfFourDirections(current.f_geographicMapCellPosition, neighbor.f_geographicMapCellPosition) Then
+                                If geographicMapInterface_.isOfFourDirections(current.f_geographicMapCellPosition, neighbor.f_geographicMapCellPosition) Then
                                     Me.f_openPriorityQueue.add(neighbor)
                                 End If
                             End If

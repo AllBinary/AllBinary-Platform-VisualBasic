@@ -25,29 +25,29 @@ Namespace AllBinary
         Implements DomNodeInterface
     
 
-        Public Sub New(ByVal categoryInterface As StoreThemeCategoryInterface)
-            MyBase.New(CType(categoryInterface, StoreThemeCategoryInterface))
+        Public Sub New(ByVal categoryInterface_ As StoreThemeCategoryInterface)
+            MyBase.New(CType(categoryInterface_, StoreThemeCategoryInterface))
         
         End Sub
     
 
-        Public Overloads Overrides Function toXmlNode(ByVal document As Document) As Node
-        Dim node As Node = MyBase.toXmlNode(document)
-        Dim storeThemeCategoryInterface As StoreThemeCategoryInterface = CType(Me.getCategoryInterface(), StoreThemeCategoryInterface)
-        Dim themeValidationArray As ThemeValidation() = CType(storeThemeCategoryInterface.getThemes().toArray(), ThemeValidation())
+        Public Overloads Overrides Function toXmlNode(ByVal document_ As Document) As Node
+        Dim node_ As Node = MyBase.toXmlNode(document_)
+        Dim storeThemeCategoryInterface_ As StoreThemeCategoryInterface = CType(Me.getCategoryInterface(), StoreThemeCategoryInterface)
+        Dim themeValidationArray As ThemeValidation() = CType(storeThemeCategoryInterface_.getThemes().toArray(), ThemeValidation())
         Arrays.sort(themeValidationArray, New ThemeComparator())
         Dim size As Integer = themeValidationArray.Length
         If True Then
         Dim index As Integer = 0
         Do While index < size
-            Dim themeValidation As ThemeValidation = CType(themeValidationArray(index), ThemeValidation)
-            node.appendChild(themeValidation.toXmlNode(document))
+            Dim themeValidation_ As ThemeValidation = CType(themeValidationArray(index), ThemeValidation)
+            node_.appendChild(themeValidation_.toXmlNode(document_))
         jcontinue1:
             index += 1
         Loop
         End If
         jbreak1:
-        Return node
+        Return node_
         End Function
 
         Private Function jimpl_DomNodeInterface_toXmlNode_1(ByVal jp0 As Document) As Node Implements DomNodeInterface.toXmlNode

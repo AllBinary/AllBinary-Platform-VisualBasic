@@ -49,8 +49,8 @@ Namespace AllBinary
         End Function
     
 
-        Public Sub New(ByVal animationInterfaceArray As IndexedAnimation(), ByVal basicColorArray As BasicColor(), ByVal dxArray As Integer(), ByVal dyArray As Integer(), ByVal y As Integer, ByVal width As Integer, ByVal animationBehavior As AnimationBehavior)
-            MyBase.New(animationBehavior)
+        Public Sub New(ByVal animationInterfaceArray As IndexedAnimation(), ByVal basicColorArray As BasicColor(), ByVal dxArray As Integer(), ByVal dyArray As Integer(), ByVal y As Integer, ByVal width As Integer, ByVal animationBehavior_ As AnimationBehavior)
+            MyBase.New(animationBehavior_)
             Me.jfields_TitleAnimation()
         
         Me.f_lastFrameStartTime = Me.f_systemWrapper.currentTimeMillis()
@@ -68,20 +68,20 @@ Namespace AllBinary
         Public Overloads Overrides Sub nextFrame()
         Dim currentTime As Long = Me.f_systemWrapper.currentTimeMillis()
         Dim totalTimeElapsed As Long = currentTime - Me.f_lastFrameStartTime
-        Dim indexedAnimationBehavior As IndexedAnimationBehavior = CType(Me.getAnimationBehavior(), IndexedAnimationBehavior)
-        If totalTimeElapsed > indexedAnimationBehavior.f_frameDelayTime Then
+        Dim indexedAnimationBehavior_ As IndexedAnimationBehavior = CType(Me.getAnimationBehavior(), IndexedAnimationBehavior)
+        If totalTimeElapsed > indexedAnimationBehavior_.f_frameDelayTime Then
             Me.previousFrame()
             Me.f_lastFrameStartTime = currentTime
         End If
         If Me.f_animationInterfaceArray(0).getFrame() = 0 Then
-            indexedAnimationBehavior.f_loopIndex += 1
+            indexedAnimationBehavior_.f_loopIndex += 1
         End If
         End Sub
     
 
         Public Overloads Overrides Function isComplete() As Boolean
-        Dim indexedAnimationBehavior As IndexedAnimationBehavior = CType(Me.getAnimationBehavior(), IndexedAnimationBehavior)
-        If ((indexedAnimationBehavior.f_loopTotal = (-1)) OrElse (indexedAnimationBehavior.f_loopIndex < indexedAnimationBehavior.f_loopTotal)) OrElse (Me.getFrame() <> 0) Then
+        Dim indexedAnimationBehavior_ As IndexedAnimationBehavior = CType(Me.getAnimationBehavior(), IndexedAnimationBehavior)
+        If ((indexedAnimationBehavior_.f_loopTotal = (-1)) OrElse (indexedAnimationBehavior_.f_loopIndex < indexedAnimationBehavior_.f_loopTotal)) OrElse (Me.getFrame() <> 0) Then
             Return False
         Else
             Return True
@@ -128,8 +128,8 @@ Namespace AllBinary
 
         Public Overloads Overrides Sub reset()
         Me.setLastFrame()
-        Dim indexedAnimationBehavior As IndexedAnimationBehavior = (CType(Me.getAnimationBehavior(), IndexedAnimationBehavior))
-        indexedAnimationBehavior.reset()
+        Dim indexedAnimationBehavior_ As IndexedAnimationBehavior = (CType(Me.getAnimationBehavior(), IndexedAnimationBehavior))
+        indexedAnimationBehavior_.reset()
         End Sub
     
 
@@ -146,13 +146,13 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Sub paintFrameXY(ByVal graphics As Graphics, ByVal frame As Integer, ByVal x As Integer, ByVal y As Integer)
+        Public Overridable Overloads Sub paintFrameXY(ByVal graphics_ As Graphics, ByVal frame As Integer, ByVal x As Integer, ByVal y As Integer)
         Me.setFrame(frame)
-        Me.paintXY(graphics, x, y)
+        Me.paintXY(graphics_, x, y)
         End Sub
     
 
-        Public Overloads Overrides Sub paintXY(ByVal graphics As Graphics, ByVal ax As Integer, ByVal ay As Integer)
+        Public Overloads Overrides Sub paintXY(ByVal graphics_ As Graphics, ByVal ax As Integer, ByVal ay As Integer)
         Dim x As Integer = 0
         If Me.f_widthP <> JInteger.f_MIN_VALUE Then
             x = ((Me.f_displayInfoSingleton.getLastWidth() - Me.f_widthP) \ 2)
@@ -165,9 +165,9 @@ Namespace AllBinary
             deltaX = Me.f_dxArray(index) + x
             deltaY = Me.f_dyArray(index) + Me.f_y
             If Not JR.same(Me.f_basicColorArray(index), Me.f_CLEAR_COLOR) Then
-                Me.f_basicSetColorUtil.setBasicColorP(graphics, Me.f_basicColorArray(index))
+                Me.f_basicSetColorUtil.setBasicColorP(graphics_, Me.f_basicColorArray(index))
             End If
-            Me.f_animationInterfaceArray(index).paintXY(graphics, deltaX, deltaY)
+            Me.f_animationInterfaceArray(index).paintXY(graphics_, deltaX, deltaY)
         jcontinue3:
             index += 1
         Loop

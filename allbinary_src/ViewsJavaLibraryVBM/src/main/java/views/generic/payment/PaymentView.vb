@@ -30,24 +30,24 @@ Namespace AllBinary
         End Sub
     
 
-        Public Sub New(ByVal transformInfoInterface As TransformInfoInterface)
-            MyBase.New(transformInfoInterface)
+        Public Sub New(ByVal transformInfoInterface_ As TransformInfoInterface)
+            MyBase.New(transformInfoInterface_)
             Me.jfields_PaymentView()
         
         End Sub
     
 
-        Public Overridable Overloads Function toXmlNode(ByVal document As Document) As Node
+        Public Overridable Overloads Function toXmlNode(ByVal document_ As Document) As Node
         Try
-            Dim paymentNode As Node = document.createElement(PaymentData.f_PAYMENT)
-            document.appendChild(paymentNode)
+            Dim paymentNode As Node = document_.createElement(PaymentData.f_PAYMENT)
+            document_.appendChild(paymentNode)
             Dim paymentVector As BasicArrayList = PaymentEntityFactory.getInstance().getPaymentEntityInstance().[get](Me.getWeblisketSession().getUserName())
             Dim size As Integer = paymentVector.size()
             If True Then
             Dim index As Integer = 0
             Do While index < size
-                Dim payment As Payment = CType(paymentVector.[get](index), Payment)
-                paymentNode.appendChild(payment.toXmlNode(document))
+                Dim payment_ As Payment = CType(paymentVector.[get](index), Payment)
+                paymentNode.appendChild(payment_.toXmlNode(document_))
             jcontinue1:
                 index += 1
             Loop

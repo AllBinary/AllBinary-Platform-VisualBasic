@@ -29,8 +29,8 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Function isEqual(ByVal transactionType As TransactionType) As Boolean
-        If JString.compareTo(JR.toString(Me), JR.toString(transactionType)) = 0 Then
+        Public Overridable Overloads Function isEqual(ByVal transactionType_ As TransactionType) As Boolean
+        If JString.compareTo(JR.toString(Me), JR.toString(transactionType_)) = 0 Then
         Return True
         Else
         Return False

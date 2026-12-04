@@ -33,10 +33,10 @@ Namespace AllBinary
         End Sub
     
 
-        Public Sub New(ByVal abeClientInformation As AbeClientInformationInterface, ByVal userInterface As UserInterface, ByVal newPassword As String)
+        Public Sub New(ByVal abeClientInformation As AbeClientInformationInterface, ByVal userInterface_ As UserInterface, ByVal newPassword As String)
             Me.jfields_NewPasswordEmail()
         Me.f_abeClientInformation = abeClientInformation
-        Me.f_userInterface = userInterface
+        Me.f_userInterface = userInterface_
         Me.f_newPassword = newPassword
         End Sub
     
@@ -54,10 +54,10 @@ Namespace AllBinary
             End If
             Dim emailSubject As String = "New Password For User: " & JR.str(Me.f_userInterface.getUserName())
             Dim emailBody As String = "New Password: " & JR.str(Me.f_newPassword)
-            Dim basicEmailInfo As BasicEmailInfo = CType(New AdminEmailInfo(emailSubject, emailBody), BasicEmailInfo)
-            Dim emailInfo As EmailInfo = New EmailInfo(basicEmailInfo)
+            Dim basicEmailInfo_ As BasicEmailInfo = CType(New AdminEmailInfo(emailSubject, emailBody), BasicEmailInfo)
+            Dim emailInfo_ As EmailInfo = New EmailInfo(basicEmailInfo_)
             Dim adminUserEmailEventHandler As UserEmailEventHandler = AdminUserEmailEventHandlerSingletons.getInstance().getInstance(Me.f_abeClientInformation, UserEmailEventNameData.f_NEWPASSWORD)
-            adminUserEmailEventHandler.receiveEmailInfo(UserEmailEventNameData.f_NEWPASSWORD, emailInfo)
+            adminUserEmailEventHandler.receiveEmailInfo(UserEmailEventNameData.f_NEWPASSWORD, emailInfo_)
         Catch jex1 As System.Exception
             Dim jt1 As Object = JR.throwable(jex1)
             If TypeOf jt1 Is JException Then
@@ -79,10 +79,10 @@ Namespace AllBinary
             End If
             Dim subject As String = "New Password"
             Dim body As String = "New Password: " & JR.str(Me.f_newPassword)
-            Dim basicEmailInfo As BasicEmailInfo = CType(New AdminEmailInfo(subject, body), BasicEmailInfo)
-            Dim emailInfo As EmailInfo = New EmailInfo(basicEmailInfo)
-            Dim userEmailEventHandler As UserEmailEventHandler = UserEmailEventHandlerSingletons.getInstance().getInstance(Me.f_abeClientInformation, UserEmailEventNameData.f_NEWPASSWORD, Me.f_userInterface)
-            userEmailEventHandler.receiveEmailInfo(UserEmailEventNameData.f_NEWPASSWORD, emailInfo)
+            Dim basicEmailInfo_ As BasicEmailInfo = CType(New AdminEmailInfo(subject, body), BasicEmailInfo)
+            Dim emailInfo_ As EmailInfo = New EmailInfo(basicEmailInfo_)
+            Dim userEmailEventHandler_ As UserEmailEventHandler = UserEmailEventHandlerSingletons.getInstance().getInstance(Me.f_abeClientInformation, UserEmailEventNameData.f_NEWPASSWORD, Me.f_userInterface)
+            userEmailEventHandler_.receiveEmailInfo(UserEmailEventNameData.f_NEWPASSWORD, emailInfo_)
         Catch jex2 As System.Exception
             Dim jt2 As Object = JR.throwable(jex2)
             If TypeOf jt2 Is JException Then

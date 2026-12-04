@@ -27,11 +27,11 @@ Namespace AllBinary
         Public f_preGameScrollSelectionForm As PreGameScrollSelectionForm
     
 
-        Public Sub New(ByVal title As String, ByVal preGameScrollSelectionForm As PreGameScrollSelectionForm)
+        Public Sub New(ByVal title As String, ByVal preGameScrollSelectionForm_ As PreGameScrollSelectionForm)
         Me.f_title = title
         Dim displayInfo As DisplayInfoSingleton = DisplayInfoSingleton.getInstance()
         Me.f_canvasDrawLineString = New CanvasDrawLineString(displayInfo.getLastHalfWidth(), 0)
-        Me.f_preGameScrollSelectionForm = preGameScrollSelectionForm
+        Me.f_preGameScrollSelectionForm = preGameScrollSelectionForm_
         End Sub
     
 
@@ -41,10 +41,10 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overloads Overrides Sub paint(ByVal graphics As Graphics)
-        graphics.setColor(BasicColorFactory.getInstance().f_WHITE.intValue())
-        Me.f_canvasDrawLineString.paint(graphics, Me.f_title, 0)
-        Me.getPreGameSelectionForm().paint(graphics)
+        Public Overloads Overrides Sub paint(ByVal graphics_ As Graphics)
+        graphics_.setColor(BasicColorFactory.getInstance().f_WHITE.intValue())
+        Me.f_canvasDrawLineString.paint(graphics_, Me.f_title, 0)
+        Me.getPreGameSelectionForm().paint(graphics_)
         End Sub
     
 

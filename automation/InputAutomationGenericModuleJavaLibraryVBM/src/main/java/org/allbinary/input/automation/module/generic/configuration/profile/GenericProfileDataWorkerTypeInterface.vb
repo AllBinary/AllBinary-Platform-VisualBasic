@@ -23,7 +23,7 @@ Namespace AllBinary
     Public Interface GenericProfileDataWorkerTypeInterface
         Overloads Function getName() As String
         Overloads Sub setName(ByVal name As String)
-        Overloads Function toXmlNode(ByVal document As Document) As Node
+        Overloads Function toXmlNode(ByVal document_ As Document) As Node
     End Interface
 
 End Namespace

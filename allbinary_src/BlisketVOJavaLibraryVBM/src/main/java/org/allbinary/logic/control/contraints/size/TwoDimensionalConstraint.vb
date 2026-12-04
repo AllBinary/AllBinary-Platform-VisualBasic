@@ -26,7 +26,7 @@ Namespace AllBinary
         Public f_heightSizeConstraintInterface As SizeConstraintInterface
     
 
-        Public Sub New(ByVal node As Node)
+        Public Sub New(ByVal node_ As Node)
         End Sub
     
 

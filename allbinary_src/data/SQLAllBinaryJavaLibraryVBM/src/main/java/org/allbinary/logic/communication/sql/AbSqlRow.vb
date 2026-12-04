@@ -57,8 +57,8 @@ Namespace AllBinary
         End Sub
     
 
-        Public Sub New(ByVal databaseConnectionInfoInterface As DbConnectionInfo)
-            MyBase.New(databaseConnectionInfoInterface)
+        Public Sub New(ByVal databaseConnectionInfoInterface_ As DbConnectionInfo)
+            MyBase.New(databaseConnectionInfoInterface_)
             Me.jfields_AbSqlRow()
         
         End Sub

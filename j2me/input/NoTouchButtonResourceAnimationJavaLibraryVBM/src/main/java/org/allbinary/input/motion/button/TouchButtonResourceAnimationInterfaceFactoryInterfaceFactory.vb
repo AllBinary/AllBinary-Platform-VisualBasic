@@ -40,7 +40,7 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overloads Overrides Sub initImageCache(ByVal imageCache As ImageCache, ByVal level As Integer)
+        Public Overloads Overrides Sub initImageCache(ByVal imageCache_ As ImageCache, ByVal level As Integer)
         If Me.isInitialized() Then
             Return
         End If
@@ -49,8 +49,8 @@ Namespace AllBinary
     
 
         Public Overloads Overrides Function isLoadingLevel(ByVal level As Integer) As Boolean
-        Dim resourceLoadingLevelFactory As ResourceLoadingLevelFactory = ResourceLoadingLevelFactory.getInstance()
-        If level = resourceLoadingLevelFactory.f_LOAD_TOUCH.getLevel() Then
+        Dim resourceLoadingLevelFactory_ As ResourceLoadingLevelFactory = ResourceLoadingLevelFactory.getInstance()
+        If level = resourceLoadingLevelFactory_.f_LOAD_TOUCH.getLevel() Then
             Return True
         Else
             Return MyBase.isLoadingLevel(level)

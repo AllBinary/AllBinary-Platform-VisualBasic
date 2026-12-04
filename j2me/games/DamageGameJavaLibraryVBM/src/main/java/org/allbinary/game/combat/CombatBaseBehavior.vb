@@ -31,9 +31,9 @@ Namespace AllBinary
         End Sub
     
 
-        Public Sub New(ByVal damageableBaseBehavior As DamageableBaseBehavior, ByVal destroyableBaseBehavior As DestroyableBaseBehavior)
-        Me.f_damageableBaseBehavior = damageableBaseBehavior
-        Me.f_destroyableBaseBehavior = destroyableBaseBehavior
+        Public Sub New(ByVal damageableBaseBehavior_ As DamageableBaseBehavior, ByVal destroyableBaseBehavior_ As DestroyableBaseBehavior)
+        Me.f_damageableBaseBehavior = damageableBaseBehavior_
+        Me.f_destroyableBaseBehavior = destroyableBaseBehavior_
         End Sub
     
 

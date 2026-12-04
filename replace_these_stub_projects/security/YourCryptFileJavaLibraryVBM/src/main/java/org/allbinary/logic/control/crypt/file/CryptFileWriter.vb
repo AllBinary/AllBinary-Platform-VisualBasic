@@ -15,7 +15,7 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Sub write(ByVal fileAbPath As AbPath, ByVal document As Document)
+        Public Overridable Overloads Sub write(ByVal fileAbPath As AbPath, ByVal document_ As Document)
         End Sub
     End Class
 

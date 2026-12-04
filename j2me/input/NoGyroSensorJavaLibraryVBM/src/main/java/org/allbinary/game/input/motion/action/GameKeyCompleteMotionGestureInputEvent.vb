@@ -32,8 +32,8 @@ Namespace AllBinary
         End Sub
     
 
-        Public Sub New(ByVal name As String, ByVal motionGestureInput As MotionGestureInput, ByVal inputToGameKeyMapping As InputToGameKeyMapping)
-            MyBase.New(name, motionGestureInput)
+        Public Sub New(ByVal name As String, ByVal motionGestureInput_ As MotionGestureInput, ByVal inputToGameKeyMapping_ As InputToGameKeyMapping)
+            MyBase.New(name, motionGestureInput_)
             Me.jfields_GameKeyCompleteMotionGestureInputEvent()
         
         End Sub
@@ -48,8 +48,8 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Sub setGameKeyEvent(ByVal gameKeyEvent As GameKeyEvent)
-        Me.f_gameKeyEvent = gameKeyEvent
+        Public Overridable Overloads Sub setGameKeyEvent(ByVal gameKeyEvent_ As GameKeyEvent)
+        Me.f_gameKeyEvent = gameKeyEvent_
         End Sub
     
 
@@ -58,8 +58,8 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Sub setGameKey(ByVal gameKey As GameKey)
-        Me.f_gameKey = gameKey
+        Public Overridable Overloads Sub setGameKey(ByVal gameKey_ As GameKey)
+        Me.f_gameKey = gameKey_
         End Sub
     
 

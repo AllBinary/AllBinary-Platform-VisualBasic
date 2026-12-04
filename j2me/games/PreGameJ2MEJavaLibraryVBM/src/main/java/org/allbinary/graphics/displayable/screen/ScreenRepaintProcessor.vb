@@ -25,8 +25,8 @@ Namespace AllBinary
         Public f_displayable As Displayable
     
 
-        Public Sub New(ByVal displayable As Displayable)
-        Me.f_displayable = displayable
+        Public Sub New(ByVal displayable_ As Displayable)
+        Me.f_displayable = displayable_
         End Sub
     
 

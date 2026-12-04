@@ -40,15 +40,15 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overloads Overrides Sub onDownGameKeyEvent(ByVal gameKeyEvent As GameKeyEvent)
+        Public Overloads Overrides Sub onDownGameKeyEvent(ByVal gameKeyEvent_ As GameKeyEvent)
         End Sub
     
 
-        Public Overloads Overrides Sub onUpGameKeyEvent(ByVal gameKeyEvent As GameKeyEvent)
+        Public Overloads Overrides Sub onUpGameKeyEvent(ByVal gameKeyEvent_ As GameKeyEvent)
         End Sub
     
 
-        Public Overloads Overrides Sub onMotionGestureEvent(ByVal motionGestureEvent As MotionGestureEvent)
+        Public Overloads Overrides Sub onMotionGestureEvent(ByVal motionGestureEvent_ As MotionGestureEvent)
         End Sub
     End Class
 

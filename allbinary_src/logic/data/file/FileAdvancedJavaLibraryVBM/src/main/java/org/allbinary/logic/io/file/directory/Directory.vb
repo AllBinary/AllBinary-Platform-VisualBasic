@@ -47,11 +47,11 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overloads Function create(ByVal directory As String) As Boolean
+        Public Overloads Function create(ByVal directory_ As String) As Boolean
         Try
-            Dim directoryFile As AbFile = FileFactory.getInstance().getInstance(directory)
+            Dim directoryFile As AbFile = FileFactory.getInstance().getInstance(directory_)
             If Not (directoryFile.isDirectory()) Then
-                PreLogUtil.put("Creating Directories: " & JR.str(directory), Me, "create")
+                PreLogUtil.put("Creating Directories: " & JR.str(directory_), Me, "create")
                 If Not (directoryFile.mkdirs()) Then
                     Return False
                 End If
@@ -61,7 +61,7 @@ Namespace AllBinary
             Dim jt1 As Object = JR.throwable(jex1)
             If TypeOf jt1 Is JException Then
                 Dim e As JException = jt1
-            PreLogUtil.putOE("Error Creating Directories: " & JR.str(directory), Me, "create", e)
+            PreLogUtil.putOE("Error Creating Directories: " & JR.str(directory_), Me, "create", e)
             Return False
             Else
                 Throw
@@ -84,16 +84,16 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Function search(ByVal fileFilter As FileFilter, ByVal file As AbFile) As BasicArrayList
-        Return Me.search(fileFilter, file, False)
+        Public Overridable Overloads Function search(ByVal fileFilter As FileFilter, ByVal file_ As AbFile) As BasicArrayList
+        Return Me.search(fileFilter, file_, False)
         End Function
     
 
-        Public Overridable Overloads Function search(ByVal fileFilter As FileFilter, ByVal file As AbFile, ByVal isRecursiveSearch As Boolean) As BasicArrayList
+        Public Overridable Overloads Function search(ByVal fileFilter As FileFilter, ByVal file_ As AbFile, ByVal isRecursiveSearch As Boolean) As BasicArrayList
         Dim fileList As BasicArrayList = New BasicArrayListD()
         Dim recursiveFileList As BasicArrayList = Nothing
-        If file.isDirectory() Then
-            Dim fileArray As Object() = file.listFilesFileFilter(fileFilter)
+        If file_.isDirectory() Then
+            Dim fileArray As Object() = file_.listFilesFileFilter(fileFilter)
             If fileArray Is Nothing Then
                 Return fileList
             End If
@@ -120,16 +120,16 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Function search(ByVal file As AbFile) As BasicArrayList
-        Return Me.search(file, False)
+        Public Overridable Overloads Function search(ByVal file_ As AbFile) As BasicArrayList
+        Return Me.search(file_, False)
         End Function
     
 
-        Public Overridable Overloads Function search(ByVal file As AbFile, ByVal isRecursiveSearch As Boolean) As BasicArrayList
+        Public Overridable Overloads Function search(ByVal file_ As AbFile, ByVal isRecursiveSearch As Boolean) As BasicArrayList
         Dim fileList As BasicArrayList = New BasicArrayListD()
         Dim recursiveFileList As BasicArrayList = Nothing
-        If file.isDirectory() Then
-            Dim fileArray As Object() = file.listFiles()
+        If file_.isDirectory() Then
+            Dim fileArray As Object() = file_.listFiles()
             If fileArray Is Nothing Then
                 Return fileList
             End If
@@ -155,16 +155,16 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Function search(ByVal searchValue As String, ByVal file As AbFile) As BasicArrayList
-        Return Me.search(searchValue, file, False)
+        Public Overridable Overloads Function search(ByVal searchValue As String, ByVal file_ As AbFile) As BasicArrayList
+        Return Me.search(searchValue, file_, False)
         End Function
     
 
-        Public Overridable Overloads Function search(ByVal searchValue As String, ByVal file As AbFile, ByVal isRecursiveSearch As Boolean) As BasicArrayList
+        Public Overridable Overloads Function search(ByVal searchValue As String, ByVal file_ As AbFile, ByVal isRecursiveSearch As Boolean) As BasicArrayList
         Dim fileList As BasicArrayList = New BasicArrayListD()
         Dim recursiveFileList As BasicArrayList = Nothing
-        If file.isDirectory() Then
-            Dim fileArray As Object() = file.listFiles()
+        If file_.isDirectory() Then
+            Dim fileArray As Object() = file_.listFiles()
             If fileArray Is Nothing Then
                 Return fileList
             End If
@@ -192,16 +192,16 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Function search(ByVal level As Integer, ByVal file As AbFile) As BasicArrayList
-        Return Me.search(level, file, False)
+        Public Overridable Overloads Function search(ByVal level As Integer, ByVal file_ As AbFile) As BasicArrayList
+        Return Me.search(level, file_, False)
         End Function
     
 
-        Public Overridable Overloads Function search(ByVal level As Integer, ByVal file As AbFile, ByVal isRecursiveSearch As Boolean) As BasicArrayList
+        Public Overridable Overloads Function search(ByVal level As Integer, ByVal file_ As AbFile, ByVal isRecursiveSearch As Boolean) As BasicArrayList
         Dim fileList As BasicArrayList = New BasicArrayListD()
         Dim recursiveFileList As BasicArrayList = Nothing
-        If file.isDirectory() Then
-            Dim fileArray As Object() = file.listFiles()
+        If file_.isDirectory() Then
+            Dim fileArray As Object() = file_.listFiles()
             If fileArray Is Nothing Then
                 Return fileList
             End If

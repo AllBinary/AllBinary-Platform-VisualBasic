@@ -23,7 +23,7 @@ Namespace AllBinary
     Public Interface ResourceRelativeRelationshipFactoryInterface
         Inherits GameFeatureControlledInterface
         Overloads Function getResourceRelativeRelationshipList(ByVal resource As String) As BasicArrayList
-        Overloads Sub addResourceRelativeRelationship(ByVal resource As String, ByVal relativeRelationship As RelativeRelationship)
+        Overloads Sub addResourceRelativeRelationship(ByVal resource As String, ByVal relativeRelationship_ As RelativeRelationship)
     End Interface
 
 End Namespace

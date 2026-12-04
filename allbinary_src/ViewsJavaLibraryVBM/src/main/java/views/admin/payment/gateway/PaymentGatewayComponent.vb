@@ -30,19 +30,19 @@ Namespace AllBinary
         End Sub
     
 
-        Public Sub New(ByVal transformInfoInterface As TransformInfoInterface, ByVal paymentGatewayInterface As PaymentGatewayInterface)
-            MyBase.New(transformInfoInterface)
+        Public Sub New(ByVal transformInfoInterface_ As TransformInfoInterface, ByVal paymentGatewayInterface_ As PaymentGatewayInterface)
+            MyBase.New(transformInfoInterface_)
             Me.jfields_PaymentGatewayComponent()
         
-        Me.f_paymentGatewayInterface = paymentGatewayInterface
+        Me.f_paymentGatewayInterface = paymentGatewayInterface_
         End Sub
     
 
         Public Overridable Overloads Sub addDomNodeInterfaces()
         Dim paymentType As BasicPaymentType = BasicPaymentTypeUtil.getInstance().[get](Me.f_paymentGatewayInterface.getName())
-        Dim paymentGatewayDomNodeFactoryInterface As PaymentGatewayDomNodeFactoryInterface = paymentType.getPaymentGatewayDomNodeFactoryInterface()
-        Dim domNodeInterface As DomNodeInterface = CType(paymentGatewayDomNodeFactoryInterface.getInstance(Me.f_paymentGatewayInterface), DomNodeInterface)
-        Me.addDomNodeInterface(domNodeInterface)
+        Dim paymentGatewayDomNodeFactoryInterface_ As PaymentGatewayDomNodeFactoryInterface = paymentType.getPaymentGatewayDomNodeFactoryInterface()
+        Dim domNodeInterface_ As DomNodeInterface = CType(paymentGatewayDomNodeFactoryInterface_.getInstance(Me.f_paymentGatewayInterface), DomNodeInterface)
+        Me.addDomNodeInterface(domNodeInterface_)
         End Sub
     
 

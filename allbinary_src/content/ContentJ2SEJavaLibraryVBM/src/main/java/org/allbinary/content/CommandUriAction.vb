@@ -46,12 +46,12 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Sub add(ByVal command As Command, ByVal url As String)
-        Me.f_hashtable.put(command, url)
+        Public Overridable Overloads Sub add(ByVal command_ As Command, ByVal url As String)
+        Me.f_hashtable.put(command_, url)
         End Sub
     
 
-        Public Overridable Overloads Sub process(ByVal command As Command)
+        Public Overridable Overloads Sub process(ByVal command_ As Command)
         Try
         Catch jex1 As System.Exception
             Dim jt1 As Object = JR.throwable(jex1)
@@ -65,8 +65,8 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Function getIntent(ByVal command As Command) As Intent
-        Dim url As String = CType(Me.f_hashtable.[get](command), String)
+        Public Overridable Overloads Function getIntent(ByVal command_ As Command) As Intent
+        Dim url As String = CType(Me.f_hashtable.[get](command_), String)
         Return Me.f_intent
         End Function
     End Class

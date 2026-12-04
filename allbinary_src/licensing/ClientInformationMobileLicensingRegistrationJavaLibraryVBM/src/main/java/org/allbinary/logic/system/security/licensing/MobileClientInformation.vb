@@ -33,25 +33,25 @@ Namespace AllBinary
         Public Sub New(ByVal name As String, ByVal version As String, ByVal specialName As String, ByVal shortName As String)
             MyBase.New(name, version, JR.toString(New StringMaker().append(specialName).append(CommonSeps.getInstance().f_SPACE).append(PartnerIdentifierFileUtil.getInstance().[get]())), shortName)
         
-        Dim [string] As String = Me.getSpecialName()
-        Dim number As String = JString.substring([string], JString.length([string]) - 1)
+        Dim string_ As String = Me.getSpecialName()
+        Dim number As String = JString.substring(string_, JString.length(string_) - 1)
         If JInteger.getInteger(number) Is Nothing Then
             Me.setHardSale(False)
         End If
-        Dim commonStrings As CommonStrings = CommonStrings.getInstance()
+        Dim commonStrings_ As CommonStrings = CommonStrings.getInstance()
         If Me.isHardSale() Then
-            Me.f_logUtil.putF("Use Hard Coded Selling", Me, commonStrings.f_CONSTRUCTOR)
+            Me.f_logUtil.putF("Use Hard Coded Selling", Me, commonStrings_.f_CONSTRUCTOR)
         Else
-            Me.f_logUtil.putF("Don't Use Hard Coded Selling", Me, commonStrings.f_CONSTRUCTOR)
+            Me.f_logUtil.putF("Don't Use Hard Coded Selling", Me, commonStrings_.f_CONSTRUCTOR)
         End If
         End Sub
     
 
         Public Overloads Overrides Function toHashtable() As ABHashtable
-        Dim hashtable As ABHashtable = MyBase.toHashtable()
-        Dim registrationConfiguration As RegistrationConfiguration = RegistrationConfiguration.getInstance()
-        hashtable.put(registrationConfiguration.f_NAME, registrationConfiguration.getRegistrationCode())
-        Return hashtable
+        Dim hashtable_ As ABHashtable = MyBase.toHashtable()
+        Dim registrationConfiguration_ As RegistrationConfiguration = RegistrationConfiguration.getInstance()
+        hashtable_.put(registrationConfiguration_.f_NAME, registrationConfiguration_.getRegistrationCode())
+        Return hashtable_
         End Function
     End Class
 

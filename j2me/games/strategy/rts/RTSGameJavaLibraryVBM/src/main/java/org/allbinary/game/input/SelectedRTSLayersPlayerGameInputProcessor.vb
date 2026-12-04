@@ -25,8 +25,8 @@ Namespace AllBinary
         Public f_selectedRTSLayersPlayerGameInput As SelectedRTSLayersPlayerGameInput
     
 
-        Public Sub New(ByVal selectedRTSLayersPlayerGameInput As SelectedRTSLayersPlayerGameInput)
-        Me.f_selectedRTSLayersPlayerGameInput = selectedRTSLayersPlayerGameInput
+        Public Sub New(ByVal selectedRTSLayersPlayerGameInput_ As SelectedRTSLayersPlayerGameInput)
+        Me.f_selectedRTSLayersPlayerGameInput = selectedRTSLayersPlayerGameInput_
         End Sub
     End Class
 

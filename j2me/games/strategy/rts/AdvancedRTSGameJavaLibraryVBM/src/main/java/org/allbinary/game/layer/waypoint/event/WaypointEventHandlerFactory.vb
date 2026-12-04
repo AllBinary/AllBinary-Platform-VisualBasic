@@ -31,8 +31,8 @@ Namespace AllBinary
         End Sub
     
 
-        Public Shared Overloads Function getInstance(ByVal groupInterface As Group) As WaypointEventHandler
-        Dim groupId As Integer = CInt(groupInterface.getGroupId())
+        Public Shared Overloads Function getInstance(ByVal groupInterface_ As Group) As WaypointEventHandler
+        Dim groupId As Integer = CInt(groupInterface_.getGroupId())
         Return WaypointEventHandlerFactory.f_eventHandlerArray(groupId)
         End Function
     

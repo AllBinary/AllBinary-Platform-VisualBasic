@@ -33,14 +33,14 @@ Namespace AllBinary
         End Sub
     
 
-        Public Sub New(ByVal commandListener As CommandListener, ByVal title As String, ByVal backgrounBasicColor As BasicColor, ByVal foregroundBasicColor As BasicColor)
-            MyBase.New(commandListener, title, backgrounBasicColor, foregroundBasicColor)
+        Public Sub New(ByVal commandListener_ As CommandListener, ByVal title As String, ByVal backgrounBasicColor As BasicColor, ByVal foregroundBasicColor As BasicColor)
+            MyBase.New(commandListener_, title, backgrounBasicColor, foregroundBasicColor)
         
         Me.f_logUtil.putF(Me.f_commonStrings.f_START, Me, Me.f_commonStrings.f_CONSTRUCTOR)
-        Dim gameFeatureFormUtil As GameFeatureFormUtil = GameFeatureFormUtil.getInstance()
-        gameFeatureFormUtil.addChoiceGroup(Me, InGameFeatureChoiceGroups.getExclusiveInstance().[get](), Choice.JStatic.f_EXCLUSIVE)
-        gameFeatureFormUtil.addChoiceGroup(Me, InGameFeatureChoiceGroups.getMultipleInstance().[get](), Choice.JStatic.f_MULTIPLE)
-        Me.initCommands(commandListener)
+        Dim gameFeatureFormUtil_ As GameFeatureFormUtil = GameFeatureFormUtil.getInstance()
+        gameFeatureFormUtil_.addChoiceGroup(Me, InGameFeatureChoiceGroups.getExclusiveInstance().[get](), Choice.JStatic.f_EXCLUSIVE)
+        gameFeatureFormUtil_.addChoiceGroup(Me, InGameFeatureChoiceGroups.getMultipleInstance().[get](), Choice.JStatic.f_MULTIPLE)
+        Me.initCommands(commandListener_)
         End Sub
     
 

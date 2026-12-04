@@ -25,8 +25,8 @@ Namespace AllBinary
         Public f_collidableDestroyableDamageableLayer As CollidableDestroyableDamageableLayer
     
 
-        Public Sub New(ByVal collidableDestroyableDamageableLayer As CollidableDestroyableDamageableLayer)
-        Me.f_collidableDestroyableDamageableLayer = collidableDestroyableDamageableLayer
+        Public Sub New(ByVal collidableDestroyableDamageableLayer_ As CollidableDestroyableDamageableLayer)
+        Me.f_collidableDestroyableDamageableLayer = collidableDestroyableDamageableLayer_
         End Sub
     End Class
 

@@ -50,19 +50,19 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Sub putL(ByVal log As Log)
-        Dim exception As Object = log.getThrowable()
+        Public Overridable Overloads Sub putL(ByVal log_ As Log)
+        Dim exception_ As Object = log_.getThrowable()
         Try
-            If exception IsNot Nothing Then
-                Dim specialMessage As String = log.getSpecialMessage()
-                Dim anyType As Object = log.getObject()
-                Dim functionName As String = log.getFunctionName()
+            If exception_ IsNot Nothing Then
+                Dim specialMessage As String = log_.getSpecialMessage()
+                Dim anyType As Object = log_.getObject()
+                Dim functionName As String = log_.getFunctionName()
                 Dim className As String = CommonStrings.getInstance().f_EMPTY
                 Dim clazz As String = JR.getClass(anyType)
                 If clazz IsNot Nothing Then
                     className = clazz
                 End If
-                Dim message As String = Me.f_logFormatUtil.[get](className, functionName, specialMessage, exception)
+                Dim message As String = Me.f_logFormatUtil.[get](className, functionName, specialMessage, exception_)
                 Me.f_logger.log(Level.f_INFO, message)
             End If
         Catch jex1 As System.Exception
@@ -76,7 +76,7 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Sub put(ByVal specialMessage As String, ByVal anyType As Object, ByVal functionName As String, ByVal exception As Object)
+        Public Overridable Overloads Sub put(ByVal specialMessage As String, ByVal anyType As Object, ByVal functionName As String, ByVal exception_ As Object)
         Try
             Dim className As String = CommonStrings.getInstance().f_EMPTY
             Dim clazz As String = JR.getClass(anyType)
@@ -84,8 +84,8 @@ Namespace AllBinary
                 className = clazz
             End If
             Dim message As String = Me.f_logFormatUtil.getS(className, functionName, specialMessage)
-            If exception IsNot Nothing Then
-                Me.f_logger.log(Level.f_SEVERE, message, exception)
+            If exception_ IsNot Nothing Then
+                Me.f_logger.log(Level.f_SEVERE, message, exception_)
             Else
                 Me.f_logger.log(Level.f_INFO, message)
             End If

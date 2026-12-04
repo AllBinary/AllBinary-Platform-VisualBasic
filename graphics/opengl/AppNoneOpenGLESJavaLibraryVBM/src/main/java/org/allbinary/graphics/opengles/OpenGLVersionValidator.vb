@@ -52,7 +52,7 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Sub setShaderComposite(ByVal shaderComposite As ShaderComposite, ByVal anyType As Object)
+        Public Overridable Overloads Sub setShaderComposite(ByVal shaderComposite_ As ShaderComposite, ByVal anyType As Object)
         End Sub
     End Class
 

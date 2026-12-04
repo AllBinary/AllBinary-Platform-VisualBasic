@@ -30,8 +30,8 @@ Namespace AllBinary
         End Sub
     
 
-        Public Sub New(ByVal position As Integer, ByVal location As Integer, ByVal direction As Integer, ByVal basicColor As BasicColor)
-            MyBase.New(location, direction, 2, basicColor)
+        Public Sub New(ByVal position As Integer, ByVal location As Integer, ByVal direction As Integer, ByVal basicColor_ As BasicColor)
+            MyBase.New(location, direction, 2, basicColor_)
             Me.jfields_PositionWidget()
         
         Me.f_updateMaxHeight = 10
@@ -50,8 +50,8 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Sub paint(ByVal graphics As Graphics)
-        MyBase.paintString(graphics, Me.f_positionString)
+        Public Overridable Overloads Sub paint(ByVal graphics_ As Graphics)
+        MyBase.paintString(graphics_, Me.f_positionString)
         End Sub
     
 

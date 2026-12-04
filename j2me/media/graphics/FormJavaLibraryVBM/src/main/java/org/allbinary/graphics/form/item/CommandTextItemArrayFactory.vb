@@ -29,15 +29,15 @@ Namespace AllBinary
         End Sub
     
 
-        Public Sub New(ByVal visitorInterface As Visitor)
+        Public Sub New(ByVal visitorInterface_ As Visitor)
             Me.jfields_CommandTextItemArrayFactory()
-        Me.f_visitorInterface = visitorInterface
+        Me.f_visitorInterface = visitorInterface_
         End Sub
     
 
         Public Overloads Function getInstance(ByVal vector As Object, ByVal backgroundBasicColor As BasicColor, ByVal foregroundBasicColor As BasicColor) As ABCustomItem()
-        Dim vectorUtil As VectorUtil = VectorUtil.getInstance()
-        Dim size As Integer = vectorUtil.getSize(vector)
+        Dim vectorUtil_ As VectorUtil = VectorUtil.getInstance()
+        Dim size As Integer = vectorUtil_.getSize(vector)
         Me.f_list.clear()
         Dim textItem As CommandTextItem = Nothing
         Dim priorityLimit As Integer = 7
@@ -46,15 +46,15 @@ Namespace AllBinary
         If (Not (isLargeEnoughDisplayForBigMenu)) AndAlso (size > 3) Then
             priorityLimit = 3
         End If
-        Dim command As Command = Nothing
+        Dim command_ As Command = Nothing
         If True Then
         Dim index As Integer = 0
         Do While index < size
-            command = CType(vectorUtil.elementAt(vector, index), Command)
-            If command.getPriority() < priorityLimit Then
-                Dim aBoolean As Object = CObj(Me.f_visitorInterface.visit(command))
+            command_ = CType(vectorUtil_.elementAt(vector, index), Command)
+            If command_.getPriority() < priorityLimit Then
+                Dim aBoolean As Object = CObj(Me.f_visitorInterface.visit(command_))
                 If JR.booleanValue(aBoolean) Then
-                    textItem = New CommandTextItem(command, LcduiImageItem.f_LAYOUT_DEFAULT, StringUtil.getInstance().f_EMPTY_STRING, backgroundBasicColor, foregroundBasicColor)
+                    textItem = New CommandTextItem(command_, LcduiImageItem.f_LAYOUT_DEFAULT, StringUtil.getInstance().f_EMPTY_STRING, backgroundBasicColor, foregroundBasicColor)
                     Me.f_list.add(textItem)
                 End If
             End If

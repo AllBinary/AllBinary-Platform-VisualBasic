@@ -33,19 +33,19 @@ Namespace AllBinary
         End Sub
     
 
-        Public Shared Overloads Sub process(ByVal imageActionScriptOutputInterface As ImageActionScriptOutputInterface, ByVal frame As Object)
-        Dim logUtil As LogUtil = LogUtil.getInstance()
-        Dim commonStrings As CommonStrings = CommonStrings.getInstance()
-        logUtil.putF("Start - Processing at: " & JR.str(JR.toString(imageActionScriptOutputInterface)), "ImageActionScriptOutputProcessor", commonStrings.f_PROCESS)
-        Dim imageTypes As ImageTypes = imageActionScriptOutputInterface.getImageTypes()
-        Dim vector As BasicArrayList = imageTypes.getVector()
+        Public Shared Overloads Sub process(ByVal imageActionScriptOutputInterface_ As ImageActionScriptOutputInterface, ByVal frame As Object)
+        Dim logUtil_ As LogUtil = LogUtil.getInstance()
+        Dim commonStrings_ As CommonStrings = CommonStrings.getInstance()
+        logUtil_.putF("Start - Processing at: " & JR.str(JR.toString(imageActionScriptOutputInterface_)), "ImageActionScriptOutputProcessor", commonStrings_.f_PROCESS)
+        Dim imageTypes_ As ImageTypes = imageActionScriptOutputInterface_.getImageTypes()
+        Dim vector As BasicArrayList = imageTypes_.getVector()
         Dim size As Integer = vector.size()
         If True Then
         Dim index As Integer = 0
         Do While index < size
             Dim imageType As InputImageType = CType(vector.[get](index), InputImageType)
-            Dim imageIOInterface As ImageIOInterface = InputImageIOInterfaceFactory.getInstance(imageType)
-            imageIOInterface.save(frame)
+            Dim imageIOInterface_ As ImageIOInterface = InputImageIOInterfaceFactory.getInstance(imageType)
+            imageIOInterface_.save(frame)
         jcontinue1:
             index += 1
         Loop

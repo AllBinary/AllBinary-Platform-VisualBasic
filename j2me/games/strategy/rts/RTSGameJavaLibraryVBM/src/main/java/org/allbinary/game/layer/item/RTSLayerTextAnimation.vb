@@ -34,25 +34,25 @@ Namespace AllBinary
         End Sub
     
 
-        Public Sub New(ByVal text As String, ByVal image As Image)
+        Public Sub New(ByVal text As String, ByVal image_ As Image)
             Me.jfields_RTSLayerTextAnimation()
         Me.f_text = text
-        Me.f_image = image
+        Me.f_image = image_
         End Sub
     
 
-        Public Overridable Overloads Sub updateMeasurement(ByVal graphics As Graphics)
-        Dim font As Font = graphics.getFont()
-        Me.f_fontHeight = font.getHeight()
+        Public Overridable Overloads Sub updateMeasurement(ByVal graphics_ As Graphics)
+        Dim font_ As Font = graphics_.getFont()
+        Me.f_fontHeight = font_.getHeight()
         Me.f_myFontProcessor = MyFontProcessor.getInstance()
         End Sub
     
 
-        Public Overloads Overrides Sub paintXY(ByVal graphics As Graphics, ByVal x As Integer, ByVal y As Integer)
-        Me.f_myFontProcessor.process(graphics)
-        MyBase.paintXY(graphics, x, y)
+        Public Overloads Overrides Sub paintXY(ByVal graphics_ As Graphics, ByVal x As Integer, ByVal y As Integer)
+        Me.f_myFontProcessor.process(graphics_)
+        MyBase.paintXY(graphics_, x, y)
         Dim adjustedCostY As Integer = Me.f_image.getHeight() - Me.f_fontHeight
-        graphics.drawString(Me.f_text, x, y + adjustedCostY, 0)
+        graphics_.drawString(Me.f_text, x, y + adjustedCostY, 0)
         End Sub
 
         Private Sub jimpl_UpdateMyFontInterface_updateMeasurement_1(ByVal jp0 As Graphics) Implements UpdateMyFontInterface.updateMeasurement

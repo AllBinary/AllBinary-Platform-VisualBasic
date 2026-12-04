@@ -26,8 +26,8 @@ Namespace AllBinary
         End Sub
     
 
-        Public Shared Overloads Function getInstance(ByVal animationInterface As Animation, ByVal width As Integer, ByVal height As Integer) As IconLayer
-        Return New IconLayer(animationInterface, width, height)
+        Public Shared Overloads Function getInstance(ByVal animationInterface_ As Animation, ByVal width As Integer, ByVal height As Integer) As IconLayer
+        Return New IconLayer(animationInterface_, width, height)
         End Function
     End Class
 

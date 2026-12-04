@@ -47,53 +47,53 @@ Namespace AllBinary
         End Function
     
 
-        Public Overloads Overrides Sub steeringUp(ByVal pathFindingLayerInterface As PathFindingLayerInterface)
-        Me.f_logUtil.putF(JR.toString(New StringMaker().append(pathFindingLayerInterface.getName()).append(" steering - Up")), Me, Me.f_TRACK_TO_FIRE_OR_MOVE)
+        Public Overloads Overrides Sub steeringUp(ByVal pathFindingLayerInterface_ As PathFindingLayerInterface)
+        Me.f_logUtil.putF(JR.toString(New StringMaker().append(pathFindingLayerInterface_.getName()).append(" steering - Up")), Me, Me.f_TRACK_TO_FIRE_OR_MOVE)
         End Sub
     
 
-        Public Overloads Overrides Sub steeringFireOrStop(ByVal pathFindingLayerInterface As PathFindingLayerInterface)
-        Me.f_logUtil.putF(JR.toString(New StringMaker().append(pathFindingLayerInterface.getName()).append(" steering - Fire/All Stop")), Me, Me.f_TRACK_TO_FIRE_OR_MOVE)
+        Public Overloads Overrides Sub steeringFireOrStop(ByVal pathFindingLayerInterface_ As PathFindingLayerInterface)
+        Me.f_logUtil.putF(JR.toString(New StringMaker().append(pathFindingLayerInterface_.getName()).append(" steering - Fire/All Stop")), Me, Me.f_TRACK_TO_FIRE_OR_MOVE)
         End Sub
     
 
-        Public Overloads Overrides Sub buildingAbove(ByVal pathFindingLayerInterface As PathFindingLayerInterface)
-        Me.f_logUtil.putF(JR.toString(New StringMaker().append(pathFindingLayerInterface.getName()).append(" Building Above")), Me, Me.f_BUILDING_CHASE)
+        Public Overloads Overrides Sub buildingAbove(ByVal pathFindingLayerInterface_ As PathFindingLayerInterface)
+        Me.f_logUtil.putF(JR.toString(New StringMaker().append(pathFindingLayerInterface_.getName()).append(" Building Above")), Me, Me.f_BUILDING_CHASE)
         End Sub
     
 
-        Public Overloads Overrides Sub buildingChaseLeft(ByVal pathFindingLayerInterface As PathFindingLayerInterface, ByVal angle As Integer)
-        Me.f_logUtil.putF(JR.toString(New StringMaker().append(pathFindingLayerInterface.getName()).append(" steering - Going Left: ").appendint(angle)), Me, Me.f_BUILDING_CHASE)
+        Public Overloads Overrides Sub buildingChaseLeft(ByVal pathFindingLayerInterface_ As PathFindingLayerInterface, ByVal angle As Integer)
+        Me.f_logUtil.putF(JR.toString(New StringMaker().append(pathFindingLayerInterface_.getName()).append(" steering - Going Left: ").appendint(angle)), Me, Me.f_BUILDING_CHASE)
         End Sub
     
 
-        Public Overloads Overrides Sub buildingChaseRight(ByVal pathFindingLayerInterface As PathFindingLayerInterface, ByVal angle As Integer)
-        Me.f_logUtil.putF(JR.toString(New StringMaker().append(pathFindingLayerInterface.getName()).append(" steering - Going Right: ").appendint(angle)), Me, Me.f_BUILDING_CHASE)
+        Public Overloads Overrides Sub buildingChaseRight(ByVal pathFindingLayerInterface_ As PathFindingLayerInterface, ByVal angle As Integer)
+        Me.f_logUtil.putF(JR.toString(New StringMaker().append(pathFindingLayerInterface_.getName()).append(" steering - Going Right: ").appendint(angle)), Me, Me.f_BUILDING_CHASE)
         End Sub
     
 
-        Public Overloads Overrides Sub buildingDown(ByVal pathFindingLayerInterface As PathFindingLayerInterface)
-        Me.f_logUtil.putF(JR.toString(New StringMaker().append(pathFindingLayerInterface.getName()).append(" Building Below")), Me, Me.f_BUILDING_CHASE)
+        Public Overloads Overrides Sub buildingDown(ByVal pathFindingLayerInterface_ As PathFindingLayerInterface)
+        Me.f_logUtil.putF(JR.toString(New StringMaker().append(pathFindingLayerInterface_.getName()).append(" Building Below")), Me, Me.f_BUILDING_CHASE)
         End Sub
     
 
-        Public Overloads Overrides Sub buildingChaseDown(ByVal pathFindingLayerInterface As PathFindingLayerInterface, ByVal angle As Integer)
-        Me.f_logUtil.putF(JR.toString(New StringMaker().append(pathFindingLayerInterface.getName()).append(" steering - Going Down: ").appendint(angle)), Me, Me.f_BUILDING_CHASE)
+        Public Overloads Overrides Sub buildingChaseDown(ByVal pathFindingLayerInterface_ As PathFindingLayerInterface, ByVal angle As Integer)
+        Me.f_logUtil.putF(JR.toString(New StringMaker().append(pathFindingLayerInterface_.getName()).append(" steering - Going Down: ").appendint(angle)), Me, Me.f_BUILDING_CHASE)
         End Sub
     
 
-        Public Overloads Overrides Sub buildingChaseUp(ByVal pathFindingLayerInterface As PathFindingLayerInterface, ByVal angle As Integer)
-        Me.f_logUtil.putF(JR.toString(New StringMaker().append(pathFindingLayerInterface.getName()).append(" steering - Going Up: ").appendint(angle)), Me, Me.f_BUILDING_CHASE)
+        Public Overloads Overrides Sub buildingChaseUp(ByVal pathFindingLayerInterface_ As PathFindingLayerInterface, ByVal angle As Integer)
+        Me.f_logUtil.putF(JR.toString(New StringMaker().append(pathFindingLayerInterface_.getName()).append(" steering - Going Up: ").appendint(angle)), Me, Me.f_BUILDING_CHASE)
         End Sub
     
 
-        Public Overridable Overloads Sub buildingLeft(ByVal pathFindingLayerInterface As PathFindingLayerInterface)
-        Me.f_logUtil.putF(JR.toString(New StringMaker().append(pathFindingLayerInterface.getName()).append(" Building Left")), Me, Me.f_BUILDING_CHASE)
+        Public Overridable Overloads Sub buildingLeft(ByVal pathFindingLayerInterface_ As PathFindingLayerInterface)
+        Me.f_logUtil.putF(JR.toString(New StringMaker().append(pathFindingLayerInterface_.getName()).append(" Building Left")), Me, Me.f_BUILDING_CHASE)
         End Sub
     
 
-        Public Overridable Overloads Sub buildingRight(ByVal pathFindingLayerInterface As PathFindingLayerInterface)
-        Me.f_logUtil.putF(JR.toString(New StringMaker().append(pathFindingLayerInterface.getName()).append(" Building Right")), Me, Me.f_BUILDING_CHASE)
+        Public Overridable Overloads Sub buildingRight(ByVal pathFindingLayerInterface_ As PathFindingLayerInterface)
+        Me.f_logUtil.putF(JR.toString(New StringMaker().append(pathFindingLayerInterface_.getName()).append(" Building Right")), Me, Me.f_BUILDING_CHASE)
         End Sub
     End Class
 

@@ -22,11 +22,11 @@ Namespace AllBinary
 
     Public Interface UserConfigurationInterface
         Overloads Function getUserEmailConfigurationInterface() As UserEmailConfigurationInterface
-        Overloads Sub setUserEmailConfigurationInterface(ByVal userEmailConfigurationInterface As UserEmailConfigurationInterface)
+        Overloads Sub setUserEmailConfigurationInterface(ByVal userEmailConfigurationInterface_ As UserEmailConfigurationInterface)
         Overloads Function getTimeCreated() As TimeCreated
         Overloads Function getTimeLastModified() As TimeLastModified
-        Overloads Sub setTimeCreated(ByVal timeCreated As TimeCreated)
-        Overloads Sub setTimeLastModified(ByVal timeLastModified As TimeLastModified)
+        Overloads Sub setTimeCreated(ByVal timeCreated_ As TimeCreated)
+        Overloads Sub setTimeLastModified(ByVal timeLastModified_ As TimeLastModified)
     End Interface
 
 End Namespace

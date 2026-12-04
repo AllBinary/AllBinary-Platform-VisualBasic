@@ -42,12 +42,12 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Function process(ByVal userName As String, ByVal order As Order) As String
+        Public Overridable Overloads Function process(ByVal userName As String, ByVal order_ As Order) As String
         Dim orderItems As OrderItemsEntity = New OrderItemsEntity()
-        Dim orderHistory As OrderHistoryEntity = New OrderHistoryEntity()
-        order.setId(New OrderIdGenerator().getNext())
-        orderItems.insert(userName, order)
-        orderHistory.insert(userName, order)
+        Dim orderHistory_ As OrderHistoryEntity = New OrderHistoryEntity()
+        order_.setId(New OrderIdGenerator().getNext())
+        orderItems.insert(userName, order_)
+        orderHistory_.insert(userName, order_)
         Return Me.f_ORDER_PROCESSED
         End Function
     End Class

@@ -57,7 +57,7 @@ Namespace AllBinary
     
 
         Public Overridable Overloads Function getAndOrCreate(ByVal colorAsInt As Integer) As BasicColor
-        Dim basicColor As BasicColor = Nothing
+        Dim basicColor_ As BasicColor = Nothing
         If True Then
         Dim index As Integer = 0
         Do While index < Me.f_SIZE
@@ -70,9 +70,9 @@ Namespace AllBinary
         End If
         jbreak1:
         Dim ALPHA_MASK As Integer = &HFF000000
-        basicColor = BasicColorFactory.getInstance().createInstanceAN(colorAsInt And ALPHA_MASK, colorAsInt And &H00FFFFFF, StringUtil.getInstance().f_EMPTY_STRING)
-        Me.add(basicColor)
-        Return basicColor
+        basicColor_ = BasicColorFactory.getInstance().createInstanceAN(colorAsInt And ALPHA_MASK, colorAsInt And &H00FFFFFF, StringUtil.getInstance().f_EMPTY_STRING)
+        Me.add(basicColor_)
+        Return basicColor_
         End Function
     End Class
 

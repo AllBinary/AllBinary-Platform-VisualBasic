@@ -29,12 +29,12 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Sub texImage2D(ByVal gl As GL10, ByVal glVersion As String, ByVal target As Integer, ByVal level As Integer, ByVal generateMipMap As Boolean, ByVal openGLESImage As OpenGLESImage, ByVal border As Integer, ByVal flip As Boolean)
+        Public Overridable Overloads Sub texImage2D(ByVal gl_ As GL10, ByVal glVersion As String, ByVal target As Integer, ByVal level As Integer, ByVal generateMipMap As Boolean, ByVal openGLESImage_ As OpenGLESImage, ByVal border As Integer, ByVal flip As Boolean)
         Throw JR.toThrow(New JRuntimeException())
         End Sub
     
 
-        Public Overridable Overloads Sub texImage2D(ByVal gl As GL10, ByVal glVersion As String, ByVal target As Integer, ByVal level As Integer, ByVal generateMipMap As Boolean, ByVal bitmap As OpenGLBitmap, ByVal border As Integer, ByVal flip As Boolean)
+        Public Overridable Overloads Sub texImage2D(ByVal gl_ As GL10, ByVal glVersion As String, ByVal target As Integer, ByVal level As Integer, ByVal generateMipMap As Boolean, ByVal bitmap As OpenGLBitmap, ByVal border As Integer, ByVal flip As Boolean)
         Throw JR.toThrow(New JRuntimeException())
         End Sub
     End Class

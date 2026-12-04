@@ -21,7 +21,7 @@ Imports Microsoft.VisualBasic
 Namespace AllBinary
 
     Public Interface MyCommandInterface
-        Overloads Sub addCommand(ByVal command As Command)
+        Overloads Sub addCommand(ByVal command_ As Command)
         Overloads Sub removeAllCommands()
     End Interface
 

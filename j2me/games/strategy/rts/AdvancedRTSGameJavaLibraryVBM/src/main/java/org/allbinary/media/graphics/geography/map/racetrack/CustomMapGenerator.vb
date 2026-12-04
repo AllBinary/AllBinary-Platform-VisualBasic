@@ -32,11 +32,11 @@ Namespace AllBinary
         End Sub
     
 
-        Public Sub New(ByVal raceTrackGeographicMap As RaceTrackGeographicMap)
+        Public Sub New(ByVal raceTrackGeographicMap_ As RaceTrackGeographicMap)
             Me.jfields_CustomMapGenerator()
-        Me.f_raceTrackGeographicMap = raceTrackGeographicMap
+        Me.f_raceTrackGeographicMap = raceTrackGeographicMap_
         Me.f_geographicMapCellTypeFactory = Me.f_raceTrackGeographicMap.getGeographicMapCellTypeFactory()
-        Dim mapArray As Integer()() = raceTrackGeographicMap.getRaceTrackData().getMapArray()
+        Dim mapArray As Integer()() = raceTrackGeographicMap_.getRaceTrackData().getMapArray()
         Dim size2 As Integer = mapArray(0).Length
         Me.f_customMapArray = JR.newArray2(Of Integer)(mapArray.Length, size2)
         If (mapArray.Length <> Me.f_customMapArray.Length) OrElse (mapArray(0).Length <> Me.f_customMapArray(0).Length) Then
@@ -71,14 +71,14 @@ Namespace AllBinary
         Public Overloads Overrides Function getCustomType(ByVal column As Integer, ByVal row As Integer, ByVal currentType As Integer) As Integer
         Dim emptyType As Integer = Me.f_geographicMapCellTypeFactory.getEmptyType()
         Dim geographicMapCellPositionFactory As BasicGeographicMapCellPositionFactory = Me.f_raceTrackGeographicMap.getGeographicMapCellPositionFactory()
-        Dim cellPosition As CellPosition = geographicMapCellPositionFactory.getAt(column, row)
-        If Me.f_dropCellPositionHistory.isCellPositionWithDrop(cellPosition) Then
-            Dim layer As AllBinaryLayer = Me.f_dropCellPositionHistory.getLayerInterface(cellPosition)
-            If JR.same(layer, AllBinaryLayer.f_NULL_ALLBINARY_LAYER) Then
+        Dim cellPosition_ As CellPosition = geographicMapCellPositionFactory.getAt(column, row)
+        If Me.f_dropCellPositionHistory.isCellPositionWithDrop(cellPosition_) Then
+            Dim layer_ As AllBinaryLayer = Me.f_dropCellPositionHistory.getLayerInterface(cellPosition_)
+            If JR.same(layer_, AllBinaryLayer.f_NULL_ALLBINARY_LAYER) Then
                 Return emptyType
             End If
-            Dim rtsLayer As AdvancedRTSGameLayer = CType(layer, AdvancedRTSGameLayer)
-            If Not ((rtsLayer.[getType]() = WaypointLayer.getStaticType())) Then
+            Dim rtsLayer_ As AdvancedRTSGameLayer = CType(layer_, AdvancedRTSGameLayer)
+            If Not ((rtsLayer_.[getType]() = WaypointLayer.getStaticType())) Then
                 Return emptyType
             End If
         End If

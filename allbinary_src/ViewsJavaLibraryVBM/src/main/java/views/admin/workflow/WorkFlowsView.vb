@@ -31,8 +31,8 @@ Namespace AllBinary
         End Sub
     
 
-        Public Sub New(ByVal transformInfoInterface As TransformInfoInterface)
-            MyBase.New(transformInfoInterface)
+        Public Sub New(ByVal transformInfoInterface_ As TransformInfoInterface)
+            MyBase.New(transformInfoInterface_)
             Me.jfields_WorkFlowsView()
         
         Me.f_workFlowsVector = WorkFlowEntityFactory.getInstance().create2().[get](Me.getWeblisketSession().getStoreName())
@@ -63,20 +63,20 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Function toXmlNode(ByVal document As Document) As Node
+        Public Overridable Overloads Function toXmlNode(ByVal document_ As Document) As Node
         Try
-            Dim node As Node = document.createElement(WorkFlowData.getInstance().f_WORKFLOWS)
+            Dim node_ As Node = document_.createElement(WorkFlowData.getInstance().f_WORKFLOWS)
             Dim size As Integer = Me.f_workFlowsVector.size()
             If True Then
             Dim index As Integer = 0
             Do While index < size
-                Dim workFlowInterface As WorkFlowInterface = CType(Me.f_workFlowsVector.[get](index), WorkFlowInterface)
+                Dim workFlowInterface_ As WorkFlowInterface = CType(Me.f_workFlowsVector.[get](index), WorkFlowInterface)
             jcontinue1:
                 index += 1
             Loop
             End If
             jbreak1:
-            Return node
+            Return node_
         Catch jex2 As System.Exception
             Dim jt2 As Object = JR.throwable(jex2)
             If TypeOf jt2 Is JException Then

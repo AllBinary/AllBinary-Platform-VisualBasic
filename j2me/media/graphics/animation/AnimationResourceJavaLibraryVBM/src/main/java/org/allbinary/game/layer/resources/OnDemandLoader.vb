@@ -26,37 +26,37 @@ Namespace AllBinary
         Public f_resourceAnimationInterfaceFactoryInterfaceFactory As BaseResourceAnimationInterfaceFactoryInterfaceFactory
     
 
-        Public Sub New(ByVal onDemandResourcesFactory As OnDemandResourcesFactory, ByVal gameLayerPlacementInterfaceBasicArrayListFactoryInterfaceFactory As GameLayerPlacementInterfaceBasicArrayListFactoryInterfaceFactory, ByVal resourceAnimationInterfaceFactoryInterfaceFactory As BaseResourceAnimationInterfaceFactoryInterfaceFactory)
-        Me.f_onDemandResourcesFactory = onDemandResourcesFactory
-        Me.f_gameLayerPlacementInterfaceBasicArrayListFactoryInterfaceFactory = gameLayerPlacementInterfaceBasicArrayListFactoryInterfaceFactory
+        Public Sub New(ByVal onDemandResourcesFactory_ As OnDemandResourcesFactory, ByVal gameLayerPlacementInterfaceBasicArrayListFactoryInterfaceFactory_ As GameLayerPlacementInterfaceBasicArrayListFactoryInterfaceFactory, ByVal resourceAnimationInterfaceFactoryInterfaceFactory As BaseResourceAnimationInterfaceFactoryInterfaceFactory)
+        Me.f_onDemandResourcesFactory = onDemandResourcesFactory_
+        Me.f_gameLayerPlacementInterfaceBasicArrayListFactoryInterfaceFactory = gameLayerPlacementInterfaceBasicArrayListFactoryInterfaceFactory_
         Me.f_resourceAnimationInterfaceFactoryInterfaceFactory = resourceAnimationInterfaceFactoryInterfaceFactory
         End Sub
     
 
-        Public Overridable Overloads Sub init(ByVal imageCache As ImageCache, ByVal level As Integer, ByVal loadingString As String)
-        Dim resourceLoadingLevelFactory As ResourceLoadingLevelFactory = ResourceLoadingLevelFactory.getInstance()
+        Public Overridable Overloads Sub init(ByVal imageCache_ As ImageCache, ByVal level As Integer, ByVal loadingString As String)
+        Dim resourceLoadingLevelFactory_ As ResourceLoadingLevelFactory = ResourceLoadingLevelFactory.getInstance()
         If Features.getInstance().isFeature(MainFeatureFactory.getInstance().f_LOAD_ALL) Then
             If Me.f_resourceAnimationInterfaceFactoryInterfaceFactory.isInitialized() Then
                 Return
             End If
-            Me.initAll(imageCache, loadingString)
-        ElseIf level <> resourceLoadingLevelFactory.f_LOAD_ALL.getLevel() Then
-            Dim layerPlacementInterfaceBasicArrayListFactoryInterface As LayerPlacementInterfaceBasicArrayListFactoryInterface = Me.f_gameLayerPlacementInterfaceBasicArrayListFactoryInterfaceFactory.getInstance(level)
-            Me.initLevel(layerPlacementInterfaceBasicArrayListFactoryInterface, imageCache, level, loadingString)
+            Me.initAll(imageCache_, loadingString)
+        ElseIf level <> resourceLoadingLevelFactory_.f_LOAD_ALL.getLevel() Then
+            Dim layerPlacementInterfaceBasicArrayListFactoryInterface_ As LayerPlacementInterfaceBasicArrayListFactoryInterface = Me.f_gameLayerPlacementInterfaceBasicArrayListFactoryInterfaceFactory.getInstance(level)
+            Me.initLevel(layerPlacementInterfaceBasicArrayListFactoryInterface_, imageCache_, level, loadingString)
         End If
         End Sub
     
 
-        Public Overloads Sub initAll(ByVal imageCache As ImageCache, ByVal loadingString As String)
+        Public Overloads Sub initAll(ByVal imageCache_ As ImageCache, ByVal loadingString As String)
         Dim index As Integer = 0
         Dim portion As Integer = 120
-        Dim onDemandResources As OnDemandResources = Nothing
+        Dim onDemandResources_ As OnDemandResources = Nothing
         If True Then
         Dim onDemandIndex As Integer = Me.f_onDemandResourcesFactory.size()
         Do While (JR.preDec(onDemandIndex)) >= 0
-            onDemandResources = Me.f_onDemandResourcesFactory.remove(onDemandIndex)
-            If Not JR.same(onDemandResources, OnDemandResources.f_NULL_ON_DEMAND_RESOURCES) Then
-                index = onDemandResources.initAt(imageCache, Me.f_resourceAnimationInterfaceFactoryInterfaceFactory, portion, loadingString, index)
+            onDemandResources_ = Me.f_onDemandResourcesFactory.remove(onDemandIndex)
+            If Not JR.same(onDemandResources_, OnDemandResources.f_NULL_ON_DEMAND_RESOURCES) Then
+                index = onDemandResources_.initAt(imageCache_, Me.f_resourceAnimationInterfaceFactoryInterfaceFactory, portion, loadingString, index)
             End If
         jcontinue1:
         Loop
@@ -65,19 +65,19 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overloads Sub initLevel(ByVal layerPlacementInterfaceBasicArrayListFactoryInterface As LayerPlacementInterfaceBasicArrayListFactoryInterface, ByVal imageCache As ImageCache, ByVal level As Integer, ByVal loadingString As String)
-        Dim commonStrings As CommonStrings = CommonStrings.getInstance()
+        Public Overloads Sub initLevel(ByVal layerPlacementInterfaceBasicArrayListFactoryInterface_ As LayerPlacementInterfaceBasicArrayListFactoryInterface, ByVal imageCache_ As ImageCache, ByVal level As Integer, ByVal loadingString As String)
+        Dim commonStrings_ As CommonStrings = CommonStrings.getInstance()
         Dim portion As Integer = 120
         Dim index As Integer = 0
-        Dim onDemandArray As Integer() = layerPlacementInterfaceBasicArrayListFactoryInterface.getOnDemandResources()
-        PreLogUtil.put(JR.toString(New StringMaker().append(commonStrings.f_START).appendint(onDemandArray.Length)), Me, "initLevel")
-        Dim onDemandResources As OnDemandResources = Nothing
+        Dim onDemandArray As Integer() = layerPlacementInterfaceBasicArrayListFactoryInterface_.getOnDemandResources()
+        PreLogUtil.put(JR.toString(New StringMaker().append(commonStrings_.f_START).appendint(onDemandArray.Length)), Me, "initLevel")
+        Dim onDemandResources_ As OnDemandResources = Nothing
         If True Then
         Dim onDemandIndex As Integer = onDemandArray.Length
         Do While (JR.preDec(onDemandIndex)) >= 0
-            onDemandResources = Me.f_onDemandResourcesFactory.remove(onDemandArray(onDemandIndex))
-            If Not JR.same(onDemandResources, OnDemandResources.f_NULL_ON_DEMAND_RESOURCES) Then
-                index = onDemandResources.initAt(imageCache, Me.f_resourceAnimationInterfaceFactoryInterfaceFactory, portion, loadingString, index)
+            onDemandResources_ = Me.f_onDemandResourcesFactory.remove(onDemandArray(onDemandIndex))
+            If Not JR.same(onDemandResources_, OnDemandResources.f_NULL_ON_DEMAND_RESOURCES) Then
+                index = onDemandResources_.initAt(imageCache_, Me.f_resourceAnimationInterfaceFactoryInterfaceFactory, portion, loadingString, index)
             End If
         jcontinue2:
         Loop

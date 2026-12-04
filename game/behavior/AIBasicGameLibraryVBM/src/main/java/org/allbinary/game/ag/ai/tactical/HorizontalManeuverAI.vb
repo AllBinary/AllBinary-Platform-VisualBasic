@@ -30,15 +30,15 @@ Namespace AllBinary
         End Sub
     
 
-        Public Sub New(ByVal ownerLayerInterface As AllBinaryLayer, ByVal gameInput As GameInput)
-            MyBase.New(ownerLayerInterface, gameInput)
+        Public Sub New(ByVal ownerLayerInterface As AllBinaryLayer, ByVal gameInput_ As GameInput)
+            MyBase.New(ownerLayerInterface, gameInput_)
             Me.jfields_HorizontalManeuverAI()
         
         Me.f_currentSpeed = 5
         End Sub
     
 
-        Public Overloads Overrides Sub processAI(ByVal allBinaryLayerManager As AllBinaryLayerManager)
+        Public Overloads Overrides Sub processAI(ByVal allBinaryLayerManager_ As AllBinaryLayerManager)
         Dim ownerLayerInterface As AllBinaryLayer = Me.getOwnerLayerInterface()
         Dim x As Integer = ownerLayerInterface.getXP()
         If (ownerLayerInterface.getXP() - Me.f_currentSpeed) <= 0 Then

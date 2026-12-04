@@ -32,8 +32,8 @@ Namespace AllBinary
         End Sub
     
 
-        Public Sub New(ByVal hashtable As ABHashtable, ByVal ownerLayerInterface As AllBinaryLayer, ByVal gameInput As GameInput)
-            MyBase.New(hashtable, ownerLayerInterface, gameInput)
+        Public Sub New(ByVal hashtable_ As ABHashtable, ByVal ownerLayerInterface As AllBinaryLayer, ByVal gameInput_ As GameInput)
+            MyBase.New(hashtable_, ownerLayerInterface, gameInput_)
             Me.jfields_PacePatrolAI()
         
         TrackingEventHandler.getInstance().addListenerInterface(Me)
@@ -41,20 +41,20 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overloads Overrides Sub processAI(ByVal allBinaryLayerManager As AllBinaryLayerManager)
+        Public Overloads Overrides Sub processAI(ByVal allBinaryLayerManager_ As AllBinaryLayerManager)
         Me.update()
-        Dim direction As Direction = Me.setFiringDirectionForTargetIfInRange()
-        Dim directionFactory As DirectionFactory = DirectionFactory.getInstance()
-        If JR.same(direction, directionFactory.f_LEFT) Then
-            If (Me.f_lastKeyDirection <> Me.f_keyDirection) OrElse (Not (Me.f_isFollowLimitedByTerrain)) Then
+        Dim direction_ As Direction = Me.setFiringDirectionForTargetIfInRange()
+        Dim directionFactory_ As DirectionFactory = DirectionFactory.getInstance()
+        If JR.same(direction_, directionFactory_.f_LEFT) Then
+            If (Not JR.same(Me.f_lastKeyDirection, Me.f_keyDirection)) OrElse (Not (Me.f_isFollowLimitedByTerrain)) Then
                 MyBase.processKeyAI(Canvas.f_LEFT)
             End If
             Me.f_keyDirection = Canvas.f_LEFT
             Me.f_lastKeyDirection = Me.f_keyDirection
             Me.f_xTotalDistance = 0
             MyBase.processKeyAI(Canvas.f_KEY_NUM1)
-        ElseIf JR.same(direction, directionFactory.f_RIGHT) Then
-            If (Me.f_lastKeyDirection <> Me.f_keyDirection) OrElse (Not (Me.f_isFollowLimitedByTerrain)) Then
+        ElseIf JR.same(direction_, directionFactory_.f_RIGHT) Then
+            If (Not JR.same(Me.f_lastKeyDirection, Me.f_keyDirection)) OrElse (Not (Me.f_isFollowLimitedByTerrain)) Then
                 MyBase.processKeyAI(Canvas.f_RIGHT)
             End If
             Me.f_keyDirection = Canvas.f_RIGHT
@@ -68,12 +68,12 @@ Namespace AllBinary
     
 
         Public Overloads Function setFiringDirectionForTargetIfInRange() As Direction
-        Dim directionFactory As DirectionFactory = DirectionFactory.getInstance()
+        Dim directionFactory_ As DirectionFactory = DirectionFactory.getInstance()
         Dim ownerLayerInterface As AllBinaryLayer = Me.getOwnerLayerInterface()
-        Dim direction As Direction = directionFactory.f_NOT_BORDERED_WITH
+        Dim direction_ As Direction = directionFactory_.f_NOT_BORDERED_WITH
         Dim lastTrackingEvent As TrackingEvent = Nothing
         Dim lastTrackingLayerInterface As LayerInterface = Nothing
-        Dim directionCompositeInterface As DirectionCompositeInterface = Nothing
+        Dim directionCompositeInterface_ As DirectionCompositeInterface = Nothing
         Dim size As Integer = Me.f_trackingList.size()
         If True Then
         Dim index As Integer = 0
@@ -88,11 +88,11 @@ Namespace AllBinary
             Dim absYDistance As Integer = JMath.abs(yDistance)
             If absYDistance <= 100 Then
                 If absXDistance < (Me.getFiringDistance() \ 2) Then
-                    directionCompositeInterface = CType(Me.getOwnerLayerInterface(), DirectionCompositeInterface)
-                    If (xDistance < 0) AndAlso (JR.same(directionCompositeInterface.getDirection(), directionFactory.f_RIGHT)) Then
-                        direction = directionFactory.f_RIGHT
-                    ElseIf (xDistance > 0) AndAlso (JR.same(directionCompositeInterface.getDirection(), directionFactory.f_LEFT)) Then
-                        direction = directionFactory.f_LEFT
+                    directionCompositeInterface_ = CType(Me.getOwnerLayerInterface(), DirectionCompositeInterface)
+                    If (xDistance < 0) AndAlso (JR.same(directionCompositeInterface_.getDirection(), directionFactory_.f_RIGHT)) Then
+                        direction_ = directionFactory_.f_RIGHT
+                    ElseIf (xDistance > 0) AndAlso (JR.same(directionCompositeInterface_.getDirection(), directionFactory_.f_LEFT)) Then
+                        direction_ = directionFactory_.f_LEFT
                     End If
                 End If
             End If
@@ -101,7 +101,7 @@ Namespace AllBinary
         Loop
         End If
         jbreak1:
-        Return direction
+        Return direction_
         End Function
     
 
@@ -114,9 +114,9 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Sub onMovement(ByVal trackingEvent As TrackingEvent)
+        Public Overridable Overloads Sub onMovement(ByVal trackingEvent_ As TrackingEvent)
         Me.f_trackingList.clear()
-        Me.f_trackingList.add(trackingEvent)
+        Me.f_trackingList.add(trackingEvent_)
         End Sub
     
 

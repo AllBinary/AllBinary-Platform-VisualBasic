@@ -49,10 +49,10 @@ Namespace AllBinary
 
         Public Overridable Overloads Function getInstance(ByVal algorithm As String, ByVal keyData As SByte()) As KeySpec
         Try
-            Dim tsUtil As TsUtil = TsUtil.getInstance()
-            If tsUtil.compareTo(algorithm, Me.f_DES) = 0 Then
+            Dim tsUtil_ As TsUtil = TsUtil.getInstance()
+            If tsUtil_.compareTo(algorithm, Me.f_DES) = 0 Then
                 Return New DESKeySpec(keyData)
-            ElseIf tsUtil.compareTo(algorithm, Me.f_DESEDE) = 0 Then
+            ElseIf tsUtil_.compareTo(algorithm, Me.f_DESEDE) = 0 Then
                 Return New DESedeKeySpec(keyData)
             Else
                 Throw JR.toThrow(New JRuntimeException())
@@ -61,8 +61,8 @@ Namespace AllBinary
             Dim jt1 As Object = JR.throwable(jex1)
             If TypeOf jt1 Is JException Then
                 Dim e As JException = jt1
-            Dim commonStrings As CommonStrings = CommonStrings.getInstance()
-            PreLogUtil.putOE(commonStrings.f_EXCEPTION, Me, commonStrings.f_GET_INSTANCE, e)
+            Dim commonStrings_ As CommonStrings = CommonStrings.getInstance()
+            PreLogUtil.putOE(commonStrings_.f_EXCEPTION, Me, commonStrings_.f_GET_INSTANCE, e)
             Throw JR.toThrow(New JRuntimeException())
             Else
                 Throw

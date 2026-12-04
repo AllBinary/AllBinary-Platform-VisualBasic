@@ -36,8 +36,8 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overloads Overrides Sub onVirtualKeyboardEvent(ByVal virtualKeyboardEvent As VirtualKeyboardEvent)
-        MyBase.onVirtualKeyboardEvent(virtualKeyboardEvent)
+        Public Overloads Overrides Sub onVirtualKeyboardEvent(ByVal virtualKeyboardEvent_ As VirtualKeyboardEvent)
+        MyBase.onVirtualKeyboardEvent(virtualKeyboardEvent_)
         End Sub
     
 

@@ -38,14 +38,14 @@ Namespace AllBinary
         End Sub
     
 
-        Public Sub New(ByVal node As Node)
+        Public Sub New(ByVal node_ As Node)
             Me.jfields_CssProperty()
-        Dim propertyNode As Node = DomSearchHelper.getNode(DomData.f_VALUE, node.getChildNodes())
+        Dim propertyNode As Node = DomSearchHelper.getNode(DomData.f_VALUE, node_.getChildNodes())
         Me.f_propertyName = DomNodeHelper.getTextNodeValue(propertyNode)
         If LogConfigTypes.f_LOGGING.contains(LogConfigTypeFactory.getInstance().f_STYLE) Then
             Me.f_logUtil.putF("Name: " & JR.str(Me.getName()), Me, "CssProperty()")
         End If
-        Dim propertyValuesNode As Node = DomSearchHelper.getNode(CssPropertyData.getInstance().f_VALUES, node.getChildNodes())
+        Dim propertyValuesNode As Node = DomSearchHelper.getNode(CssPropertyData.getInstance().f_VALUES, node_.getChildNodes())
         Me.f_cssPropertyValues = New CssPropertyValues(propertyValuesNode)
         End Sub
     
@@ -62,14 +62,14 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Function toXmlNode(ByVal document As Document) As Node
+        Public Overridable Overloads Function toXmlNode(ByVal document_ As Document) As Node
         Dim hashMap As HashMap = Me.toHashMap()
         If LogConfigTypes.f_LOGGING.contains(LogConfigTypeFactory.getInstance().f_VIEW) Then
             Me.f_logUtil.putF("CssView HashMap: " & JR.str(JR.toString(hashMap)), Me, "toXmlNode()")
         End If
-        Dim node As Node = ModDomHelper.createNameValueNodes(document, CssPropertyData.getInstance().f_NAME, Me.f_propertyName)
-        node.appendChild(Me.f_cssPropertyValues.toXmlNode(document))
-        Return node
+        Dim node_ As Node = ModDomHelper.createNameValueNodes(document_, CssPropertyData.getInstance().f_NAME, Me.f_propertyName)
+        node_.appendChild(Me.f_cssPropertyValues.toXmlNode(document_))
+        Return node_
         End Function
 
         Private Function jimpl_DomNodeInterface_toXmlNode_1(ByVal jp0 As Document) As Node Implements DomNodeInterface.toXmlNode

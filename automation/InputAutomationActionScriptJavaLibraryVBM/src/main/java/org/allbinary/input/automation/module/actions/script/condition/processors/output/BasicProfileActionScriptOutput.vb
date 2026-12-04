@@ -25,8 +25,8 @@ Namespace AllBinary
         Implements ProfileActionScriptOutputInterface
     
 
-        Public Sub New(ByVal label As String, ByVal node As Node)
-            MyBase.New(label, node)
+        Public Sub New(ByVal label As String, ByVal node_ As Node)
+            MyBase.New(label, node_)
         
         End Sub
     
@@ -37,9 +37,9 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overloads Overrides Function toXmlNode(ByVal document As Document) As Node
-        Dim node As Node = document.createElement(GenericProfileActionScriptOutputData.f_NAME)
-        Return node
+        Public Overloads Overrides Function toXmlNode(ByVal document_ As Document) As Node
+        Dim node_ As Node = document_.createElement(GenericProfileActionScriptOutputData.f_NAME)
+        Return node_
         End Function
 
         Private Function jimpl_CustomTreeNodeInterface_getJPopupMenu_1() As JPopupMenu Implements CustomTreeNodeInterface.getJPopupMenu

@@ -44,18 +44,18 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Sub repaint(ByVal canvas As Canvas)
+        Public Overridable Overloads Sub repaint(ByVal canvas_ As Canvas)
         End Sub
     
 
-        Public Overridable Overloads Sub onChangeRepaint(ByVal canvas As Canvas)
-        Dim features As Features = Features.getInstance()
-        Dim openGLFeatureFactory As OpenGLFeatureFactory = OpenGLFeatureFactory.getInstance()
-        If features.isFeature(openGLFeatureFactory.f_OPENGL) Then
+        Public Overridable Overloads Sub onChangeRepaint(ByVal canvas_ As Canvas)
+        Dim features_ As Features = Features.getInstance()
+        Dim openGLFeatureFactory_ As OpenGLFeatureFactory = OpenGLFeatureFactory.getInstance()
+        If features_.isFeature(openGLFeatureFactory_.f_OPENGL) Then
             DisplayInfoSingleton.getInstance().process()
         Else
-            Dim thread As Thread = New Thread(New RepaintRunnable(canvas), Me.f_NAME)
-            thread.start()
+            Dim thread_ As Thread = New Thread(New RepaintRunnable(canvas_), Me.f_NAME)
+            thread_.start()
         End If
         End Sub
     End Class

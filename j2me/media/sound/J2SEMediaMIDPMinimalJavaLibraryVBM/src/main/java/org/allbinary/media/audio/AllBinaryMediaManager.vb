@@ -43,18 +43,18 @@ Namespace AllBinary
         End Function
     
 
-        Public Shared Overloads Sub init(ByVal soundsFactoryInterface As SoundsFactoryInterface)
-        Dim logUtil As LogUtil = LogUtil.getInstance()
+        Public Shared Overloads Sub init(ByVal soundsFactoryInterface_ As SoundsFactoryInterface)
+        Dim logUtil_ As LogUtil = LogUtil.getInstance()
         Dim commonString As CommonStrings = CommonStrings.getInstance()
-        logUtil.putF(commonString.f_START, AllBinaryMediaManager.f_THIS, commonString.f_INIT)
+        logUtil_.putF(commonString.f_START, AllBinaryMediaManager.f_THIS, commonString.f_INIT)
         ProgressCanvasFactory.getInstance().addNormalPortion(50, "Media Manager")
-        Call New Sounds(soundsFactoryInterface).init()
+        Call New Sounds(soundsFactoryInterface_).init()
         End Sub
     
 
-        Public Shared Overloads Sub shutdown(ByVal soundsFactoryInterface As SoundsFactoryInterface)
-        Call New Sounds(soundsFactoryInterface).stopAll()
-        Call New Sounds(soundsFactoryInterface).closeAll()
+        Public Shared Overloads Sub shutdown(ByVal soundsFactoryInterface_ As SoundsFactoryInterface)
+        Call New Sounds(soundsFactoryInterface_).stopAll()
+        Call New Sounds(soundsFactoryInterface_).closeAll()
         TsUtil.getInstance().gc()
         End Sub
     
@@ -64,16 +64,16 @@ Namespace AllBinary
             Return AllBinaryMediaManager.createPlayerFromInputStream(New ByteArrayInputStream(NullUtil.getInstance().f_NULL_BYTE_ARRAY), AudioContentTypeDataFactory.getInstance().f_MIME_AUDIO_TONE.getName())
         ElseIf Features.getInstance().isFeature(GameFeatureFactory.getInstance().f_SOUND) Then
             Try
-                Dim inputStream As InputStream = ResourceUtil.getInstance().getResourceAsStream(resource)
-                Dim bufferedInputStream As BufferedInputStream = New BufferedInputStream(inputStream)
+                Dim inputStream_ As InputStream = ResourceUtil.getInstance().getResourceAsStream(resource)
+                Dim bufferedInputStream As BufferedInputStream = New BufferedInputStream(inputStream_)
                 Return New PCClipWavPlayer(bufferedInputStream)
             Catch jex1 As System.Exception
                 Dim jt1 As Object = JR.throwable(jex1)
                 If TypeOf jt1 Is JException Then
                     Dim e As JException = jt1
-                Dim logUtil As LogUtil = LogUtil.getInstance()
+                Dim logUtil_ As LogUtil = LogUtil.getInstance()
                 Dim commonString As CommonStrings = CommonStrings.getInstance()
-                logUtil.put(commonString.f_EXCEPTION, AllBinaryMediaManager.f_THIS, AllBinaryMediaManager.f_CREATE_PLAYER, e)
+                logUtil_.put(commonString.f_EXCEPTION, AllBinaryMediaManager.f_THIS, AllBinaryMediaManager.f_CREATE_PLAYER, e)
                 Return NoPlayer.f_NO_PLAYER
                 Else
                     Throw

@@ -30,44 +30,44 @@ Namespace AllBinary
         End Sub
     
 
-        Public Sub New(ByVal groupInterface As Group())
-            MyBase.New(groupInterface)
+        Public Sub New(ByVal groupInterface_ As Group())
+            MyBase.New(groupInterface_)
             Me.jfields_TechRTSFormInput()
         
-        Dim basicColorFactory As BasicColorFactory = BasicColorFactory.getInstance()
-        Me.f_noMoneyGameNotificationEvent = New GameNotificationEvent(Me, RTSGameStrings.getInstance().f_NO_MONEY, SmallIntegerSingletonFactory.getInstance().getAt(2), basicColorFactory.f_WHITE, BooleanFactory.getInstance().f_FALSE)
+        Dim basicColorFactory_ As BasicColorFactory = BasicColorFactory.getInstance()
+        Me.f_noMoneyGameNotificationEvent = New GameNotificationEvent(Me, RTSGameStrings.getInstance().f_NO_MONEY, SmallIntegerSingletonFactory.getInstance().getAt(2), basicColorFactory_.f_WHITE, BooleanFactory.getInstance().f_FALSE)
         End Sub
     
 
-        Public Overloads Overrides Sub setAllBinaryGameLayerManager(ByVal allBinaryGameLayerManager As AllBinaryGameLayerManager)
-        MyBase.setAllBinaryGameLayerManager(allBinaryGameLayerManager)
-        Dim geographicMapCompositeInterface As GeographicMapCompositeInterface = CType(allBinaryGameLayerManager, GeographicMapCompositeInterface)
-        Dim geographicMapInterface As BasicGeographicMap = geographicMapCompositeInterface.getGeographicMapInterface()(0)
-        Me.f_noMoneyGameNotificationEvent.setBasicColorP(geographicMapInterface.getForegroundBasicColor())
+        Public Overloads Overrides Sub setAllBinaryGameLayerManager(ByVal allBinaryGameLayerManager_ As AllBinaryGameLayerManager)
+        MyBase.setAllBinaryGameLayerManager(allBinaryGameLayerManager_)
+        Dim geographicMapCompositeInterface_ As GeographicMapCompositeInterface = CType(allBinaryGameLayerManager_, GeographicMapCompositeInterface)
+        Dim geographicMapInterface_ As BasicGeographicMap = geographicMapCompositeInterface_.getGeographicMapInterface()(0)
+        Me.f_noMoneyGameNotificationEvent.setBasicColorP(geographicMapInterface_.getForegroundBasicColor())
         End Sub
     
 
-        Public Overloads Overrides Sub processGameSpecific(ByVal associatedRtsLayer As CollidableDestroyableDamageableLayer, ByVal rtsPlayerLayerInterface As RTSPlayerLayerInterface, ByVal layerManager As AllBinaryLayerManager, ByVal item As ABCustomItem, ByVal itemIndex As Integer)
-        MyBase.process(layerManager)
-        Dim commonStrings As CommonStrings = CommonStrings.getInstance()
-        Dim stringMaker As StringMaker = New StringMaker()
-        Dim technologyRTSInterfaceImageItem As TechnologyRTSInterfaceImageItem = CType(item, TechnologyRTSInterfaceImageItem)
-        Dim rtsInterface As RTSInterface = technologyRTSInterfaceImageItem.getRtsInterface()
-        Me.f_logUtil.putF(JR.toString(stringMaker.append("isUpgradeable: ").appendboolean(rtsInterface.isUpgradeable())), Me, commonStrings.f_PROCESS)
-        If rtsInterface.isUpgradeable() Then
-            Dim cost As Integer = rtsInterface.getUpgradeCost()
-            Dim capital As Capital = rtsPlayerLayerInterface.getCapital()
-            stringMaker.delete(0, stringMaker.length())
-            Me.f_logUtil.putF(JR.toString(stringMaker.appendint(cost).append("<=").appendint(capital.getTotalMoney())), Me, commonStrings.f_PROCESS)
-            If cost <= capital.getTotalMoney() Then
-                rtsPlayerLayerInterface.add(BuildingSound.getInstance())
-                capital.removeMoney(cost)
-                rtsInterface.upgrade()
-                technologyRTSInterfaceImageItem.update()
+        Public Overloads Overrides Sub processGameSpecific(ByVal associatedRtsLayer As CollidableDestroyableDamageableLayer, ByVal rtsPlayerLayerInterface_ As RTSPlayerLayerInterface, ByVal layerManager_ As AllBinaryLayerManager, ByVal item As ABCustomItem, ByVal itemIndex As Integer)
+        MyBase.process(layerManager_)
+        Dim commonStrings_ As CommonStrings = CommonStrings.getInstance()
+        Dim stringMaker_ As StringMaker = New StringMaker()
+        Dim technologyRTSInterfaceImageItem_ As TechnologyRTSInterfaceImageItem = CType(item, TechnologyRTSInterfaceImageItem)
+        Dim rtsInterface_ As RTSInterface = technologyRTSInterfaceImageItem_.getRtsInterface()
+        Me.f_logUtil.putF(JR.toString(stringMaker_.append("isUpgradeable: ").appendboolean(rtsInterface_.isUpgradeable())), Me, commonStrings_.f_PROCESS)
+        If rtsInterface_.isUpgradeable() Then
+            Dim cost As Integer = rtsInterface_.getUpgradeCost()
+            Dim capital_ As Capital = rtsPlayerLayerInterface_.getCapital()
+            stringMaker_.delete(0, stringMaker_.length())
+            Me.f_logUtil.putF(JR.toString(stringMaker_.appendint(cost).append("<=").appendint(capital_.getTotalMoney())), Me, commonStrings_.f_PROCESS)
+            If cost <= capital_.getTotalMoney() Then
+                rtsPlayerLayerInterface_.add(BuildingSound.getInstance())
+                capital_.removeMoney(cost)
+                rtsInterface_.upgrade()
+                technologyRTSInterfaceImageItem_.update()
                 TechEventHandler.getInstance().fireEvent(Me.f_EVENT)
             Else
-                rtsPlayerLayerInterface.add(ErrorSound.getInstance())
-                If Not (rtsPlayerLayerInterface.implmentsArtificialIntelligenceCompositeInterface()) Then
+                rtsPlayerLayerInterface_.add(ErrorSound.getInstance())
+                If Not (rtsPlayerLayerInterface_.implmentsArtificialIntelligenceCompositeInterface()) Then
                     GameNotificationEventHandler.getInstance().fireEvent(Me.f_noMoneyGameNotificationEvent)
                 End If
             End If

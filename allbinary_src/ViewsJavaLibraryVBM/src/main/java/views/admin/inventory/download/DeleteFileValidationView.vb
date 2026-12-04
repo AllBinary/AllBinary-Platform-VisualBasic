@@ -26,8 +26,8 @@ Namespace AllBinary
         Public f_downloadItemId As String
     
 
-        Public Sub New(ByVal transformInfoInterface As TransformInfoInterface)
-            MyBase.New(transformInfoInterface, StringUtil.getInstance().f_EMPTY_STRING)
+        Public Sub New(ByVal transformInfoInterface_ As TransformInfoInterface)
+            MyBase.New(transformInfoInterface_, StringUtil.getInstance().f_EMPTY_STRING)
         
         Me.getFormData()
         End Sub
@@ -48,14 +48,14 @@ Namespace AllBinary
             If (Me.f_id Is Nothing) OrElse (Not (StringValidationUtil.getInstance().isNumber(Me.f_id))) Then
                 Return False
             End If
-            Dim inventoryEntity As InventoryEntity = InventoryEntityFactory.getInstance().getInventoryEntityInstance()
-            Me.f_itemInterface = inventoryEntity.getItem(Me.f_id)
+            Dim inventoryEntity_ As InventoryEntity = InventoryEntityFactory.getInstance().getInventoryEntityInstance()
+            Me.f_itemInterface = inventoryEntity_.getItem(Me.f_id)
             If Me.f_itemInterface Is Nothing Then
                 Return False
             End If
-            Dim downloadItemsEntity As DownloadItemsEntity = DownloadItemsEntityFactory.getInstance().getDownloadItemsEntityInstance()
-            Dim vector As BasicArrayList = downloadItemsEntity.getForItem(Me.f_id, Me.f_downloadItemId)
-            If vector.size() <> 1 Then
+            Dim downloadItemsEntity_ As DownloadItemsEntity = DownloadItemsEntityFactory.getInstance().getDownloadItemsEntityInstance()
+            Dim vector_ As BasicArrayList = downloadItemsEntity_.getForItem(Me.f_id, Me.f_downloadItemId)
+            If vector_.size() <> 1 Then
                 Return False
             End If
             Return True
@@ -76,7 +76,7 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Function toValidationInfoNode(ByVal document As Document) As Node
+        Public Overridable Overloads Function toValidationInfoNode(ByVal document_ As Document) As Node
         Return Nothing
         End Function
     
@@ -90,12 +90,12 @@ Namespace AllBinary
             If InventoryEntityFactory.getInstance().getInventoryEntityInstance().getItem(Me.f_id) Is Nothing Then
                 stringBuffer.append("Item does not exist.<br />")
             End If
-            Dim downloadItemsEntity As DownloadItemsEntity = DownloadItemsEntityFactory.getInstance().getDownloadItemsEntityInstance()
-            Dim vector As BasicArrayList = downloadItemsEntity.getForItem(Me.f_id, Me.f_downloadItemId)
-            If vector.size() = 0 Then
+            Dim downloadItemsEntity_ As DownloadItemsEntity = DownloadItemsEntityFactory.getInstance().getDownloadItemsEntityInstance()
+            Dim vector_ As BasicArrayList = downloadItemsEntity_.getForItem(Me.f_id, Me.f_downloadItemId)
+            If vector_.size() = 0 Then
                 stringBuffer.append("DownloadItem does not exist.<br />")
             End If
-            If vector.size() > 1 Then
+            If vector_.size() > 1 Then
                 stringBuffer.append("To Many DownloadItems exist.<br />")
             End If
             Return JR.toString(stringBuffer)

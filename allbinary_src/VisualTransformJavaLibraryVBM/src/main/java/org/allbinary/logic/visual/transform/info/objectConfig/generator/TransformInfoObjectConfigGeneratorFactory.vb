@@ -44,16 +44,16 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Function getInstance(ByVal transformInfoInterface As TransformInfoInterface) As TransformInfoObjectConfigGenerator
-        Dim type As String = CType(transformInfoInterface.getObjectConfigInterface().getOutputTypeName(), String)
+        Public Overridable Overloads Function getInstance(ByVal transformInfoInterface_ As TransformInfoInterface) As TransformInfoObjectConfigGenerator
+        Dim type As String = CType(transformInfoInterface_.getObjectConfigInterface().getOutputTypeName(), String)
         If LogConfigTypes.f_LOGGING.contains(LogConfigTypeFactory.getInstance().f_VIEW) Then
-            Dim commonStrings As CommonStrings = CommonStrings.getInstance()
-            Me.f_logUtil.putF("Generating Instance for type: " & JR.str(type), Me, commonStrings.f_GET_INSTANCE)
+            Dim commonStrings_ As CommonStrings = CommonStrings.getInstance()
+            Me.f_logUtil.putF("Generating Instance for type: " & JR.str(type), Me, commonStrings_.f_GET_INSTANCE)
         End If
-        If ((type Is Nothing) OrElse (JString.compareTo(type, InputOutputTypeData.getInstance().f_RESPONSE) = 0)) OrElse transformInfoInterface.isChild() Then
+        If ((type Is Nothing) OrElse (JString.compareTo(type, InputOutputTypeData.getInstance().f_RESPONSE) = 0)) OrElse transformInfoInterface_.isChild() Then
             Return New BasicGenerator()
         ElseIf JString.compareTo(type, InputOutputTypeData.getInstance().f_FILE) = 0 Then
-            Return New StoreFileGenerator(transformInfoInterface)
+            Return New StoreFileGenerator(transformInfoInterface_)
         Else
             Throw JR.toThrow(New JException("No Such TransformInfoObjectConfigGenerator Type"))
         End If

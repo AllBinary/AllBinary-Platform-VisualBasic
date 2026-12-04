@@ -50,7 +50,7 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Sub processTick(ByVal allBinaryLayerManager As AllBinaryLayerManager)
+        Public Overridable Overloads Sub processTick(ByVal allBinaryLayerManager_ As AllBinaryLayerManager)
         End Sub
     
 
@@ -84,7 +84,7 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Function isInSensorRange(ByVal layerInterface As CollidableDestroyableDamageableLayer, ByVal targetDistance As Integer) As Boolean
+        Public Overridable Overloads Function isInSensorRange(ByVal layerInterface_ As CollidableDestroyableDamageableLayer, ByVal targetDistance As Integer) As Boolean
         Throw JR.toThrow(New JRuntimeException())
         End Function
     
@@ -139,12 +139,12 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Sub setTarget(ByVal layerInterface As PathFindingLayerInterface)
+        Public Overridable Overloads Sub setTarget(ByVal layerInterface_ As PathFindingLayerInterface)
         Throw JR.toThrow(New JRuntimeException())
         End Sub
     
 
-        Public Overridable Overloads Sub setTargetWithDistance(ByVal layerInterface As PathFindingLayerInterface, ByVal anotherTargetDistance As Integer)
+        Public Overridable Overloads Sub setTargetWithDistance(ByVal layerInterface_ As PathFindingLayerInterface, ByVal anotherTargetDistance As Integer)
         Throw JR.toThrow(New JRuntimeException())
         End Sub
     

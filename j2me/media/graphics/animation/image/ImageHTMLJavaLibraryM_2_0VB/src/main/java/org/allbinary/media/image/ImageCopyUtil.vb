@@ -53,10 +53,10 @@ Namespace AllBinary
     
 
         Public Overridable Overloads Function createImage(ByVal originalImage As Image) As Image
-        Dim image As Image = Me.f_imageCreationUtil.createImageWH(originalImage.getWidth(), originalImage.getHeight())
-        If image.isMutable() Then
-            image.getGraphics().drawImage(originalImage, 0, 0, Me.f_anchor)
-            Return image
+        Dim image_ As Image = Me.f_imageCreationUtil.createImageWH(originalImage.getWidth(), originalImage.getHeight())
+        If image_.isMutable() Then
+            image_.getGraphics().drawImage(originalImage, 0, 0, Me.f_anchor)
+            Return image_
         Else
             Throw JR.toThrow(New JException("Not Mutable"))
         End If
@@ -74,13 +74,13 @@ Namespace AllBinary
                 newHeight = newWidth
             End If
         End If
-        Dim image As Image = Me.f_imageCreationUtil.createImageWH(newWidth, newHeight)
-        If image.isMutable() Then
+        Dim image_ As Image = Me.f_imageCreationUtil.createImageWH(newWidth, newHeight)
+        If image_.isMutable() Then
             Dim halfWidthDelta As Integer = (newWidth - originalImage.getWidth()) \ 2
             Dim halfHeightDelta As Integer = (newHeight - originalImage.getHeight()) \ 2
-            Dim graphics As Graphics = image.getGraphics()
-            graphics.drawImage(originalImage, halfWidthDelta, halfHeightDelta, Me.f_anchor)
-            Return image
+            Dim graphics_ As Graphics = image_.getGraphics()
+            graphics_.drawImage(originalImage, halfWidthDelta, halfHeightDelta, Me.f_anchor)
+            Return image_
         Else
             Throw JR.toThrow(New JException("Not Mutable"))
         End If

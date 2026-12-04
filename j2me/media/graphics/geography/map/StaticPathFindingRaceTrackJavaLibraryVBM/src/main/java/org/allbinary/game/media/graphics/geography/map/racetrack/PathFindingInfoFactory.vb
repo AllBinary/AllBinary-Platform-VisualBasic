@@ -38,13 +38,13 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overloads Overrides Function getInstancePathFindingInfo(ByVal geographicMapInterface As BasicGeographicMap, ByVal graphArray As Integer()()) As PathFindingInfo
-        Dim commonStrings As CommonStrings = CommonStrings.getInstance()
-        PreLogUtil.put(commonStrings.f_START, Me, commonStrings.f_GET_INSTANCE)
-        Dim pathFindingInfo As PathFindingInfo = New PathFindingInfo(New PathFindingNodeCostInfoFactoryBase(), New BasicArrayListS(1), New BasicArrayListS(1))
+        Public Overloads Overrides Function getInstancePathFindingInfo(ByVal geographicMapInterface_ As BasicGeographicMap, ByVal graphArray As Integer()()) As PathFindingInfo
+        Dim commonStrings_ As CommonStrings = CommonStrings.getInstance()
+        PreLogUtil.put(commonStrings_.f_START, Me, commonStrings_.f_GET_INSTANCE)
+        Dim pathFindingInfo_ As PathFindingInfo = New PathFindingInfo(New PathFindingNodeCostInfoFactoryBase(), New BasicArrayListS(1), New BasicArrayListS(1))
         RaceTrackRoadsGeographicMapCellHistoryFactory.getInstance().init()
-        Me.init(geographicMapInterface, pathFindingInfo, graphArray)
-        Return pathFindingInfo
+        Me.init(geographicMapInterface_, pathFindingInfo_, graphArray)
+        Return pathFindingInfo_
         End Function
     End Class
 

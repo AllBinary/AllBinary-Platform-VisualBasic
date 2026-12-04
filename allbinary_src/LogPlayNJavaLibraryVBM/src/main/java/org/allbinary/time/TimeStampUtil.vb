@@ -39,8 +39,8 @@ Namespace AllBinary
 
         Public Overridable Overloads Function getAsString() As String
         Dim simpleDataFormat As DateTimeFormat = DateTimeFormat.getFormat("yyyy-MM-dd HH:mm:ss.SSS")
-        Dim [date] As [Date] = New [Date]()
-        Return simpleDataFormat.format([date])
+        Dim date_ As [Date] = New [Date]()
+        Return simpleDataFormat.format(date_)
         End Function
     End Class
 

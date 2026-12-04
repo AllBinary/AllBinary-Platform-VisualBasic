@@ -41,9 +41,9 @@ Namespace AllBinary
         End Sub
     
 
-        Public Sub New(ByVal gameSkillType As GameSkillType, ByVal extra As String, ByVal time As Integer)
+        Public Sub New(ByVal gameSkillType_ As GameSkillType, ByVal extra As String, ByVal time As Integer)
             Me.jfields_GameSkill()
-        Me.setGameSkillType(gameSkillType)
+        Me.setGameSkillType(gameSkillType_)
         Me.setExtra(extra)
         Me.setTime(time)
         Me.f_vector = New BasicArrayListD()
@@ -56,8 +56,8 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Sub setGameSkillType(ByVal gameSkillType As GameSkillType)
-        Me.f_gameSkillType = gameSkillType
+        Public Overridable Overloads Sub setGameSkillType(ByVal gameSkillType_ As GameSkillType)
+        Me.f_gameSkillType = gameSkillType_
         End Sub
     
 
@@ -81,8 +81,8 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Sub addProperty(ByVal gameSkillPropertyInterface As GameSkillPropertyInterface)
-        Me.f_vector.add(gameSkillPropertyInterface)
+        Public Overridable Overloads Sub addProperty(ByVal gameSkillPropertyInterface_ As GameSkillPropertyInterface)
+        Me.f_vector.add(gameSkillPropertyInterface_)
         End Sub
     
 
@@ -91,20 +91,20 @@ Namespace AllBinary
         End Function
     
 
-        Public Shared Overloads Function getInstance(ByVal gameSkillType As GameSkillType, ByVal extra As String) As GameSkill
-        Return CType(GameSkill.f_hashMap.[get](JR.toString(New StringMaker().append(gameSkillType.getName()).append(CommonSeps.getInstance().f_SPACE).append(extra))), GameSkill)
+        Public Shared Overloads Function getInstance(ByVal gameSkillType_ As GameSkillType, ByVal extra As String) As GameSkill
+        Return CType(GameSkill.f_hashMap.[get](JR.toString(New StringMaker().append(gameSkillType_.getName()).append(CommonSeps.getInstance().f_SPACE).append(extra))), GameSkill)
         End Function
     
 
         Public Overrides Function ToString() As String
-        Dim commonSeps As CommonSeps = CommonSeps.getInstance()
+        Dim commonSeps_ As CommonSeps = CommonSeps.getInstance()
         Dim stringBuffer As StringMaker = New StringMaker()
         stringBuffer.append(Me.f_GAME_SKILL_LABEL)
         stringBuffer.append(JR.toString(Me.getGameSkillType()))
-        stringBuffer.append(commonSeps.f_SPACE)
+        stringBuffer.append(commonSeps_.f_SPACE)
         stringBuffer.append(Me.f_EXTRA_LABEL)
         stringBuffer.append(Me.getExtra())
-        stringBuffer.append(commonSeps.f_SPACE)
+        stringBuffer.append(commonSeps_.f_SPACE)
         stringBuffer.append(Me.f_TIME_LABEL)
         stringBuffer.appendlong(Me.getTime())
         Return JR.toString(stringBuffer)

@@ -27,12 +27,12 @@ Namespace AllBinary
         End Sub
     
 
-        Public Shared Overloads Function isBlank(ByVal [string] As String) As Boolean
-        Dim len As Integer = JString.length([string])
+        Public Shared Overloads Function isBlank(ByVal string_ As String) As Boolean
+        Dim len As Integer = JString.length(string_)
         If True Then
         Dim i As Integer = 0
         Do While i < len
-            Dim c As Char = JString.charAt([string], i)
+            Dim c As Char = JString.charAt(string_, i)
             If JCharacter.isWhitespace(c) = False Then
                 Return False
             End If

@@ -34,10 +34,10 @@ Namespace AllBinary
         End Sub
     
 
-        Public Sub New(ByVal point As GPoint, ByVal anchor As Integer)
+        Public Sub New(ByVal point_ As GPoint, ByVal anchor As Integer)
             Me.jfields_HudGraphicsPosition()
         Me.setAnchor(anchor)
-        Me.setPoint(point)
+        Me.setPoint(point_)
         End Sub
     
 
@@ -56,8 +56,8 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Sub setPoint(ByVal point As GPoint)
-        Me.f_point = point
+        Public Overridable Overloads Sub setPoint(ByVal point_ As GPoint)
+        Me.f_point = point_
         End Sub
     End Class
 

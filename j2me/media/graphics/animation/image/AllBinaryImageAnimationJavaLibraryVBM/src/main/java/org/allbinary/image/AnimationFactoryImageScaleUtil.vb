@@ -42,35 +42,35 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Function createImage(ByVal image As Image, ByVal width As Integer, ByVal height As Integer, ByVal scaleWidth As Integer, ByVal scaleHeight As Integer) As Image
+        Public Overridable Overloads Function createImage(ByVal image_ As Image, ByVal width As Integer, ByVal height As Integer, ByVal scaleWidth As Integer, ByVal scaleHeight As Integer) As Image
         Dim scaledImage As Image = Nothing
         If (scaleWidth <> 0) AndAlso (scaleHeight <> 0) Then
             Dim scaleX As Single = (CSng(scaleWidth)) / (CSng(width))
             Dim scaleY As Single = (CSng(scaleHeight)) / (CSng(height))
             If ((scaleX = 1.0F) AndAlso (scaleY = 1.0F)) OrElse ((scaleX = 0.0F) OrElse (scaleY = 0.0F)) Then
-                scaledImage = image
+                scaledImage = image_
             Else
                 Dim scaledWidth As Integer = JR.d2i((scaleX * width))
                 Dim scaledHeight As Integer = JR.d2i((scaleY * height))
-                scaledImage = Me.f_imageScaleUtil.scale(image, scaledWidth, scaledHeight)
+                scaledImage = Me.f_imageScaleUtil.scale(image_, scaledWidth, scaledHeight)
             End If
         Else
-            scaledImage = image
+            scaledImage = image_
         End If
         Return scaledImage
         End Function
     
 
-        Public Overridable Overloads Sub processAdjust(ByVal baseImageAnimationFactory As BaseImageAnimationFactory)
-        Dim scaleProperties As ScaleProperties = baseImageAnimationFactory.getScalePropertiesP()
-        If (scaleProperties.f_scaleWidth <> 0) AndAlso (scaleProperties.f_scaleHeight <> 0) Then
-            Dim animationFactoryInitializationVisitor As AnimationFactoryInitializationVisitor = baseImageAnimationFactory.getAnimationFactoryInitializationVisitorP()
-            Dim scaleX As Single = (CSng(scaleProperties.f_scaleWidth)) / (CSng(animationFactoryInitializationVisitor.f_width))
-            Dim scaleY As Single = (CSng(scaleProperties.f_scaleHeight)) / (CSng(animationFactoryInitializationVisitor.f_height))
+        Public Overridable Overloads Sub processAdjust(ByVal baseImageAnimationFactory_ As BaseImageAnimationFactory)
+        Dim scaleProperties_ As ScaleProperties = baseImageAnimationFactory_.getScalePropertiesP()
+        If (scaleProperties_.f_scaleWidth <> 0) AndAlso (scaleProperties_.f_scaleHeight <> 0) Then
+            Dim animationFactoryInitializationVisitor_ As AnimationFactoryInitializationVisitor = baseImageAnimationFactory_.getAnimationFactoryInitializationVisitorP()
+            Dim scaleX As Single = (CSng(scaleProperties_.f_scaleWidth)) / (CSng(animationFactoryInitializationVisitor_.f_width))
+            Dim scaleY As Single = (CSng(scaleProperties_.f_scaleHeight)) / (CSng(animationFactoryInitializationVisitor_.f_height))
             If ((scaleX = 1.0F) AndAlso (scaleY = 1.0F)) OrElse ((scaleX = 0.0F) OrElse (scaleY = 0.0F)) Then
             Else
-                animationFactoryInitializationVisitor.f_dx = JR.d2i((animationFactoryInitializationVisitor.f_originalDx * scaleX))
-                animationFactoryInitializationVisitor.f_dy = JR.d2i((animationFactoryInitializationVisitor.f_originalDy * scaleY))
+                animationFactoryInitializationVisitor_.f_dx = JR.d2i((animationFactoryInitializationVisitor_.f_originalDx * scaleX))
+                animationFactoryInitializationVisitor_.f_dy = JR.d2i((animationFactoryInitializationVisitor_.f_originalDy * scaleY))
             End If
         Else
         End If

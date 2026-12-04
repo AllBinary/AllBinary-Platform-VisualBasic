@@ -31,17 +31,17 @@ Namespace AllBinary
         End Sub
     
 
-        Public Sub New(ByVal inputAutomationModuleConfigurations As InputAutomationModuleConfigurations, ByVal helpSetListenerInterface As HelpSetListener)
+        Public Sub New(ByVal inputAutomationModuleConfigurations_ As InputAutomationModuleConfigurations, ByVal helpSetListenerInterface As HelpSetListener)
             Me.jfields_InputAutomationModuleFactoryFactory()
         Me.f_helpSetListenerInterface = helpSetListenerInterface
         Me.f_defaultListModelHelper = New DefaultListModelHelper()
         Me.f_hashMap = StdUtil.getInstance().createHashMap()
-        Dim collection As Collection = inputAutomationModuleConfigurations.getHashMap().values()
-        Dim iterator As Iterator = collection.iterator()
-        Dim inputAutomationModuleConfiguration As InputAutomationModuleConfiguration = Nothing
-        Do While iterator.hasNext()
-            inputAutomationModuleConfiguration = CType(iterator.[next](), InputAutomationModuleConfiguration)
-            Me.add(inputAutomationModuleConfiguration)
+        Dim collection_ As Collection = inputAutomationModuleConfigurations_.getHashMap().values()
+        Dim iterator_ As Iterator = collection_.iterator()
+        Dim inputAutomationModuleConfiguration_ As InputAutomationModuleConfiguration = Nothing
+        Do While iterator_.hasNext()
+            inputAutomationModuleConfiguration_ = CType(iterator_.[next](), InputAutomationModuleConfiguration)
+            Me.add(inputAutomationModuleConfiguration_)
         jcontinue1:
         Loop
         jbreak1:
@@ -50,10 +50,10 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overloads Sub add(ByVal inputAutomationModuleConfiguration As InputAutomationModuleConfiguration)
-        Dim inputAutomationModuleInterface As InputAutomationModuleFactoryInterface = inputAutomationModuleConfiguration.getInputAutomationModuleInterface()
-        Me.f_hashMap.put(inputAutomationModuleConfiguration.getName(), inputAutomationModuleInterface)
-        Me.f_defaultListModelHelper.add(inputAutomationModuleConfiguration.getName())
+        Public Overloads Sub add(ByVal inputAutomationModuleConfiguration_ As InputAutomationModuleConfiguration)
+        Dim inputAutomationModuleInterface As InputAutomationModuleFactoryInterface = inputAutomationModuleConfiguration_.getInputAutomationModuleInterface()
+        Me.f_hashMap.put(inputAutomationModuleConfiguration_.getName(), inputAutomationModuleInterface)
+        Me.f_defaultListModelHelper.add(inputAutomationModuleConfiguration_.getName())
         Dim helpSet As HelpSet = inputAutomationModuleInterface.getHelpSet()
         If Not (JavaHelpSetNotifier.isNotified(helpSet)) Then
             Dim helpSetEvent As HelpSetEvent = New HelpSetEvent(Me, helpSet, HelpSetEvent.f_HELPSET_ADDED)
@@ -68,13 +68,13 @@ Namespace AllBinary
     
 
         Public Overridable Overloads Function getInstance(ByVal moduleName As String) As InputAutomationModuleFactoryInterface
-        Dim commonStrings As CommonStrings = CommonStrings.getInstance()
-        Me.f_logUtil.putF("Getting Module: " & JR.str(moduleName), Me, commonStrings.f_GET_INSTANCE)
-        Dim inputAutomationModuleFactoryInterface As InputAutomationModuleFactoryInterface = CType(Me.f_hashMap.[get](moduleName), InputAutomationModuleFactoryInterface)
-        If inputAutomationModuleFactoryInterface Is Nothing Then
-            Me.f_logUtil.putF("Module: " & JR.str(moduleName) & " was null", Me, commonStrings.f_GET_INSTANCE)
+        Dim commonStrings_ As CommonStrings = CommonStrings.getInstance()
+        Me.f_logUtil.putF("Getting Module: " & JR.str(moduleName), Me, commonStrings_.f_GET_INSTANCE)
+        Dim inputAutomationModuleFactoryInterface_ As InputAutomationModuleFactoryInterface = CType(Me.f_hashMap.[get](moduleName), InputAutomationModuleFactoryInterface)
+        If inputAutomationModuleFactoryInterface_ Is Nothing Then
+            Me.f_logUtil.putF("Module: " & JR.str(moduleName) & " was null", Me, commonStrings_.f_GET_INSTANCE)
         End If
-        Return inputAutomationModuleFactoryInterface
+        Return inputAutomationModuleFactoryInterface_
         End Function
     End Class
 

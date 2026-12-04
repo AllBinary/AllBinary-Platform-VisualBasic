@@ -71,7 +71,7 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Sub init(ByVal inputToGameKeyMapping As InputToGameKeyMapping)
+        Public Overridable Overloads Sub init(ByVal inputToGameKeyMapping_ As InputToGameKeyMapping)
         If Not (Me.f_initialized) Then
             Me.f_initialized = True
             Me.f_list.add(Me.f_UP)
@@ -84,23 +84,23 @@ Namespace AllBinary
             Me.f_list.add(Me.f_SPECIAL_BUTTON_ONE)
             Me.f_list.add(Me.f_SPECIAL_BUTTON_FIVE)
             Me.f_list.add(Me.f_SPECIAL_BUTTON_SIX)
-            Me.updateAllList(Me.f_list, inputToGameKeyMapping)
+            Me.updateAllList(Me.f_list, inputToGameKeyMapping_)
         End If
         End Sub
     
 
-        Public Overridable Overloads Sub updateAll(ByVal inputToGameKeyMapping As InputToGameKeyMapping)
-        Me.updateAllList(Me.getList(), inputToGameKeyMapping)
+        Public Overridable Overloads Sub updateAll(ByVal inputToGameKeyMapping_ As InputToGameKeyMapping)
+        Me.updateAllList(Me.getList(), inputToGameKeyMapping_)
         End Sub
     
 
-        Public Overridable Overloads Sub updateAllList(ByVal list As BasicArrayList, ByVal inputToGameKeyMapping As InputToGameKeyMapping)
+        Public Overridable Overloads Sub updateAllList(ByVal list As BasicArrayList, ByVal inputToGameKeyMapping_ As InputToGameKeyMapping)
         Me.f_logUtil.putF(JR.toString(New StringMaker().append(CommonLabels.getInstance().f_START).appendint(list.size())), Me, "updateAll")
         If True Then
         Dim index As Integer = list.size() - 1
         Do While index >= 0
-            Dim touchButtonInput As TouchButtonInput = CType(list.[get](index), TouchButtonInput)
-            touchButtonInput.update(inputToGameKeyMapping)
+            Dim touchButtonInput_ As TouchButtonInput = CType(list.[get](index), TouchButtonInput)
+            touchButtonInput_.update(inputToGameKeyMapping_)
         jcontinue1:
             index -= 1
         Loop

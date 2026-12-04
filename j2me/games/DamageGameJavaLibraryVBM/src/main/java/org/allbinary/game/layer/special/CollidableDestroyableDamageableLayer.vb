@@ -60,13 +60,13 @@ Namespace AllBinary
         End Function
     
 
-        Public Sub New(ByVal groupInterface As Group(), ByVal name As String, ByVal layerInfo As Rectangle, ByVal viewPosition As ViewPositionBase)
+        Public Sub New(ByVal groupInterface_ As Group(), ByVal name As String, ByVal layerInfo As Rectangle, ByVal viewPosition As ViewPositionBase)
             MyBase.New(name, layerInfo, viewPosition, CollidableNeverCollideBehaviorFactory.getInstance())
             Me.jfields_CollidableDestroyableDamageableLayer()
         
         Me.f_initWidth = layerInfo.getWidth()
         Me.f_initHeight = layerInfo.getHeight()
-        Me.f_groupInterface = groupInterface
+        Me.f_groupInterface = groupInterface_
         Me.f_pickupBehavior = PickupBehavior.getNullInstance()
         End Sub
     
@@ -83,8 +83,8 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overloads Overrides Sub paint(ByVal graphics As Graphics)
-        MyBase.paint(graphics)
+        Public Overloads Overrides Sub paint(ByVal graphics_ As Graphics)
+        MyBase.paint(graphics_)
         End Sub
     
 
@@ -113,8 +113,8 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Sub setAllBinaryGameLayerManager(ByVal allBinaryGameLayerManager As AllBinaryGameLayerManager)
-        Me.f_allBinaryGameLayerManagerP = allBinaryGameLayerManager
+        Public Overridable Overloads Sub setAllBinaryGameLayerManager(ByVal allBinaryGameLayerManager_ As AllBinaryGameLayerManager)
+        Me.f_allBinaryGameLayerManagerP = allBinaryGameLayerManager_
         If Me.f_allBinaryGameLayerManagerP Is Nothing Then
             Throw JR.toThrow(New JRuntimeException())
         End If
@@ -175,27 +175,27 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Sub fire(ByVal layerManager As AllBinaryLayerManager, ByVal gameKeyEvent As GameKeyEvent)
+        Public Overridable Overloads Sub fire(ByVal layerManager_ As AllBinaryLayerManager, ByVal gameKeyEvent_ As GameKeyEvent)
         End Sub
     
 
-        Public Overridable Overloads Sub special1(ByVal layerManager As AllBinaryLayerManager, ByVal gameKeyEvent As GameKeyEvent)
+        Public Overridable Overloads Sub special1(ByVal layerManager_ As AllBinaryLayerManager, ByVal gameKeyEvent_ As GameKeyEvent)
         End Sub
     
 
-        Public Overridable Overloads Sub special2(ByVal layerManager As AllBinaryLayerManager, ByVal gameKeyEvent As GameKeyEvent)
+        Public Overridable Overloads Sub special2(ByVal layerManager_ As AllBinaryLayerManager, ByVal gameKeyEvent_ As GameKeyEvent)
         End Sub
     
 
-        Public Overridable Overloads Sub special3(ByVal layerManager As AllBinaryLayerManager, ByVal gameKeyEvent As GameKeyEvent)
+        Public Overridable Overloads Sub special3(ByVal layerManager_ As AllBinaryLayerManager, ByVal gameKeyEvent_ As GameKeyEvent)
         End Sub
     
 
-        Public Overridable Overloads Sub special4(ByVal layerManager As AllBinaryLayerManager, ByVal gameKeyEvent As GameKeyEvent)
+        Public Overridable Overloads Sub special4(ByVal layerManager_ As AllBinaryLayerManager, ByVal gameKeyEvent_ As GameKeyEvent)
         End Sub
     
 
-        Public Overridable Overloads Sub special5(ByVal layerManager As AllBinaryLayerManager, ByVal gameKeyEvent As GameKeyEvent)
+        Public Overridable Overloads Sub special5(ByVal layerManager_ As AllBinaryLayerManager, ByVal gameKeyEvent_ As GameKeyEvent)
         End Sub
     
 
@@ -215,15 +215,15 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Sub rightTrigger(ByVal layerManager As AllBinaryLayerManager, ByVal gameKeyEvent As GameKeyEvent, ByVal xAnalogValue As Integer)
+        Public Overridable Overloads Sub rightTrigger(ByVal layerManager_ As AllBinaryLayerManager, ByVal gameKeyEvent_ As GameKeyEvent, ByVal xAnalogValue As Integer)
         End Sub
     
 
-        Public Overridable Overloads Sub leftTrigger(ByVal layerManager As AllBinaryLayerManager, ByVal gameKeyEvent As GameKeyEvent, ByVal xAnalogValue As Integer)
+        Public Overridable Overloads Sub leftTrigger(ByVal layerManager_ As AllBinaryLayerManager, ByVal gameKeyEvent_ As GameKeyEvent, ByVal xAnalogValue As Integer)
         End Sub
     
 
-        Public Overridable Overloads Sub onDestroyed(ByVal destroyedEvent As DestroyedEvent)
+        Public Overridable Overloads Sub onDestroyed(ByVal destroyedEvent_ As DestroyedEvent)
         End Sub
     
 
@@ -232,12 +232,12 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Sub setPickupBehavior(ByVal pickupBehavior As PickupBehavior)
-        Me.f_pickupBehavior = pickupBehavior
+        Public Overridable Overloads Sub setPickupBehavior(ByVal pickupBehavior_ As PickupBehavior)
+        Me.f_pickupBehavior = pickupBehavior_
         End Sub
     
 
-        Public Overridable Overloads Sub addPart(ByVal pickedUpLayerInterfaceFactoryInterface As PickedUpLayerInterfaceFactoryInterface)
+        Public Overridable Overloads Sub addPart(ByVal pickedUpLayerInterfaceFactoryInterface_ As PickedUpLayerInterfaceFactoryInterface)
         End Sub
     
 
@@ -252,38 +252,38 @@ Namespace AllBinary
     
 
         Public Overloads Overrides Sub toStringAppend(ByVal stringBuffer As StringMaker)
-        Dim commonSeps As CommonSeps = CommonSeps.getInstance()
-        Dim positionStrings As PositionStrings = PositionStrings.getInstance()
+        Dim commonSeps_ As CommonSeps = CommonSeps.getInstance()
+        Dim positionStrings_ As PositionStrings = PositionStrings.getInstance()
         MyBase.toStringAppend(stringBuffer)
-        stringBuffer.append(commonSeps.f_NEW_LINE)
+        stringBuffer.append(commonSeps_.f_NEW_LINE)
         Dim groupInterfaceArray As Group() = Me.getGroupInterface()
         Dim size As Integer = groupInterfaceArray.Length
         If True Then
         Dim index As Integer = 0
         Do While index < size
             stringBuffer.append(JR.toString(groupInterfaceArray(index)))
-            stringBuffer.append(commonSeps.f_COMMA)
+            stringBuffer.append(commonSeps_.f_COMMA)
         jcontinue1:
             index += 1
         Loop
         End If
         jbreak1:
-        Dim pickupBehavior As PickupBehavior = Me.getPickupBehavior()
-        If pickupBehavior IsNot Nothing Then
-            stringBuffer.append(commonSeps.f_NEW_LINE)
-            stringBuffer.append(JR.toString(pickupBehavior))
+        Dim pickupBehavior_ As PickupBehavior = Me.getPickupBehavior()
+        If pickupBehavior_ IsNot Nothing Then
+            stringBuffer.append(commonSeps_.f_NEW_LINE)
+            stringBuffer.append(JR.toString(pickupBehavior_))
         End If
-        stringBuffer.append(commonSeps.f_NEW_LINE)
+        stringBuffer.append(commonSeps_.f_NEW_LINE)
         stringBuffer.append(CollidableDestroyableDamageableLayer.f_READYFOREXPLOSION_u17)
         stringBuffer.appendboolean(Me.f_readyForExplosion_u2)
-        stringBuffer.append(commonSeps.f_NEW_LINE)
+        stringBuffer.append(commonSeps_.f_NEW_LINE)
         stringBuffer.append(Me.f_commonStrings.f_INIT)
-        stringBuffer.append(commonSeps.f_SPACE)
-        stringBuffer.append(positionStrings.f_X_LABEL)
+        stringBuffer.append(commonSeps_.f_SPACE)
+        stringBuffer.append(positionStrings_.f_X_LABEL)
         stringBuffer.appendint(Me.f_initX)
-        stringBuffer.append(positionStrings.f_Y_LABEL)
+        stringBuffer.append(positionStrings_.f_Y_LABEL)
         stringBuffer.appendint(Me.f_initX)
-        stringBuffer.append(positionStrings.f_Z_LABEL)
+        stringBuffer.append(positionStrings_.f_Z_LABEL)
         stringBuffer.appendint(Me.f_initZ)
         End Sub
     

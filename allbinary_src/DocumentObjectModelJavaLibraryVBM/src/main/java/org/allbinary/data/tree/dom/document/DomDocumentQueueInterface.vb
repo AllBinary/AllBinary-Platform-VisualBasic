@@ -21,7 +21,7 @@ Imports Microsoft.VisualBasic
 Namespace AllBinary
 
     Public Interface DomDocumentQueueInterface
-        Overloads Function offer(ByVal domDocumentMappingInterface As DomDocumentMappingInterface) As Boolean
+        Overloads Function offer(ByVal domDocumentMappingInterface_ As DomDocumentMappingInterface) As Boolean
         Overloads Function remove() As DomDocumentMappingInterface
     End Interface
 

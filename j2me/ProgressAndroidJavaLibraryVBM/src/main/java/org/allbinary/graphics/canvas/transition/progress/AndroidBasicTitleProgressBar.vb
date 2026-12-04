@@ -144,7 +144,7 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Sub onDisplayChangeEvent(ByVal displayChangeEvent As DisplayChangeEvent)
+        Public Overridable Overloads Sub onDisplayChangeEvent(ByVal displayChangeEvent_ As DisplayChangeEvent)
         Try
             Me.loadProgressImages()
             Me.updateCurrent()
@@ -305,32 +305,32 @@ Namespace AllBinary
     
 
         Public Overloads Sub setImages(ByVal index As Integer, ByVal lastWidth As Integer, ByVal lastHeight As Integer)
-        Dim image As Image = Me.f_image_u0
-        If Not JR.same(image, NullImage.f_NULL_IMAGE) Then
+        Dim image_ As Image = Me.f_image_u0
+        If Not JR.same(image_, NullImage.f_NULL_IMAGE) Then
             If Features.getInstance().isFeature(MainFeatureFactory.getInstance().f_FULL_SCREEN) Then
                 If JR.same(Me.f_IMAGE_u5(index), NullImage.f_NULL_IMAGE) Then
-                    Me.f_IMAGE_u5(index) = ImageScaleUtil.getInstance().createImage2(ImageCacheFactory.getInstance(), image, CSng(lastWidth), CSng(image.getWidth()), (CSng(lastHeight)) - 20, CSng(image.getHeight()), False)
+                    Me.f_IMAGE_u5(index) = ImageScaleUtil.getInstance().createImage2(ImageCacheFactory.getInstance(), image_, CSng(lastWidth), CSng(image_.getWidth()), (CSng(lastHeight)) - 20, CSng(image_.getHeight()), False)
                 End If
             Else
                 Dim nextIndex As Integer = index + 1
                 If JR.same(Me.f_IMAGE_u5(nextIndex), NullImage.f_NULL_IMAGE) Then
-                    Me.f_IMAGE_u5(nextIndex) = ImageScaleUtil.getInstance().createImage2(ImageCacheFactory.getInstance(), image, CSng(lastWidth), CSng(image.getWidth()), (CSng(lastHeight)) - 28, CSng(image.getHeight()), False)
+                    Me.f_IMAGE_u5(nextIndex) = ImageScaleUtil.getInstance().createImage2(ImageCacheFactory.getInstance(), image_, CSng(lastWidth), CSng(image_.getWidth()), (CSng(lastHeight)) - 28, CSng(image_.getHeight()), False)
                 End If
             End If
         End If
         End Sub
     
 
-        Public Overridable Overloads Sub initOpenGL(ByVal graphics As Graphics)
+        Public Overridable Overloads Sub initOpenGL(ByVal graphics_ As Graphics)
         Me.f_logUtil.putF(Me.f_commonStrings.f_START, Me, Me.f_commonStrings.f_INIT)
         Me.f_image_u0 = GameFeatureImageCacheFactory.getInstance().getWithKey(AndroidBasicTitleProgressBar.f_RESOURCE)
-        Dim preResourceImageUtil As PreResourceImageUtil = PreResourceImageUtil.getInstance()
+        Dim preResourceImageUtil_ As PreResourceImageUtil = PreResourceImageUtil.getInstance()
         Dim size As Integer = Me.f_IMAGE_u5.Length
         If True Then
         Dim index As Integer = 0
         Do While index < size
             If Not JR.same(Me.f_IMAGE_u5(index), NullImage.f_NULL_IMAGE) Then
-                Me.f_IMAGE_u5(index) = preResourceImageUtil.encapsulate(Me.f_IMAGE_u5(index))
+                Me.f_IMAGE_u5(index) = preResourceImageUtil_.encapsulate(Me.f_IMAGE_u5(index))
             End If
         jcontinue2:
             index += 1
@@ -341,17 +341,17 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overloads Overrides Sub update(ByVal graphics As Graphics)
+        Public Overloads Overrides Sub update(ByVal graphics_ As Graphics)
         Me.f_logUtil.putF(Me.f_commonStrings.f_START, Me, Me.f_commonStrings.f_UPDATE)
-        Me.initOpenGL(graphics)
+        Me.initOpenGL(graphics_)
         Me.f_image_u0 = GameFeatureImageCacheFactory.getInstance().getWithKey(AndroidBasicTitleProgressBar.f_RESOURCE)
-        Dim preResourceImageUtil As PreResourceImageUtil = PreResourceImageUtil.getInstance()
+        Dim preResourceImageUtil_ As PreResourceImageUtil = PreResourceImageUtil.getInstance()
         Dim size As Integer = Me.f_IMAGE_u5.Length
         If True Then
         Dim index As Integer = 0
         Do While index < size
             If Not JR.same(Me.f_IMAGE_u5(index), NullImage.f_NULL_IMAGE) Then
-                preResourceImageUtil.update(graphics, Me.f_IMAGE_u5(index))
+                preResourceImageUtil_.update(graphics_, Me.f_IMAGE_u5(index))
             End If
         jcontinue3:
             index += 1
@@ -362,20 +362,20 @@ Namespace AllBinary
     
 
         Public Overloads Function getImage(ByVal index As Integer) As Image
-        Dim image As Image = NullImage.f_NULL_IMAGE
+        Dim image_ As Image = NullImage.f_NULL_IMAGE
         If Features.getInstance().isFeature(MainFeatureFactory.getInstance().f_FULL_SCREEN) Then
-            image = Me.f_IMAGE_u5(index)
+            image_ = Me.f_IMAGE_u5(index)
         Else
-            image = Me.f_IMAGE_u5(index + 1)
+            image_ = Me.f_IMAGE_u5(index + 1)
         End If
-        Return image
+        Return image_
         End Function
     
 
-        Public Overloads Overrides Sub paint2(ByVal graphics As Graphics)
+        Public Overloads Overrides Sub paint2(ByVal graphics_ As Graphics)
         Try
-            Me.f_animation.paintXY(graphics, 0, 20)
-            MyBase.paint2(graphics)
+            Me.f_animation.paintXY(graphics_, 0, 20)
+            MyBase.paint2(graphics_)
         Catch jex12 As System.Exception
             Dim jt12 As Object = JR.throwable(jex12)
             If TypeOf jt12 Is JException Then

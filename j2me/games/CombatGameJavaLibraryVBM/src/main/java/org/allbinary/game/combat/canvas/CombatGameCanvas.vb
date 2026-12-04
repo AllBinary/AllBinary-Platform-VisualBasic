@@ -29,8 +29,8 @@ Namespace AllBinary
         End Sub
     
 
-        Public Sub New(ByVal cmdListener As CommandListener, ByVal gameLayerManager As AllBinaryGameLayerManager, ByVal highScoresFactoryInterface As HighScoresFactoryInterface, ByVal gameInitializationInterfaceFactoryInterface As BasicBuildGameInitializerFactory, ByVal buffered As Boolean)
-            MyBase.New(cmdListener, gameLayerManager, highScoresFactoryInterface, gameInitializationInterfaceFactoryInterface, buffered)
+        Public Sub New(ByVal cmdListener As CommandListener, ByVal gameLayerManager As AllBinaryGameLayerManager, ByVal highScoresFactoryInterface_ As HighScoresFactoryInterface, ByVal gameInitializationInterfaceFactoryInterface_ As BasicBuildGameInitializerFactory, ByVal buffered As Boolean)
+            MyBase.New(cmdListener, gameLayerManager, highScoresFactoryInterface_, gameInitializationInterfaceFactoryInterface_, buffered)
         
         End Sub
     
@@ -50,9 +50,9 @@ Namespace AllBinary
         Public Overridable Overloads Sub initConfigurablePortion(ByVal portion As Integer)
         DestroyedLayerProcessor.init()
         ProgressCanvasFactory.getInstance().addNormalPortion(portion, "Basic Processors")
-        Dim features As Features = Features.getInstance()
-        Dim gameFeatureFactory As GameFeatureFactory = GameFeatureFactory.getInstance()
-        If features.isFeature(gameFeatureFactory.f_DROPPED_ITEMS) AndAlso features.isFeature(gameFeatureFactory.f_DROPPED_ITEMS_FROM_DEATH) Then
+        Dim features_ As Features = Features.getInstance()
+        Dim gameFeatureFactory_ As GameFeatureFactory = GameFeatureFactory.getInstance()
+        If features_.isFeature(gameFeatureFactory_.f_DROPPED_ITEMS) AndAlso features_.isFeature(gameFeatureFactory_.f_DROPPED_ITEMS_FROM_DEATH) Then
             CombatGameCanvas.f_basicLayerProcessor = New BasicLayerProcessor((2) - 1) {}
             CombatGameCanvas.f_basicLayerProcessor(0) = DestroyedLayerProcessor.getInstance()
             CombatGameCanvas.f_basicLayerProcessor(1) = DropLayerProcessor.getInstance()

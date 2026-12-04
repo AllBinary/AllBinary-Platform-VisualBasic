@@ -32,7 +32,7 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Sub onInputMappingEvent(ByVal inputMappingEvent As InputMappingEvent)
+        Public Overridable Overloads Sub onInputMappingEvent(ByVal inputMappingEvent_ As InputMappingEvent)
         End Sub
     
 

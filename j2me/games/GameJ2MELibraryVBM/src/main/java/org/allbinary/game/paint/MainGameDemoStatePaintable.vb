@@ -32,9 +32,9 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overloads Overrides Sub paint(ByVal graphics As Graphics)
-        Me.f_menuPaintableInterface.paint(graphics)
-        Me.f_ownershipPaintableInterface.paint(graphics)
+        Public Overloads Overrides Sub paint(ByVal graphics_ As Graphics)
+        Me.f_menuPaintableInterface.paint(graphics_)
+        Me.f_ownershipPaintableInterface.paint(graphics_)
         End Sub
     
 

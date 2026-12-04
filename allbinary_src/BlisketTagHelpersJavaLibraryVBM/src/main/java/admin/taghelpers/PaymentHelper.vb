@@ -50,10 +50,10 @@ Namespace AllBinary
         Public Overloads Overrides Function insert() As String
         Try
             Dim success As String = "Successfully Added Payment"
-            Dim paymentEntity As PaymentEntity = PaymentEntityFactory.getInstance().getPaymentEntityInstance()
-            Dim paymentInterface As PaymentInterface = PaymentFactory.getInstance(Me.f_request)
-            paymentEntity.add(Me.f_weblisketSession.getUserName(), paymentInterface)
-            paymentEntity.setDefault(Me.f_weblisketSession.getUserName(), JR.boxInteger(paymentEntity.getLastId(Me.f_weblisketSession.getUserName())))
+            Dim paymentEntity_ As PaymentEntity = PaymentEntityFactory.getInstance().getPaymentEntityInstance()
+            Dim paymentInterface_ As PaymentInterface = PaymentFactory.getInstance(Me.f_request)
+            paymentEntity_.add(Me.f_weblisketSession.getUserName(), paymentInterface_)
+            paymentEntity_.setDefault(Me.f_weblisketSession.getUserName(), JR.boxInteger(paymentEntity_.getLastId(Me.f_weblisketSession.getUserName())))
             If LogConfigTypes.f_LOGGING.contains(LogConfigTypeFactory.getInstance().f_SQLTAGS) Then
                 Me.f_logUtil.putF(success, Me, "addPayment()")
             End If
@@ -77,8 +77,8 @@ Namespace AllBinary
         Public Overridable Overloads Function [select]() As String
         Try
             Dim success As String = "Successfully Selected Payment"
-            Dim paymentEntity As PaymentEntity = PaymentEntityFactory.getInstance().getPaymentEntityInstance()
-            paymentEntity.setDefault(Me.f_weblisketSession.getUserName(), JR.boxInteger(Me.f_value))
+            Dim paymentEntity_ As PaymentEntity = PaymentEntityFactory.getInstance().getPaymentEntityInstance()
+            paymentEntity_.setDefault(Me.f_weblisketSession.getUserName(), JR.boxInteger(Me.f_value))
             If LogConfigTypes.f_LOGGING.contains(LogConfigTypeFactory.getInstance().f_SQLTAGS) Then
                 Me.f_logUtil.putF(success, Me, "selectPayment()")
             End If
@@ -102,11 +102,11 @@ Namespace AllBinary
         Public Overloads Overrides Function delete() As String
         Try
             Dim success As String = "Successfully Removed Payment"
-            Dim paymentEntity As PaymentEntity = PaymentEntityFactory.getInstance().getPaymentEntityInstance()
-            paymentEntity.remove(Me.f_weblisketSession.getUserName(), JR.boxInteger(Me.f_value))
-            Dim paymentInterface As PaymentInterface = paymentEntity.getDefault(Me.f_weblisketSession.getUserName())
-            If paymentInterface Is Nothing Then
-                paymentEntity.setDefault(Me.f_weblisketSession.getUserName(), JR.boxInteger(paymentEntity.getLastId(Me.f_weblisketSession.getUserName())))
+            Dim paymentEntity_ As PaymentEntity = PaymentEntityFactory.getInstance().getPaymentEntityInstance()
+            paymentEntity_.remove(Me.f_weblisketSession.getUserName(), JR.boxInteger(Me.f_value))
+            Dim paymentInterface_ As PaymentInterface = paymentEntity_.getDefault(Me.f_weblisketSession.getUserName())
+            If paymentInterface_ Is Nothing Then
+                paymentEntity_.setDefault(Me.f_weblisketSession.getUserName(), JR.boxInteger(paymentEntity_.getLastId(Me.f_weblisketSession.getUserName())))
             End If
             If LogConfigTypes.f_LOGGING.contains(LogConfigTypeFactory.getInstance().f_SQLTAGS) Then
                 Me.f_logUtil.putF(success, Me, "removePayment()")
@@ -130,8 +130,8 @@ Namespace AllBinary
 
         Public Overloads Overrides Function drop() As String
         Try
-            Dim paymentEntity As PaymentEntity = PaymentEntityFactory.getInstance().getPaymentEntityInstance()
-            Dim success As String = paymentEntity.dropTable()
+            Dim paymentEntity_ As PaymentEntity = PaymentEntityFactory.getInstance().getPaymentEntityInstance()
+            Dim success As String = paymentEntity_.dropTable()
             If LogConfigTypes.f_LOGGING.contains(LogConfigTypeFactory.getInstance().f_SQLTAGS) Then
                 Me.f_logUtil.putF(success, Me, Me.f_commonStrings.f_DROP)
             End If
@@ -154,8 +154,8 @@ Namespace AllBinary
 
         Public Overloads Overrides Function create() As String
         Try
-            Dim paymentEntity As PaymentEntity = PaymentEntityFactory.getInstance().getPaymentEntityInstance()
-            Dim success As String = paymentEntity.createTable()
+            Dim paymentEntity_ As PaymentEntity = PaymentEntityFactory.getInstance().getPaymentEntityInstance()
+            Dim success As String = paymentEntity_.createTable()
             If LogConfigTypes.f_LOGGING.contains(LogConfigTypeFactory.getInstance().f_SQLTAGS) Then
                 Me.f_logUtil.putF(success, Me, "create()")
             End If

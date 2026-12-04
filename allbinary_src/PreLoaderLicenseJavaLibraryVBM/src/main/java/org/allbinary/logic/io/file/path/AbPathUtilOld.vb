@@ -48,13 +48,13 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Function getExtension(ByVal abFilePath As AbFilePath) As String
-        Return Me.getExtension(JR.toString(abFilePath))
+        Public Overridable Overloads Function getExtension(ByVal abFilePath_ As AbFilePath) As String
+        Return Me.getExtension(JR.toString(abFilePath_))
         End Function
     
 
-        Public Overridable Overloads Function getExtension(ByVal abPath As AbPath) As String
-        Return Me.getExtension(JR.toString(abPath))
+        Public Overridable Overloads Function getExtension(ByVal abPath_ As AbPath) As String
+        Return Me.getExtension(JR.toString(abPath_))
         End Function
     
 
@@ -71,13 +71,13 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Function getWithoutExtension(ByVal abFilePath As AbFilePath) As String
-        Return Me.getWithoutExtension(JR.toString(abFilePath))
+        Public Overridable Overloads Function getWithoutExtension(ByVal abFilePath_ As AbFilePath) As String
+        Return Me.getWithoutExtension(JR.toString(abFilePath_))
         End Function
     
 
-        Public Overridable Overloads Function getWithoutExtension(ByVal abPath As AbPath) As String
-        Return Me.getWithoutExtension(JR.toString(abPath))
+        Public Overridable Overloads Function getWithoutExtension(ByVal abPath_ As AbPath) As String
+        Return Me.getWithoutExtension(JR.toString(abPath_))
         End Function
     
 

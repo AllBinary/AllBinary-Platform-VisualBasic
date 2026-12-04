@@ -21,7 +21,7 @@ Imports Microsoft.VisualBasic
 Namespace AllBinary
 
     Public Interface SpriteFactoryInterface
-        Overloads Function createSprite(ByVal image As Image, ByVal frameWidth As Integer, ByVal frameHeight As Integer) As Sprite
+        Overloads Function createSprite(ByVal image_ As Image, ByVal frameWidth As Integer, ByVal frameHeight As Integer) As Sprite
     End Interface
 
 End Namespace

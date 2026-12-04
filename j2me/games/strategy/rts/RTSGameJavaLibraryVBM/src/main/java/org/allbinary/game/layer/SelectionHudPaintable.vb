@@ -56,22 +56,22 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Sub updateMeasurement(ByVal graphics As Graphics)
-        Dim commonButtons As CommonButtons = CommonButtons.getInstance()
-        Dim font As Font = graphics.getFont()
-        Me.setHeight(commonButtons.f_STANDARD_BUTTON_SIZE + font.getHeight())
+        Public Overridable Overloads Sub updateMeasurement(ByVal graphics_ As Graphics)
+        Dim commonButtons_ As CommonButtons = CommonButtons.getInstance()
+        Dim font_ As Font = graphics_.getFont()
+        Me.setHeight(commonButtons_.f_STANDARD_BUTTON_SIZE + font_.getHeight())
         Me.f_myFontProcessor = MyFontProcessor.getInstance()
         End Sub
     
 
         Public Overloads Overrides Sub update()
-        Dim commonButtons As CommonButtons = CommonButtons.getInstance()
-        Dim touchButtonLocationHelper As TouchButtonLocationHelper = New TouchButtonLocationHelper()
-        Dim displayInfoSingleton As DisplayInfoSingleton = DisplayInfoSingleton.getInstance()
-        Me.f_x = commonButtons.f_STANDARD_BUTTON_SIZE + touchButtonLocationHelper.getColumnsRemainderHalf()
+        Dim commonButtons_ As CommonButtons = CommonButtons.getInstance()
+        Dim touchButtonLocationHelper_ As TouchButtonLocationHelper = New TouchButtonLocationHelper()
+        Dim displayInfoSingleton_ As DisplayInfoSingleton = DisplayInfoSingleton.getInstance()
+        Me.f_x = commonButtons_.f_STANDARD_BUTTON_SIZE + touchButtonLocationHelper_.getColumnsRemainderHalf()
         Me.f_textX = Me.getX() + 4
-        Me.f_width = displayInfoSingleton.getLastWidth() - (Me.getX() * 2)
-        Me.f_imageX = (Me.getWidth() + touchButtonLocationHelper.getColumnsRemainderHalf()) - 10
+        Me.f_width = displayInfoSingleton_.getLastWidth() - (Me.getX() * 2)
+        Me.f_imageX = (Me.getWidth() + touchButtonLocationHelper_.getColumnsRemainderHalf()) - 10
         Me.f_myFontProcessor = Me.f_updateMyFontProcessor
         End Sub
     
@@ -89,8 +89,8 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Sub setAnimationInterface(ByVal animationInterface As Animation)
-        Me.f_animationInterface = animationInterface
+        Public Overridable Overloads Sub setAnimationInterface(ByVal animationInterface_ As Animation)
+        Me.f_animationInterface = animationInterface_
         End Sub
     
 
@@ -109,9 +109,9 @@ Namespace AllBinary
         End Function
     
 
-        Public Overloads Overrides Sub setBasicColorP(ByVal basicColor As BasicColor)
-        Me.f_basicColor = basicColor
-        Me.setColor(basicColor.intValue())
+        Public Overloads Overrides Sub setBasicColorP(ByVal basicColor_ As BasicColor)
+        Me.f_basicColor = basicColor_
+        Me.setColor(basicColor_.intValue())
         End Sub
     
 
@@ -150,12 +150,12 @@ Namespace AllBinary
         End Function
     
 
-        Public Overloads Overrides Sub paint(ByVal graphics As Graphics)
-        Me.f_myFontProcessor.process(graphics)
-        graphics.setColor(Me.f_backgroundColor)
-        graphics.drawRect(Me.getX(), Me.f_y, Me.getWidth(), Me.getHeight())
-        graphics.setColor(Me.getColor())
-        graphics.drawString(Me.getName(), Me.f_textX, Me.f_y, 0)
+        Public Overloads Overrides Sub paint(ByVal graphics_ As Graphics)
+        Me.f_myFontProcessor.process(graphics_)
+        graphics_.setColor(Me.f_backgroundColor)
+        graphics_.drawRect(Me.getX(), Me.f_y, Me.getWidth(), Me.getHeight())
+        graphics_.setColor(Me.getColor())
+        graphics_.drawString(Me.getName(), Me.f_textX, Me.f_y, 0)
         End Sub
 
         Private Sub jimpl_UpdateMyFontInterface_updateMeasurement_1(ByVal jp0 As Graphics) Implements UpdateMyFontInterface.updateMeasurement

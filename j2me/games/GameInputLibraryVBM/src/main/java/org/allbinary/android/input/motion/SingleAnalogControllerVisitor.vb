@@ -30,9 +30,9 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overloads Overrides Sub process(ByVal allbinaryLayerManager As AllBinaryLayerManager, ByVal analogLocationInputProcessor As AnalogLocationInputProcessor)
-        Dim analogLocationInput As AnalogLocationInput = AnalogLocationInputFactory.getInstance().getInstanceForPlayer(Me.f_playerInputId)
-        analogLocationInputProcessor.process(allbinaryLayerManager, analogLocationInput)
+        Public Overloads Overrides Sub process(ByVal allbinaryLayerManager_ As AllBinaryLayerManager, ByVal analogLocationInputProcessor_ As AnalogLocationInputProcessor)
+        Dim analogLocationInput_ As AnalogLocationInput = AnalogLocationInputFactory.getInstance().getInstanceForPlayer(Me.f_playerInputId)
+        analogLocationInputProcessor_.process(allbinaryLayerManager_, analogLocationInput_)
         End Sub
     End Class
 

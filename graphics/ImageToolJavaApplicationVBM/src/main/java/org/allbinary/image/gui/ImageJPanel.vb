@@ -44,20 +44,20 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Sub paint(ByVal graphics As Graphics)
+        Public Overridable Overloads Sub paint(ByVal graphics_ As Graphics)
         If Not (Me.f_isDrawn) Then
             Me.f_logUtil.putF(Me.f_commonStrings.f_START, Me, Me.f_canvasStrings.f_PAINT)
-            graphics.drawImage(Me.f_bufferedImage, 0, 0, Me.f_bufferedImage.getWidth(Nothing), Me.f_bufferedImage.getHeight(Nothing), Nothing)
+            graphics_.drawImage(Me.f_bufferedImage, 0, 0, Me.f_bufferedImage.getWidth(Nothing), Me.f_bufferedImage.getHeight(Nothing), Nothing)
             Me.f_isDrawn = True
         End If
         End Sub
     
 
         Public Overloads Sub initComponents()
-        Dim layout As GroupLayout = New GroupLayout(Me)
-        Me.setLayout(layout)
-        layout.setHorizontalGroup(layout.createParallelGroup(GroupLayout.f_Alignment.f_LEADING).addGap(0, 400, JShort.f_MAX_VALUE))
-        layout.setVerticalGroup(layout.createParallelGroup(GroupLayout.f_Alignment.f_LEADING).addGap(0, 300, JShort.f_MAX_VALUE))
+        Dim layout_ As GroupLayout = New GroupLayout(Me)
+        Me.setLayout(layout_)
+        layout_.setHorizontalGroup(layout_.createParallelGroup(GroupLayout.f_Alignment.f_LEADING).addGap(0, 400, JShort.f_MAX_VALUE))
+        layout_.setVerticalGroup(layout_.createParallelGroup(GroupLayout.f_Alignment.f_LEADING).addGap(0, 300, JShort.f_MAX_VALUE))
         End Sub
     End Class
 

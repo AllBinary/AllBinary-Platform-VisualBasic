@@ -40,9 +40,9 @@ Namespace AllBinary
         Public Shared Overloads Function getDoc() As Document
         Dim path As String = JR.str(URLGLOBALS.getWebappPath()) & JR.str(LoggingInitInfo.f_PACKAGE)
         Dim FILEABPATH As AbPath = New AbPath(path, LoggingInitInfo.f_INITFILENAME)
-        Dim file As AbFile = AbFile.createAbFileFromAbPath(FILEABPATH)
-        Dim document As Document = DomDocumentHelper.create(New AbFileLocalInputStream(file))
-        Return document
+        Dim file_ As AbFile = AbFile.createAbFileFromAbPath(FILEABPATH)
+        Dim document_ As Document = DomDocumentHelper.create(New AbFileLocalInputStream(file_))
+        Return document_
         End Function
     
 
@@ -63,8 +63,8 @@ Namespace AllBinary
 
         Public Shared Overloads Sub read()
         Try
-            Dim document As Document = LoggingInitInfo.getDoc()
-            Dim logConfigsNodeList As NodeList = document.getElementsByTagName(LogConfigsData.getInstance().f_NAME)
+            Dim document_ As Document = LoggingInitInfo.getDoc()
+            Dim logConfigsNodeList As NodeList = document_.getElementsByTagName(LogConfigsData.getInstance().f_NAME)
             Dim logConfigsNode As Node = logConfigsNodeList.item(0)
             Dim logConfigNodeVector As BasicArrayList = DomSearchHelper.getAllNodes(LogConfigData.getInstance().f_NAME, logConfigsNode.getChildNodes())
             LoggingInitInfo.f_logConfigInfoList = New BasicArrayListD()
@@ -72,8 +72,8 @@ Namespace AllBinary
             If True Then
             Dim i As Integer = 0
             Do While i < size
-                Dim node As Node = CType(logConfigNodeVector.[get](i), Node)
-                Dim logConfigInfo As LogConfig = New LogConfig(node)
+                Dim node_ As Node = CType(logConfigNodeVector.[get](i), Node)
+                Dim logConfigInfo As LogConfig = New LogConfig(node_)
                 LoggingInitInfo.f_logConfigInfoList.add(logConfigInfo)
             jcontinue1:
                 i += 1
@@ -183,8 +183,8 @@ Namespace AllBinary
 
         Public Overrides Function ToString() As String
         Try
-            Dim document As Document = LoggingInitInfo.getDoc()
-            Return XmlDocumentHelper.toString(document)
+            Dim document_ As Document = LoggingInitInfo.getDoc()
+            Return XmlDocumentHelper.toString(document_)
         Catch jex4 As System.Exception
             Dim jt4 As Object = JR.throwable(jex4)
             If TypeOf jt4 Is JException Then

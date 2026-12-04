@@ -37,19 +37,19 @@ Namespace AllBinary
         End Function
     
 
-        Public Overloads Overrides Function getEfficiencyPerLevel(ByVal buildingLayer As BuildingLayer) As Integer
+        Public Overloads Overrides Function getEfficiencyPerLevel(ByVal buildingLayer_ As BuildingLayer) As Integer
         Return 0
         End Function
     
 
-        Public Overloads Overrides Function getDamageFloaters(ByVal buildingLayer As BuildingLayer) As DamageFloaters
-        Dim damageFloaters As DamageFloaters = DamageFloaters.getInstance()
-        Me.f_damageFloatersPaintableInterface = damageFloaters
-        Return damageFloaters
+        Public Overloads Overrides Function getDamageFloaters(ByVal buildingLayer_ As BuildingLayer) As DamageFloaters
+        Dim damageFloaters_ As DamageFloaters = DamageFloaters.getInstance()
+        Me.f_damageFloatersPaintableInterface = damageFloaters_
+        Return damageFloaters_
         End Function
     
 
-        Public Overloads Overrides Function getHealthBar(ByVal buildingLayer As BuildingLayer) As Paintable
+        Public Overloads Overrides Function getHealthBar(ByVal buildingLayer_ As BuildingLayer) As Paintable
         Return NullPaintable.getInstance()
         End Function
     
@@ -59,7 +59,7 @@ Namespace AllBinary
         End Function
     
 
-        Public Overloads Overrides Function getTrackingEvent(ByVal buildingLayer As BuildingLayer) As TrackingEvent
+        Public Overloads Overrides Function getTrackingEvent(ByVal buildingLayer_ As BuildingLayer) As TrackingEvent
         Return New TrackingEvent(TrackingEventHandler.getInstance())
         End Function
     End Class

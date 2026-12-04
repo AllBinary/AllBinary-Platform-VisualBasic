@@ -27,8 +27,8 @@ Namespace AllBinary
         End Sub
     
 
-        Public Shared Overloads Sub init(ByVal classLoader As ClassLoader, ByVal pathString As String)
-        Globals.init(classLoader, pathString)
+        Public Shared Overloads Sub init(ByVal classLoader_ As ClassLoader, ByVal pathString As String)
+        Globals.init(classLoader_, pathString)
         End Sub
     End Class
 

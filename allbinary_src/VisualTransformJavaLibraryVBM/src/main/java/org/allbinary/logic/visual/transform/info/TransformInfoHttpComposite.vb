@@ -31,12 +31,12 @@ Namespace AllBinary
         End Sub
     
 
-        Public Sub New(ByVal transformInfoInterface As TransformInfoInterface)
+        Public Sub New(ByVal transformInfoInterface_ As TransformInfoInterface)
             Me.jfields_TransformInfoHttpComposite()
         If LogConfigTypes.f_LOGGING.contains(LogConfigTypeFactory.getInstance().f_VIEW) Then
-            Me.f_logUtil.putF("View Name: " & JR.str(transformInfoInterface.getName()), Me, Me.f_commonStrings.f_CONSTRUCTOR)
+            Me.f_logUtil.putF("View Name: " & JR.str(transformInfoInterface_.getName()), Me, Me.f_commonStrings.f_CONSTRUCTOR)
         End If
-        Me.f_transformInfoInterface = CType(transformInfoInterface, TransformInfoHttpInterface)
+        Me.f_transformInfoInterface = CType(transformInfoInterface_, TransformInfoHttpInterface)
         End Sub
     
 

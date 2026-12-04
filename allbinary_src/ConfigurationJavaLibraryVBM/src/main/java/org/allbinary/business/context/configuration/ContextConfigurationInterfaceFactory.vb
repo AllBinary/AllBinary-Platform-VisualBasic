@@ -37,19 +37,19 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Function getInstance(ByVal document As Document) As ContextConfigurationInterface
-        Dim contextConfigurationData As ContextConfigurationData = ContextConfigurationData.getInstance()
-        Dim contextConfigurationNode As Node = DomSearchHelper.getNode(contextConfigurationData.f_NAME, document.getChildNodes())
+        Public Overridable Overloads Function getInstance(ByVal document_ As Document) As ContextConfigurationInterface
+        Dim contextConfigurationData_ As ContextConfigurationData = ContextConfigurationData.getInstance()
+        Dim contextConfigurationNode As Node = DomSearchHelper.getNode(contextConfigurationData_.f_NAME, document_.getChildNodes())
         Return CType(New ContextConfigurationView(contextConfigurationNode).getContextConfigurationInterface(), ContextConfigurationInterface)
         End Function
     
 
         Public Overridable Overloads Function getInstance(ByVal contextName As String) As ContextConfigurationInterface
-        Dim abPath As AbPath = ContextConfigurationPathUtil.getAbPath(contextName)
-        Dim contextConfigurationData As ContextConfigurationData = ContextConfigurationData.getInstance()
-        Dim documentString As String = New CryptFileReader(contextConfigurationData.f_UNCRYPTED_EXTENSION, contextConfigurationData.f_ENCRYPTED_EXTENSION).[get](abPath)
-        Dim document As Document = DomDocumentHelper.create(documentString)
-        Return Me.getInstance(document)
+        Dim abPath_ As AbPath = ContextConfigurationPathUtil.getAbPath(contextName)
+        Dim contextConfigurationData_ As ContextConfigurationData = ContextConfigurationData.getInstance()
+        Dim documentString As String = New CryptFileReader(contextConfigurationData_.f_UNCRYPTED_EXTENSION, contextConfigurationData_.f_ENCRYPTED_EXTENSION).[get](abPath_)
+        Dim document_ As Document = DomDocumentHelper.create(documentString)
+        Return Me.getInstance(document_)
         End Function
     End Class
 

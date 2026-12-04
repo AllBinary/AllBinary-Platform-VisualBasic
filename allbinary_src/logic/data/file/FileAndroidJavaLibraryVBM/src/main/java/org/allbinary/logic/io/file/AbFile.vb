@@ -30,8 +30,8 @@ Namespace AllBinary
         End Sub
     
 
-        Public Shared Overloads Function createAbFileWithChild(ByVal file As AbFile, ByVal childPathName As String) As AbFile
-        Return New AbFile(New File(file.getFile(), childPathName))
+        Public Shared Overloads Function createAbFileWithChild(ByVal file_ As AbFile, ByVal childPathName As String) As AbFile
+        Return New AbFile(New File(file_.getFile(), childPathName))
         End Function
     
 
@@ -45,8 +45,8 @@ Namespace AllBinary
         End Function
     
 
-        Public Shared Overloads Function createAbFileFromAbPath(ByVal abPath As AbPath) As AbFile
-        Return New AbFile(New File(abPath.toFileSystemString()))
+        Public Shared Overloads Function createAbFileFromAbPath(ByVal abPath_ As AbPath) As AbFile
+        Return New AbFile(New File(abPath_.toFileSystemString()))
         End Function
     
 
@@ -55,8 +55,8 @@ Namespace AllBinary
         End Function
     
 
-        Public Sub New(ByVal file As File)
-        Me.f_file = file
+        Public Sub New(ByVal file_ As File)
+        Me.f_file = file_
         End Sub
     
 

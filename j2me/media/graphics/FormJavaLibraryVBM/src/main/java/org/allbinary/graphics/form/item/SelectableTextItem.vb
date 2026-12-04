@@ -24,8 +24,8 @@ Namespace AllBinary
         Inherits ABTextItem
     
 
-        Public Sub New(ByVal label As String, ByVal layout As Integer, ByVal altText As String, ByVal backgroundBasicColor As BasicColor, ByVal foregroundBasicColor As BasicColor)
-            MyBase.New(label, layout, altText, backgroundBasicColor, foregroundBasicColor)
+        Public Sub New(ByVal label As String, ByVal layout_ As Integer, ByVal altText As String, ByVal backgroundBasicColor As BasicColor, ByVal foregroundBasicColor As BasicColor)
+            MyBase.New(label, layout_, altText, backgroundBasicColor, foregroundBasicColor)
         
         End Sub
     
@@ -35,13 +35,13 @@ Namespace AllBinary
         End Function
     
 
-        Public Overloads Overrides Sub paintXY(ByVal graphics As Graphics, ByVal x As Integer, ByVal y As Integer)
-        Me.f_myFontProcessor.process(graphics)
+        Public Overloads Overrides Sub paintXY(ByVal graphics_ As Graphics, ByVal x As Integer, ByVal y As Integer)
+        Me.f_myFontProcessor.process(graphics_)
         Dim stringComponent As ABStringComponent = Me.getLabelStringComponent()
         If stringComponent IsNot Nothing Then
-            graphics.setColor(stringComponent.getForegroundBasicColor().intValue())
+            graphics_.setColor(stringComponent.getForegroundBasicColor().intValue())
         End If
-        graphics.drawString(Me.getLabel(), x + 2, y, 0)
+        graphics_.drawString(Me.getLabel(), x + 2, y, 0)
         End Sub
     End Class
 

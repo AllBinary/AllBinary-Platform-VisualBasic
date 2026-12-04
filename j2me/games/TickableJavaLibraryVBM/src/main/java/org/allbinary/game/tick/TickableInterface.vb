@@ -22,7 +22,7 @@ Namespace AllBinary
 
     Public Interface TickableInterface
         Inherits NamedInterface
-        Overloads Sub processTick(ByVal allBinaryLayerManager As AllBinaryLayerManager)
+        Overloads Sub processTick(ByVal allBinaryLayerManager_ As AllBinaryLayerManager)
     End Interface
 
 End Namespace

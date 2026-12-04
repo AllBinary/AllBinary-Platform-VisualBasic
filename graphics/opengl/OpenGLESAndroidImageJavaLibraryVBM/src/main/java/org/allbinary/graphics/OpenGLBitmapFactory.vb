@@ -31,18 +31,18 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Function createBitmap(ByVal width As Integer, ByVal height As Integer, ByVal config As OpenGLBitmapConfig) As OpenGLBitmap
-        Return New OpenGLBitmap(Bitmap.createBitmap(width, height, config.f_bitmapConfig))
+        Public Overridable Overloads Function createBitmap(ByVal width As Integer, ByVal height As Integer, ByVal config_ As OpenGLBitmapConfig) As OpenGLBitmap
+        Return New OpenGLBitmap(Bitmap.createBitmap(width, height, config_.f_bitmapConfig))
         End Function
     
 
-        Public Overridable Overloads Function decodeStream(ByVal inputStream As InputStream) As OpenGLBitmap
-        Return New OpenGLBitmap(BitmapFactory.decodeStream(inputStream))
+        Public Overridable Overloads Function decodeStream(ByVal inputStream_ As InputStream) As OpenGLBitmap
+        Return New OpenGLBitmap(BitmapFactory.decodeStream(inputStream_))
         End Function
     
 
-        Public Overloads Overrides Function createBitmap(ByVal image As Image) As PlatformBitmapBase
-        Return New OpenGLBitmap((CType(image, AndroidImageInterface)).getBitmap())
+        Public Overloads Overrides Function createBitmap(ByVal image_ As Image) As PlatformBitmapBase
+        Return New OpenGLBitmap((CType(image_, AndroidImageInterface)).getBitmap())
         End Function
     End Class
 

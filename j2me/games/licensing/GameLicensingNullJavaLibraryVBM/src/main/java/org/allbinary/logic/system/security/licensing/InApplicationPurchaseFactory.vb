@@ -65,16 +65,16 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Sub purchase(ByVal lockableFeature As LockableFeature)
+        Public Overridable Overloads Sub purchase(ByVal lockableFeature_ As LockableFeature)
         End Sub
     
 
-        Public Overridable Overloads Function isPurchased(ByVal lockableFeature As LockableFeature) As Boolean
+        Public Overridable Overloads Function isPurchased(ByVal lockableFeature_ As LockableFeature) As Boolean
         Return False
         End Function
     
 
-        Public Overridable Overloads Sub add(ByVal lockableFeature As LockableFeature)
+        Public Overridable Overloads Sub add(ByVal lockableFeature_ As LockableFeature)
         End Sub
     
 

@@ -138,18 +138,18 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Function getParamsNode(ByVal document As Document) As Node
-        Dim paramsNode As Node = ModDomHelper.createNameValueNodes(document, SearchData.f_PARAMS, SearchData.f_PARAMS)
-        paramsNode.appendChild(Me.getFieldsNode(document))
-        paramsNode.appendChild(Me.getOrderNode(document))
-        paramsNode.appendChild(Me.getSortByNode(document))
-        paramsNode.appendChild(Me.getLengthNode(document))
+        Public Overridable Overloads Function getParamsNode(ByVal document_ As Document) As Node
+        Dim paramsNode As Node = ModDomHelper.createNameValueNodes(document_, SearchData.f_PARAMS, SearchData.f_PARAMS)
+        paramsNode.appendChild(Me.getFieldsNode(document_))
+        paramsNode.appendChild(Me.getOrderNode(document_))
+        paramsNode.appendChild(Me.getSortByNode(document_))
+        paramsNode.appendChild(Me.getLengthNode(document_))
         Return paramsNode
         End Function
     
 
-        Public Overloads Function getFieldsNode(ByVal document As Document) As Node
-        Dim fieldsNode As Node = ModDomHelper.createNameValueNodes(document, SearchData.f_FIELDS, JR.toString(JR.boxInteger(Me.f_columnsAndSearchValues.size())))
+        Public Overloads Function getFieldsNode(ByVal document_ As Document) As Node
+        Dim fieldsNode As Node = ModDomHelper.createNameValueNodes(document_, SearchData.f_FIELDS, JR.toString(JR.boxInteger(Me.f_columnsAndSearchValues.size())))
         Dim [set] As [Set] = Me.f_columnsAndSearchValues.keySet()
         Dim searchValueArray As Object() = [set].toArray()
         Dim size As Integer = searchValueArray.Length
@@ -158,7 +158,7 @@ Namespace AllBinary
         Do While index < size
             Dim key As String = CType(searchValueArray(index), String)
             Dim searchValue As String = CType(Me.f_columnsAndSearchValues.[get](key), String)
-            fieldsNode.appendChild(ModDomHelper.createNameValueNodes(document, SearchData.f_FIELD, key, ToDomHelper.convertNull(searchValue)))
+            fieldsNode.appendChild(ModDomHelper.createNameValueNodes(document_, SearchData.f_FIELD, key, ToDomHelper.convertNull(searchValue)))
         jcontinue2:
             index += 1
         Loop
@@ -168,18 +168,18 @@ Namespace AllBinary
         End Function
     
 
-        Public Overloads Function getOrderNode(ByVal document As Document) As Node
-        Return ModDomHelper.createNameValueNodes(document, SearchData.f_ORDER, ToDomHelper.convertNull(Me.getOrder()))
+        Public Overloads Function getOrderNode(ByVal document_ As Document) As Node
+        Return ModDomHelper.createNameValueNodes(document_, SearchData.f_ORDER, ToDomHelper.convertNull(Me.getOrder()))
         End Function
     
 
-        Public Overloads Function getSortByNode(ByVal document As Document) As Node
-        Return ModDomHelper.createNameValueNodes(document, SearchData.f_SORTBY, ToDomHelper.convertNull(Me.getSortBy()))
+        Public Overloads Function getSortByNode(ByVal document_ As Document) As Node
+        Return ModDomHelper.createNameValueNodes(document_, SearchData.f_SORTBY, ToDomHelper.convertNull(Me.getSortBy()))
         End Function
     
 
-        Public Overloads Function getLengthNode(ByVal document As Document) As Node
-        Return ModDomHelper.createNameValueNodes(document, SearchData.f_LENGTH, ToDomHelper.convertNull(Me.getLength()))
+        Public Overloads Function getLengthNode(ByVal document_ As Document) As Node
+        Return ModDomHelper.createNameValueNodes(document_, SearchData.f_LENGTH, ToDomHelper.convertNull(Me.getLength()))
         End Function
     End Class
 

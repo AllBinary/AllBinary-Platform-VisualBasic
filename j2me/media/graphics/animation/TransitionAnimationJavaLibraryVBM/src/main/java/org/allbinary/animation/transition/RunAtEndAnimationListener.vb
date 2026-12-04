@@ -25,8 +25,8 @@ Namespace AllBinary
         Public f_runnable As Runnable
     
 
-        Public Sub New(ByVal runnable As Runnable)
-        Me.f_runnable = runnable
+        Public Sub New(ByVal runnable_ As Runnable)
+        Me.f_runnable = runnable_
         End Sub
     
 

@@ -45,9 +45,9 @@ Namespace AllBinary
 
         Public Overridable Overloads Function getInstance(ByVal abeClientInformation As AbeClientInformationInterface, ByVal templateName As String, ByVal propertiesHashMap As HashMap, ByVal pageContext As PageContext) As TransformTemplateInterface
         Try
-            Dim transformInfoEntity As TransformInfoEntity = TransformInfoEntityBuilder.getInstance()
-            Dim transformInfoInterface As TransformInfoInterface = transformInfoEntity.[get](templateName, propertiesHashMap, pageContext)
-            Return CType(TransformInfoObjectFactory.getInstance().getInstance(abeClientInformation, transformInfoInterface), TransformTemplateInterface)
+            Dim transformInfoEntity_ As TransformInfoEntity = TransformInfoEntityBuilder.getInstance()
+            Dim transformInfoInterface_ As TransformInfoInterface = transformInfoEntity_.[get](templateName, propertiesHashMap, pageContext)
+            Return CType(TransformInfoObjectFactory.getInstance().getInstance(abeClientInformation, transformInfoInterface_), TransformTemplateInterface)
         Catch jex1 As System.Exception
             Dim jt1 As Object = JR.throwable(jex1)
             If TypeOf jt1 Is JException Then

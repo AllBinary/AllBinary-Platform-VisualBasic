@@ -71,12 +71,12 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overloads Overrides Sub removeListenerSingleThreaded(ByVal eventListenerInterface As EventListenerInterface)
-        MyBase.removeListenerSingleThreaded(eventListenerInterface)
+        Public Overloads Overrides Sub removeListenerSingleThreaded(ByVal eventListenerInterface_ As EventListenerInterface)
+        MyBase.removeListenerSingleThreaded(eventListenerInterface_)
         If True Then
         Dim index As Integer = UpGameKeyEventHandler.f_instanceArray.Length - 1
         Do While index >= 0
-            UpGameKeyEventHandler.f_instanceArray(index).removeListenerSingleThreaded(eventListenerInterface)
+            UpGameKeyEventHandler.f_instanceArray(index).removeListenerSingleThreaded(eventListenerInterface_)
         jcontinue2:
             index -= 1
         Loop
@@ -85,12 +85,12 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overloads Overrides Sub removeListener(ByVal eventListenerInterface As EventListenerInterface)
-        MyBase.removeListener(eventListenerInterface)
+        Public Overloads Overrides Sub removeListener(ByVal eventListenerInterface_ As EventListenerInterface)
+        MyBase.removeListener(eventListenerInterface_)
         If True Then
         Dim index As Integer = UpGameKeyEventHandler.f_instanceArray.Length - 1
         Do While index >= 0
-            UpGameKeyEventHandler.f_instanceArray(index).removeListener(eventListenerInterface)
+            UpGameKeyEventHandler.f_instanceArray(index).removeListener(eventListenerInterface_)
         jcontinue3:
             index -= 1
         Loop

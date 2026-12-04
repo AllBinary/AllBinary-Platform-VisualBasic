@@ -22,7 +22,7 @@ Namespace AllBinary
 
     Public Interface ImageComparisonResultsListener
         Inherits BasicEventListenerInterface
-        Overloads Sub onImageComparisonResultsEvent(ByVal imageComparisonResultsEvent As ImageComparisonResultsEvent)
+        Overloads Sub onImageComparisonResultsEvent(ByVal imageComparisonResultsEvent_ As ImageComparisonResultsEvent)
     End Interface
 
 End Namespace

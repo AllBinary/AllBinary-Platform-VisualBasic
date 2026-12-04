@@ -38,7 +38,7 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Sub processInput(ByVal layerManager As AllBinaryLayerManager)
+        Public Overridable Overloads Sub processInput(ByVal layerManager_ As AllBinaryLayerManager)
         Throw JR.toThrow(New JRuntimeException())
         End Sub
     
@@ -78,12 +78,12 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Sub onDestroyed(ByVal destroyedEvent As DestroyedEvent)
+        Public Overridable Overloads Sub onDestroyed(ByVal destroyedEvent_ As DestroyedEvent)
         Throw JR.toThrow(New JRuntimeException())
         End Sub
     
 
-        Public Overridable Overloads Sub processTick(ByVal allBinaryLayerManager As AllBinaryLayerManager)
+        Public Overridable Overloads Sub processTick(ByVal allBinaryLayerManager_ As AllBinaryLayerManager)
         Throw JR.toThrow(New JRuntimeException())
         End Sub
     
@@ -98,7 +98,7 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Sub add(ByVal sound As Sound)
+        Public Overridable Overloads Sub add(ByVal sound_ As Sound)
         Throw JR.toThrow(New JRuntimeException())
         End Sub
     

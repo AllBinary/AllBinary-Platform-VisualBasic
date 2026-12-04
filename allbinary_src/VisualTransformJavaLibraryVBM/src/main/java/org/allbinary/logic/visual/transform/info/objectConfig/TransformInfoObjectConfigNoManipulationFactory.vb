@@ -43,18 +43,18 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Function getInstance(ByVal transformInfoInterface As TransformInfoInterface, ByVal objectConfigFileAbPath As AbPath) As TransformInfoObjectConfigInterface
+        Public Overridable Overloads Function getInstance(ByVal transformInfoInterface_ As TransformInfoInterface, ByVal objectConfigFileAbPath As AbPath) As TransformInfoObjectConfigInterface
         Try
-            Dim transformInfoObjectConfigData As TransformInfoObjectConfigData = TransformInfoObjectConfigData.getInstance()
-            Dim data As String = New CryptFileReader(transformInfoObjectConfigData.f_UNCRYPTED_EXTENSION, transformInfoObjectConfigData.getInstance().f_ENCRYPTED_EXTENSION).[get](objectConfigFileAbPath)
-            Return New TransformInfoObjectConfig(transformInfoInterface, DomDocumentHelper.create(data))
+            Dim transformInfoObjectConfigData_ As TransformInfoObjectConfigData = TransformInfoObjectConfigData.getInstance()
+            Dim data As String = New CryptFileReader(transformInfoObjectConfigData_.f_UNCRYPTED_EXTENSION, transformInfoObjectConfigData_.getInstance().f_ENCRYPTED_EXTENSION).[get](objectConfigFileAbPath)
+            Return New TransformInfoObjectConfig(transformInfoInterface_, DomDocumentHelper.create(data))
         Catch jex1 As System.Exception
             Dim jt1 As Object = JR.throwable(jex1)
             If TypeOf jt1 Is JException Then
                 Dim e As JException = jt1
-            Dim commonStrings As CommonStrings = CommonStrings.getInstance()
+            Dim commonStrings_ As CommonStrings = CommonStrings.getInstance()
             If LogConfigTypes.f_LOGGING.contains(LogConfigTypeFactory.getInstance().f_VIEWERROR) Then
-                Me.f_logUtil.put("Could Not Load Object Config", Me, commonStrings.f_GET_INSTANCE, e)
+                Me.f_logUtil.put("Could Not Load Object Config", Me, commonStrings_.f_GET_INSTANCE, e)
             End If
             Throw JR.toThrow(e)
             Else

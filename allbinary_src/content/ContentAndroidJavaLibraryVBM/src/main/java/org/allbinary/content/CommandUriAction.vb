@@ -44,21 +44,21 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Sub add(ByVal command As Command, ByVal url As String)
-        Me.f_hashtable.put(command, url)
+        Public Overridable Overloads Sub add(ByVal command_ As Command, ByVal url As String)
+        Me.f_hashtable.put(command_, url)
         End Sub
     
 
-        Public Overridable Overloads Sub process(ByVal command As Command)
+        Public Overridable Overloads Sub process(ByVal command_ As Command)
         Try
-            Dim intent As Intent = Me.getIntent(command)
+            Dim intent As Intent = Me.getIntent(command_)
             ResourceUtil.getInstance().getContext().startActivity(intent)
         Catch jex1 As System.Exception
             Dim jt1 As Object = JR.throwable(jex1)
             If TypeOf jt1 Is JException Then
                 Dim e As JException = jt1
-            Dim commonStrings As CommonStrings = CommonStrings.getInstance()
-            Me.f_logUtil.put(commonStrings.f_EXCEPTION, Me, commonStrings.f_PROCESS, e)
+            Dim commonStrings_ As CommonStrings = CommonStrings.getInstance()
+            Me.f_logUtil.put(commonStrings_.f_EXCEPTION, Me, commonStrings_.f_PROCESS, e)
             Else
                 Throw
             End If
@@ -66,8 +66,8 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Function getIntent(ByVal command As Command) As Intent
-        Dim url As String = CType(Me.f_hashtable.[get](command), String)
+        Public Overridable Overloads Function getIntent(ByVal command_ As Command) As Intent
+        Dim url As String = CType(Me.f_hashtable.[get](command_), String)
         Dim uri As Uri = Uri.parse(url)
         Dim intent As Intent = New Intent(Intent.f_ACTION_VIEW, uri)
         Return intent

@@ -32,9 +32,9 @@ Namespace AllBinary
     
 
         Public Overridable Overloads Function transform() As String
-        Dim inputStream As AbFileLocalInputStream = New AbFileLocalInputStream(AbFile.createAbFileFromAbPath(Me.f_xsltFilePath))
-        Dim document As Document = DomDocumentHelper.create(New AbFileLocalInputStream(AbFile.createAbFileFromAbPath(Me.f_dataFilePath)))
-        Dim result As String = XslHelper.getInstance().translate(New StreamSource(inputStream), New StreamSource(New StringBufferInputStream(XmlDocumentHelper.toString(document))))
+        Dim inputStream_ As AbFileLocalInputStream = New AbFileLocalInputStream(AbFile.createAbFileFromAbPath(Me.f_xsltFilePath))
+        Dim document_ As Document = DomDocumentHelper.create(New AbFileLocalInputStream(AbFile.createAbFileFromAbPath(Me.f_dataFilePath)))
+        Dim result As String = XslHelper.getInstance().translate(New StreamSource(inputStream_), New StreamSource(New StringBufferInputStream(XmlDocumentHelper.toString(document_))))
         Return result
         End Function
     End Class

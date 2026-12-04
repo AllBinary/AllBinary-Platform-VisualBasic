@@ -38,23 +38,23 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Sub process(ByVal remoteHighScores As RemoteHighScores, ByVal abeClientInformation As AbeClientInformationInterface, ByVal highScore As HighScore)
+        Public Overridable Overloads Sub process(ByVal remoteHighScores_ As RemoteHighScores, ByVal abeClientInformation As AbeClientInformationInterface, ByVal highScore_ As HighScore)
         Try
             Me.f_logUtil.putF("Begin Remote HighScores Submission", Me, Me.f_commonStrings.f_PROCESS)
-            Dim gameInfoData As GameInfoData = GameInfoData.getInstance()
-            Dim hashtable As ABHashtable = abeClientInformation.toHashtable()
-            HashtableUtil.getInstance().putAll(highScore.getGameInfo().toHashtable(), hashtable)
-            hashtable.put(RemoteHighScoresData.getInstance().f_CUSTOMER_USER_NAME, "None")
-            hashtable.put(RemoteHighScoresData.getInstance().f_DISPLAY_NAME, highScore.getName())
-            hashtable.put(gameInfoData.f_SOFTWARE_INFORMATION, JR.toString(remoteHighScores.getSoftwareInformation()))
-            hashtable.put(remoteHighScores.f_ASCENDING_u9, JR.toString(remoteHighScores.getAscending()))
-            Dim displayInfoSingleton As DisplayInfoSingleton = DisplayInfoSingleton.getInstance()
-            hashtable.put(displayInfoSingleton.f_ORIENTATION, BooleanFactory.getInstance().toStringb(displayInfoSingleton.isPortrait()))
-            hashtable.put(RemoteHighScoresData.getInstance().f_GAME_CONFIGURATION, JR.toString(GameConfigurationCentral.getInstance()))
-            hashtable.put(RemoteHighScoresData.getInstance().f_SCORE, JLong.toString(highScore.getScore()))
+            Dim gameInfoData_ As GameInfoData = GameInfoData.getInstance()
+            Dim hashtable_ As ABHashtable = abeClientInformation.toHashtable()
+            HashtableUtil.getInstance().putAll(highScore_.getGameInfo().toHashtable(), hashtable_)
+            hashtable_.put(RemoteHighScoresData.getInstance().f_CUSTOMER_USER_NAME, "None")
+            hashtable_.put(RemoteHighScoresData.getInstance().f_DISPLAY_NAME, highScore_.getName())
+            hashtable_.put(gameInfoData_.f_SOFTWARE_INFORMATION, JR.toString(remoteHighScores_.getSoftwareInformation()))
+            hashtable_.put(remoteHighScores_.f_ASCENDING_u9, JR.toString(remoteHighScores_.getAscending()))
+            Dim displayInfoSingleton_ As DisplayInfoSingleton = DisplayInfoSingleton.getInstance()
+            hashtable_.put(displayInfoSingleton_.f_ORIENTATION, BooleanFactory.getInstance().toStringb(displayInfoSingleton_.isPortrait()))
+            hashtable_.put(RemoteHighScoresData.getInstance().f_GAME_CONFIGURATION, JR.toString(GameConfigurationCentral.getInstance()))
+            hashtable_.put(RemoteHighScoresData.getInstance().f_SCORE, JLong.toString(highScore_.getScore()))
             If XmlRpcAbeClient.f_isOnline Then
-                Dim resultHashtable As ABHashtable = CType(New XmlRpcRemoteHighScoresClient(abeClientInformation, "highscoresubmissionservicessl.php", "HighScoreSubmissionService.process").[get](hashtable, Me.f_noCrypt), ABHashtable)
-                remoteHighScores.update(resultHashtable)
+                Dim resultHashtable As ABHashtable = CType(New XmlRpcRemoteHighScoresClient(abeClientInformation, "highscoresubmissionservicessl.php", "HighScoreSubmissionService.process").[get](hashtable_, Me.f_noCrypt), ABHashtable)
+                remoteHighScores_.update(resultHashtable)
             End If
         Catch jex1 As System.Exception
             Dim jt1 As Object = JR.throwable(jex1)

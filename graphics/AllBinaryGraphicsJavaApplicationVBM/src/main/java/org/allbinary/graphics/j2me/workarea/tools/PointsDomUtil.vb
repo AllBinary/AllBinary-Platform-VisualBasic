@@ -52,10 +52,10 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Function toDom(ByVal canvasDom As CanvasDom, ByVal pointVector As BasicArrayList) As Node
-        Dim tempPointVector As BasicArrayList = PointsUtil.getInstance().doTransforms(pointVector, JR.boxDouble(canvasDom.getAngle()), PointFactory.getInstance().createXY(canvasDom.getDimension().getWidth(), canvasDom.getDimension().getHeight()))
-        Dim document As Document = WorkAreaJPanel.getDocument()
-        Dim linesNode As Node = CType(document.createElement(Me.f_LINES), Node)
+        Public Overridable Overloads Function toDom(ByVal canvasDom_ As CanvasDom, ByVal pointVector As BasicArrayList) As Node
+        Dim tempPointVector As BasicArrayList = PointsUtil.getInstance().doTransforms(pointVector, JR.boxDouble(canvasDom_.getAngle()), PointFactory.getInstance().createXY(canvasDom_.getDimension().getWidth(), canvasDom_.getDimension().getHeight()))
+        Dim document_ As Document = WorkAreaJPanel.getDocument()
+        Dim linesNode As Node = CType(document_.createElement(Me.f_LINES), Node)
         Dim size2 As Integer = tempPointVector.size()
         Dim size As Integer = pointVector.size()
         Dim firstPoint As GPoint = Nothing
@@ -67,7 +67,7 @@ Namespace AllBinary
             index += 1
         End If
         Do While (index < size) AndAlso (index < size2)
-            Dim lineNode As Node = CType(document.createElement(Me.f_LINE), Node)
+            Dim lineNode As Node = CType(document_.createElement(Me.f_LINE), Node)
             Dim rotatedSecondPoint As GPoint = CType(tempPointVector.[get](index), GPoint)
             Dim secondPoint As GPoint = CType(pointVector.[get](index), GPoint)
             Dim pointOneNode As Node = Me.getPointNode(firstPoint, Me.f_POINTONE)
@@ -89,14 +89,14 @@ Namespace AllBinary
         End Function
     
 
-        Public Overloads Function getPointNode(ByVal point As GPoint, ByVal pointName As String) As Node
-        Dim document As Document = WorkAreaJPanel.getDocument()
-        Dim pointNode As Node = CType(document.createElement(pointName), Node)
-        Dim xNode As Node = CType(document.createElement(PositionStrings.getInstance().f_X), Node)
-        Dim xTextNode As Node = CType(document.createTextNode(JInteger.toString(point.getX())), Node)
+        Public Overloads Function getPointNode(ByVal point_ As GPoint, ByVal pointName As String) As Node
+        Dim document_ As Document = WorkAreaJPanel.getDocument()
+        Dim pointNode As Node = CType(document_.createElement(pointName), Node)
+        Dim xNode As Node = CType(document_.createElement(PositionStrings.getInstance().f_X), Node)
+        Dim xTextNode As Node = CType(document_.createTextNode(JInteger.toString(point_.getX())), Node)
         xNode.appendChild(xTextNode)
-        Dim yNode As Node = CType(document.createElement(PositionStrings.getInstance().f_Y), Node)
-        Dim yTextNode As Node = CType(document.createTextNode(JInteger.toString(point.getY())), Node)
+        Dim yNode As Node = CType(document_.createElement(PositionStrings.getInstance().f_Y), Node)
+        Dim yTextNode As Node = CType(document_.createTextNode(JInteger.toString(point_.getY())), Node)
         yNode.appendChild(yTextNode)
         pointNode.appendChild(xNode)
         pointNode.appendChild(yNode)

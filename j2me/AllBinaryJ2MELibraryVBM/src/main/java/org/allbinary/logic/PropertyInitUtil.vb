@@ -32,9 +32,9 @@ Namespace AllBinary
     
 
         Public Shared Overloads Function getInstance(ByVal value As Integer) As PropertyInitUtil
-        Dim commonStrings As CommonStrings = CommonStrings.getInstance()
-        Dim logUtil As LogUtil = LogUtil.getInstance()
-        logUtil.putF(JR.toString(New StringMaker().append("PropertyInitUtil: ").appendint(value)), logUtil, commonStrings.f_CONSTRUCTOR)
+        Dim commonStrings_ As CommonStrings = CommonStrings.getInstance()
+        Dim logUtil_ As LogUtil = LogUtil.getInstance()
+        logUtil_.putF(JR.toString(New StringMaker().append("PropertyInitUtil: ").appendint(value)), logUtil_, commonStrings_.f_CONSTRUCTOR)
         Return PropertyInitUtil.f_instance
         End Function
     End Class

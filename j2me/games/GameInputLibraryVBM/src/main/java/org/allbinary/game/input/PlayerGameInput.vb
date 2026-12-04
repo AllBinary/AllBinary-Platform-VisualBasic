@@ -39,34 +39,34 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Sub onPressGameKeyEvent(ByVal gameKeyEvent As GameKeyEvent)
-        Me.add(gameKeyEvent)
-        Me.addForRemoval(gameKeyEvent)
+        Public Overridable Overloads Sub onPressGameKeyEvent(ByVal gameKeyEvent_ As GameKeyEvent)
+        Me.add(gameKeyEvent_)
+        Me.addForRemoval(gameKeyEvent_)
         End Sub
     
 
-        Public Overridable Overloads Sub onDownGameKeyEvent(ByVal gameKeyEvent As GameKeyEvent)
-        Me.add(gameKeyEvent)
+        Public Overridable Overloads Sub onDownGameKeyEvent(ByVal gameKeyEvent_ As GameKeyEvent)
+        Me.add(gameKeyEvent_)
         End Sub
     
 
-        Public Overridable Overloads Sub onDownKeyEvent(ByVal gameKeyEvent As GameKeyEvent)
-        Me.add(gameKeyEvent)
-        Me.addForRemoval(gameKeyEvent)
+        Public Overridable Overloads Sub onDownKeyEvent(ByVal gameKeyEvent_ As GameKeyEvent)
+        Me.add(gameKeyEvent_)
+        Me.addForRemoval(gameKeyEvent_)
         End Sub
     
 
-        Public Overridable Overloads Sub onDownKey(ByVal gameKeyEvent As Object)
-        PreLogUtil.put(JR.toString(New StringMaker().append(CommonLabels.getInstance().f_START_LABEL).append(JR.toString(gameKeyEvent))), Me, Me.f_gameInputStrings.f_ON_DOWN_GAME_KEY)
+        Public Overridable Overloads Sub onDownKey(ByVal gameKeyEvent_ As Object)
+        PreLogUtil.put(JR.toString(New StringMaker().append(CommonLabels.getInstance().f_START_LABEL).append(JR.toString(gameKeyEvent_))), Me, Me.f_gameInputStrings.f_ON_DOWN_GAME_KEY)
         End Sub
     
 
-        Public Overridable Overloads Sub onUpGameKeyEvent(ByVal gameKeyEvent As GameKeyEvent)
-        Me.addForRemoval(gameKeyEvent)
+        Public Overridable Overloads Sub onUpGameKeyEvent(ByVal gameKeyEvent_ As GameKeyEvent)
+        Me.addForRemoval(gameKeyEvent_)
         End Sub
     
 
-        Public Overridable Overloads Sub onUpKeyEvent(ByVal gameKeyEvent As Object)
+        Public Overridable Overloads Sub onUpKeyEvent(ByVal gameKeyEvent_ As Object)
         End Sub
     
 

@@ -26,8 +26,8 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Function getInstance(ByVal numberOfEnemiesLeft As Integer, ByVal artificialIntelligenceInterface As ArtificialIntelligenceInterface(), ByVal ownerLayerInterface As AllBinaryLayer, ByVal gameInput As GameInput) As ArtificialIntelligenceInterface
-        Return New NumberLayersSequenceAI(numberOfEnemiesLeft, artificialIntelligenceInterface, ownerLayerInterface, gameInput)
+        Public Overridable Overloads Function getInstance(ByVal numberOfEnemiesLeft As Integer, ByVal artificialIntelligenceInterface_ As ArtificialIntelligenceInterface(), ByVal ownerLayerInterface As AllBinaryLayer, ByVal gameInput_ As GameInput) As ArtificialIntelligenceInterface
+        Return New NumberLayersSequenceAI(numberOfEnemiesLeft, artificialIntelligenceInterface_, ownerLayerInterface, gameInput_)
         End Function
     End Class
 

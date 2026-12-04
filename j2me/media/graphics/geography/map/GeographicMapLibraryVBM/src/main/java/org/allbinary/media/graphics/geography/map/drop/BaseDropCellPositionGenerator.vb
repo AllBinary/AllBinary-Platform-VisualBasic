@@ -32,16 +32,16 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Sub update(ByVal allBinaryGameLayerManager As AllBinaryGameLayerManager, ByVal geographicMapInterface As BasicGeographicMap)
+        Public Overridable Overloads Sub update(ByVal allBinaryGameLayerManager_ As AllBinaryGameLayerManager, ByVal geographicMapInterface_ As BasicGeographicMap)
         End Sub
     
 
-        Public Overridable Overloads Function isDropAllowedAt(ByVal geographicMapCellPosition As GeographicMapCellPosition) As Boolean
+        Public Overridable Overloads Function isDropAllowedAt(ByVal geographicMapCellPosition_ As GeographicMapCellPosition) As Boolean
         Return True
         End Function
     
 
-        Public Overridable Overloads Sub processTick(ByVal allBinaryLayerManager As AllBinaryLayerManager)
+        Public Overridable Overloads Sub processTick(ByVal allBinaryLayerManager_ As AllBinaryLayerManager)
         End Sub
 
         Private Function jimpl_DropCellPositionGeneratorInterface_getName_1() As String Implements DropCellPositionGeneratorInterface.getName

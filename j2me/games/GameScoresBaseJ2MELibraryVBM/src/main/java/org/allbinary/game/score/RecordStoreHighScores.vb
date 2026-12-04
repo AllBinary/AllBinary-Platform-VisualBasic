@@ -47,23 +47,23 @@ Namespace AllBinary
         End Sub
     
 
-        Public Sub New(ByVal abeClientInformation As AbeClientInformationInterface, ByVal gameInfo As GameInfo, ByVal name As String, ByVal heading As String, ByVal columnTwoHeading As String, ByVal recordComparatorInterface As RecordComparator)
+        Public Sub New(ByVal abeClientInformation As AbeClientInformationInterface, ByVal gameInfo_ As GameInfo, ByVal name As String, ByVal heading As String, ByVal columnTwoHeading As String, ByVal recordComparatorInterface As RecordComparator)
             MyBase.New(name, heading, columnTwoHeading)
             Me.jfields_RecordStoreHighScores()
         
         Me.f_abeClientInformation = abeClientInformation
-        Me.f_gameInfo = gameInfo
+        Me.f_gameInfo = gameInfo_
         Me.f_recordComparatorInterface = recordComparatorInterface
         Me.load()
         End Sub
     
 
-        Public Shared Overloads Function getInstance(ByVal abeClientInformation As AbeClientInformationInterface, ByVal gameInfo As GameInfo, ByVal highScoreName As String, ByVal heading As String, ByVal columnTwoHeading As String, ByVal recordComparatorInterface As RecordComparator) As HighScores
+        Public Shared Overloads Function getInstance(ByVal abeClientInformation As AbeClientInformationInterface, ByVal gameInfo_ As GameInfo, ByVal highScoreName As String, ByVal heading As String, ByVal columnTwoHeading As String, ByVal recordComparatorInterface As RecordComparator) As HighScores
         Dim highScoresCanBeNull As Object = RecordStoreHighScores.f_hashTable.[get](CObj(highScoreName))
         If highScoresCanBeNull Is Nothing Then
-            Dim highScores As HighScores = New RecordStoreHighScores(abeClientInformation, gameInfo, highScoreName, heading, columnTwoHeading, recordComparatorInterface)
-            RecordStoreHighScores.f_hashTable.put(highScores.getName(), highScores)
-            Return highScores
+            Dim highScores_ As HighScores = New RecordStoreHighScores(abeClientInformation, gameInfo_, highScoreName, heading, columnTwoHeading, recordComparatorInterface)
+            RecordStoreHighScores.f_hashTable.put(highScores_.getName(), highScores_)
+            Return highScores_
         End If
         Return CType(highScoresCanBeNull, HighScores)
         End Function
@@ -75,16 +75,16 @@ Namespace AllBinary
     
 
         Public Overloads Overrides Sub addHighScore(ByVal newHighScore As HighScore)
-        Dim recordStore As RecordStore = NullRecordStore.f_NULL_RECORD_STORE
+        Dim recordStore_ As RecordStore = NullRecordStore.f_NULL_RECORD_STORE
         Try
             Me.f_logUtil.putF(JR.toString(New StringMaker().append("Adding HighScore: ").appendlong(newHighScore.getScore())), Me, Me.f_commonStrings.f_ADD)
             If Me.isTooManyHighScores() Then
                 Me.f_logUtil.putF("Removing Lowest Score", Me, Me.f_commonStrings.f_ADD)
                 Me.removeLowestHighScore()
             End If
-            recordStore = RecordStore.openRecordStore(Me.getRecordId(Me.f_abeClientInformation), True)
+            recordStore_ = RecordStore.openRecordStore(Me.getRecordId(Me.f_abeClientInformation), True)
             Dim highScoreBytes As SByte() = newHighScore.getAsBytes()
-            Dim recordId As Integer = recordStore.addRecord(highScoreBytes, 0, highScoreBytes.Length)
+            Dim recordId As Integer = recordStore_.addRecord(highScoreBytes, 0, highScoreBytes.Length)
             Me.load()
         Catch jex1 As System.Exception
             Dim jt1 As Object = JR.throwable(jex1)
@@ -102,9 +102,9 @@ Namespace AllBinary
             End If
         Finally
             Try
-                If recordStore IsNot Nothing Then
+                If recordStore_ IsNot Nothing Then
                     PreLogUtil.put("Closing RecordStore", Me, Me.f_commonStrings.f_ADD)
-                    recordStore.closeRecordStore()
+                    recordStore_.closeRecordStore()
                 End If
             Catch jex2 As System.Exception
                 Dim jt2 As Object = JR.throwable(jex2)
@@ -120,24 +120,24 @@ Namespace AllBinary
     
 
         Public Overloads Sub removeLowestHighScore()
-        Dim recordStore As RecordStore = NullRecordStore.f_NULL_RECORD_STORE
+        Dim recordStore_ As RecordStore = NullRecordStore.f_NULL_RECORD_STORE
         Try
-            recordStore = RecordStore.openRecordStore(Me.getRecordId(Me.f_abeClientInformation), True)
-            Dim recordEnum As RecordEnumeration = recordStore.enumerateRecords(NullRecordFilter.f_NULL_RECORD_FILTER, NullRecordComparator.f_NULL_RECORD_COMPARATOR, True)
-            Dim scoreComparator As ScoreComparator = (CType(Me.f_recordComparatorInterface, ScoreComparator))
-            Dim bestHighScore As HighScore = New HighScore(-1, "none", GameInfo.f_NONE, scoreComparator.getBestScore())
+            recordStore_ = RecordStore.openRecordStore(Me.getRecordId(Me.f_abeClientInformation), True)
+            Dim recordEnum As RecordEnumeration = recordStore_.enumerateRecords(NullRecordFilter.f_NULL_RECORD_FILTER, NullRecordComparator.f_NULL_RECORD_COMPARATOR, True)
+            Dim scoreComparator_ As ScoreComparator = (CType(Me.f_recordComparatorInterface, ScoreComparator))
+            Dim bestHighScore As HighScore = New HighScore(-1, "none", GameInfo.f_NONE, scoreComparator_.getBestScore())
             Dim recordAsBytes As SByte() = Nothing
-            Dim byteArrayInputStream As ByteArrayInputStream = Nothing
-            Dim inputStream As DataInputStream = Nothing
+            Dim byteArrayInputStream_ As ByteArrayInputStream = Nothing
+            Dim inputStream_ As DataInputStream = Nothing
             Do While recordEnum.hasNextElement()
-                Dim id As Integer = recordEnum.nextRecordId()
-                recordAsBytes = Me.f_tsUtil.getRecord(recordStore, id)
+                Dim id_ As Integer = recordEnum.nextRecordId()
+                recordAsBytes = Me.f_tsUtil.getRecord(recordStore_, id_)
                 If recordAsBytes IsNot Nothing Then
-                    byteArrayInputStream = New ByteArrayInputStream(recordAsBytes)
-                    inputStream = New DataInputStream(byteArrayInputStream)
-                    Dim name As String = inputStream.readUTF()
-                    Dim nextScore As Long = inputStream.readLong()
-                    Dim nextCurrentHighScore As HighScore = New HighScore(id, name, GameInfo.f_NONE, nextScore)
+                    byteArrayInputStream_ = New ByteArrayInputStream(recordAsBytes)
+                    inputStream_ = New DataInputStream(byteArrayInputStream_)
+                    Dim name As String = inputStream_.readUTF()
+                    Dim nextScore As Long = inputStream_.readLong()
+                    Dim nextCurrentHighScore As HighScore = New HighScore(id_, name, GameInfo.f_NONE, nextScore)
                     If Me.f_recordComparatorInterface.compare(nextCurrentHighScore.getAsBytes(), bestHighScore.getAsBytes()) = RecordComparator.JStatic.f_FOLLOWS Then
                         bestHighScore = nextCurrentHighScore
                     End If
@@ -147,7 +147,7 @@ Namespace AllBinary
             jbreak1:
             If bestHighScore.getId() <> (-1) Then
                 Me.f_logUtil.putF(JR.toString(New StringMaker().append("Removing Lowest HighScore: ").appendlong(bestHighScore.getScore())), Me, Me.f_commonStrings.f_LOAD)
-                recordStore.deleteRecord(bestHighScore.getId())
+                recordStore_.deleteRecord(bestHighScore.getId())
             End If
         Catch jex3 As System.Exception
             Dim jt3 As Object = JR.throwable(jex3)
@@ -162,9 +162,9 @@ Namespace AllBinary
             End If
         Finally
             Try
-                If recordStore IsNot Nothing Then
+                If recordStore_ IsNot Nothing Then
                     PreLogUtil.put("Closing RecordStore", Me, "removeLowestHighScore")
-                    recordStore.closeRecordStore()
+                    recordStore_.closeRecordStore()
                 End If
             Catch jex4 As System.Exception
                 Dim jt4 As Object = JR.throwable(jex4)
@@ -180,32 +180,32 @@ Namespace AllBinary
     
 
         Public Overloads Sub load()
-        Dim recordStore As RecordStore = NullRecordStore.f_NULL_RECORD_STORE
+        Dim recordStore_ As RecordStore = NullRecordStore.f_NULL_RECORD_STORE
         Try
-            recordStore = RecordStore.openRecordStore(Me.getRecordId(Me.f_abeClientInformation), True)
+            recordStore_ = RecordStore.openRecordStore(Me.getRecordId(Me.f_abeClientInformation), True)
             Me.setList(New BasicArrayListD())
-            Dim recordEnum As RecordEnumeration = recordStore.enumerateRecords(NullRecordFilter.f_NULL_RECORD_FILTER, NullRecordComparator.f_NULL_RECORD_COMPARATOR, True)
+            Dim recordEnum As RecordEnumeration = recordStore_.enumerateRecords(NullRecordFilter.f_NULL_RECORD_FILTER, NullRecordComparator.f_NULL_RECORD_COMPARATOR, True)
             Dim recordAsBytes As SByte() = Nothing
-            Dim byteArrayInputStream As ByteArrayInputStream = Nothing
-            Dim inputStream As DataInputStream = Nothing
+            Dim byteArrayInputStream_ As ByteArrayInputStream = Nothing
+            Dim inputStream_ As DataInputStream = Nothing
             Do While recordEnum.hasNextElement()
-                Dim id As Integer = recordEnum.nextRecordId()
-                recordAsBytes = Me.f_tsUtil.getRecord(recordStore, id)
+                Dim id_ As Integer = recordEnum.nextRecordId()
+                recordAsBytes = Me.f_tsUtil.getRecord(recordStore_, id_)
                 If recordAsBytes IsNot Nothing Then
-                    byteArrayInputStream = New ByteArrayInputStream(recordAsBytes)
-                    inputStream = New DataInputStream(byteArrayInputStream)
+                    byteArrayInputStream_ = New ByteArrayInputStream(recordAsBytes)
+                    inputStream_ = New DataInputStream(byteArrayInputStream_)
                     Try
-                        Dim name As String = inputStream.readUTF()
-                        Dim score As Long = inputStream.readLong()
-                        Dim newHighScore As HighScore = New HighScore(id, name, GameInfo.f_NONE, score)
+                        Dim name As String = inputStream_.readUTF()
+                        Dim score As Long = inputStream_.readLong()
+                        Dim newHighScore As HighScore = New HighScore(id_, name, GameInfo.f_NONE, score)
                         Dim list As BasicArrayList = Me.getList()
                         Dim size As Integer = list.size()
                         Dim lastIndex As Integer = size
                         If True Then
                         Dim index As Integer = 0
                         Do While index < size
-                            Dim highScore As HighScore = CType(list.f_objectArray(index), HighScore)
-                            If Me.f_recordComparatorInterface.compare(newHighScore.getAsBytes(), highScore.getAsBytes()) = RecordComparator.JStatic.f_PRECEDES Then
+                            Dim highScore_ As HighScore = CType(list.f_objectArray(index), HighScore)
+                            If Me.f_recordComparatorInterface.compare(newHighScore.getAsBytes(), highScore_.getAsBytes()) = RecordComparator.JStatic.f_PRECEDES Then
                                 lastIndex = index
                                 GoTo jbreak3
                             End If
@@ -248,9 +248,9 @@ Namespace AllBinary
             End If
         Finally
             Try
-                If recordStore IsNot Nothing Then
+                If recordStore_ IsNot Nothing Then
                     PreLogUtil.put("Closing RecordStore", Me, Me.f_commonStrings.f_LOAD)
-                    recordStore.closeRecordStore()
+                    recordStore_.closeRecordStore()
                 End If
             Catch jex6 As System.Exception
                 Dim jt6 As Object = JR.throwable(jex6)
@@ -286,8 +286,8 @@ Namespace AllBinary
                 If True Then
                 Dim index As Integer = 0
                 Do While index < size
-                    Dim highScore As HighScore = CType(list.f_objectArray(index), HighScore)
-                    If Me.f_recordComparatorInterface.compare(newHighScore.getAsBytes(), highScore.getAsBytes()) = RecordComparator.JStatic.f_FOLLOWS Then
+                    Dim highScore_ As HighScore = CType(list.f_objectArray(index), HighScore)
+                    If Me.f_recordComparatorInterface.compare(newHighScore.getAsBytes(), highScore_.getAsBytes()) = RecordComparator.JStatic.f_FOLLOWS Then
                         Me.f_logUtil.putF("Obtained a High Score", Me, "isBestScore")
                         Return True
                     End If
@@ -320,8 +320,8 @@ Namespace AllBinary
         If True Then
         Dim index As Integer = 0
         Do While index < size
-            Dim highScore As HighScore = CType(list.f_objectArray(index), HighScore)
-            stringBuffer.append(highScore.getScoreString())
+            Dim highScore_ As HighScore = CType(list.f_objectArray(index), HighScore)
+            stringBuffer.append(highScore_.getScoreString())
             stringBuffer.append(CommonSeps.getInstance().f_COMMA_SEP)
         jcontinue5:
             index += 1

@@ -36,8 +36,8 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Sub setFont(ByVal font As Font, ByVal graphics As Graphics)
-        graphics.setFont(font)
+        Public Overridable Overloads Sub setFont(ByVal font_ As Font, ByVal graphics_ As Graphics)
+        graphics_.setFont(font_)
         End Sub
     End Class
 

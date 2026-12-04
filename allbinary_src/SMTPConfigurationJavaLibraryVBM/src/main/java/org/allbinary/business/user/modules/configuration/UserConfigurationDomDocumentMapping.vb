@@ -25,16 +25,16 @@ Namespace AllBinary
         Public f_userConfigurationInterface As UserConfigurationInterface
     
 
-        Public Sub New(ByVal userConfigurationInterface As UserConfigurationInterface)
-        Me.f_userConfigurationInterface = userConfigurationInterface
+        Public Sub New(ByVal userConfigurationInterface_ As UserConfigurationInterface)
+        Me.f_userConfigurationInterface = userConfigurationInterface_
         End Sub
     
 
         Public Overridable Overloads Function toXmlDoc() As Document
-        Dim document As Document = DomDocumentHelper.create()
-        Dim node As Node = New UserConfigurationView(Me.f_userConfigurationInterface).toXmlNode(document)
-        document.appendChild(node)
-        Return document
+        Dim document_ As Document = DomDocumentHelper.create()
+        Dim node_ As Node = New UserConfigurationView(Me.f_userConfigurationInterface).toXmlNode(document_)
+        document_.appendChild(node_)
+        Return document_
         End Function
     
 

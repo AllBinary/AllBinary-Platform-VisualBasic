@@ -86,8 +86,8 @@ Namespace AllBinary
             values.add(address.getState())
             values.add(address.getCode())
             values.add(address.getCountry())
-            Dim calendar As Calendar = Calendar.getInstance()
-            Dim time As String = JString.newString(JR.toString(JR.boxLong(calendar.getTimeInMillis())))
+            Dim calendar_ As Calendar = Calendar.getInstance()
+            Dim time As String = JString.newString(JR.toString(JR.boxLong(calendar_.getTimeInMillis())))
             values.add(time)
             MyBase.insert(values)
             Me.setDefault(Me.getLastId())
@@ -149,9 +149,9 @@ Namespace AllBinary
             Dim index As Integer = 0
             Do While index < size
                 Dim addressHashMap As HashMap = CType(addressList.[get](index), HashMap)
-                Dim streetAddress As StreetAddress = New StreetAddress(addressHashMap)
-                If streetAddress IsNot Nothing Then
-                    streetAddressVector.add(streetAddress)
+                Dim streetAddress_ As StreetAddress = New StreetAddress(addressHashMap)
+                If streetAddress_ IsNot Nothing Then
+                    streetAddressVector.add(streetAddress_)
                 End If
             jcontinue1:
                 index += 1
@@ -208,11 +208,11 @@ Namespace AllBinary
             updateKeyAndValue.put(UserData.f_USERNAME, Me.f_userName)
             addressHashMap = MyBase.getRow(updateKeyAndValue)
             If addressHashMap IsNot Nothing Then
-                Dim streetAddress As StreetAddress = New StreetAddress(addressHashMap)
+                Dim streetAddress_ As StreetAddress = New StreetAddress(addressHashMap)
                 If LogConfigTypes.f_LOGGING.contains(LogConfigTypeFactory.getInstance().f_SQLLOGGING) Then
                     Me.f_logUtil.putF(Me.f_commonStrings.f_SUCCESS, Me, "getDefault")
                 End If
-                Return streetAddress
+                Return streetAddress_
             Else
                 If LogConfigTypes.f_LOGGING.contains(LogConfigTypeFactory.getInstance().f_SQLLOGGING) Then
                     Me.f_logUtil.putF("No Default Address Found", Me, "getDefault")
@@ -239,10 +239,10 @@ Namespace AllBinary
             Dim updateKeyAndValue As HashMap = StdUtil.getInstance().createHashMap()
             Dim whereKeyAndValue As HashMap = StdUtil.getInstance().createHashMap()
             whereKeyAndValue.put(UserData.f_USERNAME, Me.f_userName)
-            Dim streetAddress As StreetAddress = Me.getDefault()
-            If streetAddress IsNot Nothing Then
+            Dim streetAddress_ As StreetAddress = Me.getDefault()
+            If streetAddress_ IsNot Nothing Then
                 updateKeyAndValue.put(StreetAddressData.f_DEFAULT, StringUtil.getInstance().f_EMPTY_STRING)
-                whereKeyAndValue.put(StreetAddressData.f_ID, streetAddress.getId())
+                whereKeyAndValue.put(StreetAddressData.f_ID, streetAddress_.getId())
                 MyBase.updateWhere(whereKeyAndValue, updateKeyAndValue)
             End If
             whereKeyAndValue.put(StreetAddressData.f_ID, value)

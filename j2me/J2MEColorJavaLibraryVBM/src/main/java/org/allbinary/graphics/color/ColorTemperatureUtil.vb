@@ -43,23 +43,23 @@ Namespace AllBinary
     
 
         Public Overridable Overloads Function getBasicColor(ByVal thirdTemp As Integer) As BasicColor
-        Dim basicColor As BasicColor = Me.f_basicColorFactory.f_RED
+        Dim basicColor_ As BasicColor = Me.f_basicColorFactory.f_RED
         If thirdTemp > 3700 Then
-            basicColor = Me.f_basicColorFactory.f_PURPLE
+            basicColor_ = Me.f_basicColorFactory.f_PURPLE
         ElseIf thirdTemp > 3200 Then
-            basicColor = Me.f_basicColorFactory.f_BLUE
+            basicColor_ = Me.f_basicColorFactory.f_BLUE
         ElseIf thirdTemp > 2700 Then
-            basicColor = Me.f_basicColorFactory.f_PUCE
+            basicColor_ = Me.f_basicColorFactory.f_PUCE
         ElseIf thirdTemp > 2200 Then
-            basicColor = Me.f_basicColorFactory.f_WHITE
+            basicColor_ = Me.f_basicColorFactory.f_WHITE
         ElseIf thirdTemp > 1700 Then
-            basicColor = Me.f_basicColorFactory.f_GREEN
+            basicColor_ = Me.f_basicColorFactory.f_GREEN
         ElseIf thirdTemp > 1200 Then
-            basicColor = Me.f_basicColorFactory.f_YELLOW
+            basicColor_ = Me.f_basicColorFactory.f_YELLOW
         ElseIf thirdTemp > 700 Then
-            basicColor = Me.f_basicColorFactory.f_ORANGE
+            basicColor_ = Me.f_basicColorFactory.f_ORANGE
         End If
-        Return basicColor
+        Return basicColor_
         End Function
     End Class
 

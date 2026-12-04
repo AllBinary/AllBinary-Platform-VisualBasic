@@ -37,8 +37,8 @@ Namespace AllBinary
         Public Overloads Function isValid() As Boolean
         Try
             Dim helperClass As String = JR.getClass(Me.getHelper())
-            Dim method As Method = helperClass.getMethod(Me.f_commonStrings.f_IS_VALID, Nothing)
-            Dim result As Object = CObj(method.invoke(Me.getHelper(), Nothing))
+            Dim method_ As Method = helperClass.getMethod(Me.f_commonStrings.f_IS_VALID, Nothing)
+            Dim result As Object = CObj(method_.invoke(Me.getHelper(), Nothing))
             Return JR.booleanValue(result)
         Catch jex1 As System.Exception
             Dim jt1 As Object = JR.throwable(jex1)

@@ -22,7 +22,7 @@ Namespace AllBinary
 
     Public Interface TimeBaseInterface
         Overloads Function getTimeBase() As TimeBase
-        Overloads Sub setTimeBase(ByVal timeBase As TimeBase)
+        Overloads Sub setTimeBase(ByVal timeBase_ As TimeBase)
     End Interface
 
 End Namespace

@@ -27,16 +27,16 @@ Namespace AllBinary
         End Sub
     
 
-        Public Shared Overloads Sub registerAsService(ByVal bundleContext As BundleContext, ByVal anyType As Object, ByVal serviceName As String)
-        OSGIActivatorUtil.registerAsService(bundleContext, anyType, serviceName, StdUtil.getInstance().createHashtable())
+        Public Shared Overloads Sub registerAsService(ByVal bundleContext_ As BundleContext, ByVal anyType As Object, ByVal serviceName As String)
+        OSGIActivatorUtil.registerAsService(bundleContext_, anyType, serviceName, StdUtil.getInstance().createHashtable())
         End Sub
     
 
-        Public Shared Overloads Sub registerAsService(ByVal bundleContext As BundleContext, ByVal anyType As Object, ByVal serviceName As String, ByVal properties As ABHashtable)
-        Dim serviceRegistration As ServiceRegistration = bundleContext.registerService(serviceName, anyType, properties)
-        Dim serviceReference As ServiceReference = serviceRegistration.getReference()
-        serviceReference = bundleContext.getServiceReference(serviceName)
-        If JR.same(serviceReference, NullServiceReferenceFactory.getInstance().f_NULL_SERVICE_REFERENCE) Then
+        Public Shared Overloads Sub registerAsService(ByVal bundleContext_ As BundleContext, ByVal anyType As Object, ByVal serviceName As String, ByVal properties As ABHashtable)
+        Dim serviceRegistration_ As ServiceRegistration = bundleContext_.registerService(serviceName, anyType, properties)
+        Dim serviceReference_ As ServiceReference = serviceRegistration_.getReference()
+        serviceReference_ = bundleContext_.getServiceReference(serviceName)
+        If JR.same(serviceReference_, NullServiceReferenceFactory.getInstance().f_NULL_SERVICE_REFERENCE) Then
             Throw JR.toThrow(New JException("No Such Service Reference"))
         End If
         End Sub

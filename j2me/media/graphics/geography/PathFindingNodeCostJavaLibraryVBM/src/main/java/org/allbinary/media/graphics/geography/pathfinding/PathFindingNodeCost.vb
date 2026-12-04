@@ -36,11 +36,11 @@ Namespace AllBinary
         End Sub
     
 
-        Public Sub New(ByVal parent As Object, ByVal geographicMapCellPosition As GeographicMapCellPosition, ByVal pathFindingNodeCostInfo As PathFindingNodeCostInfo)
-            MyBase.New(parent, geographicMapCellPosition)
+        Public Sub New(ByVal parent As Object, ByVal geographicMapCellPosition_ As GeographicMapCellPosition, ByVal pathFindingNodeCostInfo_ As PathFindingNodeCostInfo)
+            MyBase.New(parent, geographicMapCellPosition_)
             Me.jfields_PathFindingNodeCost()
         
-        Me.f_pathFindingNodeCostInfoP = pathFindingNodeCostInfo
+        Me.f_pathFindingNodeCostInfoP = pathFindingNodeCostInfo_
         If Me.f_geographicMapCellPosition Is Nothing Then
             Throw JR.toThrow(New JException("No GeographicMapCellPosition"))
         End If
@@ -55,13 +55,13 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Sub setPathFindingNodeCostInfo(ByVal pathFindingNodeCostInfo As PathFindingNodeCostInfo)
-        Me.f_pathFindingNodeCostInfoP = pathFindingNodeCostInfo
+        Public Overridable Overloads Sub setPathFindingNodeCostInfo(ByVal pathFindingNodeCostInfo_ As PathFindingNodeCostInfo)
+        Me.f_pathFindingNodeCostInfoP = pathFindingNodeCostInfo_
         End Sub
     
 
-        Public Overridable Overloads Function compareTo(ByVal pathFindingNodeCost As PathFindingNodeCost) As Integer
-        Return Me.f_pathFindingNodeCostInfoP.compareTo(pathFindingNodeCost.f_pathFindingNodeCostInfoP)
+        Public Overridable Overloads Function compareTo(ByVal pathFindingNodeCost_ As PathFindingNodeCost) As Integer
+        Return Me.f_pathFindingNodeCostInfoP.compareTo(pathFindingNodeCost_.f_pathFindingNodeCostInfoP)
         End Function
     
 
@@ -72,11 +72,11 @@ Namespace AllBinary
         stringBuffer.append(JR.toString(Me.getPathFindingNodeCostInfo()))
         stringBuffer.append(" Path: ")
         stringBuffer.append(JR.toString(Me.f_geographicMapCellPosition))
-        Dim pathFindingNode As PathFindingNode = CType(Me.f_parent, PathFindingNode)
-        Do While pathFindingNode IsNot Nothing
-            stringBuffer.append(JR.toString(pathFindingNode.f_geographicMapCellPosition))
+        Dim pathFindingNode_ As PathFindingNode = CType(Me.f_parent, PathFindingNode)
+        Do While pathFindingNode_ IsNot Nothing
+            stringBuffer.append(JR.toString(pathFindingNode_.f_geographicMapCellPosition))
             stringBuffer.append(Me.f_commonSeps.f_SPACE)
-            pathFindingNode = CType(pathFindingNode.f_parent, PathFindingNode)
+            pathFindingNode_ = CType(pathFindingNode_.f_parent, PathFindingNode)
         jcontinue1:
         Loop
         jbreak1:

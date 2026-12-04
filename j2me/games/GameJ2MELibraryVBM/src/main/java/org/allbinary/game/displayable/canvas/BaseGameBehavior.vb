@@ -38,66 +38,66 @@ Namespace AllBinary
     
 
         Public Overloads Overrides Sub init()
-        Dim gameAdState As GameAdState = GameAdStateFactory.getInstance().getCurrentInstance()
-        gameAdState.playingAdState()
+        Dim gameAdState_ As GameAdState = GameAdStateFactory.getInstance().getCurrentInstance()
+        gameAdState_.playingAdState()
         End Sub
     
 
-        Public Overloads Overrides Sub pause(ByVal allBinaryGameCanvas As AllBinaryGameCanvas)
-        Dim features As Features = Features.getInstance()
-        If features.isDefault(OpenGLFeatureFactory.getInstance().f_OPENGL_AS_GAME_THREAD) Then
-            Dim currentDisplayableFactory As CurrentDisplayableFactory = CurrentDisplayableFactory.getInstance()
-            currentDisplayableFactory.setRunnable(allBinaryGameCanvas.f_gamePauseRunnable)
+        Public Overloads Overrides Sub pause(ByVal allBinaryGameCanvas_ As AllBinaryGameCanvas)
+        Dim features_ As Features = Features.getInstance()
+        If features_.isDefault(OpenGLFeatureFactory.getInstance().f_OPENGL_AS_GAME_THREAD) Then
+            Dim currentDisplayableFactory_ As CurrentDisplayableFactory = CurrentDisplayableFactory.getInstance()
+            currentDisplayableFactory_.setRunnable(allBinaryGameCanvas_.f_gamePauseRunnable)
         End If
         End Sub
     
 
-        Public Overloads Overrides Sub unPause(ByVal allBinaryGameCanvas As AllBinaryGameCanvas)
+        Public Overloads Overrides Sub unPause(ByVal allBinaryGameCanvas_ As AllBinaryGameCanvas)
         If Features.getInstance().isDefault(OpenGLFeatureFactory.getInstance().f_OPENGL_AS_GAME_THREAD) Then
-            Dim currentDisplayableFactory As CurrentDisplayableFactory = CurrentDisplayableFactory.getInstance()
-            currentDisplayableFactory.setRunnable(allBinaryGameCanvas.f_gameRunnable)
-            currentDisplayableFactory.setDisplayable(allBinaryGameCanvas)
+            Dim currentDisplayableFactory_ As CurrentDisplayableFactory = CurrentDisplayableFactory.getInstance()
+            currentDisplayableFactory_.setRunnable(allBinaryGameCanvas_.f_gameRunnable)
+            currentDisplayableFactory_.setDisplayable(allBinaryGameCanvas_)
         End If
         End Sub
     
 
-        Public Overloads Overrides Sub updateTouch(ByVal allBinaryGameCanvas As AllBinaryGameCanvas)
-        allBinaryGameCanvas.updateTouch2()
+        Public Overloads Overrides Sub updateTouch(ByVal allBinaryGameCanvas_ As AllBinaryGameCanvas)
+        allBinaryGameCanvas_.updateTouch2()
         End Sub
     
 
-        Public Overloads Overrides Sub updateScreenButtonPaintable(ByVal allBinaryGameCanvas As AllBinaryGameCanvas)
-        allBinaryGameCanvas.updateScreenButtonPaintable2()
+        Public Overloads Overrides Sub updateScreenButtonPaintable(ByVal allBinaryGameCanvas_ As AllBinaryGameCanvas)
+        allBinaryGameCanvas_.updateScreenButtonPaintable2()
         End Sub
     
 
-        Public Overloads Overrides Sub setGameState(ByVal allBinaryGameCanvas As AllBinaryGameCanvas)
-        allBinaryGameCanvas.updateGameState()
+        Public Overloads Overrides Sub setGameState(ByVal allBinaryGameCanvas_ As AllBinaryGameCanvas)
+        allBinaryGameCanvas_.updateGameState()
         End Sub
     
 
-        Public Overloads Overrides Sub removeAllGameKeyInputListeners(ByVal allBinaryGameCanvas As AllBinaryGameCanvas)
-        allBinaryGameCanvas.removeAllGameKeyInputListeners2()
+        Public Overloads Overrides Sub removeAllGameKeyInputListeners(ByVal allBinaryGameCanvas_ As AllBinaryGameCanvas)
+        allBinaryGameCanvas_.removeAllGameKeyInputListeners2()
         End Sub
     
 
-        Public Overloads Overrides Sub updateEndGameProcessor(ByVal allBinaryGameCanvas As AllBinaryGameCanvas)
-        allBinaryGameCanvas.updateEndGameProcessor2()
+        Public Overloads Overrides Sub updateEndGameProcessor(ByVal allBinaryGameCanvas_ As AllBinaryGameCanvas)
+        allBinaryGameCanvas_.updateEndGameProcessor2()
         End Sub
     
 
-        Public Overloads Overrides Sub buildGame(ByVal allBinaryGameCanvas As AllBinaryGameCanvas)
-        allBinaryGameCanvas.buildGame2()
+        Public Overloads Overrides Sub buildGame(ByVal allBinaryGameCanvas_ As AllBinaryGameCanvas)
+        allBinaryGameCanvas_.buildGame2()
         End Sub
     
 
-        Public Overloads Overrides Sub run(ByVal allBinaryGameCanvas As AllBinaryGameCanvas)
-        allBinaryGameCanvas.run2()
+        Public Overloads Overrides Sub run(ByVal allBinaryGameCanvas_ As AllBinaryGameCanvas)
+        allBinaryGameCanvas_.run2()
         End Sub
     
 
-        Public Overloads Overrides Sub setHighScore(ByVal abeClientInformation As AbeClientInformationInterface, ByVal allBinaryGameCanvas As AllBinaryGameCanvas, ByVal name As String, ByVal score As Long, ByVal autoSubmit As Boolean, ByVal isLast As Boolean)
-        allBinaryGameCanvas.setHighScore2(abeClientInformation, name, score, autoSubmit, isLast)
+        Public Overloads Overrides Sub setHighScore(ByVal abeClientInformation As AbeClientInformationInterface, ByVal allBinaryGameCanvas_ As AllBinaryGameCanvas, ByVal name As String, ByVal score As Long, ByVal autoSubmit As Boolean, ByVal isLast As Boolean)
+        allBinaryGameCanvas_.setHighScore2(abeClientInformation, name, score, autoSubmit, isLast)
         End Sub
     End Class
 

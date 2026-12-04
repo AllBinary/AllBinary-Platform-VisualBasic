@@ -22,7 +22,7 @@ Namespace AllBinary
 
     Public Interface ArtificialIntelligenceInterface
         Inherits IdentifierInterface
-        Overloads Sub processAI(ByVal layerManager As AllBinaryLayerManager)
+        Overloads Sub processAI(ByVal layerManager_ As AllBinaryLayerManager)
     End Interface
 
 End Namespace

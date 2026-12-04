@@ -23,10 +23,10 @@ Namespace AllBinary
     Public Interface UserEntityInterface
         Inherits BasicDataTableInterface
         Overloads Function getAdministrators() As BasicArrayList
-        Overloads Function getStoreManagers(ByVal storeFrontInterface As StoreFrontInterface) As BasicArrayList
+        Overloads Function getStoreManagers(ByVal storeFrontInterface_ As StoreFrontInterface) As BasicArrayList
         Overloads Function getCustomers() As BasicArrayList
-        Overloads Function getUsersWithRole(ByVal userRole As UserRole) As BasicArrayList
-        Overloads Function getUsers(ByVal storeFrontInterface As StoreFrontInterface) As BasicArrayList
+        Overloads Function getUsersWithRole(ByVal userRole_ As UserRole) As BasicArrayList
+        Overloads Function getUsers(ByVal storeFrontInterface_ As StoreFrontInterface) As BasicArrayList
         Overloads Function getUser(ByVal userName As String) As UserInterface
         Overloads Function login(ByVal userName As String, ByVal password As String) As String
         Overloads Sub deleteWhere(ByVal key As String, ByVal value As String)

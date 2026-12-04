@@ -43,26 +43,26 @@ Namespace AllBinary
         Public Sub New()
             Me.jfields_CssElementView()
         Me.f_cssPropertyVector = New BasicArrayListD()
-        Dim stringUtil As StringUtil = StringUtil.getInstance()
-        Me.f_title_u0 = stringUtil.f_EMPTY_STRING
-        Me.f_description_u0 = stringUtil.f_EMPTY_STRING
-        Me.f_value = stringUtil.f_EMPTY_STRING
+        Dim stringUtil_ As StringUtil = StringUtil.getInstance()
+        Me.f_title_u0 = stringUtil_.f_EMPTY_STRING
+        Me.f_description_u0 = stringUtil_.f_EMPTY_STRING
+        Me.f_value = stringUtil_.f_EMPTY_STRING
         End Sub
     
 
-        Public Sub New(ByVal node As Node)
+        Public Sub New(ByVal node_ As Node)
             Me.jfields_CssElementView()
         Try
-            Dim valueNode As Node = DomSearchHelper.getNode(DomData.f_VALUE, node.getChildNodes())
+            Dim valueNode As Node = DomSearchHelper.getNode(DomData.f_VALUE, node_.getChildNodes())
             Me.f_value = DomNodeHelper.getTextNodeValue(valueNode)
-            Dim titleValueNode As Node = DomSearchHelper.getNodeNoThrow(Me.f_TITLE_u5, node.getChildNodes())
+            Dim titleValueNode As Node = DomSearchHelper.getNodeNoThrow(Me.f_TITLE_u5, node_.getChildNodes())
             If titleValueNode IsNot Nothing Then
                 Me.f_title_u0 = DomNodeHelper.getTextNodeValue(titleValueNode)
             Else
-                Dim stringUtil As StringUtil = StringUtil.getInstance()
-                Me.f_title_u0 = stringUtil.f_EMPTY_STRING
+                Dim stringUtil_ As StringUtil = StringUtil.getInstance()
+                Me.f_title_u0 = stringUtil_.f_EMPTY_STRING
             End If
-            Dim descriptionValueNode As Node = DomSearchHelper.getNodeNoThrow(Me.f_DESCRIPTION_u11, node.getChildNodes())
+            Dim descriptionValueNode As Node = DomSearchHelper.getNodeNoThrow(Me.f_DESCRIPTION_u11, node_.getChildNodes())
             If descriptionValueNode IsNot Nothing Then
                 Me.f_description_u0 = DomNodeHelper.getTextNodeValue(descriptionValueNode)
             Else
@@ -71,12 +71,12 @@ Namespace AllBinary
             If LogConfigTypes.f_LOGGING.contains(LogConfigTypeFactory.getInstance().f_VIEW) Then
                 Me.f_logUtil.putF(JR.toString(New StringMaker().append("Value: ").append(Me.f_value).append(("" & ChrW(10) & "Title: ")).append(Me.f_title_u0).append(("" & ChrW(10) & "Description: ")).append(Me.f_description_u0)), Me, Me.f_commonStrings.f_CONSTRUCTOR)
             End If
-            Dim cssElementStyleNodeVector As BasicArrayList = DomSearchHelper.getAllNodes(CssElementData.getInstance().f_NAME, node.getChildNodes())
+            Dim cssElementStyleNodeVector As BasicArrayList = DomSearchHelper.getAllNodes(CssElementData.getInstance().f_NAME, node_.getChildNodes())
             If LogConfigTypes.f_LOGGING.contains(LogConfigTypeFactory.getInstance().f_VIEW) Then
                 Me.f_logUtil.putF("Child Css Elements: " & JR.str(cssElementStyleNodeVector.size()), Me, "CssElementView()")
             End If
             Me.f_cssElementVector = CssElementsValidationFactory.getInstance(cssElementStyleNodeVector)
-            Dim nodeList As NodeList = node.getChildNodes()
+            Dim nodeList As NodeList = node_.getChildNodes()
             Me.f_cssPropertyVector = CssPropertiesValidationFactory.getInstance(nodeList)
         Catch jex1 As System.Exception
             Dim jt1 As Object = JR.throwable(jex1)
@@ -107,18 +107,18 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Function toXmlNode(ByVal document As Document) As Node
+        Public Overridable Overloads Function toXmlNode(ByVal document_ As Document) As Node
         Dim hashMap As HashMap = Me.toHashMap()
         If LogConfigTypes.f_LOGGING.contains(LogConfigTypeFactory.getInstance().f_VIEW) Then
             Me.f_logUtil.putF("CssView HashMap: " & JR.str(JR.toString(hashMap)), Me, "toXmlNode")
         End If
-        Dim node As Node = ModDomHelper.createNodeWithValueNodes(document, CssElementData.getInstance().f_NAME, hashMap)
+        Dim node_ As Node = ModDomHelper.createNodeWithValueNodes(document_, CssElementData.getInstance().f_NAME, hashMap)
         Dim size As Integer = Me.f_cssPropertyVector.size()
         If True Then
         Dim index As Integer = 0
         Do While index < size
             Dim cssPropertyDomNodeInterface As DomNodeInterface = CType(Me.f_cssPropertyVector.[get](index), DomNodeInterface)
-            node.appendChild(cssPropertyDomNodeInterface.toXmlNode(document))
+            node_.appendChild(cssPropertyDomNodeInterface.toXmlNode(document_))
         jcontinue1:
             index += 1
         Loop
@@ -129,13 +129,13 @@ Namespace AllBinary
         Dim index As Integer = 0
         Do While index < size2
             Dim cssElementDomNodeInterface As DomNodeInterface = CType(Me.f_cssElementVector.[get](index), DomNodeInterface)
-            node.appendChild(cssElementDomNodeInterface.toXmlNode(document))
+            node_.appendChild(cssElementDomNodeInterface.toXmlNode(document_))
         jcontinue2:
             index += 1
         Loop
         End If
         jbreak2:
-        Return node
+        Return node_
         End Function
 
         Private Function jimpl_DomNodeInterface_toXmlNode_1(ByVal jp0 As Document) As Node Implements DomNodeInterface.toXmlNode

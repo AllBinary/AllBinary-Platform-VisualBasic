@@ -34,11 +34,11 @@ Namespace AllBinary
         End Sub
     
 
-        Public Sub New(ByVal image As Image, ByVal dx As Integer, ByVal dy As Integer, ByVal totalFrames As Integer, ByVal animationBehavior As AnimationBehavior)
-            MyBase.New(animationBehavior)
+        Public Sub New(ByVal image_ As Image, ByVal dx As Integer, ByVal dy As Integer, ByVal totalFrames As Integer, ByVal animationBehavior_ As AnimationBehavior)
+            MyBase.New(animationBehavior_)
             Me.jfields_TweenedImageAnimation()
         
-        Me.f_image = image
+        Me.f_image = image_
         Me.f_dx = dx
         Me.f_dy = dy
         Me.f_totalFrames = totalFrames
@@ -85,11 +85,11 @@ Namespace AllBinary
         End Function
     
 
-        Public Overloads Overrides Sub paintXY(ByVal graphics As Graphics, ByVal x As Integer, ByVal y As Integer)
+        Public Overloads Overrides Sub paintXY(ByVal graphics_ As Graphics, ByVal x As Integer, ByVal y As Integer)
         Dim frame As Integer = Me.getFrame()
         Dim currentX As Integer = Me.f_dx * frame
         Dim currentY As Integer = Me.f_dy * frame
-        graphics.drawImage(Me.f_image, x + currentX, y + currentY, Me.f_anchor)
+        graphics_.drawImage(Me.f_image, x + currentX, y + currentY, Me.f_anchor)
         End Sub
     
 

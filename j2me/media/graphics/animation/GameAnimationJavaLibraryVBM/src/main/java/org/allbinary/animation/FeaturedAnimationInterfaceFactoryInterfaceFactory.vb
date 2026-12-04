@@ -44,7 +44,7 @@ Namespace AllBinary
     
 
         Public Overridable Overloads Function getRectangleXY(ByVal resource As String, ByVal x As Integer, ByVal y As Integer) As Rectangle
-        Dim pointFactory As PointFactory = PointFactory.getInstance()
+        Dim pointFactory_ As PointFactory = PointFactory.getInstance()
         Dim list As BasicArrayList = Me.getList()
         Dim scale As Integer = GameConfigurationCentral.getInstance().f_SCALE.getValue().intValue()
         Dim size As Integer = Me.getList().size()
@@ -53,9 +53,9 @@ Namespace AllBinary
         Do While index < size
             Dim featureInterface As FeatureResourceAnimationInterfaceFactoryInterface = CType(list.f_objectArray(index), FeatureResourceAnimationInterfaceFactoryInterface)
             If featureInterface.isFeature() Then
-                Dim rectangle As Rectangle = featureInterface.getRectangle(resource)
-                If Not JR.same(rectangle, RectangleFactory.f_SINGLETON) Then
-                    Return New Rectangle(pointFactory.createXY(x, y), ((rectangle.getWidth() * scale) >> 1), ((rectangle.getHeight() * scale) >> 1))
+                Dim rectangle_ As Rectangle = featureInterface.getRectangle(resource)
+                If Not JR.same(rectangle_, RectangleFactory.f_SINGLETON) Then
+                    Return New Rectangle(pointFactory_.createXY(x, y), ((rectangle_.getWidth() * scale) >> 1), ((rectangle_.getHeight() * scale) >> 1))
                 End If
             End If
         jcontinue1:
@@ -82,16 +82,16 @@ Namespace AllBinary
         Dim resourceTypeAvailableList As BasicArrayList = New BasicArrayListD()
         Dim size As Integer = Me.getList().size()
         Dim featureInterface As FeatureResourceAnimationInterfaceFactoryInterface = Nothing
-        Dim animationInterfaceFactoryInterface As BasicAnimationInterfaceFactoryInterface = Nothing
+        Dim animationInterfaceFactoryInterface_ As BasicAnimationInterfaceFactoryInterface = Nothing
         If True Then
         Dim index As Integer = 0
         Do While index < size
             featureInterface = CType(list.f_objectArray(index), FeatureResourceAnimationInterfaceFactoryInterface)
             If featureInterface.isFeature() Then
                 resourceTypeAvailableList.add(featureInterface)
-                animationInterfaceFactoryInterface = featureInterface.getBasicAnimationInterfaceFactoryInstance(resource)
-                If Not JR.same(animationInterfaceFactoryInterface, NullAnimationFactory.f_NULL_NOT_FOR_USE_ANIMATION_FACTORY) Then
-                    Return animationInterfaceFactoryInterface
+                animationInterfaceFactoryInterface_ = featureInterface.getBasicAnimationInterfaceFactoryInstance(resource)
+                If Not JR.same(animationInterfaceFactoryInterface_, NullAnimationFactory.f_NULL_NOT_FOR_USE_ANIMATION_FACTORY) Then
+                    Return animationInterfaceFactoryInterface_
                 End If
             End If
         jcontinue2:

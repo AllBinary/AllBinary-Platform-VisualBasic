@@ -42,24 +42,24 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Function getDistance(ByVal layerInterface As AllBinaryLayer, ByVal layerInterface2 As AllBinaryLayer) As Integer
-        Dim dx As Integer = (layerInterface.getXP() + layerInterface.getHalfWidth()) - (layerInterface2.getXP() + layerInterface2.getHalfWidth())
-        Dim dy As Integer = (layerInterface.getYP() + layerInterface.getHalfHeight()) - (layerInterface2.getYP() + layerInterface2.getHalfHeight())
+        Public Overridable Overloads Function getDistance(ByVal layerInterface_ As AllBinaryLayer, ByVal layerInterface2 As AllBinaryLayer) As Integer
+        Dim dx As Integer = (layerInterface_.getXP() + layerInterface_.getHalfWidth()) - (layerInterface2.getXP() + layerInterface2.getHalfWidth())
+        Dim dy As Integer = (layerInterface_.getYP() + layerInterface_.getHalfHeight()) - (layerInterface2.getYP() + layerInterface2.getHalfHeight())
         Return Me.f_mathUtil.sqrt((dx * dx) + (dy * dy))
         End Function
     
 
-        Public Overridable Overloads Function getDistance3D(ByVal layerInterface As AllBinaryLayer, ByVal layerInterface2 As AllBinaryLayer) As Integer
-        Dim dx As Integer = (layerInterface.getXP() + layerInterface.getHalfWidth()) - (layerInterface2.getXP() + layerInterface2.getHalfWidth())
-        Dim dy As Integer = (layerInterface.getYP() + layerInterface.getHalfHeight()) - (layerInterface2.getYP() + layerInterface2.getHalfHeight())
-        Dim dz As Integer = (layerInterface.getZP() + layerInterface.getHalfDepth()) - (layerInterface2.getZP() + layerInterface2.getHalfDepth())
+        Public Overridable Overloads Function getDistance3D(ByVal layerInterface_ As AllBinaryLayer, ByVal layerInterface2 As AllBinaryLayer) As Integer
+        Dim dx As Integer = (layerInterface_.getXP() + layerInterface_.getHalfWidth()) - (layerInterface2.getXP() + layerInterface2.getHalfWidth())
+        Dim dy As Integer = (layerInterface_.getYP() + layerInterface_.getHalfHeight()) - (layerInterface2.getYP() + layerInterface2.getHalfHeight())
+        Dim dz As Integer = (layerInterface_.getZP() + layerInterface_.getHalfDepth()) - (layerInterface2.getZP() + layerInterface2.getHalfDepth())
         Return Me.f_mathUtil.sqrt(((dx * dx) + (dy * dy)) + (dz * dz))
         End Function
     
 
-        Public Overridable Overloads Function getDistanceAt(ByVal layerInterface As AllBinaryLayer, ByVal point As GPoint) As Integer
-        Dim dx As Integer = layerInterface.getXP() - point.getX()
-        Dim dy As Integer = layerInterface.getYP() - point.getY()
+        Public Overridable Overloads Function getDistanceAt(ByVal layerInterface_ As AllBinaryLayer, ByVal point As GPoint) As Integer
+        Dim dx As Integer = layerInterface_.getXP() - point.getX()
+        Dim dy As Integer = layerInterface_.getYP() - point.getY()
         Return Me.f_mathUtil.sqrt((dx * dx) + (dy * dy))
         End Function
     End Class

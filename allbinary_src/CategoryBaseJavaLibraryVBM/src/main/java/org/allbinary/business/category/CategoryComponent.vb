@@ -30,8 +30,8 @@ Namespace AllBinary
         End Sub
     
 
-        Public Sub New(ByVal categoryInterface As CategoryInterface)
-            MyBase.New(categoryInterface)
+        Public Sub New(ByVal categoryInterface_ As CategoryInterface)
+            MyBase.New(categoryInterface_)
             Me.jfields_CategoryComponent()
         
         End Sub
@@ -57,9 +57,9 @@ Namespace AllBinary
     
 
         Public Overridable Overloads Function toXmlDoc() As Document
-        Dim document As Document = DomDocumentHelper.create()
-        document.appendChild(New CategoryView(Me.getCategoryInterface()).toXmlNode(document))
-        Return document
+        Dim document_ As Document = DomDocumentHelper.create()
+        document_.appendChild(New CategoryView(Me.getCategoryInterface()).toXmlNode(document_))
+        Return document_
         End Function
     
 

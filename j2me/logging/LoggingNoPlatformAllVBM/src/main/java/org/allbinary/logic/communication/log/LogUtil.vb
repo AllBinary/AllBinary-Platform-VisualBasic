@@ -37,11 +37,11 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Sub putL(ByVal log As Log)
-        Dim specialMessage As String = log.getSpecialMessage()
-        Dim anyType As Object = log.getObject()
-        Dim functionName As String = log.getFunctionName()
-        Dim exception As Object = log.getThrowable()
+        Public Overridable Overloads Sub putL(ByVal log_ As Log)
+        Dim specialMessage As String = log_.getSpecialMessage()
+        Dim anyType As Object = log_.getObject()
+        Dim functionName As String = log_.getFunctionName()
+        Dim exception_ As Object = log_.getThrowable()
         Throw JR.toThrow(New JRuntimeException())
         End Sub
     
@@ -56,7 +56,7 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Sub put(ByVal specialMessage As String, ByVal anyType As Object, ByVal functionName As String, ByVal exception As Object)
+        Public Overridable Overloads Sub put(ByVal specialMessage As String, ByVal anyType As Object, ByVal functionName As String, ByVal exception_ As Object)
         Throw JR.toThrow(New JRuntimeException())
         End Sub
     End Class

@@ -36,9 +36,9 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overloads Overrides Sub paint(ByVal graphics As Graphics, ByVal currentIndex As Integer, ByVal x As Integer, ByVal y As Integer)
+        Public Overloads Overrides Sub paint(ByVal graphics_ As Graphics, ByVal currentIndex As Integer, ByVal x As Integer, ByVal y As Integer)
         If LockedUtil.getInstance().isLocked() AndAlso (currentIndex >= Me.getLockedIndex()) Then
-            Me.getAnimation().paintXY(graphics, x, y)
+            Me.getAnimation().paintXY(graphics_, x, y)
         End If
         End Sub
     

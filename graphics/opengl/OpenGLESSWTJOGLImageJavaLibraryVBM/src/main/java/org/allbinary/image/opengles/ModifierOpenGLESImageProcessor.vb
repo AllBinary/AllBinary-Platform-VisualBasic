@@ -37,8 +37,8 @@ Namespace AllBinary
         End Function
     
 
-        Public Overloads Overrides Sub colorMask(ByVal gl As GL10, ByVal red As Single, ByVal green As Single, ByVal blue As Single, ByVal alpha As Single)
-        gl.glColor4f(red, green, blue, alpha)
+        Public Overloads Overrides Sub colorMask(ByVal gl_ As GL10, ByVal red As Single, ByVal green As Single, ByVal blue As Single, ByVal alpha As Single)
+        gl_.glColor4f(red, green, blue, alpha)
         End Sub
     End Class
 

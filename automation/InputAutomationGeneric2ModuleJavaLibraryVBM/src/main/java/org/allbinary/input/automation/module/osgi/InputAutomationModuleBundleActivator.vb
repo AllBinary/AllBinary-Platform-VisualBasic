@@ -45,13 +45,13 @@ Namespace AllBinary
     
 
         Public Overloads Function getInputAutomationConfigurationModuleChangeListener(ByVal context As BundleContext) As InputAutomationConfigurationModuleChangeListener
-        Dim serviceReference As ServiceReference = context.getServiceReference("InputAutomationConfigurationModuleChangeListener")
-        If serviceReference IsNot Nothing Then
-            Dim inputAutomationConfigurationModuleChangeListener As InputAutomationConfigurationModuleChangeListener = CType(context.getService(serviceReference), InputAutomationConfigurationModuleChangeListener)
-            If inputAutomationConfigurationModuleChangeListener Is Nothing Then
+        Dim serviceReference_ As ServiceReference = context.getServiceReference("InputAutomationConfigurationModuleChangeListener")
+        If serviceReference_ IsNot Nothing Then
+            Dim inputAutomationConfigurationModuleChangeListener_ As InputAutomationConfigurationModuleChangeListener = CType(context.getService(serviceReference_), InputAutomationConfigurationModuleChangeListener)
+            If inputAutomationConfigurationModuleChangeListener_ Is Nothing Then
             Throw JR.toThrow(New JException("No Service For ServiceReference"))
             End If
-            Return inputAutomationConfigurationModuleChangeListener
+            Return inputAutomationConfigurationModuleChangeListener_
         Else
             Me.f_logUtil.putF("No ServiceReference: " & "InputAutomationConfigurationModuleChangeListener", Me, "addModules")
             Return Nothing
@@ -62,13 +62,13 @@ Namespace AllBinary
         Public Overloads Sub addModules(ByVal context As BundleContext)
         Try
             Me.f_logUtil.putF(Me.f_commonStrings.f_START, Me, "addModules")
-            Dim inputAutomationConfigurationModuleChangeListener As InputAutomationConfigurationModuleChangeListener = Me.getInputAutomationConfigurationModuleChangeListener(context)
-            If inputAutomationConfigurationModuleChangeListener IsNot Nothing Then
+            Dim inputAutomationConfigurationModuleChangeListener_ As InputAutomationConfigurationModuleChangeListener = Me.getInputAutomationConfigurationModuleChangeListener(context)
+            If inputAutomationConfigurationModuleChangeListener_ IsNot Nothing Then
                 If True Then
                 Dim index As Integer = 0
                 Do While index < Me.getInputAutomationModuleInterface().Length
-                    Dim inputAutomationConfigurationModuleChangeEvent As InputAutomationConfigurationModuleChangeEvent = InputAutomationConfigurationUtil.getChangeEvent(Me.getInputAutomationModuleInterface()(index))
-                    inputAutomationConfigurationModuleChangeListener.onAdd(inputAutomationConfigurationModuleChangeEvent)
+                    Dim inputAutomationConfigurationModuleChangeEvent_ As InputAutomationConfigurationModuleChangeEvent = InputAutomationConfigurationUtil.getChangeEvent(Me.getInputAutomationModuleInterface()(index))
+                    inputAutomationConfigurationModuleChangeListener_.onAdd(inputAutomationConfigurationModuleChangeEvent_)
                 jcontinue1:
                     index += 1
                 Loop
@@ -87,21 +87,21 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Sub registerAsService(ByVal bundleContext As BundleContext)
-        OSGIActivatorUtil.registerAsService(bundleContext, Me.getServiceFactory(), "InputAutomationModuleServiceInterface")
+        Public Overridable Overloads Sub registerAsService(ByVal bundleContext_ As BundleContext)
+        OSGIActivatorUtil.registerAsService(bundleContext_, Me.getServiceFactory(), "InputAutomationModuleServiceInterface")
         End Sub
     
 
         Public Overloads Sub removeModules(ByVal context As BundleContext)
         Try
             Me.f_logUtil.putF(Me.f_commonStrings.f_START, Me, "removeModules")
-            Dim inputAutomationConfigurationModuleChangeListener As InputAutomationConfigurationModuleChangeListener = Me.getInputAutomationConfigurationModuleChangeListener(context)
-            If inputAutomationConfigurationModuleChangeListener IsNot Nothing Then
+            Dim inputAutomationConfigurationModuleChangeListener_ As InputAutomationConfigurationModuleChangeListener = Me.getInputAutomationConfigurationModuleChangeListener(context)
+            If inputAutomationConfigurationModuleChangeListener_ IsNot Nothing Then
                 If True Then
                 Dim index As Integer = 0
                 Do While index < Me.getInputAutomationModuleInterface().Length
-                    Dim inputAutomationConfigurationModuleChangeEvent As InputAutomationConfigurationModuleChangeEvent = InputAutomationConfigurationUtil.getChangeEvent(Me.getInputAutomationModuleInterface()(index))
-                    inputAutomationConfigurationModuleChangeListener.onRemove(inputAutomationConfigurationModuleChangeEvent)
+                    Dim inputAutomationConfigurationModuleChangeEvent_ As InputAutomationConfigurationModuleChangeEvent = InputAutomationConfigurationUtil.getChangeEvent(Me.getInputAutomationModuleInterface()(index))
+                    inputAutomationConfigurationModuleChangeListener_.onRemove(inputAutomationConfigurationModuleChangeEvent_)
                 jcontinue2:
                     index += 1
                 Loop

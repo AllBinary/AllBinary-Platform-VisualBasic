@@ -24,7 +24,7 @@ Namespace AllBinary
         Implements StoreFrontAdvertisementsStatisticsInterface
     
 
-        Public Sub New(ByVal storeFrontInterface As StoreFrontInterface)
+        Public Sub New(ByVal storeFrontInterface_ As StoreFrontInterface)
         End Sub
     
 

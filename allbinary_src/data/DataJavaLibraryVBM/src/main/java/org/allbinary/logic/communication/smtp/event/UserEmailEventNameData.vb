@@ -99,11 +99,11 @@ Namespace AllBinary
     
 
         Public Shared Overloads Function getInstance(ByVal userEmailEventNameString As String) As UserEmailEventNameData
-        Dim userEmailEventNameData As UserEmailEventNameData = CType(UserEmailEventNameData.f_userNameEvenNameHashMap.[get](userEmailEventNameString), UserEmailEventNameData)
-        If userEmailEventNameData Is Nothing Then
+        Dim userEmailEventNameData_ As UserEmailEventNameData = CType(UserEmailEventNameData.f_userNameEvenNameHashMap.[get](userEmailEventNameString), UserEmailEventNameData)
+        If userEmailEventNameData_ Is Nothing Then
             Throw JR.toThrow(New JException())
         Else
-            Return userEmailEventNameData
+            Return userEmailEventNameData_
         End If
         End Function
     

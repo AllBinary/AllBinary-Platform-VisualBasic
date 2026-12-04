@@ -25,8 +25,8 @@ Namespace AllBinary
         Public f_viewPositionFactoryInterface As ViewPositionFactoryInterface
     
 
-        Public Sub New(ByVal viewPositionFactoryInterface As ViewPositionFactoryInterface)
-        Me.f_viewPositionFactoryInterface = viewPositionFactoryInterface
+        Public Sub New(ByVal viewPositionFactoryInterface_ As ViewPositionFactoryInterface)
+        Me.f_viewPositionFactoryInterface = viewPositionFactoryInterface_
         End Sub
     
 

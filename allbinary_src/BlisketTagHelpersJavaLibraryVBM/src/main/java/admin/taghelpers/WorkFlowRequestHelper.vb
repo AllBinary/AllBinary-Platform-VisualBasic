@@ -40,8 +40,8 @@ Namespace AllBinary
 
         Public Overloads Overrides Function delete() As String
         Try
-            Dim stringUtil As StringUtil = StringUtil.getInstance()
-            WorkFlowEntityFactory.getInstance().create2().delete(Me.f_workFlowInterface.getName(), stringUtil.f_EMPTY_STRING)
+            Dim stringUtil_ As StringUtil = StringUtil.getInstance()
+            WorkFlowEntityFactory.getInstance().create2().delete(Me.f_workFlowInterface.getName(), stringUtil_.f_EMPTY_STRING)
             Dim success As String = "Successfully Removed the workflow with " & JR.str(WorkFlowData.getInstance().f_NAME) & "= " & JR.str(Me.f_workFlowInterface.getName()) & " from "
             If LogConfigTypes.f_LOGGING.contains(LogConfigTypeFactory.getInstance().f_SQLTAGS) Then
                 Me.f_logUtil.putF(success, Me, "delete()")

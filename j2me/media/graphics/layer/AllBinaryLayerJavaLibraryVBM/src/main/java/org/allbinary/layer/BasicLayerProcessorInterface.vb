@@ -21,7 +21,7 @@ Imports Microsoft.VisualBasic
 Namespace AllBinary
 
     Public Interface BasicLayerProcessorInterface
-        Overloads Sub process(ByVal allBinaryLayerManager As AllBinaryLayerManager)
+        Overloads Sub process(ByVal allBinaryLayerManager_ As AllBinaryLayerManager)
     End Interface
 
 End Namespace

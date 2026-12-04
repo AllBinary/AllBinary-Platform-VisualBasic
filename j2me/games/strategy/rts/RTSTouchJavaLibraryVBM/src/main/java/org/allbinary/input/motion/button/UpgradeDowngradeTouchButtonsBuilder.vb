@@ -37,13 +37,13 @@ Namespace AllBinary
         Try
             Me.f_logUtil.putF(Me.f_commonStrings.f_START, Me, Me.f_commonStrings.f_CONSTRUCTOR)
             Dim list As BasicArrayList = New BasicArrayListD()
-            Dim touchButtonLocationHelper As TouchButtonLocationHelper = New TouchButtonLocationHelper()
-            Dim cellPositionFactory As CellPositionFactory = CellPositionFactory.getInstance()
-            Dim basicTouchButtonCellPositionFactory As BasicTouchButtonCellPositionFactory = New BasicTouchButtonCellPositionFactory()
-            If (Not JR.same(basicTouchButtonCellPositionFactory.f_SECOND_FROM_TOP_LEFT, cellPositionFactory.f_NONE)) AndAlso (Not JR.same(basicTouchButtonCellPositionFactory.f_SECOND_FROM_TOP_RIGHT, cellPositionFactory.f_NONE)) Then
-                Dim commonButtons As CommonButtons = CommonButtons.getInstance()
-                Dim UP As TouchButton = TouchButton.createButton(BasicTouchInputFactory.getInstance().f_SPECIAL_BUTTON_TWO, TouchButtonUpgradeResource.getInstance(), commonButtons.f_NORMAL_BUTTON, basicTouchButtonCellPositionFactory.f_SECOND_FROM_TOP_LEFT, touchButtonLocationHelper.getColumnsRemainderHalf(), touchButtonLocationHelper.getRowsRemainderHalf())
-                Dim DOWN As TouchButton = TouchButton.createButton(BasicTouchInputFactory.getInstance().f_SPECIAL_BUTTON_ONE, TouchButtonDowngradeResource.getInstance(), commonButtons.f_NORMAL_BUTTON, basicTouchButtonCellPositionFactory.f_SECOND_FROM_TOP_RIGHT, touchButtonLocationHelper.getColumnsRemainderHalf(), touchButtonLocationHelper.getRowsRemainderHalf())
+            Dim touchButtonLocationHelper_ As TouchButtonLocationHelper = New TouchButtonLocationHelper()
+            Dim cellPositionFactory_ As CellPositionFactory = CellPositionFactory.getInstance()
+            Dim basicTouchButtonCellPositionFactory_ As BasicTouchButtonCellPositionFactory = New BasicTouchButtonCellPositionFactory()
+            If (Not JR.same(basicTouchButtonCellPositionFactory_.f_SECOND_FROM_TOP_LEFT, cellPositionFactory_.f_NONE)) AndAlso (Not JR.same(basicTouchButtonCellPositionFactory_.f_SECOND_FROM_TOP_RIGHT, cellPositionFactory_.f_NONE)) Then
+                Dim commonButtons_ As CommonButtons = CommonButtons.getInstance()
+                Dim UP As TouchButton = TouchButton.createButton(BasicTouchInputFactory.getInstance().f_SPECIAL_BUTTON_TWO, TouchButtonUpgradeResource.getInstance(), commonButtons_.f_NORMAL_BUTTON, basicTouchButtonCellPositionFactory_.f_SECOND_FROM_TOP_LEFT, touchButtonLocationHelper_.getColumnsRemainderHalf(), touchButtonLocationHelper_.getRowsRemainderHalf())
+                Dim DOWN As TouchButton = TouchButton.createButton(BasicTouchInputFactory.getInstance().f_SPECIAL_BUTTON_ONE, TouchButtonDowngradeResource.getInstance(), commonButtons_.f_NORMAL_BUTTON, basicTouchButtonCellPositionFactory_.f_SECOND_FROM_TOP_RIGHT, touchButtonLocationHelper_.getColumnsRemainderHalf(), touchButtonLocationHelper_.getRowsRemainderHalf())
                 list.add(UP)
                 list.add(DOWN)
             End If

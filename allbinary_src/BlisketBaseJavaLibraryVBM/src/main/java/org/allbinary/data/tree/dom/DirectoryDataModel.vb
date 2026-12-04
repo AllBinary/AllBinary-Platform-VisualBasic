@@ -31,9 +31,9 @@ Namespace AllBinary
         End Sub
     
 
-        Public Sub New(ByVal file As AbFile)
+        Public Sub New(ByVal file_ As AbFile)
             Me.jfields_DirectoryDataModel()
-        Me.f_fileBasicArrayList = Directory.getInstance().search(file)
+        Me.f_fileBasicArrayList = Directory.getInstance().search(file_)
         Me.f_transformDocumentInterface = CType(TransformDocumentFactory.getInstance(), TransformDocumentInterface)
         End Sub
     
@@ -48,8 +48,8 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Sub setTransformDocumentInterface(ByVal transformDocumentInterface As TransformDocumentInterface)
-        Me.f_transformDocumentInterface = transformDocumentInterface
+        Public Overridable Overloads Sub setTransformDocumentInterface(ByVal transformDocumentInterface_ As TransformDocumentInterface)
+        Me.f_transformDocumentInterface = transformDocumentInterface_
         End Sub
     
 
@@ -58,8 +58,8 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Function toXmlNode(ByVal document As Document) As Node
-        Dim dirNode As Node = document.createElement("dir")
+        Public Overridable Overloads Function toXmlNode(ByVal document_ As Document) As Node
+        Dim dirNode As Node = document_.createElement("dir")
         Dim size As Integer = Me.f_fileBasicArrayList.size()
         Dim nextFile As AbFile = Nothing
         Dim fileNode As Node = Nothing
@@ -67,7 +67,7 @@ Namespace AllBinary
         Dim index As Integer = 0
         Do While index < size
             nextFile = CType(Me.f_fileBasicArrayList.[get](index), AbFile)
-            fileNode = New FileDomDataModel(nextFile).toXmlNode(document)
+            fileNode = New FileDomDataModel(nextFile).toXmlNode(document_)
             dirNode.appendChild(fileNode)
         jcontinue1:
             index += 1
@@ -84,8 +84,8 @@ Namespace AllBinary
     
 
         Public Overridable Overloads Function view() As String
-        Dim node As Node = Me.toXmlNode(Me.getTransformDocumentInterface().getDoc())
-        Me.getTransformDocumentInterface().getBaseNode().appendChild(node)
+        Dim node_ As Node = Me.toXmlNode(Me.getTransformDocumentInterface().getDoc())
+        Me.getTransformDocumentInterface().getBaseNode().appendChild(node_)
         Return XmlDocumentHelper.toString(Me.getTransformDocumentInterface().getDoc())
         End Function
 

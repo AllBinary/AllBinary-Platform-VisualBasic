@@ -36,18 +36,18 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overloads Overrides Sub init(ByVal abeClientInformation As AbeClientInformationInterface, ByVal commandListener As CommandListener, ByVal level As Integer)
-        MyBase.init(abeClientInformation, commandListener, level)
-        Dim resourceLoadingLevelFactory As ResourceLoadingLevelFactory = ResourceLoadingLevelFactory.getInstance()
-        If (Not (Me.isGameInitialized())) AndAlso (level = resourceLoadingLevelFactory.f_LOAD_ALL.getLevel()) Then
+        Public Overloads Overrides Sub init(ByVal abeClientInformation As AbeClientInformationInterface, ByVal commandListener_ As CommandListener, ByVal level As Integer)
+        MyBase.init(abeClientInformation, commandListener_, level)
+        Dim resourceLoadingLevelFactory_ As ResourceLoadingLevelFactory = ResourceLoadingLevelFactory.getInstance()
+        If (Not (Me.isGameInitialized())) AndAlso (level = resourceLoadingLevelFactory_.f_LOAD_ALL.getLevel()) Then
             Me.setGameInitialized(True)
-            Dim progressCanvas As ProgressCanvas = ProgressCanvasFactory.getInstance()
+            Dim progressCanvas_ As ProgressCanvas = ProgressCanvasFactory.getInstance()
             SmallIntegerSingletonFactory.getInstance().init()
-            progressCanvas.addNormalPortion(50, "Integers")
+            progressCanvas_.addNormalPortion(50, "Integers")
             PointFactory.getInstance().init()
-            progressCanvas.addNormalPortion(50, "Points")
+            progressCanvas_.addNormalPortion(50, "Points")
             AngleFactory.getInstance()
-            progressCanvas.addNormalPortion(50, "Angles")
+            progressCanvas_.addNormalPortion(50, "Angles")
             Me.initGame()
             Me.f_resourceInitializationArray(Me.f_GAME_RESOURCES).init()
         End If

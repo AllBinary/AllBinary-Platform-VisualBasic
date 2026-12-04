@@ -32,11 +32,11 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Sub paintXY(ByVal graphics As Graphics, ByVal x As Integer, ByVal y As Integer)
+        Public Overridable Overloads Sub paintXY(ByVal graphics_ As Graphics, ByVal x As Integer, ByVal y As Integer)
         End Sub
     
 
-        Public Overridable Overloads Sub paintUnselected(ByVal graphics As Graphics, ByVal x As Integer, ByVal y As Integer)
+        Public Overridable Overloads Sub paintUnselected(ByVal graphics_ As Graphics, ByVal x As Integer, ByVal y As Integer)
         End Sub
     
 
@@ -82,7 +82,7 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Sub preMeasurement(ByVal graphics As Graphics)
+        Public Overridable Overloads Sub preMeasurement(ByVal graphics_ As Graphics)
         End Sub
     End Class
 

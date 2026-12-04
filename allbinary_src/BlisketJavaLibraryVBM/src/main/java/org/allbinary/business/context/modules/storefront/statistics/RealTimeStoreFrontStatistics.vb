@@ -28,11 +28,11 @@ Namespace AllBinary
         Public f_storeFrontOrderHistoryStatisticsInterface As StoreFrontOrdersHistoryStatisticsInterface
     
 
-        Public Sub New(ByVal storeFrontInterface As StoreFrontInterface)
-        Me.f_storeFrontAdvertisementsStatisticsInterface = CType(New StoreFrontAdvertisementsStatistics(storeFrontInterface), StoreFrontAdvertisementsStatisticsInterface)
-        Me.f_storeFrontUsersStatisticsInterface = CType(New StoreFrontUsersStatistics(storeFrontInterface), StoreFrontUsersStatisticsInterface)
-        Me.f_storeFrontInventoryStatisticsInterface = CType(New StoreFrontInventoryStatistics(storeFrontInterface), StoreFrontInventoryStatisticsInterface)
-        Me.f_storeFrontOrderHistoryStatisticsInterface = CType(New StoreFrontOrdersHistoryStatistics(storeFrontInterface), StoreFrontOrdersHistoryStatisticsInterface)
+        Public Sub New(ByVal storeFrontInterface_ As StoreFrontInterface)
+        Me.f_storeFrontAdvertisementsStatisticsInterface = CType(New StoreFrontAdvertisementsStatistics(storeFrontInterface_), StoreFrontAdvertisementsStatisticsInterface)
+        Me.f_storeFrontUsersStatisticsInterface = CType(New StoreFrontUsersStatistics(storeFrontInterface_), StoreFrontUsersStatisticsInterface)
+        Me.f_storeFrontInventoryStatisticsInterface = CType(New StoreFrontInventoryStatistics(storeFrontInterface_), StoreFrontInventoryStatisticsInterface)
+        Me.f_storeFrontOrderHistoryStatisticsInterface = CType(New StoreFrontOrdersHistoryStatistics(storeFrontInterface_), StoreFrontOrdersHistoryStatisticsInterface)
         End Sub
     
 

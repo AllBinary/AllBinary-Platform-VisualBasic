@@ -45,9 +45,9 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Sub processThread(ByVal runnable As Runnable)
-        Dim thread As Thread = New Thread(runnable)
-        thread.start()
+        Public Overridable Overloads Sub processThread(ByVal runnable_ As Runnable)
+        Dim thread_ As Thread = New Thread(runnable_)
+        thread_.start()
         End Sub
     End Class
 

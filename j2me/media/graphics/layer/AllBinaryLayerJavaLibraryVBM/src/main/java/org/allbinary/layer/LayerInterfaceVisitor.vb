@@ -21,7 +21,7 @@ Imports Microsoft.VisualBasic
 Namespace AllBinary
 
     Public Interface LayerInterfaceVisitor
-        Overloads Sub visit(ByVal layerInterface As AllBinaryLayer)
+        Overloads Sub visit(ByVal layerInterface_ As AllBinaryLayer)
     End Interface
 
 End Namespace

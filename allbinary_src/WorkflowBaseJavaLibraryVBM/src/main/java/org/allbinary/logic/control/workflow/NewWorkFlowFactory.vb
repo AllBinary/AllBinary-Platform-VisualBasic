@@ -59,15 +59,15 @@ Namespace AllBinary
             If TypeOf jt1 Is LicensingException Then
                 Dim e As LicensingException = jt1
             If LogConfigTypes.f_LOGGING.contains(LogConfigTypeFactory.getInstance().f_TAGHELPERFACTORYERROR) Then
-                Dim commonStrings As CommonStrings = CommonStrings.getInstance()
-                Me.f_logUtil.put(commonStrings.f_EXCEPTION, Me, "getInstance(HashMap)", e)
+                Dim commonStrings_ As CommonStrings = CommonStrings.getInstance()
+                Me.f_logUtil.put(commonStrings_.f_EXCEPTION, Me, "getInstance(HashMap)", e)
             End If
             Throw JR.toThrow(e)
             ElseIf TypeOf jt1 Is JException Then
                 Dim e As JException = jt1
             If LogConfigTypes.f_LOGGING.contains(LogConfigTypeFactory.getInstance().f_TAGHELPERFACTORYERROR) Then
-                Dim commonStrings As CommonStrings = CommonStrings.getInstance()
-                Me.f_logUtil.put(commonStrings.f_EXCEPTION, Me, "getInstance(HashMap)", e)
+                Dim commonStrings_ As CommonStrings = CommonStrings.getInstance()
+                Me.f_logUtil.put(commonStrings_.f_EXCEPTION, Me, "getInstance(HashMap)", e)
             End If
             Throw JR.toThrow(e)
             Else
@@ -79,8 +79,8 @@ Namespace AllBinary
 
         Public Overridable Overloads Function getInstance(ByVal abeClientInformation As AbeClientInformationInterface, ByVal className As String) As WorkFlowInterface
         Try
-            Dim stringUtil As StringUtil = StringUtil.getInstance()
-            If (className IsNot Nothing) AndAlso (JString.compareTo(className, stringUtil.f_EMPTY_STRING) <> 0) Then
+            Dim stringUtil_ As StringUtil = StringUtil.getInstance()
+            If (className IsNot Nothing) AndAlso (JString.compareTo(className, stringUtil_.f_EMPTY_STRING) <> 0) Then
                 Dim anyType As Object = AbeFactory.getInstance().getInstance(abeClientInformation, className, Nothing, Nothing)
                 Return CType(New WorkFlowWrapper(anyType), WorkFlowInterface)
             Else
@@ -91,15 +91,15 @@ Namespace AllBinary
             If TypeOf jt2 Is LicensingException Then
                 Dim e As LicensingException = jt2
             If LogConfigTypes.f_LOGGING.contains(LogConfigTypeFactory.getInstance().f_TAGHELPERFACTORYERROR) Then
-                Dim commonStrings As CommonStrings = CommonStrings.getInstance()
-                Me.f_logUtil.put(commonStrings.f_EXCEPTION, Me, commonStrings.f_GET_INSTANCE, e)
+                Dim commonStrings_ As CommonStrings = CommonStrings.getInstance()
+                Me.f_logUtil.put(commonStrings_.f_EXCEPTION, Me, commonStrings_.f_GET_INSTANCE, e)
             End If
             Throw JR.toThrow(e)
             ElseIf TypeOf jt2 Is JException Then
                 Dim e As JException = jt2
             If LogConfigTypes.f_LOGGING.contains(LogConfigTypeFactory.getInstance().f_TAGHELPERFACTORYERROR) Then
-                Dim commonStrings As CommonStrings = CommonStrings.getInstance()
-                Me.f_logUtil.put(commonStrings.f_EXCEPTION, Me, commonStrings.f_GET_INSTANCE, e)
+                Dim commonStrings_ As CommonStrings = CommonStrings.getInstance()
+                Me.f_logUtil.put(commonStrings_.f_EXCEPTION, Me, commonStrings_.f_GET_INSTANCE, e)
             End If
             Throw JR.toThrow(e)
             Else

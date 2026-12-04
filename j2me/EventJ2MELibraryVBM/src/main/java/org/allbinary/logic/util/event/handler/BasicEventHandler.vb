@@ -46,13 +46,13 @@ Namespace AllBinary
     
 
         Public Overridable Overloads Sub addListeners(ByVal vector As BasicArrayList)
-        Dim eventListenerInterface As EventListenerInterface = Nothing
+        Dim eventListenerInterface_ As EventListenerInterface = Nothing
         Dim size As Integer = vector.size()
         If True Then
         Dim index As Integer = 0
         Do While index < size
-            eventListenerInterface = CType(vector.[get](index), EventListenerInterface)
-            Me.addListenerInterface(eventListenerInterface)
+            eventListenerInterface_ = CType(vector.[get](index), EventListenerInterface)
+            Me.addListenerInterface(eventListenerInterface_)
         jcontinue1:
             index += 1
         Loop
@@ -62,13 +62,13 @@ Namespace AllBinary
     
 
         Public Overridable Overloads Sub removeListeners(ByVal vector As BasicArrayList)
-        Dim eventListenerInterface As EventListenerInterface = Nothing
+        Dim eventListenerInterface_ As EventListenerInterface = Nothing
         Dim size As Integer = vector.size()
         If True Then
         Dim index As Integer = 0
         Do While index < size
-            eventListenerInterface = CType(vector.[get](index), EventListenerInterface)
-            Me.removeListener(eventListenerInterface)
+            eventListenerInterface_ = CType(vector.[get](index), EventListenerInterface)
+            Me.removeListener(eventListenerInterface_)
         jcontinue2:
             index += 1
         Loop
@@ -77,37 +77,37 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Sub addListenerSingleThreaded(ByVal eventListenerInterface As EventListenerInterface)
-        If Not (Me.f_eventListenerInterfaceList.contains(eventListenerInterface)) Then
-            Me.f_eventListenerInterfaceList.add(eventListenerInterface)
+        Public Overridable Overloads Sub addListenerSingleThreaded(ByVal eventListenerInterface_ As EventListenerInterface)
+        If Not (Me.f_eventListenerInterfaceList.contains(eventListenerInterface_)) Then
+            Me.f_eventListenerInterfaceList.add(eventListenerInterface_)
         End If
         End Sub
     
 
-        Public Overridable Overloads Sub addListenerInterface(ByVal eventListenerInterface As EventListenerInterface)
-        If Not (Me.f_eventListenerInterfaceList.contains(eventListenerInterface)) Then
-            Me.f_eventListenerInterfaceList.add(eventListenerInterface)
+        Public Overridable Overloads Sub addListenerInterface(ByVal eventListenerInterface_ As EventListenerInterface)
+        If Not (Me.f_eventListenerInterfaceList.contains(eventListenerInterface_)) Then
+            Me.f_eventListenerInterfaceList.add(eventListenerInterface_)
         End If
         End Sub
     
 
-        Public Overridable Overloads Sub removeListenerSingleThreaded(ByVal eventListenerInterface As EventListenerInterface)
-        Me.f_eventListenerInterfaceList.remove(eventListenerInterface)
+        Public Overridable Overloads Sub removeListenerSingleThreaded(ByVal eventListenerInterface_ As EventListenerInterface)
+        Me.f_eventListenerInterfaceList.remove(eventListenerInterface_)
         End Sub
     
 
-        Public Overridable Overloads Sub removeListener(ByVal eventListenerInterface As EventListenerInterface)
-        Me.f_eventListenerInterfaceList.remove(eventListenerInterface)
+        Public Overridable Overloads Sub removeListener(ByVal eventListenerInterface_ As EventListenerInterface)
+        Me.f_eventListenerInterfaceList.remove(eventListenerInterface_)
         End Sub
     
 
         Public Overridable Overloads Sub fireEvent(ByVal eventObject As AllBinaryEventObject)
-        Dim eventListenerInterface As EventListenerInterface = Nothing
+        Dim eventListenerInterface_ As EventListenerInterface = Nothing
         Dim index As Integer = 0
         Do While index < Me.f_eventListenerInterfaceList.size()
             Try
-                eventListenerInterface = CType(Me.f_eventListenerInterfaceList.[get](index), EventListenerInterface)
-                Me.process(eventObject, eventListenerInterface)
+                eventListenerInterface_ = CType(Me.f_eventListenerInterfaceList.[get](index), EventListenerInterface)
+                Me.process(eventObject, eventListenerInterface_)
             Catch jex1 As System.Exception
                 Dim jt1 As Object = JR.throwable(jex1)
                 If TypeOf jt1 Is JException Then
@@ -124,8 +124,8 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Sub process(ByVal eventObject As AllBinaryEventObject, ByVal eventListenerInterface As EventListenerInterface)
-        eventListenerInterface.onEvent(eventObject)
+        Public Overridable Overloads Sub process(ByVal eventObject As AllBinaryEventObject, ByVal eventListenerInterface_ As EventListenerInterface)
+        eventListenerInterface_.onEvent(eventObject)
         End Sub
     
 
@@ -138,13 +138,13 @@ Namespace AllBinary
         Dim stringBuffer As StringMaker = New StringMaker()
         stringBuffer.append(Me.f_eventStrings.f_TOTAL_LISTENERS)
         stringBuffer.appendint(Me.f_eventListenerInterfaceList.size())
-        Dim eventListenerInterface As EventListenerInterface = Nothing
+        Dim eventListenerInterface_ As EventListenerInterface = Nothing
         Dim index As Integer = 0
         Do While index < Me.f_eventListenerInterfaceList.size()
             Try
-                eventListenerInterface = CType(Me.f_eventListenerInterfaceList.[get](index), EventListenerInterface)
+                eventListenerInterface_ = CType(Me.f_eventListenerInterfaceList.[get](index), EventListenerInterface)
                 stringBuffer.append(Me.f_eventStrings.f_LISTENER_LABEL)
-                stringBuffer.append(JR.toString(eventListenerInterface))
+                stringBuffer.append(JR.toString(eventListenerInterface_))
             Catch jex2 As System.Exception
                 Dim jt2 As Object = JR.throwable(jex2)
                 If TypeOf jt2 Is JException Then

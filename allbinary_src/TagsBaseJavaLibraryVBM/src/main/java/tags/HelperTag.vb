@@ -31,12 +31,12 @@ Namespace AllBinary
         End Sub
     
 
-        Public Sub New(ByVal tagHelperFactoryInterface As TagHelperFactoryInterface)
+        Public Sub New(ByVal tagHelperFactoryInterface_ As TagHelperFactoryInterface)
             Me.jfields_HelperTag()
         If LogConfigTypes.f_LOGGING.contains(LogConfigTypeFactory.getInstance().f_JSPTAG) Then
             Me.f_logUtil.putF(Me.f_commonStrings.f_START, Me, Me.f_commonStrings.f_CONSTRUCTOR)
         End If
-        Me.f_tagHelperFactoryInterface = tagHelperFactoryInterface
+        Me.f_tagHelperFactoryInterface = tagHelperFactoryInterface_
         End Sub
     
 

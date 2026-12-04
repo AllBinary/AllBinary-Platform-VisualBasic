@@ -44,9 +44,9 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Sub onGameFeatureChange(ByVal gameFeatureEvent As GameFeatureEvent)
-        Me.f_logUtil.putF(JR.toString(New StringMaker().append(Me.f_gameFeatureUtil.f_GAME_FEATURE_CHANGED).append(gameFeatureEvent.getWhatChanged())), Me, Me.f_gameFeatureUtil.f_ON_GAME_FEATURE_CHANGE)
-        Me.f_list.add(gameFeatureEvent.getGameOption())
+        Public Overridable Overloads Sub onGameFeatureChange(ByVal gameFeatureEvent_ As GameFeatureEvent)
+        Me.f_logUtil.putF(JR.toString(New StringMaker().append(Me.f_gameFeatureUtil.f_GAME_FEATURE_CHANGED).append(gameFeatureEvent_.getWhatChanged())), Me, Me.f_gameFeatureUtil.f_ON_GAME_FEATURE_CHANGE)
+        Me.f_list.add(gameFeatureEvent_.getGameOption())
         Me.setChanged(True)
         End Sub
     

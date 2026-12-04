@@ -33,9 +33,9 @@ Namespace AllBinary
         End Sub
     
 
-        Public Sub New(ByVal animationBehavior As AnimationBehavior)
+        Public Sub New(ByVal animationBehavior_ As AnimationBehavior)
             Me.jfields_IndexedAnimation()
-        Me.f_animationBehaviorP = animationBehavior
+        Me.f_animationBehaviorP = animationBehavior_
         End Sub
     
 
@@ -91,10 +91,10 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Sub setState(ByVal indexedAnimation As IndexedAnimation)
-        Me.setFrame(indexedAnimation.getFrame())
-        Me.setDx(indexedAnimation.getDx())
-        Me.setDy(indexedAnimation.getDy())
+        Public Overridable Overloads Sub setState(ByVal indexedAnimation_ As IndexedAnimation)
+        Me.setFrame(indexedAnimation_.getFrame())
+        Me.setDx(indexedAnimation_.getDx())
+        Me.setDy(indexedAnimation_.getDy())
         End Sub
     
 

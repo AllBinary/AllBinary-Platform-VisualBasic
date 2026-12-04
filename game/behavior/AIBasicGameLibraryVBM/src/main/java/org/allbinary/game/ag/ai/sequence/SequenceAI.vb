@@ -26,23 +26,23 @@ Namespace AllBinary
         Public Const f_SEQUENCE_AI As String = "Sequence AI"
     
 
-        Public Sub New(ByVal artificialIntelligenceInterfaceArray As ArtificialIntelligenceInterface(), ByVal ownerLayerInterface As AllBinaryLayer, ByVal gameInput As GameInput)
-            MyBase.New(artificialIntelligenceInterfaceArray, ownerLayerInterface, gameInput)
+        Public Sub New(ByVal artificialIntelligenceInterfaceArray As ArtificialIntelligenceInterface(), ByVal ownerLayerInterface As AllBinaryLayer, ByVal gameInput_ As GameInput)
+            MyBase.New(artificialIntelligenceInterfaceArray, ownerLayerInterface, gameInput_)
         
         End Sub
     
 
-        Public Overloads Overrides Sub processAI(ByVal allBinaryLayerManager As AllBinaryLayerManager)
-        Me.getArtificialIntelligenceInterface()(Me.f_index).processAI(allBinaryLayerManager)
+        Public Overloads Overrides Sub processAI(ByVal allBinaryLayerManager_ As AllBinaryLayerManager)
+        Me.getArtificialIntelligenceInterface()(Me.f_index).processAI(allBinaryLayerManager_)
         End Sub
     
 
         Public Overridable Overloads Sub [next]()
         Me.f_index += 1
-        Dim artificialIntelligenceInterface As ArtificialIntelligenceInterface = Me.getSelectedArtificialIntelligenceInterface()
-        If artificialIntelligenceInterface.getId() = ArtificialIntelligence.f_AI_ID Then
-            Dim artificialIntelligenceTransitionInterface As ArtificialIntelligenceTransitionInterface = CType(artificialIntelligenceInterface, ArtificialIntelligenceTransitionInterface)
-            artificialIntelligenceTransitionInterface.transition()
+        Dim artificialIntelligenceInterface_ As ArtificialIntelligenceInterface = Me.getSelectedArtificialIntelligenceInterface()
+        If artificialIntelligenceInterface_.getId() = ArtificialIntelligence.f_AI_ID Then
+            Dim artificialIntelligenceTransitionInterface_ As ArtificialIntelligenceTransitionInterface = CType(artificialIntelligenceInterface_, ArtificialIntelligenceTransitionInterface)
+            artificialIntelligenceTransitionInterface_.transition()
         End If
         End Sub
     

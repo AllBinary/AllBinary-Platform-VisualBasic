@@ -53,8 +53,8 @@ Namespace AllBinary
                 Me.f_logUtil.putF(Me.f_commonStrings.f_START, Me, Me.f_commonStrings.f_PROCESS)
             End If
             Dim helperClass As String = JR.getClass(Me.getHelper())
-            Dim method As Method = helperClass.getMethod(Me.f_commonStrings.f_PROCESS, Nothing)
-            Dim result As Object = CObj(method.invoke(Me.getHelper(), Nothing))
+            Dim method_ As Method = helperClass.getMethod(Me.f_commonStrings.f_PROCESS, Nothing)
+            Dim result As Object = CObj(method_.invoke(Me.getHelper(), Nothing))
             Return JR.intValue(result)
         Catch jex1 As System.Exception
             Dim jt1 As Object = JR.throwable(jex1)

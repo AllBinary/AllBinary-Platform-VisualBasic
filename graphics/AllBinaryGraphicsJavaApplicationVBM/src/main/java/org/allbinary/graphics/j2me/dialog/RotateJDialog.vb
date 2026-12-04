@@ -63,10 +63,10 @@ Namespace AllBinary
         Me.f_jPanel1.setLayout(jPanel1Layout)
         jPanel1Layout.setHorizontalGroup(jPanel1Layout.createParallelGroup(GroupLayout.f_Alignment.f_LEADING).addGroup(jPanel1Layout.createSequentialGroup().addGap(62, 62, 62).addComponent(Me.f_jButton1).addContainerGap(62, JShort.f_MAX_VALUE)))
         jPanel1Layout.setVerticalGroup(jPanel1Layout.createParallelGroup(GroupLayout.f_Alignment.f_LEADING).addComponent(Me.f_jButton1))
-        Dim layout As GroupLayout = New GroupLayout(Me.getContentPane())
-        Me.getContentPane().setLayout(layout)
-        layout.setHorizontalGroup(layout.createParallelGroup(GroupLayout.f_Alignment.f_LEADING).addGroup(layout.createSequentialGroup().addContainerGap().addGroup(layout.createParallelGroup(GroupLayout.f_Alignment.f_TRAILING).addComponent(Me.f_jLabel1).addComponent(Me.f_jLabel2)).addPreferredGap(LayoutStyle.f_ComponentPlacement.f_UNRELATED).addGroup(layout.createParallelGroup(GroupLayout.f_Alignment.f_LEADING).addComponent(Me.f_totalRotationJTextField, GroupLayout.f_Alignment.f_TRAILING, GroupLayout.f_DEFAULT_SIZE, 31, JShort.f_MAX_VALUE).addComponent(Me.f_angleIncrementJTextField, GroupLayout.f_Alignment.f_TRAILING, GroupLayout.f_PREFERRED_SIZE, 31, GroupLayout.f_PREFERRED_SIZE)).addContainerGap()).addComponent(Me.f_jPanel1, GroupLayout.f_Alignment.f_TRAILING, GroupLayout.f_DEFAULT_SIZE, GroupLayout.f_DEFAULT_SIZE, JShort.f_MAX_VALUE))
-        layout.setVerticalGroup(layout.createParallelGroup(GroupLayout.f_Alignment.f_LEADING).addGroup(layout.createSequentialGroup().addContainerGap().addGroup(layout.createParallelGroup(GroupLayout.f_Alignment.f_BASELINE).addComponent(Me.f_angleIncrementJTextField, GroupLayout.f_PREFERRED_SIZE, GroupLayout.f_DEFAULT_SIZE, GroupLayout.f_PREFERRED_SIZE).addComponent(Me.f_jLabel1)).addPreferredGap(LayoutStyle.f_ComponentPlacement.f_RELATED).addGroup(layout.createParallelGroup(GroupLayout.f_Alignment.f_BASELINE).addComponent(Me.f_totalRotationJTextField, GroupLayout.f_PREFERRED_SIZE, GroupLayout.f_DEFAULT_SIZE, GroupLayout.f_PREFERRED_SIZE).addComponent(Me.f_jLabel2)).addPreferredGap(LayoutStyle.f_ComponentPlacement.f_RELATED, 16, JShort.f_MAX_VALUE).addComponent(Me.f_jPanel1, GroupLayout.f_PREFERRED_SIZE, GroupLayout.f_DEFAULT_SIZE, GroupLayout.f_PREFERRED_SIZE).addContainerGap()))
+        Dim layout_ As GroupLayout = New GroupLayout(Me.getContentPane())
+        Me.getContentPane().setLayout(layout_)
+        layout_.setHorizontalGroup(layout_.createParallelGroup(GroupLayout.f_Alignment.f_LEADING).addGroup(layout_.createSequentialGroup().addContainerGap().addGroup(layout_.createParallelGroup(GroupLayout.f_Alignment.f_TRAILING).addComponent(Me.f_jLabel1).addComponent(Me.f_jLabel2)).addPreferredGap(LayoutStyle.f_ComponentPlacement.f_UNRELATED).addGroup(layout_.createParallelGroup(GroupLayout.f_Alignment.f_LEADING).addComponent(Me.f_totalRotationJTextField, GroupLayout.f_Alignment.f_TRAILING, GroupLayout.f_DEFAULT_SIZE, 31, JShort.f_MAX_VALUE).addComponent(Me.f_angleIncrementJTextField, GroupLayout.f_Alignment.f_TRAILING, GroupLayout.f_PREFERRED_SIZE, 31, GroupLayout.f_PREFERRED_SIZE)).addContainerGap()).addComponent(Me.f_jPanel1, GroupLayout.f_Alignment.f_TRAILING, GroupLayout.f_DEFAULT_SIZE, GroupLayout.f_DEFAULT_SIZE, JShort.f_MAX_VALUE))
+        layout_.setVerticalGroup(layout_.createParallelGroup(GroupLayout.f_Alignment.f_LEADING).addGroup(layout_.createSequentialGroup().addContainerGap().addGroup(layout_.createParallelGroup(GroupLayout.f_Alignment.f_BASELINE).addComponent(Me.f_angleIncrementJTextField, GroupLayout.f_PREFERRED_SIZE, GroupLayout.f_DEFAULT_SIZE, GroupLayout.f_PREFERRED_SIZE).addComponent(Me.f_jLabel1)).addPreferredGap(LayoutStyle.f_ComponentPlacement.f_RELATED).addGroup(layout_.createParallelGroup(GroupLayout.f_Alignment.f_BASELINE).addComponent(Me.f_totalRotationJTextField, GroupLayout.f_PREFERRED_SIZE, GroupLayout.f_DEFAULT_SIZE, GroupLayout.f_PREFERRED_SIZE).addComponent(Me.f_jLabel2)).addPreferredGap(LayoutStyle.f_ComponentPlacement.f_RELATED, 16, JShort.f_MAX_VALUE).addComponent(Me.f_jPanel1, GroupLayout.f_PREFERRED_SIZE, GroupLayout.f_DEFAULT_SIZE, GroupLayout.f_PREFERRED_SIZE).addContainerGap()))
         Me.pack()
         End Sub
     
@@ -81,8 +81,8 @@ Namespace AllBinary
             Dim jt1 As Object = JR.throwable(jex1)
             If TypeOf jt1 Is JException Then
                 Dim e As JException = jt1
-            Dim commonStrings As CommonStrings = CommonStrings.getInstance()
-            Me.f_logUtil.putF(commonStrings.f_EXCEPTION, Me, "jButton1ActionPerformed")
+            Dim commonStrings_ As CommonStrings = CommonStrings.getInstance()
+            Me.f_logUtil.putF(commonStrings_.f_EXCEPTION, Me, "jButton1ActionPerformed")
             Else
                 Throw
             End If

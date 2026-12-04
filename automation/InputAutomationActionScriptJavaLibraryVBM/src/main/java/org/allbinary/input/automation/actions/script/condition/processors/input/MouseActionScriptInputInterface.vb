@@ -22,7 +22,7 @@ Namespace AllBinary
 
     Public Interface MouseActionScriptInputInterface
         Inherits ProfileActionScriptInputInterface
-        Overloads Sub setPoint(ByVal point As Point)
+        Overloads Sub setPoint(ByVal point_ As Point)
         Overloads Function getPoint() As Point
         Overloads Function getButtonClicks() As Integer
         Overloads Sub setButtonClicks(ByVal buttons As Integer)

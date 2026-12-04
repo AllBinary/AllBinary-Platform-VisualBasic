@@ -41,13 +41,13 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Sub init(ByVal allBinaryObjectFactoryInterface As AllBinaryObjectFactoryInterface)
+        Public Overridable Overloads Sub init(ByVal allBinaryObjectFactoryInterface_ As AllBinaryObjectFactoryInterface)
         Me.f_circularIndexUtil.setIndex(0)
         Dim size As Integer = Me.f_circularIndexUtil.getSize()
         If True Then
         Dim index As Integer = 0
         Do While index < size
-            Me.f_OBJECT_ARRAY(index) = allBinaryObjectFactoryInterface.getInstance()
+            Me.f_OBJECT_ARRAY(index) = allBinaryObjectFactoryInterface_.getInstance()
         jcontinue1:
             index += 1
         Loop

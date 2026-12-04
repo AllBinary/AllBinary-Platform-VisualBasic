@@ -44,17 +44,17 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Sub setBasicColorP(ByVal basicColor As BasicColor)
+        Public Overridable Overloads Sub setBasicColorP(ByVal basicColor_ As BasicColor)
         End Sub
     
 
-        Public Overridable Overloads Sub setColor(ByVal unusedOriginalImage As Image, ByVal image As Image, ByVal imageIndex As Integer, ByVal basicColor As BasicColor)
-        Dim newBufferedImage As BufferedImage = Me.f_imageUtil.getBufferedImage(image)
-        Dim r As Short = basicColor.f_red
-        Dim g As Short = basicColor.f_green
-        Dim b As Short = basicColor.f_blue
-        Dim width As Integer = image.getWidth()
-        Dim height As Integer = image.getHeight()
+        Public Overridable Overloads Sub setColor(ByVal unusedOriginalImage As Image, ByVal image_ As Image, ByVal imageIndex As Integer, ByVal basicColor_ As BasicColor)
+        Dim newBufferedImage As BufferedImage = Me.f_imageUtil.getBufferedImage(image_)
+        Dim r As Short = basicColor_.f_red
+        Dim g As Short = basicColor_.f_green
+        Dim b As Short = basicColor_.f_blue
+        Dim width As Integer = image_.getWidth()
+        Dim height As Integer = image_.getHeight()
         Dim colorModel As ColorModel = Nothing
         Dim dataElements As Object = Nothing
         Dim ax As Integer = 0
@@ -89,14 +89,14 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Sub changeColor(ByVal unusedOriginalImage As Image, ByVal image As Image, ByVal imageIndex As Integer, ByVal basicColor As BasicColor)
-        Dim newBufferedImage As BufferedImage = Me.f_imageUtil.getBufferedImage(image)
+        Public Overridable Overloads Sub changeColor(ByVal unusedOriginalImage As Image, ByVal image_ As Image, ByVal imageIndex As Integer, ByVal basicColor_ As BasicColor)
+        Dim newBufferedImage As BufferedImage = Me.f_imageUtil.getBufferedImage(image_)
         Dim MAX As Single = 255
-        Dim r As Single = (CSng(basicColor.f_red)) / MAX
-        Dim g As Single = (CSng(basicColor.f_green)) / MAX
-        Dim b As Single = (CSng(basicColor.f_blue)) / MAX
-        Dim width As Integer = image.getWidth()
-        Dim height As Integer = image.getHeight()
+        Dim r As Single = (CSng(basicColor_.f_red)) / MAX
+        Dim g As Single = (CSng(basicColor_.f_green)) / MAX
+        Dim b As Single = (CSng(basicColor_.f_blue)) / MAX
+        Dim width As Integer = image_.getWidth()
+        Dim height As Integer = image_.getHeight()
         Dim colorModel As ColorModel = Nothing
         Dim dataElements As Object = Nothing
         Dim ax As Integer = 0
@@ -132,11 +132,11 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Sub setAlpha(ByVal unusedOriginalImage As Image, ByVal image As Image, ByVal imageIndex As Integer, ByVal alphaInt As Integer)
+        Public Overridable Overloads Sub setAlpha(ByVal unusedOriginalImage As Image, ByVal image_ As Image, ByVal imageIndex As Integer, ByVal alphaInt As Integer)
         Dim alpha As SByte = CSByte(alphaInt)
-        Dim newBufferedImage As BufferedImage = Me.f_imageUtil.getBufferedImage(image)
-        Dim width As Integer = image.getWidth()
-        Dim height As Integer = image.getHeight()
+        Dim newBufferedImage As BufferedImage = Me.f_imageUtil.getBufferedImage(image_)
+        Dim width As Integer = image_.getWidth()
+        Dim height As Integer = image_.getHeight()
         Dim raster As WritableRaster = newBufferedImage.getAlphaRaster()
         If True Then
         Dim index As Integer = 0
@@ -169,9 +169,9 @@ Namespace AllBinary
             Dim index As Integer = 0
             Do While index < size
                 originalImage = originalImageArray(index)
-                Dim image As Image = ImageCreationUtil.getInstance().createImageWH(originalImage.getWidth(), originalImage.getHeight())
-                image.getGraphics().drawImage(originalImage, 0, 0, Anchor.f_TOP_LEFT)
-                newImageArray(index) = image
+                Dim image_ As Image = ImageCreationUtil.getInstance().createImageWH(originalImage.getWidth(), originalImage.getHeight())
+                image_.getGraphics().drawImage(originalImage, 0, 0, Anchor.f_TOP_LEFT)
+                newImageArray(index) = image_
             jcontinue7:
                 index += 1
             Loop
@@ -182,8 +182,8 @@ Namespace AllBinary
             Dim jt1 As Object = JR.throwable(jex1)
             If TypeOf jt1 Is JException Then
                 Dim e As JException = jt1
-            Dim commonStrings As CommonStrings = CommonStrings.getInstance()
-            PreLogUtil.putOE(commonStrings.f_EXCEPTION, Me, "getImageArray", e)
+            Dim commonStrings_ As CommonStrings = CommonStrings.getInstance()
+            PreLogUtil.putOE(commonStrings_.f_EXCEPTION, Me, "getImageArray", e)
             Return originalImageArray
             Else
                 Throw
@@ -192,7 +192,7 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Sub handleImage(ByVal imageArray As Image(), ByVal index As Integer, ByVal image As Image)
+        Public Overridable Overloads Sub handleImage(ByVal imageArray As Image(), ByVal index As Integer, ByVal image_ As Image)
         End Sub
     
 

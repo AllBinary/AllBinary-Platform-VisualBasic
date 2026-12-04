@@ -36,18 +36,18 @@ Namespace AllBinary
         End Function
     
 
-        Public Overloads Sub initOnRun(ByVal fullScreenInterface As Canvas, ByVal commandListener As CommandListener)
+        Public Overloads Sub initOnRun(ByVal fullScreenInterface As Canvas, ByVal commandListener_ As CommandListener)
         Call (CType(fullScreenInterface, RunnableCanvas)).waitOnNotify(0)
-        If commandListener IsNot Nothing Then
+        If commandListener_ IsNot Nothing Then
             Me.init(fullScreenInterface)
         End If
         End Sub
     
 
         Public Overloads Sub init(ByVal fullScreenInterface As Canvas)
-        Dim mainFeatureFactory As MainFeatureFactory = MainFeatureFactory.getInstance()
-        Dim features As Features = Features.getInstance()
-        If features.isFeature(mainFeatureFactory.f_FULL_SCREEN) Then
+        Dim mainFeatureFactory_ As MainFeatureFactory = MainFeatureFactory.getInstance()
+        Dim features_ As Features = Features.getInstance()
+        If features_.isFeature(mainFeatureFactory_.f_FULL_SCREEN) Then
             fullScreenInterface.setFullScreenMode(True)
         Else
             fullScreenInterface.setFullScreenMode(False)
@@ -56,9 +56,9 @@ Namespace AllBinary
     
 
         Public Overloads Function isScreenChange(ByVal isFullScreen As Boolean) As Boolean
-        Dim mainFeatureFactory As MainFeatureFactory = MainFeatureFactory.getInstance()
-        Dim features As Features = Features.getInstance()
-        If features.isFeature(mainFeatureFactory.f_FULL_SCREEN) <> isFullScreen Then
+        Dim mainFeatureFactory_ As MainFeatureFactory = MainFeatureFactory.getInstance()
+        Dim features_ As Features = Features.getInstance()
+        If features_.isFeature(mainFeatureFactory_.f_FULL_SCREEN) <> isFullScreen Then
             Return True
         End If
         Return False

@@ -24,7 +24,7 @@ Namespace AllBinary
         Inherits GameNotificationHudCompositeInterface, BuildMenuCompositeInterface, PlayerGameInputCompositeInterface, DestroyedEventListenerInterface, TickableInterface, PathFindingLayerInterface
         Overloads Function getCapital() As Capital
         Overloads Function getRTSFormInput() As RTSFormInput
-        Overloads Sub add(ByVal sound As Sound)
+        Overloads Sub add(ByVal sound_ As Sound)
         Overloads Function getPlayerOwnedRTSLayers() As PlayerOwnedRTSLayers
         Overloads Function implmentsArtificialIntelligenceCompositeInterface() As Boolean
     End Interface

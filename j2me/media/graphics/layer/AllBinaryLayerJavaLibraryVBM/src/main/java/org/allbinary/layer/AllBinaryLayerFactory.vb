@@ -25,8 +25,8 @@ Namespace AllBinary
         Public f_rectangle As Rectangle
     
 
-        Public Sub New(ByVal rectangle As Rectangle)
-        Me.f_rectangle = rectangle
+        Public Sub New(ByVal rectangle_ As Rectangle)
+        Me.f_rectangle = rectangle_
         End Sub
     
 

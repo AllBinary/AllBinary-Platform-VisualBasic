@@ -25,13 +25,13 @@ Namespace AllBinary
         Public f_progressCanvas As ProgressCanvas
     
 
-        Public Sub New(ByVal progressCanvas As ProgressCanvas)
-        Me.f_progressCanvas = progressCanvas
+        Public Sub New(ByVal progressCanvas_ As ProgressCanvas)
+        Me.f_progressCanvas = progressCanvas_
         End Sub
     
 
-        Public Overloads Overrides Sub paint(ByVal graphics As Graphics)
-        Me.f_progressCanvas.paint2(graphics)
+        Public Overloads Overrides Sub paint(ByVal graphics_ As Graphics)
+        Me.f_progressCanvas.paint2(graphics_)
         End Sub
     End Class
 

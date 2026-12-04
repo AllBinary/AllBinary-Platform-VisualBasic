@@ -38,16 +38,16 @@ Namespace AllBinary
         End Sub
     
 
-        Public Sub New(ByVal highScoresCanvas As HighScoresCanvas)
-            MyBase.New(highScoresCanvas)
+        Public Sub New(ByVal highScoresCanvas_ As HighScoresCanvas)
+            MyBase.New(highScoresCanvas_)
             Me.jfields_HighScoresCanvasLevelChangeInputProcessor()
         
         End Sub
     
 
-        Public Overridable Overloads Sub updateMeasurement(ByVal graphics As Graphics)
-        Dim font As Font = graphics.getFont()
-        Me.f_fontHeight = font.getHeight()
+        Public Overridable Overloads Sub updateMeasurement(ByVal graphics_ As Graphics)
+        Dim font_ As Font = graphics_.getFont()
+        Me.f_fontHeight = font_.getHeight()
         Me.f_myFontProcessor = MyFontProcessor.getInstance()
         End Sub
     
@@ -85,11 +85,11 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overloads Overrides Sub paint(ByVal graphics As Graphics)
-        Me.f_myFontProcessor.process(graphics)
+        Public Overloads Overrides Sub paint(ByVal graphics_ As Graphics)
+        Me.f_myFontProcessor.process(graphics_)
         Dim width As Integer = Me.f_displayInfoSingleton.getLastWidth()
-        Dim topScoresWidth As Integer = (graphics.getFont().stringWidth(Me.f_INSTRUCTIONS) >> 1)
-        graphics.drawString(Me.f_INSTRUCTIONS, (width >> 1) - topScoresWidth, Me.f_fontHeight * 2, Me.f_anchor)
+        Dim topScoresWidth As Integer = (graphics_.getFont().stringWidth(Me.f_INSTRUCTIONS) >> 1)
+        graphics_.drawString(Me.f_INSTRUCTIONS, (width >> 1) - topScoresWidth, Me.f_fontHeight * 2, Me.f_anchor)
         End Sub
 
         Private Sub jimpl_UpdateMyFontInterface_updateMeasurement_1(ByVal jp0 As Graphics) Implements UpdateMyFontInterface.updateMeasurement

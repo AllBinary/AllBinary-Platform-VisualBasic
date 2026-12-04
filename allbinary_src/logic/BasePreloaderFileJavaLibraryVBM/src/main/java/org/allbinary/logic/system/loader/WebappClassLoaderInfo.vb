@@ -32,8 +32,8 @@ Namespace AllBinary
         End Sub
     
 
-        Public Shared Overloads Sub setLoader(ByVal classLoader As ClassLoader)
-        WebappClassLoaderInfo.f_classLoader = classLoader
+        Public Shared Overloads Sub setLoader(ByVal classLoader_ As ClassLoader)
+        WebappClassLoaderInfo.f_classLoader = classLoader_
         End Sub
     
 

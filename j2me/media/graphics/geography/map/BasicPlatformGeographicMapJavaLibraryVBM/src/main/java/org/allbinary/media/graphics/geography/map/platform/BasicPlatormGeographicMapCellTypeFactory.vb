@@ -35,8 +35,8 @@ Namespace AllBinary
 
         Public Sub New(ByVal tileTypeToTileIdsMap As ABHashtable, ByVal maxTileId As Integer)
             Me.jfields_BasicPlatormGeographicMapCellTypeFactory()
-        Dim commonStrings As CommonStrings = CommonStrings.getInstance()
-        Me.f_logUtil.putF(commonStrings.f_START, Me, commonStrings.f_INIT)
+        Dim commonStrings_ As CommonStrings = CommonStrings.getInstance()
+        Me.f_logUtil.putF(commonStrings_.f_START, Me, commonStrings_.f_INIT)
         Me.f_maxTileId = maxTileId
         JR.ignore(New GeographicMapCellType(0, 0))
         Dim BLOCK_CELL_TYPE As BasicPlatormGeographicMapCellType = BasicPlatormGeographicMapCellType.createType(1)
@@ -45,23 +45,23 @@ Namespace AllBinary
         Dim PLATFORM As String = "Platform"
         Dim JUMP_TRHU As String = "JumpThru"
         Dim LADDER As String = "Ladder"
-        Dim enumeration As Enumeration = tileTypeToTileIdsMap.keys()
+        Dim enumeration_ As Enumeration = tileTypeToTileIdsMap.keys()
         Dim idsWithTypeList As BasicArrayList = Nothing
         Dim key As String = Nothing
-        Dim basicPlatormGeographicMapCellType As BasicPlatormGeographicMapCellType = Nothing
-        Do While Me.f_enumerationUtil.hasMoreElements(enumeration)
-            key = CType(Me.f_enumerationUtil.nextElement(enumeration), String)
-            Me.f_logUtil.putF(key, Me, commonStrings.f_INIT)
+        Dim basicPlatormGeographicMapCellType_ As BasicPlatormGeographicMapCellType = Nothing
+        Do While Me.f_enumerationUtil.hasMoreElements(enumeration_)
+            key = CType(Me.f_enumerationUtil.nextElement(enumeration_), String)
+            Me.f_logUtil.putF(key, Me, commonStrings_.f_INIT)
             idsWithTypeList = CType(tileTypeToTileIdsMap.[get](key), BasicArrayList)
-            basicPlatormGeographicMapCellType = New BasicPlatormGeographicMapCellType(idsWithTypeList)
+            basicPlatormGeographicMapCellType_ = New BasicPlatormGeographicMapCellType(idsWithTypeList)
             If JString.equals(key, PLATFORM) Then
-                BLOCK_CELL_TYPE = basicPlatormGeographicMapCellType
+                BLOCK_CELL_TYPE = basicPlatormGeographicMapCellType_
             End If
             If JString.equals(key, JUMP_TRHU) Then
-                JUMP_THRU_CELL_TYPE = basicPlatormGeographicMapCellType
+                JUMP_THRU_CELL_TYPE = basicPlatormGeographicMapCellType_
             End If
             If JString.equals(key, LADDER) Then
-                LADDER_CELL_TYPE = basicPlatormGeographicMapCellType
+                LADDER_CELL_TYPE = basicPlatormGeographicMapCellType_
             End If
         jcontinue1:
         Loop

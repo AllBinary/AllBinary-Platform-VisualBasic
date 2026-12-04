@@ -25,8 +25,8 @@ Namespace AllBinary
         Implements ProfileActionScriptProcessorInterface
     
 
-        Public Sub New(ByVal label As String, ByVal node As Node)
-            MyBase.New(label, node)
+        Public Sub New(ByVal label As String, ByVal node_ As Node)
+            MyBase.New(label, node_)
         
         End Sub
     
@@ -41,17 +41,17 @@ Namespace AllBinary
         MyBase.actionPerformed(actionEvent)
         If actionEvent.getActionCommand().compareTo(ProfileActionScriptItem.f_DELETE) = 0 Then
             If TypeOf Me.getParent() Is ProfileActionScriptConditionInterface Then
-                Dim profileActionScriptConditionInterface As ProfileActionScriptConditionInterface = CType(Me.getParent(), ProfileActionScriptConditionInterface)
-                profileActionScriptConditionInterface.removeProcessor(CType(Me, ProfileActionScriptProcessorInterface))
+                Dim profileActionScriptConditionInterface_ As ProfileActionScriptConditionInterface = CType(Me.getParent(), ProfileActionScriptConditionInterface)
+                profileActionScriptConditionInterface_.removeProcessor(CType(Me, ProfileActionScriptProcessorInterface))
                 JTreeInterfaceFactory.getInstance().getJTreeInterface().updateJTree()
             End If
         End If
         End Sub
     
 
-        Public Overridable Overloads Function toXmlNode(ByVal document As Document) As Node
-        Dim node As Node = document.createElement(GenericProfileActionScriptProcessorData.f_NAME)
-        Return node
+        Public Overridable Overloads Function toXmlNode(ByVal document_ As Document) As Node
+        Dim node_ As Node = document_.createElement(GenericProfileActionScriptProcessorData.f_NAME)
+        Return node_
         End Function
 
         Private Function jimpl_CustomTreeNodeInterface_getJPopupMenu_1() As JPopupMenu Implements CustomTreeNodeInterface.getJPopupMenu

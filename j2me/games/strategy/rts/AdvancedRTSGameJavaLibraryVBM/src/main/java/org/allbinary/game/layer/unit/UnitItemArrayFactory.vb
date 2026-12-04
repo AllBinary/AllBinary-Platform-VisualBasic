@@ -43,20 +43,20 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Function createFlagItem(ByVal flagResources As FlagGameResources, ByVal layerInterfaceFactoryInterface As LayerInterfaceFactoryInterface) As ABCustomItem
+        Public Overridable Overloads Function createFlagItem(ByVal flagResources As FlagGameResources, ByVal layerInterfaceFactoryInterface_ As LayerInterfaceFactoryInterface) As ABCustomItem
         Dim name As String = flagResources.f_NAME
         Dim index As Integer = JString.indexOf(name, Me.f_commonSeps.f_SPACE)
         If index >= 0 Then
             name = JString.substring(name, index)
         End If
-        Return Me.createNamedFlagItem(flagResources, name, layerInterfaceFactoryInterface)
+        Return Me.createNamedFlagItem(flagResources, name, layerInterfaceFactoryInterface_)
         End Function
     
 
-        Public Overridable Overloads Function createNamedFlagItem(ByVal flagResources As FlagGameResources, ByVal name As String, ByVal layerInterfaceFactoryInterface As LayerInterfaceFactoryInterface) As ABCustomItem
+        Public Overridable Overloads Function createNamedFlagItem(ByVal flagResources As FlagGameResources, ByVal name As String, ByVal layerInterfaceFactoryInterface_ As LayerInterfaceFactoryInterface) As ABCustomItem
         Dim IMAGE_CACHE As ImageCache = GameFeatureImageCacheFactory.getInstance()
-        Dim image As Image = IMAGE_CACHE.getWithKey(flagResources.f_RESOURCE_ICON)
-        Dim item As ABCustomItem = New LayerInterfaceFactoryImageItem(name, image, LcduiImageItem.f_LAYOUT_DEFAULT, flagResources.f_NAME, Me.f_basicColor, New Animation() {New RTSLayerTextAnimation(RTSGameStrings.getInstance().f_DRAGGABLE, image)}, layerInterfaceFactoryInterface)
+        Dim image_ As Image = IMAGE_CACHE.getWithKey(flagResources.f_RESOURCE_ICON)
+        Dim item As ABCustomItem = New LayerInterfaceFactoryImageItem(name, image_, LcduiImageItem.f_LAYOUT_DEFAULT, flagResources.f_NAME, Me.f_basicColor, New Animation() {New RTSLayerTextAnimation(RTSGameStrings.getInstance().f_DRAGGABLE, image_)}, layerInterfaceFactoryInterface_)
         Return item
         End Function
     
@@ -71,11 +71,11 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Function indexOf(ByVal basicGameResources As BasicGameResources) As Integer
+        Public Overridable Overloads Function indexOf(ByVal basicGameResources_ As BasicGameResources) As Integer
         If True Then
         Dim index As Integer = Me.f_resources.Length - 1
         Do While index >= 0
-            If JR.same(Me.f_resources(index), basicGameResources) Then
+            If JR.same(Me.f_resources(index), basicGameResources_) Then
                 Return index
             End If
         jcontinue1:

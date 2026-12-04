@@ -99,25 +99,25 @@ Namespace AllBinary
 
         Public Overrides Function ToString() As String
         Dim stringBuffer As StringMaker = New StringMaker()
-        Dim commonSeps As CommonSeps = CommonSeps.getInstance()
-        stringBuffer.append(commonSeps.f_NEW_LINE)
+        Dim commonSeps_ As CommonSeps = CommonSeps.getInstance()
+        stringBuffer.append(commonSeps_.f_NEW_LINE)
         stringBuffer.append(Me.f_RATIOS_LABEL)
         If True Then
         Dim index As Integer = 0
         Do While index < Me.getRatios().Length
             stringBuffer.append(JR.toString(Me.getRatios()(index)))
             If index < (Me.getRatios().Length - 1) Then
-                stringBuffer.append(commonSeps.f_COMMA_SEP)
+                stringBuffer.append(commonSeps_.f_COMMA_SEP)
             End If
         jcontinue2:
             index += 1
         Loop
         End If
         jbreak2:
-        stringBuffer.append(commonSeps.f_NEW_LINE)
+        stringBuffer.append(commonSeps_.f_NEW_LINE)
         stringBuffer.append(Me.f_IS_GOOD_LABEL)
         stringBuffer.appendboolean(Me.isGood())
-        stringBuffer.append(commonSeps.f_NEW_LINE)
+        stringBuffer.append(commonSeps_.f_NEW_LINE)
         stringBuffer.append(Me.f_IS_DROPPPING_LABEL)
         stringBuffer.appendboolean(Me.isDropping())
         Return JR.toString(stringBuffer)

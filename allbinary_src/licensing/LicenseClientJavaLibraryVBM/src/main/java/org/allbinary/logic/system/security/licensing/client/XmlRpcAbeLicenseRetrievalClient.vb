@@ -36,7 +36,7 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Function [get](ByVal anyType As Object, ByVal cryptInterface As CryptInterface) As Object
+        Public Overridable Overloads Function [get](ByVal anyType As Object, ByVal cryptInterface_ As CryptInterface) As Object
         Try
             Dim server As String = Me.getClientInfo().getLicenseServer(Me.getServer())
             Dim stringBuffer As StringMaker = New StringMaker()
@@ -46,23 +46,23 @@ Namespace AllBinary
             stringBuffer.append(server)
             Me.f_logUtil.putF(JR.str(CommonLabels.getInstance().f_START_LABEL) & JR.str(JR.toString(stringBuffer)), Me, Me.f_commonStrings.f_GET)
             Dim param As BasicArrayList = New BasicArrayListD()
-            Dim xmlRpcClient As XmlRpcClient = New XmlRpcClient(server)
-            Me.setClient(xmlRpcClient)
-            xmlRpcClient.setBasicAuthentication(StringUtil.getInstance().f_EMPTY_STRING, StringUtil.getInstance().f_EMPTY_STRING)
-            Dim hashtable As ABHashtable = Me.getClientInfo().toHashtable()
-            Me.f_logUtil.putF(JR.str(Me.f_CLIENT_INFO) & JR.str(JR.toString(hashtable)), Me, Me.f_commonStrings.f_GET)
-            param.add(hashtable)
-            Dim result As Object = xmlRpcClient.executeWithCrypt(Me.getRemoteMethod(), param, cryptInterface)
+            Dim xmlRpcClient_ As XmlRpcClient = New XmlRpcClient(server)
+            Me.setClient(xmlRpcClient_)
+            xmlRpcClient_.setBasicAuthentication(StringUtil.getInstance().f_EMPTY_STRING, StringUtil.getInstance().f_EMPTY_STRING)
+            Dim hashtable_ As ABHashtable = Me.getClientInfo().toHashtable()
+            Me.f_logUtil.putF(JR.str(Me.f_CLIENT_INFO) & JR.str(JR.toString(hashtable_)), Me, Me.f_commonStrings.f_GET)
+            param.add(hashtable_)
+            Dim result As Object = xmlRpcClient_.executeWithCrypt(Me.getRemoteMethod(), param, cryptInterface_)
             Me.f_logUtil.putF(JR.str(Me.f_RESULT) & JR.str(JR.toString(result)), Me, Me.f_commonStrings.f_GET)
             Dim resultHashtable As ABHashtable = CType(result, ABHashtable)
             If Not (AbeClientLicense.hasRequiredKeys(resultHashtable)) Then
                 Me.f_logUtil.putF(Me.f_INVALID, Me, Me.f_commonStrings.f_GET)
                 Return Me.tryAnother(anyType)
             End If
-            Dim abeLicenseInterface As AbeLicenseInterface = New AbeClientLicense(resultHashtable)
+            Dim abeLicenseInterface_ As AbeLicenseInterface = New AbeClientLicense(resultHashtable)
             Me.f_logUtil.putF(JR.str(Me.f_commonStrings.f_END) & JR.str(JR.toString(stringBuffer)), Me, Me.f_commonStrings.f_GET)
             XmlRpcAbeClient.f_isOnline = True
-            Return abeLicenseInterface
+            Return abeLicenseInterface_
         Catch jex1 As System.Exception
             Dim jt1 As Object = JR.throwable(jex1)
             If TypeOf jt1 Is JIOException Then

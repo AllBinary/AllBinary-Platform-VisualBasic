@@ -41,11 +41,11 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Function visit(ByVal osgiServiceInterface As OSGIServiceInterface) As Object
+        Public Overridable Overloads Function visit(ByVal osgiServiceInterface_ As OSGIServiceInterface) As Object
         Try
             Me.f_logUtil.putF(Me.f_commonStrings.f_START, Me, "visit")
-            Dim inputAutomationRobotServiceInterface As InputAutomationRobotServiceInterface = CType(osgiServiceInterface, InputAutomationRobotServiceInterface)
-            Dim inputRobotInterfaceArray As InputRobotInterface() = inputAutomationRobotServiceInterface.getInputRobotInterfaceArray()
+            Dim inputAutomationRobotServiceInterface_ As InputAutomationRobotServiceInterface = CType(osgiServiceInterface_, InputAutomationRobotServiceInterface)
+            Dim inputRobotInterfaceArray As InputRobotInterface() = inputAutomationRobotServiceInterface_.getInputRobotInterfaceArray()
             If True Then
             Dim index As Integer = 0
             Do While index < inputRobotInterfaceArray.Length

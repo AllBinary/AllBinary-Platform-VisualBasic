@@ -49,7 +49,7 @@ Namespace AllBinary
             stringBuffer.append(URLGLOBALS.getMainPath())
             stringBuffer.append(FREEBLISKET_PATH_GLOBALS.getInstance().f_XSLPATH)
             stringBuffer.append(href)
-            Dim abPath As AbPath = CType(New AbFilePath(JR.toString(stringBuffer)), AbPath)
+            Dim abPath_ As AbPath = CType(New AbFilePath(JR.toString(stringBuffer)), AbPath)
             If LogConfigTypes.f_LOGGING.contains(LogConfigTypeFactory.getInstance().f_XMLLOGGING) Then
                 stringBuffer.delete(0, stringBuffer.length())
                 stringBuffer.append(Me.f_uriResolverStrings.f_ATTEMPT)
@@ -57,7 +57,7 @@ Namespace AllBinary
                 stringBuffer.append(Me.f_uriResolverStrings.f_BASE)
                 stringBuffer.append(base)
                 stringBuffer.append(Me.f_uriResolverStrings.f_NEW_PATH)
-                stringBuffer.append(JR.toString(abPath))
+                stringBuffer.append(JR.toString(abPath_))
                 stringBuffer.append(Me.f_uriResolverStrings.f_NOTE)
                 stringBuffer.append(FREEBLISKET_PATH_GLOBALS.getInstance().f_XSLPATH)
                 stringBuffer.append(Me.f_uriResolverStrings.f_URL_GLOBAL)
@@ -65,7 +65,7 @@ Namespace AllBinary
                 stringBuffer.append(Me.f_extension)
                 Me.f_logUtil.putF(JR.toString(stringBuffer), Me, Me.f_uriResolverStrings.f_RESOLVE)
             End If
-            Return New StreamSource(New CryptFileReader(TransformInfoTemplateData.getInstance().f_UNCRYPTED_EXTENSION, TransformInfoTemplateData.getInstance().f_ENCRYPTED_EXTENSION).getInputStream(abPath))
+            Return New StreamSource(New CryptFileReader(TransformInfoTemplateData.getInstance().f_UNCRYPTED_EXTENSION, TransformInfoTemplateData.getInstance().f_ENCRYPTED_EXTENSION).getInputStream(abPath_))
         Catch jex1 As System.Exception
             Dim jt1 As Object = JR.throwable(jex1)
             If TypeOf jt1 Is TransformerException Then

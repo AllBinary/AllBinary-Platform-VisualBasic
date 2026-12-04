@@ -33,13 +33,13 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Sub printAllPaths(ByVal raceTrackGeographicMapInterfaceFactoryInterface As RaceTrackGeographicMapInterfaceFactoryInterface, ByVal pathFindingInfo As PathFindingInfo, ByVal size As Integer)
+        Public Overridable Overloads Sub printAllPaths(ByVal raceTrackGeographicMapInterfaceFactoryInterface_ As RaceTrackGeographicMapInterfaceFactoryInterface, ByVal pathFindingInfo_ As PathFindingInfo, ByVal size As Integer)
         Try
             If True Then
             Dim index As Integer = 0
             Do While index < size
-                Dim geographicMapInterface As BasicGeographicMap = raceTrackGeographicMapInterfaceFactoryInterface.getTrackInstance(SmallIntegerSingletonFactory.getInstance().getAt(index))
-                Dim list As BasicArrayList = PathGenerator.getInstance().createList(geographicMapInterface, RaceTrackRoadsGeographicMapCellHistoryFactory.getInstance(), pathFindingInfo, 10)
+                Dim geographicMapInterface_ As BasicGeographicMap = raceTrackGeographicMapInterfaceFactoryInterface_.getTrackInstance(SmallIntegerSingletonFactory.getInstance().getAt(index))
+                Dim list As BasicArrayList = PathGenerator.getInstance().createList(geographicMapInterface_, RaceTrackRoadsGeographicMapCellHistoryFactory.getInstance(), pathFindingInfo_, 10)
                 JSystem.f_out.println("Track " & JR.str(index))
                 Me.printPaths(list)
             jcontinue1:
@@ -51,8 +51,8 @@ Namespace AllBinary
             Dim jt1 As Object = JR.throwable(jex1)
             If TypeOf jt1 Is JException Then
                 Dim e As JException = jt1
-            Dim commonStrings As CommonStrings = CommonStrings.getInstance()
-            Me.f_logUtil.put(commonStrings.f_EXCEPTION, Me, commonStrings.f_PROCESS, e)
+            Dim commonStrings_ As CommonStrings = CommonStrings.getInstance()
+            Me.f_logUtil.put(commonStrings_.f_EXCEPTION, Me, commonStrings_.f_PROCESS, e)
             Else
                 Throw
             End If

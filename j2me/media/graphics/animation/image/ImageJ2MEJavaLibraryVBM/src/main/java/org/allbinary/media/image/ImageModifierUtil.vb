@@ -36,15 +36,15 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Sub setColor(ByVal unusedOriginalImage As Image, ByVal image As Image, ByVal imageIndex As Integer, ByVal basicColor As BasicColor)
+        Public Overridable Overloads Sub setColor(ByVal unusedOriginalImage As Image, ByVal image_ As Image, ByVal imageIndex As Integer, ByVal basicColor_ As BasicColor)
         End Sub
     
 
-        Public Overridable Overloads Sub changeColor(ByVal unusedOriginalImage As Image, ByVal image As Image, ByVal imageIndex As Integer, ByVal basicColor As BasicColor)
+        Public Overridable Overloads Sub changeColor(ByVal unusedOriginalImage As Image, ByVal image_ As Image, ByVal imageIndex As Integer, ByVal basicColor_ As BasicColor)
         End Sub
     
 
-        Public Overridable Overloads Sub setAlpha(ByVal originalImage As Image, ByVal image As Image, ByVal imageIndex As Integer, ByVal alphaInt As Integer)
+        Public Overridable Overloads Sub setAlpha(ByVal originalImage As Image, ByVal image_ As Image, ByVal imageIndex As Integer, ByVal alphaInt As Integer)
         End Sub
     
 
@@ -53,7 +53,7 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Sub handleImage(ByVal imageArray As Image(), ByVal index As Integer, ByVal image As Image)
+        Public Overridable Overloads Sub handleImage(ByVal imageArray As Image(), ByVal index As Integer, ByVal image_ As Image)
         End Sub
     
 

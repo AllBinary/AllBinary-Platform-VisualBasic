@@ -35,23 +35,23 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overloads Overrides Sub update(ByVal allBinaryGameLayerManager As AllBinaryGameLayerManager, ByVal geographicMapInterface As BasicGeographicMap)
-        Me.f_geographicMapInterface = geographicMapInterface
-        Dim basicGeographicMapCellPositionFactory As BasicGeographicMapCellPositionFactory = geographicMapInterface.getGeographicMapCellPositionFactory()
+        Public Overloads Overrides Sub update(ByVal allBinaryGameLayerManager_ As AllBinaryGameLayerManager, ByVal geographicMapInterface_ As BasicGeographicMap)
+        Me.f_geographicMapInterface = geographicMapInterface_
+        Dim basicGeographicMapCellPositionFactory_ As BasicGeographicMapCellPositionFactory = geographicMapInterface_.getGeographicMapCellPositionFactory()
         Dim randomFactory As MyRandomFactory = MyRandomFactory.getInstance()
-        Dim tiledLayer As AllBinaryTiledLayer = geographicMapInterface.getAllBinaryTiledLayer()
+        Dim tiledLayer As AllBinaryTiledLayer = geographicMapInterface_.getAllBinaryTiledLayer()
         Dim total As Integer = tiledLayer.getColumns() * tiledLayer.getRows()
         Dim randomColumn As Integer = 0
         Dim randomRow As Integer = 0
-        Dim geographicMapCellPosition As GeographicMapCellPosition = Nothing
+        Dim geographicMapCellPosition_ As GeographicMapCellPosition = Nothing
         If True Then
         Dim index As Integer = total
         Do While (JR.preDec(index)) >= 0
             randomColumn = randomFactory.getAbsoluteNextInt(tiledLayer.getColumns())
             randomRow = randomFactory.getAbsoluteNextInt(tiledLayer.getRows())
-            geographicMapCellPosition = basicGeographicMapCellPositionFactory.getAt(randomColumn, randomRow)
-            If Me.isDropAllowedAt(geographicMapCellPosition) Then
-                Me.f_list.add(geographicMapCellPosition)
+            geographicMapCellPosition_ = basicGeographicMapCellPositionFactory_.getAt(randomColumn, randomRow)
+            If Me.isDropAllowedAt(geographicMapCellPosition_) Then
+                Me.f_list.add(geographicMapCellPosition_)
             End If
         jcontinue1:
         Loop
@@ -60,7 +60,7 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overloads Overrides Sub processTick(ByVal allBinaryLayerManager As AllBinaryLayerManager)
+        Public Overloads Overrides Sub processTick(ByVal allBinaryLayerManager_ As AllBinaryLayerManager)
         End Sub
     End Class
 

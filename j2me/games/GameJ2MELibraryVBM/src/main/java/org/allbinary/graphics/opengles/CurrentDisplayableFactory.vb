@@ -74,20 +74,20 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Sub setMyCanvas(ByVal displayable As MyCanvas)
+        Public Overridable Overloads Sub setMyCanvas(ByVal displayable_ As MyCanvas)
         If TypeOf Me.f_displayable Is MyCanvas Then
-            If displayable.hasChild(CType(Me.f_displayable, MyCanvas)) Then
-                PreLogUtil.put(JR.toString(New StringMaker().append("Child Displayable is already set for: ").append(Me.f_stringUtil.toString(displayable))), Me, Me.f_SET_DISPLAYABLE)
+            If displayable_.hasChild(CType(Me.f_displayable, MyCanvas)) Then
+                PreLogUtil.put(JR.toString(New StringMaker().append("Child Displayable is already set for: ").append(Me.f_stringUtil.toString(displayable_))), Me, Me.f_SET_DISPLAYABLE)
                 Return
             End If
         End If
-        Me.setDisplayable(displayable)
+        Me.setDisplayable(displayable_)
         End Sub
     
 
-        Public Overridable Overloads Sub setDisplayable(ByVal displayable As Displayable)
-        Me.f_displayable = displayable
-        Me.setOpenGlReadydisplayable(displayable)
+        Public Overridable Overloads Sub setDisplayable(ByVal displayable_ As Displayable)
+        Me.f_displayable = displayable_
+        Me.setOpenGlReadydisplayable(displayable_)
         End Sub
     
 
@@ -102,13 +102,13 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Sub setRunnable(ByVal runnable As GameRunnable)
-        PreLogUtil.put(JR.toString(New StringMaker().append(Me.f_RUNNABLE_u8).append(Me.f_stringUtil.toString(runnable))), Me, Me.f_SET_RUNNABLE)
-        Me.f_runnable_u0 = runnable
+        Public Overridable Overloads Sub setRunnable(ByVal runnable_ As GameRunnable)
+        PreLogUtil.put(JR.toString(New StringMaker().append(Me.f_RUNNABLE_u8).append(Me.f_stringUtil.toString(runnable_))), Me, Me.f_SET_RUNNABLE)
+        Me.f_runnable_u0 = runnable_
         If Not JR.same(Me.f_usedRunnable, Me.f_runnable_u0) Then
             Me.update()
         Else
-            PreLogUtil.put(JR.toString(New StringMaker().append(Me.f_RUNNABLE_WAS_ALREADY_IN_USE).append(Me.f_stringUtil.toString(runnable))), Me, Me.f_SET_RUNNABLE)
+            PreLogUtil.put(JR.toString(New StringMaker().append(Me.f_RUNNABLE_WAS_ALREADY_IN_USE).append(Me.f_stringUtil.toString(runnable_))), Me, Me.f_SET_RUNNABLE)
         End If
         End Sub
     
@@ -121,21 +121,21 @@ Namespace AllBinary
 
         Public Overloads Sub update()
         If True Then
-            Dim commonSeps As CommonSeps = CommonSeps.getInstance()
-            Dim features As Features = Features.getInstance()
-            Dim stringMaker As StringMaker = New StringMaker()
-            stringMaker.append(Me.f_stringUtil.toString(Me.f_openGlReadydisplayable))
-            If SWTUtil.f_isSWT AndAlso (Not (features.isDefault(OpenGLFeatureFactory.getInstance().f_OPENGL))) Then
-                PreLogUtil.put(JR.toString(stringMaker.append(commonSeps.f_SPACE).append(SWTUtil.f_SWT).append(commonSeps.f_SPACE).append(Me.f_RUNNABLE_u8).append(Me.f_stringUtil.toString(NullRunnable.getInstance()))), Me, Me.f_commonStrings.f_UPDATE)
+            Dim commonSeps_ As CommonSeps = CommonSeps.getInstance()
+            Dim features_ As Features = Features.getInstance()
+            Dim stringMaker_ As StringMaker = New StringMaker()
+            stringMaker_.append(Me.f_stringUtil.toString(Me.f_openGlReadydisplayable))
+            If SWTUtil.f_isSWT AndAlso (Not (features_.isDefault(OpenGLFeatureFactory.getInstance().f_OPENGL))) Then
+                PreLogUtil.put(JR.toString(stringMaker_.append(commonSeps_.f_SPACE).append(SWTUtil.f_SWT).append(commonSeps_.f_SPACE).append(Me.f_RUNNABLE_u8).append(Me.f_stringUtil.toString(NullRunnable.getInstance()))), Me, Me.f_commonStrings.f_UPDATE)
                 Me.setUsedRunnable(NullWaitGameRunnable.getInstance())
             ElseIf J2MEUtil.isHTML() Then
-                PreLogUtil.put(JR.toString(stringMaker.append(commonSeps.f_SPACE).append(GraphicsStrings.getInstance().f_HTML).append(commonSeps.f_SPACE).append(Me.f_RUNNABLE_u8).append(Me.f_stringUtil.toString(Me.f_runnable_u0))), Me, Me.f_commonStrings.f_UPDATE)
+                PreLogUtil.put(JR.toString(stringMaker_.append(commonSeps_.f_SPACE).append(GraphicsStrings.getInstance().f_HTML).append(commonSeps_.f_SPACE).append(Me.f_RUNNABLE_u8).append(Me.f_stringUtil.toString(Me.f_runnable_u0))), Me, Me.f_commonStrings.f_UPDATE)
                 Me.setUsedRunnable(Me.f_runnable_u0)
-            ElseIf ((TypeOf Me.f_openGlReadydisplayable Is DemoCanvas) OrElse (TypeOf Me.f_openGlReadydisplayable Is AllBinaryGameCanvas)) OrElse features.isDefault(OpenGLFeatureFactory.getInstance().f_OPENGL) Then
-                PreLogUtil.put(JR.toString(stringMaker.append(commonSeps.f_SPACE).append(JR.toString(OpenGLFeatureFactory.getInstance().f_OPENGL)).append(commonSeps.f_SPACE).append(Me.f_RUNNABLE_u8).append(Me.f_stringUtil.toString(Me.f_runnable_u0))), Me, Me.f_commonStrings.f_UPDATE)
+            ElseIf ((TypeOf Me.f_openGlReadydisplayable Is DemoCanvas) OrElse (TypeOf Me.f_openGlReadydisplayable Is AllBinaryGameCanvas)) OrElse features_.isDefault(OpenGLFeatureFactory.getInstance().f_OPENGL) Then
+                PreLogUtil.put(JR.toString(stringMaker_.append(commonSeps_.f_SPACE).append(JR.toString(OpenGLFeatureFactory.getInstance().f_OPENGL)).append(commonSeps_.f_SPACE).append(Me.f_RUNNABLE_u8).append(Me.f_stringUtil.toString(Me.f_runnable_u0))), Me, Me.f_commonStrings.f_UPDATE)
                 Me.setUsedRunnable(Me.f_runnable_u0)
             Else
-                PreLogUtil.put(JR.toString(stringMaker.append(Me.f_RUNNABLE_u8).append(Me.f_stringUtil.toString(NullRunnable.getInstance()))), Me, Me.f_commonStrings.f_UPDATE)
+                PreLogUtil.put(JR.toString(stringMaker_.append(Me.f_RUNNABLE_u8).append(Me.f_stringUtil.toString(NullRunnable.getInstance()))), Me, Me.f_commonStrings.f_UPDATE)
                 Me.setUsedRunnable(NullWaitGameRunnable.getInstance())
             End If
         End If

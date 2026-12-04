@@ -51,8 +51,8 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Sub waitFor(ByVal any As Object, ByVal timeoutMillis As Long)
-        Dim anyType As Object = CObj(any)
+        Public Overridable Overloads Sub waitFor(ByVal any_ As Object, ByVal timeoutMillis As Long)
+        Dim anyType As Object = CObj(any_)
         JR.wait(anyType, timeoutMillis)
         End Sub
     

@@ -27,8 +27,8 @@ Namespace AllBinary
         End Sub
     
 
-        Public Shared Overloads Function getInstance(ByVal node As Node) As ValidationInterface
-        Return CType(New CssElementValidation(node), ValidationInterface)
+        Public Shared Overloads Function getInstance(ByVal node_ As Node) As ValidationInterface
+        Return CType(New CssElementValidation(node_), ValidationInterface)
         End Function
     End Class
 

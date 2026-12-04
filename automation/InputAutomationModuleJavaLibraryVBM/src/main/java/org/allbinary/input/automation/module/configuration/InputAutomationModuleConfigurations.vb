@@ -29,24 +29,24 @@ Namespace AllBinary
         End Sub
     
 
-        Public Sub New(ByVal abeClientInformation As AbeClientInformationInterface, ByVal file As File)
+        Public Sub New(ByVal abeClientInformation As AbeClientInformationInterface, ByVal file_ As File)
             Me.jfields_InputAutomationModuleConfigurations()
         Me.setHashMap(New HashMap())
         Dim bytes As SByte() = New SByte((100000) - 1) {}
-        Dim idFile As FileInputStream = New FileInputStream(file)
+        Dim idFile As FileInputStream = New FileInputStream(file_)
         Dim length As Integer = idFile.read(bytes)
         Dim data As String = JString.newString(bytes)
         Dim endIndex As Integer = JString.lastIndexOf(data, AscW(">"c))
-        Dim document As Document = DomDocumentHelper.create(JString.substring(data, 0, endIndex + 1))
-        Dim nodeList As NodeList = document.getElementsByTagName(NewInputAutomationModulesData.f_NAME)
+        Dim document_ As Document = DomDocumentHelper.create(JString.substring(data, 0, endIndex + 1))
+        Dim nodeList As NodeList = document_.getElementsByTagName(NewInputAutomationModulesData.f_NAME)
         If nodeList.getLength() > 0 Then
-            Dim nameNodeList As NodeList = document.getElementsByTagName(InputAutomationModuleData.f_NAME)
+            Dim nameNodeList As NodeList = document_.getElementsByTagName(InputAutomationModuleData.f_NAME)
             Me.f_logUtil.putF("Number Of Module(s) Specified: " & JR.str(nameNodeList.getLength()), Me, "Contructor")
             If True Then
             Dim index As Integer = 0
             Do While index < nameNodeList.getLength()
-                Dim node As Node = nameNodeList.item(index)
-                Me.add(New InputAutomationModuleConfiguration(abeClientInformation, node))
+                Dim node_ As Node = nameNodeList.item(index)
+                Me.add(New InputAutomationModuleConfiguration(abeClientInformation, node_))
             jcontinue1:
                 index += 1
             Loop
@@ -56,16 +56,16 @@ Namespace AllBinary
         End Sub
     
 
-        Public Sub New(ByVal abeClientInformation As AbeClientInformationInterface, ByVal document As Document)
+        Public Sub New(ByVal abeClientInformation As AbeClientInformationInterface, ByVal document_ As Document)
             Me.jfields_InputAutomationModuleConfigurations()
         Me.setHashMap(New HashMap())
-        Dim nameNodeList As NodeList = document.getElementsByTagName(InputAutomationModuleData.f_NAME)
+        Dim nameNodeList As NodeList = document_.getElementsByTagName(InputAutomationModuleData.f_NAME)
         Me.f_logUtil.putF("Number Of Module(s) Specified: " & JR.str(nameNodeList.getLength()), Me, "Contructor")
         If True Then
         Dim index As Integer = 0
         Do While index < nameNodeList.getLength()
-            Dim node As Node = nameNodeList.item(index)
-            Me.add(New InputAutomationModuleConfiguration(abeClientInformation, node))
+            Dim node_ As Node = nameNodeList.item(index)
+            Me.add(New InputAutomationModuleConfiguration(abeClientInformation, node_))
         jcontinue2:
             index += 1
         Loop
@@ -78,12 +78,12 @@ Namespace AllBinary
             Me.jfields_InputAutomationModuleConfigurations()
         Me.setHashMap(New HashMap())
         Dim size As Integer = inputAutomationModuleConfigurationList.size()
-        Dim inputAutomationModuleConfiguration As InputAutomationModuleConfiguration = Nothing
+        Dim inputAutomationModuleConfiguration_ As InputAutomationModuleConfiguration = Nothing
         If True Then
         Dim index As Integer = 0
         Do While index < size
-            inputAutomationModuleConfiguration = inputAutomationModuleConfigurationList.[get](index)
-            Me.add(inputAutomationModuleConfiguration)
+            inputAutomationModuleConfiguration_ = inputAutomationModuleConfigurationList.[get](index)
+            Me.add(inputAutomationModuleConfiguration_)
         jcontinue3:
             index += 1
         Loop
@@ -98,13 +98,13 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Sub add(ByVal inputAutomationModuleConfiguration As InputAutomationModuleConfiguration)
-        Me.getHashMap().put(inputAutomationModuleConfiguration.getClassName(), inputAutomationModuleConfiguration)
+        Public Overridable Overloads Sub add(ByVal inputAutomationModuleConfiguration_ As InputAutomationModuleConfiguration)
+        Me.getHashMap().put(inputAutomationModuleConfiguration_.getClassName(), inputAutomationModuleConfiguration_)
         End Sub
     
 
-        Public Overridable Overloads Sub remove(ByVal inputAutomationModuleConfiguration As InputAutomationModuleConfiguration)
-        Me.getHashMap().remove(inputAutomationModuleConfiguration.getClassName())
+        Public Overridable Overloads Sub remove(ByVal inputAutomationModuleConfiguration_ As InputAutomationModuleConfiguration)
+        Me.getHashMap().remove(inputAutomationModuleConfiguration_.getClassName())
         End Sub
     
 

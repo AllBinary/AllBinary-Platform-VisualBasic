@@ -28,9 +28,9 @@ Namespace AllBinary
         Public f_searchParams As SearchParams
     
 
-        Public Sub New(ByVal keywords As String, ByVal searchParams As SearchParams, ByVal xslFile As String, ByVal contentType As String)
+        Public Sub New(ByVal keywords As String, ByVal searchParams_ As SearchParams, ByVal xslFile As String, ByVal contentType As String)
         Me.f_keywords = keywords
-        Me.f_searchParams = searchParams
+        Me.f_searchParams = searchParams_
         Me.f_xslFile = xslFile
         Me.f_pageName = Me.f_pageName
         Me.f_contentType = contentType
@@ -42,8 +42,8 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Sub setParams(ByVal searchParams As SearchParams)
-        Me.f_searchParams = searchParams
+        Public Overridable Overloads Sub setParams(ByVal searchParams_ As SearchParams)
+        Me.f_searchParams = searchParams_
         End Sub
     
 
@@ -88,8 +88,8 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Function getFileBaseNameNode(ByVal document As Document) As Node
-        Return ModDomHelper.createNameValueNodes(document, SearchData.f_FILENAME, Me.getFileBaseName())
+        Public Overridable Overloads Function getFileBaseNameNode(ByVal document_ As Document) As Node
+        Return ModDomHelper.createNameValueNodes(document_, SearchData.f_FILENAME, Me.getFileBaseName())
         End Function
     End Class
 

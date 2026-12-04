@@ -26,7 +26,7 @@ Namespace AllBinary
         End Sub
     
 
-        Public Shared Overloads Sub repaint(ByVal displayable As Displayable)
+        Public Shared Overloads Sub repaint(ByVal displayable_ As Displayable)
         End Sub
     End Class
 

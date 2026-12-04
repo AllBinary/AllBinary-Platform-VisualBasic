@@ -44,7 +44,7 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Sub onSurfaceCreated(ByVal gl As GL10, ByVal eglConfig As EGLConfig)
+        Public Overridable Overloads Sub onSurfaceCreated(ByVal gl_ As GL10, ByVal eglConfig_ As EGLConfig)
         End Sub
     End Class
 

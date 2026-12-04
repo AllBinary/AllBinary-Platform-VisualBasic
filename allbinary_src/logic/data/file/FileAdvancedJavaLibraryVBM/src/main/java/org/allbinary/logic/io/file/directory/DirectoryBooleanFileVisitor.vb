@@ -33,8 +33,8 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Function visit(ByVal file As AbFile) As Object
-        If file.isDirectory() Then
+        Public Overridable Overloads Function visit(ByVal file_ As AbFile) As Object
+        If file_.isDirectory() Then
             Return True
         End If
         Return False

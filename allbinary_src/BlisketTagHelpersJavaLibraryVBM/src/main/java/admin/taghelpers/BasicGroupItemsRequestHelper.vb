@@ -82,8 +82,8 @@ Namespace AllBinary
         values.put(BasicGroupItemData.f_ITEM_EIGHT, Me.f_itemEight)
         values.put(BasicGroupItemData.f_ITEM_NINE, Me.f_itemNine)
         values.put(BasicGroupItemData.f_ITEM_TEN, Me.f_itemTen)
-        Dim calendar As Calendar = Calendar.getInstance()
-        Dim time As String = JString.newString(JR.toString(JR.boxLong(calendar.getTimeInMillis())))
+        Dim calendar_ As Calendar = Calendar.getInstance()
+        Dim time As String = JString.newString(JR.toString(JR.boxLong(calendar_.getTimeInMillis())))
         values.put(EntryData.getInstance().f_LASTMODIFIED, time)
         Return values
         End Function
@@ -91,8 +91,8 @@ Namespace AllBinary
 
         Public Overloads Overrides Function insert() As String
         Try
-            Dim calendar As Calendar = Calendar.getInstance()
-            Dim time As String = JString.newString(JR.toString(JR.boxLong(calendar.getTimeInMillis())))
+            Dim calendar_ As Calendar = Calendar.getInstance()
+            Dim time As String = JString.newString(JR.toString(JR.boxLong(calendar_.getTimeInMillis())))
             Dim values As BasicArrayList = New BasicArrayListD()
             values.add(Me.f_id)
             values.add(Me.f_itemOne)

@@ -68,17 +68,17 @@ Namespace AllBinary
     
 
         Public Overloads Function processCommand() As Integer
-        Dim commandCurrentSelectionForm As CommandCurrentSelectionForm = CType(Me.f_form, CommandCurrentSelectionForm)
-        Dim command As Command = commandCurrentSelectionForm.getSelectedCommand()
-        Me.f_logUtil.putF(JR.toString(command), Me, Me.f_PROCESS_COMMAND)
-        Dim features As Features = Features.getInstance()
-        Dim openGLFeatureFactory As OpenGLFeatureFactory = OpenGLFeatureFactory.getInstance()
-        If (SWTUtil.f_isSWT AndAlso features.isFeature(openGLFeatureFactory.f_OPENGL)) AndAlso (Not JR.same(command, GameCommandsFactory.getInstance().f_EXIT_COMMAND)) Then
-            Call New CommandRunnable(Me, command).run()
+        Dim commandCurrentSelectionForm_ As CommandCurrentSelectionForm = CType(Me.f_form, CommandCurrentSelectionForm)
+        Dim command_ As Command = commandCurrentSelectionForm_.getSelectedCommand()
+        Me.f_logUtil.putF(JR.toString(command_), Me, Me.f_PROCESS_COMMAND)
+        Dim features_ As Features = Features.getInstance()
+        Dim openGLFeatureFactory_ As OpenGLFeatureFactory = OpenGLFeatureFactory.getInstance()
+        If (SWTUtil.f_isSWT AndAlso features_.isFeature(openGLFeatureFactory_.f_OPENGL)) AndAlso (Not JR.same(command_, GameCommandsFactory.getInstance().f_EXIT_COMMAND)) Then
+            Call New CommandRunnable(Me, command_).run()
         Else
-            PrimaryThreadPool.getInstance().runTask(New CommandRunnable(Me, command))
+            PrimaryThreadPool.getInstance().runTask(New CommandRunnable(Me, command_))
         End If
-        If JR.same(command, GameCommandsFactory.getInstance().f_QUIT_COMMAND) Then
+        If JR.same(command_, GameCommandsFactory.getInstance().f_QUIT_COMMAND) Then
             Return -1
         Else
             Return 1
@@ -92,13 +92,13 @@ Namespace AllBinary
             Dim list As BasicArrayList = Me.getGameKeyEventList()
             Dim size As Integer = list.size()
             Dim key As Integer = 0
-            Dim gameKeyEvent As GameKeyEvent = Nothing
+            Dim gameKeyEvent_ As GameKeyEvent = Nothing
             If True Then
             Dim index As Integer = 0
             Do While index < size
-                gameKeyEvent = CType(list.f_objectArray(index), GameKeyEvent)
-                key = gameKeyEvent.getKey()
-                If gameKeyEvent.getSourceId() <> Me.f_MOTION_GESTURE_SOURCE_ID Then
+                gameKeyEvent_ = CType(list.f_objectArray(index), GameKeyEvent)
+                key = gameKeyEvent_.getKey()
+                If gameKeyEvent_.getSourceId() <> Me.f_MOTION_GESTURE_SOURCE_ID Then
                     If Me.processInput(key) = 1 Then
                         GoTo jbreak1
                     End If
@@ -130,19 +130,19 @@ Namespace AllBinary
         Public Overridable Overloads Function processMotionInputs() As Integer
         Dim lastIndex As Integer = Me.f_motionGestureEventList.size() - 1
         If lastIndex >= 0 Then
-            Dim motionGestureEvent As MotionGestureEvent = CType(Me.f_motionGestureEventList.f_objectArray(lastIndex), MotionGestureEvent)
-            Me.processMotionInput(motionGestureEvent)
+            Dim motionGestureEvent_ As MotionGestureEvent = CType(Me.f_motionGestureEventList.f_objectArray(lastIndex), MotionGestureEvent)
+            Me.processMotionInput(motionGestureEvent_)
         End If
         Me.f_motionGestureEventList.clear()
         Return lastIndex
         End Function
     
 
-        Public Overridable Overloads Sub processMotionInput(ByVal motionGestureEvent As MotionGestureEvent)
-        Dim touchMotionGestureFactory As TouchMotionGestureFactory = TouchMotionGestureFactory.getInstance()
-        Dim motionGestureInput As MotionGestureInput = motionGestureEvent.getMotionGesture()
-        If JR.same(motionGestureInput, touchMotionGestureFactory.f_RELEASED) Then
-            Dim point As GPoint = motionGestureEvent.getCurrentPoint()
+        Public Overridable Overloads Sub processMotionInput(ByVal motionGestureEvent_ As MotionGestureEvent)
+        Dim touchMotionGestureFactory_ As TouchMotionGestureFactory = TouchMotionGestureFactory.getInstance()
+        Dim motionGestureInput_ As MotionGestureInput = motionGestureEvent_.getMotionGesture()
+        If JR.same(motionGestureInput_, touchMotionGestureFactory_.f_RELEASED) Then
+            Dim point As GPoint = motionGestureEvent_.getCurrentPoint()
             If Me.f_form.isInForm(point) Then
                 Dim index As Integer = Me.f_form.getSelectedIndexForPoint(point)
                 If index <> (-1) Then
@@ -166,7 +166,7 @@ Namespace AllBinary
                 Me.f_doubleClickTimeHelper.setStartTimeTNT()
             End If
             Me.f_hasPressed = False
-        ElseIf JR.same(motionGestureInput, touchMotionGestureFactory.f_PRESSED) Then
+        ElseIf JR.same(motionGestureInput_, touchMotionGestureFactory_.f_PRESSED) Then
             Me.f_doubleClickTimeHelper.f_delay = 0
             Me.f_hasPressed = True
         End If

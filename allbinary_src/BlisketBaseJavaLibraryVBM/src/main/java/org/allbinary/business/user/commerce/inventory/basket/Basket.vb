@@ -34,29 +34,29 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Sub addItem(ByVal id As String, ByVal num As String)
-        If Me.f_items.containsKey(id) Then
-            Dim oldNumStr As String = JString.newString(CType(Me.f_items.[get](id), String))
+        Public Overridable Overloads Sub addItem(ByVal id_ As String, ByVal num As String)
+        If Me.f_items.containsKey(id_) Then
+            Dim oldNumStr As String = JString.newString(CType(Me.f_items.[get](id_), String))
             Dim oldNumInt As Object = JInteger.valueOf(oldNumStr)
             Dim numInt As Object = JInteger.valueOf(num)
             Dim newNumInt As Object = JR.boxInteger(JR.intValue(oldNumInt) + JR.intValue(numInt))
-            Me.f_items.put(id, JR.toString(newNumInt))
+            Me.f_items.put(id_, JR.toString(newNumInt))
         Else
-            Me.f_items.put(id, num)
+            Me.f_items.put(id_, num)
         End If
         End Sub
     
 
-        Public Overridable Overloads Sub removeItem(ByVal id As String)
-        Me.f_items.remove(id)
+        Public Overridable Overloads Sub removeItem(ByVal id_ As String)
+        Me.f_items.remove(id_)
         End Sub
     
 
-        Public Overridable Overloads Sub adjustItem(ByVal id As String, ByVal num As String)
+        Public Overridable Overloads Sub adjustItem(ByVal id_ As String, ByVal num As String)
         If JInteger.valueOf(num).intValue() > 0 Then
-            Me.f_items.put(id, num)
+            Me.f_items.put(id_, num)
         Else
-            Me.f_items.remove(id)
+            Me.f_items.remove(id_)
         End If
         End Sub
     
@@ -114,16 +114,16 @@ Namespace AllBinary
         Dim subTotal As Money = New Money()
         If itemsAndNumberInBasket.size() > 0 Then
             Dim items As [Set] = itemsAndNumberInBasket.keySet()
-            Dim inventoryEntityFactory As InventoryEntityFactory = InventoryEntityFactory.getInstance()
-            Dim inventoryEntity As InventoryEntity = CType(inventoryEntityFactory.getInventoryEntityInstance(), InventoryEntity)
+            Dim inventoryEntityFactory_ As InventoryEntityFactory = InventoryEntityFactory.getInstance()
+            Dim inventoryEntity_ As InventoryEntity = CType(inventoryEntityFactory_.getInventoryEntityInstance(), InventoryEntity)
             Dim itemArray As Object() = items.toArray()
             Dim size As Integer = itemArray.Length
             If True Then
             Dim index As Integer = 0
             Do While index < size
                 Dim product As String = JString.newString(CType(itemArray(index), String))
-                Dim itemInterface As ItemInterface = inventoryEntity.getItem(product)
-                Dim productTotal As Money = itemInterface.getPrice()
+                Dim itemInterface_ As ItemInterface = inventoryEntity_.getItem(product)
+                Dim productTotal As Money = itemInterface_.getPrice()
                 productTotal.multiply(JR.intValue(Me.getNumberOf(product)))
                 subTotal.add(JR.toString(productTotal))
             jcontinue2:

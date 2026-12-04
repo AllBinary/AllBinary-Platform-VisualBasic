@@ -36,7 +36,7 @@ Namespace AllBinary
         End Function
     
 
-        Public Overloads Sub initOnRun(ByVal fullScreenInterface As Canvas, ByVal commandListener As CommandListener)
+        Public Overloads Sub initOnRun(ByVal fullScreenInterface As Canvas, ByVal commandListener_ As CommandListener)
         End Sub
     
 

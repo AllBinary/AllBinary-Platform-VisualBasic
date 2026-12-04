@@ -36,24 +36,24 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Function hasMoreElements(ByVal enumeration As Enumeration) As Boolean
-        Return enumeration.hasMoreElements()
+        Public Overridable Overloads Function hasMoreElements(ByVal enumeration_ As Enumeration) As Boolean
+        Return enumeration_.hasMoreElements()
         End Function
     
 
-        Public Overridable Overloads Function nextElement(ByVal enumeration As Enumeration) As Object
-        Return enumeration.nextElement()
+        Public Overridable Overloads Function nextElement(ByVal enumeration_ As Enumeration) As Object
+        Return enumeration_.nextElement()
         End Function
     
 
-        Public Overridable Overloads Function getAsArray(ByVal enumeration As Enumeration) As Object()
-        Dim basicArrayList As BasicArrayList = New BasicArrayListD()
-        Do While Me.hasMoreElements(enumeration)
-            basicArrayList.add(Me.nextElement(enumeration))
+        Public Overridable Overloads Function getAsArray(ByVal enumeration_ As Enumeration) As Object()
+        Dim basicArrayList_ As BasicArrayList = New BasicArrayListD()
+        Do While Me.hasMoreElements(enumeration_)
+            basicArrayList_.add(Me.nextElement(enumeration_))
         jcontinue1:
         Loop
         jbreak1:
-        Return basicArrayList.toArray()
+        Return basicArrayList_.toArray()
         End Function
     End Class
 

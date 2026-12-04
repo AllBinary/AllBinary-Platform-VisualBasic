@@ -24,8 +24,8 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overloads Overrides Sub paintXY(ByVal graphics As Graphics, ByVal unusedX As Integer, ByVal unusedY As Integer)
-        MyBase.paintXY(graphics, Me.f_x, Me.f_y)
+        Public Overloads Overrides Sub paintXY(ByVal graphics_ As Graphics, ByVal unusedX As Integer, ByVal unusedY As Integer)
+        MyBase.paintXY(graphics_, Me.f_x, Me.f_y)
         End Sub
     End Class
 

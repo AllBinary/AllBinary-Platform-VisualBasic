@@ -22,7 +22,7 @@ Namespace AllBinary
 
     Public Interface DestroyedEventListenerInterface
         Inherits EventListenerInterface
-        Overloads Sub onDestroyed(ByVal destroyedEvent As DestroyedEvent)
+        Overloads Sub onDestroyed(ByVal destroyedEvent_ As DestroyedEvent)
     End Interface
 
 End Namespace

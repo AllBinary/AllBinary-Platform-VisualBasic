@@ -22,7 +22,7 @@ Namespace AllBinary
 
     Public Interface GameInputInterface
         Inherits NamedInterface
-        Overloads Sub processInput(ByVal layerManager As AllBinaryLayerManager)
+        Overloads Sub processInput(ByVal layerManager_ As AllBinaryLayerManager)
         Overloads Sub initInputProcessors()
     End Interface
 

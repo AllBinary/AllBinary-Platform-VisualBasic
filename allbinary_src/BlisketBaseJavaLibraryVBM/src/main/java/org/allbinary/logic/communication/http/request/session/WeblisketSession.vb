@@ -127,9 +127,9 @@ Namespace AllBinary
     
 
         Public Overridable Overloads Function getRole() As UserRole
-        Dim userRole As UserRole = CType(Me.f_session.getAttribute(JR.toString(UserRoleData.f_NAME)), UserRole)
-        If userRole IsNot Nothing Then
-            Return UserRoleB.getRole(userRole.getBasicUserRole().getRole())
+        Dim userRole_ As UserRole = CType(Me.f_session.getAttribute(JR.toString(UserRoleData.f_NAME)), UserRole)
+        If userRole_ IsNot Nothing Then
+            Return UserRoleB.getRole(userRole_.getBasicUserRole().getRole())
         Else
             Return Nothing
         End If
@@ -137,15 +137,15 @@ Namespace AllBinary
     
 
         Public Overridable Overloads Function getOrder() As OrderInterface
-        Dim storeFrontInterface As StoreFrontInterface = StoreFrontFactory.getInstance(Me.getStoreName())
-        Dim basketName As String = storeFrontInterface.getBasketName()
+        Dim storeFrontInterface_ As StoreFrontInterface = StoreFrontFactory.getInstance(Me.getStoreName())
+        Dim basketName As String = storeFrontInterface_.getBasketName()
         If Not (StringValidationUtil.getInstance().isEmpty(basketName)) Then
-            Dim orderInterface As OrderInterface = CType(Me.f_session.getAttribute(basketName), OrderInterface)
-            If orderInterface Is Nothing Then
-                orderInterface = CType(New Order(New Basket()), OrderInterface)
+            Dim orderInterface_ As OrderInterface = CType(Me.f_session.getAttribute(basketName), OrderInterface)
+            If orderInterface_ Is Nothing Then
+                orderInterface_ = CType(New Order(New Basket()), OrderInterface)
             End If
-            Me.f_session.setAttribute(basketName, orderInterface)
-            Return orderInterface
+            Me.f_session.setAttribute(basketName, orderInterface_)
+            Return orderInterface_
         Else
             Throw JR.toThrow(New JException("Basket Name Not Found"))
         End If
@@ -176,8 +176,8 @@ Namespace AllBinary
     
 
         Public Overridable Overloads Sub removeBasket()
-        Dim storeFrontInterface As StoreFrontInterface = StoreFrontFactory.getInstance(Me.getStoreName())
-        Dim basketName As String = storeFrontInterface.getBasketName()
+        Dim storeFrontInterface_ As StoreFrontInterface = StoreFrontFactory.getInstance(Me.getStoreName())
+        Dim basketName As String = storeFrontInterface_.getBasketName()
         If Not (StringValidationUtil.getInstance().isEmpty(basketName)) Then
             Me.f_session.removeAttribute(basketName)
         End If

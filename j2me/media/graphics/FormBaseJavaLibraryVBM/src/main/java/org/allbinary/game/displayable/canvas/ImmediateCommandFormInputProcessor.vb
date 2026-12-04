@@ -30,17 +30,17 @@ Namespace AllBinary
         End Sub
     
 
-        Public Sub New(ByVal gameKeyEventList As BasicArrayList, ByVal playerInputId As Integer, ByVal gameCommandCanvas As GameCommandCanvas, ByVal form As ScrollSelectionForm)
-            MyBase.New(gameKeyEventList, playerInputId, gameCommandCanvas, form)
+        Public Sub New(ByVal gameKeyEventList As BasicArrayList, ByVal playerInputId As Integer, ByVal gameCommandCanvas_ As GameCommandCanvas, ByVal form As ScrollSelectionForm)
+            MyBase.New(gameKeyEventList, playerInputId, gameCommandCanvas_, form)
             Me.jfields_ImmediateCommandFormInputProcessor()
         
-        Me.f_gameCommandCanvas = gameCommandCanvas
+        Me.f_gameCommandCanvas = gameCommandCanvas_
         End Sub
     
 
-        Public Overloads Overrides Sub onPressGameKeyEvent(ByVal gameKeyEvent As GameKeyEvent)
+        Public Overloads Overrides Sub onPressGameKeyEvent(ByVal gameKeyEvent_ As GameKeyEvent)
         Try
-            MyBase.onPressGameKeyEvent(gameKeyEvent)
+            MyBase.onPressGameKeyEvent(gameKeyEvent_)
             If Me.f_timeHelper.isTimeTNT() Then
                 Me.processInputList()
                 Me.f_gameCommandCanvas.f_repaintBehavior.onChangeRepaint(Me.getCanvas())
@@ -57,9 +57,9 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overloads Overrides Sub onDownGameKeyEvent(ByVal gameKeyEvent As GameKeyEvent)
+        Public Overloads Overrides Sub onDownGameKeyEvent(ByVal gameKeyEvent_ As GameKeyEvent)
         Try
-            MyBase.onDownGameKeyEvent(gameKeyEvent)
+            MyBase.onDownGameKeyEvent(gameKeyEvent_)
             If Me.f_timeHelper.isTimeTNT() Then
                 Me.processInputList()
                 Me.f_gameCommandCanvas.f_repaintBehavior.onChangeRepaint(Me.getCanvas())
@@ -76,9 +76,9 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overloads Overrides Sub onUpGameKeyEvent(ByVal gameKeyEvent As GameKeyEvent)
+        Public Overloads Overrides Sub onUpGameKeyEvent(ByVal gameKeyEvent_ As GameKeyEvent)
         Try
-            MyBase.onUpGameKeyEvent(gameKeyEvent)
+            MyBase.onUpGameKeyEvent(gameKeyEvent_)
             If Me.f_timeHelper.isTimeTNT() Then
                 Me.processInputList()
                 Me.f_gameCommandCanvas.f_repaintBehavior.onChangeRepaint(Me.getCanvas())
@@ -95,9 +95,9 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overloads Overrides Sub onMotionGestureEvent(ByVal motionGestureEvent As MotionGestureEvent)
+        Public Overloads Overrides Sub onMotionGestureEvent(ByVal motionGestureEvent_ As MotionGestureEvent)
         Try
-            MyBase.onMotionGestureEvent(motionGestureEvent)
+            MyBase.onMotionGestureEvent(motionGestureEvent_)
             If Me.f_timeHelper.isTimeTNT() Then
                 Me.processInputList()
                 Me.f_gameCommandCanvas.f_repaintBehavior.onChangeRepaint(Me.getCanvas())

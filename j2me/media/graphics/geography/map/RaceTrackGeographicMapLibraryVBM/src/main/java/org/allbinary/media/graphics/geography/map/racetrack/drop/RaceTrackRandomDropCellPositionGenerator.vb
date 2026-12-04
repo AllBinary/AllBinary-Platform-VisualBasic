@@ -54,17 +54,17 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overloads Overrides Sub update(ByVal allBinaryGameLayerManager As AllBinaryGameLayerManager, ByVal geographicMapInterface As BasicGeographicMap)
-        MyBase.update(allBinaryGameLayerManager, geographicMapInterface)
-        Dim tiledLayer As AllBinaryTiledLayer = geographicMapInterface.getAllBinaryTiledLayer()
+        Public Overloads Overrides Sub update(ByVal allBinaryGameLayerManager_ As AllBinaryGameLayerManager, ByVal geographicMapInterface_ As BasicGeographicMap)
+        MyBase.update(allBinaryGameLayerManager_, geographicMapInterface_)
+        Dim tiledLayer As AllBinaryTiledLayer = geographicMapInterface_.getAllBinaryTiledLayer()
         Me.f_cellWidth = tiledLayer.getCellWidth() \ Me.f_cellsPerRowOrColumn
         Me.f_cellHeight = tiledLayer.getCellHeight() \ Me.f_cellsPerRowOrColumn
         End Sub
     
 
-        Public Overloads Overrides Sub drop(ByVal allBinaryLayerManager As AllBinaryLayerManager, ByVal index As Integer)
-        Dim geographicMapCellPosition As GeographicMapCellPosition = CType(Me.f_list.[get](index), GeographicMapCellPosition)
-        Dim point As GPoint = geographicMapCellPosition.getPoint()
+        Public Overloads Overrides Sub drop(ByVal allBinaryLayerManager_ As AllBinaryLayerManager, ByVal index As Integer)
+        Dim geographicMapCellPosition_ As GeographicMapCellPosition = CType(Me.f_list.[get](index), GeographicMapCellPosition)
+        Dim point As GPoint = geographicMapCellPosition_.getPoint()
         Dim randomCell As Integer = Me.f_myRandomFactory.getAbsoluteNextInt(Me.f_totalCells)
         Dim row As Integer = Me.f_rowArray(randomCell)
         Dim column As Integer = Me.f_columnArray(randomCell)
@@ -72,9 +72,9 @@ Namespace AllBinary
         Dim y As Integer = point.getY() + (column * Me.f_cellHeight)
         Dim pickedUpLayerInterfaceFactory As PickedUpLayerInterfaceFactoryInterface = DropLayerFactory.getInstance().getRandomInstance()
         Dim tiledLayer As AllBinaryTiledLayer = Me.f_raceTrackGeographicMap.getAllBinaryTiledLayer()
-        Dim pickupLayer As RaceTrackPickupLayer = CType(PickupLayerCircularStaticPool.getInstance().getInstanceXYZ(pickedUpLayerInterfaceFactory, x, y, tiledLayer.getZP() + 3), RaceTrackPickupLayer)
-        pickupLayer.setTiledLayer(tiledLayer)
-        allBinaryLayerManager.append(pickupLayer)
+        Dim pickupLayer_ As RaceTrackPickupLayer = CType(PickupLayerCircularStaticPool.getInstance().getInstanceXYZ(pickedUpLayerInterfaceFactory, x, y, tiledLayer.getZP() + 3), RaceTrackPickupLayer)
+        pickupLayer_.setTiledLayer(tiledLayer)
+        allBinaryLayerManager_.append(pickupLayer_)
         End Sub
     End Class
 

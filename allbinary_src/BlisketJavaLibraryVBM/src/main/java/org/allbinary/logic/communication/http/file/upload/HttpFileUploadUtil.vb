@@ -56,47 +56,47 @@ Namespace AllBinary
     
 
         Public Shared Overloads Sub log(ByVal fileItem As FileItemStream)
-        Dim logUtil As LogUtil = LogUtil.getInstance()
+        Dim logUtil_ As LogUtil = LogUtil.getInstance()
         Dim stringBuffer As StringMaker = New StringMaker()
-        Dim commonSeps As CommonSeps = CommonSeps.getInstance()
+        Dim commonSeps_ As CommonSeps = CommonSeps.getInstance()
         stringBuffer.append("FileItem Log:")
-        stringBuffer.append(commonSeps.f_NEW_LINE)
+        stringBuffer.append(commonSeps_.f_NEW_LINE)
         stringBuffer.append("Content Type:")
         stringBuffer.append(fileItem.getContentType())
-        stringBuffer.append(commonSeps.f_NEW_LINE)
+        stringBuffer.append(commonSeps_.f_NEW_LINE)
         stringBuffer.append("Field Name:")
         stringBuffer.append(fileItem.getFieldName())
-        stringBuffer.append(commonSeps.f_NEW_LINE)
+        stringBuffer.append(commonSeps_.f_NEW_LINE)
         stringBuffer.append("Name:")
         stringBuffer.append(fileItem.getName())
-        stringBuffer.append(commonSeps.f_NEW_LINE)
+        stringBuffer.append(commonSeps_.f_NEW_LINE)
         stringBuffer.append("Size:")
         stringBuffer.append(" Not Calculated Yet")
         If LogConfigTypes.f_LOGGING.contains(LogConfigTypeFactory.getInstance().f_HTTP) Then
-            logUtil.putF(JR.toString(stringBuffer), HttpFileUploadUtil.getInstance(), "log()")
+            logUtil_.putF(JR.toString(stringBuffer), HttpFileUploadUtil.getInstance(), "log()")
         End If
         End Sub
     
 
         Public Shared Overloads Sub log(ByVal fileItem As FileItem)
-        Dim logUtil As LogUtil = LogUtil.getInstance()
+        Dim logUtil_ As LogUtil = LogUtil.getInstance()
         Dim stringBuffer As StringMaker = New StringMaker()
-        Dim commonSeps As CommonSeps = CommonSeps.getInstance()
+        Dim commonSeps_ As CommonSeps = CommonSeps.getInstance()
         stringBuffer.append("FileItem Log:")
-        stringBuffer.append(commonSeps.f_NEW_LINE)
+        stringBuffer.append(commonSeps_.f_NEW_LINE)
         stringBuffer.append("Content Type:")
         stringBuffer.append(fileItem.getContentType())
-        stringBuffer.append(commonSeps.f_NEW_LINE)
+        stringBuffer.append(commonSeps_.f_NEW_LINE)
         stringBuffer.append("Field Name:")
         stringBuffer.append(fileItem.getFieldName())
-        stringBuffer.append(commonSeps.f_NEW_LINE)
+        stringBuffer.append(commonSeps_.f_NEW_LINE)
         stringBuffer.append("Name:")
         stringBuffer.append(fileItem.getName())
-        stringBuffer.append(commonSeps.f_NEW_LINE)
+        stringBuffer.append(commonSeps_.f_NEW_LINE)
         stringBuffer.append("Size:")
         stringBuffer.appendlong(CLng(fileItem.getSize()))
         If LogConfigTypes.f_LOGGING.contains(LogConfigTypeFactory.getInstance().f_HTTPREQUEST) Then
-            logUtil.putF(JR.toString(stringBuffer), HttpFileUploadUtil.getInstance(), "log()")
+            logUtil_.putF(JR.toString(stringBuffer), HttpFileUploadUtil.getInstance(), "log()")
         End If
         End Sub
     End Class

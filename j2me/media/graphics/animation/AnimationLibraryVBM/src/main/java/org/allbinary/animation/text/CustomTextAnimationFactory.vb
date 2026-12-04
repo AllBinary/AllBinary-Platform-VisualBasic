@@ -40,38 +40,38 @@ Namespace AllBinary
         End Sub
     
 
-        Public Shared Overloads Function createDXY(ByVal text As String, ByVal fontSize As Integer, ByVal dx As Integer, ByVal dy As Integer, ByVal animationBehaviorFactory As AnimationBehaviorFactory) As CustomTextAnimationFactory
-        Dim customTextAnimationFactory As CustomTextAnimationFactory = New CustomTextAnimationFactory(text, fontSize, animationBehaviorFactory)
-        customTextAnimationFactory.f_dx = dx
-        customTextAnimationFactory.f_dy = dy
-        Return customTextAnimationFactory
+        Public Shared Overloads Function createDXY(ByVal text As String, ByVal fontSize As Integer, ByVal dx As Integer, ByVal dy As Integer, ByVal animationBehaviorFactory_ As AnimationBehaviorFactory) As CustomTextAnimationFactory
+        Dim customTextAnimationFactory_ As CustomTextAnimationFactory = New CustomTextAnimationFactory(text, fontSize, animationBehaviorFactory_)
+        customTextAnimationFactory_.f_dx = dx
+        customTextAnimationFactory_.f_dy = dy
+        Return customTextAnimationFactory_
         End Function
     
 
-        Public Sub New(ByVal text As String, ByVal fontSize As Integer, ByVal animationBehaviorFactory As AnimationBehaviorFactory)
+        Public Sub New(ByVal text As String, ByVal fontSize As Integer, ByVal animationBehaviorFactory_ As AnimationBehaviorFactory)
             Me.jfields_CustomTextAnimationFactory()
         Me.f_scaleProperties = New ScaleProperties()
         Me.f_text = text
         Me.f_scaleProperties.f_scaleHeight = (fontSize) - (fontSize \ 4)
         Me.f_initScaleHeight = Me.f_scaleProperties.f_scaleHeight
-        Me.f_animationBehaviorFactory = animationBehaviorFactory
+        Me.f_animationBehaviorFactory = animationBehaviorFactory_
         Me.f_font = Font.getFont(Font.f_FACE_SYSTEM, Font.f_STYLE_PLAIN, Me.f_initScaleHeight)
         End Sub
     
 
         Public Overridable Overloads Function getInstance(ByVal instanceId As Integer) As Animation
-        Dim customTextAnimation As CustomTextAnimation = Nothing
+        Dim customTextAnimation_ As CustomTextAnimation = Nothing
         If (Me.f_dx <> 0) OrElse (Me.f_dy <> 0) Then
-            customTextAnimation = New AdjustCustomTextAnimation(Me.f_text, Me.f_scaleProperties.f_scaleHeight, Me.f_dx, Me.f_dy, Me.f_animationBehaviorFactory.getOrCreateInstance())
+            customTextAnimation_ = New AdjustCustomTextAnimation(Me.f_text, Me.f_scaleProperties.f_scaleHeight, Me.f_dx, Me.f_dy, Me.f_animationBehaviorFactory.getOrCreateInstance())
         Else
-            customTextAnimation = New CustomTextAnimation(Me.f_text, Me.f_scaleProperties.f_scaleHeight, Me.f_animationBehaviorFactory.getOrCreateInstance())
+            customTextAnimation_ = New CustomTextAnimation(Me.f_text, Me.f_scaleProperties.f_scaleHeight, Me.f_animationBehaviorFactory.getOrCreateInstance())
         End If
-        customTextAnimation.setBasicColorP(Me.f_basicColor)
-        Return customTextAnimation
+        customTextAnimation_.setBasicColorP(Me.f_basicColor)
+        Return customTextAnimation_
         End Function
     
 
-        Public Overridable Overloads Sub setInitialScale(ByVal scaleProperties As ScaleProperties)
+        Public Overridable Overloads Sub setInitialScale(ByVal scaleProperties_ As ScaleProperties)
         End Sub
     
 

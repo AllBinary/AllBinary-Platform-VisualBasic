@@ -47,8 +47,8 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Function process(ByVal point As GPoint) As GPoint
-        Return point
+        Public Overridable Overloads Function process(ByVal point_ As GPoint) As GPoint
+        Return point_
         End Function
     End Class
 

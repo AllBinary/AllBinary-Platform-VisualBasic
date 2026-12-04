@@ -29,8 +29,8 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Sub [set](ByVal jTreeInterface As JTreeInterface)
-        Me.f_jTreeInterface = jTreeInterface
+        Public Overridable Overloads Sub [set](ByVal jTreeInterface_ As JTreeInterface)
+        Me.f_jTreeInterface = jTreeInterface_
         End Sub
     
 

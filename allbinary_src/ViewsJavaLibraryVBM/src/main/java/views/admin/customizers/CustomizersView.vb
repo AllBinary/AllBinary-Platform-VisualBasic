@@ -33,17 +33,17 @@ Namespace AllBinary
         End Sub
     
 
-        Public Sub New(ByVal transformInfoInterface As TransformInfoInterface)
-            MyBase.New(transformInfoInterface)
+        Public Sub New(ByVal transformInfoInterface_ As TransformInfoInterface)
+            MyBase.New(transformInfoInterface_)
             Me.jfields_CustomizersView()
         
         Me.f_customizersVector = TransformInfoEntityBuilder.getInstance().getNames(Me.getWeblisketSession().getStoreName())
         End Sub
     
 
-        Public Overridable Overloads Function toXmlNode(ByVal document As Document) As Node
+        Public Overridable Overloads Function toXmlNode(ByVal document_ As Document) As Node
         Try
-            Dim node As Node = document.createElement(TransformTemplateCustomizersData.f_NAME)
+            Dim node_ As Node = document_.createElement(TransformTemplateCustomizersData.f_NAME)
             Dim unsortedCustomizerViewVector As BasicArrayList = New BasicArrayListD()
             Dim size As Integer = Me.f_customizersVector.size()
             If True Then
@@ -64,14 +64,14 @@ Namespace AllBinary
             Dim index As Integer = 0
             Do While index < objectArray.Length
                 Dim viewName As String = CType(objectArray(index), String)
-                Dim viewNameNode As Node = ModDomHelper.createNameValueNodes(document, TransformTemplateCustomizerData.f_NAME, viewName, TransformTemplateCustomizerUtil.getInstance().getPageNameHack(viewName, Me.getWeblisketSession().getStoreName()))
-                node.appendChild(viewNameNode)
+                Dim viewNameNode As Node = ModDomHelper.createNameValueNodes(document_, TransformTemplateCustomizerData.f_NAME, viewName, TransformTemplateCustomizerUtil.getInstance().getPageNameHack(viewName, Me.getWeblisketSession().getStoreName()))
+                node_.appendChild(viewNameNode)
             jcontinue2:
                 index += 1
             Loop
             End If
             jbreak2:
-            Return node
+            Return node_
         Catch jex1 As System.Exception
             Dim jt1 As Object = JR.throwable(jex1)
             If TypeOf jt1 Is JException Then

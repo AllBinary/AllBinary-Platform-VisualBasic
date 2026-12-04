@@ -25,9 +25,9 @@ Namespace AllBinary
         Public f_vehicleFrictionProperties As VehicleFrictionProperties
     
 
-        Public Sub New(ByVal velocityProperties As VelocityProperties, ByVal vehicleFrictionProperties As VehicleFrictionProperties)
-        Me.f_velocityProperties = velocityProperties
-        Me.f_vehicleFrictionProperties = vehicleFrictionProperties
+        Public Sub New(ByVal velocityProperties_ As VelocityProperties, ByVal vehicleFrictionProperties_ As VehicleFrictionProperties)
+        Me.f_velocityProperties = velocityProperties_
+        Me.f_vehicleFrictionProperties = vehicleFrictionProperties_
         End Sub
     
 
@@ -36,8 +36,8 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Sub setVehicleFrictionProperties(ByVal vehicleFrictionProperties As VehicleFrictionProperties)
-        Me.f_vehicleFrictionProperties = vehicleFrictionProperties
+        Public Overridable Overloads Sub setVehicleFrictionProperties(ByVal vehicleFrictionProperties_ As VehicleFrictionProperties)
+        Me.f_vehicleFrictionProperties = vehicleFrictionProperties_
         End Sub
     
 

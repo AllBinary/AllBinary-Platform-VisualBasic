@@ -85,14 +85,14 @@ Namespace AllBinary
     
 
         Public Overrides Function ToString() As String
-        Dim commonSeps As CommonSeps = CommonSeps.getInstance()
+        Dim commonSeps_ As CommonSeps = CommonSeps.getInstance()
         Dim stringBuffer As StringMaker = New StringMaker()
         stringBuffer.append(Me.f_HP_LABEL)
         stringBuffer.append(MyBase.ToString())
-        stringBuffer.append(commonSeps.f_NEW_LINE)
+        stringBuffer.append(commonSeps_.f_NEW_LINE)
         stringBuffer.append(Me.f_IS_DAMAGED_LABEL)
         stringBuffer.appendboolean(Me.isDamaged())
-        stringBuffer.append(commonSeps.f_NEW_LINE)
+        stringBuffer.append(commonSeps_.f_NEW_LINE)
         stringBuffer.append(Me.f_IS_CLOSE_DEATH_LABEL)
         stringBuffer.appendboolean(Me.isCloseDeath())
         Return JR.toString(stringBuffer)

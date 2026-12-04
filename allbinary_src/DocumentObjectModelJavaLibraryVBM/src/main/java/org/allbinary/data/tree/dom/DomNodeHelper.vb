@@ -28,14 +28,14 @@ Namespace AllBinary
     
 
         Public Shared Overloads Function getFirstChildElement(ByVal parentNode As Node) As Node
-        Dim node As Node = parentNode.getFirstChild()
-        If (node IsNot Nothing) AndAlso (node.getNodeType() <> Node.f_ELEMENT_NODE) Then
+        Dim node_ As Node = parentNode.getFirstChild()
+        If (node_ IsNot Nothing) AndAlso (Not JR.same(node_.getNodeType(), Node.f_ELEMENT_NODE)) Then
             Dim nodeList As NodeList = parentNode.getChildNodes()
             If True Then
             Dim index As Integer = 0
             Do While index < nodeList.getLength()
-                node = nodeList.item(index)
-                If node.getNodeType() = 1 Then
+                node_ = nodeList.item(index)
+                If node_.getNodeType() = 1 Then
                     GoTo jbreak1
                 End If
             jcontinue1:
@@ -44,12 +44,12 @@ Namespace AllBinary
             End If
             jbreak1:
         End If
-        Return node
+        Return node_
         End Function
     
 
-        Public Shared Overloads Function getTextNodeValue(ByVal node As Node) As String
-        Dim nodeTextNode As Node = node.getFirstChild()
+        Public Shared Overloads Function getTextNodeValue(ByVal node_ As Node) As String
+        Dim nodeTextNode As Node = node_.getFirstChild()
         If nodeTextNode IsNot Nothing Then
             Return nodeTextNode.getNodeValue()
         Else
@@ -59,19 +59,19 @@ Namespace AllBinary
     
 
         Public Shared Overloads Function getTextNodeValue(ByVal nodeName As String, ByVal nodeList As NodeList) As String
-        Dim node As Node = DomSearchHelper.getNode(nodeName, nodeList)
-        Return DomNodeHelper.getTextNodeValue(node)
+        Dim node_ As Node = DomSearchHelper.getNode(nodeName, nodeList)
+        Return DomNodeHelper.getTextNodeValue(node_)
         End Function
     
 
-        Public Shared Overloads Function getTextNodesValue(ByVal node As Node) As String
+        Public Shared Overloads Function getTextNodesValue(ByVal node_ As Node) As String
         Dim stringBuffer As StringMaker = New StringMaker()
-        Dim nodeList As NodeList = node.getChildNodes()
+        Dim nodeList As NodeList = node_.getChildNodes()
         If True Then
         Dim index As Integer = 0
         Do While index < nodeList.getLength()
             Dim nodeTextNode As Node = nodeList.item(index)
-            If nodeTextNode.getNodeType() = Node.f_TEXT_NODE Then
+            If JR.same(nodeTextNode.getNodeType(), Node.f_TEXT_NODE) Then
                 If nodeTextNode IsNot Nothing Then
                     stringBuffer.append(nodeTextNode.getNodeValue())
                 End If

@@ -52,8 +52,8 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overloads Overrides Sub paint(ByVal graphics As Graphics)
-        Me.getCurrentStatePaintable().paint(graphics)
+        Public Overloads Overrides Sub paint(ByVal graphics_ As Graphics)
+        Me.getCurrentStatePaintable().paint(graphics_)
         End Sub
     
 

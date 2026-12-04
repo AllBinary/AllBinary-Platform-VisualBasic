@@ -39,8 +39,8 @@ Namespace AllBinary
 
         Public Shared Overloads Function getInstance(ByVal hashMap As HashMap, ByVal pageContext As PageContext) As WorkFlowInterface
         Dim workFlowName As String = CType(pageContext.getRequest().getParameter(WorkFlowData.getInstance().f_NAME), String)
-        Dim weblisketSession As WeblisketSession = New WeblisketSession(hashMap, pageContext)
-        Dim storeName As String = weblisketSession.getStoreName()
+        Dim weblisketSession_ As WeblisketSession = New WeblisketSession(hashMap, pageContext)
+        Dim storeName As String = weblisketSession_.getStoreName()
         Return WorkFlowEntityFactory.getInstance().create2().[get](workFlowName, storeName)
         End Function
     End Class

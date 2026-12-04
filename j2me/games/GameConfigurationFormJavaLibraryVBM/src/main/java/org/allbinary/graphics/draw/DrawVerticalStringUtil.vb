@@ -48,29 +48,29 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Sub updateMeasurement(ByVal graphics As Graphics, ByVal [string] As String)
-        Dim openGLFeatureUtil As OpenGLFeatureUtil = OpenGLFeatureUtil.getInstance()
-        Dim font As Font = graphics.getFont()
-        Me.f_charHeight = font.getHeight()
+        Public Overridable Overloads Sub updateMeasurement(ByVal graphics_ As Graphics, ByVal string_ As String)
+        Dim openGLFeatureUtil_ As OpenGLFeatureUtil = OpenGLFeatureUtil.getInstance()
+        Dim font_ As Font = graphics_.getFont()
+        Me.f_charHeight = font_.getHeight()
         Me.f_offsetY = 0
         If J2MEUtil.isHTML() Then
             Me.f_charHeight = Me.f_charHeight + 1
-        ElseIf openGLFeatureUtil.isAnyThreed() Then
+        ElseIf openGLFeatureUtil_.isAnyThreed() Then
             Me.f_charHeight = Me.f_charHeight + 2
             If AndroidUtil.isAndroid() Then
             Else
                 Me.f_offsetY = 2 + ((Me.f_charHeight * 2) \ 3)
             End If
         End If
-        Dim size As Integer = JString.length([string])
+        Dim size As Integer = JString.length(string_)
         Dim aChar As Char = ChrW(0)
         Dim offsetXArray As Integer() = New Integer((size) - 1) {}
         If True Then
         Dim index As Integer = size - 1
         Do While index >= 0
-            aChar = JString.charAt([string], index)
-            If openGLFeatureUtil.isAnyThreed() Then
-                offsetXArray(index) = font.charWidth(aChar) \ 2
+            aChar = JString.charAt(string_, index)
+            If openGLFeatureUtil_.isAnyThreed() Then
+                offsetXArray(index) = font_.charWidth(aChar) \ 2
             End If
         jcontinue1:
             index -= 1
@@ -81,14 +81,14 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Sub paintVerticle(ByVal graphics As Graphics, ByVal [string] As String, ByVal x As Integer, ByVal y As Integer, ByVal anchor As Integer)
-        Dim size As Integer = JString.length([string])
+        Public Overridable Overloads Sub paintVerticle(ByVal graphics_ As Graphics, ByVal string_ As String, ByVal x As Integer, ByVal y As Integer, ByVal anchor_ As Integer)
+        Dim size As Integer = JString.length(string_)
         Dim aChar As Char = ChrW(0)
         If True Then
         Dim index As Integer = size - 1
         Do While index >= 0
-            aChar = JString.charAt([string], index)
-            graphics.drawChar(aChar, x + Me.f_offsetXArray(index), (y + (Me.f_charHeight * index)) + Me.f_offsetY, anchor)
+            aChar = JString.charAt(string_, index)
+            graphics_.drawChar(aChar, x + Me.f_offsetXArray(index), (y + (Me.f_charHeight * index)) + Me.f_offsetY, anchor_)
         jcontinue2:
             index -= 1
         Loop
@@ -97,15 +97,15 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Sub drawCenterString(ByVal graphics As Graphics, ByVal [string] As String, ByVal offset As Integer, ByVal length As Integer, ByVal x As Integer, ByVal y As Integer)
-        Dim width As Integer = (graphics.getFont().substringWidth([string], offset, length) >> 1)
+        Public Overridable Overloads Sub drawCenterString(ByVal graphics_ As Graphics, ByVal string_ As String, ByVal offset As Integer, ByVal length As Integer, ByVal x As Integer, ByVal y As Integer)
+        Dim width As Integer = (graphics_.getFont().substringWidth(string_, offset, length) >> 1)
         Try
-            graphics.drawSubstring([string], offset, length, x - width, y, Me.f_anchor)
+            graphics_.drawSubstring(string_, offset, length, x - width, y, Me.f_anchor)
         Catch jex1 As System.Exception
             Dim jt1 As Object = JR.throwable(jex1)
             If TypeOf jt1 Is JException Then
                 Dim e As JException = jt1
-            PreLogUtil.put(JR.toString(New StringMaker().append("Exception: stringLength: ").appendint(JString.length([string])).append(" offset: ").appendint(offset).append(" currentLength: ").appendint(length)), Me, "drawCenterString")
+            PreLogUtil.put(JR.toString(New StringMaker().append("Exception: stringLength: ").appendint(JString.length(string_)).append(" offset: ").appendint(offset).append(" currentLength: ").appendint(length)), Me, "drawCenterString")
             Else
                 Throw
             End If
@@ -113,22 +113,22 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Sub drawCenterStrings(ByVal graphics As Graphics, ByVal stringArray As String(), ByVal maxWidth As Integer, ByVal x As Integer, ByVal y As Integer)
+        Public Overridable Overloads Sub drawCenterStrings(ByVal graphics_ As Graphics, ByVal stringArray As String(), ByVal maxWidth As Integer, ByVal x As Integer, ByVal y As Integer)
         Dim extraLines As Integer = 0
         If True Then
         Dim index As Integer = 0
         Do While index < stringArray.Length
-            Dim [string] As String = stringArray(index)
-            If Not JR.sameString([string], Me.f_EMPTY_STRING) Then
-                Dim width As Integer = graphics.getFont().stringWidth([string])
+            Dim string_ As String = stringArray(index)
+            If Not JR.sameString(string_, Me.f_EMPTY_STRING) Then
+                Dim width As Integer = graphics_.getFont().stringWidth(string_)
                 Dim minTotalLines As Integer = 1
                 If width > maxWidth Then
                     minTotalLines = (width \ maxWidth) + 1
                 End If
-                Dim linePortion As Integer = JString.length([string]) \ minTotalLines
+                Dim linePortion As Integer = JString.length(string_) \ minTotalLines
                 Dim offset As Integer = 0
                 Dim currentLength As Integer = linePortion
-                Dim size As Integer = JString.length([string])
+                Dim size As Integer = JString.length(string_)
                 Do While offset < size
                     If (offset + currentLength) > size Then
                         currentLength = size - offset
@@ -143,7 +143,7 @@ Namespace AllBinary
                             currentLength = linePortion
                         End If
                     End If
-                    Me.drawCenterString(graphics, [string], offset, currentLength, x, y + ((index + (JR.postInc(extraLines))) * Me.f_charHeight))
+                    Me.drawCenterString(graphics_, string_, offset, currentLength, x, y + ((index + (JR.postInc(extraLines))) * Me.f_charHeight))
                     offset = offset + currentLength
                     currentLength = linePortion
                 jcontinue4:

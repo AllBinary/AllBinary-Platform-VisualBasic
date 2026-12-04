@@ -26,12 +26,12 @@ Namespace AllBinary
         End Sub
     
 
-        Public Shared Overloads Function [get](ByVal geographicMapInterface As BasicGeographicMap, ByVal pathFindingInfo As PathFindingInfo, ByVal index As Integer) As GPoint
-        Dim list As BasicArrayList = pathFindingInfo.getStartPathFindingNodeList()
+        Public Shared Overloads Function [get](ByVal geographicMapInterface_ As BasicGeographicMap, ByVal pathFindingInfo_ As PathFindingInfo, ByVal index As Integer) As GPoint
+        Dim list As BasicArrayList = pathFindingInfo_.getStartPathFindingNodeList()
         Dim startPathFindingNode As PathFindingNode = CType(list.[get](index), PathFindingNode)
-        Dim geographicMapCellPosition As GeographicMapCellPosition = startPathFindingNode.f_geographicMapCellPosition
-        Dim point As GPoint = geographicMapCellPosition.getPoint()
-        Return PointFactory.getInstance().createXY(point.getX(), point.getY() + geographicMapInterface.getAllBinaryTiledLayer().getHalfCellHeight())
+        Dim geographicMapCellPosition_ As GeographicMapCellPosition = startPathFindingNode.f_geographicMapCellPosition
+        Dim point_ As GPoint = geographicMapCellPosition_.getPoint()
+        Return PointFactory.getInstance().createXY(point_.getX(), point_.getY() + geographicMapInterface_.getAllBinaryTiledLayer().getHalfCellHeight())
         End Function
     End Class
 

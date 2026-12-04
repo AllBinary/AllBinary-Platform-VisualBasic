@@ -49,19 +49,19 @@ Namespace AllBinary
         End Sub
     
 
-        Public Sub New(ByVal abeClientInformation As AbeClientInformationInterface, ByVal commandListener As CommandListener, ByVal allBinaryGameLayerManager As AllBinaryGameLayerManager, ByVal helpPaintable As HelpPaintable)
-            MyBase.New(commandListener, GameInputMappingCanvas.f_NAME, allBinaryGameLayerManager.getBackgroundBasicColor(), allBinaryGameLayerManager.getForegroundBasicColor())
+        Public Sub New(ByVal abeClientInformation As AbeClientInformationInterface, ByVal commandListener_ As CommandListener, ByVal allBinaryGameLayerManager_ As AllBinaryGameLayerManager, ByVal helpPaintable_ As HelpPaintable)
+            MyBase.New(commandListener_, GameInputMappingCanvas.f_NAME, allBinaryGameLayerManager_.getBackgroundBasicColor(), allBinaryGameLayerManager_.getForegroundBasicColor())
             Me.jfields_GameInputMappingCanvas()
         
         Me.f_logUtil.putF(Me.f_commonStrings.f_START, Me, Me.f_commonStrings.f_CONSTRUCTOR)
-        If helpPaintable Is Nothing Then
+        If helpPaintable_ Is Nothing Then
             Throw JR.toThrow(New JException("Help Paintable Exception"))
         End If
         Me.f_abeClientInformation = abeClientInformation
-        Me.f_helpPaintable = CType(helpPaintable, InputMappingHelpPaintable)
+        Me.f_helpPaintable = CType(helpPaintable_, InputMappingHelpPaintable)
         Me.f_inputMapping = PlatformInputMappingFactory.getInstance().getPersistentInputMappingInstance()
         Me.f_paintable = New ProcessPaintable()
-        Me.f_colorFillPaintable = ColorFillPaintableFactory.getInstance().getInstance(allBinaryGameLayerManager.getBackgroundBasicColor(), False)
+        Me.f_colorFillPaintable = ColorFillPaintableFactory.getInstance().getInstance(allBinaryGameLayerManager_.getBackgroundBasicColor(), False)
         End Sub
     
 
@@ -107,9 +107,9 @@ Namespace AllBinary
         Public Overloads Sub addGameKey(ByVal keyCode As Integer, ByVal repeated As Boolean)
         Try
             Me.f_logUtil.putF(JR.toString(New StringMaker().append("Raw Device Key Code: ").append(JInteger.toHexString(keyCode))), Me, Me.f_gameInputStrings.f_ADD_KEY_EVENT)
-            Dim gameKey As GameKey = Me.f_inputToGameKeyMapping.getInstanceForCanvas(Me, keyCode)
-            Dim input As Input = Me.f_inputFactory.getInstanceById(keyCode)
-            Me.processInputMapping(gameKey, input)
+            Dim gameKey_ As GameKey = Me.f_inputToGameKeyMapping.getInstanceForCanvas(Me, keyCode)
+            Dim input_ As Input = Me.f_inputFactory.getInstanceById(keyCode)
+            Me.processInputMapping(gameKey_, input_)
         Catch jex1 As System.Exception
             Dim jt1 As Object = JR.throwable(jex1)
             If TypeOf jt1 Is JException Then
@@ -122,31 +122,31 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Sub processInputMapping(ByVal gameKey As GameKey, ByVal input As Input)
+        Public Overridable Overloads Sub processInputMapping(ByVal gameKey_ As GameKey, ByVal input_ As Input)
         Dim stringBuffer As StringMaker = New StringMaker()
         stringBuffer.append("Start Passed GameKey: ")
-        stringBuffer.append(Me.f_stringUtil.toString(gameKey))
+        stringBuffer.append(Me.f_stringUtil.toString(gameKey_))
         stringBuffer.append(" Input: ")
-        stringBuffer.append(Me.f_stringUtil.toString(input))
+        stringBuffer.append(Me.f_stringUtil.toString(input_))
         Me.f_logUtil.putF(JR.toString(stringBuffer), Me, Me.f_commonStrings.f_PROCESS)
         If Not JR.same(Me.f_selectedGameKey, Me.f_NONE) Then
-            Me.gameActionCrud(gameKey, input)
+            Me.gameActionCrud(gameKey_, input_)
         Else
-            Me.setSelectedAction(gameKey)
+            Me.setSelectedAction(gameKey_)
         End If
         End Sub
     
 
-        Public Overloads Sub setSelectedAction(ByVal gameKey As GameKey)
-        Me.f_logUtil.putF(JR.toString(New StringMaker().append("Selected GameKey: ").append(Me.f_stringUtil.toString(gameKey))), Me, "setSelectedAction")
-        Me.f_selectedGameKey = gameKey
+        Public Overloads Sub setSelectedAction(ByVal gameKey_ As GameKey)
+        Me.f_logUtil.putF(JR.toString(New StringMaker().append("Selected GameKey: ").append(Me.f_stringUtil.toString(gameKey_))), Me, "setSelectedAction")
+        Me.f_selectedGameKey = gameKey_
         Me.f_selectedInput = Me.f_NONE
         Me.f_helpPaintable.update(Me.f_selectedGameKey, Me.f_selectedInput)
         Me.f_repaintBehavior.onChangeRepaint(Me)
         End Sub
     
 
-        Public Overloads Sub gameActionCrud(ByVal gameKey As GameKey, ByVal input As Input)
+        Public Overloads Sub gameActionCrud(ByVal gameKey_ As GameKey, ByVal input_ As Input)
         Dim stringBuffer As StringMaker = New StringMaker()
         stringBuffer.append("Start GameKey: ")
         stringBuffer.append(Me.f_stringUtil.toString(Me.f_selectedGameKey))
@@ -155,40 +155,40 @@ Namespace AllBinary
         Me.f_logUtil.putF(JR.toString(stringBuffer), Me, "gameActionCrud")
         If JR.same(Me.f_selectedInput, Me.f_NONE) Then
             Dim list As BasicArrayList = Me.f_inputMapping.getInputMapping().getMappedInput(Me.f_selectedGameKey)
-            Dim isInputAlreadyMappedToSelectedAction As Boolean = list.contains(input)
+            Dim isInputAlreadyMappedToSelectedAction As Boolean = list.contains(input_)
             If isInputAlreadyMappedToSelectedAction Then
-                Me.f_logUtil.putF(JR.toString(New StringMaker().append("Already Mapped Input: ").append(Me.f_stringUtil.toString(input))), Me, "gameActionCrud")
-                Me.f_selectedInput = input
+                Me.f_logUtil.putF(JR.toString(New StringMaker().append("Already Mapped Input: ").append(Me.f_stringUtil.toString(input_))), Me, "gameActionCrud")
+                Me.f_selectedInput = input_
                 Me.f_helpPaintable.update(Me.f_selectedGameKey, Me.f_selectedInput)
                 Me.f_repaintBehavior.onChangeRepaint(Me)
             Else
-                Me.addNewMapping(gameKey, input)
+                Me.addNewMapping(gameKey_, input_)
             End If
-        ElseIf Me.f_inputMapping.isDelete(input) Then
+        ElseIf Me.f_inputMapping.isDelete(input_) Then
             Me.deleteCurrentMapping()
         Else
-            Me.setSelectedAction(gameKey)
+            Me.setSelectedAction(gameKey_)
         End If
         End Sub
     
 
-        Public Overloads Sub addNewMapping(ByVal gameKey As GameKey, ByVal input As Input)
+        Public Overloads Sub addNewMapping(ByVal gameKey_ As GameKey, ByVal input_ As Input)
         Dim METHOD_NAME As String = "addNewMapping"
         Me.f_logUtil.putF(Me.f_commonStrings.f_START, Me, METHOD_NAME)
-        Dim isInputAlreadyMapped As Boolean = Me.f_inputMapping.getInputMapping().isMapped(input)
-        If (Not (isInputAlreadyMapped)) AndAlso (Not (Me.f_inputMapping.isSystemInput(input))) Then
+        Dim isInputAlreadyMapped As Boolean = Me.f_inputMapping.getInputMapping().isMapped(input_)
+        If (Not (isInputAlreadyMapped)) AndAlso (Not (Me.f_inputMapping.isSystemInput(input_))) Then
             Dim stringBuffer As StringMaker = New StringMaker()
             stringBuffer.append("Add Key Mapping : GameKey: ")
             stringBuffer.append(Me.f_stringUtil.toString(Me.f_selectedGameKey))
             stringBuffer.append(" Input: ")
             stringBuffer.append(Me.f_stringUtil.toString(Me.f_selectedInput))
             Me.f_logUtil.putF(JR.toString(stringBuffer), Me, METHOD_NAME)
-            Me.f_inputMapping.getInputMapping().add(Me.f_selectedGameKey, input)
-            Me.f_selectedInput = input
+            Me.f_inputMapping.getInputMapping().add(Me.f_selectedGameKey, input_)
+            Me.f_selectedInput = input_
             Me.update()
         Else
             Me.f_logUtil.putF("Unable to add Mapping since one already exists or is MENU, HOME, or BACK key and setting selected action to what it is already mapped to", Me, METHOD_NAME)
-            Me.setSelectedAction(gameKey)
+            Me.setSelectedAction(gameKey_)
         End If
         End Sub
     
@@ -227,11 +227,11 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overloads Overrides Sub paint(ByVal graphics As Graphics)
-        Me.f_colorFillPaintable.paint(graphics)
-        Me.f_helpPaintable.paint(graphics)
-        Me.f_paintable.paint(graphics)
-        MyBase.paint(graphics)
+        Public Overloads Overrides Sub paint(ByVal graphics_ As Graphics)
+        Me.f_colorFillPaintable.paint(graphics_)
+        Me.f_helpPaintable.paint(graphics_)
+        Me.f_paintable.paint(graphics_)
+        MyBase.paint(graphics_)
         End Sub
 
         Private Sub jimpl_InputMappingInterface_processInputMapping_1(ByVal jp0 As GameKey, ByVal jp1 As Input) Implements InputMappingInterface.processInputMapping

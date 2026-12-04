@@ -38,29 +38,29 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overloads Overrides Sub init(ByVal speedBasicDecimal As BasicDecimal, ByVal angle As Integer, ByVal otherAngle As Integer)
+        Public Overloads Overrides Sub init(ByVal speedBasicDecimal As BasicDecimal, ByVal angle_ As Integer, ByVal otherAngle As Integer)
         Me.f_speedBasicDecimal = speedBasicDecimal
-        Dim angleFactory As AngleFactory = AngleFactory.getInstance()
-        Me.f_basicVelocityProperties.setVelocityWithBigDecimal(speedBasicDecimal, angleFactory.getAt(angle), angleFactory.getAt(otherAngle))
+        Dim angleFactory_ As AngleFactory = AngleFactory.getInstance()
+        Me.f_basicVelocityProperties.setVelocityWithBigDecimal(speedBasicDecimal, angleFactory_.getAt(angle_), angleFactory_.getAt(otherAngle))
         End Sub
     
 
-        Public Overridable Overloads Sub moveOutsideRadius(ByVal layer As AllBinaryLayer, ByVal radius As Long, ByVal angle As Integer, ByVal otherAngle As Integer)
+        Public Overridable Overloads Sub moveOutsideRadius(ByVal layer_ As AllBinaryLayer, ByVal radius As Long, ByVal angle_ As Integer, ByVal otherAngle As Integer)
         Dim scaleFactorValue As Integer = Me.f_speedBasicDecimal.getScaledFactorValue()
-        Dim xVector As Integer = CInt((Me.f_axisMathVectorUtil.calculateX(radius, angle) \ scaleFactorValue))
-        Dim yVector As Integer = CInt((Me.f_axisMathVectorUtil.calculateY(radius, angle) \ scaleFactorValue))
+        Dim xVector As Integer = CInt((Me.f_axisMathVectorUtil.calculateX(radius, angle_) \ scaleFactorValue))
+        Dim yVector As Integer = CInt((Me.f_axisMathVectorUtil.calculateY(radius, angle_) \ scaleFactorValue))
         Dim zVector As Integer = CInt((Me.f_axisMathVectorUtil.calculateZ(radius, otherAngle) \ scaleFactorValue))
-        layer.moveDXYZ(xVector, yVector, zVector)
+        layer_.moveDXYZ(xVector, yVector, zVector)
         End Sub
     
 
-        Public Overloads Overrides Sub process(ByVal layer As AllBinaryGameLayer)
+        Public Overloads Overrides Sub process(ByVal layer_ As AllBinaryGameLayer)
         Dim x As Integer = Me.f_basicVelocityProperties.getVelocityXBasicDecimalP().getScaled()
         Dim y As Integer = Me.f_basicVelocityProperties.getVelocityYBasicDecimalP().getScaled()
         Dim z As Integer = Me.f_basicVelocityProperties.getVelocityZBasicDecimalP().getScaled()
-        layer.moveDXYZ(x, y, z)
+        layer_.moveDXYZ(x, y, z)
         If ((x <> 0) OrElse (y <> 0)) OrElse (z <> 0) Then
-            layer.onViewPositionChangeEvent()
+            layer_.onViewPositionChangeEvent()
         End If
         End Sub
     

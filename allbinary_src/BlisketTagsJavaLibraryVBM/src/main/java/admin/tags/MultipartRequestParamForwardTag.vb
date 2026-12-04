@@ -51,8 +51,8 @@ Namespace AllBinary
             ParentInventoryTagHelper.getInstance().isValid(Me, parentTag)
             Dim hashMap As HashMap = StdUtil.getInstance().createHashMap()
             hashMap.put(AbTagData.f_PARENT, parentTag)
-            Dim multipartRequestParamForwardHelper As MultipartRequestParamForwardHelper = New MultipartRequestParamForwardHelper(parentTag, Me.f_page, Me.f_command, Me.f_paramVector, Me.f_pageContext)
-            multipartRequestParamForwardHelper.forward()
+            Dim multipartRequestParamForwardHelper_ As MultipartRequestParamForwardHelper = New MultipartRequestParamForwardHelper(parentTag, Me.f_page, Me.f_command, Me.f_paramVector, Me.f_pageContext)
+            multipartRequestParamForwardHelper_.forward()
             Return Tag.f_SKIP_BODY
         Catch jex1 As System.Exception
             Dim jt1 As Object = JR.throwable(jex1)

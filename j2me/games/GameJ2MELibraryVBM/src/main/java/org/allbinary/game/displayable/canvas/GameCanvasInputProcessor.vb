@@ -44,20 +44,20 @@ Namespace AllBinary
         End Sub
     
 
-        Public Sub New(ByVal allBinaryGameCanvas As AllBinaryGameCanvas)
+        Public Sub New(ByVal allBinaryGameCanvas_ As AllBinaryGameCanvas)
             Me.jfields_GameCanvasInputProcessor()
-        Me.f_allBinaryGameCanvas = allBinaryGameCanvas
+        Me.f_allBinaryGameCanvas = allBinaryGameCanvas_
         Me.f_inputToGameKeyMapping.init(Me.f_allBinaryGameCanvas)
         End Sub
     
 
         Public Overloads Overrides Sub keyPressedByDevice(ByVal keyCode As Integer, ByVal deviceId As Integer)
         Try
-            Dim gameKey As GameKey = Me.f_inputToGameKeyMapping.getInstanceForCanvas(Me.f_allBinaryGameCanvas, keyCode)
-            If Not JR.same(gameKey, Me.f_NONE) Then
-                Dim gameKeyEvent As GameKeyEvent = Me.f_gameKeyEventFactory.getInstanceForInput(Me.f_allBinaryGameCanvas, gameKey)
-                Me.f_downGameKeyEventHandler.fireEvent(gameKeyEvent)
-                Me.f_downGameKeyEventHandler.getInstanceForDevice(deviceId).fireEvent(gameKeyEvent)
+            Dim gameKey_ As GameKey = Me.f_inputToGameKeyMapping.getInstanceForCanvas(Me.f_allBinaryGameCanvas, keyCode)
+            If Not JR.same(gameKey_, Me.f_NONE) Then
+                Dim gameKeyEvent_ As GameKeyEvent = Me.f_gameKeyEventFactory.getInstanceForInput(Me.f_allBinaryGameCanvas, gameKey_)
+                Me.f_downGameKeyEventHandler.fireEvent(gameKeyEvent_)
+                Me.f_downGameKeyEventHandler.getInstanceForDevice(deviceId).fireEvent(gameKeyEvent_)
             Else
                 Me.f_logUtil.putF(JR.toString(New StringMaker().append(Me.f_gameInputStrings.f_NO_KEY).appendint(keyCode)), Me, Me.f_gameInputStrings.f_ADD_KEY_EVENT)
             End If
@@ -76,19 +76,19 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overloads Overrides Sub keyReleasedByDevice(ByVal canvas As Canvas, ByVal keyCode As Integer, ByVal deviceId As Integer)
-        Me.removeGameKeyEvent(canvas, keyCode, deviceId, False)
+        Public Overloads Overrides Sub keyReleasedByDevice(ByVal canvas_ As Canvas, ByVal keyCode As Integer, ByVal deviceId As Integer)
+        Me.removeGameKeyEvent(canvas_, keyCode, deviceId, False)
         End Sub
     
 
-        Public Overloads Sub removeGameKeyEvent(ByVal canvas As Canvas, ByVal keyCode As Integer, ByVal deviceId As Integer, ByVal repeated As Boolean)
+        Public Overloads Sub removeGameKeyEvent(ByVal canvas_ As Canvas, ByVal keyCode As Integer, ByVal deviceId As Integer, ByVal repeated As Boolean)
         Try
-            Dim gameKey As GameKey = Me.f_inputToGameKeyMapping.getInstanceForCanvas(canvas, keyCode)
-            If Not JR.same(gameKey, Me.f_NONE) Then
-                Dim gameKeyEventSourceInterface As GameKeyEventSourceInterface = CType(canvas, GameKeyEventSourceInterface)
-                Dim gameKeyEvent As GameKeyEvent = Me.f_gameKeyEventFactory.getInstanceForInput(gameKeyEventSourceInterface, gameKey)
-                Me.f_upGameKeyEventHandler.fireEvent(gameKeyEvent)
-                Me.f_upGameKeyEventHandler.getInstanceForDevice(deviceId).fireEvent(gameKeyEvent)
+            Dim gameKey_ As GameKey = Me.f_inputToGameKeyMapping.getInstanceForCanvas(canvas_, keyCode)
+            If Not JR.same(gameKey_, Me.f_NONE) Then
+                Dim gameKeyEventSourceInterface_ As GameKeyEventSourceInterface = CType(canvas_, GameKeyEventSourceInterface)
+                Dim gameKeyEvent_ As GameKeyEvent = Me.f_gameKeyEventFactory.getInstanceForInput(gameKeyEventSourceInterface_, gameKey_)
+                Me.f_upGameKeyEventHandler.fireEvent(gameKeyEvent_)
+                Me.f_upGameKeyEventHandler.getInstanceForDevice(deviceId).fireEvent(gameKeyEvent_)
             Else
                 Me.f_logUtil.putF(JR.toString(New StringMaker().append(Me.f_gameInputStrings.f_NO_KEY).appendint(keyCode)), Me, Me.f_gameInputStrings.f_REMOVE_KEY_EVENT)
             End If

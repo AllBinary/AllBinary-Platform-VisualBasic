@@ -55,18 +55,18 @@ Namespace AllBinary
         If Me.f_MIN <= minAllowed Then
             If J2MEUtil.isJ2ME() Then
             ElseIf AndroidUtil.isAndroid() Then
-                Dim logUtil As LogUtil = LogUtil.getInstance()
-                logUtil.putF(JR.toString(New StringMaker().append("Android InputFactory was initialized before GameMidlet: ").appendint(Me.f_MIN)), Me, "getMin")
+                Dim logUtil_ As LogUtil = LogUtil.getInstance()
+                logUtil_.putF(JR.toString(New StringMaker().append("Android InputFactory was initialized before GameMidlet: ").appendint(Me.f_MIN)), Me, "getMin")
                 Me.initWithRange(&H291, 6)
             Else
-                Dim logUtil As LogUtil = LogUtil.getInstance()
-                logUtil.putF(JR.toString(New StringMaker().append("InputFactory was initialized before GameMidlet or KeyFactoryInitializer - Currently this is occurs on JS build by TouchMotionGestureFactory constructor: ").appendint(Me.f_MIN)), Me, "getMin")
+                Dim logUtil_ As LogUtil = LogUtil.getInstance()
+                logUtil_.putF(JR.toString(New StringMaker().append("InputFactory was initialized before GameMidlet or KeyFactoryInitializer - Currently this is occurs on JS build by TouchMotionGestureFactory constructor: ").appendint(Me.f_MIN)), Me, "getMin")
                 Me.initWithRange(&H2D0, 6)
             End If
         End If
         If Me.f_MIN <= minAllowed Then
-            Dim logUtil As LogUtil = LogUtil.getInstance()
-            logUtil.put("This means you loaded the InputFactory before determining the platform input size requirements.", Me, "getMin", New JException())
+            Dim logUtil_ As LogUtil = LogUtil.getInstance()
+            logUtil_.put("This means you loaded the InputFactory before determining the platform input size requirements.", Me, "getMin", New JException())
         End If
         Return Me.f_MIN
         End Function
@@ -161,11 +161,11 @@ Namespace AllBinary
     
 
         Public Overridable Overloads Function createInstance(ByVal index As Integer) As Object
-        Dim [integer] As Object = Me.getAt(index)
-        If [integer] Is Nothing Then
-            [integer] = JR.boxInteger(index)
+        Dim integer_ As Object = Me.getAt(index)
+        If integer_ Is Nothing Then
+            integer_ = JR.boxInteger(index)
         End If
-        Return [integer]
+        Return integer_
         End Function
     
 

@@ -38,8 +38,8 @@ Namespace AllBinary
     
 
         Public Overridable Overloads Function createRotatedImage(ByVal originalImage As Image, ByVal rotationInDegrees As Integer) As Image
-        Dim image As Image = ImageCreationUtil.getInstance().getInstance(originalImage.getWidth(), originalImage.getHeight())
-        If image.isMutable() Then
+        Dim image_ As Image = ImageCreationUtil.getInstance().getInstance(originalImage.getWidth(), originalImage.getHeight())
+        If image_.isMutable() Then
             Dim originalPlayNImage As Image = Nothing
             If originalImage.isMutable() Then
                 Dim originalHTMLImage As PlaynMutableImage = CType(originalImage, PlaynMutableImage)
@@ -48,13 +48,13 @@ Namespace AllBinary
                 Dim originalHTMLImage As PlaynImmutableImage = CType(originalImage, PlaynImmutableImage)
                 originalPlayNImage = CType(originalHTMLImage.getImage(), Image)
             End If
-            Dim htmlImage As PlaynMutableImage = CType(image, PlaynMutableImage)
+            Dim htmlImage As PlaynMutableImage = CType(image_, PlaynMutableImage)
             Dim canvasImage As CanvasImage = CType(htmlImage.getImage(), CanvasImage)
             Dim canvasSurface As CanvasSurface = htmlImage.getCanvasSurface(canvasImage)
             canvasSurface.translate(originalPlayNImage.width() \ 2, originalPlayNImage.height() \ 2)
             canvasSurface.rotate(CSng(JMath.toRadians(rotationInDegrees)))
             canvasSurface.drawImage(originalPlayNImage, (-(originalPlayNImage.width())) \ 2, (-(originalPlayNImage.height())) \ 2)
-            Return image
+            Return image_
         Else
             Throw JR.toThrow(New JException("Not Mutable"))
         End If

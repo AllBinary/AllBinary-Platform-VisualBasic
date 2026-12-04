@@ -49,37 +49,37 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overloads Overrides Function isDropAllowedAt(ByVal geographicMapCellPosition As GeographicMapCellPosition) As Boolean
-        Dim raceTrackGeographicMapCellType As RaceTrackGeographicMapCellType = CType(Me.f_raceTrackGeographicMap.getCellTypeAt(geographicMapCellPosition), RaceTrackGeographicMapCellType)
-        Dim raceTrackGeographicMapCellTypeFactory As RaceTrackGeographicMapCellTypeFactory = CType(Me.f_raceTrackGeographicMapCellTypeFactory, RaceTrackGeographicMapCellTypeFactory)
-        If (JR.same(raceTrackGeographicMapCellType, raceTrackGeographicMapCellTypeFactory.f_HORIZONTAL_STRAIGHT_ROAD_CELL_TYPE)) OrElse (JR.same(raceTrackGeographicMapCellType, raceTrackGeographicMapCellTypeFactory.f_VERTICAL_STRAIGHT_ROAD_CELL_TYPE)) Then
+        Public Overloads Overrides Function isDropAllowedAt(ByVal geographicMapCellPosition_ As GeographicMapCellPosition) As Boolean
+        Dim raceTrackGeographicMapCellType_ As RaceTrackGeographicMapCellType = CType(Me.f_raceTrackGeographicMap.getCellTypeAt(geographicMapCellPosition_), RaceTrackGeographicMapCellType)
+        Dim raceTrackGeographicMapCellTypeFactory_ As RaceTrackGeographicMapCellTypeFactory = CType(Me.f_raceTrackGeographicMapCellTypeFactory, RaceTrackGeographicMapCellTypeFactory)
+        If (JR.same(raceTrackGeographicMapCellType_, raceTrackGeographicMapCellTypeFactory_.f_HORIZONTAL_STRAIGHT_ROAD_CELL_TYPE)) OrElse (JR.same(raceTrackGeographicMapCellType_, raceTrackGeographicMapCellTypeFactory_.f_VERTICAL_STRAIGHT_ROAD_CELL_TYPE)) Then
             Return True
         End If
         Return False
         End Function
     
 
-        Public Overloads Overrides Sub update(ByVal allBinaryGameLayerManager As AllBinaryGameLayerManager, ByVal geographicMapInterface As BasicGeographicMap)
+        Public Overloads Overrides Sub update(ByVal allBinaryGameLayerManager_ As AllBinaryGameLayerManager, ByVal geographicMapInterface_ As BasicGeographicMap)
         Me.init()
-        Dim baseRaceTrackGeographicMap As BaseRaceTrackGeographicMap = CType(geographicMapInterface, BaseRaceTrackGeographicMap)
-        Me.f_raceTrackGeographicMap = baseRaceTrackGeographicMap
-        Me.f_raceTrackGeographicMapCellTypeFactory = CType(baseRaceTrackGeographicMap.getGeographicMapCellTypeFactory(), RaceTrackGeographicMapCellTypeFactory)
+        Dim baseRaceTrackGeographicMap_ As BaseRaceTrackGeographicMap = CType(geographicMapInterface_, BaseRaceTrackGeographicMap)
+        Me.f_raceTrackGeographicMap = baseRaceTrackGeographicMap_
+        Me.f_raceTrackGeographicMapCellTypeFactory = CType(baseRaceTrackGeographicMap_.getGeographicMapCellTypeFactory(), RaceTrackGeographicMapCellTypeFactory)
         Dim roadGeographicMapCellHistory As GeographicMapCellHistory = RaceTrackRoadsGeographicMapCellHistoryFactory.getInstance()
         Dim trackedList As BasicArrayList = roadGeographicMapCellHistory.getTracked()
-        Dim geographicMapCellPosition As GeographicMapCellPosition = Nothing
+        Dim geographicMapCellPosition_ As GeographicMapCellPosition = Nothing
         Dim lastIndex As Integer = trackedList.size() - 1
         Dim total As Integer = 0
         Dim ahead As Integer = 0
         If True Then
         Dim index As Integer = lastIndex
         Do While index > 0
-            geographicMapCellPosition = CType(trackedList.[get](index), GeographicMapCellPosition)
+            geographicMapCellPosition_ = CType(trackedList.[get](index), GeographicMapCellPosition)
             total = 0
             ahead = index
             Do While Me.isDropAllowedAt(CType(trackedList.[get](ahead), GeographicMapCellPosition))
                 total += 1
                 If total > Me.f_STRAIGHTAWAY Then
-                    Me.f_list.add(geographicMapCellPosition)
+                    Me.f_list.add(geographicMapCellPosition_)
                     GoTo jbreak2
                 End If
                 ahead += 1
@@ -98,7 +98,7 @@ Namespace AllBinary
         If True Then
         Dim index As Integer = size - 1
         Do While index >= 0
-            Me.drop(allBinaryGameLayerManager, index)
+            Me.drop(allBinaryGameLayerManager_, index)
         jcontinue3:
             index -= 1
         Loop
@@ -107,15 +107,15 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overloads Overrides Sub processTick(ByVal allBinaryLayerManager As AllBinaryLayerManager)
+        Public Overloads Overrides Sub processTick(ByVal allBinaryLayerManager_ As AllBinaryLayerManager)
         If Me.f_timeDelayHelper.isTime(GameTickTimeDelayHelperFactory.getInstance().f_startTime) Then
             Dim index As Integer = Me.f_basicArrayListUtil.getRandomIndex(Me.f_list)
-            Me.drop(allBinaryLayerManager, index)
+            Me.drop(allBinaryLayerManager_, index)
         End If
         End Sub
     
 
-        Public Overridable Overloads Sub drop(ByVal allBinaryLayerManager As AllBinaryLayerManager, ByVal index As Integer)
+        Public Overridable Overloads Sub drop(ByVal allBinaryLayerManager_ As AllBinaryLayerManager, ByVal index As Integer)
         Throw JR.toThrow(New JException(CommonStrings.getInstance().f_NOT_IMPLEMENTED))
         End Sub
     End Class

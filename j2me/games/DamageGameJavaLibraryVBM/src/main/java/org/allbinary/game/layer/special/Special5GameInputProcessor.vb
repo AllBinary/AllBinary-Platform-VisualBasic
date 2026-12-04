@@ -24,14 +24,14 @@ Namespace AllBinary
         Inherits SpecialGameInputProcessor
     
 
-        Public Sub New(ByVal collidableDestroyableDamageableLayer As CollidableDestroyableDamageableLayer)
-            MyBase.New(collidableDestroyableDamageableLayer)
+        Public Sub New(ByVal collidableDestroyableDamageableLayer_ As CollidableDestroyableDamageableLayer)
+            MyBase.New(collidableDestroyableDamageableLayer_)
         
         End Sub
     
 
-        Public Overloads Overrides Sub processEvent(ByVal allbinaryLayerManager As AllBinaryLayerManager, ByVal gameKeyEvent As GameKeyEvent)
-        Me.f_collidableDestroyableDamageableLayer.special5(allbinaryLayerManager, gameKeyEvent)
+        Public Overloads Overrides Sub processEvent(ByVal allbinaryLayerManager_ As AllBinaryLayerManager, ByVal gameKeyEvent_ As GameKeyEvent)
+        Me.f_collidableDestroyableDamageableLayer.special5(allbinaryLayerManager_, gameKeyEvent_)
         End Sub
     End Class
 

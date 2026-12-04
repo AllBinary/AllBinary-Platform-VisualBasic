@@ -39,14 +39,14 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Sub onImageComparisonResultsEvent(ByVal imageComparisonResultsEvent As ImageComparisonResultsEvent)
-        Me.f_imageComparisonInfoVector.add(imageComparisonResultsEvent)
+        Public Overridable Overloads Sub onImageComparisonResultsEvent(ByVal imageComparisonResultsEvent_ As ImageComparisonResultsEvent)
+        Me.f_imageComparisonInfoVector.add(imageComparisonResultsEvent_)
         Me.run()
         End Sub
     
 
-        Public Overridable Overloads Sub onEvent(ByVal allBinaryEventObject As AllBinaryEventObject)
-        Me.onImageComparisonResultsEvent(CType(allBinaryEventObject, ImageComparisonResultsEvent))
+        Public Overridable Overloads Sub onEvent(ByVal allBinaryEventObject_ As AllBinaryEventObject)
+        Me.onImageComparisonResultsEvent(CType(allBinaryEventObject_, ImageComparisonResultsEvent))
         End Sub
     
 
@@ -66,8 +66,8 @@ Namespace AllBinary
             Me.setRunning(True)
             Dim timeHelper As TimeDelayHelper = New TimeDelayHelper(1000)
             timeHelper.setStartTimeTNT()
-            Dim imageComparisonResultsEvent As ImageComparisonResultsEvent = CType(Me.f_imageComparisonInfoVector.[get](0), ImageComparisonResultsEvent)
-            Dim imageComparisonInfo As ImageComparisonResult = imageComparisonResultsEvent.getImageComparisonResult()
+            Dim imageComparisonResultsEvent_ As ImageComparisonResultsEvent = CType(Me.f_imageComparisonInfoVector.[get](0), ImageComparisonResultsEvent)
+            Dim imageComparisonInfo As ImageComparisonResult = imageComparisonResultsEvent_.getImageComparisonResult()
             Me.f_logUtil.putF(JR.toString(imageComparisonInfo), Me, Me.f_commonStrings.f_RUN)
             Call New ComparisonImageInputOutput().save(imageComparisonInfo, imageComparisonInfo.getFrameTwo())
             Me.f_imageComparisonInfoVector.remove(imageComparisonInfo)

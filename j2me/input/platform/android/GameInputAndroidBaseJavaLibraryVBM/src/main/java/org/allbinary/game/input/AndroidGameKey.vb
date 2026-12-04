@@ -15,8 +15,8 @@ Namespace AllBinary
         Public Sub New(ByVal keyCode As Integer, ByVal name As String)
             MyBase.New(keyCode, name)
         
-        Dim inputFactory As InputFactory = InputFactory.getInstance()
-        inputFactory.f_inputIntegerArray(Me.getId()) = Me
+        Dim inputFactory_ As InputFactory = InputFactory.getInstance()
+        inputFactory_.f_inputIntegerArray(Me.getId()) = Me
         End Sub
     
 
@@ -26,9 +26,9 @@ Namespace AllBinary
     
 
         Public Shared Overloads Function getString(ByVal keyCode As Integer) As String
-        Dim input As Input = InputFactory.getInstance().getInstanceById(keyCode)
-        If input IsNot Nothing Then
-            Return input.getName()
+        Dim input_ As Input = InputFactory.getInstance().getInstanceById(keyCode)
+        If input_ IsNot Nothing Then
+            Return input_.getName()
         Else
             Return StringUtil.getInstance().f_EMPTY_STRING
         End If

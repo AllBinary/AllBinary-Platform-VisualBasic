@@ -34,8 +34,8 @@ Namespace AllBinary
         End Sub
     
 
-        Public Sub New(ByVal imageArray As Image(), ByVal animationBehavior As AnimationBehavior)
-            MyBase.New(animationBehavior)
+        Public Sub New(ByVal imageArray As Image(), ByVal animationBehavior_ As AnimationBehavior)
+            MyBase.New(animationBehavior_)
             Me.jfields_ImageArrayAnimation()
         
         Me.setImageArray(imageArray)
@@ -98,8 +98,8 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overloads Overrides Sub paintXY(ByVal graphics As Graphics, ByVal x As Integer, ByVal y As Integer)
-        graphics.drawImage(Me.f_imageArray(Me.f_circularIndexUtil.getIndex()), x, y, Me.f_anchor)
+        Public Overloads Overrides Sub paintXY(ByVal graphics_ As Graphics, ByVal x As Integer, ByVal y As Integer)
+        graphics_.drawImage(Me.f_imageArray(Me.f_circularIndexUtil.getIndex()), x, y, Me.f_anchor)
         End Sub
     End Class
 

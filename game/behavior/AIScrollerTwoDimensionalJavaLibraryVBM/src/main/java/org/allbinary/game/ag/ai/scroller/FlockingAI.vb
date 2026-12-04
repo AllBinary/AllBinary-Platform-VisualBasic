@@ -25,31 +25,31 @@ Namespace AllBinary
         Public f_allowedDistance As Integer
     
 
-        Public Sub New(ByVal hashtable As ABHashtable, ByVal ownerLayerInterface As AllBinaryLayer, ByVal gameInput As GameInput)
-            MyBase.New(ownerLayerInterface, gameInput)
+        Public Sub New(ByVal hashtable_ As ABHashtable, ByVal ownerLayerInterface As AllBinaryLayer, ByVal gameInput_ As GameInput)
+            MyBase.New(ownerLayerInterface, gameInput_)
         
-        Dim allowedDistance As Object = CObj(hashtable.[get](BasePatrolAI.f_MAX_DISTANCE))
+        Dim allowedDistance As Object = CObj(hashtable_.[get](BasePatrolAI.f_MAX_DISTANCE))
         Me.f_allowedDistance = JR.intValue(allowedDistance)
         End Sub
     
 
-        Public Overloads Overrides Sub processAI(ByVal allBinaryLayerManager As AllBinaryLayerManager)
+        Public Overloads Overrides Sub processAI(ByVal allBinaryLayerManager_ As AllBinaryLayerManager)
         Dim maxDistance As Integer = 0
         Dim farAllbinaryLayer As AllBinaryLayer = AllBinaryLayer.f_NULL_ALLBINARY_LAYER
-        Dim groupLayerManagerListener As GroupLayerManagerListener = GroupLayerManagerListener.getInstance()
-        Dim list As BasicArrayList = groupLayerManagerListener.getList(BasicGroupFactory.getInstance().f_ENEMY)
+        Dim groupLayerManagerListener_ As GroupLayerManagerListener = GroupLayerManagerListener.getInstance()
+        Dim list As BasicArrayList = groupLayerManagerListener_.getList(BasicGroupFactory.getInstance().f_ENEMY)
         Dim size As Integer = list.size()
-        Dim allBinaryLayer As AllBinaryLayer = Nothing
+        Dim allBinaryLayer_ As AllBinaryLayer = Nothing
         Dim ownerLayerInterface As AllBinaryLayer = Nothing
         If True Then
         Dim index As Integer = 0
         Do While index < size
-            allBinaryLayer = CType(list.[get](index), AllBinaryLayer)
-            If allBinaryLayer.[getType]() <> WeaponLayer.getStaticType() Then
-                Dim distance As Integer = Me.getXYDistance(allBinaryLayer)
+            allBinaryLayer_ = CType(list.[get](index), AllBinaryLayer)
+            If allBinaryLayer_.[getType]() <> WeaponLayer.getStaticType() Then
+                Dim distance As Integer = Me.getXYDistance(allBinaryLayer_)
                 If distance > maxDistance Then
                     maxDistance = distance
-                    farAllbinaryLayer = allBinaryLayer
+                    farAllbinaryLayer = allBinaryLayer_
                     If distance > Me.f_allowedDistance Then
                         GoTo jbreak1
                     End If
@@ -77,12 +77,12 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overloads Function getXYDistance(ByVal allBinaryLayer As AllBinaryLayer) As Integer
+        Public Overloads Function getXYDistance(ByVal allBinaryLayer_ As AllBinaryLayer) As Integer
         Dim ownerLayerInterface As AllBinaryLayer = Me.getOwnerLayerInterface()
-        Dim xTotalDistance As Integer = (allBinaryLayer.getXP() + allBinaryLayer.getHalfWidth()) - (ownerLayerInterface.getXP() + ownerLayerInterface.getHalfWidth())
-        Dim yTotalDistance As Integer = (allBinaryLayer.getYP() + allBinaryLayer.getHalfHeight()) - (ownerLayerInterface.getYP() + ownerLayerInterface.getHalfHeight())
-        Dim mathUtil As MathUtil = MathUtil.getInstance()
-        Dim totalDistance As Integer = mathUtil.abs(xTotalDistance) + mathUtil.abs(yTotalDistance)
+        Dim xTotalDistance As Integer = (allBinaryLayer_.getXP() + allBinaryLayer_.getHalfWidth()) - (ownerLayerInterface.getXP() + ownerLayerInterface.getHalfWidth())
+        Dim yTotalDistance As Integer = (allBinaryLayer_.getYP() + allBinaryLayer_.getHalfHeight()) - (ownerLayerInterface.getYP() + ownerLayerInterface.getHalfHeight())
+        Dim mathUtil_ As MathUtil = MathUtil.getInstance()
+        Dim totalDistance As Integer = mathUtil_.abs(xTotalDistance) + mathUtil_.abs(yTotalDistance)
         Return totalDistance
         End Function
     End Class

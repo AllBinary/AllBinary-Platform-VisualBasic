@@ -47,7 +47,7 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Sub update(ByVal geographicMapInterface As BasicGeographicMap)
+        Public Overridable Overloads Sub update(ByVal geographicMapInterface_ As BasicGeographicMap)
         Throw JR.toThrow(New JRuntimeException())
         End Sub
 

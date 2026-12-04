@@ -26,22 +26,22 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Sub terrainEvent(ByVal layer As AllBinaryLayer, ByVal direction As Direction, ByVal x As Integer, ByVal y As Integer, ByVal geographicMapInterfaceArray As BasicGeographicMap(), ByVal geographicMapCellPosition As GeographicMapCellPosition)
+        Public Overridable Overloads Sub terrainEvent(ByVal layer_ As AllBinaryLayer, ByVal direction_ As Direction, ByVal x As Integer, ByVal y As Integer, ByVal geographicMapInterfaceArray As BasicGeographicMap(), ByVal geographicMapCellPosition_ As GeographicMapCellPosition)
         End Sub
     
 
-        Public Overridable Overloads Sub terrainMove(ByVal layer As AllBinaryLayer, ByVal geographicMapInterfaceArray As BasicGeographicMap(), ByVal x As Integer, ByVal y As Integer)
+        Public Overridable Overloads Sub terrainMove(ByVal layer_ As AllBinaryLayer, ByVal geographicMapInterfaceArray As BasicGeographicMap(), ByVal x As Integer, ByVal y As Integer)
         End Sub
     
 
         Public Overridable Overloads Function hasSolidBlock(ByVal geographicMapInterfaceArray As BasicGeographicMap(), ByVal geographicMapCellTypeArray As GeographicMapCellType()) As Boolean
         Dim size As Integer = geographicMapInterfaceArray.Length
-        Dim basicTopViewGeographicMapCellTypeFactory As BasicTopViewGeographicMapCellTypeFactory = Nothing
+        Dim basicTopViewGeographicMapCellTypeFactory_ As BasicTopViewGeographicMapCellTypeFactory = Nothing
         If True Then
         Dim index As Integer = 0
         Do While index < size
-            basicTopViewGeographicMapCellTypeFactory = CType(geographicMapInterfaceArray(index).getGeographicMapCellTypeFactory(), BasicTopViewGeographicMapCellTypeFactory)
-            If basicTopViewGeographicMapCellTypeFactory.f_BLOCK_CELL_TYPE.isType(geographicMapCellTypeArray(index)) Then
+            basicTopViewGeographicMapCellTypeFactory_ = CType(geographicMapInterfaceArray(index).getGeographicMapCellTypeFactory(), BasicTopViewGeographicMapCellTypeFactory)
+            If basicTopViewGeographicMapCellTypeFactory_.f_BLOCK_CELL_TYPE.isType(geographicMapCellTypeArray(index)) Then
                 Return True
             End If
         jcontinue1:

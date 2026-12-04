@@ -33,30 +33,30 @@ Namespace AllBinary
         End Sub
     
 
-        Public Sub New(ByVal basicDecimal As BasicDecimal, ByVal velocityProperties As BasicVelocityProperties)
+        Public Sub New(ByVal basicDecimal_ As BasicDecimal, ByVal velocityProperties As BasicVelocityProperties)
             Me.jfields_NoZBasicConstantVelocityMovement()
-        Me.setSpeedBasicDecimal(basicDecimal)
+        Me.setSpeedBasicDecimal(basicDecimal_)
         Me.f_velocityProperties = velocityProperties
         End Sub
     
 
-        Public Overloads Overrides Sub init(ByVal speedBasicDecimal As BasicDecimal, ByVal angle As Integer, ByVal otherAngle As Integer)
+        Public Overloads Overrides Sub init(ByVal speedBasicDecimal As BasicDecimal, ByVal angle_ As Integer, ByVal otherAngle As Integer)
         Me.f_speedBasicDecimal = speedBasicDecimal
-        Dim angleFactory As AngleFactory = AngleFactory.getInstance()
-        Me.f_velocityProperties.setVelocityWithBigDecimal(speedBasicDecimal, angleFactory.getAt(angle), angleFactory.getAt(otherAngle))
+        Dim angleFactory_ As AngleFactory = AngleFactory.getInstance()
+        Me.f_velocityProperties.setVelocityWithBigDecimal(speedBasicDecimal, angleFactory_.getAt(angle_), angleFactory_.getAt(otherAngle))
         End Sub
     
 
-        Public Overridable Overloads Sub moveOutsideRadius(ByVal layer As AllBinaryLayer, ByVal radius As Long, ByVal angle As Integer, ByVal otherAngle As Integer)
+        Public Overridable Overloads Sub moveOutsideRadius(ByVal layer_ As AllBinaryLayer, ByVal radius As Long, ByVal angle_ As Integer, ByVal otherAngle As Integer)
         Dim scaleFactorValue As Integer = Me.f_speedBasicDecimal.getScaledFactorValue()
-        Dim xVector As Integer = CInt((Me.f_axisMathVectorUtil.calculateX(radius, angle) \ scaleFactorValue))
-        Dim yVector As Integer = CInt((Me.f_axisMathVectorUtil.calculateY(radius, angle) \ scaleFactorValue))
-        layer.moveDXYZ(xVector, yVector, 0)
+        Dim xVector As Integer = CInt((Me.f_axisMathVectorUtil.calculateX(radius, angle_) \ scaleFactorValue))
+        Dim yVector As Integer = CInt((Me.f_axisMathVectorUtil.calculateY(radius, angle_) \ scaleFactorValue))
+        layer_.moveDXYZ(xVector, yVector, 0)
         End Sub
     
 
-        Public Overloads Overrides Sub process(ByVal layer As AllBinaryGameLayer)
-        layer.moveDXYZ(Me.f_velocityProperties.getVelocityXBasicDecimalP().getScaled(), Me.f_velocityProperties.getVelocityYBasicDecimalP().getScaled(), 0)
+        Public Overloads Overrides Sub process(ByVal layer_ As AllBinaryGameLayer)
+        layer_.moveDXYZ(Me.f_velocityProperties.getVelocityXBasicDecimalP().getScaled(), Me.f_velocityProperties.getVelocityYBasicDecimalP().getScaled(), 0)
         End Sub
     
 

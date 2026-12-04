@@ -28,7 +28,7 @@ Namespace AllBinary
         Public f_mountedLink As String
     
 
-        Public Sub New(ByVal node As Node)
+        Public Sub New(ByVal node_ As Node)
         End Sub
     
 

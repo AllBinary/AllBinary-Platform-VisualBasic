@@ -35,28 +35,28 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Sub terrainEvent(ByVal layer As AllBinaryLayer, ByVal direction As Direction, ByVal x As Integer, ByVal y As Integer, ByVal geographicMapInterfaceArray As BasicGeographicMap(), ByVal geographicMapCellTypeArray As GeographicMapCellType(), ByVal geographicMapCellPosition As GeographicMapCellPosition)
+        Public Overridable Overloads Sub terrainEvent(ByVal layer_ As AllBinaryLayer, ByVal direction_ As Direction, ByVal x As Integer, ByVal y As Integer, ByVal geographicMapInterfaceArray As BasicGeographicMap(), ByVal geographicMapCellTypeArray As GeographicMapCellType(), ByVal geographicMapCellPosition_ As GeographicMapCellPosition)
         Dim maxColumns As Integer = geographicMapInterfaceArray(0).getAllBinaryTiledLayer().getColumns()
-        If (geographicMapCellPosition.getColumn() > 0) AndAlso (geographicMapCellPosition.getColumn() < maxColumns) Then
+        If (geographicMapCellPosition_.getColumn() > 0) AndAlso (geographicMapCellPosition_.getColumn() < maxColumns) Then
             Dim nextTerrainGeographicMapCellPosition As GeographicMapCellPosition = SimpleGeographicMapCellPositionFactory.f_NULL_GEOGRAPHIC_MAP_CELL_POSITION
             Dim geographicMapCellPositionFactory As BasicGeographicMapCellPositionFactory = geographicMapInterfaceArray(0).getGeographicMapCellPositionFactory()
-            If JR.same(direction, DirectionFactory.getInstance().f_LEFT) Then
-                nextTerrainGeographicMapCellPosition = geographicMapCellPositionFactory.getAt(geographicMapCellPosition.getColumn() - 1, geographicMapCellPosition.getRow())
-            ElseIf JR.same(direction, DirectionFactory.getInstance().f_RIGHT) Then
-                nextTerrainGeographicMapCellPosition = geographicMapCellPositionFactory.getAt(geographicMapCellPosition.getColumn() + 1, geographicMapCellPosition.getRow())
+            If JR.same(direction_, DirectionFactory.getInstance().f_LEFT) Then
+                nextTerrainGeographicMapCellPosition = geographicMapCellPositionFactory.getAt(geographicMapCellPosition_.getColumn() - 1, geographicMapCellPosition_.getRow())
+            ElseIf JR.same(direction_, DirectionFactory.getInstance().f_RIGHT) Then
+                nextTerrainGeographicMapCellPosition = geographicMapCellPositionFactory.getAt(geographicMapCellPosition_.getColumn() + 1, geographicMapCellPosition_.getRow())
             End If
             Me.f_geographicMapBehavior.getCellTypeAt(geographicMapInterfaceArray, geographicMapCellTypeArray, nextTerrainGeographicMapCellPosition)
             Dim hasSolidBlock As Boolean = Me.hasSolidBlock(geographicMapInterfaceArray, geographicMapCellTypeArray)
             If Not (hasSolidBlock) Then
                 Dim terrainEvent_ As TerrainEvent = TerrainEventCircularStaticPool.getInstance().getNext(Me.f_CLIFF)
-                TerrainEventHandler.getInstance(layer).fireEvent(terrainEvent_)
+                TerrainEventHandler.getInstance(layer_).fireEvent(terrainEvent_)
             End If
         End If
         End Sub
     
 
-        Public Overloads Overrides Sub terrainMove(ByVal layer As AllBinaryLayer, ByVal geographicMapInterfaceArray As BasicGeographicMap(), ByVal x As Integer, ByVal y As Integer)
-        layer.moveDXY(x, y)
+        Public Overloads Overrides Sub terrainMove(ByVal layer_ As AllBinaryLayer, ByVal geographicMapInterfaceArray As BasicGeographicMap(), ByVal x As Integer, ByVal y As Integer)
+        layer_.moveDXY(x, y)
         End Sub
     End Class
 

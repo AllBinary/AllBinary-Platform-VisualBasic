@@ -22,8 +22,8 @@ Namespace AllBinary
 
     Public Interface BasicGameInputAutomationActionInterface
         Inherits InputAutomationActionInterface
-        Overloads Sub attack(ByVal rectangle As Rectangle)
-        Overloads Sub target(ByVal rectangle As Rectangle)
+        Overloads Sub attack(ByVal rectangle_ As Rectangle)
+        Overloads Sub target(ByVal rectangle_ As Rectangle)
     End Interface
 
 End Namespace

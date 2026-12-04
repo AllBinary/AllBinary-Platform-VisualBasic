@@ -44,12 +44,12 @@ Namespace AllBinary
         End Function
     
 
-        Public Overloads Function getAll(ByVal geographicMapInterface As BasicGeographicMap, ByVal topRightGeographicMapCellPosition As GeographicMapCellPosition, ByVal columns As Integer, ByVal rows As Integer, ByVal reusableList As BasicArrayList) As BasicArrayList
+        Public Overloads Function getAll(ByVal geographicMapInterface_ As BasicGeographicMap, ByVal topRightGeographicMapCellPosition As GeographicMapCellPosition, ByVal columns As Integer, ByVal rows As Integer, ByVal reusableList As BasicArrayList) As BasicArrayList
         reusableList.clear()
-        Dim geographicMapCellPositionFactory As BasicGeographicMapCellPositionFactory = geographicMapInterface.getGeographicMapCellPositionFactory()
+        Dim geographicMapCellPositionFactory As BasicGeographicMapCellPositionFactory = geographicMapInterface_.getGeographicMapCellPositionFactory()
         Dim lastColumn As Integer = topRightGeographicMapCellPosition.getColumn() + columns
         Dim lastRow As Integer = topRightGeographicMapCellPosition.getRow() + rows
-        If ((columns > 1) AndAlso (lastColumn > geographicMapInterface.getAllBinaryTiledLayer().getColumns())) OrElse ((rows > 1) AndAlso (lastRow > geographicMapInterface.getAllBinaryTiledLayer().getRows())) Then
+        If ((columns > 1) AndAlso (lastColumn > geographicMapInterface_.getAllBinaryTiledLayer().getColumns())) OrElse ((rows > 1) AndAlso (lastRow > geographicMapInterface_.getAllBinaryTiledLayer().getRows())) Then
             Return reusableList
         End If
         If True Then
@@ -58,8 +58,8 @@ Namespace AllBinary
             If True Then
             Dim columnIndex As Integer = 0
             Do While columnIndex < columns
-                Dim geographicMapCellPosition As GeographicMapCellPosition = geographicMapCellPositionFactory.getAt(topRightGeographicMapCellPosition.getColumn() + columnIndex, topRightGeographicMapCellPosition.getRow() + rowIndex)
-                reusableList.add(geographicMapCellPosition)
+                Dim geographicMapCellPosition_ As GeographicMapCellPosition = geographicMapCellPositionFactory.getAt(topRightGeographicMapCellPosition.getColumn() + columnIndex, topRightGeographicMapCellPosition.getRow() + rowIndex)
+                reusableList.add(geographicMapCellPosition_)
             jcontinue2:
                 columnIndex += 1
             Loop
@@ -74,19 +74,19 @@ Namespace AllBinary
         End Function
     
 
-        Public Overloads Function getAllSurrounding(ByVal geographicMapInterface As BasicGeographicMap, ByVal occupyList As BasicArrayList, ByVal reusableList As BasicArrayList) As BasicArrayList
+        Public Overloads Function getAllSurrounding(ByVal geographicMapInterface_ As BasicGeographicMap, ByVal occupyList As BasicArrayList, ByVal reusableList As BasicArrayList) As BasicArrayList
         reusableList.clear()
         If True Then
         Dim index As Integer = occupyList.size() - 1
         Do While index >= 0
             Dim layerGeographicMapCellPosition As GeographicMapCellPosition = CType(occupyList.[get](index), GeographicMapCellPosition)
-            Dim surroundingGeographicMapCellPositionList As BasicArrayList = Me.getAllSurroundingAt(geographicMapInterface, layerGeographicMapCellPosition, Me.f_reusableSingleThreadedSurroundingList)
+            Dim surroundingGeographicMapCellPositionList As BasicArrayList = Me.getAllSurroundingAt(geographicMapInterface_, layerGeographicMapCellPosition, Me.f_reusableSingleThreadedSurroundingList)
             If True Then
             Dim index2 As Integer = surroundingGeographicMapCellPositionList.size() - 1
             Do While index2 >= 0
-                Dim geographicMapCellPosition As GeographicMapCellPosition = CType(surroundingGeographicMapCellPositionList.[get](index2), GeographicMapCellPosition)
-                If (Not (reusableList.contains(geographicMapCellPosition))) AndAlso (Not (occupyList.contains(geographicMapCellPosition))) Then
-                    reusableList.add(geographicMapCellPosition)
+                Dim geographicMapCellPosition_ As GeographicMapCellPosition = CType(surroundingGeographicMapCellPositionList.[get](index2), GeographicMapCellPosition)
+                If (Not (reusableList.contains(geographicMapCellPosition_))) AndAlso (Not (occupyList.contains(geographicMapCellPosition_))) Then
+                    reusableList.add(geographicMapCellPosition_)
                 End If
             jcontinue4:
                 index2 -= 1
@@ -102,10 +102,10 @@ Namespace AllBinary
         End Function
     
 
-        Public Overloads Function getAllSurroundingAt(ByVal geographicMapInterface As BasicGeographicMap, ByVal layerGeographicMapCellPosition As GeographicMapCellPosition, ByVal reusableSurroundingList As BasicArrayList) As BasicArrayList
+        Public Overloads Function getAllSurroundingAt(ByVal geographicMapInterface_ As BasicGeographicMap, ByVal layerGeographicMapCellPosition As GeographicMapCellPosition, ByVal reusableSurroundingList As BasicArrayList) As BasicArrayList
         reusableSurroundingList.clear()
-        Dim geographicMapCellPositionFactory As BasicGeographicMapCellPositionFactory = geographicMapInterface.getGeographicMapCellPositionFactory()
-        Dim tiledLayer As AllBinaryTiledLayer = geographicMapInterface.getAllBinaryTiledLayer()
+        Dim geographicMapCellPositionFactory As BasicGeographicMapCellPositionFactory = geographicMapInterface_.getGeographicMapCellPositionFactory()
+        Dim tiledLayer As AllBinaryTiledLayer = geographicMapInterface_.getAllBinaryTiledLayer()
         Dim row As Integer = 0
         Dim column As Integer = 0
         If True Then
@@ -114,8 +114,8 @@ Namespace AllBinary
             column = layerGeographicMapCellPosition.getColumn() + Me.f_surroundArray(index)(0)
             row = layerGeographicMapCellPosition.getRow() + Me.f_surroundArray(index)(1)
             If tiledLayer.isOnTileLayer(column, row) Then
-                Dim geographicMapCellPosition As GeographicMapCellPosition = geographicMapCellPositionFactory.getAt(column, row)
-                reusableSurroundingList.add(geographicMapCellPosition)
+                Dim geographicMapCellPosition_ As GeographicMapCellPosition = geographicMapCellPositionFactory.getAt(column, row)
+                reusableSurroundingList.add(geographicMapCellPosition_)
             End If
         jcontinue5:
             index += 1

@@ -38,14 +38,14 @@ Namespace AllBinary
         Public f_total As Money
     
 
-        Public Sub New(ByVal basketInterface As BasketInterface)
-            MyBase.New(basketInterface)
+        Public Sub New(ByVal basketInterface_ As BasketInterface)
+            MyBase.New(basketInterface_)
         
         End Sub
     
 
-        Public Sub New(ByVal basketInterface As BasketInterface, ByVal orderHistory_ As OrderHistory)
-            MyBase.New(orderHistory_.getStoreName(), basketInterface, orderHistory_.getId(), orderHistory_.getShippingMethod(), orderHistory_.getSpecial(), orderHistory_.getPaymentMethod())
+        Public Sub New(ByVal basketInterface_ As BasketInterface, ByVal orderHistory_ As OrderHistory)
+            MyBase.New(orderHistory_.getStoreName(), basketInterface_, orderHistory_.getId(), orderHistory_.getShippingMethod(), orderHistory_.getSpecial(), orderHistory_.getPaymentMethod())
         
         Me.f_userName = orderHistory_.getUserName()
         Me.f_shippingAddress = orderHistory_.getShippingAddress()
@@ -67,8 +67,8 @@ Namespace AllBinary
         End Sub
     
 
-        Public Sub New(ByVal basketInterface As BasketInterface, ByVal orderHistoryHashMap As HashMap)
-            MyBase.New(CType(orderHistoryHashMap.[get](StoreFrontData.getInstance().f_NAME), String), basketInterface, CType(orderHistoryHashMap.[get](OrderData.f_ID), String), CType(orderHistoryHashMap.[get](ShippingMethodData.f_NAME), String), CType(orderHistoryHashMap.[get](EntryData.getInstance().f_SPECIAL), String), CType(orderHistoryHashMap.[get](PaymentData.f_METHOD), String))
+        Public Sub New(ByVal basketInterface_ As BasketInterface, ByVal orderHistoryHashMap As HashMap)
+            MyBase.New(CType(orderHistoryHashMap.[get](StoreFrontData.getInstance().f_NAME), String), basketInterface_, CType(orderHistoryHashMap.[get](OrderData.f_ID), String), CType(orderHistoryHashMap.[get](ShippingMethodData.f_NAME), String), CType(orderHistoryHashMap.[get](EntryData.getInstance().f_SPECIAL), String), CType(orderHistoryHashMap.[get](PaymentData.f_METHOD), String))
         
         Me.f_shippingAddress = New StreetAddress(CType(orderHistoryHashMap.[get](ShippingAddressData.f_NAME), String), CType(orderHistoryHashMap.[get](ShippingAddressData.f_STREET), String), CType(orderHistoryHashMap.[get](ShippingAddressData.f_CITY), String), CType(orderHistoryHashMap.[get](ShippingAddressData.f_STATE), String), CType(orderHistoryHashMap.[get](ShippingAddressData.f_CODE), String), CType(orderHistoryHashMap.[get](ShippingAddressData.f_COUNTRY), String))
         Me.f_billingAddress = New StreetAddress(CType(orderHistoryHashMap.[get](BillingAddressData.f_NAME), String), CType(orderHistoryHashMap.[get](BillingAddressData.f_STREET), String), CType(orderHistoryHashMap.[get](BillingAddressData.f_CITY), String), CType(orderHistoryHashMap.[get](BillingAddressData.f_STATE), String), CType(orderHistoryHashMap.[get](BillingAddressData.f_CODE), String), CType(orderHistoryHashMap.[get](BillingAddressData.f_COUNTRY), String))
@@ -105,8 +105,8 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Sub setPaymentInfo(ByVal payment As Payment)
-        Me.f_payment = payment
+        Public Overridable Overloads Sub setPaymentInfo(ByVal payment_ As Payment)
+        Me.f_payment = payment_
         End Sub
     
 
@@ -240,33 +240,33 @@ Namespace AllBinary
         End Function
     
 
-        Public Overloads Overrides Function toXmlNode(ByVal document As Document) As Node
+        Public Overloads Overrides Function toXmlNode(ByVal document_ As Document) As Node
         Dim hashMap As HashMap = Me.toHashMap()
         Dim keySet As [Set] = hashMap.keySet()
         Dim keyArray As Object() = keySet.toArray()
         Dim size As Integer = keyArray.Length
-        Dim node As Node = document.createElement(OrderHistoryData.f_ORDERHISTORY)
-        node.appendChild(MyBase.toXmlNode(document))
-        Dim billingAddressNode As Node = document.createElement(BillingAddressData.f_BILLINGADDRESS)
-        billingAddressNode.appendChild(Me.f_billingAddress.toXmlNode(document))
-        Dim shippingAddressNode As Node = document.createElement(ShippingAddressData.f_SHIPPINGADDRESS)
-        shippingAddressNode.appendChild(Me.f_shippingAddress.toXmlNode(document))
-        node.appendChild(billingAddressNode)
-        node.appendChild(shippingAddressNode)
-        node.appendChild(Me.f_payment.toXmlNode(document))
+        Dim node_ As Node = document_.createElement(OrderHistoryData.f_ORDERHISTORY)
+        node_.appendChild(MyBase.toXmlNode(document_))
+        Dim billingAddressNode As Node = document_.createElement(BillingAddressData.f_BILLINGADDRESS)
+        billingAddressNode.appendChild(Me.f_billingAddress.toXmlNode(document_))
+        Dim shippingAddressNode As Node = document_.createElement(ShippingAddressData.f_SHIPPINGADDRESS)
+        shippingAddressNode.appendChild(Me.f_shippingAddress.toXmlNode(document_))
+        node_.appendChild(billingAddressNode)
+        node_.appendChild(shippingAddressNode)
+        node_.appendChild(Me.f_payment.toXmlNode(document_))
         If True Then
         Dim i As Integer = 0
         Do While i < size
             Dim name As String = CType(keyArray(i), String)
             Dim value As String = CType(hashMap.[get](name), String)
             value = StringUtil.getInstance().getNonNull(value)
-            node.appendChild(ModDomHelper.createNameValueNodes(document, name, value))
+            node_.appendChild(ModDomHelper.createNameValueNodes(document_, name, value))
         jcontinue1:
             i += 1
         Loop
         End If
         jbreak1:
-        Return node
+        Return node_
         End Function
     
 

@@ -41,8 +41,8 @@ Namespace AllBinary
         End Sub
     
 
-        Public Shared Overloads Function getInstance(ByVal direction As Integer) As Direction
-        Return Direction.f_directionArray(direction)
+        Public Shared Overloads Function getInstance(ByVal direction_ As Integer) As Direction
+        Return Direction.f_directionArray(direction_)
         End Function
     
 

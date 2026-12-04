@@ -27,17 +27,17 @@ Namespace AllBinary
         End Sub
     
 
-        Public Shared Overloads Function getInstance(ByVal searchRequest As SearchRequest) As InventoryViewSearchInterface
-        Dim logUtil As LogUtil = LogUtil.getInstance()
+        Public Shared Overloads Function getInstance(ByVal searchRequest_ As SearchRequest) As InventoryViewSearchInterface
+        Dim logUtil_ As LogUtil = LogUtil.getInstance()
         Try
-            Return New InventorySearch(searchRequest)
+            Return New InventorySearch(searchRequest_)
         Catch jex1 As System.Exception
             Dim jt1 As Object = JR.throwable(jex1)
             If TypeOf jt1 Is JException Then
                 Dim e As JException = jt1
             If LogConfigTypes.f_LOGGING.contains(LogConfigTypeFactory.getInstance().f_TAGHELPERFACTORYERROR) Then
-                Dim commonStrings As CommonStrings = CommonStrings.getInstance()
-                logUtil.put(commonStrings.f_EXCEPTION, "InventoryViewFactory", "getInstance(SearchRequest)", e)
+                Dim commonStrings_ As CommonStrings = CommonStrings.getInstance()
+                logUtil_.put(commonStrings_.f_EXCEPTION, "InventoryViewFactory", "getInstance(SearchRequest)", e)
             End If
             Return Nothing
             Else

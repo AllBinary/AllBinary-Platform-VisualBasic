@@ -27,8 +27,8 @@ Namespace AllBinary
         End Sub
     
 
-        Public Shared Overloads Function getInstance(ByVal pageContext As PageContext, ByVal weblisketSession As WeblisketSession) As TransformDocumentInterface
-        Return CType(New TransformHttpRequestDocument(pageContext, weblisketSession), TransformDocumentInterface)
+        Public Shared Overloads Function getInstance(ByVal pageContext As PageContext, ByVal weblisketSession_ As WeblisketSession) As TransformDocumentInterface
+        Return CType(New TransformHttpRequestDocument(pageContext, weblisketSession_), TransformDocumentInterface)
         End Function
     End Class
 

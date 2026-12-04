@@ -48,8 +48,8 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Sub setWaypointLayer(ByVal waypointLayer As WaypointLayer)
-        Me.f_waypointLayer = waypointLayer
+        Public Overridable Overloads Sub setWaypointLayer(ByVal waypointLayer_ As WaypointLayer)
+        Me.f_waypointLayer = waypointLayer_
         End Sub
     End Class
 

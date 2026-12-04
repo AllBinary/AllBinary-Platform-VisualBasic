@@ -21,7 +21,7 @@ Imports Microsoft.VisualBasic
 Namespace AllBinary
 
     Public Interface GameInitializationInterface
-        Overloads Sub init(ByVal abeClientInformation As AbeClientInformationInterface, ByVal commandListener As CommandListener, ByVal level As Integer)
+        Overloads Sub init(ByVal abeClientInformation As AbeClientInformationInterface, ByVal commandListener_ As CommandListener, ByVal level As Integer)
     End Interface
 
 End Namespace

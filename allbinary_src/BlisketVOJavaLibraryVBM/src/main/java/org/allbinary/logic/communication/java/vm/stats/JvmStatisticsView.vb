@@ -31,10 +31,10 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Function toXmlNode(ByVal document As Document) As Node
+        Public Overridable Overloads Function toXmlNode(ByVal document_ As Document) As Node
         Dim hashMap As HashMap = Me.toHashMap()
-        Dim node As Node = ModDomHelper.createNameValueNodes(document, JvmStatisticsData.f_NAME, hashMap)
-        Return node
+        Dim node_ As Node = ModDomHelper.createNameValueNodes(document_, JvmStatisticsData.f_NAME, hashMap)
+        Return node_
         End Function
 
         Private Function jimpl_DomNodeInterface_toXmlNode_1(ByVal jp0 As Document) As Node Implements DomNodeInterface.toXmlNode

@@ -46,16 +46,16 @@ Namespace AllBinary
     
 
         Public Overridable Overloads Function createRotatedImage(ByVal originalImage As Image, ByVal rotationInDegrees As Integer) As Image
-        Dim image As Image = ImageCreationUtil.getInstance().createImageWH(originalImage.getWidth(), originalImage.getHeight())
-        If image.isMutable() Then
-            Dim bitmap As Bitmap = (CType(image, AndroidImageInterface)).getBitmap()
+        Dim image_ As Image = ImageCreationUtil.getInstance().createImageWH(originalImage.getWidth(), originalImage.getHeight())
+        If image_.isMutable() Then
+            Dim bitmap As Bitmap = (CType(image_, AndroidImageInterface)).getBitmap()
             Dim width As Integer = bitmap.getWidth()
             Dim height As Integer = bitmap.getHeight()
             Me.f_matrix.setRotate(CSng(rotationInDegrees), CSng((width >> 1)), CSng((height >> 1)))
-            Dim canvas As Canvas = (CType(image, AndroidImageInterface)).getCanvas()
-            canvas.concat(Me.f_matrix)
-            image.getGraphics().drawImage(originalImage, 0, 0, Me.f_anchor)
-            Return image
+            Dim canvas_ As Canvas = (CType(image_, AndroidImageInterface)).getCanvas()
+            canvas_.concat(Me.f_matrix)
+            image_.getGraphics().drawImage(originalImage, 0, 0, Me.f_anchor)
+            Return image_
         Else
             Throw JR.toThrow(New JException("Not Mutable"))
         End If

@@ -74,13 +74,13 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overloads Overrides Sub addMapping(ByVal inputToGameKeyMapping As InputToGameKeyMapping)
+        Public Overloads Overrides Sub addMapping(ByVal inputToGameKeyMapping_ As InputToGameKeyMapping)
         If True Then
-        Dim index As Integer = inputToGameKeyMapping.getMaxMappable() - 1
+        Dim index As Integer = inputToGameKeyMapping_.getMaxMappable() - 1
         Do While index >= 0
-            Dim input As Input = inputToGameKeyMapping.getInstance(index)
-            If Not JR.same(input, Me.f_gameKeyFactory.f_NONE) Then
-                Me.addAll(input, inputToGameKeyMapping.getMappedInput(input))
+            Dim input_ As Input = inputToGameKeyMapping_.getInstance(index)
+            If Not JR.same(input_, Me.f_gameKeyFactory.f_NONE) Then
+                Me.addAll(input_, inputToGameKeyMapping_.getMappedInput(input_))
             End If
         jcontinue2:
             index -= 1
@@ -90,12 +90,12 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overloads Sub addAll(ByVal input As Input, ByVal list As BasicArrayList)
+        Public Overloads Sub addAll(ByVal input_ As Input, ByVal list As BasicArrayList)
         If True Then
         Dim index As Integer = list.size() - 1
         Do While index >= 0
             Dim mappedToInput As Input = CType(list.f_objectArray(index), Input)
-            Me.add(input, mappedToInput)
+            Me.add(input_, mappedToInput)
         jcontinue3:
             index -= 1
         Loop
@@ -104,23 +104,23 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overloads Overrides Sub add(ByVal input As Input, ByVal mappedToInput As Input)
-        MyBase.add(input, mappedToInput)
-        Me.[set](input, mappedToInput)
+        Public Overloads Overrides Sub add(ByVal input_ As Input, ByVal mappedToInput As Input)
+        MyBase.add(input_, mappedToInput)
+        Me.[set](input_, mappedToInput)
         End Sub
     
 
-        Public Overloads Overrides Sub remove(ByVal input As Input, ByVal mappedToInput As Input)
-        Me.f_logUtil.putF(JR.toString(New StringMaker().append(CommonLabels.getInstance().f_START_LABEL).append(StringUtil.getInstance().toString(input)).append(" == ").append(StringUtil.getInstance().toString(mappedToInput))), Me, "InputToGameKeyMapping::remove")
-        MyBase.remove(input, mappedToInput)
-        Me.[set](input, Me.f_gameKeyFactory.f_NONE)
+        Public Overloads Overrides Sub remove(ByVal input_ As Input, ByVal mappedToInput As Input)
+        Me.f_logUtil.putF(JR.toString(New StringMaker().append(CommonLabels.getInstance().f_START_LABEL).append(StringUtil.getInstance().toString(input_)).append(" == ").append(StringUtil.getInstance().toString(mappedToInput))), Me, "InputToGameKeyMapping::remove")
+        MyBase.remove(input_, mappedToInput)
+        Me.[set](input_, Me.f_gameKeyFactory.f_NONE)
         End Sub
     
 
-        Public Overloads Sub [set](ByVal input As Input, ByVal mappedToInput As Input)
-        Dim id As Integer = mappedToInput.getId()
-        If (id >= 0) AndAlso (id < Me.f_platformToGameKeyMapping.Length) Then
-            Me.f_platformToGameKeyMapping(id) = CType(input, GameKey)
+        Public Overloads Sub [set](ByVal input_ As Input, ByVal mappedToInput As Input)
+        Dim id_ As Integer = mappedToInput.getId()
+        If (id_ >= 0) AndAlso (id_ < Me.f_platformToGameKeyMapping.Length) Then
+            Me.f_platformToGameKeyMapping(id_) = CType(input_, GameKey)
         End If
         End Sub
     
@@ -130,16 +130,16 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Function getReverseInstance(ByVal id As Integer) As BasicArrayList
+        Public Overridable Overloads Function getReverseInstance(ByVal id_ As Integer) As BasicArrayList
         Dim list As BasicArrayList = New BasicArrayListD()
-        Dim inputFactory As InputFactory = InputFactory.getInstance()
+        Dim inputFactory_ As InputFactory = InputFactory.getInstance()
         If True Then
         Dim index As Integer = 0
         Do While index < Me.f_platformToGameKeyMapping.Length
-            If Me.f_platformToGameKeyMapping(index).getId() = id Then
-                Dim input As Input = inputFactory.getInstanceById(index)
-                If input IsNot Nothing Then
-                    list.add(input)
+            If Me.f_platformToGameKeyMapping(index).getId() = id_ Then
+                Dim input_ As Input = inputFactory_.getInstanceById(index)
+                If input_ IsNot Nothing Then
+                    list.add(input_)
                 End If
             End If
         jcontinue4:
@@ -151,27 +151,27 @@ Namespace AllBinary
         End Function
     
 
-        Public Overloads Sub initGameKey(ByVal canvas As Canvas, ByVal gameKey As GameKey)
-        Dim key As Integer = canvas.getKeyCode(gameKey.getId())
+        Public Overloads Sub initGameKey(ByVal canvas_ As Canvas, ByVal gameKey_ As GameKey)
+        Dim key As Integer = canvas_.getKeyCode(gameKey_.getId())
         If (key < 0) AndAlso ((-(key)) < Me.f_negativePlatformToGameKeyMapping.Length) Then
-            Me.f_negativePlatformToGameKeyMapping(-(key)) = gameKey
+            Me.f_negativePlatformToGameKeyMapping(-(key)) = gameKey_
         ElseIf key > 0 Then
             If JR.same(Me.f_platformToGameKeyMapping(key), Me.f_gameKeyFactory.f_NONE) Then
-                Me.f_platformToGameKeyMapping(key) = gameKey
+                Me.f_platformToGameKeyMapping(key) = gameKey_
             End If
         Else
-            PreLogUtil.putOE(JR.toString(New StringMaker().append(JR.toString(gameKey)).append(CommonSeps.getInstance().f_COLON_SEP).appendint(key)), Me, Me.f_commonStrings.f_INIT, New JException())
+            PreLogUtil.putOE(JR.toString(New StringMaker().append(JR.toString(gameKey_)).append(CommonSeps.getInstance().f_COLON_SEP).appendint(key)), Me, Me.f_commonStrings.f_INIT, New JException())
         End If
         End Sub
     
 
-        Public Overloads Function getSmallestCanvasGameKeyCode(ByVal canvas As Canvas) As Integer
+        Public Overloads Function getSmallestCanvasGameKeyCode(ByVal canvas_ As Canvas) As Integer
         Dim nextKey As Integer = 0
         Dim smallestKey As Integer = 0
         If True Then
         Dim index As Integer = Me.f_mappedGameKeys.Length
         Do While (JR.preDec(index)) >= 0
-            nextKey = canvas.getKeyCode(Me.f_mappedGameKeys(index).getId())
+            nextKey = canvas_.getKeyCode(Me.f_mappedGameKeys(index).getId())
             If nextKey < smallestKey Then
                 smallestKey = nextKey
             End If
@@ -183,10 +183,10 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Sub init(ByVal canvas As Canvas)
+        Public Overridable Overloads Sub init(ByVal canvas_ As Canvas)
         Try
             Dim negativePlatformToGameKeyMapping As GameKey() = New GameKey((0) - 1) {}
-            Dim smallestKey As Integer = Me.getSmallestCanvasGameKeyCode(canvas)
+            Dim smallestKey As Integer = Me.getSmallestCanvasGameKeyCode(canvas_)
             If smallestKey < 0 Then
                 smallestKey -= 1
                 If smallestKey < (-256) Then
@@ -206,7 +206,7 @@ Namespace AllBinary
             If True Then
             Dim index As Integer = Me.f_mappedGameKeys.Length
             Do While (JR.preDec(index)) >= 0
-                Me.initGameKey(canvas, Me.f_mappedGameKeys(index))
+                Me.initGameKey(canvas_, Me.f_mappedGameKeys(index))
             jcontinue7:
             Loop
             End If
@@ -223,22 +223,22 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Function getInstanceForCanvas(ByVal canvas As Canvas, ByVal id As Integer) As GameKey
-        If (id >= 0) AndAlso (id < Me.f_platformToGameKeyMapping.Length) Then
-            Return Me.f_platformToGameKeyMapping(id)
-        ElseIf (id < 0) AndAlso ((-(id)) < Me.f_negativePlatformToGameKeyMapping.Length) Then
-            Return Me.f_negativePlatformToGameKeyMapping(-(id))
+        Public Overridable Overloads Function getInstanceForCanvas(ByVal canvas_ As Canvas, ByVal id_ As Integer) As GameKey
+        If (id_ >= 0) AndAlso (id_ < Me.f_platformToGameKeyMapping.Length) Then
+            Return Me.f_platformToGameKeyMapping(id_)
+        ElseIf (id_ < 0) AndAlso ((-(id_)) < Me.f_negativePlatformToGameKeyMapping.Length) Then
+            Return Me.f_negativePlatformToGameKeyMapping(-(id_))
         Else
             Return Me.f_gameKeyFactory.f_NONE
         End If
         End Function
     
 
-        Public Overridable Overloads Function getInstance(ByVal id As Integer) As GameKey
-        If (id >= 0) AndAlso (id < Me.f_platformToGameKeyMapping.Length) Then
-            Return Me.f_platformToGameKeyMapping(id)
-        ElseIf (id < 0) AndAlso ((-(id)) < Me.f_negativePlatformToGameKeyMapping.Length) Then
-            Return Me.f_negativePlatformToGameKeyMapping(-(id))
+        Public Overridable Overloads Function getInstance(ByVal id_ As Integer) As GameKey
+        If (id_ >= 0) AndAlso (id_ < Me.f_platformToGameKeyMapping.Length) Then
+            Return Me.f_platformToGameKeyMapping(id_)
+        ElseIf (id_ < 0) AndAlso ((-(id_)) < Me.f_negativePlatformToGameKeyMapping.Length) Then
+            Return Me.f_negativePlatformToGameKeyMapping(-(id_))
         Else
             Return Me.f_gameKeyFactory.f_NONE
         End If

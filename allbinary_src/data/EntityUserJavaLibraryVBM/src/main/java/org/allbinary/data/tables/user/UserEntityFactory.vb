@@ -28,16 +28,16 @@ Namespace AllBinary
     
 
         Public Shared Overloads Function getInstance() As UserEntity
-        Dim logUtil As LogUtil = LogUtil.getInstance()
+        Dim logUtil_ As LogUtil = LogUtil.getInstance()
         Try
             Return CType(New UserEntity(), UserEntity)
         Catch jex1 As System.Exception
             Dim jt1 As Object = JR.throwable(jex1)
             If TypeOf jt1 Is JException Then
                 Dim e As JException = jt1
-            Dim commonStrings As CommonStrings = CommonStrings.getInstance()
+            Dim commonStrings_ As CommonStrings = CommonStrings.getInstance()
             If LogConfigTypes.f_LOGGING.contains(LogConfigTypeFactory.getInstance().f_ENTITYFACTORYERROR) Then
-                logUtil.put(commonStrings.f_EXCEPTION, "UserEntityFactory", commonStrings.f_GET_INSTANCE, e)
+                logUtil_.put(commonStrings_.f_EXCEPTION, "UserEntityFactory", commonStrings_.f_GET_INSTANCE, e)
             End If
             Return Nothing
             Else

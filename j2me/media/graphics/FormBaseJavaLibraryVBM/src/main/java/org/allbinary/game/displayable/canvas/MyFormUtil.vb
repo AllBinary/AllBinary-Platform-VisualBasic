@@ -46,18 +46,18 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Sub updateMeasurement(ByVal graphics As Graphics)
-        Dim font As Font = graphics.getFont()
+        Public Overridable Overloads Sub updateMeasurement(ByVal graphics_ As Graphics)
+        Dim font_ As Font = graphics_.getFont()
         Dim displayInfo As DisplayInfoSingleton = DisplayInfoSingleton.getInstance()
-        Dim features As Features = Features.getInstance()
-        Dim isOpenGL As Boolean = features.isDefault(OpenGLFeatureFactory.getInstance().f_OPENGL)
+        Dim features_ As Features = Features.getInstance()
+        Dim isOpenGL As Boolean = features_.isDefault(OpenGLFeatureFactory.getInstance().f_OPENGL)
         Dim TOTAL_CHAR_WIDTH As Integer = If(SWTJOGLProcessor.getInstance().isJOGL() AndAlso isOpenGL, 2, 3)
-        Dim width As Integer = MyFontProcessor.defaultStringWidth(font, TOTAL_CHAR_WIDTH)
-        Dim pointFactory As PointFactory = PointFactory.getInstance()
+        Dim width As Integer = MyFontProcessor.defaultStringWidth(font_, TOTAL_CHAR_WIDTH)
+        Dim pointFactory_ As PointFactory = PointFactory.getInstance()
         If displayInfo.getLastHeight() < 320 Then
-            Me.f_popupMenuRectangle = New Rectangle(pointFactory.createXY(0, 25), width, (font.getHeight() * 4) + 2)
+            Me.f_popupMenuRectangle = New Rectangle(pointFactory_.createXY(0, 25), width, (font_.getHeight() * 4) + 2)
         Else
-            Me.f_popupMenuRectangle = New Rectangle(pointFactory.createXY(0, displayInfo.getLastHalfHeight() - 70), width, (font.getHeight() * 5))
+            Me.f_popupMenuRectangle = New Rectangle(pointFactory_.createXY(0, displayInfo.getLastHalfHeight() - 70), width, (font_.getHeight() * 5))
         End If
         End Sub
     

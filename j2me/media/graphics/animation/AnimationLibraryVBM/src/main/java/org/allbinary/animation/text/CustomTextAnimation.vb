@@ -37,8 +37,8 @@ Namespace AllBinary
         End Sub
     
 
-        Public Sub New(ByVal text As String, ByVal fontSize As Integer, ByVal animationBehavior As AnimationBehavior)
-            MyBase.New(text, animationBehavior)
+        Public Sub New(ByVal text As String, ByVal fontSize As Integer, ByVal animationBehavior_ As AnimationBehavior)
+            MyBase.New(text, animationBehavior_)
             Me.jfields_CustomTextAnimation()
         
         Me.f_fontSize = fontSize
@@ -46,12 +46,12 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overloads Overrides Sub paintXY(ByVal graphics As Graphics, ByVal x As Integer, ByVal y As Integer)
-        Me.f_myFontProcessor.process(graphics)
-        Dim existingFont As Font = graphics.getFont()
-        Me.f_fontDebugFactory.setFont(Me.f_font, graphics)
-        MyBase.paintXYNoUpdate(graphics, x, y)
-        Me.f_fontDebugFactory.setFont(existingFont, graphics)
+        Public Overloads Overrides Sub paintXY(ByVal graphics_ As Graphics, ByVal x As Integer, ByVal y As Integer)
+        Me.f_myFontProcessor.process(graphics_)
+        Dim existingFont As Font = graphics_.getFont()
+        Me.f_fontDebugFactory.setFont(Me.f_font, graphics_)
+        MyBase.paintXYNoUpdate(graphics_, x, y)
+        Me.f_fontDebugFactory.setFont(existingFont, graphics_)
         End Sub
     
 
@@ -64,8 +64,8 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overloads Overrides Sub setTextWithOnMeasure(ByVal text As String, ByVal textChangeListener As TextChangeListener)
-        MyBase.setTextWithOnMeasure(text, textChangeListener)
+        Public Overloads Overrides Sub setTextWithOnMeasure(ByVal text As String, ByVal textChangeListener_ As TextChangeListener)
+        MyBase.setTextWithOnMeasure(text, textChangeListener_)
         End Sub
     
 

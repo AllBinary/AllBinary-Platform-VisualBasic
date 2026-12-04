@@ -37,9 +37,9 @@ Namespace AllBinary
     
 
         Public Overridable Overloads Function getResourceAsStream(ByVal resource As String) As InputStream
-        Dim resourceUtil As ResourceUtil = ResourceUtil.getInstance()
-        Dim inputStream As InputStream = resourceUtil.getResourceAsStream(resource)
-        Return inputStream
+        Dim resourceUtil_ As ResourceUtil = ResourceUtil.getInstance()
+        Dim inputStream_ As InputStream = resourceUtil_.getResourceAsStream(resource)
+        Return inputStream_
         End Function
     End Class
 

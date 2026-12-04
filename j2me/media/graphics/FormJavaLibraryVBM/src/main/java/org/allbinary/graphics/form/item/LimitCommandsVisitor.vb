@@ -32,12 +32,12 @@ Namespace AllBinary
     
 
         Public Overloads Overrides Function visit(ByVal anyType As Object) As Object
-        Dim command As Command = CType(anyType, Command)
-        Dim booleanFactory As BooleanFactory = BooleanFactory.getInstance()
-        If ((Me.f_isNotSmallDisplay OrElse (command.getPriority() = 1)) OrElse (JR.same(command, GameCommandsFactory.getInstance().f_EXIT_COMMAND))) OrElse (JR.same(command, GameCommandsFactory.getInstance().f_EXIT_WITHOUT_PROGRESS_COMMAND)) Then
-            Return booleanFactory.f_TRUE
+        Dim command_ As Command = CType(anyType, Command)
+        Dim booleanFactory_ As BooleanFactory = BooleanFactory.getInstance()
+        If ((Me.f_isNotSmallDisplay OrElse (command_.getPriority() = 1)) OrElse (JR.same(command_, GameCommandsFactory.getInstance().f_EXIT_COMMAND))) OrElse (JR.same(command_, GameCommandsFactory.getInstance().f_EXIT_WITHOUT_PROGRESS_COMMAND)) Then
+            Return booleanFactory_.f_TRUE
         Else
-            Return booleanFactory.f_FALSE
+            Return booleanFactory_.f_FALSE
         End If
         End Function
     End Class

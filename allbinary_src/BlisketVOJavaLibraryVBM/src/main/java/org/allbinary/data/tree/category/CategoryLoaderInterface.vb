@@ -22,9 +22,9 @@ Namespace AllBinary
 
     Public Interface CategoryLoaderInterface
         Inherits CategoryModifierTreeInterface
-        Overloads Function getDoc(ByVal categoryInterface As CategoryInterface) As Document
-        Overloads Function [get](ByVal categoryInterface As CategoryInterface) As CategoryInterface
-        Overloads Function getAll(ByVal categoryInterface As CategoryInterface) As CategoryInterface
+        Overloads Function getDoc(ByVal categoryInterface_ As CategoryInterface) As Document
+        Overloads Function [get](ByVal categoryInterface_ As CategoryInterface) As CategoryInterface
+        Overloads Function getAll(ByVal categoryInterface_ As CategoryInterface) As CategoryInterface
     End Interface
 
 End Namespace

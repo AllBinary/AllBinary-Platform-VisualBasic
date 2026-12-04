@@ -34,44 +34,44 @@ Namespace AllBinary
         End Sub
     
 
-        Public Sub New(ByVal transformInfoInterface As TransformInfoInterface)
+        Public Sub New(ByVal transformInfoInterface_ As TransformInfoInterface)
             Me.jfields_StoreFileGenerator()
-        Dim httpTransformInfoInterface As TransformInfoHttpInterface = CType(transformInfoInterface, TransformInfoHttpInterface)
-        Dim weblisketSession As WeblisketSession = New WeblisketSession(httpTransformInfoInterface.getPropertiesHashMap(), httpTransformInfoInterface.getPageContext())
+        Dim httpTransformInfoInterface As TransformInfoHttpInterface = CType(transformInfoInterface_, TransformInfoHttpInterface)
+        Dim weblisketSession_ As WeblisketSession = New WeblisketSession(httpTransformInfoInterface.getPropertiesHashMap(), httpTransformInfoInterface.getPageContext())
         Dim stringBuffer As StringMaker = New StringMaker()
         stringBuffer.append(URLGLOBALS.getWebappPath())
-        stringBuffer.append(weblisketSession.getStoreName())
+        stringBuffer.append(weblisketSession_.getStoreName())
         stringBuffer.append(AbPathData.getInstance().f_SEPARATOR)
-        Dim abPath As AbPath = New AbPath(JR.toString(stringBuffer), StringUtil.getInstance().f_EMPTY_STRING)
+        Dim abPath_ As AbPath = New AbPath(JR.toString(stringBuffer), StringUtil.getInstance().f_EMPTY_STRING)
         Dim fileName As String = CType(httpTransformInfoInterface.getPropertiesHashMap().[get](InputOutputTypeData.getInstance().f_FILE), String)
-        Dim stringValidationUtil As StringValidationUtil = StringValidationUtil.getInstance()
-        If stringValidationUtil.isEmpty(fileName) Then
-            Dim transformInfoHttpStoreInterface As TransformInfoHttpStoreInterface = CType(transformInfoInterface, TransformInfoHttpStoreInterface)
-            fileName = JString.substring(transformInfoInterface.getName(), JString.length(transformInfoHttpStoreInterface.getStoreName()) + 1)
+        Dim stringValidationUtil_ As StringValidationUtil = StringValidationUtil.getInstance()
+        If stringValidationUtil_.isEmpty(fileName) Then
+            Dim transformInfoHttpStoreInterface_ As TransformInfoHttpStoreInterface = CType(transformInfoInterface_, TransformInfoHttpStoreInterface)
+            fileName = JString.substring(transformInfoInterface_.getName(), JString.length(transformInfoHttpStoreInterface_.getStoreName()) + 1)
             Dim outputMappingHashMap As HashMap = StdUtil.getInstance().createHashMap()
             outputMappingHashMap.put(TransformInfosData.getInstance().f_PREVIEW, "Preview")
             outputMappingHashMap.put(TransformInfosData.getInstance().f_SMALL_PREVIEW, "SmallPreview")
             outputMappingHashMap.put(CommonSeps.getInstance().f_SPACE, StringUtil.getInstance().f_EMPTY_STRING)
-            Dim replace As Replace = New Replace(outputMappingHashMap)
-            fileName = replace.all(fileName)
+            Dim replace_ As Replace = New Replace(outputMappingHashMap)
+            fileName = replace_.all(fileName)
         End If
-        If stringValidationUtil.isEmpty(fileName) Then
+        If stringValidationUtil_.isEmpty(fileName) Then
             Throw JR.toThrow(New JException("TransformInfoObjectConfigGenerator FileName Not Specified"))
         End If
         Dim tempOutput As String = CType(httpTransformInfoInterface.getPropertiesHashMap().[get](InputOutputTypeData.getInstance().f_NAME), String)
-        If stringValidationUtil.isEmpty(tempOutput) Then
+        If stringValidationUtil_.isEmpty(tempOutput) Then
             tempOutput = InputOutputTypeData.getInstance().f_DEFAULT
         End If
         Me.f_output = tempOutput
-        If stringValidationUtil.isEmpty(Me.f_output) Then
+        If stringValidationUtil_.isEmpty(Me.f_output) Then
             Throw JR.toThrow(New JException("TransformInfoObjectConfigGenerator Output=extension Not Specified"))
         End If
         stringBuffer = New StringMaker()
         stringBuffer.append(fileName)
         stringBuffer.append(AbPathData.getInstance().f_EXTENSION_SEP)
         stringBuffer.append(Me.f_output)
-        abPath = New AbPath(JR.toString(abPath), JR.toString(stringBuffer))
-        Me.f_fileAbPath = abPath
+        abPath_ = New AbPath(JR.toString(abPath_), JR.toString(stringBuffer))
+        Me.f_fileAbPath = abPath_
         Me.f_file = AbFile.createAbFileFromAbPath(Me.f_fileAbPath)
         If LogConfigTypes.f_LOGGING.contains(LogConfigTypeFactory.getInstance().f_VIEW) Then
             Me.f_logUtil.putF("File: " & JR.str(JR.toString(Me.f_fileAbPath)), Me, Me.f_commonStrings.f_CONSTRUCTOR)
@@ -87,8 +87,8 @@ Namespace AllBinary
             Me.f_file.createNewFile()
         End If
         If Me.f_file.exists() Then
-            Dim inputStream As InputStream = New ByteArrayInputStream(JString.getBytes(input))
-            FileUtil.getInstance().write(inputStream, Me.f_file)
+            Dim inputStream_ As InputStream = New ByteArrayInputStream(JString.getBytes(input))
+            FileUtil.getInstance().write(inputStream_, Me.f_file)
         Else
             Throw JR.toThrow(New JException("Could Not Create: " & JR.str(JR.toString(Me.f_fileAbPath))))
         End If

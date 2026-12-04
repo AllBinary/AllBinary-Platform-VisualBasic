@@ -24,13 +24,13 @@ Namespace AllBinary
         Inherits ScrollMapGameInputProcessor
     
 
-        Public Sub New(ByVal scrollMapPlayerGameInput As ScrollMapPlayerGameInput)
-            MyBase.New(scrollMapPlayerGameInput)
+        Public Sub New(ByVal scrollMapPlayerGameInput_ As ScrollMapPlayerGameInput)
+            MyBase.New(scrollMapPlayerGameInput_)
         
         End Sub
     
 
-        Public Overloads Overrides Sub processEvent(ByVal allbinaryLayerManager As AllBinaryLayerManager, ByVal gameKeyEvent As GameKeyEvent)
+        Public Overloads Overrides Sub processEvent(ByVal allbinaryLayerManager_ As AllBinaryLayerManager, ByVal gameKeyEvent_ As GameKeyEvent)
         Me.f_scrollMapPlayerGameInput.down()
         End Sub
     End Class

@@ -33,18 +33,18 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overloads Overrides Sub terrainEvent(ByVal layer As AllBinaryLayer, ByVal direction As Direction, ByVal x As Integer, ByVal y As Integer, ByVal geographicMapInterfaceArray As BasicGeographicMap(), ByVal geographicMapCellPosition As GeographicMapCellPosition)
-        TrackingEventHandler.getInstance().fireEvent(TrackingEventCircularStaticPool.getInstance().getNextInstance(layer))
+        Public Overloads Overrides Sub terrainEvent(ByVal layer_ As AllBinaryLayer, ByVal direction_ As Direction, ByVal x As Integer, ByVal y As Integer, ByVal geographicMapInterfaceArray As BasicGeographicMap(), ByVal geographicMapCellPosition_ As GeographicMapCellPosition)
+        TrackingEventHandler.getInstance().fireEvent(TrackingEventCircularStaticPool.getInstance().getNextInstance(layer_))
         End Sub
     
 
-        Public Overloads Overrides Sub terrainMove(ByVal layer As AllBinaryLayer, ByVal geographicMapInterfaceArray As BasicGeographicMap(), ByVal x As Integer, ByVal y As Integer)
-        Dim basicGeographicMapUtil As BasicGeographicMapUtil = BasicGeographicMapUtil.getInstance()
-        basicGeographicMapUtil.setPosition(geographicMapInterfaceArray, x, y)
+        Public Overloads Overrides Sub terrainMove(ByVal layer_ As AllBinaryLayer, ByVal geographicMapInterfaceArray As BasicGeographicMap(), ByVal x As Integer, ByVal y As Integer)
+        Dim basicGeographicMapUtil_ As BasicGeographicMapUtil = BasicGeographicMapUtil.getInstance()
+        basicGeographicMapUtil_.setPosition(geographicMapInterfaceArray, x, y)
         End Sub
     
 
-        Public Overloads Sub moveIfOnScreen(ByVal layer As AllBinaryLayer, ByVal ax As Integer, ByVal ay As Integer)
+        Public Overloads Sub moveIfOnScreen(ByVal layer_ As AllBinaryLayer, ByVal ax As Integer, ByVal ay As Integer)
         End Sub
     
 

@@ -60,10 +60,10 @@ Namespace AllBinary
         If Me.f_componentInterfaceVector.size() < Me.f_MINHARDWARE Then
             Throw JR.toThrow(New JException("Not Enough Data For A Valid License On Linux"))
         End If
-        Dim cpu As Cpu = New Cpu()
-        If cpu IsNot Nothing Then
-            Me.f_cpuInterfaceVector.add(cpu)
-            Me.f_componentInterfaceVector.add(cpu)
+        Dim cpu_ As Cpu = New Cpu()
+        If cpu_ IsNot Nothing Then
+            Me.f_cpuInterfaceVector.add(cpu_)
+            Me.f_componentInterfaceVector.add(cpu_)
         End If
         If LogConfigTypes.f_LOGGING.contains(LogConfigTypeFactory.getInstance().f_OS) Then
             Me.f_logUtil.putF("Hardware Data: " & JR.str(JR.toString(Me)), Me, Me.f_commonStrings.f_CONSTRUCTOR)
@@ -109,8 +109,8 @@ Namespace AllBinary
             If lineNumberReader Is Nothing Then
                 Dim fileVector As BasicArrayList = SubDirectory.getInstance().search(filePath, AbFile.createAbFile(FilePathData.getInstance().f_PATH_START))
                 If Not (fileVector.isEmpty()) Then
-                    Dim file As AbFile = CType(fileVector.[get](0), AbFile)
-                    lineNumberReader = New LineNumberReader(New FileReader(file.getPath()))
+                    Dim file_ As AbFile = CType(fileVector.[get](0), AbFile)
+                    lineNumberReader = New LineNumberReader(New FileReader(file_.getPath()))
                 End If
                 If lineNumberReader Is Nothing Then
                     Throw JR.toThrow(New JException("No Linux File Data"))
@@ -250,12 +250,12 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Function compareTo(ByVal hardwareInterface As HardwareInterface) As Boolean
+        Public Overridable Overloads Function compareTo(ByVal hardwareInterface_ As HardwareInterface) As Boolean
         Return True
         End Function
     
 
-        Public Overridable Overloads Function difference(ByVal hardwareInterface As HardwareInterface) As ABHashtable
+        Public Overridable Overloads Function difference(ByVal hardwareInterface_ As HardwareInterface) As ABHashtable
         Return StdUtil.getInstance().f_NULL_TABLE
         End Function
     

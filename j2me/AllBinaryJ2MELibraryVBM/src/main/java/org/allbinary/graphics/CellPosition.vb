@@ -56,12 +56,12 @@ Namespace AllBinary
 
         Public Shared Overloads Function toStringColRow(ByVal i_column As Integer, ByVal i_row As Integer) As String
         Dim stringBuffer As StringMaker = New StringMaker()
-        Dim commonSeps As CommonSeps = CommonSeps.getInstance()
-        stringBuffer.append(commonSeps.f_PARENTHESIS_OPEN)
+        Dim commonSeps_ As CommonSeps = CommonSeps.getInstance()
+        stringBuffer.append(commonSeps_.f_PARENTHESIS_OPEN)
         stringBuffer.appendint(i_column)
-        stringBuffer.append(commonSeps.f_COMMA)
+        stringBuffer.append(commonSeps_.f_COMMA)
         stringBuffer.appendint(i_row)
-        stringBuffer.append(commonSeps.f_PARENTHESIS_CLOSE)
+        stringBuffer.append(commonSeps_.f_PARENTHESIS_CLOSE)
         Return JR.toString(stringBuffer)
         End Function
     

@@ -44,9 +44,9 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Sub addListener(ByVal miniMapLayer As MiniMapLayer)
-        If Not (Me.f_list.contains(miniMapLayer)) Then
-            Me.f_list.add(miniMapLayer)
+        Public Overridable Overloads Sub addListener(ByVal miniMapLayer_ As MiniMapLayer)
+        If Not (Me.f_list.contains(miniMapLayer_)) Then
+            Me.f_list.add(miniMapLayer_)
         End If
         End Sub
     
@@ -57,9 +57,9 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overloads Overrides Sub removeListener(ByVal eventListenerInterface As EventListenerInterface)
-        Me.f_list.remove(eventListenerInterface)
-        MyBase.removeListener(eventListenerInterface)
+        Public Overloads Overrides Sub removeListener(ByVal eventListenerInterface_ As EventListenerInterface)
+        Me.f_list.remove(eventListenerInterface_)
+        MyBase.removeListener(eventListenerInterface_)
         End Sub
     
 
@@ -68,8 +68,8 @@ Namespace AllBinary
         Dim index As Integer = Me.f_list.size()
         Do While (JR.preDec(index)) >= 0
             Try
-                Dim miniMapLayer As MiniMapLayer = CType(Me.f_list.[get](index), MiniMapLayer)
-                miniMapLayer.onGeographicMapCellPositionEvent(CType(eventObject, GeographicMapCellPositionEvent))
+                Dim miniMapLayer_ As MiniMapLayer = CType(Me.f_list.[get](index), MiniMapLayer)
+                miniMapLayer_.onGeographicMapCellPositionEvent(CType(eventObject, GeographicMapCellPositionEvent))
             Catch jex1 As System.Exception
                 Dim jt1 As Object = JR.throwable(jex1)
                 If TypeOf jt1 Is JException Then
@@ -93,8 +93,8 @@ Namespace AllBinary
         Dim index As Integer = Me.f_list.size()
         Do While (JR.preDec(index)) >= 0
             Try
-                Dim miniMapLayer As MiniMapLayer = CType(Me.f_list.[get](index), MiniMapLayer)
-                miniMapLayer.onRemoveGeographicMapCellPositionEvent(CType(eventObject, GeographicMapCellPositionEvent))
+                Dim miniMapLayer_ As MiniMapLayer = CType(Me.f_list.[get](index), MiniMapLayer)
+                miniMapLayer_.onRemoveGeographicMapCellPositionEvent(CType(eventObject, GeographicMapCellPositionEvent))
             Catch jex2 As System.Exception
                 Dim jt2 As Object = JR.throwable(jex2)
                 If TypeOf jt2 Is JException Then
@@ -108,16 +108,16 @@ Namespace AllBinary
         Loop
         End If
         jbreak2:
-        Dim eventListenerInterface As EventListenerInterface = Nothing
-        Dim geographicMapCellPositionEventListenerInterface As GeographicMapCellPositionEventListenerInterface = Nothing
+        Dim eventListenerInterface_ As EventListenerInterface = Nothing
+        Dim geographicMapCellPositionEventListenerInterface_ As GeographicMapCellPositionEventListenerInterface = Nothing
         Dim size As Integer = list.size()
         If True Then
         Dim index As Integer = 0
         Do While index < size
             Try
-                eventListenerInterface = CType(list.[get](index), EventListenerInterface)
-                geographicMapCellPositionEventListenerInterface = (CType(eventListenerInterface, GeographicMapCellPositionEventListenerInterface))
-                geographicMapCellPositionEventListenerInterface.onRemoveGeographicMapCellPositionEvent(CType(eventObject, GeographicMapCellPositionEvent))
+                eventListenerInterface_ = CType(list.[get](index), EventListenerInterface)
+                geographicMapCellPositionEventListenerInterface_ = (CType(eventListenerInterface_, GeographicMapCellPositionEventListenerInterface))
+                geographicMapCellPositionEventListenerInterface_.onRemoveGeographicMapCellPositionEvent(CType(eventObject, GeographicMapCellPositionEvent))
             Catch jex3 As System.Exception
                 Dim jt3 As Object = JR.throwable(jex3)
                 If TypeOf jt3 Is JException Then
@@ -135,9 +135,9 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overloads Overrides Sub process(ByVal eventObject As AllBinaryEventObject, ByVal eventListenerInterface As EventListenerInterface)
-        Dim geographicMapCellPositionEventListenerInterface As GeographicMapCellPositionEventListenerInterface = (CType(eventListenerInterface, GeographicMapCellPositionEventListenerInterface))
-        geographicMapCellPositionEventListenerInterface.onGeographicMapCellPositionEvent(CType(eventObject, GeographicMapCellPositionEvent))
+        Public Overloads Overrides Sub process(ByVal eventObject As AllBinaryEventObject, ByVal eventListenerInterface_ As EventListenerInterface)
+        Dim geographicMapCellPositionEventListenerInterface_ As GeographicMapCellPositionEventListenerInterface = (CType(eventListenerInterface_, GeographicMapCellPositionEventListenerInterface))
+        geographicMapCellPositionEventListenerInterface_.onGeographicMapCellPositionEvent(CType(eventObject, GeographicMapCellPositionEvent))
         End Sub
     End Class
 

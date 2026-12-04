@@ -48,20 +48,20 @@ Namespace AllBinary
     
 
         Public Overridable Overloads Function getOperatingSystemInstance() As GenericOperatingSystem
-        Dim commonStrings As CommonStrings = CommonStrings.getInstance()
+        Dim commonStrings_ As CommonStrings = CommonStrings.getInstance()
         Try
-            Dim systemProperties As SystemProperties = SystemProperties.getInstance()
-            Dim osName As String = systemProperties.getName()
+            Dim systemProperties_ As SystemProperties = SystemProperties.getInstance()
+            Dim osName As String = systemProperties_.getName()
             If Not (Me.f_hasDetected) Then
                 Me.f_hasDetected = True
                 If JString.indexOf(osName, OperatingSystems.getInstance().f_ANDROID) >= 0 Then
-                    Me.f_logUtil.putF("Found a Android OS", Me, commonStrings.f_GET_INSTANCE)
+                    Me.f_logUtil.putF("Found a Android OS", Me, commonStrings_.f_GET_INSTANCE)
                     Me.f_genericOperatingSystem = AndroidOperatingSystemFactory.getInstance().getOperatingSystemInstance()
-                    Me.f_logUtil.putF(JR.toString(New StringMaker().append("Operating System Info: ").append(JR.toString(Me.f_genericOperatingSystem))), Me, commonStrings.f_GET_INSTANCE)
+                    Me.f_logUtil.putF(JR.toString(New StringMaker().append("Operating System Info: ").append(JR.toString(Me.f_genericOperatingSystem))), Me, commonStrings_.f_GET_INSTANCE)
                 ElseIf JString.indexOf(osName, OperatingSystems.getInstance().f_HARMONY) >= 0 Then
-                    Me.f_logUtil.putF("Found a Harmony OS", Me, commonStrings.f_GET_INSTANCE)
+                    Me.f_logUtil.putF("Found a Harmony OS", Me, commonStrings_.f_GET_INSTANCE)
                     Me.f_genericOperatingSystem = AndroidOperatingSystemFactory.getInstance().getOperatingSystemInstance()
-                    Me.f_logUtil.putF(JR.toString(New StringMaker().append("Operating System Info: ").append(JR.toString(Me.f_genericOperatingSystem))), Me, commonStrings.f_GET_INSTANCE)
+                    Me.f_logUtil.putF(JR.toString(New StringMaker().append("Operating System Info: ").append(JR.toString(Me.f_genericOperatingSystem))), Me, commonStrings_.f_GET_INSTANCE)
                 Else
                     Throw JR.toThrow(New JException(JR.toString(New StringMaker().append("OS Not Supported: ").append(osName))))
                 End If
@@ -71,7 +71,7 @@ Namespace AllBinary
             If TypeOf jt1 Is JException Then
                 Dim e As JException = jt1
             Me.f_genericOperatingSystem = NoOperatingSystem.f_NO_OPERATING_SYSTEM
-            Me.f_logUtil.put(commonStrings.f_EXCEPTION, Me, commonStrings.f_GET_INSTANCE, e)
+            Me.f_logUtil.put(commonStrings_.f_EXCEPTION, Me, commonStrings_.f_GET_INSTANCE, e)
             Else
                 Throw
             End If

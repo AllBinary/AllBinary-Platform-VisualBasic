@@ -148,8 +148,8 @@ Namespace AllBinary
             affineTransform.translate(dx, dy)
         End If
         Dim newBufferedImage As BufferedImage = New BufferedImage(newWidth, newHeight, BufferedImage.f_TYPE_INT_ARGB_PRE)
-        Dim graphics As Graphics2D = newBufferedImage.createGraphics()
-        graphics.drawRenderedImage(bufferedImage, affineTransform)
+        Dim graphics_ As Graphics2D = newBufferedImage.createGraphics()
+        graphics_.drawRenderedImage(bufferedImage, affineTransform)
         Return newBufferedImage
         End Function
     
@@ -168,8 +168,8 @@ Namespace AllBinary
         Dim dx4 As Integer = (dx2) \ 4
         Dim dy4 As Integer = (dy2) \ 4
         Dim newBufferedImage As BufferedImage = New BufferedImage(newWidth, newHeight, BufferedImage.f_TYPE_INT_ARGB_PRE)
-        Dim graphics As Graphics2D = newBufferedImage.createGraphics()
-        graphics.drawImage(bufferedImage, dx4, dy4, Nothing)
+        Dim graphics_ As Graphics2D = newBufferedImage.createGraphics()
+        graphics_.drawImage(bufferedImage, dx4, dy4, Nothing)
         Return newBufferedImage
         End Function
     
@@ -186,13 +186,13 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Function getBufferedImage(ByVal image As Image) As BufferedImage
+        Public Overridable Overloads Function getBufferedImage(ByVal image_ As Image) As BufferedImage
         Dim bufferedImage As BufferedImage = Nothing
-        If image.isMutable() Then
-            Dim j2seImage As J2SEMutableImage = CType(image, J2SEMutableImage)
+        If image_.isMutable() Then
+            Dim j2seImage As J2SEMutableImage = CType(image_, J2SEMutableImage)
             bufferedImage = CType(j2seImage.getImage(), BufferedImage)
         Else
-            Dim j2seImage As J2SEImmutableImage = CType(image, J2SEImmutableImage)
+            Dim j2seImage As J2SEImmutableImage = CType(image_, J2SEImmutableImage)
             bufferedImage = CType(j2seImage.getImage(), BufferedImage)
         End If
         Return bufferedImage
@@ -200,12 +200,12 @@ Namespace AllBinary
     
 
         Public Overridable Overloads Function toString(ByVal bufferedImage As BufferedImage) As String
-        Dim commonLabels As CommonLabels = CommonLabels.getInstance()
+        Dim commonLabels_ As CommonLabels = CommonLabels.getInstance()
         Dim stringBuffer As StringMaker = New StringMaker()
         stringBuffer.append(" BufferedImage -")
-        stringBuffer.append(commonLabels.f_WIDTH_LABEL)
+        stringBuffer.append(commonLabels_.f_WIDTH_LABEL)
         stringBuffer.appendint(bufferedImage.getWidth())
-        stringBuffer.append(commonLabels.f_HEIGHT_LABEL)
+        stringBuffer.append(commonLabels_.f_HEIGHT_LABEL)
         stringBuffer.appendint(bufferedImage.getHeight())
         stringBuffer.append(" Type: ")
         stringBuffer.appendint(bufferedImage.[getType]())

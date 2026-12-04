@@ -31,7 +31,7 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Function createBitmap(ByVal image As Image) As PlatformBitmapBase
+        Public Overridable Overloads Function createBitmap(ByVal image_ As Image) As PlatformBitmapBase
         Throw JR.toThrow(New JRuntimeException())
         End Function
     End Class

@@ -31,9 +31,9 @@ Namespace AllBinary
         End Sub
     
 
-        Public Sub New(ByVal groupInterface As Group)
+        Public Sub New(ByVal groupInterface_ As Group)
             Me.jfields_CompositeGroup()
-        Me.f_groupInterface = groupInterface
+        Me.f_groupInterface = groupInterface_
         End Sub
     
 
@@ -42,21 +42,21 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Sub add(ByVal groupInterface As Group)
-        Dim commonStrings As CommonStrings = CommonStrings.getInstance()
-        Dim groupCommonFactory As GroupCommonFactory = GroupCommonFactory.getInstance()
+        Public Overridable Overloads Sub add(ByVal groupInterface_ As Group)
+        Dim commonStrings_ As CommonStrings = CommonStrings.getInstance()
+        Dim groupCommonFactory_ As GroupCommonFactory = GroupCommonFactory.getInstance()
         Dim stringBuffer As StringMaker = New StringMaker()
-        stringBuffer.append(groupCommonFactory.f_ADDING_LABEL)
-        stringBuffer.append(JR.toString(groupInterface))
-        stringBuffer.append(groupCommonFactory.f_TO_LABEL)
+        stringBuffer.append(groupCommonFactory_.f_ADDING_LABEL)
+        stringBuffer.append(JR.toString(groupInterface_))
+        stringBuffer.append(groupCommonFactory_.f_TO_LABEL)
         stringBuffer.append(StringUtil.getInstance().toString(Me.f_groupInterface))
-        Me.f_logUtil.putF(JR.toString(stringBuffer), Me, commonStrings.f_ADD)
-        Me.f_list.add(groupInterface)
+        Me.f_logUtil.putF(JR.toString(stringBuffer), Me, commonStrings_.f_ADD)
+        Me.f_list.add(groupInterface_)
         End Sub
     
 
-        Public Overridable Overloads Function isInGroup(ByVal groupInterface As Group) As Boolean
-        If Me.f_list.contains(groupInterface) Then
+        Public Overridable Overloads Function isInGroup(ByVal groupInterface_ As Group) As Boolean
+        If Me.f_list.contains(groupInterface_) Then
             Return True
         Else
             Return False

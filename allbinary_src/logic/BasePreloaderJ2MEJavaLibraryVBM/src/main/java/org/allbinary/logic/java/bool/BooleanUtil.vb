@@ -44,15 +44,15 @@ Namespace AllBinary
     
 
         Public Overridable Overloads Function getFromString(ByVal booleanString As String) As Boolean
-        Dim stringValidationUtil As StringValidationUtil = StringValidationUtil.getInstance()
-        Dim booleanFactory As BooleanFactory = BooleanFactory.getInstance()
-        If stringValidationUtil.isEmpty(booleanString) Then
+        Dim stringValidationUtil_ As StringValidationUtil = StringValidationUtil.getInstance()
+        Dim booleanFactory_ As BooleanFactory = BooleanFactory.getInstance()
+        If stringValidationUtil_.isEmpty(booleanString) Then
             Return False
         End If
         Dim booleanStringLowerCase As String = JString.toLowerCase(booleanString)
-        If Me.f_tsUtil.compareTo(booleanStringLowerCase, booleanFactory.f_TRUE_STRING) = 0 Then
+        If Me.f_tsUtil.compareTo(booleanStringLowerCase, booleanFactory_.f_TRUE_STRING) = 0 Then
             Return True
-        ElseIf Me.f_tsUtil.compareTo(booleanStringLowerCase, booleanFactory.f_FALSE_STRING) = 0 Then
+        ElseIf Me.f_tsUtil.compareTo(booleanStringLowerCase, booleanFactory_.f_FALSE_STRING) = 0 Then
             Return False
         Else
             Throw JR.toThrow(New JException("Invalid booleanString - Must be true or false"))
@@ -61,9 +61,9 @@ Namespace AllBinary
     
 
         Public Overridable Overloads Function isStringBoolean(ByVal booleanString As String) As Boolean
-        Dim booleanFactory As BooleanFactory = BooleanFactory.getInstance()
+        Dim booleanFactory_ As BooleanFactory = BooleanFactory.getInstance()
         Dim booleanStringLowerCase As String = JString.toLowerCase(booleanString)
-        If (JString.compareTo(booleanStringLowerCase, booleanFactory.f_TRUE_STRING) = 0) OrElse (JString.compareTo(booleanStringLowerCase, booleanFactory.f_FALSE_STRING) = 0) Then
+        If (JString.compareTo(booleanStringLowerCase, booleanFactory_.f_TRUE_STRING) = 0) OrElse (JString.compareTo(booleanStringLowerCase, booleanFactory_.f_FALSE_STRING) = 0) Then
             Return True
         End If
         Return False
@@ -71,18 +71,18 @@ Namespace AllBinary
     
 
         Public Overridable Overloads Function toStringFromBooleanArray(ByVal booleanArray As Boolean()) As String
-        Dim stringMaker As StringMaker = New StringMaker()
+        Dim stringMaker_ As StringMaker = New StringMaker()
         Dim size As Integer = booleanArray.Length
         If True Then
         Dim index As Integer = 0
         Do While index < size
-            stringMaker.appendboolean(booleanArray(index))
+            stringMaker_.appendboolean(booleanArray(index))
         jcontinue1:
             index += 1
         Loop
         End If
         jbreak1:
-        Return JR.toString(stringMaker)
+        Return JR.toString(stringMaker_)
         End Function
     End Class
 

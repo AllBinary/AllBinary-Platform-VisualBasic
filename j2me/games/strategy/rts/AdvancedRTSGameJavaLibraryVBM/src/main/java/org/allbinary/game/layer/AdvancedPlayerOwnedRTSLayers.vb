@@ -47,50 +47,50 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Sub addUnit(ByVal rtsLayer As RTSLayer)
-        Me.f_unitsList.add(rtsLayer)
-        Me.f_rtsLayerList.add(rtsLayer)
+        Public Overridable Overloads Sub addUnit(ByVal rtsLayer_ As RTSLayer)
+        Me.f_unitsList.add(rtsLayer_)
+        Me.f_rtsLayerList.add(rtsLayer_)
         End Sub
     
 
-        Public Overridable Overloads Sub addWaypoint(ByVal rtsLayer As RTSLayer)
-        Me.f_waypointsList.add(rtsLayer)
-        Me.f_rtsLayerList.add(rtsLayer)
+        Public Overridable Overloads Sub addWaypoint(ByVal rtsLayer_ As RTSLayer)
+        Me.f_waypointsList.add(rtsLayer_)
+        Me.f_rtsLayerList.add(rtsLayer_)
         End Sub
     
 
-        Public Overridable Overloads Sub addBase(ByVal rtsLayer As RTSLayer)
-        Me.f_baseList.add(rtsLayer)
-        Me.f_buildingList.add(rtsLayer)
-        Me.f_rtsLayerList.add(rtsLayer)
+        Public Overridable Overloads Sub addBase(ByVal rtsLayer_ As RTSLayer)
+        Me.f_baseList.add(rtsLayer_)
+        Me.f_buildingList.add(rtsLayer_)
+        Me.f_rtsLayerList.add(rtsLayer_)
         End Sub
     
 
-        Public Overridable Overloads Sub addGarrison(ByVal rtsLayer As RTSLayer)
-        Me.f_garrisonList.add(rtsLayer)
-        Me.f_buildingList.add(rtsLayer)
-        Me.f_rtsLayerList.add(rtsLayer)
+        Public Overridable Overloads Sub addGarrison(ByVal rtsLayer_ As RTSLayer)
+        Me.f_garrisonList.add(rtsLayer_)
+        Me.f_buildingList.add(rtsLayer_)
+        Me.f_rtsLayerList.add(rtsLayer_)
         End Sub
     
 
-        Public Overridable Overloads Sub addHouse(ByVal rtsLayer As RTSLayer)
-        Me.f_houseList.add(rtsLayer)
-        Me.f_buildingList.add(rtsLayer)
-        Me.f_rtsLayerList.add(rtsLayer)
+        Public Overridable Overloads Sub addHouse(ByVal rtsLayer_ As RTSLayer)
+        Me.f_houseList.add(rtsLayer_)
+        Me.f_buildingList.add(rtsLayer_)
+        Me.f_rtsLayerList.add(rtsLayer_)
         End Sub
     
 
-        Public Overridable Overloads Sub addLab(ByVal rtsLayer As RTSLayer)
-        Me.f_labList.add(rtsLayer)
-        Me.f_buildingList.add(rtsLayer)
-        Me.f_rtsLayerList.add(rtsLayer)
+        Public Overridable Overloads Sub addLab(ByVal rtsLayer_ As RTSLayer)
+        Me.f_labList.add(rtsLayer_)
+        Me.f_buildingList.add(rtsLayer_)
+        Me.f_rtsLayerList.add(rtsLayer_)
         End Sub
     
 
-        Public Overridable Overloads Sub addFactory(ByVal rtsLayer As RTSLayer)
-        Me.f_factoryList.add(rtsLayer)
-        Me.f_buildingList.add(rtsLayer)
-        Me.f_rtsLayerList.add(rtsLayer)
+        Public Overridable Overloads Sub addFactory(ByVal rtsLayer_ As RTSLayer)
+        Me.f_factoryList.add(rtsLayer_)
+        Me.f_buildingList.add(rtsLayer_)
+        Me.f_rtsLayerList.add(rtsLayer_)
         End Sub
     
 
@@ -146,18 +146,18 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Sub removeBuilding(ByVal layerInterface As AllBinaryGameLayer)
-        Me.f_buildingList.add(layerInterface)
-        If Me.getBaseList().remove(layerInterface) Then
-            Me.f_rtsLayerList.remove(layerInterface)
-        ElseIf Me.getFactoryList().remove(layerInterface) Then
-            Me.f_rtsLayerList.remove(layerInterface)
-        ElseIf Me.getGarrisonList().remove(layerInterface) Then
-            Me.f_rtsLayerList.remove(layerInterface)
-        ElseIf Me.getLabList().remove(layerInterface) Then
-            Me.f_rtsLayerList.remove(layerInterface)
-        ElseIf Me.getHouseList().remove(layerInterface) Then
-            Me.f_rtsLayerList.remove(layerInterface)
+        Public Overridable Overloads Sub removeBuilding(ByVal layerInterface_ As AllBinaryGameLayer)
+        Me.f_buildingList.add(layerInterface_)
+        If Me.getBaseList().remove(layerInterface_) Then
+            Me.f_rtsLayerList.remove(layerInterface_)
+        ElseIf Me.getFactoryList().remove(layerInterface_) Then
+            Me.f_rtsLayerList.remove(layerInterface_)
+        ElseIf Me.getGarrisonList().remove(layerInterface_) Then
+            Me.f_rtsLayerList.remove(layerInterface_)
+        ElseIf Me.getLabList().remove(layerInterface_) Then
+            Me.f_rtsLayerList.remove(layerInterface_)
+        ElseIf Me.getHouseList().remove(layerInterface_) Then
+            Me.f_rtsLayerList.remove(layerInterface_)
         End If
         End Sub
     

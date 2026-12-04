@@ -108,10 +108,10 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Sub paint(ByVal graphics As Graphics)
-        Dim commonStrings As CommonStrings = CommonStrings.getInstance()
-        Dim canvasStrings As CanvasStrings = CanvasStrings.getInstance()
-        Me.f_logUtil.putF(commonStrings.f_NOT_IMPLEMENTED, Me, canvasStrings.f_PAINT)
+        Public Overridable Overloads Sub paint(ByVal graphics_ As Graphics)
+        Dim commonStrings_ As CommonStrings = CommonStrings.getInstance()
+        Dim canvasStrings_ As CanvasStrings = CanvasStrings.getInstance()
+        Me.f_logUtil.putF(commonStrings_.f_NOT_IMPLEMENTED, Me, canvasStrings_.f_PAINT)
         End Sub
     
 

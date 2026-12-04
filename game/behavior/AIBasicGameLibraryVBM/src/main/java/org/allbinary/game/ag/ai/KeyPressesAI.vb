@@ -30,17 +30,17 @@ Namespace AllBinary
         End Sub
     
 
-        Public Sub New(ByVal hashtable As ABHashtable, ByVal ownerLayerInterface As AllBinaryLayer, ByVal gameInput As GameInput)
-            MyBase.New(ownerLayerInterface, gameInput)
+        Public Sub New(ByVal hashtable_ As ABHashtable, ByVal ownerLayerInterface As AllBinaryLayer, ByVal gameInput_ As GameInput)
+            MyBase.New(ownerLayerInterface, gameInput_)
             Me.jfields_KeyPressesAI()
         
-        Me.f_keys = New Object((hashtable.size()) - 1) {}
-        Dim objectArray As Object() = HashtableUtil.getInstance().getKeysAsArray(hashtable)
+        Me.f_keys = New Object((hashtable_.size()) - 1) {}
+        Dim objectArray As Object() = HashtableUtil.getInstance().getKeysAsArray(hashtable_)
         Dim size As Integer = objectArray.Length
         If True Then
         Dim index As Integer = 0
         Do While index < size
-            Me.f_keys(index) = CObj(hashtable.[get](CObj(objectArray(index))))
+            Me.f_keys(index) = CObj(hashtable_.[get](CObj(objectArray(index))))
         jcontinue1:
             index += 1
         Loop
@@ -49,7 +49,7 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overloads Overrides Sub processAI(ByVal allBinaryLayerManager As AllBinaryLayerManager)
+        Public Overloads Overrides Sub processAI(ByVal allBinaryLayerManager_ As AllBinaryLayerManager)
         If Me.f_on Then
             If True Then
             Dim index As Integer = 0

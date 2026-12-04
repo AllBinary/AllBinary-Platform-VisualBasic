@@ -46,11 +46,11 @@ Namespace AllBinary
 
         Public Overridable Overloads Sub setName(ByVal name As String)
         Me.f_name = name
-        Dim groupCommonFactory As GroupCommonFactory = GroupCommonFactory.getInstance()
+        Dim groupCommonFactory_ As GroupCommonFactory = GroupCommonFactory.getInstance()
         Dim stringBuffer As StringMaker = New StringMaker()
-        stringBuffer.append(groupCommonFactory.f_GROUP_NAME_LABEL)
+        stringBuffer.append(groupCommonFactory_.f_GROUP_NAME_LABEL)
         stringBuffer.append(Me.f_name)
-        stringBuffer.append(groupCommonFactory.f_ID_LABEL)
+        stringBuffer.append(groupCommonFactory_.f_ID_LABEL)
         stringBuffer.appendshort(Me.f_teamId)
         Me.f_string = JR.toString(stringBuffer)
         End Sub

@@ -22,7 +22,7 @@ Namespace AllBinary
 
     Public Interface PickupCompositeInterface
         Overloads Function getPickupBehavior() As PickupBehavior
-        Overloads Sub setPickupBehavior(ByVal pickupBehavior As PickupBehavior)
+        Overloads Sub setPickupBehavior(ByVal pickupBehavior_ As PickupBehavior)
     End Interface
 
 End Namespace

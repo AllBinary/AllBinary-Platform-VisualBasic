@@ -36,8 +36,8 @@ Namespace AllBinary
         End Sub
     
 
-        Public Sub New(ByVal originalImageArray As Image(), ByVal angleInfo As AngleInfo, ByVal animationBehavior As AnimationBehavior)
-            MyBase.New(angleInfo, CircularIndexUtil.createInstance(360 \ CInt(angleInfo.getAngleIncrementInfo().getAngleIncrement())), animationBehavior)
+        Public Sub New(ByVal originalImageArray As Image(), ByVal angleInfo_ As AngleInfo, ByVal animationBehavior_ As AnimationBehavior)
+            MyBase.New(angleInfo_, CircularIndexUtil.createInstance(360 \ CInt(angleInfo_.getAngleIncrementInfo().getAngleIncrement())), animationBehavior_)
             Me.jfields_ImageArrayBaseRotationAnimation()
         
         Me.f_originalImageArray = originalImageArray
@@ -101,18 +101,18 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overloads Overrides Sub paintXY(ByVal graphics As Graphics, ByVal x As Integer, ByVal y As Integer)
-        graphics.drawImage(Me.f_currentImage, x, y, Me.f_anchor)
+        Public Overloads Overrides Sub paintXY(ByVal graphics_ As Graphics, ByVal x As Integer, ByVal y As Integer)
+        graphics_.drawImage(Me.f_currentImage, x, y, Me.f_anchor)
         End Sub
     
 
         Public Overridable Overloads Sub close()
-        Dim disposalUtil As DisposalUtil = DisposalUtil.getInstance()
+        Dim disposalUtil_ As DisposalUtil = DisposalUtil.getInstance()
         Dim size2 As Integer = Me.f_imageArray.Length
         If True Then
         Dim index As Integer = 0
         Do While index < size2
-            disposalUtil.disposeImage(Me.f_imageArray(index))
+            disposalUtil_.disposeImage(Me.f_imageArray(index))
         jcontinue1:
             index += 1
         Loop
@@ -122,23 +122,23 @@ Namespace AllBinary
         If True Then
         Dim index As Integer = 0
         Do While index < size
-            disposalUtil.disposeImage(Me.f_originalImageArray(index))
+            disposalUtil_.disposeImage(Me.f_originalImageArray(index))
         jcontinue2:
             index += 1
         Loop
         End If
         jbreak2:
-        disposalUtil.disposeImage(Me.f_currentImage)
+        disposalUtil_.disposeImage(Me.f_currentImage)
         End Sub
     
 
         Public Overridable Overloads Sub finalize()
-        Dim disposalUtil As DisposalUtil = DisposalUtil.getInstance()
+        Dim disposalUtil_ As DisposalUtil = DisposalUtil.getInstance()
         Dim size2 As Integer = Me.f_imageArray.Length
         If True Then
         Dim index As Integer = 0
         Do While index < size2
-            disposalUtil.disposeImage(Me.f_imageArray(index))
+            disposalUtil_.disposeImage(Me.f_imageArray(index))
         jcontinue3:
             index += 1
         Loop
@@ -148,13 +148,13 @@ Namespace AllBinary
         If True Then
         Dim index As Integer = 0
         Do While index < size
-            disposalUtil.disposeImage(Me.f_originalImageArray(index))
+            disposalUtil_.disposeImage(Me.f_originalImageArray(index))
         jcontinue4:
             index += 1
         Loop
         End If
         jbreak4:
-        disposalUtil.disposeImage(Me.f_currentImage)
+        disposalUtil_.disposeImage(Me.f_currentImage)
         End Sub
     End Class
 

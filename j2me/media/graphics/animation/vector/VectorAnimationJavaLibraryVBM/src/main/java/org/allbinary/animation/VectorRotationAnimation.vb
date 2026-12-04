@@ -24,21 +24,21 @@ Namespace AllBinary
         Inherits VectorBaseRotationAnimation
     
 
-        Public Sub New(ByVal currentPoints As Integer()()(), ByVal basicColor As BasicColor, ByVal animationBehavior As AnimationBehavior)
-            MyBase.New(AngleInfo.getInstance(CShort((CInt(AngleFactory.getInstance().f_TOTAL_ANGLE) \ currentPoints.Length))), currentPoints, basicColor, animationBehavior)
+        Public Sub New(ByVal currentPoints As Integer()()(), ByVal basicColor_ As BasicColor, ByVal animationBehavior_ As AnimationBehavior)
+            MyBase.New(AngleInfo.getInstance(CShort((CInt(AngleFactory.getInstance().f_TOTAL_ANGLE) \ currentPoints.Length))), currentPoints, basicColor_, animationBehavior_)
         
         Me.f_angleInfo.adjustAngle(Me.getFrame())
         End Sub
     
 
-        Public Overloads Overrides Sub setFrameByDirection(ByVal direction As Direction)
-        Dim angle As Angle = Me.f_directionUtil.getFrameAngle(direction)
-        Me.adjustFrameToAngle(angle)
+        Public Overloads Overrides Sub setFrameByDirection(ByVal direction_ As Direction)
+        Dim angle_ As Angle = Me.f_directionUtil.getFrameAngle(direction_)
+        Me.adjustFrameToAngle(angle_)
         End Sub
     
 
-        Public Overloads Overrides Sub setFrameToAngle(ByVal angle As Angle)
-        Me.adjustFrameToAngle(angle)
+        Public Overloads Overrides Sub setFrameToAngle(ByVal angle_ As Angle)
+        Me.adjustFrameToAngle(angle_)
         End Sub
     
 

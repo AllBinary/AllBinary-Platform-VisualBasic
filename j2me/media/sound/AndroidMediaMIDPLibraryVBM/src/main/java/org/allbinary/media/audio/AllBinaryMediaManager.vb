@@ -47,40 +47,40 @@ Namespace AllBinary
         End Function
     
 
-        Public Shared Overloads Sub init(ByVal soundsFactoryInterface As SoundsFactoryInterface)
-        Dim logUtil As LogUtil = LogUtil.getInstance()
+        Public Shared Overloads Sub init(ByVal soundsFactoryInterface_ As SoundsFactoryInterface)
+        Dim logUtil_ As LogUtil = LogUtil.getInstance()
         Dim commonString As CommonStrings = CommonStrings.getInstance()
-        logUtil.putF(commonString.f_START, AllBinaryMediaManager.f_THIS, commonString.f_INIT)
-        AllBinaryMediaManager.shutdown(soundsFactoryInterface)
+        logUtil_.putF(commonString.f_START, AllBinaryMediaManager.f_THIS, commonString.f_INIT)
+        AllBinaryMediaManager.shutdown(soundsFactoryInterface_)
         ProgressCanvasFactory.getInstance().addNormalPortion(50, "Media Manager")
         TsUtil.getInstance().gc()
-        Call New Sounds(soundsFactoryInterface).init()
-        logUtil.putF(commonString.f_END, AllBinaryMediaManager.f_THIS, commonString.f_INIT)
+        Call New Sounds(soundsFactoryInterface_).init()
+        logUtil_.putF(commonString.f_END, AllBinaryMediaManager.f_THIS, commonString.f_INIT)
         End Sub
     
 
-        Public Shared Overloads Sub shutdown(ByVal soundsFactoryInterface As SoundsFactoryInterface)
-        Dim logUtil As LogUtil = LogUtil.getInstance()
+        Public Shared Overloads Sub shutdown(ByVal soundsFactoryInterface_ As SoundsFactoryInterface)
+        Dim logUtil_ As LogUtil = LogUtil.getInstance()
         Dim commonString As CommonStrings = CommonStrings.getInstance()
-        logUtil.putF(commonString.f_START, AllBinaryMediaManager.f_THIS, "shutdown")
-        If soundsFactoryInterface.isInitialized() Then
-            Call New Sounds(soundsFactoryInterface).stopAll()
-            Dim soundInterfaceArray As Sound() = soundsFactoryInterface.getSoundInterfaceArray()
-            Dim player As Player = Nothing
+        logUtil_.putF(commonString.f_START, AllBinaryMediaManager.f_THIS, "shutdown")
+        If soundsFactoryInterface_.isInitialized() Then
+            Call New Sounds(soundsFactoryInterface_).stopAll()
+            Dim soundInterfaceArray As Sound() = soundsFactoryInterface_.getSoundInterfaceArray()
+            Dim player_ As Player = Nothing
             Dim player2 As Player = Nothing
-            Dim androidMediaPlayerWrapper As AndroidMediaPlayerWrapper = Nothing
+            Dim androidMediaPlayerWrapper_ As AndroidMediaPlayerWrapper = Nothing
             If True Then
             Dim i As Integer = 0
             Do While i < soundInterfaceArray.Length
                 If soundInterfaceArray(i) IsNot Nothing Then
-                    player = soundInterfaceArray(i).getPlayerP()
-                    If player IsNot Nothing Then
-                        player2 = (CType(player, PlayerComposite)).getPlayerP()
+                    player_ = soundInterfaceArray(i).getPlayerP()
+                    If player_ IsNot Nothing Then
+                        player2 = (CType(player_, PlayerComposite)).getPlayerP()
                         If TypeOf player2 Is AndroidMediaPlayerWrapper Then
-                            androidMediaPlayerWrapper = CType(player2, AndroidMediaPlayerWrapper)
-                            MediaPlayerUtil.getInstance().waitForMediaPlayer(androidMediaPlayerWrapper.getMediaPlayer())
+                            androidMediaPlayerWrapper_ = CType(player2, AndroidMediaPlayerWrapper)
+                            MediaPlayerUtil.getInstance().waitForMediaPlayer(androidMediaPlayerWrapper_.getMediaPlayer())
                         Else
-                            Throw JR.toThrow(New JException("Unknown Property Player: " & JR.str(JR.getClass(player))))
+                            Throw JR.toThrow(New JException("Unknown Property Player: " & JR.str(JR.getClass(player_))))
                         End If
                     End If
                 End If
@@ -89,18 +89,18 @@ Namespace AllBinary
             Loop
             End If
             jbreak1:
-            Call New Sounds(soundsFactoryInterface).closeAll()
+            Call New Sounds(soundsFactoryInterface_).closeAll()
             TsUtil.getInstance().gc()
-            soundsFactoryInterface.setInitialized(False)
+            soundsFactoryInterface_.setInitialized(False)
             AllBinaryMediaManager.f_mostUsedTotal = 0
         End If
-        logUtil.putF(commonString.f_START, AllBinaryMediaManager.f_THIS, "shutdown")
+        logUtil_.putF(commonString.f_START, AllBinaryMediaManager.f_THIS, "shutdown")
         End Sub
     
 
         Public Shared Overloads Function createPlayer(ByVal resource As String) As Player
         AllBinaryMediaManager.f_mostUsedTotal += 1
-        Dim logUtil As LogUtil = LogUtil.getInstance()
+        Dim logUtil_ As LogUtil = LogUtil.getInstance()
         If Features.getInstance().isFeature(GameFeatureFactory.getInstance().f_SOUND) Then
             Try
                 Return New AndroidMediaPlayerWrapper(resource)
@@ -108,7 +108,7 @@ Namespace AllBinary
                 Dim jt1 As Object = JR.throwable(jex1)
                 If TypeOf jt1 Is JException Then
                     Dim e As JException = jt1
-                logUtil.put("Could not create AndroidMediaPlayerWrapper using NoPlayer at " & JR.str(CommonLabels.getInstance().f_TOTAL_LABEL) & JR.str(AllBinaryMediaManager.f_mostUsedTotal), AllBinaryMediaManager.f_THIS, "createPlayer", e)
+                logUtil_.put("Could not create AndroidMediaPlayerWrapper using NoPlayer at " & JR.str(CommonLabels.getInstance().f_TOTAL_LABEL) & JR.str(AllBinaryMediaManager.f_mostUsedTotal), AllBinaryMediaManager.f_THIS, "createPlayer", e)
                 Return NoPlayer.f_NO_PLAYER
                 Else
                     Throw

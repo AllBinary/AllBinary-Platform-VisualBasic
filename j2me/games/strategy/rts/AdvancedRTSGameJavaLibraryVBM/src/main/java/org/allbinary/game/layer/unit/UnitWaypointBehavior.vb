@@ -82,29 +82,29 @@ Namespace AllBinary
     
 
         Public Overridable Overloads Sub onWaypointEvent(ByVal [event] As RTSLayerEvent)
-        Dim advancedRTSGameLayer As AdvancedRTSGameLayer = CType([event].getRtsLayer(), AdvancedRTSGameLayer)
-        Me.f_associatedAdvancedRTSGameLayer.f_waypointLogHelperP.onWaypointEvent(Me.f_associatedAdvancedRTSGameLayer, advancedRTSGameLayer)
+        Dim advancedRTSGameLayer_ As AdvancedRTSGameLayer = CType([event].getRtsLayer(), AdvancedRTSGameLayer)
+        Me.f_associatedAdvancedRTSGameLayer.f_waypointLogHelperP.onWaypointEvent(Me.f_associatedAdvancedRTSGameLayer, advancedRTSGameLayer_)
         If Me.f_associatedAdvancedRTSGameLayer.isSelected() Then
-            Me.addWaypointFromUser(advancedRTSGameLayer)
-        ElseIf advancedRTSGameLayer.shouldAddWaypointFromBuilding() Then
-            Me.addWaypointFromBuilding(advancedRTSGameLayer)
+            Me.addWaypointFromUser(advancedRTSGameLayer_)
+        ElseIf advancedRTSGameLayer_.shouldAddWaypointFromBuilding() Then
+            Me.addWaypointFromBuilding(advancedRTSGameLayer_)
         End If
         End Sub
     
 
-        Public Overridable Overloads Sub addWaypointFromUser(ByVal advancedRTSGameLayer As AdvancedRTSGameLayer)
+        Public Overridable Overloads Sub addWaypointFromUser(ByVal advancedRTSGameLayer_ As AdvancedRTSGameLayer)
         End Sub
     
 
-        Public Overloads Sub addWaypointFromBuilding(ByVal advancedRTSGameLayer As AdvancedRTSGameLayer)
-        If (JR.same(advancedRTSGameLayer, PrimaryWaypointHelper.getInstance().getWaypointLayer())) OrElse (JR.same(advancedRTSGameLayer.getParentLayer(), Me.f_associatedAdvancedRTSGameLayer.getParentLayer())) Then
-            If Not (Me.f_targetList.contains(advancedRTSGameLayer)) Then
-                Me.f_associatedAdvancedRTSGameLayer.f_waypointLogHelperP.addWaypointFromBuilding(Me.f_associatedAdvancedRTSGameLayer, advancedRTSGameLayer)
-                If advancedRTSGameLayer.isDestroyed() Then
-                    Throw JR.toThrow(New JException("Trying to add a dead: " & JR.str(advancedRTSGameLayer)))
+        Public Overloads Sub addWaypointFromBuilding(ByVal advancedRTSGameLayer_ As AdvancedRTSGameLayer)
+        If (JR.same(advancedRTSGameLayer_, PrimaryWaypointHelper.getInstance().getWaypointLayer())) OrElse (JR.same(advancedRTSGameLayer_.getParentLayer(), Me.f_associatedAdvancedRTSGameLayer.getParentLayer())) Then
+            If Not (Me.f_targetList.contains(advancedRTSGameLayer_)) Then
+                Me.f_associatedAdvancedRTSGameLayer.f_waypointLogHelperP.addWaypointFromBuilding(Me.f_associatedAdvancedRTSGameLayer, advancedRTSGameLayer_)
+                If advancedRTSGameLayer_.isDestroyed() Then
+                    Throw JR.toThrow(New JException("Trying to add a dead: " & JR.str(advancedRTSGameLayer_)))
                 End If
-                Me.f_targetList.add(advancedRTSGameLayer)
-                Me.f_associatedAdvancedRTSGameLayer.f_waypointLogHelperP.addWaypointFromBuildingList(Me.f_associatedAdvancedRTSGameLayer, advancedRTSGameLayer, Me.f_targetList)
+                Me.f_targetList.add(advancedRTSGameLayer_)
+                Me.f_associatedAdvancedRTSGameLayer.f_waypointLogHelperP.addWaypointFromBuildingList(Me.f_associatedAdvancedRTSGameLayer, advancedRTSGameLayer_, Me.f_targetList)
             End If
         End If
         End Sub
@@ -115,14 +115,14 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Function insertWaypoint(ByVal index As Integer, ByVal rtsLayer As CollidableDestroyableDamageableLayer) As Boolean
-        If Me.canInsertWaypoint(index, rtsLayer) Then
-            Me.f_associatedAdvancedRTSGameLayer.f_waypointLogHelperP.insertWaypoint(Me.f_associatedAdvancedRTSGameLayer, index, rtsLayer, Me.getName())
-            If rtsLayer.isDestroyed() Then
-                Throw JR.toThrow(New JException("Trying to add a dead: " & JR.str(rtsLayer)))
+        Public Overridable Overloads Function insertWaypoint(ByVal index As Integer, ByVal rtsLayer_ As CollidableDestroyableDamageableLayer) As Boolean
+        If Me.canInsertWaypoint(index, rtsLayer_) Then
+            Me.f_associatedAdvancedRTSGameLayer.f_waypointLogHelperP.insertWaypoint(Me.f_associatedAdvancedRTSGameLayer, index, rtsLayer_, Me.getName())
+            If rtsLayer_.isDestroyed() Then
+                Throw JR.toThrow(New JException("Trying to add a dead: " & JR.str(rtsLayer_)))
             End If
-            Me.f_targetList.addAt(index, rtsLayer)
-            Me.f_associatedAdvancedRTSGameLayer.f_waypointLogHelperP.insertWaypointList(Me.f_associatedAdvancedRTSGameLayer, index, rtsLayer, Me.getName(), Me.f_targetList)
+            Me.f_targetList.addAt(index, rtsLayer_)
+            Me.f_associatedAdvancedRTSGameLayer.f_waypointLogHelperP.insertWaypointList(Me.f_associatedAdvancedRTSGameLayer, index, rtsLayer_, Me.getName(), Me.f_targetList)
             Return True
         End If
         Return False
@@ -161,9 +161,9 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Function canInsertWaypoint(ByVal index As Integer, ByVal rtsLayer As CollidableDestroyableDamageableLayer) As Boolean
+        Public Overridable Overloads Function canInsertWaypoint(ByVal index As Integer, ByVal rtsLayer_ As CollidableDestroyableDamageableLayer) As Boolean
         If Me.f_targetList.size() > 4 Then
-        ElseIf Me.f_targetList.contains(rtsLayer) Then
+        ElseIf Me.f_targetList.contains(rtsLayer_) Then
         Else
             Return True
         End If
@@ -171,18 +171,18 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Sub addBuildingChase(ByVal allbinaryLayer As AllBinaryLayer, ByVal cellPosition As GeographicMapCellPosition)
+        Public Overridable Overloads Sub addBuildingChase(ByVal allbinaryLayer_ As AllBinaryLayer, ByVal cellPosition_ As GeographicMapCellPosition)
         End Sub
     
 
-        Public Overridable Overloads Sub moveAwayFromBuilding(ByVal buildingLayer As BuildingLayer)
-        Dim geographicMapCellPosition As GeographicMapCellPosition = Me.f_associatedAdvancedRTSGameLayer.getCurrentGeographicMapCellPosition()
-        Dim list As BasicArrayList = buildingLayer.f_geographicMapCellPositionAreaBase.getOccupyingGeographicMapCellPositionList()
-        If list.contains(geographicMapCellPosition) Then
+        Public Overridable Overloads Sub moveAwayFromBuilding(ByVal buildingLayer_ As BuildingLayer)
+        Dim geographicMapCellPosition_ As GeographicMapCellPosition = Me.f_associatedAdvancedRTSGameLayer.getCurrentGeographicMapCellPosition()
+        Dim list As BasicArrayList = buildingLayer_.f_geographicMapCellPositionAreaBase.getOccupyingGeographicMapCellPositionList()
+        If list.contains(geographicMapCellPosition_) Then
             If Me.insertWaypoint(0, Me.f_FAKE_WAYPOINT_LAYER) Then
                 Me.f_associatedAdvancedRTSGameLayer.f_waypointLogHelperP.moveAwayFromBuilding(Me.f_associatedAdvancedRTSGameLayer)
                 Me.setCurrentTargetLayerInterface(CType(Me.f_FAKE_WAYPOINT_LAYER, CollidableDestroyableDamageableLayer))
-                Dim pathsList As BasicArrayList = buildingLayer.getMoveOutOfBuildAreaPath(geographicMapCellPosition)
+                Dim pathsList As BasicArrayList = buildingLayer_.getMoveOutOfBuildAreaPath(geographicMapCellPosition_)
                 Me.f_associatedAdvancedRTSGameLayer.setClosestGeographicMapCellHistory(pathsList)
             End If
         End If
@@ -281,8 +281,8 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Sub setSensorAction(ByVal sensorAction As SensorAction)
-        Me.f_sensorAction = sensorAction
+        Public Overridable Overloads Sub setSensorAction(ByVal sensorAction_ As SensorAction)
+        Me.f_sensorAction = sensorAction_
         End Sub
     
 

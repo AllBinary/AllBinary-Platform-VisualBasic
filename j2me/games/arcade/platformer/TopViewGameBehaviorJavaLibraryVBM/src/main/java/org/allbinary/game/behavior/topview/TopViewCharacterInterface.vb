@@ -22,7 +22,7 @@ Namespace AllBinary
 
     Public Interface TopViewCharacterInterface
         Overloads Sub terrainMove(ByVal geographicMapInterfaceArray As BasicGeographicMap(), ByVal geographicMapCellTypeArray As GeographicMapCellType(), ByVal x As Integer, ByVal y As Integer)
-        Overloads Sub terrainEvent(ByVal x As Integer, ByVal y As Integer, ByVal geographicMapInterfaceArray As BasicGeographicMap(), ByVal geographicMapCellTypeArray As GeographicMapCellType(), ByVal geographicMapCellPosition As GeographicMapCellPosition)
+        Overloads Sub terrainEvent(ByVal x As Integer, ByVal y As Integer, ByVal geographicMapInterfaceArray As BasicGeographicMap(), ByVal geographicMapCellTypeArray As GeographicMapCellType(), ByVal geographicMapCellPosition_ As GeographicMapCellPosition)
         Overloads Sub move()
         Overloads Sub upp()
         Overloads Sub leftp()

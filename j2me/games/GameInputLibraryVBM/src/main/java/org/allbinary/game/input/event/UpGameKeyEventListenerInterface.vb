@@ -22,7 +22,7 @@ Namespace AllBinary
 
     Public Interface UpGameKeyEventListenerInterface
         Inherits EventListenerInterface
-        Overloads Sub onUpGameKeyEvent(ByVal gameKeyEvent As GameKeyEvent)
+        Overloads Sub onUpGameKeyEvent(ByVal gameKeyEvent_ As GameKeyEvent)
     End Interface
 
 End Namespace

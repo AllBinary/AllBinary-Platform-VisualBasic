@@ -45,14 +45,14 @@ Namespace AllBinary
 
         Public Overridable Overloads Sub updateProfileActionUI()
         Me.f_blankProfileActionScriptJPanel.removeAll()
-        Dim genericProfileActionScriptJPanel As GenericProfileActionScriptJPanel = New GenericProfileActionScriptJPanel()
-        JTreeInterfaceFactory.getInstance().[set](genericProfileActionScriptJPanel)
-        Me.setGenericProfileActionScriptJPanel(genericProfileActionScriptJPanel)
+        Dim genericProfileActionScriptJPanel_ As GenericProfileActionScriptJPanel = New GenericProfileActionScriptJPanel()
+        JTreeInterfaceFactory.getInstance().[set](genericProfileActionScriptJPanel_)
+        Me.setGenericProfileActionScriptJPanel(genericProfileActionScriptJPanel_)
         Me.getGenericProfileActionScriptJPanel().setGenericProfileActionScript(Me.getGenericProfileAction().getGenericProfileActionScript())
         Me.getGenericProfileActionScriptJPanel().updateJTree()
-        Dim layout As GroupLayout = CType(Me.f_blankProfileActionScriptJPanel.getLayout(), GroupLayout)
-        layout.setHorizontalGroup(layout.createParallelGroup(GroupLayout.f_Alignment.f_LEADING).addGap(0, 395, JShort.f_MAX_VALUE).addComponent(Me.getGenericProfileActionScriptJPanel(), GroupLayout.f_PREFERRED_SIZE, GroupLayout.f_DEFAULT_SIZE, GroupLayout.f_PREFERRED_SIZE))
-        layout.setVerticalGroup(layout.createParallelGroup(GroupLayout.f_Alignment.f_LEADING).addGap(0, 256, JShort.f_MAX_VALUE).addComponent(Me.getGenericProfileActionScriptJPanel(), GroupLayout.f_PREFERRED_SIZE, GroupLayout.f_DEFAULT_SIZE, GroupLayout.f_PREFERRED_SIZE))
+        Dim layout_ As GroupLayout = CType(Me.f_blankProfileActionScriptJPanel.getLayout(), GroupLayout)
+        layout_.setHorizontalGroup(layout_.createParallelGroup(GroupLayout.f_Alignment.f_LEADING).addGap(0, 395, JShort.f_MAX_VALUE).addComponent(Me.getGenericProfileActionScriptJPanel(), GroupLayout.f_PREFERRED_SIZE, GroupLayout.f_DEFAULT_SIZE, GroupLayout.f_PREFERRED_SIZE))
+        layout_.setVerticalGroup(layout_.createParallelGroup(GroupLayout.f_Alignment.f_LEADING).addGap(0, 256, JShort.f_MAX_VALUE).addComponent(Me.getGenericProfileActionScriptJPanel(), GroupLayout.f_PREFERRED_SIZE, GroupLayout.f_DEFAULT_SIZE, GroupLayout.f_PREFERRED_SIZE))
         Me.f_logUtil.putF("Updated UI", Me, "updateUI")
         End Sub
     
@@ -62,8 +62,8 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Sub setGenericProfileAction(ByVal genericProfileAction As GenericProfileAction)
-        Me.f_genericProfileAction = genericProfileAction
+        Public Overridable Overloads Sub setGenericProfileAction(ByVal genericProfileAction_ As GenericProfileAction)
+        Me.f_genericProfileAction = genericProfileAction_
         End Sub
     
 
@@ -72,8 +72,8 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Sub setGenericProfileActionScriptJPanel(ByVal genericProfileActionScriptJPanel As GenericProfileActionScriptJPanel)
-        Me.f_genericProfileActionScriptJPanel = genericProfileActionScriptJPanel
+        Public Overridable Overloads Sub setGenericProfileActionScriptJPanel(ByVal genericProfileActionScriptJPanel_ As GenericProfileActionScriptJPanel)
+        Me.f_genericProfileActionScriptJPanel = genericProfileActionScriptJPanel_
         End Sub
     
 
@@ -100,10 +100,10 @@ Namespace AllBinary
         Me.f_newTimeIntervalJButton.addActionListener(New GenericProfileActionJPanel_jAnon2(Me))
         Me.f_newAlwaysJButton.setText("Always On/Off")
         Me.f_newAlwaysJButton.addActionListener(New GenericProfileActionJPanel_jAnon3(Me))
-        Dim layout As GroupLayout = New GroupLayout(Me)
-        Me.setLayout(layout)
-        layout.setHorizontalGroup(layout.createParallelGroup(GroupLayout.f_Alignment.f_LEADING).addGroup(layout.createSequentialGroup().addComponent(Me.f_ifJLabel).addPreferredGap(LayoutStyle.f_ComponentPlacement.f_RELATED).addComponent(Me.f_newColorAtJButton).addPreferredGap(LayoutStyle.f_ComponentPlacement.f_RELATED).addComponent(Me.f_newTimeIntervalJButton).addPreferredGap(LayoutStyle.f_ComponentPlacement.f_RELATED).addComponent(Me.f_newAlwaysJButton).addContainerGap(61, JShort.f_MAX_VALUE)).addComponent(Me.f_genericProfileActionScriptJScrollPane, GroupLayout.f_DEFAULT_SIZE, 440, JShort.f_MAX_VALUE))
-        layout.setVerticalGroup(layout.createParallelGroup(GroupLayout.f_Alignment.f_LEADING).addGroup(layout.createSequentialGroup().addGroup(layout.createParallelGroup(GroupLayout.f_Alignment.f_BASELINE).addComponent(Me.f_ifJLabel, GroupLayout.f_PREFERRED_SIZE, 14, GroupLayout.f_PREFERRED_SIZE).addComponent(Me.f_newColorAtJButton).addComponent(Me.f_newTimeIntervalJButton).addComponent(Me.f_newAlwaysJButton)).addPreferredGap(LayoutStyle.f_ComponentPlacement.f_RELATED).addComponent(Me.f_genericProfileActionScriptJScrollPane, GroupLayout.f_DEFAULT_SIZE, 246, JShort.f_MAX_VALUE)))
+        Dim layout_ As GroupLayout = New GroupLayout(Me)
+        Me.setLayout(layout_)
+        layout_.setHorizontalGroup(layout_.createParallelGroup(GroupLayout.f_Alignment.f_LEADING).addGroup(layout_.createSequentialGroup().addComponent(Me.f_ifJLabel).addPreferredGap(LayoutStyle.f_ComponentPlacement.f_RELATED).addComponent(Me.f_newColorAtJButton).addPreferredGap(LayoutStyle.f_ComponentPlacement.f_RELATED).addComponent(Me.f_newTimeIntervalJButton).addPreferredGap(LayoutStyle.f_ComponentPlacement.f_RELATED).addComponent(Me.f_newAlwaysJButton).addContainerGap(61, JShort.f_MAX_VALUE)).addComponent(Me.f_genericProfileActionScriptJScrollPane, GroupLayout.f_DEFAULT_SIZE, 440, JShort.f_MAX_VALUE))
+        layout_.setVerticalGroup(layout_.createParallelGroup(GroupLayout.f_Alignment.f_LEADING).addGroup(layout_.createSequentialGroup().addGroup(layout_.createParallelGroup(GroupLayout.f_Alignment.f_BASELINE).addComponent(Me.f_ifJLabel, GroupLayout.f_PREFERRED_SIZE, 14, GroupLayout.f_PREFERRED_SIZE).addComponent(Me.f_newColorAtJButton).addComponent(Me.f_newTimeIntervalJButton).addComponent(Me.f_newAlwaysJButton)).addPreferredGap(LayoutStyle.f_ComponentPlacement.f_RELATED).addComponent(Me.f_genericProfileActionScriptJScrollPane, GroupLayout.f_DEFAULT_SIZE, 246, JShort.f_MAX_VALUE)))
         End Sub
     
 

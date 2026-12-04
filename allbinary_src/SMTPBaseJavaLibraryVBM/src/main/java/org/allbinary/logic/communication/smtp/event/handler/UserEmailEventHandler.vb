@@ -31,20 +31,20 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Sub receiveEmailInfo(ByVal userEmailEventNameData As UserEmailEventNameData, ByVal emailInfo As EmailInfo)
-        Me.f_userEmailEventNameData = userEmailEventNameData
-        Me.f_emailInfo = emailInfo
+        Public Overridable Overloads Sub receiveEmailInfo(ByVal userEmailEventNameData_ As UserEmailEventNameData, ByVal emailInfo_ As EmailInfo)
+        Me.f_userEmailEventNameData = userEmailEventNameData_
+        Me.f_emailInfo = emailInfo_
         Me.fireEmailEvent()
         End Sub
     
 
-        Public Overridable Overloads Sub addListener(ByVal vector As BasicArrayList)
-        Dim size As Integer = vector.size()
+        Public Overridable Overloads Sub addListener(ByVal vector_ As BasicArrayList)
+        Dim size As Integer = vector_.size()
         If True Then
         Dim index As Integer = 0
         Do While index < size
-            Dim userEmailEventListenerInterface As UserEmailEventListenerInterface = CType(vector.[get](index), UserEmailEventListenerInterface)
-            Me.addListener(userEmailEventListenerInterface)
+            Dim userEmailEventListenerInterface_ As UserEmailEventListenerInterface = CType(vector_.[get](index), UserEmailEventListenerInterface)
+            Me.addListener(userEmailEventListenerInterface_)
         jcontinue1:
             index += 1
         Loop
@@ -64,13 +64,13 @@ Namespace AllBinary
     
 
         Public Overridable Overloads Sub fireEmailEvent()
-        Dim emailEvent As EmailEvent = New EmailEvent(Me, Me.f_userEmailEventNameData, Me.f_emailInfo, 0)
+        Dim emailEvent_ As EmailEvent = New EmailEvent(Me, Me.f_userEmailEventNameData, Me.f_emailInfo, 0)
         Dim size As Integer = Me.f_emailVector.size()
         If True Then
         Dim index As Integer = 0
         Do While index < size
             Dim emailEventListenerInterface As UserEmailEventListenerInterface = CType(Me.f_emailVector.[get](index), UserEmailEventListenerInterface)
-            emailEventListenerInterface.onEmailSendRequest(emailEvent)
+            emailEventListenerInterface.onEmailSendRequest(emailEvent_)
         jcontinue2:
             index += 1
         Loop

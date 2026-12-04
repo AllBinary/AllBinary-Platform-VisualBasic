@@ -25,14 +25,14 @@ Namespace AllBinary
         Public f_name As String
     
 
-        Public Sub New(ByVal id As Integer, ByVal value As String)
+        Public Sub New(ByVal id_ As Integer, ByVal value As String)
         Me.f_name = value
-        Me.f_id = id
+        Me.f_id = id_
         End Sub
     
 
-        Public Overridable Overloads Function equals(ByVal htmlMetaAttributeData As HtmlMetaAttributeData) As Boolean
-        If htmlMetaAttributeData.f_id = Me.f_id Then
+        Public Overridable Overloads Function equals(ByVal htmlMetaAttributeData_ As HtmlMetaAttributeData) As Boolean
+        If htmlMetaAttributeData_.f_id = Me.f_id Then
             Return True
         Else
             Return False

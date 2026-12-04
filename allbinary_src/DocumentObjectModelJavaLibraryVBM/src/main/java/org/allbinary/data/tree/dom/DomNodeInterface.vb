@@ -21,7 +21,7 @@ Imports Microsoft.VisualBasic
 Namespace AllBinary
 
     Public Interface DomNodeInterface
-        Overloads Function toXmlNode(ByVal document As Document) As Node
+        Overloads Function toXmlNode(ByVal document_ As Document) As Node
     End Interface
 
 End Namespace

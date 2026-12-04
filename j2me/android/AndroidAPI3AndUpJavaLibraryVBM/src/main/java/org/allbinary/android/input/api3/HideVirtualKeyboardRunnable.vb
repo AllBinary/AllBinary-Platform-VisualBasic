@@ -37,16 +37,16 @@ Namespace AllBinary
     
 
         Public Overridable Overloads Sub run()
-        Dim commonStrings As CommonStrings = CommonStrings.getInstance()
+        Dim commonStrings_ As CommonStrings = CommonStrings.getInstance()
         Try
             Dim inputMethodManager As InputMethodManager = CType(Me.f_activity.getSystemService(Context.f_INPUT_METHOD_SERVICE), InputMethodManager)
-            Dim viewCompositeInterface As ViewCompositeInterface = CType(Me.f_activity, ViewCompositeInterface)
-            If viewCompositeInterface Is Nothing Then
+            Dim viewCompositeInterface_ As ViewCompositeInterface = CType(Me.f_activity, ViewCompositeInterface)
+            If viewCompositeInterface_ Is Nothing Then
                 ForcedLogUtil.log("Activity Null", Me)
             End If
-            Dim view As View = viewCompositeInterface.getView()
+            Dim view As View = viewCompositeInterface_.getView()
             If view.getWindowToken() Is Nothing Then
-                Me.f_logUtil.putF("Unable to hide virtual keyboard as window token is null - This usually happens during loading when the view is not attached to a window", Me, commonStrings.f_RUN)
+                Me.f_logUtil.putF("Unable to hide virtual keyboard as window token is null - This usually happens during loading when the view is not attached to a window", Me, commonStrings_.f_RUN)
                 Return
             End If
             Dim token As IBinder = view.getWindowToken()
@@ -55,7 +55,7 @@ Namespace AllBinary
             Dim jt1 As Object = JR.throwable(jex1)
             If TypeOf jt1 Is JException Then
                 Dim e As JException = jt1
-            Me.f_logUtil.put(commonStrings.f_EXCEPTION, Me, commonStrings.f_RUN, e)
+            Me.f_logUtil.put(commonStrings_.f_EXCEPTION, Me, commonStrings_.f_RUN, e)
             Else
                 Throw
             End If

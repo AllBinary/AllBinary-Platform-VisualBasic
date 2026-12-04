@@ -24,15 +24,15 @@ Namespace AllBinary
         Inherits TransformInfoHttp
     
 
-        Public Sub New(ByVal searchRequest As SearchRequest)
-            MyBase.New(searchRequest.getPropertiesHashMap(), searchRequest.getPageContext())
+        Public Sub New(ByVal searchRequest_ As SearchRequest)
+            MyBase.New(searchRequest_.getPropertiesHashMap(), searchRequest_.getPageContext())
         
-        If searchRequest.getStoreFront().getName() IsNot Nothing Then
-            Me.setStoreName(searchRequest.getStoreFront().getName())
+        If searchRequest_.getStoreFront().getName() IsNot Nothing Then
+            Me.setStoreName(searchRequest_.getStoreFront().getName())
         Else
             Me.setStoreName(StringUtil.getInstance().f_EMPTY_STRING)
         End If
-        Dim dataFileName As String = searchRequest.getXslFile()
+        Dim dataFileName As String = searchRequest_.getXslFile()
         Me.setTemplateFile(dataFileName)
         End Sub
     

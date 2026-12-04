@@ -32,10 +32,10 @@ Namespace AllBinary
         End Sub
     
 
-        Public Sub New(ByVal paymentMethod As String, ByVal paymentGatewayInterfaceFactoryInterface As PaymentGatewayInterfaceFactoryInterface, ByVal paymentGatewayDomNodeFactoryInterface As PaymentGatewayDomNodeFactoryInterface)
+        Public Sub New(ByVal paymentMethod As String, ByVal paymentGatewayInterfaceFactoryInterface_ As PaymentGatewayInterfaceFactoryInterface, ByVal paymentGatewayDomNodeFactoryInterface_ As PaymentGatewayDomNodeFactoryInterface)
         Me.init(paymentMethod)
-        Me.f_paymentGatewayInterfaceFactoryInterface = paymentGatewayInterfaceFactoryInterface
-        Me.f_paymentGatewayDomNodeFactoryInterface = paymentGatewayDomNodeFactoryInterface
+        Me.f_paymentGatewayInterfaceFactoryInterface = paymentGatewayInterfaceFactoryInterface_
+        Me.f_paymentGatewayDomNodeFactoryInterface = paymentGatewayDomNodeFactoryInterface_
         End Sub
     
 
@@ -45,8 +45,8 @@ Namespace AllBinary
         hashMap.put(CommonSeps.getInstance().f_SPACE, UNDERSCORE)
         hashMap.put(AbPathData.getInstance().f_EXTENSION_SEP, UNDERSCORE)
         hashMap.put("-", UNDERSCORE)
-        Dim replace As Replace = New Replace(hashMap)
-        Me.f_name = replace.all(paymentMethod)
+        Dim replace_ As Replace = New Replace(hashMap)
+        Me.f_name = replace_.all(paymentMethod)
         Me.f_value = paymentMethod
         BasicPaymentTypeUtil.getInstance().add(Me)
         End Sub
@@ -84,10 +84,10 @@ Namespace AllBinary
     
 
         Public Overridable Overloads Function toVector() As BasicArrayList
-        Dim vector As BasicArrayList = New BasicArrayListD()
-        vector.add(Me.f_name)
-        vector.add(Me.f_value)
-        Return vector
+        Dim vector_ As BasicArrayList = New BasicArrayListD()
+        vector_.add(Me.f_name)
+        vector_.add(Me.f_value)
+        Return vector_
         End Function
     
 

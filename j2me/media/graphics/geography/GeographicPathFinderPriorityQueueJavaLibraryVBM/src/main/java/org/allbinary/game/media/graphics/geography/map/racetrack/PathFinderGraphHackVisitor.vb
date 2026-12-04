@@ -24,8 +24,8 @@ Namespace AllBinary
         Inherits BasePathFinderGraphVisitor
     
 
-        Public Sub New(ByVal geographicMapInterface As BasicGeographicMap, ByVal edgeMinimum As Integer, ByVal minPathWeight As Integer, ByVal maxPathWeight As Integer)
-            MyBase.New(geographicMapInterface, edgeMinimum, minPathWeight, maxPathWeight)
+        Public Sub New(ByVal geographicMapInterface_ As BasicGeographicMap, ByVal edgeMinimum As Integer, ByVal minPathWeight As Integer, ByVal maxPathWeight As Integer)
+            MyBase.New(geographicMapInterface_, edgeMinimum, minPathWeight, maxPathWeight)
         
         End Sub
     

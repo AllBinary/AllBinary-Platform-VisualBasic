@@ -25,15 +25,15 @@ Namespace AllBinary
         Public f_file As AbFile
     
 
-        Public Sub New(ByVal file As AbFile)
-        Me.f_file = file
+        Public Sub New(ByVal file_ As AbFile)
+        Me.f_file = file_
         End Sub
     
 
-        Public Overridable Overloads Function toXmlNode(ByVal document As Document) As Node
-        Dim tableMappingInterface As TableMappingInterface = CType(New FileTableMapping(Me.f_file), TableMappingInterface)
-        Dim hashMap As HashMap = tableMappingInterface.toHashMap()
-        Return ModDomHelper.createNodeWithValueNodes(document, "file", hashMap)
+        Public Overridable Overloads Function toXmlNode(ByVal document_ As Document) As Node
+        Dim tableMappingInterface_ As TableMappingInterface = CType(New FileTableMapping(Me.f_file), TableMappingInterface)
+        Dim hashMap As HashMap = tableMappingInterface_.toHashMap()
+        Return ModDomHelper.createNodeWithValueNodes(document_, "file", hashMap)
         End Function
 
         Private Function jimpl_DomNodeInterface_toXmlNode_1(ByVal jp0 As Document) As Node Implements DomNodeInterface.toXmlNode

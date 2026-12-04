@@ -35,8 +35,8 @@ Namespace AllBinary
     
 
         Public Sub New()
-        Dim commonStrings As CommonStrings = CommonStrings.getInstance()
-        Me.f_EMPTY_CELL_TYPE = New RaceTrackGeographicMapCellType(commonStrings.f_EMPTY, 0, PathFindingNodeCostInfoData.getInstance().f_MAX_NODE_COST, 1)
+        Dim commonStrings_ As CommonStrings = CommonStrings.getInstance()
+        Me.f_EMPTY_CELL_TYPE = New RaceTrackGeographicMapCellType(commonStrings_.f_EMPTY, 0, PathFindingNodeCostInfoData.getInstance().f_MAX_NODE_COST, 1)
         Me.f_EASY_CELL_TYPE = New RaceTrackGeographicMapCellType("Easy", 19, 1, 0)
         Me.f_FINISH_LINE_ROAD_CELL_TYPE = Me.f_DEFAULT_FINISH_LINE_ROAD_CELL_TYPE
         End Sub

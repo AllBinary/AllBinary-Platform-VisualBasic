@@ -26,7 +26,7 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Sub init(ByVal gameMidlet As GameMidlet)
+        Public Overridable Overloads Sub init(ByVal gameMidlet_ As GameMidlet)
         End Sub
     End Class
 

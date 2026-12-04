@@ -27,10 +27,10 @@ Namespace AllBinary
         End Sub
     
 
-        Public Shared Overloads Function getInstance(ByVal node As Node) As GraphicItemInterface
-        Dim graphicItemName As String = node.getNodeName()
+        Public Shared Overloads Function getInstance(ByVal node_ As Node) As GraphicItemInterface
+        Dim graphicItemName As String = node_.getNodeName()
         If JString.compareTo(graphicItemName, PointsDomUtil.getInstance().f_LINES) = 0 Then
-            Return New LinesGraphicItem(node)
+            Return New LinesGraphicItem(node_)
         Else
             Throw JR.toThrow(New JException("Graphic Item Does Not Exist: " & JR.str(graphicItemName)))
         End If

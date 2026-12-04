@@ -26,14 +26,14 @@ Namespace AllBinary
         Overloads Function getSpeedBasicDecimal() As BasicDecimal
         Overloads Function isReadyForExplosion() As Boolean
         Overloads Function getRotationAnimationInterface() As RotationAnimation
-        Overloads Sub setRotationAnimationInterface(ByVal animationInterface As RotationAnimation)
+        Overloads Sub setRotationAnimationInterface(ByVal animationInterface_ As RotationAnimation)
         Overloads Function isDestroyed() As Boolean
         Overloads Function isFinish() As Boolean
         Overloads Function getFinalPosition() As Integer
         Overloads Sub handleFinish()
         Overloads Function getGeographicMapCellPositionTracking() As GeographicMapCellPositionTracking
         Overloads Function getGeographicMapCellHistoryArray() As GeographicMapCellHistory()
-        Overloads Sub setGeographicMapCellHistoryArray(ByVal geographicMapCellHistory As GeographicMapCellHistory())
+        Overloads Sub setGeographicMapCellHistoryArray(ByVal geographicMapCellHistory_ As GeographicMapCellHistory())
     End Interface
 
 End Namespace

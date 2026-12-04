@@ -36,29 +36,29 @@ Namespace AllBinary
         End Sub
     
 
-        Public Sub New(ByVal upgradableRTSLayerHudPaintable As UpgradableRTSLayerHudPaintable)
+        Public Sub New(ByVal upgradableRTSLayerHudPaintable_ As UpgradableRTSLayerHudPaintable)
             Me.jfields_RTSLayerCompositePaintable()
-        Me.f_upgradableRTSLayerHudPaintable = upgradableRTSLayerHudPaintable
+        Me.f_upgradableRTSLayerHudPaintable = upgradableRTSLayerHudPaintable_
         End Sub
     
 
-        Public Overridable Overloads Sub update(ByVal rtsLayer As RTSLayer)
-        If rtsLayer.isUpgradeable() Then
-            Me.setUpgradeCost(JR.toString(New StringMaker().append(Me.f_UPGRADE).appendint(CInt(rtsLayer.getUpgradeCost()))))
+        Public Overridable Overloads Sub update(ByVal rtsLayer_ As RTSLayer)
+        If rtsLayer_.isUpgradeable() Then
+            Me.setUpgradeCost(JR.toString(New StringMaker().append(Me.f_UPGRADE).appendint(CInt(rtsLayer_.getUpgradeCost()))))
         Else
             Me.setUpgradeCost(StringUtil.getInstance().f_EMPTY_STRING)
         End If
-        If rtsLayer.isDowngradeable() Then
-            Me.setDownGradeCost(JR.toString(New StringMaker().append(Me.f_DOWNGRADE).appendint(rtsLayer.getDowngradeCost())))
+        If rtsLayer_.isDowngradeable() Then
+            Me.setDownGradeCost(JR.toString(New StringMaker().append(Me.f_DOWNGRADE).appendint(rtsLayer_.getDowngradeCost())))
         Else
             Me.setDownGradeCost(StringUtil.getInstance().f_EMPTY_STRING)
         End If
         End Sub
     
 
-        Public Overloads Overrides Sub paint(ByVal graphics As Graphics)
-        graphics.drawString(Me.getDownGradeCost(), Me.f_upgradableRTSLayerHudPaintable.f_textX, Me.f_upgradableRTSLayerHudPaintable.f_costY1, 0)
-        graphics.drawString(Me.getUpgradeCost(), Me.f_upgradableRTSLayerHudPaintable.f_textX, Me.f_upgradableRTSLayerHudPaintable.f_costY, 0)
+        Public Overloads Overrides Sub paint(ByVal graphics_ As Graphics)
+        graphics_.drawString(Me.getDownGradeCost(), Me.f_upgradableRTSLayerHudPaintable.f_textX, Me.f_upgradableRTSLayerHudPaintable.f_costY1, 0)
+        graphics_.drawString(Me.getUpgradeCost(), Me.f_upgradableRTSLayerHudPaintable.f_textX, Me.f_upgradableRTSLayerHudPaintable.f_costY, 0)
         End Sub
     
 

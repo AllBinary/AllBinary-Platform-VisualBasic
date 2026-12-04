@@ -27,9 +27,9 @@ Namespace AllBinary
     
 
         Public Shared Overloads Function getInstanceD() As Log
-        Dim stringUtil As StringUtil = StringUtil.getInstance()
-        Dim nullUtil As NullUtil = NullUtil.getInstance()
-        Return New Log(stringUtil.f_EMPTY_STRING, nullUtil.f_NULL_OBJECT, stringUtil.f_EMPTY_STRING, nullUtil.f_NULL_OBJECT)
+        Dim stringUtil_ As StringUtil = StringUtil.getInstance()
+        Dim nullUtil_ As NullUtil = NullUtil.getInstance()
+        Return New Log(stringUtil_.f_EMPTY_STRING, nullUtil_.f_NULL_OBJECT, stringUtil_.f_EMPTY_STRING, nullUtil_.f_NULL_OBJECT)
         End Function
     
 
@@ -44,8 +44,8 @@ Namespace AllBinary
     
 
         Public Shared Overloads Function getInstanceF(ByVal specialMessage As String, ByVal anyType As Object, ByVal functionName As String) As Log
-        Dim nullUtil As NullUtil = NullUtil.getInstance()
-        Return New Log(specialMessage, anyType, functionName, nullUtil.f_NULL_OBJECT)
+        Dim nullUtil_ As NullUtil = NullUtil.getInstance()
+        Return New Log(specialMessage, anyType, functionName, nullUtil_.f_NULL_OBJECT)
         End Function
     End Class
 

@@ -32,9 +32,9 @@ Namespace AllBinary
         End Sub
     
 
-        Public Sub New(ByVal cacheableInterfaceFactoryInterface As CacheableInterfaceFactoryInterface)
+        Public Sub New(ByVal cacheableInterfaceFactoryInterface_ As CacheableInterfaceFactoryInterface)
             Me.jfields_AbstractArrayListPool()
-        Me.f_cacheableInterfaceFactoryInterface = cacheableInterfaceFactoryInterface
+        Me.f_cacheableInterfaceFactoryInterface = cacheableInterfaceFactoryInterface_
         End Sub
     
 
@@ -48,8 +48,8 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Sub add(ByVal cacheableInterface As CacheableInterface)
-        Me.f_buffers.add(cacheableInterface)
+        Public Overridable Overloads Sub add(ByVal cacheableInterface_ As CacheableInterface)
+        Me.f_buffers.add(cacheableInterface_)
         End Sub
     
 

@@ -98,8 +98,8 @@ Namespace AllBinary
         values.put(BasicOptionItemData.f_OPTION_ONE_EIGHT_VALUE, Me.f_optionValue.[get](7))
         values.put(BasicOptionItemData.f_OPTION_ONE_NINE_ITEM, Me.f_optionItem.[get](8))
         values.put(BasicOptionItemData.f_OPTION_ONE_NINE_VALUE, Me.f_optionValue.[get](8))
-        Dim calendar As Calendar = Calendar.getInstance()
-        Dim time As String = JString.newString(JR.toString(JR.boxLong(calendar.getTimeInMillis())))
+        Dim calendar_ As Calendar = Calendar.getInstance()
+        Dim time As String = JString.newString(JR.toString(JR.boxLong(calendar_.getTimeInMillis())))
         values.put(EntryData.getInstance().f_LASTMODIFIED, time)
         Return values
         End Function
@@ -107,8 +107,8 @@ Namespace AllBinary
 
         Public Overloads Overrides Function insert() As String
         Try
-            Dim calendar As Calendar = Calendar.getInstance()
-            Dim time As String = JString.newString(JR.toString(JR.boxLong(calendar.getTimeInMillis())))
+            Dim calendar_ As Calendar = Calendar.getInstance()
+            Dim time As String = JString.newString(JR.toString(JR.boxLong(calendar_.getTimeInMillis())))
             Dim values As BasicArrayList = New BasicArrayListD()
             values.add(Me.f_id)
             Dim size As Integer = Me.f_optionValue.size()

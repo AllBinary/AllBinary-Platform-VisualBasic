@@ -44,9 +44,9 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Sub addListener(ByVal completeMotionGestureInputEventListener As CompleteMotionGestureInputEventListener)
-        If Not (Me.f_list.contains(completeMotionGestureInputEventListener)) Then
-            Me.f_list.add(completeMotionGestureInputEventListener)
+        Public Overridable Overloads Sub addListener(ByVal completeMotionGestureInputEventListener_ As CompleteMotionGestureInputEventListener)
+        If Not (Me.f_list.contains(completeMotionGestureInputEventListener_)) Then
+            Me.f_list.add(completeMotionGestureInputEventListener_)
         End If
         End Sub
     
@@ -57,9 +57,9 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overloads Overrides Sub removeListener(ByVal eventListenerInterface As EventListenerInterface)
-        Me.f_list.remove(eventListenerInterface)
-        MyBase.removeListener(eventListenerInterface)
+        Public Overloads Overrides Sub removeListener(ByVal eventListenerInterface_ As EventListenerInterface)
+        Me.f_list.remove(eventListenerInterface_)
+        MyBase.removeListener(eventListenerInterface_)
         End Sub
     
 
@@ -68,8 +68,8 @@ Namespace AllBinary
         Dim index As Integer = Me.f_list.size()
         Do While (JR.preDec(index)) >= 0
             Try
-                Dim completeMotionGestureInputEventListener As CompleteMotionGestureInputEventListener = CType(Me.f_list.f_objectArray(index), CompleteMotionGestureInputEventListener)
-                completeMotionGestureInputEventListener.onCompleteMotionGestureInputEvent(CType(eventObject, CompleteMotionGestureInputEvent))
+                Dim completeMotionGestureInputEventListener_ As CompleteMotionGestureInputEventListener = CType(Me.f_list.f_objectArray(index), CompleteMotionGestureInputEventListener)
+                completeMotionGestureInputEventListener_.onCompleteMotionGestureInputEvent(CType(eventObject, CompleteMotionGestureInputEvent))
             Catch jex1 As System.Exception
                 Dim jt1 As Object = JR.throwable(jex1)
                 If TypeOf jt1 Is JException Then
@@ -87,9 +87,9 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overloads Overrides Sub process(ByVal eventObject As AllBinaryEventObject, ByVal eventListenerInterface As EventListenerInterface)
-        Dim completeMotionGestureInputEventListenerInterface As CompleteMotionGestureInputEventListenerInterface = CType(eventListenerInterface, CompleteMotionGestureInputEventListenerInterface)
-        completeMotionGestureInputEventListenerInterface.onCompleteMotionGestureInputEvent(CType(eventObject, CompleteMotionGestureInputEvent))
+        Public Overloads Overrides Sub process(ByVal eventObject As AllBinaryEventObject, ByVal eventListenerInterface_ As EventListenerInterface)
+        Dim completeMotionGestureInputEventListenerInterface_ As CompleteMotionGestureInputEventListenerInterface = CType(eventListenerInterface_, CompleteMotionGestureInputEventListenerInterface)
+        completeMotionGestureInputEventListenerInterface_.onCompleteMotionGestureInputEvent(CType(eventObject, CompleteMotionGestureInputEvent))
         End Sub
     End Class
 

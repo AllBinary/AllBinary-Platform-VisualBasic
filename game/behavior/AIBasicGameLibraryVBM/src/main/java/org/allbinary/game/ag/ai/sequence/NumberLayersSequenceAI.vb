@@ -25,20 +25,20 @@ Namespace AllBinary
         Public f_numberOfLayersLeft As Integer
     
 
-        Public Sub New(ByVal numberOfEnemiesLeft As Integer, ByVal artificialIntelligenceInterface As ArtificialIntelligenceInterface(), ByVal ownerLayerInterface As AllBinaryLayer, ByVal gameInput As GameInput)
-            MyBase.New(artificialIntelligenceInterface, ownerLayerInterface, gameInput)
+        Public Sub New(ByVal numberOfEnemiesLeft As Integer, ByVal artificialIntelligenceInterface_ As ArtificialIntelligenceInterface(), ByVal ownerLayerInterface As AllBinaryLayer, ByVal gameInput_ As GameInput)
+            MyBase.New(artificialIntelligenceInterface_, ownerLayerInterface, gameInput_)
         
         Me.f_numberOfLayersLeft = numberOfEnemiesLeft
         End Sub
     
 
-        Public Overloads Overrides Sub processAI(ByVal allBinaryLayerManager As AllBinaryLayerManager)
+        Public Overloads Overrides Sub processAI(ByVal allBinaryLayerManager_ As AllBinaryLayerManager)
         If Me.getIndex() = 0 Then
-            If allBinaryLayerManager.getSize() < Me.f_numberOfLayersLeft Then
+            If allBinaryLayerManager_.getSize() < Me.f_numberOfLayersLeft Then
                 Me.setIndex(1)
             End If
         End If
-        MyBase.processAI(allBinaryLayerManager)
+        MyBase.processAI(allBinaryLayerManager_)
         End Sub
     End Class
 

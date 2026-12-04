@@ -41,11 +41,11 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Sub update(ByVal message As String, ByVal basicColor As BasicColor)
+        Public Overridable Overloads Sub update(ByVal message As String, ByVal basicColor_ As BasicColor)
         End Sub
     
 
-        Public Overloads Overrides Sub paintXY(ByVal graphics As Graphics, ByVal x As Integer, ByVal y As Integer)
+        Public Overloads Overrides Sub paintXY(ByVal graphics_ As Graphics, ByVal x As Integer, ByVal y As Integer)
         End Sub
     End Class
 

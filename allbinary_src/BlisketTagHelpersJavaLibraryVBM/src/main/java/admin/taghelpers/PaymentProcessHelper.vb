@@ -26,8 +26,8 @@ Namespace AllBinary
     
 
         Public Sub New(ByVal propertiesHashMap As HashMap, ByVal pageContext As PageContext)
-        Dim transformInfoInterface As TransformInfoHttpInterface = CType(TransformInfoHttpFactory.getInstance(propertiesHashMap, pageContext), TransformInfoHttpInterface)
-        Me.f_paymentProcessorComponent = New PaymentProcessorComponent(transformInfoInterface)
+        Dim transformInfoInterface_ As TransformInfoHttpInterface = CType(TransformInfoHttpFactory.getInstance(propertiesHashMap, pageContext), TransformInfoHttpInterface)
+        Me.f_paymentProcessorComponent = New PaymentProcessorComponent(transformInfoInterface_)
         End Sub
     
 

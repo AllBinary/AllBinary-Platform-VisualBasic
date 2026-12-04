@@ -52,13 +52,13 @@ Namespace AllBinary
 
         Public Overridable Overloads Function getFormType() As FormType
         Dim displayInfo As DisplayInfoSingleton = DisplayInfoSingleton.getInstance()
-        Dim formType As FormType = Nothing
+        Dim formType_ As FormType = Nothing
         If displayInfo.isPortrait() Then
-            formType = Me.f_VERTICAL_CENTER_FORM
+            formType_ = Me.f_VERTICAL_CENTER_FORM
         Else
-            formType = Me.f_HORIZONTAL_FORM
+            formType_ = Me.f_HORIZONTAL_FORM
         End If
-        Return formType
+        Return formType_
         End Function
     End Class
 

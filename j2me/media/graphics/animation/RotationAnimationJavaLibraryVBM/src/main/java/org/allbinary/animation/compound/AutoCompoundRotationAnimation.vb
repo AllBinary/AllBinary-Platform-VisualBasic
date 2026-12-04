@@ -26,8 +26,8 @@ Namespace AllBinary
         Public f_animationInterfaceArray As RotationAnimation()
     
 
-        Public Sub New(ByVal animationInterfaceArray As RotationAnimation(), ByVal animationBehavior As AnimationBehavior)
-            MyBase.New(AngleInfo.getInstance(AngleFactory.getInstance().f_QUARTER_TOTAL_ANGLE), CircularIndexUtil.createInstance(4), animationBehavior)
+        Public Sub New(ByVal animationInterfaceArray As RotationAnimation(), ByVal animationBehavior_ As AnimationBehavior)
+            MyBase.New(AngleInfo.getInstance(AngleFactory.getInstance().f_QUARTER_TOTAL_ANGLE), CircularIndexUtil.createInstance(4), animationBehavior_)
         
         Me.f_animationInterfaceArray = animationInterfaceArray
         Me.f_circularIndexUtil = CircularIndexUtil.createInstance(Me.f_animationInterfaceArray.Length)
@@ -85,13 +85,13 @@ Namespace AllBinary
         End Function
     
 
-        Public Overloads Overrides Sub paintXY(ByVal graphics As Graphics, ByVal x As Integer, ByVal y As Integer)
-        Me.f_animationInterfaceArray(Me.f_circularIndexUtil.getIndex()).paintXY(graphics, x, y)
+        Public Overloads Overrides Sub paintXY(ByVal graphics_ As Graphics, ByVal x As Integer, ByVal y As Integer)
+        Me.f_animationInterfaceArray(Me.f_circularIndexUtil.getIndex()).paintXY(graphics_, x, y)
         End Sub
     
 
-        Public Overloads Overrides Sub paintThreedXYZ(ByVal graphics As Graphics, ByVal x As Integer, ByVal y As Integer, ByVal z As Integer)
-        Me.f_animationInterfaceArray(Me.f_circularIndexUtil.getIndex()).paintThreedXYZ(graphics, x, y, z)
+        Public Overloads Overrides Sub paintThreedXYZ(ByVal graphics_ As Graphics, ByVal x As Integer, ByVal y As Integer, ByVal z As Integer)
+        Me.f_animationInterfaceArray(Me.f_circularIndexUtil.getIndex()).paintThreedXYZ(graphics_, x, y, z)
         End Sub
     
 
@@ -121,13 +121,13 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overloads Overrides Sub setFrameByDirection(ByVal direction As Direction)
-        Me.f_animationInterfaceArray(Me.f_circularIndexUtil.getIndex()).setFrameByDirection(direction)
+        Public Overloads Overrides Sub setFrameByDirection(ByVal direction_ As Direction)
+        Me.f_animationInterfaceArray(Me.f_circularIndexUtil.getIndex()).setFrameByDirection(direction_)
         End Sub
     
 
-        Public Overloads Overrides Sub setFrameToAngle(ByVal angle As Angle)
-        Me.f_animationInterfaceArray(Me.f_circularIndexUtil.getIndex()).setFrameToAngle(angle)
+        Public Overloads Overrides Sub setFrameToAngle(ByVal angle_ As Angle)
+        Me.f_animationInterfaceArray(Me.f_circularIndexUtil.getIndex()).setFrameToAngle(angle_)
         End Sub
     
 
@@ -136,8 +136,8 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overloads Overrides Sub adjustFrame(ByVal angle As Short)
-        Me.f_animationInterfaceArray(Me.f_circularIndexUtil.getIndex()).adjustFrame(angle)
+        Public Overloads Overrides Sub adjustFrame(ByVal angle_ As Short)
+        Me.f_animationInterfaceArray(Me.f_circularIndexUtil.getIndex()).adjustFrame(angle_)
         End Sub
     
 
@@ -156,11 +156,11 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overloads Overrides Sub [set](ByVal gl As GL)
+        Public Overloads Overrides Sub [set](ByVal gl_ As GL)
         If True Then
         Dim index As Integer = Me.f_animationInterfaceArray.Length
         Do While (JR.preDec(index)) >= 0
-            Me.f_animationInterfaceArray(index).[set](gl)
+            Me.f_animationInterfaceArray(index).[set](gl_)
         jcontinue1:
         Loop
         End If

@@ -35,9 +35,9 @@ Namespace AllBinary
     
 
         Public Shared Overloads Function createCache(ByVal size As Integer) As IndexedBasicArrayListCache
-        Dim indexedBasicArrayListCache As IndexedBasicArrayListCache = New IndexedBasicArrayListCache()
-        indexedBasicArrayListCache.init(size)
-        Return indexedBasicArrayListCache
+        Dim indexedBasicArrayListCache_ As IndexedBasicArrayListCache = New IndexedBasicArrayListCache()
+        indexedBasicArrayListCache_.init(size)
+        Return indexedBasicArrayListCache_
         End Function
     
 
@@ -77,8 +77,8 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Sub add(ByVal cacheableInterface As CacheableInterface)
-        Me.f_list.add(cacheableInterface)
+        Public Overridable Overloads Sub add(ByVal cacheableInterface_ As CacheableInterface)
+        Me.f_list.add(cacheableInterface_)
         End Sub
     
 

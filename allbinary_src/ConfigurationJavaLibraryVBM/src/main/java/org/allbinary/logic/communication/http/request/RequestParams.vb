@@ -55,8 +55,8 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Sub setMap(ByVal map As Map)
-        Me.f_map = map
+        Public Overridable Overloads Sub setMap(ByVal map_ As Map)
+        Me.f_map = map_
         End Sub
     
 
@@ -65,9 +65,9 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Function toXmlNode(ByVal document As Document) As Node
+        Public Overridable Overloads Function toXmlNode(ByVal document_ As Document) As Node
         Try
-            Dim node As Node = document.createElement(RequestData.f_REQUEST)
+            Dim node_ As Node = document_.createElement(RequestData.f_REQUEST)
             Dim stringBuffer As StringMaker = New StringMaker()
             Dim keys As [Set] = Me.f_map.keySet()
             Dim keyArray As Object() = keys.toArray()
@@ -83,13 +83,13 @@ Namespace AllBinary
                 stringBuffer.append(Me.f_VALUE)
                 stringBuffer.append(values(0))
                 Me.f_logUtil.putF(JR.toString(stringBuffer), Me, "toXmlNode(document)")
-                node.appendChild(ModDomHelper.createNameValueNodes(document, RequestData.f_PARAMETER, JString.newString(key), JString.newString(values(0))))
+                node_.appendChild(ModDomHelper.createNameValueNodes(document_, RequestData.f_PARAMETER, JString.newString(key), JString.newString(values(0))))
             jcontinue1:
                 i += 1
             Loop
             End If
             jbreak1:
-            Return node
+            Return node_
         Catch jex1 As System.Exception
             Dim jt1 As Object = JR.throwable(jex1)
             If TypeOf jt1 Is JException Then

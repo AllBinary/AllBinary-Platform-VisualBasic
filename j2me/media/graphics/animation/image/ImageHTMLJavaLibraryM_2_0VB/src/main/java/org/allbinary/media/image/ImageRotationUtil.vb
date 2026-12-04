@@ -43,17 +43,17 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Function rotateImage(ByVal originalImage As Image, ByVal image As Image, ByVal totalAngle As Integer) As Image
-        If image.isMutable() Then
-            Dim htmlImage As PlaynMutableImage = CType(image, PlaynMutableImage)
+        Public Overridable Overloads Function rotateImage(ByVal originalImage As Image, ByVal image_ As Image, ByVal totalAngle As Integer) As Image
+        If image_.isMutable() Then
+            Dim htmlImage As PlaynMutableImage = CType(image_, PlaynMutableImage)
             Dim canvasImage As ImageImpl = CType(htmlImage.getImage(), ImageImpl)
-            Dim canvas As Canvas = Me.f_playnUtil.getCanvas(canvasImage)
-            canvas.save()
-            canvas.clear()
-            canvas.translate(originalImage.getWidth() \ 2, originalImage.getHeight() \ 2)
-            Dim image2 As Image = Me.rotateImageCanvasSurface(originalImage, image, canvas, totalAngle)
-            Me.drawImage(originalImage, image, canvas)
-            canvas.restore()
+            Dim canvas_ As Canvas = Me.f_playnUtil.getCanvas(canvasImage)
+            canvas_.save()
+            canvas_.clear()
+            canvas_.translate(originalImage.getWidth() \ 2, originalImage.getHeight() \ 2)
+            Dim image2 As Image = Me.rotateImageCanvasSurface(originalImage, image_, canvas_, totalAngle)
+            Me.drawImage(originalImage, image_, canvas_)
+            canvas_.restore()
             Return image2
         Else
             Return Nothing
@@ -61,29 +61,29 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Function rotateImageCanvasSurfaceClear(ByVal originalImage As Image, ByVal image As Image, ByVal canvasSurface As Canvas, ByVal totalAngle As Integer) As Image
-        If image.isMutable() Then
+        Public Overridable Overloads Function rotateImageCanvasSurfaceClear(ByVal originalImage As Image, ByVal image_ As Image, ByVal canvasSurface As Canvas, ByVal totalAngle As Integer) As Image
+        If image_.isMutable() Then
             canvasSurface.translate((-(originalImage.getWidth())) \ 2, (-(originalImage.getHeight())) \ 2)
             canvasSurface.clear()
             canvasSurface.translate(originalImage.getWidth() \ 2, originalImage.getHeight() \ 2)
-            Return Me.rotateImageCanvasSurface(originalImage, image, canvasSurface, totalAngle)
+            Return Me.rotateImageCanvasSurface(originalImage, image_, canvasSurface, totalAngle)
         Else
             Return Nothing
         End If
         End Function
     
 
-        Public Overridable Overloads Function rotateImageCanvasSurface(ByVal originalImage As Image, ByVal image As Image, ByVal canvasSurface As Canvas, ByVal totalAngle As Integer) As Image
-        If image.isMutable() Then
+        Public Overridable Overloads Function rotateImageCanvasSurface(ByVal originalImage As Image, ByVal image_ As Image, ByVal canvasSurface As Canvas, ByVal totalAngle As Integer) As Image
+        If image_.isMutable() Then
             canvasSurface.rotate(CSng(JMath.toRadians(totalAngle)))
-            Return image
+            Return image_
         Else
             Return Nothing
         End If
         End Function
     
 
-        Public Overridable Overloads Sub drawImage(ByVal originalImage As Image, ByVal image As Image, ByVal canvasSurface As Canvas)
+        Public Overridable Overloads Sub drawImage(ByVal originalImage As Image, ByVal image_ As Image, ByVal canvasSurface As Canvas)
         Dim originalPlayNImage As CoreImage = Nothing
         If originalImage.isMutable() Then
             Dim originalHTMLImage As PlaynMutableImage = CType(originalImage, PlaynMutableImage)
@@ -97,8 +97,8 @@ Namespace AllBinary
     
 
         Public Overridable Overloads Function createRotatedImage(ByVal originalImage As Image, ByVal rotationInDegrees As Integer) As Image
-        Dim image As Image = ImageCreationUtil.getInstance().createImageWH(originalImage.getWidth(), originalImage.getHeight())
-        Dim rotatedImage As Image = Me.rotateImage(originalImage, image, rotationInDegrees)
+        Dim image_ As Image = ImageCreationUtil.getInstance().createImageWH(originalImage.getWidth(), originalImage.getHeight())
+        Dim rotatedImage As Image = Me.rotateImage(originalImage, image_, rotationInDegrees)
         If rotatedImage Is Nothing Then
             Throw JR.toThrow(New JException("Not Mutable"))
         End If

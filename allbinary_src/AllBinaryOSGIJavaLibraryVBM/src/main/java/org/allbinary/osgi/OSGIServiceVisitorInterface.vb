@@ -22,7 +22,7 @@ Namespace AllBinary
 
     Public Interface OSGIServiceVisitorInterface
         Inherits VisitorInterface
-        Overloads Function visit(ByVal osgiServiceInterface As OSGIServiceInterface) As Object
+        Overloads Function visit(ByVal osgiServiceInterface_ As OSGIServiceInterface) As Object
     End Interface
 
 End Namespace

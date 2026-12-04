@@ -29,9 +29,9 @@ Namespace AllBinary
         End Sub
     
 
-        Public Sub New(ByVal id As Integer, ByVal name As String)
+        Public Sub New(ByVal id_ As Integer, ByVal name As String)
             Me.jfields_Input()
-        Me.setId(id)
+        Me.setId(id_)
         Me.setName(name)
         End Sub
     

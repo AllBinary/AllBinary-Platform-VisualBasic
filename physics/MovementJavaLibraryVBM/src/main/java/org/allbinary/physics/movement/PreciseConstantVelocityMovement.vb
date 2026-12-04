@@ -20,8 +20,8 @@ Namespace AllBinary
         End Sub
     
 
-        Public Sub New(ByVal basicDecimal As BasicDecimal, ByVal velocityProperties As BasicVelocityProperties)
-            MyBase.New(basicDecimal, velocityProperties)
+        Public Sub New(ByVal basicDecimal_ As BasicDecimal, ByVal velocityProperties As BasicVelocityProperties)
+            MyBase.New(basicDecimal_, velocityProperties)
             Me.jfields_PreciseConstantVelocityMovement()
         
         End Sub
@@ -31,20 +31,20 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overloads Overrides Sub process(ByVal layer As AllBinaryGameLayer)
-        Dim mathUtil As MathUtil = MathUtil.getInstance()
+        Public Overloads Overrides Sub process(ByVal layer_ As AllBinaryGameLayer)
+        Dim mathUtil_ As MathUtil = MathUtil.getInstance()
         Dim velocityProperties As BasicVelocityProperties = Me.getVelocityProperties()
         Me.f_accumulatedX = CInt((Me.f_accumulatedX + velocityProperties.getVelocityXBasicDecimalP().getUnscaled()))
         Me.f_accumulatedY = CInt((Me.f_accumulatedY + velocityProperties.getVelocityYBasicDecimalP().getUnscaled()))
         Me.f_accumulatedZ = CInt((Me.f_accumulatedZ + velocityProperties.getVelocityZBasicDecimalP().getUnscaled()))
-        layer.moveDXYZ(Me.f_accumulatedX \ Me.f_factorValue, Me.f_accumulatedY \ Me.f_factorValue, Me.f_accumulatedZ \ Me.f_factorValue)
-        If mathUtil.abs(Me.f_accumulatedX) > Me.f_factorValue Then
+        layer_.moveDXYZ(Me.f_accumulatedX \ Me.f_factorValue, Me.f_accumulatedY \ Me.f_factorValue, Me.f_accumulatedZ \ Me.f_factorValue)
+        If mathUtil_.abs(Me.f_accumulatedX) > Me.f_factorValue Then
             Me.f_accumulatedX = 0
         End If
-        If mathUtil.abs(Me.f_accumulatedY) > Me.f_factorValue Then
+        If mathUtil_.abs(Me.f_accumulatedY) > Me.f_factorValue Then
             Me.f_accumulatedY = 0
         End If
-        If mathUtil.abs(Me.f_accumulatedZ) > Me.f_factorValue Then
+        If mathUtil_.abs(Me.f_accumulatedZ) > Me.f_factorValue Then
             Me.f_accumulatedZ = 0
         End If
         End Sub

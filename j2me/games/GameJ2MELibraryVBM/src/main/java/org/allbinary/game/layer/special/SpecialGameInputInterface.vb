@@ -28,12 +28,12 @@ Namespace AllBinary
         Overloads Sub left()
         Overloads Sub strafeLeft()
         Overloads Sub strafeRight()
-        Overloads Sub fire(ByVal layerManager As AllBinaryLayerManager, ByVal gameKeyEvent As GameKeyEvent)
-        Overloads Sub special1(ByVal layerManager As AllBinaryLayerManager, ByVal gameKeyEvent As GameKeyEvent)
-        Overloads Sub special2(ByVal layerManager As AllBinaryLayerManager, ByVal gameKeyEvent As GameKeyEvent)
-        Overloads Sub special3(ByVal layerManager As AllBinaryLayerManager, ByVal gameKeyEvent As GameKeyEvent)
-        Overloads Sub special4(ByVal layerManager As AllBinaryLayerManager, ByVal gameKeyEvent As GameKeyEvent)
-        Overloads Sub special5(ByVal layerManager As AllBinaryLayerManager, ByVal gameKeyEvent As GameKeyEvent)
+        Overloads Sub fire(ByVal layerManager_ As AllBinaryLayerManager, ByVal gameKeyEvent_ As GameKeyEvent)
+        Overloads Sub special1(ByVal layerManager_ As AllBinaryLayerManager, ByVal gameKeyEvent_ As GameKeyEvent)
+        Overloads Sub special2(ByVal layerManager_ As AllBinaryLayerManager, ByVal gameKeyEvent_ As GameKeyEvent)
+        Overloads Sub special3(ByVal layerManager_ As AllBinaryLayerManager, ByVal gameKeyEvent_ As GameKeyEvent)
+        Overloads Sub special4(ByVal layerManager_ As AllBinaryLayerManager, ByVal gameKeyEvent_ As GameKeyEvent)
+        Overloads Sub special5(ByVal layerManager_ As AllBinaryLayerManager, ByVal gameKeyEvent_ As GameKeyEvent)
     End Interface
 
 End Namespace

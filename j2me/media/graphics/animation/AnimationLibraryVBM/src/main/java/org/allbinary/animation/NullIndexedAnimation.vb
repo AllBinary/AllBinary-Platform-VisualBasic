@@ -12,8 +12,8 @@ Namespace AllBinary
         Inherits IndexedAnimation
     
 
-        Public Sub New(ByVal animationBehavior As AnimationBehavior)
-            MyBase.New(animationBehavior)
+        Public Sub New(ByVal animationBehavior_ As AnimationBehavior)
+            MyBase.New(animationBehavior_)
         
         End Sub
     

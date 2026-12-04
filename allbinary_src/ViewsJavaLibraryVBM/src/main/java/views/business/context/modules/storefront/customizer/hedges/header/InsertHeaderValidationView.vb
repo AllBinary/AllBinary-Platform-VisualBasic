@@ -32,13 +32,13 @@ Namespace AllBinary
         End Sub
     
 
-        Public Sub New(ByVal transformInfoInterface As TransformInfoInterface)
-            MyBase.New(transformInfoInterface)
+        Public Sub New(ByVal transformInfoInterface_ As TransformInfoInterface)
+            MyBase.New(transformInfoInterface_)
             Me.jfields_InsertHeaderValidationView()
         
         Dim multipartRequestHashMap As HashMap = New MultipartRequestParams(Me.getPageContext()).toHashMap()
-        Dim storeFrontInterface As StoreFrontInterface = StoreFrontFactory.getInstance(Me.getWeblisketSession().getStoreName())
-        Dim fullPath As String = JR.str(URLGLOBALS.getWebappPath()) & JR.str(storeFrontInterface.getCurrentHostNamePath()) & JR.str(Me.f_LOGOPATH)
+        Dim storeFrontInterface_ As StoreFrontInterface = StoreFrontFactory.getInstance(Me.getWeblisketSession().getStoreName())
+        Dim fullPath As String = JR.str(URLGLOBALS.getWebappPath()) & JR.str(storeFrontInterface_.getCurrentHostNamePath()) & JR.str(Me.f_LOGOPATH)
         multipartRequestHashMap.put(LogoData.getInstance().f_IMAGEPATH, fullPath)
         Me.f_heading = New HeadingValidation(multipartRequestHashMap)
         End Sub
@@ -99,7 +99,7 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Function toValidationInfoNode(ByVal document As Document) As Node
+        Public Overridable Overloads Function toValidationInfoNode(ByVal document_ As Document) As Node
         Return Nothing
         End Function
     

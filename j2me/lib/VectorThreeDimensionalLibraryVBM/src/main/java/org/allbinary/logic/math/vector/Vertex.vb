@@ -39,14 +39,14 @@ Namespace AllBinary
 
         Public Overrides Function ToString() As String
         Dim stringBuffer As StringMaker = New StringMaker()
-        Dim positionStrings As PositionStrings = PositionStrings.getInstance()
-        stringBuffer.append(positionStrings.f_X_LABEL)
+        Dim positionStrings_ As PositionStrings = PositionStrings.getInstance()
+        stringBuffer.append(positionStrings_.f_X_LABEL)
         stringBuffer.append(JR.toString(Me.f_x))
         stringBuffer.append(CommonSeps.getInstance().f_SPACE)
-        stringBuffer.append(positionStrings.f_Y_LABEL)
+        stringBuffer.append(positionStrings_.f_Y_LABEL)
         stringBuffer.append(JR.toString(Me.f_y))
         stringBuffer.append(CommonSeps.getInstance().f_SPACE)
-        stringBuffer.append(positionStrings.f_Z_LABEL)
+        stringBuffer.append(positionStrings_.f_Z_LABEL)
         stringBuffer.append(JR.toString(Me.f_z))
         Return JR.toString(stringBuffer)
         End Function

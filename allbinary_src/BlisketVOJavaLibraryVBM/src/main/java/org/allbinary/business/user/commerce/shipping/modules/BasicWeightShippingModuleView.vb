@@ -45,7 +45,7 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Function toValidationInfoNode(ByVal document As Document) As Node
+        Public Overridable Overloads Function toValidationInfoNode(ByVal document_ As Document) As Node
         Return Nothing
         End Function
     
@@ -55,11 +55,11 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Function toXmlNode(ByVal document As Document) As Node
+        Public Overridable Overloads Function toXmlNode(ByVal document_ As Document) As Node
         Try
-            Dim shippingMethodNode As Node = document.createElement(ShippingMethodData.f_NAME)
-            shippingMethodNode.appendChild(ModDomHelper.createNameValueNodes(document, ShippingMethodData.f_NAME, Me.getName()))
-            shippingMethodNode.appendChild(ModDomHelper.createNameValueNodes(document, ShippingMethodData.f_DESCRIPTION, Me.getDescription()))
+            Dim shippingMethodNode As Node = document_.createElement(ShippingMethodData.f_NAME)
+            shippingMethodNode.appendChild(ModDomHelper.createNameValueNodes(document_, ShippingMethodData.f_NAME, Me.getName()))
+            shippingMethodNode.appendChild(ModDomHelper.createNameValueNodes(document_, ShippingMethodData.f_DESCRIPTION, Me.getDescription()))
             Return shippingMethodNode
         Catch jex1 As System.Exception
             Dim jt1 As Object = JR.throwable(jex1)
@@ -78,8 +78,8 @@ Namespace AllBinary
 
         Public Overridable Overloads Function toXmlDoc() As Document
         Try
-            Dim document As Document = DomDocumentHelper.create()
-            Return document
+            Dim document_ As Document = DomDocumentHelper.create()
+            Return document_
         Catch jex2 As System.Exception
             Dim jt2 As Object = JR.throwable(jex2)
             If TypeOf jt2 Is JException Then

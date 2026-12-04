@@ -36,9 +36,9 @@ Namespace AllBinary
     
 
         Public Overloads Overrides Function getInstance() As RunnableInterface
-        Dim genericProfile As GenericProfile = (CType(Me.getConfigurationJPanel(), GenericModuleConfigurationJPanel)).getSelectedGenericProfile()
-        Dim inputAutomationActionInterface As InputAutomationActionInterface = CType(New GenericInputAutomationAction(), InputAutomationActionInterface)
-        Return CType(New GenericInputAutomationWorker(inputAutomationActionInterface, genericProfile, New NoMotionRectangleConstraints(), New NoImageComparatorConstraints()), RunnableInterface)
+        Dim genericProfile_ As GenericProfile = (CType(Me.getConfigurationJPanel(), GenericModuleConfigurationJPanel)).getSelectedGenericProfile()
+        Dim inputAutomationActionInterface_ As InputAutomationActionInterface = CType(New GenericInputAutomationAction(), InputAutomationActionInterface)
+        Return CType(New GenericInputAutomationWorker(inputAutomationActionInterface_, genericProfile_, New NoMotionRectangleConstraints(), New NoImageComparatorConstraints()), RunnableInterface)
         End Function
     End Class
 

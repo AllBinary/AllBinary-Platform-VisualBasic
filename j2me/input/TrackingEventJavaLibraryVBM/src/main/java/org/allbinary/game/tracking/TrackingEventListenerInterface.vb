@@ -22,7 +22,7 @@ Namespace AllBinary
 
     Public Interface TrackingEventListenerInterface
         Inherits EventListenerInterface
-        Overloads Sub onMovement(ByVal trackingEvent As TrackingEvent)
+        Overloads Sub onMovement(ByVal trackingEvent_ As TrackingEvent)
     End Interface
 
 End Namespace

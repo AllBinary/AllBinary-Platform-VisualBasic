@@ -42,11 +42,11 @@ Namespace AllBinary
         End Sub
     
 
-        Public Sub New(ByVal node As Node)
+        Public Sub New(ByVal node_ As Node)
             Me.jfields_LogoValidation()
         Me.f_isFile = False
-        Me.f_logoAbPath = New AbPath(DomSearchHelper.getNode(LogoData.getInstance().f_IMAGEPATH, node.getChildNodes()).getNodeValue(), StringUtil.getInstance().f_EMPTY_STRING)
-        Me.f_logoFile = DomSearchHelper.getNode(LogoData.getInstance().f_IMAGEFILENAME, node.getChildNodes()).getNodeValue()
+        Me.f_logoAbPath = New AbPath(DomSearchHelper.getNode(LogoData.getInstance().f_IMAGEPATH, node_.getChildNodes()).getNodeValue(), StringUtil.getInstance().f_EMPTY_STRING)
+        Me.f_logoFile = DomSearchHelper.getNode(LogoData.getInstance().f_IMAGEFILENAME, node_.getChildNodes()).getNodeValue()
         End Sub
     
 
@@ -77,7 +77,7 @@ Namespace AllBinary
         Public Overloads Overrides Function isValid() As Object
         Try
             Dim valid As Object = True
-            Dim fileData As FileData = FileData.getInstance()
+            Dim fileData_ As FileData = FileData.getInstance()
             If LogConfigTypes.f_LOGGING.contains(LogConfigTypeFactory.getInstance().f_VIEW) Then
                 Me.f_logUtil.putF("LogoValidation", Me, Me.f_commonStrings.f_IS_VALID)
             End If
@@ -87,7 +87,7 @@ Namespace AllBinary
                 End If
                 Return False
             End If
-            If Not (StringValidationUtil.getInstance().isValidRequired(Me.f_logoFile, fileData.f_MINLEN, fileData.f_MAXLEN)) Then
+            If Not (StringValidationUtil.getInstance().isValidRequired(Me.f_logoFile, fileData_.f_MINLEN, fileData_.f_MAXLEN)) Then
                 If LogConfigTypes.f_LOGGING.contains(LogConfigTypeFactory.getInstance().f_VIEW) Then
                     Me.f_logUtil.putF("logoFile is invalid: " & JR.str(Me.f_logoFile), Me, Me.f_commonStrings.f_IS_VALID)
                 End If
@@ -97,9 +97,9 @@ Namespace AllBinary
                 If Me.f_logoFileItem Is Nothing Then
                     Return False
                 End If
-                If (Me.f_logoFileItem.getSize() > fileData.f_MAXIMAGEFILESIZE) OrElse (Me.f_logoFileItem.getSize() < fileData.f_MINIMAGEFILESIZE) Then
+                If (Me.f_logoFileItem.getSize() > fileData_.f_MAXIMAGEFILESIZE) OrElse (Me.f_logoFileItem.getSize() < fileData_.f_MINIMAGEFILESIZE) Then
                     If LogConfigTypes.f_LOGGING.contains(LogConfigTypeFactory.getInstance().f_VIEW) Then
-                        Me.f_logUtil.putF("Image File Is Not The Right Size. " & JR.str(fileData.f_MINIMAGEFILESIZE) & "< > " & JR.str(fileData.f_MAXIMAGEFILESIZE), Me, Me.f_commonStrings.f_IS_VALID)
+                        Me.f_logUtil.putF("Image File Is Not The Right Size. " & JR.str(fileData_.f_MINIMAGEFILESIZE) & "< > " & JR.str(fileData_.f_MAXIMAGEFILESIZE), Me, Me.f_commonStrings.f_IS_VALID)
                     End If
                     Return False
                 End If
@@ -148,15 +148,15 @@ Namespace AllBinary
         End Function
     
 
-        Public Overloads Overrides Function toValidationInfoNode(ByVal document As Document) As Node
+        Public Overloads Overrides Function toValidationInfoNode(ByVal document_ As Document) As Node
         Return Nothing
         End Function
     
 
         Public Overridable Overloads Function toHashMap() As HashMap
-        Dim stringUtil As StringUtil = StringUtil.getInstance()
+        Dim stringUtil_ As StringUtil = StringUtil.getInstance()
         Dim hashMap As HashMap = StdUtil.getInstance().createHashMap()
-        hashMap.put(LogoData.getInstance().f_IMAGE, stringUtil.f_EMPTY_STRING)
+        hashMap.put(LogoData.getInstance().f_IMAGE, stringUtil_.f_EMPTY_STRING)
         If Me.f_logoFile IsNot Nothing Then
             hashMap.put(LogoData.getInstance().f_IMAGEPATH, JR.toString(Me.f_logoAbPath))
             hashMap.put(LogoData.getInstance().f_IMAGEFILENAME, Me.f_logoFile)
@@ -168,9 +168,9 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Function toXmlNode(ByVal document As Document) As Node
+        Public Overridable Overloads Function toXmlNode(ByVal document_ As Document) As Node
         Dim hashMap As HashMap = Me.toHashMap()
-        Return ModDomHelper.createNameValueNodes(document, LogoData.getInstance().f_NAME, hashMap)
+        Return ModDomHelper.createNameValueNodes(document_, LogoData.getInstance().f_NAME, hashMap)
         End Function
     
 

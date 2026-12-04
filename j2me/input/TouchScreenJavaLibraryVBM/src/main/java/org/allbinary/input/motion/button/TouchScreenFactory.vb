@@ -47,8 +47,8 @@ Namespace AllBinary
             Dim jt1 As Object = JR.throwable(jex1)
             If TypeOf jt1 Is JException Then
                 Dim e As JException = jt1
-            Dim commonStrings As CommonStrings = CommonStrings.getInstance()
-            Me.f_logUtil.put(commonStrings.f_EXCEPTION, TouchScreenFactory.f_SINGLETON, commonStrings.f_GET_INSTANCE, e)
+            Dim commonStrings_ As CommonStrings = CommonStrings.getInstance()
+            Me.f_logUtil.put(commonStrings_.f_EXCEPTION, TouchScreenFactory.f_SINGLETON, commonStrings_.f_GET_INSTANCE, e)
             Else
                 Throw
             End If
@@ -91,8 +91,8 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Sub setTouchScreenType(ByVal touchScreenType As TouchScreenType)
-        Me.f_touchScreenType = touchScreenType
+        Public Overridable Overloads Sub setTouchScreenType(ByVal touchScreenType_ As TouchScreenType)
+        Me.f_touchScreenType = touchScreenType_
         End Sub
     
 

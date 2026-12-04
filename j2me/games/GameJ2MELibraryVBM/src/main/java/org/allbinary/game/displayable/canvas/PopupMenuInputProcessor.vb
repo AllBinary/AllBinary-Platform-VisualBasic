@@ -34,16 +34,16 @@ Namespace AllBinary
         End Sub
     
 
-        Public Sub New(ByVal gameKeyEventList As BasicArrayList, ByVal playerInputId As Integer, ByVal gameCanvas As MyCanvas, ByVal rectangle As Rectangle)
+        Public Sub New(ByVal gameKeyEventList As BasicArrayList, ByVal playerInputId As Integer, ByVal gameCanvas As MyCanvas, ByVal rectangle_ As Rectangle)
             MyBase.New(gameKeyEventList, playerInputId, gameCanvas)
             Me.jfields_PopupMenuInputProcessor()
         
-        Me.f_rectangle = rectangle
+        Me.f_rectangle = rectangle_
         End Sub
     
 
-        Public Overridable Overloads Sub init(ByVal rectangle As Rectangle)
-        Me.f_rectangle = rectangle
+        Public Overridable Overloads Sub init(ByVal rectangle_ As Rectangle)
+        Me.f_rectangle = rectangle_
         End Sub
     
 
@@ -63,13 +63,13 @@ Namespace AllBinary
             Dim list As BasicArrayList = Me.getGameKeyEventList()
             Dim size As Integer = list.size()
             Dim key As Integer = 0
-            Dim gameKeyEvent As GameKeyEvent = Nothing
+            Dim gameKeyEvent_ As GameKeyEvent = Nothing
             If True Then
             Dim index As Integer = 0
             Do While index < size
-                gameKeyEvent = CType(list.f_objectArray(index), GameKeyEvent)
-                If gameKeyEvent IsNot Nothing Then
-                    key = gameKeyEvent.getKey()
+                gameKeyEvent_ = CType(list.f_objectArray(index), GameKeyEvent)
+                If gameKeyEvent_ IsNot Nothing Then
+                    key = gameKeyEvent_.getKey()
                     If Me.processInput(key) = 1 Then
                         GoTo jbreak1
                     End If
@@ -101,23 +101,23 @@ Namespace AllBinary
         Public Overridable Overloads Function processMotionInputs() As Integer
         Dim lastIndex As Integer = Me.f_motionGestureEventList.size() - 1
         If lastIndex >= 0 Then
-            Dim motionGestureEvent As MotionGestureEvent = CType(Me.f_motionGestureEventList.f_objectArray(lastIndex), MotionGestureEvent)
-            Me.processMotionInput(motionGestureEvent)
+            Dim motionGestureEvent_ As MotionGestureEvent = CType(Me.f_motionGestureEventList.f_objectArray(lastIndex), MotionGestureEvent)
+            Me.processMotionInput(motionGestureEvent_)
         End If
         Me.f_motionGestureEventList.clear()
         Return lastIndex
         End Function
     
 
-        Public Overridable Overloads Sub processMotionInput(ByVal motionGestureEvent As MotionGestureEvent)
-        If motionGestureEvent Is Nothing Then
+        Public Overridable Overloads Sub processMotionInput(ByVal motionGestureEvent_ As MotionGestureEvent)
+        If motionGestureEvent_ Is Nothing Then
             Me.f_logUtil.putF("Exception: Bug", Me, Me.f_gameInputStrings.f_PROCESS_MOTION_INPUT)
             Return
         End If
-        Dim touchMotionGestureFactory As TouchMotionGestureFactory = TouchMotionGestureFactory.getInstance()
-        Dim motionGestureInput As MotionGestureInput = motionGestureEvent.getMotionGesture()
-        If JR.same(motionGestureInput, touchMotionGestureFactory.f_RELEASED) Then
-            Dim point As GPoint = motionGestureEvent.getCurrentPoint()
+        Dim touchMotionGestureFactory_ As TouchMotionGestureFactory = TouchMotionGestureFactory.getInstance()
+        Dim motionGestureInput_ As MotionGestureInput = motionGestureEvent_.getMotionGesture()
+        If JR.same(motionGestureInput_, touchMotionGestureFactory_.f_RELEASED) Then
+            Dim point As GPoint = motionGestureEvent_.getCurrentPoint()
             Dim rectPoint As GPoint = Me.f_rectangle.getPoint()
             If Me.f_rectangleCollisionUtil.isInside(rectPoint.getX(), rectPoint.getY(), Me.f_rectangle.getMaxX() + 20, Me.f_rectangle.getMaxY(), point.getX(), point.getY()) Then
                 If Me.f_clickTimeHelper.isTimeTNT() Then

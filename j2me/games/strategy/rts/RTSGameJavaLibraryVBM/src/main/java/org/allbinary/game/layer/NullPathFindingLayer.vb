@@ -77,12 +77,12 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Sub init(ByVal geographicMapCellHistory As GeographicMapCellHistory, ByVal geographicMapCellPositionBasicArrayList As BasicArrayList)
+        Public Overridable Overloads Sub init(ByVal geographicMapCellHistory_ As GeographicMapCellHistory, ByVal geographicMapCellPositionBasicArrayList As BasicArrayList)
         Throw JR.toThrow(New JRuntimeException())
         End Sub
     
 
-        Public Overridable Overloads Function getMoveOutOfBuildAreaPath(ByVal geographicMapCellPosition As GeographicMapCellPosition) As BasicArrayList
+        Public Overridable Overloads Function getMoveOutOfBuildAreaPath(ByVal geographicMapCellPosition_ As GeographicMapCellPosition) As BasicArrayList
         Throw JR.toThrow(New JRuntimeException())
         End Function
     
@@ -92,7 +92,7 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Sub teleportTo(ByVal geographicMapCellPosition As GeographicMapCellPosition)
+        Public Overridable Overloads Sub teleportTo(ByVal geographicMapCellPosition_ As GeographicMapCellPosition)
         Throw JR.toThrow(New JRuntimeException())
         End Sub
     
@@ -132,7 +132,7 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Function buildingChase(ByVal allbinaryLayer As AllBinaryLayer, ByVal cellPosition As GeographicMapCellPosition) As Boolean
+        Public Overridable Overloads Function buildingChase(ByVal allbinaryLayer_ As AllBinaryLayer, ByVal cellPosition_ As GeographicMapCellPosition) As Boolean
         Throw JR.toThrow(New JRuntimeException())
         End Function
     

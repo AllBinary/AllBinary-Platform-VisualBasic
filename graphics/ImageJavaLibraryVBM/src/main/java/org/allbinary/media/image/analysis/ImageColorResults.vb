@@ -42,8 +42,8 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Sub setColorRange(ByVal colorRange As ColorRange)
-        Me.f_colorRange = colorRange
+        Public Overridable Overloads Sub setColorRange(ByVal colorRange_ As ColorRange)
+        Me.f_colorRange = colorRange_
         End Sub
     
 
@@ -52,8 +52,8 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Sub setColorAverage(ByVal colorAverage As ColorAverage)
-        Me.f_colorAverage = colorAverage
+        Public Overridable Overloads Sub setColorAverage(ByVal colorAverage_ As ColorAverage)
+        Me.f_colorAverage = colorAverage_
         End Sub
     End Class
 

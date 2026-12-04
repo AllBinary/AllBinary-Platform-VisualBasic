@@ -23,7 +23,7 @@ Namespace AllBinary
     Public Interface ImageActionScriptOutputInterface
         Inherits ProfileActionScriptOutputInterface
         Overloads Function getImageTypes() As ImageTypes
-        Overloads Sub setImageTypes(ByVal imageTypes As ImageTypes)
+        Overloads Sub setImageTypes(ByVal imageTypes_ As ImageTypes)
         Overloads Function isSaved() As Boolean
         Overloads Sub setSaved(ByVal saved As Boolean)
         Overloads Function isDisplay() As Boolean

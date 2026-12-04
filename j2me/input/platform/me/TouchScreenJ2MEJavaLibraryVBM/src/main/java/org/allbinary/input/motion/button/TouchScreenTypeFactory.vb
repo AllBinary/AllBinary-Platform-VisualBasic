@@ -34,8 +34,8 @@ Namespace AllBinary
     
 
         Public Sub New()
-        Dim touchScreenFactory As TouchScreenFactory = TouchScreenFactory.getInstance()
-        touchScreenFactory.setTouch(True)
+        Dim touchScreenFactory_ As TouchScreenFactory = TouchScreenFactory.getInstance()
+        touchScreenFactory_.setTouch(True)
         End Sub
     End Class
 

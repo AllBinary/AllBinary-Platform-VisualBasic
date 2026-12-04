@@ -34,16 +34,16 @@ Namespace AllBinary
     
 
         Public Shared Overloads Function getInstance(ByVal abeClientInformation As AbeClientInformationInterface, ByVal factoryName As String, ByVal className As String, ByVal hashMap As HashMap, ByVal httpServletRequest As HttpServletRequest) As Object
-        Dim logUtil As LogUtil = LogUtil.getInstance()
+        Dim logUtil_ As LogUtil = LogUtil.getInstance()
         Try
             Dim params As Object() = New Object((2) - 1) {}
             Dim classes As String() = New String((2) - 1) {}
-            Dim abeFactory As AbeFactory = AbeFactory.getInstance()
+            Dim abeFactory_ As AbeFactory = AbeFactory.getInstance()
             classes(0) = JR.getClass(hashMap)
-            classes(1) = abeFactory.getClass(abeClientInformation, "javax.servlet.http.HttpServletRequest")
+            classes(1) = abeFactory_.getClass(abeClientInformation, "javax.servlet.http.HttpServletRequest")
             params(0) = CObj(hashMap)
             params(1) = CObj(httpServletRequest)
-            Dim anyType As Object = abeFactory.getInstance(abeClientInformation, className, classes, params)
+            Dim anyType As Object = abeFactory_.getInstance(abeClientInformation, className, classes, params)
             Return anyType
         Catch jex1 As System.Exception
             Dim jt1 As Object = JR.throwable(jex1)
@@ -51,14 +51,14 @@ Namespace AllBinary
                 Dim e As LicensingException = jt1
             Dim [error] As String = "Failed To Get Instance Args: HashMap=" & JR.str(JR.toString(hashMap)) & " HttpServletRequest=" & JR.str(httpServletRequest)
             If LogConfigTypes.f_LOGGING.contains(LogConfigTypeFactory.getInstance().f_TAGHELPERFACTORYERROR) Then
-                logUtil.put([error], JR.str(factoryName) & "->HelperFactory", "getInstance(String, String, HashMap, PageContext)", e)
+                logUtil_.put([error], JR.str(factoryName) & "->HelperFactory", "getInstance(String, String, HashMap, PageContext)", e)
             End If
             Throw JR.toThrow(e)
             ElseIf TypeOf jt1 Is JException Then
                 Dim e As JException = jt1
             Dim [error] As String = "Failed To Get Instance"
             If LogConfigTypes.f_LOGGING.contains(LogConfigTypeFactory.getInstance().f_TAGHELPERFACTORYERROR) Then
-                logUtil.put([error], JR.str(factoryName) & "->HelperFactory", "getInstance(String, String, HashMap, PageContext)", e)
+                logUtil_.put([error], JR.str(factoryName) & "->HelperFactory", "getInstance(String, String, HashMap, PageContext)", e)
             End If
             Return Nothing
             Else
@@ -69,16 +69,16 @@ Namespace AllBinary
     
 
         Public Shared Overloads Function getInstance(ByVal abeClientInformation As AbeClientInformationInterface, ByVal factoryName As String, ByVal className As String, ByVal hashMap As HashMap, ByVal pageContext As PageContext) As Object
-        Dim logUtil As LogUtil = LogUtil.getInstance()
+        Dim logUtil_ As LogUtil = LogUtil.getInstance()
         Try
             Dim params As Object() = New Object((2) - 1) {}
             Dim classes As String() = New String((2) - 1) {}
-            Dim abeFactory As AbeFactory = AbeFactory.getInstance()
+            Dim abeFactory_ As AbeFactory = AbeFactory.getInstance()
             classes(0) = JR.getClass(hashMap)
-            classes(1) = abeFactory.getClass(abeClientInformation, "javax.servlet.jsp.PageContext")
+            classes(1) = abeFactory_.getClass(abeClientInformation, "javax.servlet.jsp.PageContext")
             params(0) = CObj(hashMap)
             params(1) = CObj(pageContext)
-            Dim anyType As Object = abeFactory.getInstance(abeClientInformation, className, classes, params)
+            Dim anyType As Object = abeFactory_.getInstance(abeClientInformation, className, classes, params)
             Return anyType
         Catch jex2 As System.Exception
             Dim jt2 As Object = JR.throwable(jex2)
@@ -86,14 +86,14 @@ Namespace AllBinary
                 Dim e As LicensingException = jt2
             If LogConfigTypes.f_LOGGING.contains(LogConfigTypeFactory.getInstance().f_TAGHELPERFACTORYERROR) Then
                 Dim [error] As String = "Failed To Get Instance Args: HashMap=" & JR.str(JR.toString(hashMap)) & " PageContext=" & JR.str(pageContext)
-                logUtil.put([error], JR.str(factoryName) & "->HelperFactory", "getInstance(String, String, HashMap, PageContext)", e)
+                logUtil_.put([error], JR.str(factoryName) & "->HelperFactory", "getInstance(String, String, HashMap, PageContext)", e)
             End If
             Throw JR.toThrow(e)
             ElseIf TypeOf jt2 Is JException Then
                 Dim e As JException = jt2
             If LogConfigTypes.f_LOGGING.contains(LogConfigTypeFactory.getInstance().f_TAGHELPERFACTORYERROR) Then
-                Dim commonStrings As CommonStrings = CommonStrings.getInstance()
-                logUtil.put(commonStrings.f_EXCEPTION, JR.str(factoryName) & "->HelperFactory", "getInstance(String, String, HashMap, PageContext)", e)
+                Dim commonStrings_ As CommonStrings = CommonStrings.getInstance()
+                logUtil_.put(commonStrings_.f_EXCEPTION, JR.str(factoryName) & "->HelperFactory", "getInstance(String, String, HashMap, PageContext)", e)
             End If
             Return Nothing
             Else
@@ -104,18 +104,18 @@ Namespace AllBinary
     
 
         Public Shared Overloads Function getInstance(ByVal abeClientInformation As AbeClientInformationInterface, ByVal factoryName As String, ByVal className As String, ByVal hashMap As HashMap, ByVal specialhashMap As HashMap, ByVal pageContext As PageContext) As Object
-        Dim logUtil As LogUtil = LogUtil.getInstance()
+        Dim logUtil_ As LogUtil = LogUtil.getInstance()
         Try
             Dim params As Object() = New Object((3) - 1) {}
             Dim classes As String() = New String((3) - 1) {}
-            Dim abeFactory As AbeFactory = AbeFactory.getInstance()
+            Dim abeFactory_ As AbeFactory = AbeFactory.getInstance()
             classes(0) = JR.getClass(hashMap)
             classes(1) = JR.getClass(specialhashMap)
-            classes(2) = abeFactory.getClass(abeClientInformation, "javax.servlet.jsp.PageContext")
+            classes(2) = abeFactory_.getClass(abeClientInformation, "javax.servlet.jsp.PageContext")
             params(0) = CObj(hashMap)
             params(1) = CObj(specialhashMap)
             params(2) = CObj(pageContext)
-            Dim anyType As Object = abeFactory.getInstance(abeClientInformation, className, classes, params)
+            Dim anyType As Object = abeFactory_.getInstance(abeClientInformation, className, classes, params)
             Return anyType
         Catch jex3 As System.Exception
             Dim jt3 As Object = JR.throwable(jex3)
@@ -123,14 +123,14 @@ Namespace AllBinary
                 Dim e As LicensingException = jt3
             If LogConfigTypes.f_LOGGING.contains(LogConfigTypeFactory.getInstance().f_TAGHELPERFACTORYERROR) Then
                 Dim [error] As String = "Failed To Get Instance Args: HashMap=" & JR.str(JR.toString(hashMap)) & " PageContext=" & JR.str(pageContext)
-                logUtil.put([error], JR.str(factoryName) & "->HelperFactory", "getInstance(String, String, HashMap, PageContext)", e)
+                logUtil_.put([error], JR.str(factoryName) & "->HelperFactory", "getInstance(String, String, HashMap, PageContext)", e)
             End If
             Throw JR.toThrow(e)
             ElseIf TypeOf jt3 Is JException Then
                 Dim e As JException = jt3
             If LogConfigTypes.f_LOGGING.contains(LogConfigTypeFactory.getInstance().f_TAGHELPERFACTORYERROR) Then
-                Dim commonStrings As CommonStrings = CommonStrings.getInstance()
-                logUtil.put(commonStrings.f_EXCEPTION, JR.str(factoryName) & "->HelperFactory", "getInstance(String, String, HashMap, PageContext)", e)
+                Dim commonStrings_ As CommonStrings = CommonStrings.getInstance()
+                logUtil_.put(commonStrings_.f_EXCEPTION, JR.str(factoryName) & "->HelperFactory", "getInstance(String, String, HashMap, PageContext)", e)
             End If
             Return Nothing
             Else
@@ -141,7 +141,7 @@ Namespace AllBinary
     
 
         Public Shared Overloads Function getInstance(ByVal abeClientInformation As AbeClientInformationInterface, ByVal factoryName As String, ByVal className As String) As Object
-        Dim logUtil As LogUtil = LogUtil.getInstance()
+        Dim logUtil_ As LogUtil = LogUtil.getInstance()
         Try
             Dim anyType As Object = AbeFactory.getInstance().getInstance(abeClientInformation, className)
             Return anyType
@@ -150,15 +150,15 @@ Namespace AllBinary
             If TypeOf jt4 Is LicensingException Then
                 Dim e As LicensingException = jt4
             If LogConfigTypes.f_LOGGING.contains(LogConfigTypeFactory.getInstance().f_TAGHELPERFACTORYERROR) Then
-                Dim commonStrings As CommonStrings = CommonStrings.getInstance()
-                logUtil.put(commonStrings.f_EXCEPTION, JR.str(factoryName) & "->HelperFactory", "getInstance(String, String, HashMap, PageContext)", e)
+                Dim commonStrings_ As CommonStrings = CommonStrings.getInstance()
+                logUtil_.put(commonStrings_.f_EXCEPTION, JR.str(factoryName) & "->HelperFactory", "getInstance(String, String, HashMap, PageContext)", e)
             End If
             Throw JR.toThrow(e)
             ElseIf TypeOf jt4 Is JException Then
                 Dim e As JException = jt4
             If LogConfigTypes.f_LOGGING.contains(LogConfigTypeFactory.getInstance().f_TAGHELPERFACTORYERROR) Then
-                Dim commonStrings As CommonStrings = CommonStrings.getInstance()
-                logUtil.put(commonStrings.f_EXCEPTION, JR.str(factoryName) & "->HelperFactory", "getInstance(String, String, HashMap, PageContext)", e)
+                Dim commonStrings_ As CommonStrings = CommonStrings.getInstance()
+                logUtil_.put(commonStrings_.f_EXCEPTION, JR.str(factoryName) & "->HelperFactory", "getInstance(String, String, HashMap, PageContext)", e)
             End If
             Return Nothing
             Else

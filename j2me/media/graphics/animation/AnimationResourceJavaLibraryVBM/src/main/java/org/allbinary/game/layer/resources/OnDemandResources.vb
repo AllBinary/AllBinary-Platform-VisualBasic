@@ -46,7 +46,7 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Function initAt(ByVal imageCache As ImageCache, ByVal resourceAnimationInterfaceFactoryInterfaceFactory As BaseResourceAnimationInterfaceFactoryInterfaceFactory, ByVal portion As Integer, ByVal loadingString As String, ByVal index As Integer) As Integer
+        Public Overridable Overloads Function initAt(ByVal imageCache_ As ImageCache, ByVal resourceAnimationInterfaceFactoryInterfaceFactory As BaseResourceAnimationInterfaceFactoryInterfaceFactory, ByVal portion As Integer, ByVal loadingString As String, ByVal index As Integer) As Integer
         Return 0
         End Function
     End Class

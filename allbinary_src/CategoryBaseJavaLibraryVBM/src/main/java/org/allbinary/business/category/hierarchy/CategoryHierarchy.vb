@@ -64,13 +64,13 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Sub setParent(ByVal categoryInterface As CategoryInterface)
-        Me.f_parentCategoryInterface = categoryInterface
+        Public Overridable Overloads Sub setParent(ByVal categoryInterface_ As CategoryInterface)
+        Me.f_parentCategoryInterface = categoryInterface_
         End Sub
     
 
-        Public Overridable Overloads Sub setRoot(ByVal categoryInterface As CategoryInterface)
-        Me.f_rootCategoryInterface = categoryInterface
+        Public Overridable Overloads Sub setRoot(ByVal categoryInterface_ As CategoryInterface)
+        Me.f_rootCategoryInterface = categoryInterface_
         End Sub
     
 

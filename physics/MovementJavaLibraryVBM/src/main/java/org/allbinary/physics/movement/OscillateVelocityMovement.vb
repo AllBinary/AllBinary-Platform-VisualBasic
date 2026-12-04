@@ -36,8 +36,8 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overloads Overrides Sub process(ByVal layer As AllBinaryGameLayer)
-        MyBase.process(layer)
+        Public Overloads Overrides Sub process(ByVal layer_ As AllBinaryGameLayer)
+        MyBase.process(layer_)
         If Me.f_oscillate < Me.f_oscillateMin Then
             Me.f_oscillatePositive = True
         ElseIf Me.f_oscillate > Me.f_oscillateMax Then

@@ -28,8 +28,8 @@ Namespace AllBinary
         Public Const f_FRAMES As String = "frames"
     
 
-        Public Sub New(ByVal document As Document)
-        Dim workAreaNodeList As NodeList = document.getElementsByTagName(WorkAreaDom.f_WORKAREA)
+        Public Sub New(ByVal document_ As Document)
+        Dim workAreaNodeList As NodeList = document_.getElementsByTagName(WorkAreaDom.f_WORKAREA)
         If workAreaNodeList IsNot Nothing Then
             Dim numberOfworkAreas As Integer = workAreaNodeList.getLength()
             If numberOfworkAreas = 1 Then

@@ -44,10 +44,10 @@ Namespace AllBinary
         Dim storeName As String = CType(propertiesHashMap.[get](StoreFrontData.getInstance().f_NAME), String)
         Dim xslFile As String = CType(propertiesHashMap.[get](TransformInfoData.getInstance().f_TEMPLATEFILENAME), String)
         If storeName IsNot Nothing Then
-            Dim storeFrontInterface As StoreFrontInterface = StoreFrontFactory.getInstance(storeName)
+            Dim storeFrontInterface_ As StoreFrontInterface = StoreFrontFactory.getInstance(storeName)
             Dim contentType As String = AcceptableResponseGenerator.getInstance().[get](Me.f_request)
-            Dim searchParams As SearchParams = New SearchParams(Me.f_request)
-            Me.f_searchRequest = New SearchRequest(storeFrontInterface, searchParams, xslFile, contentType, propertiesHashMap, pageContext)
+            Dim searchParams_ As SearchParams = New SearchParams(Me.f_request)
+            Me.f_searchRequest = New SearchRequest(storeFrontInterface_, searchParams_, xslFile, contentType, propertiesHashMap, pageContext)
         End If
         Me.getFormData()
         End Sub
@@ -60,8 +60,8 @@ Namespace AllBinary
 
         Public Overridable Overloads Function viewSummary() As String
         Try
-            Dim inventoryViewSearchInterface As InventoryViewSearchInterface = InventoryViewFactory.getInstance(Me.f_searchRequest)
-            Dim result As String = inventoryViewSearchInterface.getProduct(Me.f_id)
+            Dim inventoryViewSearchInterface_ As InventoryViewSearchInterface = InventoryViewFactory.getInstance(Me.f_searchRequest)
+            Dim result As String = inventoryViewSearchInterface_.getProduct(Me.f_id)
             If LogConfigTypes.f_LOGGING.contains(LogConfigTypeFactory.getInstance().f_SQLTAGS) Then
                 Me.f_logUtil.putF("Successfull Inventory View Summary", Me, "viewSummary()")
             End If
@@ -84,13 +84,13 @@ Namespace AllBinary
 
         Public Overridable Overloads Function search() As String
         Try
-            Dim stringUtil As StringUtil = StringUtil.getInstance()
+            Dim stringUtil_ As StringUtil = StringUtil.getInstance()
             Dim keywords As String = CType(Me.f_searchRequest.getParams().[get]().[get](Me.f_basicItemData.f_KEYWORDS), String)
-            If (keywords Is Nothing) OrElse (JString.compareTo(keywords, stringUtil.f_EMPTY_STRING) = 0) Then
+            If (keywords Is Nothing) OrElse (JString.compareTo(keywords, stringUtil_.f_EMPTY_STRING) = 0) Then
                 Return "Please enter a keyword in the search field above the Search button."
             End If
-            Dim inventoryViewSearchInterface As InventoryViewSearchInterface = InventoryViewFactory.getInstance(Me.f_searchRequest)
-            Dim result As String = inventoryViewSearchInterface.searchSingleDynamicPage()
+            Dim inventoryViewSearchInterface_ As InventoryViewSearchInterface = InventoryViewFactory.getInstance(Me.f_searchRequest)
+            Dim result As String = inventoryViewSearchInterface_.searchSingleDynamicPage()
             If LogConfigTypes.f_LOGGING.contains(LogConfigTypeFactory.getInstance().f_SQLTAGS) Then
                 Me.f_logUtil.putF("Successful Inventory Dynamic Search", Me, "searchSingleDynamicPage()")
             End If

@@ -27,37 +27,37 @@ Namespace AllBinary
         Public f_themeVector As BasicArrayList
     
 
-        Public Sub New(ByVal transformInfoInterface As TransformInfoInterface, ByVal categoryPropertiesFactoryInterface As CategoryPropertiesFactoryInterface, ByVal level As Integer)
-            MyBase.New(categoryPropertiesFactoryInterface, level)
+        Public Sub New(ByVal transformInfoInterface_ As TransformInfoInterface, ByVal categoryPropertiesFactoryInterface_ As CategoryPropertiesFactoryInterface, ByVal level As Integer)
+            MyBase.New(categoryPropertiesFactoryInterface_, level)
         
-        Me.f_transformInfoInterface = transformInfoInterface
+        Me.f_transformInfoInterface = transformInfoInterface_
         Me.f_themeVector = New BasicArrayListD()
         End Sub
     
 
-        Public Sub New(ByVal transformInfoInterface As TransformInfoInterface, ByVal rootCategoryInterface As CategoryInterface, ByVal parentCategoryInterface As CategoryInterface, ByVal categoryPropertiesFactoryInterface As CategoryPropertiesFactoryInterface)
-            MyBase.New(rootCategoryInterface, parentCategoryInterface, categoryPropertiesFactoryInterface)
+        Public Sub New(ByVal transformInfoInterface_ As TransformInfoInterface, ByVal rootCategoryInterface As CategoryInterface, ByVal parentCategoryInterface As CategoryInterface, ByVal categoryPropertiesFactoryInterface_ As CategoryPropertiesFactoryInterface)
+            MyBase.New(rootCategoryInterface, parentCategoryInterface, categoryPropertiesFactoryInterface_)
         
-        Me.f_transformInfoInterface = transformInfoInterface
+        Me.f_transformInfoInterface = transformInfoInterface_
         Me.f_themeVector = New BasicArrayListD()
         End Sub
     
 
-        Public Sub New(ByVal transformInfoInterface As TransformInfoInterface, ByVal node As Node, ByVal categoryPropertiesFactoryInterface As CategoryPropertiesFactoryInterface, ByVal level As Integer)
-            MyBase.New(categoryPropertiesFactoryInterface, level)
+        Public Sub New(ByVal transformInfoInterface_ As TransformInfoInterface, ByVal node_ As Node, ByVal categoryPropertiesFactoryInterface_ As CategoryPropertiesFactoryInterface, ByVal level As Integer)
+            MyBase.New(categoryPropertiesFactoryInterface_, level)
         
-        Me.f_transformInfoInterface = transformInfoInterface
+        Me.f_transformInfoInterface = transformInfoInterface_
         Me.f_themeVector = New BasicArrayListD()
-        Me.addThemes(node)
+        Me.addThemes(node_)
         End Sub
     
 
-        Public Sub New(ByVal transformInfoInterface As TransformInfoInterface, ByVal node As Node, ByVal rootCategoryInterface As CategoryInterface, ByVal parentCategoryInterface As CategoryInterface, ByVal categoryPropertiesFactoryInterface As CategoryPropertiesFactoryInterface)
-            MyBase.New(rootCategoryInterface, parentCategoryInterface, categoryPropertiesFactoryInterface)
+        Public Sub New(ByVal transformInfoInterface_ As TransformInfoInterface, ByVal node_ As Node, ByVal rootCategoryInterface As CategoryInterface, ByVal parentCategoryInterface As CategoryInterface, ByVal categoryPropertiesFactoryInterface_ As CategoryPropertiesFactoryInterface)
+            MyBase.New(rootCategoryInterface, parentCategoryInterface, categoryPropertiesFactoryInterface_)
         
-        Me.f_transformInfoInterface = transformInfoInterface
+        Me.f_transformInfoInterface = transformInfoInterface_
         Me.f_themeVector = New BasicArrayListD()
-        Me.addThemes(node)
+        Me.addThemes(node_)
         End Sub
     
 
@@ -66,8 +66,8 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Sub addThemes(ByVal node As Node)
-        Dim themesNode As Node = DomSearchHelper.getNode(ThemesData.getInstance().f_NAME, node.getChildNodes())
+        Public Overridable Overloads Sub addThemes(ByVal node_ As Node)
+        Dim themesNode As Node = DomSearchHelper.getNode(ThemesData.getInstance().f_NAME, node_.getChildNodes())
         Dim nodeList As NodeList = themesNode.getChildNodes()
         If True Then
         Dim index As Integer = 0
@@ -84,8 +84,8 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Sub addTheme(ByVal themeValidation As ThemeValidation)
-        Me.f_themeVector.add(themeValidation)
+        Public Overridable Overloads Sub addTheme(ByVal themeValidation_ As ThemeValidation)
+        Me.f_themeVector.add(themeValidation_)
         End Sub
     
 

@@ -50,18 +50,18 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Function createImage(ByVal image As Image, ByVal width As Integer, ByVal height As Integer, ByVal scaleWidth As Integer, ByVal scaleHeight As Integer) As Sprite
-        Dim spriteFactory As SpriteFactory = SpriteFactory.getInstance()
-        Dim sprite As Sprite = Nothing
+        Public Overridable Overloads Function createImage(ByVal image_ As Image, ByVal width As Integer, ByVal height As Integer, ByVal scaleWidth As Integer, ByVal scaleHeight As Integer) As Sprite
+        Dim spriteFactory_ As SpriteFactory = SpriteFactory.getInstance()
+        Dim sprite_ As Sprite = Nothing
         Dim scaledImage As Image = Nothing
         If (scaleWidth <> 0) AndAlso (scaleHeight <> 0) Then
             Dim scaleX As Single = (CSng(scaleWidth)) / (CSng(width))
             Dim scaleY As Single = (CSng(scaleHeight)) / (CSng(height))
             If ((scaleX = 1.0F) AndAlso (scaleY = 1.0F)) OrElse ((scaleX = 0.0F) OrElse (scaleY = 0.0F)) Then
-                scaledImage = Me.f_openGLUtil.addImage(image)
-                sprite = spriteFactory.createSprite(scaledImage, width, height)
+                scaledImage = Me.f_openGLUtil.addImage(image_)
+                sprite_ = spriteFactory_.createSprite(scaledImage, width, height)
             Else
-                If Me.f_openGLESImageExclusionUtil.isCustomScaling(image) Then
+                If Me.f_openGLESImageExclusionUtil.isCustomScaling(image_) Then
                     Dim width2 As Integer = Me.f_j2seMath.round((scaleWidth) - 0.5F)
                     Dim height2 As Integer = Me.f_j2seMath.round((scaleHeight) - 0.5F)
                     Dim multiplesOf16Width As Integer = width2 \ 16
@@ -77,14 +77,14 @@ Namespace AllBinary
                         scaleY = scaleY * 2.35F
                     End If
                 End If
-                scaledImage = Me.f_imageScaleUtil.createImage2(Me.f_imageCache, image, scaleX, 1.0F, scaleY, 1.0F, True)
-                sprite = spriteFactory.createSprite(scaledImage, JR.d2i((width * scaleX)), JR.d2i((height * scaleY)))
+                scaledImage = Me.f_imageScaleUtil.createImage2(Me.f_imageCache, image_, scaleX, 1.0F, scaleY, 1.0F, True)
+                sprite_ = spriteFactory_.createSprite(scaledImage, JR.d2i((width * scaleX)), JR.d2i((height * scaleY)))
             End If
         Else
-            scaledImage = Me.f_openGLUtil.addImage(image)
-            sprite = spriteFactory.createSprite(scaledImage, width, height)
+            scaledImage = Me.f_openGLUtil.addImage(image_)
+            sprite_ = spriteFactory_.createSprite(scaledImage, width, height)
         End If
-        Return sprite
+        Return sprite_
         End Function
     End Class
 

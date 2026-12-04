@@ -38,14 +38,14 @@ Namespace AllBinary
     
 
         Public Overridable Overloads Function createImageWH(ByVal width As Integer, ByVal height As Integer) As Image
-        Dim image As Image = GameFeatureImageCacheFactory.getInstance().[get](JR.getClass(Me), width, height)
-        Return image
+        Dim image_ As Image = GameFeatureImageCacheFactory.getInstance().[get](JR.getClass(Me), width, height)
+        Return image_
         End Function
     
 
         Public Overridable Overloads Function createImage(ByVal width As Integer, ByVal height As Integer, ByVal maxScaleX As Single, ByVal maxScaleY As Single) As Image
-        Dim image As Image = GameFeatureImageCacheFactory.getInstance().[get](JR.getClass(Me), (JR.d2i((width * maxScaleX))) + 1, (JR.d2i((height * maxScaleY))) + 1)
-        Return image
+        Dim image_ As Image = GameFeatureImageCacheFactory.getInstance().[get](JR.getClass(Me), (JR.d2i((width * maxScaleX))) + 1, (JR.d2i((height * maxScaleY))) + 1)
+        Return image_
         End Function
     End Class
 

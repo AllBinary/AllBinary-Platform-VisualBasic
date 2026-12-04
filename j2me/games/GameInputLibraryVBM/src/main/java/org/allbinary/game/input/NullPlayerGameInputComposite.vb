@@ -37,7 +37,7 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Sub processInput(ByVal layerManager As AllBinaryLayerManager)
+        Public Overridable Overloads Sub processInput(ByVal layerManager_ As AllBinaryLayerManager)
         End Sub
     
 

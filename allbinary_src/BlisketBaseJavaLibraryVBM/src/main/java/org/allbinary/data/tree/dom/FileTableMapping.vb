@@ -25,8 +25,8 @@ Namespace AllBinary
         Public f_file As AbFile
     
 
-        Public Sub New(ByVal file As AbFile)
-        Me.f_file = file
+        Public Sub New(ByVal file_ As AbFile)
+        Me.f_file = file_
         End Sub
     
 
@@ -49,19 +49,19 @@ Namespace AllBinary
         Public Overridable Overloads Function toHashMap() As HashMap
         Dim filePropertyHashMap As HashMap = StdUtil.getInstance().createHashMap()
         Dim pathData As AbPathData = AbPathData.getInstance()
-        Dim pathUtil As PathUtil = PathUtil.getInstance()
-        Dim rootFileName As String = pathData.getNameFromPath(pathUtil.getWithoutExtension(Me.f_file.getPath()))
-        Dim fileData As FileData = FileData.getInstance()
-        filePropertyHashMap.put(fileData.f_ROOT_NAME, rootFileName)
-        filePropertyHashMap.put(fileData.f_ISFILE, JString.toString(JBoolean.valueOf(Me.f_file.isFile())))
-        filePropertyHashMap.put(fileData.f_ISDIRECTORY, JString.toString(JBoolean.valueOf(Me.f_file.isDirectory())))
-        filePropertyHashMap.put(fileData.f_ISHIDDEN, JString.toString(JBoolean.valueOf(Me.f_file.isHidden())))
-        filePropertyHashMap.put(fileData.f_ISABSOLUTE, JString.toString(JBoolean.valueOf(Me.f_file.isAbsolute())))
-        filePropertyHashMap.put(fileData.f_ABSOLUTE_PATH, Me.f_file.getAbsolutePath())
-        filePropertyHashMap.put(fileData.f_CANONICAL_PATH, Me.f_file.getCanonicalPath())
-        filePropertyHashMap.put(fileData.f_NAME, Me.f_file.getName())
-        filePropertyHashMap.put(fileData.f_PARENT, Me.f_file.getParent())
-        filePropertyHashMap.put(fileData.f_PATH, Me.f_file.getPath())
+        Dim pathUtil_ As PathUtil = PathUtil.getInstance()
+        Dim rootFileName As String = pathData.getNameFromPath(pathUtil_.getWithoutExtension(Me.f_file.getPath()))
+        Dim fileData_ As FileData = FileData.getInstance()
+        filePropertyHashMap.put(fileData_.f_ROOT_NAME, rootFileName)
+        filePropertyHashMap.put(fileData_.f_ISFILE, JString.toString(JBoolean.valueOf(Me.f_file.isFile())))
+        filePropertyHashMap.put(fileData_.f_ISDIRECTORY, JString.toString(JBoolean.valueOf(Me.f_file.isDirectory())))
+        filePropertyHashMap.put(fileData_.f_ISHIDDEN, JString.toString(JBoolean.valueOf(Me.f_file.isHidden())))
+        filePropertyHashMap.put(fileData_.f_ISABSOLUTE, JString.toString(JBoolean.valueOf(Me.f_file.isAbsolute())))
+        filePropertyHashMap.put(fileData_.f_ABSOLUTE_PATH, Me.f_file.getAbsolutePath())
+        filePropertyHashMap.put(fileData_.f_CANONICAL_PATH, Me.f_file.getCanonicalPath())
+        filePropertyHashMap.put(fileData_.f_NAME, Me.f_file.getName())
+        filePropertyHashMap.put(fileData_.f_PARENT, Me.f_file.getParent())
+        filePropertyHashMap.put(fileData_.f_PATH, Me.f_file.getPath())
         Return filePropertyHashMap
         End Function
 

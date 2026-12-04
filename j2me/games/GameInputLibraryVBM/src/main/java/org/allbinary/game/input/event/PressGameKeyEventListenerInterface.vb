@@ -22,7 +22,7 @@ Namespace AllBinary
 
     Public Interface PressGameKeyEventListenerInterface
         Inherits EventListenerInterface
-        Overloads Sub onPressGameKeyEvent(ByVal gameKeyEvent As GameKeyEvent)
+        Overloads Sub onPressGameKeyEvent(ByVal gameKeyEvent_ As GameKeyEvent)
     End Interface
 
 End Namespace

@@ -56,9 +56,9 @@ Namespace AllBinary
             Dim jt1 As Object = JR.throwable(jex1)
             If TypeOf jt1 Is JException Then
                 Dim e As JException = jt1
-            Dim commonStrings As CommonStrings = CommonStrings.getInstance()
+            Dim commonStrings_ As CommonStrings = CommonStrings.getInstance()
             If LogConfigTypes.f_LOGGING.contains(LogConfigTypeFactory.getInstance().f_SQLTAGSERROR) Then
-                Me.f_logUtil.put(commonStrings.f_EXCEPTION, Me, "forward()", e)
+                Me.f_logUtil.put(commonStrings_.f_EXCEPTION, Me, "forward()", e)
             End If
             Else
                 Throw
@@ -68,10 +68,10 @@ Namespace AllBinary
     
 
         Public Overloads Function getParams() As String
-        Dim commonSeps As CommonSeps = CommonSeps.getInstance()
-        Dim AMP As String = commonSeps.f_AMPERSAND
-        Dim QUESTION As String = commonSeps.f_QUESTION
-        Dim EQUALS As String = commonSeps.f_EQUALS
+        Dim commonSeps_ As CommonSeps = CommonSeps.getInstance()
+        Dim AMP As String = commonSeps_.f_AMPERSAND
+        Dim QUESTION As String = commonSeps_.f_QUESTION
+        Dim EQUALS As String = commonSeps_.f_EQUALS
         Dim hashMap As HashMap = Me.f_requestMapInterface.getRequestHashMap()
         Dim stringBuffer As StringMaker = New StringMaker()
         Dim size As Integer = Me.f_paramVector.size()

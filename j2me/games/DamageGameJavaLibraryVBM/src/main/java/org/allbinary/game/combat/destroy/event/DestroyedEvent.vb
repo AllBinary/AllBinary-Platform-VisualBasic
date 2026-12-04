@@ -49,8 +49,8 @@ Namespace AllBinary
         End Function
     
 
-        Public Overloads Sub setAllBinaryGameCanvas(ByVal allBinaryGameCanvas As AllBinaryGameCanvas)
-        Me.f_allBinaryGameCanvas = allBinaryGameCanvas
+        Public Overloads Sub setAllBinaryGameCanvas(ByVal allBinaryGameCanvas_ As AllBinaryGameCanvas)
+        Me.f_allBinaryGameCanvas = allBinaryGameCanvas_
         End Sub
     
 

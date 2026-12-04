@@ -33,9 +33,9 @@ Namespace AllBinary
         Public Sub New(ByVal hashMap As HashMap, ByVal pageContext As PageContext)
             Me.jfields_DownloadItemsRequestHelper()
         Dim inventoryTag As HelperTag = CType(hashMap.[get](AbTagData.f_PARENT), HelperTag)
-        Dim inventoryItemViewParentTagHelper As InventoryItemViewParentTagHelper = InventoryItemViewParentTagHelper.getInstance()
-        Dim downloadableInventoryItemView As DownloadableInventoryItemView = inventoryItemViewParentTagHelper.getDownloadableInventoryItemView(inventoryTag)
-        Me.f_downloadableItem = downloadableInventoryItemView.getDownloadableItem()
+        Dim inventoryItemViewParentTagHelper_ As InventoryItemViewParentTagHelper = InventoryItemViewParentTagHelper.getInstance()
+        Dim downloadableInventoryItemView_ As DownloadableInventoryItemView = inventoryItemViewParentTagHelper_.getDownloadableInventoryItemView(inventoryTag)
+        Me.f_downloadableItem = downloadableInventoryItemView_.getDownloadableItem()
         End Sub
     
 

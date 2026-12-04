@@ -58,8 +58,8 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Sub setTagHelperFactory(ByVal tagHelperFactoryInterface As TagHelperFactoryInterface)
-        Me.f_tagHelperFactoryInterface = tagHelperFactoryInterface
+        Public Overridable Overloads Sub setTagHelperFactory(ByVal tagHelperFactoryInterface_ As TagHelperFactoryInterface)
+        Me.f_tagHelperFactoryInterface = tagHelperFactoryInterface_
         End Sub
     
 
@@ -68,8 +68,8 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Sub setTagRequestHelperFactory(ByVal tagHelperFactoryInterface As TagHelperFactoryInterface)
-        Me.f_tagRequestHelperFactoryInterface = tagHelperFactoryInterface
+        Public Overridable Overloads Sub setTagRequestHelperFactory(ByVal tagHelperFactoryInterface_ As TagHelperFactoryInterface)
+        Me.f_tagRequestHelperFactoryInterface = tagHelperFactoryInterface_
         End Sub
     
 
@@ -102,8 +102,8 @@ Namespace AllBinary
         Try
             Dim anyType As Object = Me.getTagHelperFactoryInterface().getInstance(Me.getPropertiesHashMap(), Me.f_pageContext)
             Dim addressHelperClass As String = JR.getClass(anyType)
-            Dim method As Method = addressHelperClass.getMethod("drop", Nothing)
-            Dim result As String = CType(method.invoke(anyType, Nothing), String)
+            Dim method_ As Method = addressHelperClass.getMethod("drop", Nothing)
+            Dim result As String = CType(method_.invoke(anyType, Nothing), String)
             Return result
         Catch jex1 As System.Exception
             Dim jt1 As Object = JR.throwable(jex1)
@@ -125,8 +125,8 @@ Namespace AllBinary
         Try
             Dim anyType As Object = Me.getTagHelperFactoryInterface().getInstance(Me.getPropertiesHashMap(), Me.f_pageContext)
             Dim addressHelperClass As String = JR.getClass(anyType)
-            Dim method As Method = addressHelperClass.getMethod("create", Nothing)
-            Dim result As String = CType(method.invoke(anyType, Nothing), String)
+            Dim method_ As Method = addressHelperClass.getMethod("create", Nothing)
+            Dim result As String = CType(method_.invoke(anyType, Nothing), String)
             Return result
         Catch jex2 As System.Exception
             Dim jt2 As Object = JR.throwable(jex2)
@@ -148,8 +148,8 @@ Namespace AllBinary
         Try
             Dim anyType As Object = Me.getTagHelperFactoryInterface().getInstance(Me.getPropertiesHashMap(), Me.f_pageContext)
             Dim addressHelperClass As String = JR.getClass(anyType)
-            Dim method As Method = addressHelperClass.getMethod("restore", Nothing)
-            Dim result As String = CType(method.invoke(anyType, Nothing), String)
+            Dim method_ As Method = addressHelperClass.getMethod("restore", Nothing)
+            Dim result As String = CType(method_.invoke(anyType, Nothing), String)
             Return result
         Catch jex3 As System.Exception
             Dim jt3 As Object = JR.throwable(jex3)
@@ -171,8 +171,8 @@ Namespace AllBinary
         Try
             Dim anyType As Object = Me.getTagHelperFactoryInterface().getInstance(Me.getPropertiesHashMap(), Me.f_pageContext)
             Dim addressHelperClass As String = JR.getClass(anyType)
-            Dim method As Method = addressHelperClass.getMethod("backup", Nothing)
-            Dim result As String = CType(method.invoke(anyType, Nothing), String)
+            Dim method_ As Method = addressHelperClass.getMethod("backup", Nothing)
+            Dim result As String = CType(method_.invoke(anyType, Nothing), String)
             Return result
         Catch jex4 As System.Exception
             Dim jt4 As Object = JR.throwable(jex4)
@@ -193,8 +193,8 @@ Namespace AllBinary
         Public Overridable Overloads Function insert() As String
         Try
             Dim helperClass As String = JR.getClass(Me.f_requestObject)
-            Dim method As Method = helperClass.getMethod("insert", Nothing)
-            Dim result As String = CType(method.invoke(Me.f_requestObject, Nothing), String)
+            Dim method_ As Method = helperClass.getMethod("insert", Nothing)
+            Dim result As String = CType(method_.invoke(Me.f_requestObject, Nothing), String)
             Return result
         Catch jex5 As System.Exception
             Dim jt5 As Object = JR.throwable(jex5)
@@ -215,8 +215,8 @@ Namespace AllBinary
         Public Overridable Overloads Function delete() As String
         Try
             Dim helperClass As String = JR.getClass(Me.f_requestObject)
-            Dim method As Method = helperClass.getMethod(Me.f_commonStrings.f_delete_u0, Nothing)
-            Dim result As String = CType(method.invoke(Me.f_requestObject, Nothing), String)
+            Dim method_ As Method = helperClass.getMethod(Me.f_commonStrings.f_delete_u0, Nothing)
+            Dim result As String = CType(method_.invoke(Me.f_requestObject, Nothing), String)
             Return result
         Catch jex6 As System.Exception
             Dim jt6 As Object = JR.throwable(jex6)
@@ -237,8 +237,8 @@ Namespace AllBinary
         Public Overridable Overloads Function update() As String
         Try
             Dim helperClass As String = JR.getClass(Me.f_requestObject)
-            Dim method As Method = helperClass.getMethod("update", Nothing)
-            Dim result As String = CType(method.invoke(Me.f_requestObject, Nothing), String)
+            Dim method_ As Method = helperClass.getMethod("update", Nothing)
+            Dim result As String = CType(method_.invoke(Me.f_requestObject, Nothing), String)
             Return result
         Catch jex7 As System.Exception
             Dim jt7 As Object = JR.throwable(jex7)

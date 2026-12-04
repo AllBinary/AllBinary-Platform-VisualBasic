@@ -46,11 +46,11 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Function getDecryptedInputStream(ByVal inputStream As InputStream, ByVal cryptInterface As CryptInterface) As InputStream
+        Public Overridable Overloads Function getDecryptedInputStream(ByVal inputStream_ As InputStream, ByVal cryptInterface_ As CryptInterface) As InputStream
         Dim buffer As ByteArrayOutputStream = New ByteArrayOutputStream()
         Dim ch As Integer = 0
         Do While True
-            ch = inputStream.read()
+            ch = inputStream_.read()
             If ch = (-1) Then
                 GoTo jbreak1
             End If
@@ -58,7 +58,7 @@ Namespace AllBinary
         jcontinue1:
         Loop
         jbreak1:
-        Dim decrypted As SByte() = cryptInterface.decrypt(buffer.toByteArray())
+        Dim decrypted As SByte() = cryptInterface_.decrypt(buffer.toByteArray())
         Dim decryptedString As String = JString.newString(decrypted)
         Dim index As Integer = JString.indexOf(decryptedString, Me.f_XML_START)
         If index > 0 Then

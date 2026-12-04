@@ -35,42 +35,42 @@ Namespace AllBinary
         End Sub
     
 
-        Public Sub New(ByVal ownerLayerInterface As AllBinaryLayer, ByVal gameInput As GameInput)
-            MyBase.New(ownerLayerInterface, gameInput)
+        Public Sub New(ByVal ownerLayerInterface As AllBinaryLayer, ByVal gameInput_ As GameInput)
+            MyBase.New(ownerLayerInterface, gameInput_)
             Me.jfields_HorizontaRotationManeuverAI()
         
-        Dim rotationAnimationInterfaceCompositeInterface As RotationAnimationInterfaceCompositeInterface = CType(Me.getOwnerLayerInterface(), RotationAnimationInterfaceCompositeInterface)
-        Me.f_rotationAnimationInterface = rotationAnimationInterfaceCompositeInterface.getRotationAnimationInterface()
-        Dim velocityInterfaceCompositeInterface As VelocityInterfaceCompositeInterface = CType(Me.getOwnerLayerInterface(), VelocityInterfaceCompositeInterface)
-        Me.f_baseVelocityInterface = velocityInterfaceCompositeInterface.getVelocityProperties()
+        Dim rotationAnimationInterfaceCompositeInterface_ As RotationAnimationInterfaceCompositeInterface = CType(Me.getOwnerLayerInterface(), RotationAnimationInterfaceCompositeInterface)
+        Me.f_rotationAnimationInterface = rotationAnimationInterfaceCompositeInterface_.getRotationAnimationInterface()
+        Dim velocityInterfaceCompositeInterface_ As VelocityInterfaceCompositeInterface = CType(Me.getOwnerLayerInterface(), VelocityInterfaceCompositeInterface)
+        Me.f_baseVelocityInterface = velocityInterfaceCompositeInterface_.getVelocityProperties()
         Me.f_velocityInterface = CType(Me.f_baseVelocityInterface, VelocityInterface)
-        Dim rotationAnimationInterface As RotationAnimationInterface = CType(Me.f_rotationAnimationInterface, RotationAnimationInterface)
-        Dim angleIncrementInfo As AngleIncrementInfo = rotationAnimationInterface.getAngleInfoP().getAngleIncrementInfo()
-        rotationAnimationInterfaceCompositeInterface.setFrame(angleIncrementInfo.f_RIGHT_FRAME.intValue())
+        Dim rotationAnimationInterface_ As RotationAnimationInterface = CType(Me.f_rotationAnimationInterface, RotationAnimationInterface)
+        Dim angleIncrementInfo_ As AngleIncrementInfo = rotationAnimationInterface_.getAngleInfoP().getAngleIncrementInfo()
+        rotationAnimationInterfaceCompositeInterface_.setFrame(angleIncrementInfo_.f_RIGHT_FRAME.intValue())
         End Sub
     
 
         Public Overridable Overloads Sub transition()
-        Dim rotationAnimationInterface As RotationAnimationInterface = CType(Me.f_rotationAnimationInterface, RotationAnimationInterface)
-        Dim angleIncrementInfo As AngleIncrementInfo = rotationAnimationInterface.getAngleInfoP().getAngleIncrementInfo()
-        Dim rotationAnimationInterfaceCompositeInterface As RotationAnimationInterfaceCompositeInterface = CType(Me.getOwnerLayerInterface(), RotationAnimationInterfaceCompositeInterface)
-        rotationAnimationInterfaceCompositeInterface.setFrame(angleIncrementInfo.f_RIGHT_FRAME.intValue())
-        Dim allbinaryLayer As AllBinaryLayer = Me.getOwnerLayerInterface()
-        allbinaryLayer.setPosition(allbinaryLayer.getXP(), 1, allbinaryLayer.getZP())
+        Dim rotationAnimationInterface_ As RotationAnimationInterface = CType(Me.f_rotationAnimationInterface, RotationAnimationInterface)
+        Dim angleIncrementInfo_ As AngleIncrementInfo = rotationAnimationInterface_.getAngleInfoP().getAngleIncrementInfo()
+        Dim rotationAnimationInterfaceCompositeInterface_ As RotationAnimationInterfaceCompositeInterface = CType(Me.getOwnerLayerInterface(), RotationAnimationInterfaceCompositeInterface)
+        rotationAnimationInterfaceCompositeInterface_.setFrame(angleIncrementInfo_.f_RIGHT_FRAME.intValue())
+        Dim allbinaryLayer_ As AllBinaryLayer = Me.getOwnerLayerInterface()
+        allbinaryLayer_.setPosition(allbinaryLayer_.getXP(), 1, allbinaryLayer_.getZP())
         End Sub
     
 
-        Public Overloads Overrides Sub processAI(ByVal allBinaryLayerManager As AllBinaryLayerManager)
-        Dim rotationAnimationInterface As RotationAnimationInterface = (CType(Me.f_rotationAnimationInterface, RotationAnimationInterface))
-        Dim angleIncrementInfo As AngleIncrementInfo = rotationAnimationInterface.getAngleInfoP().getAngleIncrementInfo()
+        Public Overloads Overrides Sub processAI(ByVal allBinaryLayerManager_ As AllBinaryLayerManager)
+        Dim rotationAnimationInterface_ As RotationAnimationInterface = (CType(Me.f_rotationAnimationInterface, RotationAnimationInterface))
+        Dim angleIncrementInfo_ As AngleIncrementInfo = rotationAnimationInterface_.getAngleInfoP().getAngleIncrementInfo()
         Dim frame As Integer = Me.f_rotationAnimationInterface.getFrame()
         Dim ownerLayerInterface As AllBinaryLayer = Me.getOwnerLayerInterface()
-        If ((ownerLayerInterface.getXP() - ownerLayerInterface.getWidth()) <= 0) AndAlso (frame = angleIncrementInfo.f_LEFT_FRAME.intValue()) Then
+        If ((ownerLayerInterface.getXP() - ownerLayerInterface.getWidth()) <= 0) AndAlso (frame = angleIncrementInfo_.f_LEFT_FRAME.intValue()) Then
             Me.reverse()
             Me.drop()
         End If
         Dim displayInfo As DisplayInfoSingleton = DisplayInfoSingleton.getInstance()
-        If ((ownerLayerInterface.getX2() + ownerLayerInterface.getWidth()) > displayInfo.getLastWidth()) AndAlso (frame = angleIncrementInfo.f_RIGHT_FRAME.intValue()) Then
+        If ((ownerLayerInterface.getX2() + ownerLayerInterface.getWidth()) > displayInfo.getLastWidth()) AndAlso (frame = angleIncrementInfo_.f_RIGHT_FRAME.intValue()) Then
             Me.reverse()
             Me.accelerate()
             Me.drop()
@@ -81,25 +81,25 @@ Namespace AllBinary
             Me.f_velocityInterface.limitMaxXYVelocity(Me.f_velocityInterface.getMaxForwardVelocity() \ Me.f_currentSpeedDivisor)
         End If
         Me.f_circularIndexUtil.[next]()
-        If frame = angleIncrementInfo.f_LEFT_FRAME.intValue() Then
+        If frame = angleIncrementInfo_.f_LEFT_FRAME.intValue() Then
             MyBase.processKeyAI(Canvas.f_KEY_NUM0)
-        ElseIf frame = angleIncrementInfo.f_RIGHT_FRAME.intValue() Then
+        ElseIf frame = angleIncrementInfo_.f_RIGHT_FRAME.intValue() Then
             MyBase.processKeyAI(Canvas.f_KEY_POUND)
         End If
         End Sub
     
 
         Public Overridable Overloads Sub reverse()
-        Dim rotationAnimationInterface As RotationAnimationInterface = CType(Me.f_rotationAnimationInterface, RotationAnimationInterface)
-        Dim angleIncrementInfo As AngleIncrementInfo = rotationAnimationInterface.getAngleInfoP().getAngleIncrementInfo()
+        Dim rotationAnimationInterface_ As RotationAnimationInterface = CType(Me.f_rotationAnimationInterface, RotationAnimationInterface)
+        Dim angleIncrementInfo_ As AngleIncrementInfo = rotationAnimationInterface_.getAngleInfoP().getAngleIncrementInfo()
         Dim frame As Integer = Me.f_rotationAnimationInterface.getFrame()
-        If frame = angleIncrementInfo.f_LEFT_FRAME.intValue() Then
-            Dim rotationAnimationInterfaceCompositeInterface As RotationAnimationInterfaceCompositeInterface = CType(Me.getOwnerLayerInterface(), RotationAnimationInterfaceCompositeInterface)
-            rotationAnimationInterfaceCompositeInterface.setFrame(angleIncrementInfo.f_RIGHT_FRAME.intValue())
+        If frame = angleIncrementInfo_.f_LEFT_FRAME.intValue() Then
+            Dim rotationAnimationInterfaceCompositeInterface_ As RotationAnimationInterfaceCompositeInterface = CType(Me.getOwnerLayerInterface(), RotationAnimationInterfaceCompositeInterface)
+            rotationAnimationInterfaceCompositeInterface_.setFrame(angleIncrementInfo_.f_RIGHT_FRAME.intValue())
             Me.f_baseVelocityInterface.zero()
-        ElseIf frame = angleIncrementInfo.f_RIGHT_FRAME.intValue() Then
-            Dim rotationAnimationInterfaceCompositeInterface As RotationAnimationInterfaceCompositeInterface = CType(Me.getOwnerLayerInterface(), RotationAnimationInterfaceCompositeInterface)
-            rotationAnimationInterfaceCompositeInterface.setFrame(angleIncrementInfo.f_LEFT_FRAME.intValue())
+        ElseIf frame = angleIncrementInfo_.f_RIGHT_FRAME.intValue() Then
+            Dim rotationAnimationInterfaceCompositeInterface_ As RotationAnimationInterfaceCompositeInterface = CType(Me.getOwnerLayerInterface(), RotationAnimationInterfaceCompositeInterface)
+            rotationAnimationInterfaceCompositeInterface_.setFrame(angleIncrementInfo_.f_LEFT_FRAME.intValue())
             Me.f_baseVelocityInterface.zero()
         End If
         End Sub

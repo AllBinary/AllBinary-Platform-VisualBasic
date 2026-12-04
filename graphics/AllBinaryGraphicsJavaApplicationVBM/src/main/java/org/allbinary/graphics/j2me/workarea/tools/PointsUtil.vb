@@ -36,8 +36,8 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Function doTransforms(ByVal pointVector As BasicArrayList, ByVal angle As Object, ByVal fulcrumPoint As GPoint) As BasicArrayList
-        Return VectorRotationGenerator.getInstance().getListAtAngle(fulcrumPoint.getX(), fulcrumPoint.getY(), pointVector, AngleFactory.getInstance().getAt(JR.intValue(angle)))
+        Public Overridable Overloads Function doTransforms(ByVal pointVector As BasicArrayList, ByVal angle_ As Object, ByVal fulcrumPoint As GPoint) As BasicArrayList
+        Return VectorRotationGenerator.getInstance().getListAtAngle(fulcrumPoint.getX(), fulcrumPoint.getY(), pointVector, AngleFactory.getInstance().getAt(JR.intValue(angle_)))
         End Function
     End Class
 

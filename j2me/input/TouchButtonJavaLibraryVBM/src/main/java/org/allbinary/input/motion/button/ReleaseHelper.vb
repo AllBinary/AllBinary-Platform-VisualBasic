@@ -24,21 +24,21 @@ Namespace AllBinary
         Public f_touchButtonRecognizer As TouchButtonRecognizer
     
 
-        Public Sub New(ByVal touchButtonRecognizer As TouchButtonRecognizer)
-        Me.f_touchButtonRecognizer = touchButtonRecognizer
+        Public Sub New(ByVal touchButtonRecognizer_ As TouchButtonRecognizer)
+        Me.f_touchButtonRecognizer = touchButtonRecognizer_
         End Sub
     
 
-        Public Overridable Overloads Sub release(ByVal touchButtonInput As TouchButtonInput, ByVal deviceId As Integer)
+        Public Overridable Overloads Sub release(ByVal touchButtonInput_ As TouchButtonInput, ByVal deviceId As Integer)
         Dim nextTouchButtonInput As TouchButtonInput = Nothing
-        Dim gameKeyEvent As GameKeyEvent = Nothing
+        Dim gameKeyEvent_ As GameKeyEvent = Nothing
         If True Then
         Dim index As Integer = Me.f_touchButtonRecognizer.f_currentlyPressedTouchButtonSingleton.size() - 1
         Do While index >= 0
             nextTouchButtonInput = Me.f_touchButtonRecognizer.f_currentlyPressedTouchButtonSingleton.[get](index)
-            gameKeyEvent = nextTouchButtonInput.getGameKeyEvent()
-            Me.f_touchButtonRecognizer.f_upGameKeyEventHandler.fireEvent(gameKeyEvent)
-            Me.f_touchButtonRecognizer.f_upGameKeyEventHandler.getInstanceForDevice(deviceId).fireEvent(gameKeyEvent)
+            gameKeyEvent_ = nextTouchButtonInput.getGameKeyEvent()
+            Me.f_touchButtonRecognizer.f_upGameKeyEventHandler.fireEvent(gameKeyEvent_)
+            Me.f_touchButtonRecognizer.f_upGameKeyEventHandler.getInstanceForDevice(deviceId).fireEvent(gameKeyEvent_)
             Me.f_touchButtonRecognizer.f_currentlyPressedTouchButtonSingleton.removeAt(index)
         jcontinue1:
             index -= 1

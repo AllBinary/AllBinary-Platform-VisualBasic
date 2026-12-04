@@ -32,7 +32,7 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overloads Overrides Function isValid(ByVal frame As Object, ByVal bufferedImage As BufferedImage, ByVal rectangle As Rectangle) As Boolean
+        Public Overloads Overrides Function isValid(ByVal frame As Object, ByVal bufferedImage As BufferedImage, ByVal rectangle_ As Rectangle) As Boolean
         Return True
         End Function
     End Class

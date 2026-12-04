@@ -72,24 +72,24 @@ Namespace AllBinary
         Loop
         End If
         jbreak1:
-        Dim features As Features = Features.getInstance()
-        Dim graphicsFeatureFactory As GraphicsFeatureFactory = GraphicsFeatureFactory.getInstance()
+        Dim features_ As Features = Features.getInstance()
+        Dim graphicsFeatureFactory_ As GraphicsFeatureFactory = GraphicsFeatureFactory.getInstance()
         Dim stringBuffer As StringMaker = New StringMaker()
         stringBuffer.append(Me.f_ANIMATION_FEATURES)
-        stringBuffer.appendboolean(features.isFeature(graphicsFeatureFactory.f_VECTOR_GRAPHICS))
+        stringBuffer.appendboolean(features_.isFeature(graphicsFeatureFactory_.f_VECTOR_GRAPHICS))
         stringBuffer.append(Me.f_IMAGE_LABEL)
-        stringBuffer.appendboolean(features.isFeature(graphicsFeatureFactory.f_IMAGE_GRAPHICS))
+        stringBuffer.appendboolean(features_.isFeature(graphicsFeatureFactory_.f_IMAGE_GRAPHICS))
         Me.f_logUtil.putF(JR.toString(stringBuffer), Me, Me.f_commonStrings.f_INIT)
-        If features.isFeature(graphicsFeatureFactory.f_IMAGE_GRAPHICS) Then
+        If features_.isFeature(graphicsFeatureFactory_.f_IMAGE_GRAPHICS) Then
             stringBuffer.delete(0, stringBuffer.length())
             stringBuffer.append(Me.f_IMAGE_GRAPHICS_ARRAY)
-            stringBuffer.appendboolean(features.isFeature(graphicsFeatureFactory.f_IMAGE_TO_ARRAY_GRAPHICS))
+            stringBuffer.appendboolean(features_.isFeature(graphicsFeatureFactory_.f_IMAGE_TO_ARRAY_GRAPHICS))
             stringBuffer.append(Me.f_IMAGE_GRAPHICS_ROTATION)
-            stringBuffer.appendboolean(features.isFeature(graphicsFeatureFactory.f_IMAGE_TO_ARRAY_GRAPHICS))
+            stringBuffer.appendboolean(features_.isFeature(graphicsFeatureFactory_.f_IMAGE_TO_ARRAY_GRAPHICS))
             stringBuffer.append(Me.f_SPRITE_QUARTER)
-            stringBuffer.appendboolean(features.isFeature(graphicsFeatureFactory.f_SPRITE_QUARTER_ROTATION_GRAPHICS))
+            stringBuffer.appendboolean(features_.isFeature(graphicsFeatureFactory_.f_SPRITE_QUARTER_ROTATION_GRAPHICS))
             stringBuffer.append(Me.f_SPRITE_FULL)
-            stringBuffer.appendboolean(features.isFeature(graphicsFeatureFactory.f_SPRITE_FULL_GRAPHICS))
+            stringBuffer.appendboolean(features_.isFeature(graphicsFeatureFactory_.f_SPRITE_FULL_GRAPHICS))
             Me.f_logUtil.putF(JR.toString(stringBuffer), Me, Me.f_commonStrings.f_INIT)
         End If
         End Sub

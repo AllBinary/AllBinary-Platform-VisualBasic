@@ -37,7 +37,7 @@ Namespace AllBinary
         End Function
     
 
-        Public Overloads Overrides Sub add(ByVal [string] As String)
+        Public Overloads Overrides Sub add(ByVal string_ As String)
         End Sub
     
 

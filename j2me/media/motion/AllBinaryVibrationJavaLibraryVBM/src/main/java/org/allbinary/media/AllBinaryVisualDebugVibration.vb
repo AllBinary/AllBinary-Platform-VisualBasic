@@ -43,9 +43,9 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Sub updateMeasurement(ByVal graphics As Graphics)
-        Dim font As Font = graphics.getFont()
-        Me.f_width = font.stringWidth(Me.f_VIBRATING)
+        Public Overridable Overloads Sub updateMeasurement(ByVal graphics_ As Graphics)
+        Dim font_ As Font = graphics_.getFont()
+        Me.f_width = font_.stringWidth(Me.f_VIBRATING)
         Me.f_myFontProcessor = MyFontProcessor.getInstance()
         End Sub
     
@@ -55,11 +55,11 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Sub paint(ByVal graphics As Graphics)
+        Public Overridable Overloads Sub paint(ByVal graphics_ As Graphics)
         If Me.f_timeDelayHelper.isTimeTNT() Then
             Me.f_timeDelayHelper.f_delay = JInteger.f_MAX_VALUE
-            Me.f_myFontProcessor.process(graphics)
-            graphics.drawString(Me.f_VIBRATING, Me.f_displayInfoSingleton.getLastHalfWidth() - (Me.f_width >> 1), 0, Me.f_anchor)
+            Me.f_myFontProcessor.process(graphics_)
+            graphics_.drawString(Me.f_VIBRATING, Me.f_displayInfoSingleton.getLastHalfWidth() - (Me.f_width >> 1), 0, Me.f_anchor)
         End If
         End Sub
 

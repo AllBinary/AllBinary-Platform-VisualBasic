@@ -75,10 +75,10 @@ Namespace AllBinary
         Me.f_imageWidth = imageWidth
         Me.f_imageHeight = imageHeight
         If (Not (Me.f_isSameWidth)) OrElse (Not (Me.f_isSameHeight)) Then
-            Dim imageUtil As ImageUtil = ImageUtil.getInstance()
+            Dim imageUtil_ As ImageUtil = ImageUtil.getInstance()
             Me.f_logUtil.putF("Images were not the same size? Most likely a resolution change.", Me, Me.f_commonStrings.f_CONSTRUCTOR)
-            Me.f_logUtil.putF("1: " & JR.str(imageUtil.toString(bufferedImage)), Me, Me.f_commonStrings.f_CONSTRUCTOR)
-            Me.f_logUtil.putF("2: " & JR.str(imageUtil.toString(bufferedImage2)), Me, Me.f_commonStrings.f_CONSTRUCTOR)
+            Me.f_logUtil.putF("1: " & JR.str(imageUtil_.toString(bufferedImage)), Me, Me.f_commonStrings.f_CONSTRUCTOR)
+            Me.f_logUtil.putF("2: " & JR.str(imageUtil_.toString(bufferedImage2)), Me, Me.f_commonStrings.f_CONSTRUCTOR)
         End If
         End Sub
     

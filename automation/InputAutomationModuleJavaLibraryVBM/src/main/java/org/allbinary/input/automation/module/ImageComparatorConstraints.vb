@@ -44,12 +44,12 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Function isColorAllowed(ByVal frame As Integer, ByVal point As GPoint, ByVal color As Color) As Boolean
+        Public Overridable Overloads Function isColorAllowed(ByVal frame As Integer, ByVal point As GPoint, ByVal color_ As Color) As Boolean
         Throw JR.toThrow(New JRuntimeException())
         End Function
     
 
-        Public Overridable Overloads Function isCollisionWithAvoidRectangles(ByVal rectangle As Rectangle) As Boolean
+        Public Overridable Overloads Function isCollisionWithAvoidRectangles(ByVal rectangle_ As Rectangle) As Boolean
         Dim isCollsionWithAvoidRectangles As Boolean = False
         Dim avoidVector As BasicArrayList = Me.getAvoidVector()
         Dim size As Integer = avoidVector.size()
@@ -57,7 +57,7 @@ Namespace AllBinary
         Dim index As Integer = 0
         Do While index < size
             Dim avoidRectangle As Rectangle = CType(avoidVector.[get](index), Rectangle)
-            If RectangleCollisionUtil.isCollision(avoidRectangle, rectangle) Then
+            If RectangleCollisionUtil.isCollision(avoidRectangle, rectangle_) Then
                 isCollsionWithAvoidRectangles = True
             End If
         jcontinue1:

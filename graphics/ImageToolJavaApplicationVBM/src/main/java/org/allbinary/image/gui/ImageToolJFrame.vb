@@ -68,14 +68,14 @@ Namespace AllBinary
         Public Sub New()
             Me.jfields_ImageToolJFrame()
         Me.initComponents()
-        Dim commonPhoneStrings As CommonPhoneStrings = CommonPhoneStrings.getInstance()
+        Dim commonPhoneStrings_ As CommonPhoneStrings = CommonPhoneStrings.getInstance()
         Me.setSize(640, 480)
         Me.getMaxRedJTextField().setText("255")
         Me.getMaxGreenJTextField().setText("255")
         Me.getMaxBlueJTextField().setText("255")
-        Me.getMinRedJTextField().setText(commonPhoneStrings.f_ZERO)
-        Me.getMinGreenJTextField().setText(commonPhoneStrings.f_ZERO)
-        Me.getMinBlueJTextField().setText(commonPhoneStrings.f_ZERO)
+        Me.getMinRedJTextField().setText(commonPhoneStrings_.f_ZERO)
+        Me.getMinGreenJTextField().setText(commonPhoneStrings_.f_ZERO)
+        Me.getMinBlueJTextField().setText(commonPhoneStrings_.f_ZERO)
         Me.f_fileJDialog = New FileJDialog()
         Me.f_fileJDialog.addFinishedListener(Me)
         End Sub
@@ -176,11 +176,11 @@ Namespace AllBinary
 
         Public Overloads Sub createStripImageJMenuItemActionPerformed(ByVal evt As ActionEvent)
         Try
-            Dim imageUnifierJPanel As ImageUnifierJPanel = New ImageUnifierJPanel(Me.f_imageProcessorInput)
+            Dim imageUnifierJPanel_ As ImageUnifierJPanel = New ImageUnifierJPanel(Me.f_imageProcessorInput)
             Me.f_jPanel1.removeAll()
-            Me.f_jPanel1.add(imageUnifierJPanel)
+            Me.f_jPanel1.add(imageUnifierJPanel_)
             Me.f_jPanel1.updateUI()
-            ImageToolJFrame.f_imageProcessorInputCompositeInterface = imageUnifierJPanel
+            ImageToolJFrame.f_imageProcessorInputCompositeInterface = imageUnifierJPanel_
         Catch jex1 As System.Exception
             Dim jt1 As Object = JR.throwable(jex1)
             If TypeOf jt1 Is JException Then
@@ -331,11 +331,11 @@ Namespace AllBinary
         Public Overloads Sub generateRotationMenuItemActionPerformed(ByVal evt As ActionEvent)
         Try
             Me.f_logUtil.putF("Starting", Me, "generateRotationSpriteJMenuItemActionPerformed")
-            Dim rotationImageJPanel As RotationImageJPanel = New RotationImageJPanel(Me.f_imageProcessorInput)
+            Dim rotationImageJPanel_ As RotationImageJPanel = New RotationImageJPanel(Me.f_imageProcessorInput)
             Me.f_jPanel1.removeAll()
-            Me.f_jPanel1.add(rotationImageJPanel)
+            Me.f_jPanel1.add(rotationImageJPanel_)
             Me.f_jPanel1.updateUI()
-            ImageToolJFrame.f_imageProcessorInputCompositeInterface = rotationImageJPanel
+            ImageToolJFrame.f_imageProcessorInputCompositeInterface = rotationImageJPanel_
         Catch jex9 As System.Exception
             Dim jt9 As Object = JR.throwable(jex9)
             If TypeOf jt9 Is JException Then
@@ -351,11 +351,11 @@ Namespace AllBinary
         Public Overloads Sub scaleImagesJMenuItemActionPerformed(ByVal evt As ActionEvent)
         Try
             Me.f_logUtil.putF(Me.f_commonStrings.f_START, Me, "scaleImagesJMenuItemActionPerformed")
-            Dim resizeImageJPanel As ResizeImageJPanel = New ResizeImageJPanel(Me.f_imageProcessorInput)
+            Dim resizeImageJPanel_ As ResizeImageJPanel = New ResizeImageJPanel(Me.f_imageProcessorInput)
             Me.f_jPanel1.removeAll()
-            Me.f_jPanel1.add(resizeImageJPanel)
+            Me.f_jPanel1.add(resizeImageJPanel_)
             Me.f_jPanel1.updateUI()
-            ImageToolJFrame.f_imageProcessorInputCompositeInterface = resizeImageJPanel
+            ImageToolJFrame.f_imageProcessorInputCompositeInterface = resizeImageJPanel_
         Catch jex10 As System.Exception
             Dim jt10 As Object = JR.throwable(jex10)
             If TypeOf jt10 Is JException Then
@@ -371,11 +371,11 @@ Namespace AllBinary
         Public Overloads Sub createIconsJMenuItemActionPerformed(ByVal evt As ActionEvent)
         Try
             Me.f_logUtil.putF(Me.f_commonStrings.f_START, Me, "createIconsJMenuItemActionPerformed")
-            Dim createIconImagesJPanel As CreateIconImagesJPanel = New CreateIconImagesJPanel(Me.f_imageProcessorInput)
+            Dim createIconImagesJPanel_ As CreateIconImagesJPanel = New CreateIconImagesJPanel(Me.f_imageProcessorInput)
             Me.f_jPanel1.removeAll()
-            Me.f_jPanel1.add(createIconImagesJPanel)
+            Me.f_jPanel1.add(createIconImagesJPanel_)
             Me.f_jPanel1.updateUI()
-            ImageToolJFrame.f_imageProcessorInputCompositeInterface = createIconImagesJPanel
+            ImageToolJFrame.f_imageProcessorInputCompositeInterface = createIconImagesJPanel_
         Catch jex11 As System.Exception
             Dim jt11 As Object = JR.throwable(jex11)
             If TypeOf jt11 Is JException Then
@@ -391,11 +391,11 @@ Namespace AllBinary
         Public Overloads Sub canvasImagesJMenuItemActionPerformed(ByVal evt As ActionEvent)
         Try
             Me.f_logUtil.putF(Me.f_commonStrings.f_START, Me, "canvasImagesJMenuItemActionPerformed")
-            Dim resizeImageJPanel As CanvasImageJPanel = New CanvasImageJPanel(Me.f_imageProcessorInput)
+            Dim resizeImageJPanel_ As CanvasImageJPanel = New CanvasImageJPanel(Me.f_imageProcessorInput)
             Me.f_jPanel1.removeAll()
-            Me.f_jPanel1.add(resizeImageJPanel)
+            Me.f_jPanel1.add(resizeImageJPanel_)
             Me.f_jPanel1.updateUI()
-            ImageToolJFrame.f_imageProcessorInputCompositeInterface = resizeImageJPanel
+            ImageToolJFrame.f_imageProcessorInputCompositeInterface = resizeImageJPanel_
         Catch jex12 As System.Exception
             Dim jt12 As Object = JR.throwable(jex12)
             If TypeOf jt12 Is JException Then
@@ -431,11 +431,11 @@ Namespace AllBinary
         Public Overloads Sub mirrorJMenuItemActionPerformed(ByVal evt As ActionEvent)
         Try
             Me.f_logUtil.putF("Starting", Me, "generateMirrorJMenuItemActionPerformed")
-            Dim mirrorImageJPanel As MirrorImageJPanel = New MirrorImageJPanel(Me.f_imageProcessorInput)
+            Dim mirrorImageJPanel_ As MirrorImageJPanel = New MirrorImageJPanel(Me.f_imageProcessorInput)
             Me.f_jPanel1.removeAll()
-            Me.f_jPanel1.add(mirrorImageJPanel)
+            Me.f_jPanel1.add(mirrorImageJPanel_)
             Me.f_jPanel1.updateUI()
-            ImageToolJFrame.f_imageProcessorInputCompositeInterface = mirrorImageJPanel
+            ImageToolJFrame.f_imageProcessorInputCompositeInterface = mirrorImageJPanel_
         Catch jex14 As System.Exception
             Dim jt14 As Object = JR.throwable(jex14)
             If TypeOf jt14 Is JException Then
@@ -449,14 +449,14 @@ Namespace AllBinary
     
 
         Public Overloads Function getColorRangeInterface() As ColorRangeInterface
-        Dim colorRangeInterface As ColorRangeInterface = CType(New ColorRange(), ColorRangeInterface)
-        colorRangeInterface.setMinRed(JR.intValue(JR.boxInteger(Me.getMinRedJTextField().getText())))
-        colorRangeInterface.setMaxRed(JR.intValue(JR.boxInteger(Me.getMaxRedJTextField().getText())))
-        colorRangeInterface.setMinGreen(JR.intValue(JR.boxInteger(Me.getMinGreenJTextField().getText())))
-        colorRangeInterface.setMaxGreen(JR.intValue(JR.boxInteger(Me.getMaxGreenJTextField().getText())))
-        colorRangeInterface.setMinBlue(JR.intValue(JR.boxInteger(Me.getMinBlueJTextField().getText())))
-        colorRangeInterface.setMaxBlue(JR.intValue(JR.boxInteger(Me.getMaxBlueJTextField().getText())))
-        Return colorRangeInterface
+        Dim colorRangeInterface_ As ColorRangeInterface = CType(New ColorRange(), ColorRangeInterface)
+        colorRangeInterface_.setMinRed(JR.intValue(JR.boxInteger(Me.getMinRedJTextField().getText())))
+        colorRangeInterface_.setMaxRed(JR.intValue(JR.boxInteger(Me.getMaxRedJTextField().getText())))
+        colorRangeInterface_.setMinGreen(JR.intValue(JR.boxInteger(Me.getMinGreenJTextField().getText())))
+        colorRangeInterface_.setMaxGreen(JR.intValue(JR.boxInteger(Me.getMaxGreenJTextField().getText())))
+        colorRangeInterface_.setMinBlue(JR.intValue(JR.boxInteger(Me.getMinBlueJTextField().getText())))
+        colorRangeInterface_.setMaxBlue(JR.intValue(JR.boxInteger(Me.getMaxBlueJTextField().getText())))
+        Return colorRangeInterface_
         End Function
     
 

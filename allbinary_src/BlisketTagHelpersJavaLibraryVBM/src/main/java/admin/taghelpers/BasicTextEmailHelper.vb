@@ -42,9 +42,9 @@ Namespace AllBinary
         Dim adminEmailSubject As String = CType(Me.f_hashMap.[get]("Subject"), String)
         Dim adminEmailTextBody As String = CType(Me.f_hashMap.[get]("Body"), String)
         Dim adminBasicEmailInfo As BasicEmailInfo = CType(New AdminEmailInfo(adminEmailSubject, adminEmailTextBody), BasicEmailInfo)
-        Dim adminEmailInfo As EmailInfo = New EmailInfo(adminBasicEmailInfo)
+        Dim adminEmailInfo_ As EmailInfo = New EmailInfo(adminBasicEmailInfo)
         Dim adminUserEmailEventHandler As UserEmailEventHandler = AdminUserEmailEventHandlerSingletons.getInstance().getInstance(Me.f_abeClientInformation, UserEmailEventNameData.f_INSTALLER)
-        adminUserEmailEventHandler.receiveEmailInfo(UserEmailEventNameData.f_INSTALLER, adminEmailInfo)
+        adminUserEmailEventHandler.receiveEmailInfo(UserEmailEventNameData.f_INSTALLER, adminEmailInfo_)
         End Sub
     End Class
 

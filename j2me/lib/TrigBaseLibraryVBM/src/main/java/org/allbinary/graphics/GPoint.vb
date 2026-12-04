@@ -76,15 +76,15 @@ Namespace AllBinary
 
         Public Shared Overloads Function toStringStatic(ByVal x As Integer, ByVal y As Integer, ByVal z As Integer) As String
         Dim stringBuffer As StringMaker = New StringMaker()
-        Dim positionStrings As PositionStrings = PositionStrings.getInstance()
+        Dim positionStrings_ As PositionStrings = PositionStrings.getInstance()
         stringBuffer.append(GPoint.f_POINT_LABEL)
-        stringBuffer.append(positionStrings.f_X_LABEL)
+        stringBuffer.append(positionStrings_.f_X_LABEL)
         stringBuffer.appendint(x)
         stringBuffer.append(CommonSeps.getInstance().f_SPACE)
-        stringBuffer.append(positionStrings.f_Y_LABEL)
+        stringBuffer.append(positionStrings_.f_Y_LABEL)
         stringBuffer.appendint(y)
         stringBuffer.append(CommonSeps.getInstance().f_SPACE)
-        stringBuffer.append(positionStrings.f_Z_LABEL)
+        stringBuffer.append(positionStrings_.f_Z_LABEL)
         stringBuffer.appendint(z)
         Return JR.toString(stringBuffer)
         End Function

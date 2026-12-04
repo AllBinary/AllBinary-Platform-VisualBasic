@@ -37,13 +37,13 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Sub setBasicColorP(ByVal graphics As Graphics, ByVal basicColor As BasicColor)
-        graphics.setColor(basicColor.intValue())
+        Public Overridable Overloads Sub setBasicColorP(ByVal graphics_ As Graphics, ByVal basicColor_ As BasicColor)
+        graphics_.setColor(basicColor_.intValue())
         End Sub
     
 
-        Public Overridable Overloads Sub setBasicColorP3(ByVal graphics As Graphics, ByVal basicColor As BasicColor, ByVal value As Integer)
-        graphics.setColor(value)
+        Public Overridable Overloads Sub setBasicColorP3(ByVal graphics_ As Graphics, ByVal basicColor_ As BasicColor, ByVal value As Integer)
+        graphics_.setColor(value)
         End Sub
     End Class
 

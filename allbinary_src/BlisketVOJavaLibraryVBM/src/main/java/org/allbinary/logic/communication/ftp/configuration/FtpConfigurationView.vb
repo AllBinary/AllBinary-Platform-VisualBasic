@@ -25,9 +25,9 @@ Namespace AllBinary
         Public f_ftpConfigurationInterface As FtpConfigurationInterface
     
 
-        Public Sub New(ByVal node As Node)
+        Public Sub New(ByVal node_ As Node)
         Me.setFtpConfigurationInterface(CType(New FtpConfiguration(), FtpConfigurationInterface))
-        Dim chileNodeList As NodeList = node.getChildNodes()
+        Dim chileNodeList As NodeList = node_.getChildNodes()
         Dim server As String = DomNodeHelper.getTextNodeValue(FtpConfigurationData.f_SERVER, chileNodeList)
         Me.getFtpConfigurationInterface().setServer(server)
         Dim userName As String = DomNodeHelper.getTextNodeValue(FtpConfigurationData.f_USERNAME, chileNodeList)
@@ -39,16 +39,16 @@ Namespace AllBinary
         End Sub
     
 
-        Public Sub New(ByVal ftpConfigurationInterface As FtpConfigurationInterface)
-        Me.setFtpConfigurationInterface(ftpConfigurationInterface)
+        Public Sub New(ByVal ftpConfigurationInterface_ As FtpConfigurationInterface)
+        Me.setFtpConfigurationInterface(ftpConfigurationInterface_)
         End Sub
     
 
-        Public Overridable Overloads Function toXmlNode(ByVal document As Document) As Node
-        Dim ftpConfigurationMapping As FtpConfigurationMapping = New FtpConfigurationMapping(Me.getFtpConfigurationInterface())
-        Dim hashMap As HashMap = ftpConfigurationMapping.toHashMap()
-        Dim node As Node = ModDomHelper.createNameValueNodes(document, FtpConfigurationData.f_NAME, hashMap)
-        Return node
+        Public Overridable Overloads Function toXmlNode(ByVal document_ As Document) As Node
+        Dim ftpConfigurationMapping_ As FtpConfigurationMapping = New FtpConfigurationMapping(Me.getFtpConfigurationInterface())
+        Dim hashMap As HashMap = ftpConfigurationMapping_.toHashMap()
+        Dim node_ As Node = ModDomHelper.createNameValueNodes(document_, FtpConfigurationData.f_NAME, hashMap)
+        Return node_
         End Function
     
 
@@ -57,8 +57,8 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Sub setFtpConfigurationInterface(ByVal ftpConfigurationInterface As FtpConfigurationInterface)
-        Me.f_ftpConfigurationInterface = ftpConfigurationInterface
+        Public Overridable Overloads Sub setFtpConfigurationInterface(ByVal ftpConfigurationInterface_ As FtpConfigurationInterface)
+        Me.f_ftpConfigurationInterface = ftpConfigurationInterface_
         End Sub
 
         Private Function jimpl_DomNodeInterface_toXmlNode_1(ByVal jp0 As Document) As Node Implements DomNodeInterface.toXmlNode

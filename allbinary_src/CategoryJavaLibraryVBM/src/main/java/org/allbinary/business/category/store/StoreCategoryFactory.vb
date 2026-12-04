@@ -31,19 +31,19 @@ Namespace AllBinary
         End Sub
     
 
-        Public Sub New(ByVal transformInfoInterface As TransformInfoInterface)
+        Public Sub New(ByVal transformInfoInterface_ As TransformInfoInterface)
             Me.jfields_StoreCategoryFactory()
         If LogConfigTypes.f_LOGGING.contains(LogConfigTypeFactory.getInstance().f_CATEGORY) Then
             Me.f_logUtil.putF(Me.f_commonStrings.f_START, Me, "StoreCategoryFactory(TransformInfoInterface transformInfoInterface)")
         End If
-        Me.f_transformInfoInterface = transformInfoInterface
+        Me.f_transformInfoInterface = transformInfoInterface_
         End Sub
     
 
         Public Overloads Overrides Function getRootInstance() As CategoryInterface
         Try
-            Dim categoryPropertiesFactoryInterface As CategoryPropertiesFactoryInterface = CType(New RootStoreCategoryPropertiesFactory(Me.f_transformInfoInterface), CategoryPropertiesFactoryInterface)
-            Return CType(New Category(categoryPropertiesFactoryInterface), CategoryInterface)
+            Dim categoryPropertiesFactoryInterface_ As CategoryPropertiesFactoryInterface = CType(New RootStoreCategoryPropertiesFactory(Me.f_transformInfoInterface), CategoryPropertiesFactoryInterface)
+            Return CType(New Category(categoryPropertiesFactoryInterface_), CategoryInterface)
         Catch jex1 As System.Exception
             Dim jt1 As Object = JR.throwable(jex1)
             If TypeOf jt1 Is JException Then
@@ -62,8 +62,8 @@ Namespace AllBinary
         Public Overloads Overrides Function getRootInstance(ByVal categoryPath As AbPath) As CategoryInterface
         Try
             Dim level As Integer = CategoryUtil.getPathLevel(categoryPath)
-            Dim categoryPropertiesFactoryInterface As CategoryPropertiesFactoryInterface = CType(New RootStoreCategoryPropertiesFactory(Me.f_transformInfoInterface, categoryPath), CategoryPropertiesFactoryInterface)
-            Return CType(New Category(categoryPropertiesFactoryInterface, level), CategoryInterface)
+            Dim categoryPropertiesFactoryInterface_ As CategoryPropertiesFactoryInterface = CType(New RootStoreCategoryPropertiesFactory(Me.f_transformInfoInterface, categoryPath), CategoryPropertiesFactoryInterface)
+            Return CType(New Category(categoryPropertiesFactoryInterface_, level), CategoryInterface)
         Catch jex2 As System.Exception
             Dim jt2 As Object = JR.throwable(jex2)
             If TypeOf jt2 Is JException Then
@@ -79,12 +79,12 @@ Namespace AllBinary
         End Function
     
 
-        Public Overloads Overrides Function getRootInstanceFromNode(ByVal node As Node) As CategoryInterface
+        Public Overloads Overrides Function getRootInstanceFromNode(ByVal node_ As Node) As CategoryInterface
         Try
-            Dim categoryPropertiesFactoryInterface As CategoryPropertiesFactoryInterface = CType(New RootStoreCategoryPropertiesFactory(Me.f_transformInfoInterface, node), CategoryPropertiesFactoryInterface)
-            Dim categoryPath As AbPath = New AbPath(CategoryUtil.getNameFromNode(node), StringUtil.getInstance().f_EMPTY_STRING)
+            Dim categoryPropertiesFactoryInterface_ As CategoryPropertiesFactoryInterface = CType(New RootStoreCategoryPropertiesFactory(Me.f_transformInfoInterface, node_), CategoryPropertiesFactoryInterface)
+            Dim categoryPath As AbPath = New AbPath(CategoryUtil.getNameFromNode(node_), StringUtil.getInstance().f_EMPTY_STRING)
             Dim level As Integer = CategoryUtil.getPathLevel(categoryPath)
-            Return CType(New Category(categoryPropertiesFactoryInterface, level), CategoryInterface)
+            Return CType(New Category(categoryPropertiesFactoryInterface_, level), CategoryInterface)
         Catch jex3 As System.Exception
             Dim jt3 As Object = JR.throwable(jex3)
             If TypeOf jt3 Is JException Then

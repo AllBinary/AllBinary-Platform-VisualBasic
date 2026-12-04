@@ -69,13 +69,13 @@ Namespace AllBinary
         Public Overloads Overrides Function delete() As String
         Try
             Dim dataMappingInterface As TableMappingInterface = CType(Me.getItemInterface(), TableMappingInterface)
-            Dim id As String = CType(dataMappingInterface.getKey(), String)
-            InventoryEntityFactory.getInstance().getInventoryEntityInstance().deleteWhere(Me.f_basicItemData.f_ID, id)
+            Dim id_ As String = CType(dataMappingInterface.getKey(), String)
+            InventoryEntityFactory.getInstance().getInventoryEntityInstance().deleteWhere(Me.f_basicItemData.f_ID, id_)
             Dim stringBuffer As StringMaker = New StringMaker()
             stringBuffer.append("Successfully Removed the item with ")
             stringBuffer.append(Me.f_basicItemData.f_ID)
             stringBuffer.append("=")
-            stringBuffer.append(id)
+            stringBuffer.append(id_)
             stringBuffer.append(" from to the Inventory table")
             Dim success As String = JR.toString(stringBuffer)
             If LogConfigTypes.f_LOGGING.contains(LogConfigTypeFactory.getInstance().f_SQLTAGS) Then

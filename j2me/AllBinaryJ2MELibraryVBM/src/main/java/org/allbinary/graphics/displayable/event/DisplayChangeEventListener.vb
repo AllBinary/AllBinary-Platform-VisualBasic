@@ -22,7 +22,7 @@ Namespace AllBinary
 
     Public Interface DisplayChangeEventListener
         Inherits EventListenerInterface
-        Overloads Sub onDisplayChangeEvent(ByVal displayChangeEvent As DisplayChangeEvent)
+        Overloads Sub onDisplayChangeEvent(ByVal displayChangeEvent_ As DisplayChangeEvent)
     End Interface
 
 End Namespace

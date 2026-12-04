@@ -30,11 +30,11 @@ Namespace AllBinary
     
 
         Public Overridable Overloads Function getLicenseInitInfo() As LicenseInitInfo
-        Dim licenseInitInfoUtil As LicenseInitInfoUtil = LicenseInitInfoUtil.getInstance()
-        If FileFactory.getInstance().isFile(licenseInitInfoUtil.getFilePath()) Then
-            Return licenseInitInfoUtil.read()
+        Dim licenseInitInfoUtil_ As LicenseInitInfoUtil = LicenseInitInfoUtil.getInstance()
+        If FileFactory.getInstance().isFile(licenseInitInfoUtil_.getFilePath()) Then
+            Return licenseInitInfoUtil_.read()
         Else
-            JSystem.f_out.println("No Licence File at: " & JR.str(licenseInitInfoUtil.getFilePath()))
+            JSystem.f_out.println("No Licence File at: " & JR.str(licenseInitInfoUtil_.getFilePath()))
             Return New LicenseInitInfo()
         End If
         End Function
@@ -42,9 +42,9 @@ Namespace AllBinary
 
         Public Overridable Overloads Sub printInitInfo()
         Try
-            Dim licenseInitInfo As LicenseInitInfo = Me.getLicenseInitInfo()
-            JSystem.f_out.println("License ID: " & JR.str(licenseInitInfo.getLicenseId()))
-            Dim list As BasicArrayList = licenseInitInfo.getServerList()
+            Dim licenseInitInfo_ As LicenseInitInfo = Me.getLicenseInitInfo()
+            JSystem.f_out.println("License ID: " & JR.str(licenseInitInfo_.getLicenseId()))
+            Dim list As BasicArrayList = licenseInitInfo_.getServerList()
             Dim size As Integer = list.size()
             If True Then
             Dim index As Integer = 0

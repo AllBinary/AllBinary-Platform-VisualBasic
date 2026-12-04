@@ -25,24 +25,24 @@ Namespace AllBinary
         Public f_userConfigurationInterface As UserConfigurationInterface
     
 
-        Public Sub New(ByVal node As Node)
+        Public Sub New(ByVal node_ As Node)
         Me.f_userConfigurationInterface = CType(New UserConfiguration(), UserConfigurationInterface)
-        Dim childNodeList As NodeList = node.getChildNodes()
+        Dim childNodeList As NodeList = node_.getChildNodes()
         Dim emailConfigurationNode As Node = DomSearchHelper.getNode(UserEmailConfigurationData.f_NAME, childNodeList)
-        Dim userEmailConfigurationView As UserEmailConfigurationView = New UserEmailConfigurationView(emailConfigurationNode)
-        Dim userEmailConfigurationInterface As UserEmailConfigurationInterface = CType(userEmailConfigurationView.getEmailConfigurationInterface(), UserEmailConfigurationInterface)
-        Me.f_userConfigurationInterface.setUserEmailConfigurationInterface(userEmailConfigurationInterface)
+        Dim userEmailConfigurationView_ As UserEmailConfigurationView = New UserEmailConfigurationView(emailConfigurationNode)
+        Dim userEmailConfigurationInterface_ As UserEmailConfigurationInterface = CType(userEmailConfigurationView_.getEmailConfigurationInterface(), UserEmailConfigurationInterface)
+        Me.f_userConfigurationInterface.setUserEmailConfigurationInterface(userEmailConfigurationInterface_)
         Dim timeCreatedNode As Node = DomSearchHelper.getNode(EntryData.getInstance().f_TIMECREATED, childNodeList)
-        Dim timeCreatedView As TimeCreatedView = New TimeCreatedView(timeCreatedNode)
-        Me.f_userConfigurationInterface.setTimeCreated(timeCreatedView.getTimeCreated())
+        Dim timeCreatedView_ As TimeCreatedView = New TimeCreatedView(timeCreatedNode)
+        Me.f_userConfigurationInterface.setTimeCreated(timeCreatedView_.getTimeCreated())
         Dim timeLastModifiedNode As Node = DomSearchHelper.getNode(EntryData.getInstance().f_LASTMODIFIED, childNodeList)
-        Dim timeLastModifiedView As TimeLastModifiedView = New TimeLastModifiedView(timeLastModifiedNode)
-        Me.f_userConfigurationInterface.setTimeLastModified(timeLastModifiedView.getTimeLastModified())
+        Dim timeLastModifiedView_ As TimeLastModifiedView = New TimeLastModifiedView(timeLastModifiedNode)
+        Me.f_userConfigurationInterface.setTimeLastModified(timeLastModifiedView_.getTimeLastModified())
         End Sub
     
 
-        Public Sub New(ByVal userConfigurationInterface As UserConfigurationInterface)
-        Me.f_userConfigurationInterface = userConfigurationInterface
+        Public Sub New(ByVal userConfigurationInterface_ As UserConfigurationInterface)
+        Me.f_userConfigurationInterface = userConfigurationInterface_
         End Sub
     
 
@@ -51,15 +51,15 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Function toXmlNode(ByVal document As Document) As Node
-        Dim node As Node = document.createElement(UserConfigurationData.f_NAME)
-        Dim userEmailConfigurationView As UserEmailConfigurationView = New UserEmailConfigurationView(Me.f_userConfigurationInterface.getUserEmailConfigurationInterface())
-        node.appendChild(userEmailConfigurationView.toXmlNode(document))
-        Dim timeCreatedView As TimeCreatedView = New TimeCreatedView(Me.f_userConfigurationInterface.getTimeCreated())
-        node.appendChild(timeCreatedView.toXmlNode(document))
-        Dim timeLastModifiedView As TimeLastModifiedView = New TimeLastModifiedView(Me.f_userConfigurationInterface.getTimeLastModified())
-        node.appendChild(timeLastModifiedView.toXmlNode(document))
-        Return node
+        Public Overridable Overloads Function toXmlNode(ByVal document_ As Document) As Node
+        Dim node_ As Node = document_.createElement(UserConfigurationData.f_NAME)
+        Dim userEmailConfigurationView_ As UserEmailConfigurationView = New UserEmailConfigurationView(Me.f_userConfigurationInterface.getUserEmailConfigurationInterface())
+        node_.appendChild(userEmailConfigurationView_.toXmlNode(document_))
+        Dim timeCreatedView_ As TimeCreatedView = New TimeCreatedView(Me.f_userConfigurationInterface.getTimeCreated())
+        node_.appendChild(timeCreatedView_.toXmlNode(document_))
+        Dim timeLastModifiedView_ As TimeLastModifiedView = New TimeLastModifiedView(Me.f_userConfigurationInterface.getTimeLastModified())
+        node_.appendChild(timeLastModifiedView_.toXmlNode(document_))
+        Return node_
         End Function
 
         Private Function jimpl_DomNodeInterface_toXmlNode_1(ByVal jp0 As Document) As Node Implements DomNodeInterface.toXmlNode

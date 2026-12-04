@@ -52,19 +52,19 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Sub notify(ByVal command As Command, ByVal resource As String, ByVal message As String)
+        Public Overridable Overloads Sub notify(ByVal command_ As Command, ByVal resource As String, ByVal message As String)
         Dim context As Context = ResourceUtil.getInstance().getContext()
-        Dim intent As Intent = CommandUriAction.getInstance().getIntent(command)
-        Dim [integer] As Object = ResourceUtil.getInstance().getResourceId(resource)
+        Dim intent As Intent = CommandUriAction.getInstance().getIntent(command_)
+        Dim integer_ As Object = ResourceUtil.getInstance().getResourceId(resource)
         Dim FLAG_IMMUTABLE As Integer = 1 << 26
         Dim SDK_VERSION As Integer = AndroidInfoFactory.getInstance().getVersion()
         Dim pendingIntent As PendingIntent = PendingIntent.getActivity(context, 0, intent, If(SDK_VERSION > 22, FLAG_IMMUTABLE, 0))
         If Me.f_notificationBuilder Is Nothing Then
-            Dim commonStrings As CommonStrings = CommonStrings.getInstance()
-            Me.f_logUtil.putF(commonStrings.f_EXCEPTION, Me, commonStrings.f_NOT_IMPLEMENTED)
+            Dim commonStrings_ As CommonStrings = CommonStrings.getInstance()
+            Me.f_logUtil.putF(commonStrings_.f_EXCEPTION, Me, commonStrings_.f_NOT_IMPLEMENTED)
             Return
         End If
-        Me.f_notificationBuilder.build(context, command, message, [integer], pendingIntent)
+        Me.f_notificationBuilder.build(context, command_, message, integer_, pendingIntent)
         End Sub
     End Class
 

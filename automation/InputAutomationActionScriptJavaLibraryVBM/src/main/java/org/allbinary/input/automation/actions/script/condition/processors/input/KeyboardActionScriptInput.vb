@@ -37,22 +37,22 @@ Namespace AllBinary
         End Sub
     
 
-        Public Sub New(ByVal node As Node)
-            MyBase.New(KeyboardActionScriptInput.f_NAME, node)
+        Public Sub New(ByVal node_ As Node)
+            MyBase.New(KeyboardActionScriptInput.f_NAME, node_)
             Me.jfields_KeyboardActionScriptInput()
         
         Me.f_logUtil.putF(Me.f_commonStrings.f_START, Me, Me.f_commonStrings.f_CONSTRUCTOR)
-        Dim actionNode As Node = DomSearchHelper.getNode(KeyboardActionScriptInputData.f_NAME, node.getChildNodes())
+        Dim actionNode As Node = DomSearchHelper.getNode(KeyboardActionScriptInputData.f_NAME, node_.getChildNodes())
         If actionNode IsNot Nothing Then
             Dim nodeList As NodeList = actionNode.getChildNodes()
-            Dim vector As BasicArrayList = New BasicArrayListD()
+            Dim vector_ As BasicArrayList = New BasicArrayListD()
             If True Then
             Dim index As Integer = 0
             Do While index < nodeList.getLength()
                 Dim childNode As Node = nodeList.item(index)
                 If childNode.getNodeName().startsWith(KeyboardActionScriptInputData.f_KEY) Then
                     Dim keyString As String = DomNodeHelper.getTextNodeValue(childNode)
-                    vector.add(JInteger.valueOf(keyString))
+                    vector_.add(JInteger.valueOf(keyString))
                 ElseIf childNode.getNodeName().compareTo(KeyboardActionScriptInputData.f_DELAY_BETWEEN_KEYS) = 0 Then
                     Dim time As String = DomNodeHelper.getTextNodeValue(childNode)
                     Me.setDelayBetweenKeys(JInteger.valueOf(time).intValue())
@@ -70,7 +70,7 @@ Namespace AllBinary
             Loop
             End If
             jbreak1:
-            Me.setKeyArray(CType(vector.toArrayType(New Object((vector.size()) - 1) {}), Object()))
+            Me.setKeyArray(CType(vector_.toArrayType(New Object((vector_.size()) - 1) {}), Object()))
         Else
             Throw JR.toThrow(New JException("Action Script Input Node Null"))
         End If
@@ -186,7 +186,7 @@ Namespace AllBinary
 
         Public Overloads Function integerArrayValue(ByVal text As String) As Object()
         Me.f_logUtil.putF(JR.str(CommonLabels.getInstance().f_START) & JR.str(text), Me, "integerArrayValue")
-        Dim vector As BasicArrayList = New BasicArrayListD()
+        Dim vector_ As BasicArrayList = New BasicArrayListD()
         Dim index As Integer = 0
         Do While index < JString.length(text)
             Dim aChar As Char = JString.charAt(text, index)
@@ -196,18 +196,18 @@ Namespace AllBinary
                     If endIndex <> (-1) Then
                         Dim nextCharString As String = JString.substring(text, index + 2, endIndex)
                         Me.f_logUtil.putF(JR.str(CommonLabels.getInstance().f_NEXT) & " Char String: " & JR.str(nextCharString), Me, "integerArrayValue")
-                        vector.add(JInteger.valueOf(JString.substring(nextCharString, index, JString.length(nextCharString))))
+                        vector_.add(JInteger.valueOf(JString.substring(nextCharString, index, JString.length(nextCharString))))
                         index = (index + JString.length(nextCharString)) + 3
                         GoTo jcontinue3
                     End If
                 End If
             End If
-            vector.add(KeySingletonFactory.getHashtable().[get](JString.valueOf(aChar)))
+            vector_.add(KeySingletonFactory.getHashtable().[get](JString.valueOf(aChar)))
             index += 1
         jcontinue3:
         Loop
         jbreak3:
-        Dim integerArray As Object() = CType(vector.toArrayType(New Object((vector.size()) - 1) {}), Object())
+        Dim integerArray As Object() = CType(vector_.toArrayType(New Object((vector_.size()) - 1) {}), Object())
         Return integerArray
         End Function
     
@@ -231,10 +231,10 @@ Namespace AllBinary
         End Function
     
 
-        Public Overloads Overrides Function toXmlNode(ByVal document As Document) As Node
-        Dim node As Node = MyBase.toXmlNode(document)
-        node.appendChild(ModDomHelper.createNodeWithValueNodes(document, KeyboardActionScriptInputData.f_NAME, Me.toHashMap()))
-        Return node
+        Public Overloads Overrides Function toXmlNode(ByVal document_ As Document) As Node
+        Dim node_ As Node = MyBase.toXmlNode(document_)
+        node_.appendChild(ModDomHelper.createNodeWithValueNodes(document_, KeyboardActionScriptInputData.f_NAME, Me.toHashMap()))
+        Return node_
         End Function
     
 

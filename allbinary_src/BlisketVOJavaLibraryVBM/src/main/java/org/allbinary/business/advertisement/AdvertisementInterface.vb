@@ -41,9 +41,9 @@ Namespace AllBinary
         Overloads Sub setDirectory(ByVal directory As String)
         Overloads Sub setFramedLink(ByVal framedLink As String)
         Overloads Sub setRank(ByVal rank As Integer)
-        Overloads Sub setImage(ByVal AdvertisementImageInterface As AdvertisementImageInterface)
-        Overloads Sub setProduct(ByVal AdvertisementProductInterface As AdvertisementProductInterface)
-        Overloads Sub setThumbnail(ByVal AdvertisementThumbnailInterface As AdvertisementThumbnailInterface)
+        Overloads Sub setImage(ByVal AdvertisementImageInterface_ As AdvertisementImageInterface)
+        Overloads Sub setProduct(ByVal AdvertisementProductInterface_ As AdvertisementProductInterface)
+        Overloads Sub setThumbnail(ByVal AdvertisementThumbnailInterface_ As AdvertisementThumbnailInterface)
     End Interface
 
 End Namespace

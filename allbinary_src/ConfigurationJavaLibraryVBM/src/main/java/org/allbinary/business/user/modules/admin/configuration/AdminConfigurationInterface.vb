@@ -23,7 +23,7 @@ Namespace AllBinary
     Public Interface AdminConfigurationInterface
         Overloads Sub write()
         Overloads Function getContextConfigurationInterface() As ContextConfigurationInterface
-        Overloads Sub setContextConfigurationInterface(ByVal contextConfigurationInterface As ContextConfigurationInterface)
+        Overloads Sub setContextConfigurationInterface(ByVal contextConfigurationInterface_ As ContextConfigurationInterface)
     End Interface
 
 End Namespace

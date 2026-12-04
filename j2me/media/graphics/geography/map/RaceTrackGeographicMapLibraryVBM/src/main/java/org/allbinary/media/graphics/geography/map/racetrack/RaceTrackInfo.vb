@@ -31,10 +31,10 @@ Namespace AllBinary
         Public f_totalLaps As Integer
     
 
-        Public Sub New(ByVal id As Object, ByVal name As String, ByVal raceTrackFrictionProperties As RaceTrackFrictionProperties, ByVal foregroundBasicColor As BasicColor, ByVal backgroundBasicColor As BasicColor, ByVal qualifyTime As Integer, ByVal worstContinuePosition As Integer, ByVal totalLaps As Integer)
-        Me.f_id = id
+        Public Sub New(ByVal id_ As Object, ByVal name As String, ByVal raceTrackFrictionProperties_ As RaceTrackFrictionProperties, ByVal foregroundBasicColor As BasicColor, ByVal backgroundBasicColor As BasicColor, ByVal qualifyTime As Integer, ByVal worstContinuePosition As Integer, ByVal totalLaps As Integer)
+        Me.f_id = id_
         Me.f_name = name
-        Me.f_raceTrackFrictionProperties = raceTrackFrictionProperties
+        Me.f_raceTrackFrictionProperties = raceTrackFrictionProperties_
         Me.f_backgroundBasicColor = backgroundBasicColor
         Me.f_foregroundBasicColor = foregroundBasicColor
         Me.f_qualifyTime = qualifyTime
@@ -48,8 +48,8 @@ Namespace AllBinary
         End Function
     
 
-        Public Overloads Sub setId(ByVal id As Object)
-        Me.f_id = id
+        Public Overloads Sub setId(ByVal id_ As Object)
+        Me.f_id = id_
         End Sub
     
 
@@ -118,8 +118,8 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Sub setRaceTrackFrictionProperties(ByVal raceTrackFrictionProperties As RaceTrackFrictionProperties)
-        Me.f_raceTrackFrictionProperties = raceTrackFrictionProperties
+        Public Overridable Overloads Sub setRaceTrackFrictionProperties(ByVal raceTrackFrictionProperties_ As RaceTrackFrictionProperties)
+        Me.f_raceTrackFrictionProperties = raceTrackFrictionProperties_
         End Sub
     End Class
 

@@ -34,8 +34,8 @@ Namespace AllBinary
         Me.f_storeName = CType(hashMap.[get](StoreFrontData.getInstance().f_NAME), String)
         Me.f_description = CType(hashMap.[get](AdvertisementAreaData.getInstance().f_DESCRIPTION), String)
         Dim constraintsDomString As String = CType(hashMap.[get](AdvertisementAreaData.getInstance().f_CONSTRAINTS), String)
-        Dim document As Document = DomDocumentHelper.create(constraintsDomString)
-        Me.f_advertisementAreaConstraintsInterface = New AdvertisementAreaConstraints(document)
+        Dim document_ As Document = DomDocumentHelper.create(constraintsDomString)
+        Me.f_advertisementAreaConstraintsInterface = New AdvertisementAreaConstraints(document_)
         Me.f_campaign = CType(hashMap.[get](AdvertisementCampaignData.getInstance().f_NAME), String)
         End Sub
     

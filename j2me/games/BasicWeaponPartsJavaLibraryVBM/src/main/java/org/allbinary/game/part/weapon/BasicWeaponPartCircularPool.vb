@@ -37,13 +37,13 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Sub init(ByVal basicWeaponPartFactoryInterface As BasicWeaponPartFactoryInterface)
-        Me.f_basicWeaponPart = basicWeaponPartFactoryInterface.getInstance()
+        Public Overridable Overloads Sub init(ByVal basicWeaponPartFactoryInterface_ As BasicWeaponPartFactoryInterface)
+        Me.f_basicWeaponPart = basicWeaponPartFactoryInterface_.getInstance()
         End Sub
     
 
-        Public Overridable Overloads Function getInstance(ByVal sourceLayerInterface As AllBinaryLayer, ByVal weaponProperties As WeaponProperties, ByVal scoreableInterface As ScoreableInterface, ByVal relativeRelationship As RelativeRelationship) As BasicWeaponPart
-        Me.f_basicWeaponPart.init(sourceLayerInterface, weaponProperties, scoreableInterface, relativeRelationship)
+        Public Overridable Overloads Function getInstance(ByVal sourceLayerInterface As AllBinaryLayer, ByVal weaponProperties_ As WeaponProperties, ByVal scoreableInterface_ As ScoreableInterface, ByVal relativeRelationship_ As RelativeRelationship) As BasicWeaponPart
+        Me.f_basicWeaponPart.init(sourceLayerInterface, weaponProperties_, scoreableInterface_, relativeRelationship_)
         Return Me.f_basicWeaponPart
         End Function
     End Class

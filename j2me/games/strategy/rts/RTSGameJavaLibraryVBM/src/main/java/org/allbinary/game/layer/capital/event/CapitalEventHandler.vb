@@ -27,9 +27,9 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overloads Overrides Sub process(ByVal eventObject As AllBinaryEventObject, ByVal eventListenerInterface As EventListenerInterface)
-        Dim capitalEventListenerInterface As CapitalEventListenerInterface = (CType(eventListenerInterface, CapitalEventListenerInterface))
-        capitalEventListenerInterface.onCapitalChangeEvent(CType(eventObject, CapitalEvent))
+        Public Overloads Overrides Sub process(ByVal eventObject As AllBinaryEventObject, ByVal eventListenerInterface_ As EventListenerInterface)
+        Dim capitalEventListenerInterface_ As CapitalEventListenerInterface = (CType(eventListenerInterface_, CapitalEventListenerInterface))
+        capitalEventListenerInterface_.onCapitalChangeEvent(CType(eventObject, CapitalEvent))
         End Sub
     End Class
 

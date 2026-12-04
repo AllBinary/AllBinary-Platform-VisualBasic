@@ -36,19 +36,19 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Sub translate(ByVal gl As GL10, ByVal translateX As Single, ByVal translateY As Single)
+        Public Overridable Overloads Sub translate(ByVal gl_ As GL10, ByVal translateX As Single, ByVal translateY As Single)
         End Sub
     
 
-        Public Overridable Overloads Sub rotate(ByVal gl As GL10, ByVal angle As Single)
+        Public Overridable Overloads Sub rotate(ByVal gl_ As GL10, ByVal angle As Single)
         End Sub
     
 
-        Public Overridable Overloads Sub scale(ByVal gl As GL10, ByVal scaleX As Single, ByVal scaleY As Single)
+        Public Overridable Overloads Sub scale(ByVal gl_ As GL10, ByVal scaleX As Single, ByVal scaleY As Single)
         End Sub
     
 
-        Public Overridable Overloads Sub colorMask(ByVal gl As GL10, ByVal red As Single, ByVal green As Single, ByVal blue As Single, ByVal alpha As Single)
+        Public Overridable Overloads Sub colorMask(ByVal gl_ As GL10, ByVal red As Single, ByVal green As Single, ByVal blue As Single, ByVal alpha As Single)
         End Sub
     End Class
 

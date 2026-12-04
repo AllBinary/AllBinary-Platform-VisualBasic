@@ -47,10 +47,10 @@ Namespace AllBinary
         End Sub
     
 
-        Public Shared Overloads Sub update(ByVal textField As TextField)
-        Dim anyType As Object = CObj(textField.getLabel())
-        Dim gameConfigurationTextInput As GameConfigurationTextInput = CType(GameConfigurationTextInput.f_hashtable.[get](anyType), GameConfigurationTextInput)
-        gameConfigurationTextInput.setText(textField.getString())
+        Public Shared Overloads Sub update(ByVal textField_ As TextField)
+        Dim anyType As Object = CObj(textField_.getLabel())
+        Dim gameConfigurationTextInput_ As GameConfigurationTextInput = CType(GameConfigurationTextInput.f_hashtable.[get](anyType), GameConfigurationTextInput)
+        gameConfigurationTextInput_.setText(textField_.getString())
         End Sub
     
 

@@ -42,11 +42,11 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Sub add(ByVal command As Command, ByVal url As String)
+        Public Overridable Overloads Sub add(ByVal command_ As Command, ByVal url As String)
         End Sub
     
 
-        Public Overridable Overloads Sub process(ByVal command As Command)
+        Public Overridable Overloads Sub process(ByVal command_ As Command)
         End Sub
     End Class
 

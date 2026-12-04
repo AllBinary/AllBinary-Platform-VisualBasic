@@ -30,7 +30,7 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overloads Overrides Function getCollisionTypeWith(ByVal layerInterface As AllBinaryLayer) As CollisionType
+        Public Overloads Overrides Function getCollisionTypeWith(ByVal layerInterface_ As AllBinaryLayer) As CollisionType
         Return CollisionTypeFactory.getInstance().f_PICKUP
         End Function
     End Class

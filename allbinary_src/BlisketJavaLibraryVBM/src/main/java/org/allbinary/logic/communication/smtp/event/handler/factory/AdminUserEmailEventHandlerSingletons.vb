@@ -50,24 +50,24 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Function getInstance(ByVal abeClientInformation As AbeClientInformationInterface, ByVal userEmailEventNameData As UserEmailEventNameData) As UserEmailEventHandler
+        Public Overridable Overloads Function getInstance(ByVal abeClientInformation As AbeClientInformationInterface, ByVal userEmailEventNameData_ As UserEmailEventNameData) As UserEmailEventHandler
         If LogConfigTypes.f_LOGGING.contains(LogConfigTypeFactory.getInstance().f_EMAILLOGGING) Then
             Me.f_logUtil.putF(Me.f_commonStrings.f_START, Me, Me.f_commonStrings.f_GET_INSTANCE)
         End If
-        Dim userEmailEventHandler As UserEmailEventHandler = CType(Me.f_userEmailEventHandlerHashMap.[get](userEmailEventNameData), UserEmailEventHandler)
-        If userEmailEventHandler Is Nothing Then
+        Dim userEmailEventHandler_ As UserEmailEventHandler = CType(Me.f_userEmailEventHandlerHashMap.[get](userEmailEventNameData_), UserEmailEventHandler)
+        If userEmailEventHandler_ Is Nothing Then
             If LogConfigTypes.f_LOGGING.contains(LogConfigTypeFactory.getInstance().f_EMAILLOGGING) Then
                 Me.f_logUtil.putF("Creating New Named UserEmailEventHandler", Me, Me.f_commonStrings.f_GET_INSTANCE)
             End If
             Dim userVector As BasicArrayList = UserEntityFactory.getInstance().getAdministrators()
-            Dim newUserEmailEventHandler As UserEmailEventHandler = EmailEventHandlerUtil.getInstance().getEventHandler(abeClientInformation, userEmailEventNameData, userVector)
-            Me.f_userEmailEventHandlerHashMap.put(userEmailEventNameData, newUserEmailEventHandler)
+            Dim newUserEmailEventHandler As UserEmailEventHandler = EmailEventHandlerUtil.getInstance().getEventHandler(abeClientInformation, userEmailEventNameData_, userVector)
+            Me.f_userEmailEventHandlerHashMap.put(userEmailEventNameData_, newUserEmailEventHandler)
             Return newUserEmailEventHandler
         Else
             If LogConfigTypes.f_LOGGING.contains(LogConfigTypeFactory.getInstance().f_EMAILLOGGING) Then
                 Me.f_logUtil.putF("Returning existing UserEmailEventHandler", Me, Me.f_commonStrings.f_GET_INSTANCE)
             End If
-            Return userEmailEventHandler
+            Return userEmailEventHandler_
         End If
         End Function
     End Class

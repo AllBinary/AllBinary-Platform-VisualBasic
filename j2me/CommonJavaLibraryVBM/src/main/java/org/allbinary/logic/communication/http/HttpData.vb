@@ -43,10 +43,10 @@ Namespace AllBinary
 
         Public Sub New()
             Me.jfields_HttpData()
-        Dim commonSeps As CommonSeps = CommonSeps.getInstance()
-        Me.f_EQUALS = commonSeps.f_EQUALS
-        Me.f_PARAM_SEP = commonSeps.f_AMPERSAND
-        Me.f_URL_PARAM_SEP = commonSeps.f_QUESTION
+        Dim commonSeps_ As CommonSeps = CommonSeps.getInstance()
+        Me.f_EQUALS = commonSeps_.f_EQUALS
+        Me.f_PARAM_SEP = commonSeps_.f_AMPERSAND
+        Me.f_URL_PARAM_SEP = commonSeps_.f_QUESTION
         End Sub
     End Class
 

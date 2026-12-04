@@ -52,9 +52,9 @@ Namespace AllBinary
         End Function
     
 
-        Public Shared Overloads Function wrapFile(ByVal file As File) As AbFile
+        Public Shared Overloads Function wrapFile(ByVal file_ As File) As AbFile
         Try
-            Return New AbFile(file)
+            Return New AbFile(file_)
         Catch jex1 As System.Exception
             Dim jt1 As Object = JR.throwable(jex1)
             If TypeOf jt1 Is JException Then

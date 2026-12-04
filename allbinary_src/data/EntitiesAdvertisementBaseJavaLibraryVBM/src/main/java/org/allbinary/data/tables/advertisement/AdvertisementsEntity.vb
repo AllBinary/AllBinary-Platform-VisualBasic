@@ -66,7 +66,7 @@ Namespace AllBinary
         Dim keysAndValues As HashMap = StdUtil.getInstance().createHashMap()
         keysAndValues.put(StoreFrontData.getInstance().f_NAME, storeName)
         Dim hashMapVector As BasicArrayList = MyBase.getRows(keysAndValues)
-        Dim vector As BasicArrayList = New BasicArrayListD()
+        Dim vector_ As BasicArrayList = New BasicArrayListD()
         Dim size As Integer = hashMapVector.size()
         If True Then
         Dim index As Integer = 0
@@ -77,7 +77,7 @@ Namespace AllBinary
         Loop
         End If
         jbreak1:
-        Return vector
+        Return vector_
         End Function
     
 
@@ -91,11 +91,11 @@ Namespace AllBinary
     
 
         Public Overloads Function createTableStatement() As String
-        Dim advertisementData As AdvertisementData = AdvertisementData.getInstance()
+        Dim advertisementData_ As AdvertisementData = AdvertisementData.getInstance()
         Dim stringBuffer As StringMaker = New StringMaker()
         stringBuffer.append(Me.f_sqlStrings.f_CREATE_TABLE)
-        stringBuffer.append(Me.getTableName()).append(Me.f_sqlStrings.f_START).append(advertisementData.f_NAME).append(Me.f__INDEX).append(Me.f_sqlTypeStrings.f_MAX_BIG_INT_UNSIGNED_NOT_NULL).append(advertisementData.f_NAME).append(Me.f_sqlTypeStrings.f_MAX_CHAR_COLUMN_NOT_NULL).append(StoreFrontData.getInstance().f_NAME).append(Me.f_sqlTypeStrings.f_MAX_CHAR_COLUMN_NOT_NULL).append(advertisementData.f_DESCRIPTION).append(Me.f_sqlTypeStrings.f_MAX_CHAR_COLUMN_NOT_NULL)
-        stringBuffer.append(DynamicObjectData.f_NAME).append(Me.f_sqlTypeStrings.f_MAX_CHAR_COLUMN_NOT_NULL).append(EntryData.getInstance().f_TIMECREATED).append(Me.f_sqlTypeStrings.f_MAX_BIG_INT_UNSIGNED_NOT_NULL).append(EntryData.getInstance().f_LASTMODIFIED).append(Me.f_sqlTypeStrings.f_MAX_BIG_INT_UNSIGNED_NOT_NULL).append(Me.f_sqlStrings.f_PRIMARY_KEY).append(advertisementData.f_NAME).append(Me.f_sqlStrings.f_END)
+        stringBuffer.append(Me.getTableName()).append(Me.f_sqlStrings.f_START).append(advertisementData_.f_NAME).append(Me.f__INDEX).append(Me.f_sqlTypeStrings.f_MAX_BIG_INT_UNSIGNED_NOT_NULL).append(advertisementData_.f_NAME).append(Me.f_sqlTypeStrings.f_MAX_CHAR_COLUMN_NOT_NULL).append(StoreFrontData.getInstance().f_NAME).append(Me.f_sqlTypeStrings.f_MAX_CHAR_COLUMN_NOT_NULL).append(advertisementData_.f_DESCRIPTION).append(Me.f_sqlTypeStrings.f_MAX_CHAR_COLUMN_NOT_NULL)
+        stringBuffer.append(DynamicObjectData.f_NAME).append(Me.f_sqlTypeStrings.f_MAX_CHAR_COLUMN_NOT_NULL).append(EntryData.getInstance().f_TIMECREATED).append(Me.f_sqlTypeStrings.f_MAX_BIG_INT_UNSIGNED_NOT_NULL).append(EntryData.getInstance().f_LASTMODIFIED).append(Me.f_sqlTypeStrings.f_MAX_BIG_INT_UNSIGNED_NOT_NULL).append(Me.f_sqlStrings.f_PRIMARY_KEY).append(advertisementData_.f_NAME).append(Me.f_sqlStrings.f_END)
         Return JR.toString(stringBuffer)
         End Function
     

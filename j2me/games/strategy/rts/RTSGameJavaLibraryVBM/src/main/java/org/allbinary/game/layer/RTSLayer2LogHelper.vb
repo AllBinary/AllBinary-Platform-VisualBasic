@@ -36,35 +36,35 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Sub steeringUp(ByVal pathFindingLayerInterface As PathFindingLayerInterface)
+        Public Overridable Overloads Sub steeringUp(ByVal pathFindingLayerInterface_ As PathFindingLayerInterface)
         End Sub
     
 
-        Public Overridable Overloads Sub steeringFireOrStop(ByVal pathFindingLayerInterface As PathFindingLayerInterface)
+        Public Overridable Overloads Sub steeringFireOrStop(ByVal pathFindingLayerInterface_ As PathFindingLayerInterface)
         End Sub
     
 
-        Public Overridable Overloads Sub buildingAbove(ByVal pathFindingLayerInterface As PathFindingLayerInterface)
+        Public Overridable Overloads Sub buildingAbove(ByVal pathFindingLayerInterface_ As PathFindingLayerInterface)
         End Sub
     
 
-        Public Overridable Overloads Sub buildingChaseLeft(ByVal pathFindingLayerInterface As PathFindingLayerInterface, ByVal angle As Integer)
+        Public Overridable Overloads Sub buildingChaseLeft(ByVal pathFindingLayerInterface_ As PathFindingLayerInterface, ByVal angle As Integer)
         End Sub
     
 
-        Public Overridable Overloads Sub buildingChaseRight(ByVal pathFindingLayerInterface As PathFindingLayerInterface, ByVal angle As Integer)
+        Public Overridable Overloads Sub buildingChaseRight(ByVal pathFindingLayerInterface_ As PathFindingLayerInterface, ByVal angle As Integer)
         End Sub
     
 
-        Public Overridable Overloads Sub buildingDown(ByVal pathFindingLayerInterface As PathFindingLayerInterface)
+        Public Overridable Overloads Sub buildingDown(ByVal pathFindingLayerInterface_ As PathFindingLayerInterface)
         End Sub
     
 
-        Public Overridable Overloads Sub buildingChaseDown(ByVal pathFindingLayerInterface As PathFindingLayerInterface, ByVal angle As Integer)
+        Public Overridable Overloads Sub buildingChaseDown(ByVal pathFindingLayerInterface_ As PathFindingLayerInterface, ByVal angle As Integer)
         End Sub
     
 
-        Public Overridable Overloads Sub buildingChaseUp(ByVal pathFindingLayerInterface As PathFindingLayerInterface, ByVal angle As Integer)
+        Public Overridable Overloads Sub buildingChaseUp(ByVal pathFindingLayerInterface_ As PathFindingLayerInterface, ByVal angle As Integer)
         End Sub
     
 

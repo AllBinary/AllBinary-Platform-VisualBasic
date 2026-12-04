@@ -36,15 +36,15 @@ Namespace AllBinary
         End Sub
     
 
-        Public Sub New(ByVal savedCaptureGenericProfileDataWorkerType As SavedCaptureGenericProfileDataWorkerType)
+        Public Sub New(ByVal savedCaptureGenericProfileDataWorkerType_ As SavedCaptureGenericProfileDataWorkerType)
             Me.jfields_SavedCaptureImagesWorker()
-        Me.f_savedCaptureGenericProfileDataWorkerType = savedCaptureGenericProfileDataWorkerType
+        Me.f_savedCaptureGenericProfileDataWorkerType = savedCaptureGenericProfileDataWorkerType_
         Me.f_screenScavangerRobot = New ScreenScavangerRobot()
         SavedCaptureImagesWorker.f_index = ProcessingFrameIndexFactory.[next]()
         End Sub
     
 
-        Public Overridable Overloads Sub setThread(ByVal thread As Thread)
+        Public Overridable Overloads Sub setThread(ByVal thread_ As Thread)
         End Sub
     
 
@@ -72,9 +72,9 @@ Namespace AllBinary
                 filePathStringBuffer.append(MediaDataFactory.getInstance().f_JPG.getExtension())
                 Dim filePath As String = JR.toString(filePathStringBuffer)
                 Me.f_logUtil.putF("Loading Image File Path: " & JR.str(filePath), Me, Me.f_commonStrings.f_RUN)
-                Dim file As File = New File(filePath)
-                If file.isFile() Then
-                    Dim bufferedImage As BufferedImage = ImageIO.read(file)
+                Dim file_ As File = New File(filePath)
+                If file_.isFile() Then
+                    Dim bufferedImage As BufferedImage = ImageIO.read(file_)
                     SavedCaptureImagesWorker.f_index += 1L
                     CapturedBufferedImagesCacheSingleton.getInstance().add(New BufferedImageFrameCacheable(bufferedImage, frame))
                     Dim capturedImageEvent As CapturedImageWorkerResultsEvent = New CapturedImageWorkerResultsEvent(Me, frame, bufferedImage)

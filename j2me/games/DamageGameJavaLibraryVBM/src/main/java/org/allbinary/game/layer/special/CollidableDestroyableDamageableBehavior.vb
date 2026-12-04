@@ -37,27 +37,27 @@ Namespace AllBinary
     
 
         Public Overloads Overrides Function isCollision(ByVal ownerLayer As CollidableCompositeLayer, ByVal collisionLayer As CollidableCompositeLayer) As Boolean
-        If ownerLayer.getGroupInterface()(0) <> collisionLayer.getGroupInterface()(0) Then
+        If Not JR.same(ownerLayer.getGroupInterface()(0), collisionLayer.getGroupInterface()(0)) Then
             Return MyBase.isCollision(ownerLayer, collisionLayer)
         End If
         Return False
         End Function
     
 
-        Public Overloads Overrides Sub collide(ByVal ownerLayer As CollidableCompositeLayer, ByVal collidableInterfaceCompositeInterface As CollidableCompositeLayer)
+        Public Overloads Overrides Sub collide(ByVal ownerLayer As CollidableCompositeLayer, ByVal collidableInterfaceCompositeInterface_ As CollidableCompositeLayer)
         Dim ownerCollidableDestroyableDamageableLayer As CollidableDestroyableDamageableLayer = CType(ownerLayer, CollidableDestroyableDamageableLayer)
-        Dim collidableDestroyableDamageableLayer As CollidableDestroyableDamageableLayer = CType(collidableInterfaceCompositeInterface, CollidableDestroyableDamageableLayer)
-        ownerCollidableDestroyableDamageableLayer.damage(collidableDestroyableDamageableLayer.getDamage(0), 0)
+        Dim collidableDestroyableDamageableLayer_ As CollidableDestroyableDamageableLayer = CType(collidableInterfaceCompositeInterface_, CollidableDestroyableDamageableLayer)
+        ownerCollidableDestroyableDamageableLayer.damage(collidableDestroyableDamageableLayer_.getDamage(0), 0)
         End Sub
     
 
-        Public Overloads Overrides Function isCollisionInterface(ByVal ownerLayer As CollidableCompositeLayer, ByVal collidableInterfaceCompositeInterface As CollidableInterfaceCompositeInterface) As Boolean
+        Public Overloads Overrides Function isCollisionInterface(ByVal ownerLayer As CollidableCompositeLayer, ByVal collidableInterfaceCompositeInterface_ As CollidableInterfaceCompositeInterface) As Boolean
         ForcedLogUtil.log("No Longer Used", Me)
         Return False
         End Function
     
 
-        Public Overloads Overrides Sub collideInterface(ByVal ownerLayer As CollidableCompositeLayer, ByVal collidableInterfaceCompositeInterface As CollidableInterfaceCompositeInterface)
+        Public Overloads Overrides Sub collideInterface(ByVal ownerLayer As CollidableCompositeLayer, ByVal collidableInterfaceCompositeInterface_ As CollidableInterfaceCompositeInterface)
         ForcedLogUtil.log("No Longer Used", Me)
         End Sub
     End Class

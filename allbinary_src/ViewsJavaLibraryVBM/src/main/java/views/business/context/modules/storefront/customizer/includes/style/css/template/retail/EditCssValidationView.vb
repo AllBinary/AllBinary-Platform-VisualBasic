@@ -30,8 +30,8 @@ Namespace AllBinary
         End Sub
     
 
-        Public Sub New(ByVal transformInfoInterface As TransformInfoInterface)
-            MyBase.New(transformInfoInterface)
+        Public Sub New(ByVal transformInfoInterface_ As TransformInfoInterface)
+            MyBase.New(transformInfoInterface_)
             Me.jfields_EditCssValidationView()
         
         End Sub
@@ -39,8 +39,8 @@ Namespace AllBinary
 
         Public Overridable Overloads Function isValid() As Object
         Try
-            Dim document As Document = CustomizerUtil.getInstance().getViewDataForComponentsInObjectConfig(Me.getTransformInfoInterface())
-            Me.f_styleValidationInterface = New EditCssStyleValidation(document)
+            Dim document_ As Document = CustomizerUtil.getInstance().getViewDataForComponentsInObjectConfig(Me.getTransformInfoInterface())
+            Me.f_styleValidationInterface = New EditCssStyleValidation(document_)
             Dim isValid_ As Object = Me.f_styleValidationInterface.isValid()
             Return isValid_
         Catch jex1 As System.Exception
@@ -83,7 +83,7 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Function toValidationInfoNode(ByVal document As Document) As Node
+        Public Overridable Overloads Function toValidationInfoNode(ByVal document_ As Document) As Node
         Return Nothing
         End Function
     

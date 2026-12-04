@@ -36,7 +36,7 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Sub keyReleasedByDevice(ByVal canvas As Canvas, ByVal keyCode As Integer, ByVal deviceId As Integer)
+        Public Overridable Overloads Sub keyReleasedByDevice(ByVal canvas_ As Canvas, ByVal keyCode As Integer, ByVal deviceId As Integer)
         End Sub
     End Class
 

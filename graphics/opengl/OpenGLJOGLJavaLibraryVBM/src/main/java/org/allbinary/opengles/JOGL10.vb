@@ -53,7 +53,7 @@ Namespace AllBinary
         End Sub
     
 
-        Public Sub New(ByVal gl As GL, ByVal gl2 As GL2)
+        Public Sub New(ByVal gl_ As GL, ByVal gl2 As GL2)
             Me.jfields_JOGL10()
         Me.f_gl10 = gl2
         Me.f_glu = GLU.createGLU(Me.f_gl10)

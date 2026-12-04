@@ -25,8 +25,8 @@ Namespace AllBinary
         Public f_scrollSelectionForm As ScrollSelectionForm
     
 
-        Public Sub New(ByVal scrollSelectionForm As ScrollSelectionForm)
-        Me.f_scrollSelectionForm = scrollSelectionForm
+        Public Sub New(ByVal scrollSelectionForm_ As ScrollSelectionForm)
+        Me.f_scrollSelectionForm = scrollSelectionForm_
         End Sub
     
 

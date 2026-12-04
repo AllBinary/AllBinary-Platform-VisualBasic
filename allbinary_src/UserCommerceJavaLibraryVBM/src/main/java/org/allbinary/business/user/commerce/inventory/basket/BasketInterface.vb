@@ -21,9 +21,9 @@ Imports Microsoft.VisualBasic
 Namespace AllBinary
 
     Public Interface BasketInterface
-        Overloads Sub addItem(ByVal id As String, ByVal num As String)
-        Overloads Sub removeItem(ByVal id As String)
-        Overloads Sub adjustItem(ByVal id As String, ByVal num As String)
+        Overloads Sub addItem(ByVal id_ As String, ByVal num As String)
+        Overloads Sub removeItem(ByVal id_ As String)
+        Overloads Sub adjustItem(ByVal id_ As String, ByVal num As String)
         Overloads Function getTotalWeight() As String
         Overloads Function getNumberOfItems() As Object
         Overloads Function getIds() As [Set]

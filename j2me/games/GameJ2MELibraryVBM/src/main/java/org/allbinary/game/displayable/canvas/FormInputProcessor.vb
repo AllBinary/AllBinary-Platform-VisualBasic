@@ -42,18 +42,18 @@ Namespace AllBinary
         End Sub
     
 
-        Public Sub New(ByVal allBinaryGameCanvas As AllBinaryGameCanvas)
+        Public Sub New(ByVal allBinaryGameCanvas_ As AllBinaryGameCanvas)
             Me.jfields_FormInputProcessor()
-        Me.f_allBinaryGameCanvas = allBinaryGameCanvas
+        Me.f_allBinaryGameCanvas = allBinaryGameCanvas_
         End Sub
     
 
         Public Overloads Overrides Sub keyPressedByDevice(ByVal keyCode As Integer, ByVal deviceId As Integer)
         Try
             PreLogUtil.put(JR.toString(New StringMaker().append(Me.f_inputFactory.f_KEY_CODE_LABEL).appendint(keyCode).append(CommonSeps.getInstance().f_SPACE).append(Me.f_inputFactory.f_DEVICE_ID_LABEL).appendint(deviceId)), Me, Me.f_gameInputStrings.f_KEY_PRESSED)
-            Dim input As Input = Me.f_inputFactory.getInstanceById(keyCode)
-            Dim gameKeyEvent As GameKeyEvent = Me.f_gameKeyEventFactory.getInstanceForInput(Me.f_allBinaryGameCanvas, input)
-            Me.f_downKeyEventHandler.fireEventForGameKeyEvent(gameKeyEvent)
+            Dim input_ As Input = Me.f_inputFactory.getInstanceById(keyCode)
+            Dim gameKeyEvent_ As GameKeyEvent = Me.f_gameKeyEventFactory.getInstanceForInput(Me.f_allBinaryGameCanvas, input_)
+            Me.f_downKeyEventHandler.fireEventForGameKeyEvent(gameKeyEvent_)
         Catch jex1 As System.Exception
             Dim jt1 As Object = JR.throwable(jex1)
             If TypeOf jt1 Is JException Then
@@ -66,16 +66,16 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overloads Overrides Sub keyReleasedByDevice(ByVal canvas As Canvas, ByVal keyCode As Integer, ByVal deviceId As Integer)
+        Public Overloads Overrides Sub keyReleasedByDevice(ByVal canvas_ As Canvas, ByVal keyCode As Integer, ByVal deviceId As Integer)
         Try
-            Dim input As Input = Me.f_inputFactory.getInstanceById(keyCode)
-            If Me.f_platformKeyFactory.isEnter(input) Then
+            Dim input_ As Input = Me.f_inputFactory.getInstanceById(keyCode)
+            If Me.f_platformKeyFactory.isEnter(input_) Then
                 PreLogUtil.put(JR.toString(New StringMaker().append(Me.f_inputFactory.f_KEY_CODE_LABEL).appendint(keyCode).append(CommonSeps.getInstance().f_SPACE).append(Me.f_inputFactory.f_DEVICE_ID_LABEL).appendint(deviceId)), Me, Me.f_gameInputStrings.f_KEY_RELEASED)
-                Dim gameKey As GameKey = GameKeyFactory.getInstance().f_KEY_NUM0
-                Dim gameKeyEventSourceInterface As GameKeyEventSourceInterface = CType(canvas, GameKeyEventSourceInterface)
-                Dim gameKeyEvent As GameKeyEvent = Me.f_gameKeyEventFactory.getInstanceForInput(gameKeyEventSourceInterface, gameKey)
-                Me.f_upGameKeyEventHandler.fireEvent(gameKeyEvent)
-                Me.f_upGameKeyEventHandler.getInstanceForDevice(deviceId).fireEvent(gameKeyEvent)
+                Dim gameKey_ As GameKey = GameKeyFactory.getInstance().f_KEY_NUM0
+                Dim gameKeyEventSourceInterface_ As GameKeyEventSourceInterface = CType(canvas_, GameKeyEventSourceInterface)
+                Dim gameKeyEvent_ As GameKeyEvent = Me.f_gameKeyEventFactory.getInstanceForInput(gameKeyEventSourceInterface_, gameKey_)
+                Me.f_upGameKeyEventHandler.fireEvent(gameKeyEvent_)
+                Me.f_upGameKeyEventHandler.getInstanceForDevice(deviceId).fireEvent(gameKeyEvent_)
             End If
         Catch jex2 As System.Exception
             Dim jt2 As Object = JR.throwable(jex2)

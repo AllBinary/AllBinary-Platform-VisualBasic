@@ -21,7 +21,7 @@ Imports Microsoft.VisualBasic
 Namespace AllBinary
 
     Public Interface InputMappingInterface
-        Overloads Sub processInputMapping(ByVal gameKey As GameKey, ByVal input As Input)
+        Overloads Sub processInputMapping(ByVal gameKey_ As GameKey, ByVal input_ As Input)
     End Interface
 
 End Namespace

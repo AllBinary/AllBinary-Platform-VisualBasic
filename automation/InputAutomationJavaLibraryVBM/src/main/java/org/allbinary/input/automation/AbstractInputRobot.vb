@@ -40,21 +40,21 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Sub mouseMove(ByVal point As Point)
-        Me.mouseMove(point.f_x, point.f_y)
-        Me.f_logUtil.putF("Moved Mouse To: x: " & JR.str(point.f_x) & " y: " & JR.str(point.f_y), Me, "moveMouse")
+        Public Overridable Overloads Sub mouseMove(ByVal point_ As Point)
+        Me.mouseMove(point_.f_x, point_.f_y)
+        Me.f_logUtil.putF("Moved Mouse To: x: " & JR.str(point_.f_x) & " y: " & JR.str(point_.f_y), Me, "moveMouse")
         End Sub
     
 
-        Public Overridable Overloads Sub mouseMoveToTarget(ByVal rectangle As Rectangle, ByVal x As Object, ByVal y As Object)
-        Dim point As Point = PointHelper.getCenterPoint(rectangle)
-        Me.mouseMove(point.f_x + x, point.f_y + y)
-        Me.f_logUtil.putF("Moved Mouse To: x: " & JR.str(point.f_x) & " y: " & JR.str(point.f_y) & " in the middle of: " & JR.str(rectangle), Me, "moveMouseToTarget")
+        Public Overridable Overloads Sub mouseMoveToTarget(ByVal rectangle_ As Rectangle, ByVal x As Object, ByVal y As Object)
+        Dim point_ As Point = PointHelper.getCenterPoint(rectangle_)
+        Me.mouseMove(point_.f_x + x, point_.f_y + y)
+        Me.f_logUtil.putF("Moved Mouse To: x: " & JR.str(point_.f_x) & " y: " & JR.str(point_.f_y) & " in the middle of: " & JR.str(rectangle_), Me, "moveMouseToTarget")
         End Sub
     
 
-        Public Overridable Overloads Sub mouseMoveToTarget(ByVal rectangle As Rectangle)
-        Me.mouseMoveToTarget(rectangle, 0, 0)
+        Public Overridable Overloads Sub mouseMoveToTarget(ByVal rectangle_ As Rectangle)
+        Me.mouseMoveToTarget(rectangle_, 0, 0)
         End Sub
     
 

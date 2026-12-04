@@ -60,10 +60,10 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Function [get](ByVal userName As String, ByVal id As Integer) As QuoteRequest
+        Public Overridable Overloads Function [get](ByVal userName As String, ByVal id_ As Integer) As QuoteRequest
         Dim row As HashMap = StdUtil.getInstance().createHashMap()
         row.put(UserData.f_USERNAME, userName)
-        row.put(QuoteRequestData.getInstance().f_ID, JInteger.toString(id))
+        row.put(QuoteRequestData.getInstance().f_ID, JInteger.toString(id_))
         Dim quoteRequestHashMap As HashMap = MyBase.getRow(row)
         If quoteRequestHashMap IsNot Nothing Then
             Return New QuoteRequest(quoteRequestHashMap)
@@ -99,28 +99,28 @@ Namespace AllBinary
     
 
         Public Overloads Function createTableStatement() As String
-        Dim quoteRequestData As QuoteRequestData = QuoteRequestData.getInstance()
+        Dim quoteRequestData_ As QuoteRequestData = QuoteRequestData.getInstance()
         Dim stringBuffer As StringMaker = New StringMaker()
         stringBuffer.append(Me.f_sqlStrings.f_CREATE_TABLE).append(Me.f_tableName).append(Me.f_sqlStrings.f_START)
-        stringBuffer.append(quoteRequestData.f_ID).append(Me.f_sqlTypeStrings.f_MAX_BIG_INT_UNSIGNED_NOT_NULL)
+        stringBuffer.append(quoteRequestData_.f_ID).append(Me.f_sqlTypeStrings.f_MAX_BIG_INT_UNSIGNED_NOT_NULL)
         stringBuffer.append(UserData.f_USERNAME)
         stringBuffer.append(Me.f_sqlTypeStrings.f_MAX_CHAR_COLUMN_NOT_NULL)
-        stringBuffer.append(quoteRequestData.f_PROJECT_INFO)
+        stringBuffer.append(quoteRequestData_.f_PROJECT_INFO)
         stringBuffer.append(Me.f_sqlTypeStrings.f_BLOB_NOT_NULL)
-        stringBuffer.append(quoteRequestData.f_CUSTOMER_COMMENTS)
+        stringBuffer.append(quoteRequestData_.f_CUSTOMER_COMMENTS)
         stringBuffer.append(Me.f_sqlTypeStrings.f_BLOB_NOT_NULL)
-        stringBuffer.append(quoteRequestData.f_BUDGET)
+        stringBuffer.append(quoteRequestData_.f_BUDGET)
         stringBuffer.append(Me.f_sqlTypeStrings.f_BLOB_NOT_NULL)
-        stringBuffer.append(quoteRequestData.f_TIMEFRAME)
+        stringBuffer.append(quoteRequestData_.f_TIMEFRAME)
         stringBuffer.append(Me.f_sqlTypeStrings.f_BLOB_NOT_NULL)
-        stringBuffer.append(quoteRequestData.f_COMMENTS)
+        stringBuffer.append(quoteRequestData_.f_COMMENTS)
         stringBuffer.append(Me.f_sqlTypeStrings.f_BLOB_NOT_NULL)
         stringBuffer.append(EntryData.getInstance().f_TIMECREATED)
         stringBuffer.append(Me.f_sqlTypeStrings.f_MAX_BIG_INT_UNSIGNED_NOT_NULL)
         stringBuffer.append(EntryData.getInstance().f_LASTMODIFIED)
         stringBuffer.append(Me.f_sqlTypeStrings.f_MAX_BIG_INT_UNSIGNED_NOT_NULL)
         stringBuffer.append(Me.f_sqlStrings.f_PRIMARY_KEY)
-        stringBuffer.append(quoteRequestData.f_ID)
+        stringBuffer.append(quoteRequestData_.f_ID)
         stringBuffer.append(Me.f_sqlStrings.f_END)
         Return JR.toString(stringBuffer)
         End Function

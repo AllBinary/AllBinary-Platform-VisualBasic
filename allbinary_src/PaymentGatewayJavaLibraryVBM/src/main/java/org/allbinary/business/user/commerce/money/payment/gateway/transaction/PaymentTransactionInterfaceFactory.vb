@@ -47,10 +47,10 @@ Namespace AllBinary
         Try
             Dim gatewayName As String = orderReview.getPaymentMethod()
             If gatewayName IsNot Nothing Then
-                Dim paymentType As PaymentType = PaymentTypeUtil.getInstance().[get](gatewayName)
-                Dim paymentTransactionInterfaceFactoryInterface As PaymentTransactionInterfaceFactoryInterface = paymentType.getPaymentTransactionInterfaceFactoryInterface()
-                Dim paymentTransactionInterface As PaymentTransactionInterface = paymentTransactionInterfaceFactoryInterface.getInstance(orderReview)
-                Return paymentTransactionInterface
+                Dim paymentType_ As PaymentType = PaymentTypeUtil.getInstance().[get](gatewayName)
+                Dim paymentTransactionInterfaceFactoryInterface_ As PaymentTransactionInterfaceFactoryInterface = paymentType_.getPaymentTransactionInterfaceFactoryInterface()
+                Dim paymentTransactionInterface_ As PaymentTransactionInterface = paymentTransactionInterfaceFactoryInterface_.getInstance(orderReview)
+                Return paymentTransactionInterface_
             End If
             Throw JR.toThrow(New JException("Failed to create PaymentTransactionInterface: " & "GatewayName is: " & JR.str(gatewayName)))
         Catch jex1 As System.Exception
@@ -58,8 +58,8 @@ Namespace AllBinary
             If TypeOf jt1 Is JException Then
                 Dim e As JException = jt1
             If LogConfigTypes.f_LOGGING.contains(LogConfigTypeFactory.getInstance().f_PAYMENTERROR) Then
-                Dim commonStrings As CommonStrings = CommonStrings.getInstance()
-                Me.f_logUtil.put("Failed to generate test data", Me, commonStrings.f_GET_INSTANCE, e)
+                Dim commonStrings_ As CommonStrings = CommonStrings.getInstance()
+                Me.f_logUtil.put("Failed to generate test data", Me, commonStrings_.f_GET_INSTANCE, e)
             End If
             Throw JR.toThrow(e)
             Else

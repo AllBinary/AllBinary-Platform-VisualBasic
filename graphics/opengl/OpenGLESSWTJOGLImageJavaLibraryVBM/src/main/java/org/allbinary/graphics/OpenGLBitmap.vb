@@ -25,8 +25,8 @@ Namespace AllBinary
 
         Public Overridable Overloads Function getDepth() As Integer
         If Me.f_image.isMutable() Then
-            Dim mutableImage As SwtMutableImage = CType(Me.f_image, SwtMutableImage)
-            Return mutableImage.getDepth()
+            Dim mutableImage_ As SwtMutableImage = CType(Me.f_image, SwtMutableImage)
+            Return mutableImage_.getDepth()
         Else
             Dim immutableImage As SwtImmutableImage = CType(Me.f_image, SwtImmutableImage)
             Return immutableImage.getDepth()
@@ -36,8 +36,8 @@ Namespace AllBinary
 
         Public Overridable Overloads Sub getPixels(ByVal pixels As Integer(), ByVal offset As Integer, ByVal stride As Integer, ByVal x As Integer, ByVal y As Integer, ByVal width As Integer, ByVal height As Integer)
         If Me.f_image.isMutable() Then
-            Dim mutableImage As SwtMutableImage = CType(Me.f_image, SwtMutableImage)
-            mutableImage.getRGB(pixels, offset, stride, x, y, width, height)
+            Dim mutableImage_ As SwtMutableImage = CType(Me.f_image, SwtMutableImage)
+            mutableImage_.getRGB(pixels, offset, stride, x, y, width, height)
         Else
             Dim immutableImage As SwtImmutableImage = CType(Me.f_image, SwtImmutableImage)
             immutableImage.getRGB(pixels, offset, stride, x, y, width, height)

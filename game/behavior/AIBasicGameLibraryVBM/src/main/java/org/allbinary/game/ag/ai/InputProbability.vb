@@ -32,11 +32,11 @@ Namespace AllBinary
         End Sub
     
 
-        Public Sub New(ByVal likelyhoodIntegerArray As Object()(), ByVal repeatLikelyhoodIntegerArray As Object(), ByVal max As Integer, ByVal timeDelayHelper As TimeDelayHelper)
+        Public Sub New(ByVal likelyhoodIntegerArray As Object()(), ByVal repeatLikelyhoodIntegerArray As Object(), ByVal max As Integer, ByVal timeDelayHelper_ As TimeDelayHelper)
         Me.f_likelyhoodIntegerArray = likelyhoodIntegerArray
         Me.f_repeatLikelyhoodIntegerArray = repeatLikelyhoodIntegerArray
         Me.f_max = max
-        Me.f_timeDelayHelper = timeDelayHelper
+        Me.f_timeDelayHelper = timeDelayHelper_
         End Sub
     
 
@@ -61,9 +61,9 @@ Namespace AllBinary
     
 
         Public Overridable Overloads Function toHashtable() As ABHashtable
-        Dim hashtable As ABHashtable = StdUtil.getInstance().createHashtable()
-        hashtable.put(InputProbability.f_INPUT_PROBABILITY, Me)
-        Return hashtable
+        Dim hashtable_ As ABHashtable = StdUtil.getInstance().createHashtable()
+        hashtable_.put(InputProbability.f_INPUT_PROBABILITY, Me)
+        Return hashtable_
         End Function
     End Class
 

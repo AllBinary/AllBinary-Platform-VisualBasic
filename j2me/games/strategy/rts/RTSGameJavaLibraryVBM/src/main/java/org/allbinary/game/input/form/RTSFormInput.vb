@@ -61,73 +61,73 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Sub setAllBinaryGameLayerManager(ByVal allBinaryGameLayerManager As AllBinaryGameLayerManager)
+        Public Overridable Overloads Sub setAllBinaryGameLayerManager(ByVal allBinaryGameLayerManager_ As AllBinaryGameLayerManager)
         End Sub
     
 
-        Public Overridable Overloads Sub processAtPoint(ByVal associatedRtsLayer As CollidableDestroyableDamageableLayer, ByVal rtsPlayerLayerInterface As RTSPlayerLayerInterface, ByVal layerManager As AllBinaryLayerManager, ByVal point As GPoint)
-        Dim index As Integer = Me.getIndexAt(rtsPlayerLayerInterface, point)
+        Public Overridable Overloads Sub processAtPoint(ByVal associatedRtsLayer As CollidableDestroyableDamageableLayer, ByVal rtsPlayerLayerInterface_ As RTSPlayerLayerInterface, ByVal layerManager_ As AllBinaryLayerManager, ByVal point As GPoint)
+        Dim index As Integer = Me.getIndexAt(rtsPlayerLayerInterface_, point)
         If index < 0 Then
             Return
         End If
-        Dim scrollSelectionForm As ScrollSelectionForm = rtsPlayerLayerInterface.getCurrentScrollSelectionForm()
-        Dim item As ABCustomItem = scrollSelectionForm.[get](index)
+        Dim scrollSelectionForm_ As ScrollSelectionForm = rtsPlayerLayerInterface_.getCurrentScrollSelectionForm()
+        Dim item As ABCustomItem = scrollSelectionForm_.[get](index)
         If item Is Nothing Then
             Return
         End If
-        Me.processGameSpecific(associatedRtsLayer, rtsPlayerLayerInterface, layerManager, item, index)
+        Me.processGameSpecific(associatedRtsLayer, rtsPlayerLayerInterface_, layerManager_, item, index)
         End Sub
     
 
-        Public Overridable Overloads Sub process(ByVal layerManager As AllBinaryLayerManager)
-        Me.setAllBinaryGameLayerManager(CType(layerManager, AllBinaryGameLayerManager))
+        Public Overridable Overloads Sub process(ByVal layerManager_ As AllBinaryLayerManager)
+        Me.setAllBinaryGameLayerManager(CType(layerManager_, AllBinaryGameLayerManager))
         End Sub
     
 
-        Public Overridable Overloads Sub processGameSpecific(ByVal associatedRtsLayer As CollidableDestroyableDamageableLayer, ByVal rtsPlayerLayerInterface As RTSPlayerLayerInterface, ByVal layerManager As AllBinaryLayerManager, ByVal item As ABCustomItem, ByVal index As Integer)
+        Public Overridable Overloads Sub processGameSpecific(ByVal associatedRtsLayer As CollidableDestroyableDamageableLayer, ByVal rtsPlayerLayerInterface_ As RTSPlayerLayerInterface, ByVal layerManager_ As AllBinaryLayerManager, ByVal item As ABCustomItem, ByVal index As Integer)
         End Sub
     
 
-        Public Overridable Overloads Function processSticky(ByVal associatedRtsLayer As CollidableDestroyableDamageableLayer, ByVal rtsPlayerLayerInterface As RTSPlayerLayerInterface, ByVal layerManager As AllBinaryLayerManager, ByVal point As GPoint) As Boolean
-        Dim index As Integer = Me.getIndexAt(rtsPlayerLayerInterface, point)
+        Public Overridable Overloads Function processSticky(ByVal associatedRtsLayer As CollidableDestroyableDamageableLayer, ByVal rtsPlayerLayerInterface_ As RTSPlayerLayerInterface, ByVal layerManager_ As AllBinaryLayerManager, ByVal point As GPoint) As Boolean
+        Dim index As Integer = Me.getIndexAt(rtsPlayerLayerInterface_, point)
         If index < 0 Then
             Return False
         End If
-        Dim scrollSelectionForm As ScrollSelectionForm = rtsPlayerLayerInterface.getCurrentScrollSelectionForm()
-        Dim item As ABCustomItem = scrollSelectionForm.[get](index)
+        Dim scrollSelectionForm_ As ScrollSelectionForm = rtsPlayerLayerInterface_.getCurrentScrollSelectionForm()
+        Dim item As ABCustomItem = scrollSelectionForm_.[get](index)
         If item Is Nothing Then
             Return False
         End If
-        Me.processStickyGameSpecific(associatedRtsLayer, rtsPlayerLayerInterface, layerManager, item, index)
+        Me.processStickyGameSpecific(associatedRtsLayer, rtsPlayerLayerInterface_, layerManager_, item, index)
         Return True
         End Function
     
 
-        Public Overridable Overloads Sub processStickyGameSpecific(ByVal associatedRtsLayer As CollidableDestroyableDamageableLayer, ByVal rtsPlayerLayerInterface As RTSPlayerLayerInterface, ByVal layerManager As AllBinaryLayerManager, ByVal item As ABCustomItem, ByVal index As Integer)
+        Public Overridable Overloads Sub processStickyGameSpecific(ByVal associatedRtsLayer As CollidableDestroyableDamageableLayer, ByVal rtsPlayerLayerInterface_ As RTSPlayerLayerInterface, ByVal layerManager_ As AllBinaryLayerManager, ByVal item As ABCustomItem, ByVal index As Integer)
         End Sub
     
 
-        Public Overridable Overloads Function getItemAt(ByVal rtsPlayerLayerInterface As RTSPlayerLayerInterface, ByVal point As GPoint) As ABCustomItem
+        Public Overridable Overloads Function getItemAt(ByVal rtsPlayerLayerInterface_ As RTSPlayerLayerInterface, ByVal point As GPoint) As ABCustomItem
         Me.f_logUtil.putF(JR.toString(New StringMaker().append("Point: ").append(StringUtil.getInstance().toString(point))), Me, "getItemAt")
-        Dim scrollSelectionForm As ScrollSelectionForm = rtsPlayerLayerInterface.getCurrentScrollSelectionForm()
-        Return scrollSelectionForm.getSelectedItem(point)
+        Dim scrollSelectionForm_ As ScrollSelectionForm = rtsPlayerLayerInterface_.getCurrentScrollSelectionForm()
+        Return scrollSelectionForm_.getSelectedItem(point)
         End Function
     
 
-        Public Overridable Overloads Function getIndexAt(ByVal rtsPlayerLayerInterface As RTSPlayerLayerInterface, ByVal point As GPoint) As Integer
+        Public Overridable Overloads Function getIndexAt(ByVal rtsPlayerLayerInterface_ As RTSPlayerLayerInterface, ByVal point As GPoint) As Integer
         Me.f_logUtil.putF(JR.toString(New StringMaker().append("Point: ").append(StringUtil.getInstance().toString(point))), Me, "getItemAt")
-        Dim scrollSelectionForm As ScrollSelectionForm = rtsPlayerLayerInterface.getCurrentScrollSelectionForm()
-        Return scrollSelectionForm.getSelectedIndexForPoint(point)
+        Dim scrollSelectionForm_ As ScrollSelectionForm = rtsPlayerLayerInterface_.getCurrentScrollSelectionForm()
+        Return scrollSelectionForm_.getSelectedIndexForPoint(point)
         End Function
     
 
-        Public Overridable Overloads Function getInstance(ByVal layerManager As AllBinaryLayerManager, ByVal aItem As ABCustomItem, ByVal geographicMapCellPosition As GeographicMapCellPosition) As CollidableDestroyableDamageableLayer
+        Public Overridable Overloads Function getInstance(ByVal layerManager_ As AllBinaryLayerManager, ByVal aItem As ABCustomItem, ByVal geographicMapCellPosition_ As GeographicMapCellPosition) As CollidableDestroyableDamageableLayer
         Dim item As LayerInterfaceFactoryImageItem = CType(aItem, LayerInterfaceFactoryImageItem)
-        Dim layerInterfaceFactoryInterface As LayerInterfaceFactoryInterface = item.getLayerInterfaceFactoryInterface()
-        Dim cellPoint As GPoint = geographicMapCellPosition.getPoint()
-        If layerInterfaceFactoryInterface IsNot Nothing Then
-            Me.f_hashtable.put(AllBinaryGameLayerManager.f_ID, layerManager)
-            Return CType(layerInterfaceFactoryInterface.getNextInstance(Me.getHashtable(), cellPoint.getX(), cellPoint.getY(), cellPoint.getZ()), RTSLayer)
+        Dim layerInterfaceFactoryInterface_ As LayerInterfaceFactoryInterface = item.getLayerInterfaceFactoryInterface()
+        Dim cellPoint As GPoint = geographicMapCellPosition_.getPoint()
+        If layerInterfaceFactoryInterface_ IsNot Nothing Then
+            Me.f_hashtable.put(AllBinaryGameLayerManager.f_ID, layerManager_)
+            Return CType(layerInterfaceFactoryInterface_.getNextInstance(Me.getHashtable(), cellPoint.getX(), cellPoint.getY(), cellPoint.getZ()), RTSLayer)
         End If
         Return CollidableDestroyableDamageableLayer.getNullInstance()
         End Function

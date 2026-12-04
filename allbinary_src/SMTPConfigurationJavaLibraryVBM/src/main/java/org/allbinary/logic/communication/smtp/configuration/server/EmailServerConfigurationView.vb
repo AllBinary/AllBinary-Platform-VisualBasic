@@ -25,8 +25,8 @@ Namespace AllBinary
         Public f_emailServerConfigurationInterface As EmailServerConfigurationInterface
     
 
-        Public Sub New(ByVal node As Node)
-        Dim childNodeList As NodeList = node.getChildNodes()
+        Public Sub New(ByVal node_ As Node)
+        Dim childNodeList As NodeList = node_.getChildNodes()
         Dim server As String = DomNodeHelper.getTextNodeValue(EmailServerConfigurationData.f_SERVER, childNodeList)
         Dim accountName As String = DomNodeHelper.getTextNodeValue(EmailServerConfigurationData.f_ACCOUNT, childNodeList)
         Dim password As String = DomNodeHelper.getTextNodeValue(EmailServerConfigurationData.f_PASSWORD, childNodeList)
@@ -34,8 +34,8 @@ Namespace AllBinary
         End Sub
     
 
-        Public Sub New(ByVal emailServerConfigurationInterface As EmailServerConfigurationInterface)
-        Me.f_emailServerConfigurationInterface = emailServerConfigurationInterface
+        Public Sub New(ByVal emailServerConfigurationInterface_ As EmailServerConfigurationInterface)
+        Me.f_emailServerConfigurationInterface = emailServerConfigurationInterface_
         End Sub
     
 
@@ -44,11 +44,11 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Function toXmlNode(ByVal document As Document) As Node
+        Public Overridable Overloads Function toXmlNode(ByVal document_ As Document) As Node
         Dim emailConfigurationMapping As EmailServerConfigurationMapping = New EmailServerConfigurationMapping(Me.f_emailServerConfigurationInterface)
         Dim hashMap As HashMap = emailConfigurationMapping.toHashMap()
-        Dim node As Node = ModDomHelper.createNodeWithValueNodes(document, EmailServerConfigurationData.f_NAME, hashMap)
-        Return node
+        Dim node_ As Node = ModDomHelper.createNodeWithValueNodes(document_, EmailServerConfigurationData.f_NAME, hashMap)
+        Return node_
         End Function
 
         Private Function jimpl_DomNodeInterface_toXmlNode_1(ByVal jp0 As Document) As Node Implements DomNodeInterface.toXmlNode

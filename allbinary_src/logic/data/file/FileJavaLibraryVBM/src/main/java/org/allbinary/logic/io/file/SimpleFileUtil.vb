@@ -53,40 +53,40 @@ Namespace AllBinary
     
 
         Public Shared Overloads Function nullOutputStream() As OutputStream
-        Return NullOutputStream.f_NULL_OUTPUT_STREAM
+        Return Global.AllBinary.NullOutputStream.f_NULL_OUTPUT_STREAM
         End Function
     
 
         Public Shared Overloads Function nullWriter() As Writer
-        Return NullWriter.f_NULL_WRITER
+        Return Global.AllBinary.NullWriter.f_NULL_WRITER
         End Function
     
 
         Public Shared Overloads Function nullReader() As Reader
-        Return NullReader.f_NULL_READER
+        Return Global.AllBinary.NullReader.f_NULL_READER
         End Function
     
 
-        Public Overridable Overloads Function loadFileAsList(ByVal inputStream As InputStream, ByVal max As Integer, ByVal byteArray1 As SByte()) As BasicArrayList
-        Return Me.loadFileAsListReturnLine(inputStream, max, byteArray1, 0)
+        Public Overridable Overloads Function loadFileAsList(ByVal inputStream_ As InputStream, ByVal max As Integer, ByVal byteArray1 As SByte()) As BasicArrayList
+        Return Me.loadFileAsListReturnLine(inputStream_, max, byteArray1, 0)
         End Function
     
 
-        Public Overridable Overloads Function loadFileAsListReturnLine(ByVal inputStream As InputStream, ByVal max As Integer, ByVal byteArray1 As SByte(), ByVal includeReturnLine As Integer) As BasicArrayList
+        Public Overridable Overloads Function loadFileAsListReturnLine(ByVal inputStream_ As InputStream, ByVal max As Integer, ByVal byteArray1 As SByte(), ByVal includeReturnLine As Integer) As BasicArrayList
         Dim stringList As BasicArrayList = New BasicArrayListD()
-        If inputStream Is Nothing Then
+        If inputStream_ Is Nothing Then
             Return stringList
         End If
         Dim byteArray As SByte() = Me.f_nullUtil.f_NULL_BYTE_ARRAY
         Try
-            Dim outputStream2 As ByteArrayOutputStream = New ByteArrayOutputStream(max)
-            byteArray = Me.f_streamUtil.getByteArray(inputStream, outputStream2, byteArray1)
-            Me.f_streamUtil.close(inputStream)
+            Dim outputStream2_ As ByteArrayOutputStream = New ByteArrayOutputStream(max)
+            byteArray = Me.f_streamUtil.getByteArray(inputStream_, outputStream2_, byteArray1)
+            Me.f_streamUtil.close(inputStream_)
         Catch jex1 As System.Exception
             Dim jt1 As Object = JR.throwable(jex1)
             If TypeOf jt1 Is JException Then
                 Dim e As JException = jt1
-            Me.f_streamUtil.close(inputStream)
+            Me.f_streamUtil.close(inputStream_)
             Me.f_logUtil.put(Me.f_commonStrings.f_EXCEPTION, Me, Me.f_commonStrings.f_ADD, e)
             Else
                 Throw
@@ -124,18 +124,18 @@ Namespace AllBinary
     
 
         Public Overridable Overloads Function createStringFromArrayOfStrings(ByVal stringArray As String()) As String
-        Dim stringMaker As StringMaker = New StringMaker()
+        Dim stringMaker_ As StringMaker = New StringMaker()
         Dim size As Integer = stringArray.Length
         If True Then
         Dim index As Integer = 0
         Do While index < size
-            stringMaker.append(stringArray(index))
+            stringMaker_.append(stringArray(index))
         jcontinue3:
             index += 1
         Loop
         End If
         jbreak3:
-        Return JR.toString(stringMaker)
+        Return JR.toString(stringMaker_)
         End Function
     End Class
 

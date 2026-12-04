@@ -48,7 +48,7 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Sub process(ByVal midletCommandListener As CommandListener, ByVal command As Command, ByVal canvas As Canvas)
+        Public Overridable Overloads Sub process(ByVal midletCommandListener As CommandListener, ByVal command_ As Command, ByVal canvas_ As Canvas)
         Try
             Dim context As Context = CType(Me.f_aboutCommandProcessor.getContext(), Context)
             Dim intent As Intent = New Intent(context, TsUtil.getInstance().getClassClassLoader(Me).loadClass(Me.f_WEB_VIEW_ACTIVITY))
@@ -59,8 +59,8 @@ Namespace AllBinary
             Dim jt1 As Object = JR.throwable(jex1)
             If TypeOf jt1 Is JClassNotFoundException Then
                 Dim e As JClassNotFoundException = jt1
-            Dim commonStrings As CommonStrings = CommonStrings.getInstance()
-            Me.f_logUtil.put(commonStrings.f_EXCEPTION, Me, "process", e)
+            Dim commonStrings_ As CommonStrings = CommonStrings.getInstance()
+            Me.f_logUtil.put(commonStrings_.f_EXCEPTION, Me, "process", e)
             Else
                 Throw
             End If

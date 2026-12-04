@@ -34,12 +34,12 @@ Namespace AllBinary
         End Sub
     
 
-        Public Sub New(ByVal imageProcessorInput As ImageProcessorInput)
+        Public Sub New(ByVal imageProcessorInput_ As ImageProcessorInput)
             MyBase.New()
             Me.jfields_CreateIconImagesJPanel()
         
         Me.initComponents()
-        Me.f_imageProcessorInput = imageProcessorInput
+        Me.f_imageProcessorInput = imageProcessorInput_
         Dim numberStringArray As String() = New String((101) - 1) {}
         numberStringArray(0) = JInteger.toString(-1)
         If True Then
@@ -70,8 +70,8 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Sub setImageProcessorInput(ByVal imageProcessorInput As ImageProcessorInput)
-        Me.f_imageProcessorInput = imageProcessorInput
+        Public Overridable Overloads Sub setImageProcessorInput(ByVal imageProcessorInput_ As ImageProcessorInput)
+        Me.f_imageProcessorInput = imageProcessorInput_
         End Sub
     
 
@@ -79,10 +79,10 @@ Namespace AllBinary
         Me.f_aboveJButton = New JButton()
         Me.f_aboveJButton.setText("Process")
         Me.f_aboveJButton.addActionListener(New CreateIconImagesJPanel_jAnon2(Me))
-        Dim layout As GroupLayout = New GroupLayout(Me)
-        Me.setLayout(layout)
-        layout.setHorizontalGroup(layout.createParallelGroup(GroupLayout.f_Alignment.f_LEADING).addGroup(layout.createSequentialGroup().addComponent(Me.f_aboveJButton).addGap(0, 335, JShort.f_MAX_VALUE)))
-        layout.setVerticalGroup(layout.createParallelGroup(GroupLayout.f_Alignment.f_LEADING).addGroup(layout.createSequentialGroup().addContainerGap().addComponent(Me.f_aboveJButton).addContainerGap(286, JShort.f_MAX_VALUE)))
+        Dim layout_ As GroupLayout = New GroupLayout(Me)
+        Me.setLayout(layout_)
+        layout_.setHorizontalGroup(layout_.createParallelGroup(GroupLayout.f_Alignment.f_LEADING).addGroup(layout_.createSequentialGroup().addComponent(Me.f_aboveJButton).addGap(0, 335, JShort.f_MAX_VALUE)))
+        layout_.setVerticalGroup(layout_.createParallelGroup(GroupLayout.f_Alignment.f_LEADING).addGroup(layout_.createSequentialGroup().addContainerGap().addComponent(Me.f_aboveJButton).addContainerGap(286, JShort.f_MAX_VALUE)))
         End Sub
     
 
@@ -109,12 +109,12 @@ Namespace AllBinary
         End Sub
 
         Public Overloads Overrides Sub run()
-                Dim logUtil As LogUtil = LogUtil.getInstance()
+                Dim logUtil_ As LogUtil = LogUtil.getInstance()
                 Try
-                    Dim imageUtil As ImageUtil = ImageUtil.getInstance()
-                    Dim stringMaker As StringMaker = New StringMaker()
-                    Dim imageProcessorInput As ImageProcessorInput = Me.jouter.getImageProcessorInput()
-                    Dim files As File() = imageProcessorInput.getFiles()
+                    Dim imageUtil_ As ImageUtil = ImageUtil.getInstance()
+                    Dim stringMaker_ As StringMaker = New StringMaker()
+                    Dim imageProcessorInput_ As ImageProcessorInput = Me.jouter.getImageProcessorInput()
+                    Dim files As File() = imageProcessorInput_.getFiles()
                     Dim iconWidthList As BasicArrayList = New BasicArrayListD()
                     Dim iconHeightList As BasicArrayList = New BasicArrayListD()
                     iconWidthList.add(864)
@@ -129,22 +129,22 @@ Namespace AllBinary
                     Do While index2 < size
                         width = JR.intValue((CObj(iconWidthList.[get](index2))))
                         height = JR.intValue((CObj(iconHeightList.[get](index2))))
-                        Dim generatedBufferedImageArray As BufferedImage() = imageUtil.createBufferedImage3(imageProcessorInput.getBufferedImageArray(), width, height, True)
-                        Dim imagePersistanceUtil As ImagePersistanceUtil = ImagePersistanceUtil.getInstance()
+                        Dim generatedBufferedImageArray As BufferedImage() = imageUtil_.createBufferedImage3(imageProcessorInput_.getBufferedImageArray(), width, height, True)
+                        Dim imagePersistanceUtil_ As ImagePersistanceUtil = ImagePersistanceUtil.getInstance()
                         If True Then
                         Dim index As Integer = 0
                         Do While index < generatedBufferedImageArray.Length
                             Dim filePath As String = files(index).getAbsolutePath()
                             Dim endIndex As Integer = JString.lastIndexOf(filePath, AscW("\"c))
                             Dim path As String = JString.substring(filePath, 0, endIndex + 1)
-                            stringMaker.delete(0, stringMaker.length())
-                            stringMaker.append(path).append(ANDROID).appendint(width).append(CanvasStrings.getInstance().f__PNG)
-                            Dim newFilePath As String = JR.toString(stringMaker)
-                            imagePersistanceUtil.saveWithBatik(AbFile.createAbFile(newFilePath), generatedBufferedImageArray(index))
-                            stringMaker.delete(0, stringMaker.length())
-                            stringMaker.append(path).append(IOS).appendint(width).append(CanvasStrings.getInstance().f__PNG)
-                            newFilePath = JR.toString(stringMaker)
-                            imagePersistanceUtil.saveWithBatik(AbFile.createAbFile(newFilePath), generatedBufferedImageArray(index))
+                            stringMaker_.delete(0, stringMaker_.length())
+                            stringMaker_.append(path).append(ANDROID).appendint(width).append(CanvasStrings.getInstance().f__PNG)
+                            Dim newFilePath As String = JR.toString(stringMaker_)
+                            imagePersistanceUtil_.saveWithBatik(AbFile.createAbFile(newFilePath), generatedBufferedImageArray(index))
+                            stringMaker_.delete(0, stringMaker_.length())
+                            stringMaker_.append(path).append(IOS).appendint(width).append(CanvasStrings.getInstance().f__PNG)
+                            newFilePath = JR.toString(stringMaker_)
+                            imagePersistanceUtil_.saveWithBatik(AbFile.createAbFile(newFilePath), generatedBufferedImageArray(index))
                         jcontinue3:
                             index += 1
                         Loop
@@ -160,7 +160,7 @@ Namespace AllBinary
                     Dim jt1 As Object = JR.throwable(jex1)
                     If TypeOf jt1 Is JException Then
                         Dim e As JException = jt1
-                    logUtil.put(Me.jouter.f_commonStrings.f_EXCEPTION, Me, Me.jouter.f_commonStrings.f_RUN, e)
+                    logUtil_.put(Me.jouter.f_commonStrings.f_EXCEPTION, Me, Me.jouter.f_commonStrings.f_RUN, e)
                     Else
                         Throw
                     End If

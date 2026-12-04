@@ -37,7 +37,7 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Function [get](ByVal className As String, ByVal functionName As String, ByVal specialMessage As String, ByVal exception As Object) As String
+        Public Overridable Overloads Function [get](ByVal className As String, ByVal functionName As String, ByVal specialMessage As String, ByVal exception_ As Object) As String
         Throw JR.toThrow(New JRuntimeException())
         End Function
     
@@ -47,7 +47,7 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Function getO(ByVal exception As Object) As String
+        Public Overridable Overloads Function getO(ByVal exception_ As Object) As String
         Throw JR.toThrow(New JRuntimeException())
         End Function
     End Class

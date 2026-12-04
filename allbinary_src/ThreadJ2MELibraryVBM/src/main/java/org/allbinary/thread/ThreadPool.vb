@@ -63,13 +63,13 @@ Namespace AllBinary
         If Not (Me.f_isAlive) Then
             Me.f_isAlive = True
             Me.f_taskQueue = New BasicArrayListD()
-            Dim pooledThread As PooledThread = Nothing
+            Dim pooledThread_ As PooledThread = Nothing
             If True Then
             Dim i As Integer = 0
             Do While i < Me.f_numThreads
-                pooledThread = New PooledThread(Me)
-                pooledThread.setPriority(Me.f_priority)
-                pooledThread.start()
+                pooledThread_ = New PooledThread(Me)
+                pooledThread_.setPriority(Me.f_priority)
+                pooledThread_.start()
             jcontinue1:
                 i += 1
             Loop
@@ -91,18 +91,18 @@ Namespace AllBinary
             End If
             If task IsNot Nothing Then
                 Dim size As Integer = Me.f_taskQueue.size()
-                Dim runnable As PriorityRunnable = Nothing
+                Dim runnable_ As PriorityRunnable = Nothing
                 Dim lowerPriorityRunnable As PriorityRunnable = Me.f_threadObjectUtil.f_NULL_PRIORITY_RUNNABLE
                 If True Then
-                Dim index As Integer = 0
-                Do While index < size
-                    runnable = CType(Me.f_taskQueue.[get](index), PriorityRunnable)
-                    If runnable.getPriority() > task.getPriority() Then
-                        lowerPriorityRunnable = runnable
+                Dim index_f As Integer = 0
+                Do While index_f < size
+                    runnable_ = CType(Me.f_taskQueue.[get](index_f), PriorityRunnable)
+                    If runnable_.getPriority() > task.getPriority() Then
+                        lowerPriorityRunnable = runnable_
                         GoTo jbreak2
                     End If
                 jcontinue2:
-                    index += 1
+                    index_f += 1
                 Loop
                 End If
                 jbreak2:
@@ -141,8 +141,8 @@ Namespace AllBinary
             jcontinue3:
             Loop
             jbreak3:
-            Dim runnable As Runnable = CType(Me.f_taskQueue.removeAt(0), Runnable)
-            Return runnable
+            Dim runnable_ As Runnable = CType(Me.f_taskQueue.removeAt(0), Runnable)
+            Return runnable_
         End If
         End Function
     

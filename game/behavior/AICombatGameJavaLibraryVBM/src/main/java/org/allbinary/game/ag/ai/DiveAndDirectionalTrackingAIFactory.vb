@@ -27,15 +27,15 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Function getInstance(ByVal hashtable As ABHashtable, ByVal ownerLayerInterface As AllBinaryLayer, ByVal gameInput As GameInput) As ArtificialIntelligenceInterface
-        Dim visitorCanBeNull As Object = hashtable.[get](CObj(BasicAI.f_AI_VISITOR))
+        Public Overridable Overloads Function getInstance(ByVal hashtable_ As ABHashtable, ByVal ownerLayerInterface As AllBinaryLayer, ByVal gameInput_ As GameInput) As ArtificialIntelligenceInterface
+        Dim visitorCanBeNull As Object = hashtable_.[get](CObj(BasicAI.f_AI_VISITOR))
         If visitorCanBeNull Is Nothing Then
             visitorCanBeNull = ThrustAIVisitorFactory.getInstance()
         End If
         Dim hashtable2 As ABHashtable = New BasicProbabilityAIDataFactory().getInstance()
         hashtable2.put(BasicAI.f_AI_VISITOR, LastKeyAIVisitorFactory.getInstance())
-        Dim artificialIntelligenceInterface As ArtificialIntelligenceInterface = New BasicRandomAIFactory().getInstance(hashtable2, ownerLayerInterface, gameInput)
-        Return New DiveAndDirectionalTrackingAI(ownerLayerInterface, artificialIntelligenceInterface, gameInput, CType(visitorCanBeNull, Visitor))
+        Dim artificialIntelligenceInterface_ As ArtificialIntelligenceInterface = New BasicRandomAIFactory().getInstance(hashtable2, ownerLayerInterface, gameInput_)
+        Return New DiveAndDirectionalTrackingAI(ownerLayerInterface, artificialIntelligenceInterface_, gameInput_, CType(visitorCanBeNull, Visitor))
         End Function
 
         Private Function jimpl_ArtificialIntelligenceInterfaceFactoryInterface_getInstance_1(ByVal jp0 As ABHashtable, ByVal jp1 As AllBinaryLayer, ByVal jp2 As GameInput) As ArtificialIntelligenceInterface Implements ArtificialIntelligenceInterfaceFactoryInterface.getInstance

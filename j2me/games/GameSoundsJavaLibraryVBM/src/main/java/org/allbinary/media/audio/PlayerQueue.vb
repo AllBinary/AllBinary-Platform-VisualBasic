@@ -38,10 +38,10 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Sub add(ByVal sound As Sound)
+        Public Overridable Overloads Sub add(ByVal sound_ As Sound)
         Try
-            If Not (Me.f_list.contains(sound)) Then
-                Me.f_list.add(sound)
+            If Not (Me.f_list.contains(sound_)) Then
+                Me.f_list.add(sound_)
             End If
         Catch jex1 As System.Exception
             Dim jt1 As Object = JR.throwable(jex1)
@@ -56,13 +56,13 @@ Namespace AllBinary
     
 
         Public Overridable Overloads Function process() As Boolean
-        Dim sound As Sound = NoSound.getInstance()
+        Dim sound_ As Sound = NoSound.getInstance()
         Try
             Dim played As Boolean = False
             If Me.f_list.size() > 0 Then
-                sound = CType(Me.f_list.removeAt(0), Sound)
-                If sound IsNot Nothing Then
-                    sound.getPlayerP().start()
+                sound_ = CType(Me.f_list.removeAt(0), Sound)
+                If sound_ IsNot Nothing Then
+                    sound_.getPlayerP().start()
                 End If
                 Do While Me.f_list.size() > Me.f_max
                     Me.f_list.removeAt(0)
@@ -77,8 +77,8 @@ Namespace AllBinary
             If TypeOf jt2 Is JException Then
                 Dim e As JException = jt2
             Dim resource As String = StringUtil.getInstance().f_EMPTY_STRING
-            If sound IsNot Nothing Then
-                resource = sound.getResource()
+            If sound_ IsNot Nothing Then
+                resource = sound_.getResource()
             End If
             PreLogUtil.put(JR.toString(New StringMaker().append(Me.f_commonStrings.f_EXCEPTION_LABEL).append(resource)), Me, Me.f_commonStrings.f_PROCESS)
             Return False

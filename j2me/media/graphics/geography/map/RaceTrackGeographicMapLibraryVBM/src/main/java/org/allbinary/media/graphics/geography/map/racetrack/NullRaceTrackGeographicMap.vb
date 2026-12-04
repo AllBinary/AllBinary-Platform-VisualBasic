@@ -52,7 +52,7 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Function getCellPositionsAt(ByVal layer As Layer, ByVal currentCellPositionArray As GeographicMapCellPosition()(), ByVal cellPositionArray As GeographicMapCellPosition()()) As Boolean
+        Public Overridable Overloads Function getCellPositionsAt(ByVal layer_ As Layer, ByVal currentCellPositionArray As GeographicMapCellPosition()(), ByVal cellPositionArray As GeographicMapCellPosition()()) As Boolean
         Throw JR.toThrow(New JRuntimeException())
         End Function
     
@@ -77,7 +77,7 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Function getCellTypeAt(ByVal geographicMapCellPosition As GeographicMapCellPosition) As GeographicMapCellType
+        Public Overridable Overloads Function getCellTypeAt(ByVal geographicMapCellPosition_ As GeographicMapCellPosition) As GeographicMapCellType
         Throw JR.toThrow(New JRuntimeException())
         End Function
     
@@ -117,7 +117,7 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Sub setRaceTrackData(ByVal raceTrackData As RaceTrackData)
+        Public Overridable Overloads Sub setRaceTrackData(ByVal raceTrackData_ As RaceTrackData)
         Throw JR.toThrow(New JRuntimeException())
         End Sub
 

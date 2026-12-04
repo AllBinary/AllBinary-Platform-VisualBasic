@@ -26,7 +26,7 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Sub paint(ByVal graphics As Graphics, ByVal currentIndex As Integer, ByVal x As Integer, ByVal y As Integer)
+        Public Overridable Overloads Sub paint(ByVal graphics_ As Graphics, ByVal currentIndex As Integer, ByVal x As Integer, ByVal y As Integer)
         End Sub
     End Class
 

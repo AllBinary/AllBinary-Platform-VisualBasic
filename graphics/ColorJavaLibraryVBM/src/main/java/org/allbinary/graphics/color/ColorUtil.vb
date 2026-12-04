@@ -36,16 +36,16 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Function isGreyishOrWhiteLike(ByVal color As Color) As Boolean
-        If ((JMath.abs(color.getRed() - color.getGreen()) > 20) OrElse (JMath.abs(color.getRed() - color.getBlue()) > 20)) OrElse (JMath.abs(color.getGreen() - color.getBlue()) > 20) Then
+        Public Overridable Overloads Function isGreyishOrWhiteLike(ByVal color_ As Color) As Boolean
+        If ((JMath.abs(color_.getRed() - color_.getGreen()) > 20) OrElse (JMath.abs(color_.getRed() - color_.getBlue()) > 20)) OrElse (JMath.abs(color_.getGreen() - color_.getBlue()) > 20) Then
             Return False
         End If
         Return True
         End Function
     
 
-        Public Overridable Overloads Function isDark(ByVal color As Color) As Boolean
-        If ((color.getRed() < &H77) AndAlso (color.getRed() < &H77)) AndAlso (color.getRed() < &H77) Then
+        Public Overridable Overloads Function isDark(ByVal color_ As Color) As Boolean
+        If ((color_.getRed() < &H77) AndAlso (color_.getRed() < &H77)) AndAlso (color_.getRed() < &H77) Then
             Return True
         End If
         Return False

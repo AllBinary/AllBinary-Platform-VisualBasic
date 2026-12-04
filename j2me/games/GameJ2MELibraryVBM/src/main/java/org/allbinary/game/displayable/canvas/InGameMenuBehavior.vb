@@ -37,33 +37,33 @@ Namespace AllBinary
         End Function
     
 
-        Public Overloads Overrides Sub onDisplayChangeEvent(ByVal allBinaryGameCanvas As AllBinaryGameCanvas, ByVal displayChangeEvent As DisplayChangeEvent)
-        allBinaryGameCanvas.updateMenuFromEvent(displayChangeEvent)
+        Public Overloads Overrides Sub onDisplayChangeEvent(ByVal allBinaryGameCanvas_ As AllBinaryGameCanvas, ByVal displayChangeEvent_ As DisplayChangeEvent)
+        allBinaryGameCanvas_.updateMenuFromEvent(displayChangeEvent_)
         End Sub
     
 
-        Public Overloads Overrides Sub initSpecialPaint(ByVal allBinaryGameCanvas As AllBinaryGameCanvas)
-        allBinaryGameCanvas.setNonBotPaintableP(New GameCanvasNonBotPaintable(allBinaryGameCanvas))
+        Public Overloads Overrides Sub initSpecialPaint(ByVal allBinaryGameCanvas_ As AllBinaryGameCanvas)
+        allBinaryGameCanvas_.setNonBotPaintableP(New GameCanvasNonBotPaintable(allBinaryGameCanvas_))
         End Sub
     
 
-        Public Overloads Overrides Sub initMenu(ByVal allBinaryGameCanvas As AllBinaryGameCanvas)
-        allBinaryGameCanvas.initMenu2()
+        Public Overloads Overrides Sub initMenu(ByVal allBinaryGameCanvas_ As AllBinaryGameCanvas)
+        allBinaryGameCanvas_.initMenu2()
         End Sub
     
 
-        Public Overloads Overrides Sub updateMenu(ByVal allBinaryGameCanvas As AllBinaryGameCanvas)
-        allBinaryGameCanvas.initMenu2()
+        Public Overloads Overrides Sub updateMenu(ByVal allBinaryGameCanvas_ As AllBinaryGameCanvas)
+        allBinaryGameCanvas_.initMenu2()
         End Sub
     
 
-        Public Overloads Overrides Sub popupMenu(ByVal allBinaryGameCanvas As AllBinaryGameCanvas)
-        allBinaryGameCanvas.popupMenu2()
+        Public Overloads Overrides Sub popupMenu(ByVal allBinaryGameCanvas_ As AllBinaryGameCanvas)
+        allBinaryGameCanvas_.popupMenu2()
         End Sub
     
 
-        Public Overloads Overrides Sub closeMenu(ByVal allBinaryGameCanvas As AllBinaryGameCanvas)
-        allBinaryGameCanvas.closeMenu2()
+        Public Overloads Overrides Sub closeMenu(ByVal allBinaryGameCanvas_ As AllBinaryGameCanvas)
+        allBinaryGameCanvas_.closeMenu2()
         End Sub
     End Class
 

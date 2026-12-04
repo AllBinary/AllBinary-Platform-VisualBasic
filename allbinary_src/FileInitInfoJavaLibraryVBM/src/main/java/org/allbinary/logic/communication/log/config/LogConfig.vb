@@ -37,16 +37,16 @@ Namespace AllBinary
         End Sub
     
 
-        Public Sub New(ByVal node As Node)
-        Dim enabledValueNode As Node = DomSearchHelper.getNode(EntryData.getInstance().f_ENABLE, node.getChildNodes())
+        Public Sub New(ByVal node_ As Node)
+        Dim enabledValueNode As Node = DomSearchHelper.getNode(EntryData.getInstance().f_ENABLE, node_.getChildNodes())
         Dim isEnabledString As String = DomNodeHelper.getTextNodeValue(enabledValueNode)
         Me.f_isEnabled = BooleanUtil.getInstance().getFromString(isEnabledString)
-        Dim logConfigData As LogConfigData = LogConfigData.getInstance()
-        Dim nameValueNode As Node = DomSearchHelper.getNode(logConfigData.f_NAME, node.getChildNodes())
+        Dim logConfigData_ As LogConfigData = LogConfigData.getInstance()
+        Dim nameValueNode As Node = DomSearchHelper.getNode(logConfigData_.f_NAME, node_.getChildNodes())
         Me.f_name = DomNodeHelper.getTextNodeValue(nameValueNode)
-        Dim descriptionValueNode As Node = DomSearchHelper.getNode(logConfigData.f_DESCRIPTION, node.getChildNodes())
+        Dim descriptionValueNode As Node = DomSearchHelper.getNode(logConfigData_.f_DESCRIPTION, node_.getChildNodes())
         Me.f_description = DomNodeHelper.getTextNodeValue(descriptionValueNode)
-        Dim fileValueNode As Node = DomSearchHelper.getNode(logConfigData.f_FILE, node.getChildNodes())
+        Dim fileValueNode As Node = DomSearchHelper.getNode(logConfigData_.f_FILE, node_.getChildNodes())
         Me.f_fileName = DomNodeHelper.getTextNodeValue(fileValueNode)
         End Sub
     
@@ -106,24 +106,24 @@ Namespace AllBinary
         stringBuffer.append(URLGLOBALS.getWebappPath())
         stringBuffer.append(PATH_GLOBALS.getInstance().f_INIT_PATH)
         stringBuffer.append(Me.getFileName())
-        Dim file As AbFile = AbFile.createAbFile(JR.toString(stringBuffer))
-        Dim document As Document = DomDocumentHelper.create(New AbFileLocalInputStream(file))
-        Return document
+        Dim file_ As AbFile = AbFile.createAbFile(JR.toString(stringBuffer))
+        Dim document_ As Document = DomDocumentHelper.create(New AbFileLocalInputStream(file_))
+        Return document_
         End Function
     
 
         Public Overridable Overloads Function getTypeVector() As BasicArrayList
         Dim logKeyVector As BasicArrayList = New BasicArrayListD()
-        Dim document As Document = Me.getDoc()
-        Dim logConfigTypesNodeList As NodeList = document.getElementsByTagName(LogConfigTypesData.getInstance().f_NAME)
+        Dim document_ As Document = Me.getDoc()
+        Dim logConfigTypesNodeList As NodeList = document_.getElementsByTagName(LogConfigTypesData.getInstance().f_NAME)
         Dim logConfigTypesNode As Node = logConfigTypesNodeList.item(0)
         Dim logConfigTypeNodeVector As BasicArrayList = DomSearchHelper.getAllNodes(LogConfigTypeData.getInstance().f_NAME, logConfigTypesNode.getChildNodes())
         Dim size As Integer = logConfigTypeNodeVector.size()
         If True Then
         Dim i As Integer = 0
         Do While i < size
-            Dim node As Node = CType(logConfigTypeNodeVector.[get](i), Node)
-            Dim logType As LogConfigType = LogConfigTypes.getInstance(node)
+            Dim node_ As Node = CType(logConfigTypeNodeVector.[get](i), Node)
+            Dim logType As LogConfigType = LogConfigTypes.getInstance(node_)
             logKeyVector.add(logType)
         jcontinue1:
             i += 1

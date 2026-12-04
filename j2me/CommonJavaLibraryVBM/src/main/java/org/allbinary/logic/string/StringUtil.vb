@@ -53,8 +53,8 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Function getNonNull(ByVal [string] As String) As String
-        Return [string]
+        Public Overridable Overloads Function getNonNull(ByVal string_ As String) As String
+        Return string_
         End Function
     
 
@@ -63,13 +63,13 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Function count(ByVal [string] As String, ByVal aChar As Char) As Integer
+        Public Overridable Overloads Function count(ByVal string_ As String, ByVal aChar As Char) As Integer
         Dim count_ As Integer = 0
-        Dim size As Integer = JString.length([string])
+        Dim size As Integer = JString.length(string_)
         If True Then
         Dim index As Integer = 0
         Do While index < size
-            If JString.charAt([string], index) = aChar Then
+            If JString.charAt(string_, index) = aChar Then
                 count_ += 1
             End If
         jcontinue1:

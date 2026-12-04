@@ -23,9 +23,9 @@ Namespace AllBinary
     Public Interface CollidableInterface
         Inherits NamedInterface
         Overloads Function isCollidable(ByVal ownerLayer As CollidableCompositeLayer) As Boolean
-        Overloads Function isCollision(ByVal ownerLayer As CollidableCompositeLayer, ByVal collidableInterfaceCompositeInterface As CollidableCompositeLayer) As Boolean
-        Overloads Sub collide(ByVal ownerLayer As CollidableCompositeLayer, ByVal collidableInterfaceCompositeInterface As CollidableCompositeLayer)
-        Overloads Function getCollisionTypeWith(ByVal layerInterface As AllBinaryLayer) As CollisionType
+        Overloads Function isCollision(ByVal ownerLayer As CollidableCompositeLayer, ByVal collidableInterfaceCompositeInterface_ As CollidableCompositeLayer) As Boolean
+        Overloads Sub collide(ByVal ownerLayer As CollidableCompositeLayer, ByVal collidableInterfaceCompositeInterface_ As CollidableCompositeLayer)
+        Overloads Function getCollisionTypeWith(ByVal layerInterface_ As AllBinaryLayer) As CollisionType
     End Interface
 
 End Namespace

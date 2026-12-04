@@ -40,17 +40,17 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Sub onMotionGestureEvent(ByVal motionGestureEvent As MotionGestureEvent)
-        Me.f_motionGestureEventList.add(motionGestureEvent)
+        Public Overridable Overloads Sub onMotionGestureEvent(ByVal motionGestureEvent_ As MotionGestureEvent)
+        Me.f_motionGestureEventList.add(motionGestureEvent_)
         End Sub
     
 
-        Public Overridable Overloads Sub onScrolledMotionGestureEvent(ByVal motionGestureEvent As MotionGestureEvent)
+        Public Overridable Overloads Sub onScrolledMotionGestureEvent(ByVal motionGestureEvent_ As MotionGestureEvent)
         End Sub
     
 
-        Public Overloads Sub setCanvas(ByVal canvas As MyCanvas)
-        Me.f_canvas = canvas
+        Public Overloads Sub setCanvas(ByVal canvas_ As MyCanvas)
+        Me.f_canvas = canvas_
         End Sub
     
 

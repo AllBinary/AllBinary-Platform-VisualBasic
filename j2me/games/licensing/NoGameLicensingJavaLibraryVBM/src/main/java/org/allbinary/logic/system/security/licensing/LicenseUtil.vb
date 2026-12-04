@@ -49,7 +49,7 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Function shouldWait(ByVal commandListener As CommandListener) As Boolean
+        Public Overridable Overloads Function shouldWait(ByVal commandListener_ As CommandListener) As Boolean
         Return Me.isRunning()
         End Function
     End Class

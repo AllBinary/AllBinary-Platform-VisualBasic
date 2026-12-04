@@ -25,8 +25,8 @@ Namespace AllBinary
         Public f_userEmailEventConfigurationInterface As UserEmailEventConfigurationInterface
     
 
-        Public Sub New(ByVal node As Node)
-        Dim childNodeList As NodeList = node.getChildNodes()
+        Public Sub New(ByVal node_ As Node)
+        Dim childNodeList As NodeList = node_.getChildNodes()
         Dim hashMap As HashMap = StdUtil.getInstance().createHashMap()
         Dim name As String = DomNodeHelper.getTextNodeValue(UserEmailEventConfigurationData.f_NAME, childNodeList)
         hashMap.put(UserEmailEventConfigurationData.f_NAME, name)
@@ -36,16 +36,16 @@ Namespace AllBinary
         End Sub
     
 
-        Public Sub New(ByVal userEmailEventConfigurationInterface As UserEmailEventConfigurationInterface)
-        Me.setUserEmailEventConfigurationInterface(userEmailEventConfigurationInterface)
+        Public Sub New(ByVal userEmailEventConfigurationInterface_ As UserEmailEventConfigurationInterface)
+        Me.setUserEmailEventConfigurationInterface(userEmailEventConfigurationInterface_)
         End Sub
     
 
-        Public Overridable Overloads Function toXmlNode(ByVal document As Document) As Node
-        Dim userEmailEventConfigurationMapping As UserEmailEventConfigurationMapping = New UserEmailEventConfigurationMapping(Me.getUserEmailEventConfigurationInterface())
-        Dim hashMap As HashMap = userEmailEventConfigurationMapping.toHashMap()
-        Dim node As Node = ModDomHelper.createNameValueNodes(document, UserEmailEventConfigurationData.f_NAME, hashMap)
-        Return node
+        Public Overridable Overloads Function toXmlNode(ByVal document_ As Document) As Node
+        Dim userEmailEventConfigurationMapping_ As UserEmailEventConfigurationMapping = New UserEmailEventConfigurationMapping(Me.getUserEmailEventConfigurationInterface())
+        Dim hashMap As HashMap = userEmailEventConfigurationMapping_.toHashMap()
+        Dim node_ As Node = ModDomHelper.createNameValueNodes(document_, UserEmailEventConfigurationData.f_NAME, hashMap)
+        Return node_
         End Function
     
 
@@ -54,8 +54,8 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Sub setUserEmailEventConfigurationInterface(ByVal userEmailEventConfigurationInterface As UserEmailEventConfigurationInterface)
-        Me.f_userEmailEventConfigurationInterface = userEmailEventConfigurationInterface
+        Public Overridable Overloads Sub setUserEmailEventConfigurationInterface(ByVal userEmailEventConfigurationInterface_ As UserEmailEventConfigurationInterface)
+        Me.f_userEmailEventConfigurationInterface = userEmailEventConfigurationInterface_
         End Sub
 
         Private Function jimpl_DomNodeInterface_toXmlNode_1(ByVal jp0 As Document) As Node Implements DomNodeInterface.toXmlNode

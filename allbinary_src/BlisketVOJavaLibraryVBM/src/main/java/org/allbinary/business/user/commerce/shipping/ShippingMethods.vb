@@ -33,10 +33,10 @@ Namespace AllBinary
         End Sub
     
 
-        Public Sub New(ByVal abeClientInformation As AbeClientInformationInterface, ByVal storeFrontInterface As StoreFrontInterface)
+        Public Sub New(ByVal abeClientInformation As AbeClientInformationInterface, ByVal storeFrontInterface_ As StoreFrontInterface)
             Me.jfields_ShippingMethods()
-        Me.f_defaultShippingMethodInterface = New ShippingMethodsFactory(abeClientInformation, storeFrontInterface).getDefaultInstance()
-        Me.f_shippingVector = New ShippingMethodsFactory(abeClientInformation, storeFrontInterface).getInstance()
+        Me.f_defaultShippingMethodInterface = New ShippingMethodsFactory(abeClientInformation, storeFrontInterface_).getDefaultInstance()
+        Me.f_shippingVector = New ShippingMethodsFactory(abeClientInformation, storeFrontInterface_).getInstance()
         End Sub
     
 

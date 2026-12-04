@@ -33,9 +33,9 @@ Namespace AllBinary
         End Sub
     
 
-        Public Sub New(ByVal demoGameMidlet As DemoGameMidlet)
+        Public Sub New(ByVal demoGameMidlet_ As DemoGameMidlet)
             Me.jfields_DemoRunnable()
-        Me.f_demoGameMidlet = demoGameMidlet
+        Me.f_demoGameMidlet = demoGameMidlet_
         Me.f_startDemoGameMidletEvent = New DemoGameMidletEvent(Me.f_demoGameMidlet, DemoGameMidletStateFactory.getInstance().f_START_DEMO)
         End Sub
     

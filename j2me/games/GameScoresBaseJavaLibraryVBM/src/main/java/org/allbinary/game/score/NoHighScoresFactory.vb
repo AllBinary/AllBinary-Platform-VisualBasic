@@ -46,9 +46,9 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overloads Overrides Sub fetchHighScores(ByVal gameInfo As GameInfo, ByVal highScoresResultsListener As HighScoresResultsListener)
+        Public Overloads Overrides Sub fetchHighScores(ByVal gameInfo_ As GameInfo, ByVal highScoresResultsListener_ As HighScoresResultsListener)
         Me.f_logUtil.putF("Getting No HighScores", Me, "fetchHighScores")
-        highScoresResultsListener.setHighScoresArray(Me.f_NO_HIGH_SCORES)
+        highScoresResultsListener_.setHighScoresArray(Me.f_NO_HIGH_SCORES)
         End Sub
     
 

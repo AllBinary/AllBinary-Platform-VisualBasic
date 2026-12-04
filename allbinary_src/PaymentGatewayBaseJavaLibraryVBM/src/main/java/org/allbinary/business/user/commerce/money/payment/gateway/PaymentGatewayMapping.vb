@@ -25,8 +25,8 @@ Namespace AllBinary
         Public f_paymentGatewayInterface As PaymentGatewayInterface
     
 
-        Public Sub New(ByVal paymentGatewayInterface As PaymentGatewayInterface)
-        Me.f_paymentGatewayInterface = paymentGatewayInterface
+        Public Sub New(ByVal paymentGatewayInterface_ As PaymentGatewayInterface)
+        Me.f_paymentGatewayInterface = paymentGatewayInterface_
         End Sub
     
 

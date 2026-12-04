@@ -30,21 +30,21 @@ Namespace AllBinary
         End Sub
     
 
-        Public Sub New(ByVal layerInterfaceVisitor As LayerInterfaceVisitor, ByVal dimension As GPoint)
+        Public Sub New(ByVal layerInterfaceVisitor_ As LayerInterfaceVisitor, ByVal dimension As GPoint)
             Me.jfields_LayerPlacer()
-        Me.f_layerInterfaceVisitor = layerInterfaceVisitor
+        Me.f_layerInterfaceVisitor = layerInterfaceVisitor_
         Me.f_dimension = dimension
         End Sub
     
 
         Public Overridable Overloads Sub processList(ByVal list As BasicArrayList)
         Dim size As Integer = list.size()
-        Dim layerPlacementInterface As LayerPlacementInterface = Nothing
+        Dim layerPlacementInterface_ As LayerPlacementInterface = Nothing
         If True Then
         Dim index As Integer = 0
         Do While index < size
-            layerPlacementInterface = CType(list.f_objectArray(index), LayerPlacementInterface)
-            Me.process(layerPlacementInterface)
+            layerPlacementInterface_ = CType(list.f_objectArray(index), LayerPlacementInterface)
+            Me.process(layerPlacementInterface_)
         jcontinue1:
             index += 1
         Loop
@@ -53,46 +53,46 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Sub process(ByVal layerPlacementInterface As LayerPlacementInterface)
-        Dim relativePoint As GPoint = Me.getPoint(layerPlacementInterface)
-        Dim layerInterfaceFactory As LayerInterfaceFactory = LayerInterfaceFactory.getInstance()
-        Dim hashtable As ABHashtable = layerPlacementInterface.getInstance()
-        Dim enumeration As Enumeration = hashtable.keys()
-        Dim point As GPoint = Nothing
+        Public Overridable Overloads Sub process(ByVal layerPlacementInterface_ As LayerPlacementInterface)
+        Dim relativePoint As GPoint = Me.getPoint(layerPlacementInterface_)
+        Dim layerInterfaceFactory_ As LayerInterfaceFactory = LayerInterfaceFactory.getInstance()
+        Dim hashtable_ As ABHashtable = layerPlacementInterface_.getInstance()
+        Dim enumeration_ As Enumeration = hashtable_.keys()
+        Dim point_ As GPoint = Nothing
         Dim layerHashtable As ABHashtable = Nothing
         Dim x As Integer = 0
         Dim y As Integer = 0
         Dim z As Integer = 0
-        Dim layerInterface As AllBinaryLayer = Nothing
-        Do While Me.f_enumerationUtil.hasMoreElements(enumeration)
-            point = CType(Me.f_enumerationUtil.nextElement(enumeration), GPoint)
-            layerHashtable = CType(hashtable.[get](point), ABHashtable)
-            x = point.getX() + relativePoint.getX()
-            y = point.getY() + relativePoint.getY()
-            z = point.getZ() + relativePoint.getZ()
-            layerInterface = layerInterfaceFactory.getNexInstance(layerHashtable, x, y, z)
-            Me.f_layerInterfaceVisitor.visit(layerInterface)
+        Dim layerInterface_ As AllBinaryLayer = Nothing
+        Do While Me.f_enumerationUtil.hasMoreElements(enumeration_)
+            point_ = CType(Me.f_enumerationUtil.nextElement(enumeration_), GPoint)
+            layerHashtable = CType(hashtable_.[get](point_), ABHashtable)
+            x = point_.getX() + relativePoint.getX()
+            y = point_.getY() + relativePoint.getY()
+            z = point_.getZ() + relativePoint.getZ()
+            layerInterface_ = layerInterfaceFactory_.getNexInstance(layerHashtable, x, y, z)
+            Me.f_layerInterfaceVisitor.visit(layerInterface_)
         jcontinue2:
         Loop
         jbreak2:
         End Sub
     
 
-        Public Overridable Overloads Function getPoint(ByVal layerPlacementInterface As LayerPlacementInterface) As GPoint
-        Dim pointFactory As PointFactory = PointFactory.getInstance()
-        Dim layerPlacementType As LayerPlacementType = layerPlacementInterface.getLayerType()
-        If JR.same(layerPlacementType, LayerPlacementTypeFactory.getInstance().f_MAP) Then
-            Dim width As Integer = layerPlacementInterface.getWidth()
-            Dim height As Integer = layerPlacementInterface.getHeight()
+        Public Overridable Overloads Function getPoint(ByVal layerPlacementInterface_ As LayerPlacementInterface) As GPoint
+        Dim pointFactory_ As PointFactory = PointFactory.getInstance()
+        Dim layerPlacementType_ As LayerPlacementType = layerPlacementInterface_.getLayerType()
+        If JR.same(layerPlacementType_, LayerPlacementTypeFactory.getInstance().f_MAP) Then
+            Dim width As Integer = layerPlacementInterface_.getWidth()
+            Dim height As Integer = layerPlacementInterface_.getHeight()
             Dim x As Integer = ((Me.f_dimension.getX() - width) \ 2)
             Dim y As Integer = ((Me.f_dimension.getY() - height) \ 2)
-            Return pointFactory.createXY(x, y)
-        ElseIf JR.same(layerPlacementType, LayerPlacementTypeFactory.getInstance().f_UP) Then
-            Dim width As Integer = layerPlacementInterface.getWidth()
-            Dim height As Integer = layerPlacementInterface.getHeight()
+            Return pointFactory_.createXY(x, y)
+        ElseIf JR.same(layerPlacementType_, LayerPlacementTypeFactory.getInstance().f_UP) Then
+            Dim width As Integer = layerPlacementInterface_.getWidth()
+            Dim height As Integer = layerPlacementInterface_.getHeight()
             Dim x As Integer = ((Me.f_dimension.getX() - width) \ 2)
             Dim y As Integer = -(height)
-            Return pointFactory.createXY(x, y)
+            Return pointFactory_.createXY(x, y)
         Else
             Throw JR.toThrow(New JException("PlacementType Not Recognized"))
         End If

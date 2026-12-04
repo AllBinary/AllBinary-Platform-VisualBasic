@@ -47,15 +47,15 @@ Namespace AllBinary
             Dim anyType As Object = New OrderItemsRequestHelperFactory().getInstance(Me.getPropertiesHashMap(), Me.f_pageContext)
             If Me.f_status Is Nothing Then
                 Dim helperClass As String = JR.getClass(anyType)
-                Dim method As Method = helperClass.getMethod("setOrderStatus", Nothing)
-                Dim result As String = CType(method.invoke(anyType, Nothing), String)
+                Dim method_ As Method = helperClass.getMethod("setOrderStatus", Nothing)
+                Dim result As String = CType(method_.invoke(anyType, Nothing), String)
                 Return result
             Else
                 Dim helperClass As String = JR.getClass(anyType)
                 Dim methodParams As String() = New String() {JR.getClass(Me.f_status)}
-                Dim method As Method = helperClass.getMethod("setOrderStatus", methodParams)
+                Dim method_ As Method = helperClass.getMethod("setOrderStatus", methodParams)
                 Dim methodArgs As Object() = New Object() {Me.f_status}
-                Dim result As String = CType(method.invoke(anyType, methodArgs), String)
+                Dim result As String = CType(method_.invoke(anyType, methodArgs), String)
                 Return result
             End If
         Catch jex1 As System.Exception

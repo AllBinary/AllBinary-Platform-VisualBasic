@@ -46,7 +46,7 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Sub process(ByVal midletCommandListener As CommandListener, ByVal command As Command, ByVal canvas As Canvas)
+        Public Overridable Overloads Sub process(ByVal midletCommandListener As CommandListener, ByVal command_ As Command, ByVal canvas_ As Canvas)
         Try
             If Desktop.isDesktopSupported() AndAlso Desktop.getDesktop().isSupported(Desktop.f_Action.f_BROWSE) Then
                 Desktop.getDesktop().browse(New URI(CType(Me.f_list.removeAt(0), String)))
@@ -55,8 +55,8 @@ Namespace AllBinary
             Dim jt1 As Object = JR.throwable(jex1)
             If TypeOf jt1 Is JException Then
                 Dim e As JException = jt1
-            Dim commonStrings As CommonStrings = CommonStrings.getInstance()
-            Me.f_logUtil.put(commonStrings.f_EXCEPTION, Me, "process", e)
+            Dim commonStrings_ As CommonStrings = CommonStrings.getInstance()
+            Me.f_logUtil.put(commonStrings_.f_EXCEPTION, Me, "process", e)
             Else
                 Throw
             End If

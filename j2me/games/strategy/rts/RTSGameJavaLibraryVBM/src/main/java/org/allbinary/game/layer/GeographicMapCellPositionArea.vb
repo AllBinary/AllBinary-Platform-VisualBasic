@@ -44,15 +44,15 @@ Namespace AllBinary
         End Sub
     
 
-        Public Sub New(ByVal layerInterface As AllBinaryLayer)
+        Public Sub New(ByVal layerInterface_ As AllBinaryLayer)
             Me.jfields_GeographicMapCellPositionArea()
-        Me.f_layerInterface = layerInterface
+        Me.f_layerInterface = layerInterface_
         End Sub
     
 
-        Public Overloads Overrides Sub update(ByVal geographicMapInterface As BasicGeographicMap)
-        Me.f_occupyingGeographicMapCellPositionList = Me.f_layerCoveringCellPositionsUtil.getAllXY(geographicMapInterface, Me.f_layerInterface, Me.f_layerInterface.getXP(), Me.f_layerInterface.getYP(), Me.f_reusableOccupyingGeographicMapCellPositionList)
-        Me.f_surroundingGeographicMapCellPositionList = Me.f_cellPositionsUtil.getAllSurrounding(geographicMapInterface, Me.f_occupyingGeographicMapCellPositionList, Me.f_reusableSurroundingGeographicMapCellPositionList)
+        Public Overloads Overrides Sub update(ByVal geographicMapInterface_ As BasicGeographicMap)
+        Me.f_occupyingGeographicMapCellPositionList = Me.f_layerCoveringCellPositionsUtil.getAllXY(geographicMapInterface_, Me.f_layerInterface, Me.f_layerInterface.getXP(), Me.f_layerInterface.getYP(), Me.f_reusableOccupyingGeographicMapCellPositionList)
+        Me.f_surroundingGeographicMapCellPositionList = Me.f_cellPositionsUtil.getAllSurrounding(geographicMapInterface_, Me.f_occupyingGeographicMapCellPositionList, Me.f_reusableSurroundingGeographicMapCellPositionList)
         Me.f_surroundingCircularIndexUtil.setSize(Me.f_surroundingGeographicMapCellPositionList.size())
         End Sub
     
@@ -68,9 +68,9 @@ Namespace AllBinary
     
 
         Public Overloads Overrides Function getNextSurroundingGeographicMapCellPosition() As GeographicMapCellPosition
-        Dim geographicMapCellPosition As GeographicMapCellPosition = CType(Me.f_surroundingGeographicMapCellPositionList.[get](Me.f_surroundingCircularIndexUtil.getIndex()), GeographicMapCellPosition)
+        Dim geographicMapCellPosition_ As GeographicMapCellPosition = CType(Me.f_surroundingGeographicMapCellPositionList.[get](Me.f_surroundingCircularIndexUtil.getIndex()), GeographicMapCellPosition)
         Me.f_surroundingCircularIndexUtil.[next]()
-        Return geographicMapCellPosition
+        Return geographicMapCellPosition_
         End Function
     End Class
 

@@ -38,9 +38,9 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overloads Overrides Sub process(ByVal eventObject As AllBinaryEventObject, ByVal eventListenerInterface As EventListenerInterface)
-        Dim displayChangeEventListener As DisplayChangeEventListener = (CType(eventListenerInterface, DisplayChangeEventListener))
-        displayChangeEventListener.onDisplayChangeEvent(CType(eventObject, DisplayChangeEvent))
+        Public Overloads Overrides Sub process(ByVal eventObject As AllBinaryEventObject, ByVal eventListenerInterface_ As EventListenerInterface)
+        Dim displayChangeEventListener_ As DisplayChangeEventListener = (CType(eventListenerInterface_, DisplayChangeEventListener))
+        displayChangeEventListener_.onDisplayChangeEvent(CType(eventObject, DisplayChangeEvent))
         End Sub
     End Class
 

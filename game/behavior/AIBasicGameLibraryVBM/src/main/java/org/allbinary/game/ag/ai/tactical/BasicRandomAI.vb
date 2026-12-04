@@ -35,16 +35,16 @@ Namespace AllBinary
         End Sub
     
 
-        Public Sub New(ByVal ownerLayerInterface As AllBinaryLayer, ByVal gameInput As GameInput, ByVal inputProbability As InputProbability, ByVal visitor As Visitor)
-            MyBase.New(ownerLayerInterface, gameInput)
+        Public Sub New(ByVal ownerLayerInterface As AllBinaryLayer, ByVal gameInput_ As GameInput, ByVal inputProbability_ As InputProbability, ByVal visitor_ As Visitor)
+            MyBase.New(ownerLayerInterface, gameInput_)
             Me.jfields_BasicRandomAI()
         
-        Me.f_inputProbability = inputProbability
-        Me.f_visitor = visitor
+        Me.f_inputProbability = inputProbability_
+        Me.f_visitor = visitor_
         End Sub
     
 
-        Public Overloads Overrides Sub processAI(ByVal allBinaryLayerManager As AllBinaryLayerManager)
+        Public Overloads Overrides Sub processAI(ByVal allBinaryLayerManager_ As AllBinaryLayerManager)
         If Me.f_inputProbability.getTimeDelayHelper().isTime(GameTickTimeDelayHelperFactory.getInstance().f_startTime) Then
             Me.f_i_random = Me.f_myRandomFactory.getAbsoluteNextInt(Me.f_inputProbability.getMax())
             Dim repeat As Boolean = False

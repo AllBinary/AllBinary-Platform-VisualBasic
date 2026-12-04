@@ -24,24 +24,24 @@ Namespace AllBinary
         Inherits ReleaseHelper
     
 
-        Public Sub New(ByVal touchButtonRecognizer As TouchButtonRecognizer)
-            MyBase.New(touchButtonRecognizer)
+        Public Sub New(ByVal touchButtonRecognizer_ As TouchButtonRecognizer)
+            MyBase.New(touchButtonRecognizer_)
         
         End Sub
     
 
-        Public Overloads Overrides Sub release(ByVal touchButtonInput As TouchButtonInput, ByVal deviceId As Integer)
-        Dim cancelTouchButtonInput As TouchButtonInput = CancelTouchButtonInputFactory.getInstance().getCancel(touchButtonInput)
+        Public Overloads Overrides Sub release(ByVal touchButtonInput_ As TouchButtonInput, ByVal deviceId As Integer)
+        Dim cancelTouchButtonInput As TouchButtonInput = CancelTouchButtonInputFactory.getInstance().getCancel(touchButtonInput_)
         Dim nextTouchButtonInput As TouchButtonInput = Nothing
-        Dim gameKeyEvent As GameKeyEvent = Nothing
+        Dim gameKeyEvent_ As GameKeyEvent = Nothing
         If True Then
         Dim index As Integer = Me.f_touchButtonRecognizer.f_currentlyPressedTouchButtonSingleton.size() - 1
         Do While index >= 0
             nextTouchButtonInput = Me.f_touchButtonRecognizer.f_currentlyPressedTouchButtonSingleton.[get](index)
             If JR.same(cancelTouchButtonInput, nextTouchButtonInput) Then
-                gameKeyEvent = nextTouchButtonInput.getGameKeyEvent()
-                Me.f_touchButtonRecognizer.f_upGameKeyEventHandler.fireEvent(gameKeyEvent)
-                Me.f_touchButtonRecognizer.f_upGameKeyEventHandler.getInstanceForDevice(deviceId).fireEvent(gameKeyEvent)
+                gameKeyEvent_ = nextTouchButtonInput.getGameKeyEvent()
+                Me.f_touchButtonRecognizer.f_upGameKeyEventHandler.fireEvent(gameKeyEvent_)
+                Me.f_touchButtonRecognizer.f_upGameKeyEventHandler.getInstanceForDevice(deviceId).fireEvent(gameKeyEvent_)
                 Me.f_touchButtonRecognizer.f_currentlyPressedTouchButtonSingleton.removeAt(index)
             End If
         jcontinue1:

@@ -29,7 +29,7 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Function isCollidable(ByVal layerInterface As CollidableCompositeLayer) As Boolean
+        Public Overridable Overloads Function isCollidable(ByVal layerInterface_ As CollidableCompositeLayer) As Boolean
         Return True
         End Function
     

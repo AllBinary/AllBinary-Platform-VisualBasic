@@ -36,8 +36,8 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Sub process(ByVal midletCommandListener As CommandListener, ByVal command As Command, ByVal canvas As Canvas)
-        midletCommandListener.commandAction(command, canvas)
+        Public Overridable Overloads Sub process(ByVal midletCommandListener As CommandListener, ByVal command_ As Command, ByVal canvas_ As Canvas)
+        midletCommandListener.commandAction(command_, canvas_)
         End Sub
     End Class
 

@@ -24,15 +24,15 @@ Namespace AllBinary
         Inherits ColorFillPaintable
     
 
-        Public Sub New(ByVal basicColor As BasicColor)
-            MyBase.New(basicColor)
+        Public Sub New(ByVal basicColor_ As BasicColor)
+            MyBase.New(basicColor_)
         
         End Sub
     
 
-        Public Overloads Overrides Sub paint(ByVal graphics As Graphics)
-        graphics.setColor(Me.f_colorP)
-        graphics.fillRect(-(graphics.getClipX()), -(graphics.getClipY()), Me.f_displayInfoSingleton.getLastWidth() + (graphics.getClipX() * 2), Me.f_displayInfoSingleton.getLastHeight() + (graphics.getClipY() * 2))
+        Public Overloads Overrides Sub paint(ByVal graphics_ As Graphics)
+        graphics_.setColor(Me.f_colorP)
+        graphics_.fillRect(-(graphics_.getClipX()), -(graphics_.getClipY()), Me.f_displayInfoSingleton.getLastWidth() + (graphics_.getClipX() * 2), Me.f_displayInfoSingleton.getLastHeight() + (graphics_.getClipY() * 2))
         End Sub
     End Class
 

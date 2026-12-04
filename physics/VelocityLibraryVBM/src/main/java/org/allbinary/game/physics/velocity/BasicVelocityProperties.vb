@@ -66,59 +66,59 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Sub setVelocityWithBigDecimalAndDirection(ByVal magnitudeBasicDecimal As BasicDecimal, ByVal direction As Direction, ByVal otherDirection As Direction)
-        Dim angle As Angle = Me.f_directionUtil.getAngle(direction)
+        Public Overridable Overloads Sub setVelocityWithBigDecimalAndDirection(ByVal magnitudeBasicDecimal As BasicDecimal, ByVal direction_ As Direction, ByVal otherDirection As Direction)
+        Dim angle_ As Angle = Me.f_directionUtil.getAngle(direction_)
         Dim otherAngle As Angle = Me.f_directionUtil.getAngle(otherDirection)
-        Me.setVelocityWithBigDecimal(magnitudeBasicDecimal, angle, otherAngle)
+        Me.setVelocityWithBigDecimal(magnitudeBasicDecimal, angle_, otherAngle)
         End Sub
     
 
-        Public Overridable Overloads Sub setVelocityWithDirection(ByVal magnitude As Long, ByVal direction As Direction, ByVal otherDirection As Direction)
-        Dim angle As Angle = Me.f_directionUtil.getAngle(direction)
+        Public Overridable Overloads Sub setVelocityWithDirection(ByVal magnitude As Long, ByVal direction_ As Direction, ByVal otherDirection As Direction)
+        Dim angle_ As Angle = Me.f_directionUtil.getAngle(direction_)
         Dim otherAngle As Angle = Me.f_directionUtil.getAngle(otherDirection)
-        Me.setVelocity(magnitude, angle, otherAngle)
+        Me.setVelocity(magnitude, angle_, otherAngle)
         End Sub
     
 
-        Public Overridable Overloads Sub addVelocityWithBigDecimalAndDirection(ByVal magnitudeBasicDecimal As BasicDecimal, ByVal direction As Direction, ByVal otherDirection As Direction)
-        Dim angle As Angle = Me.f_directionUtil.getAngle(direction)
+        Public Overridable Overloads Sub addVelocityWithBigDecimalAndDirection(ByVal magnitudeBasicDecimal As BasicDecimal, ByVal direction_ As Direction, ByVal otherDirection As Direction)
+        Dim angle_ As Angle = Me.f_directionUtil.getAngle(direction_)
         Dim otherAngle As Angle = Me.f_directionUtil.getAngle(otherDirection)
-        Me.addVelocityWithBigDecimal(magnitudeBasicDecimal, angle, otherAngle)
+        Me.addVelocityWithBigDecimal(magnitudeBasicDecimal, angle_, otherAngle)
         End Sub
     
 
-        Public Overridable Overloads Sub addVelocityWithDirection(ByVal magnitude As Long, ByVal direction As Direction, ByVal otherDirection As Direction)
-        Dim angle As Angle = Me.f_directionUtil.getAngle(direction)
+        Public Overridable Overloads Sub addVelocityWithDirection(ByVal magnitude As Long, ByVal direction_ As Direction, ByVal otherDirection As Direction)
+        Dim angle_ As Angle = Me.f_directionUtil.getAngle(direction_)
         Dim otherAngle As Angle = Me.f_directionUtil.getAngle(otherDirection)
-        Me.addVelocity(magnitude, angle, otherAngle)
+        Me.addVelocity(magnitude, angle_, otherAngle)
         End Sub
     
 
-        Public Overridable Overloads Sub setVelocityWithBigDecimal(ByVal magnitudeBasicDecimal As BasicDecimal, ByVal angle As Angle, ByVal otherAngle As Angle)
+        Public Overridable Overloads Sub setVelocityWithBigDecimal(ByVal magnitudeBasicDecimal As BasicDecimal, ByVal angle_ As Angle, ByVal otherAngle As Angle)
         Dim magnitude As Long = magnitudeBasicDecimal.getUnscaled()
-        Me.setVelocity(magnitude, angle, otherAngle)
+        Me.setVelocity(magnitude, angle_, otherAngle)
         End Sub
     
 
-        Public Overridable Overloads Sub addVelocityWithBigDecimal(ByVal magnitudeBasicDecimal As BasicDecimal, ByVal angle As Angle, ByVal otherAngle As Angle)
+        Public Overridable Overloads Sub addVelocityWithBigDecimal(ByVal magnitudeBasicDecimal As BasicDecimal, ByVal angle_ As Angle, ByVal otherAngle As Angle)
         Dim magnitude As Long = magnitudeBasicDecimal.getUnscaled()
-        Me.addVelocity(magnitude, angle, otherAngle)
+        Me.addVelocity(magnitude, angle_, otherAngle)
         End Sub
     
 
-        Public Overridable Overloads Sub setVelocity(ByVal magnitude As Long, ByVal angle As Angle, ByVal otherAngle As Angle)
-        Me.setVelocityi(magnitude, CInt(angle.getValue()), CInt(otherAngle.getValue()))
+        Public Overridable Overloads Sub setVelocity(ByVal magnitude As Long, ByVal angle_ As Angle, ByVal otherAngle As Angle)
+        Me.setVelocityi(magnitude, CInt(angle_.getValue()), CInt(otherAngle.getValue()))
         End Sub
     
 
-        Public Overridable Overloads Sub addVelocity(ByVal magnitude As Long, ByVal angle As Angle, ByVal otherAngle As Angle)
-        Me.addVelocityi(magnitude, CInt(angle.getValue()), CInt(otherAngle.getValue()))
+        Public Overridable Overloads Sub addVelocity(ByVal magnitude As Long, ByVal angle_ As Angle, ByVal otherAngle As Angle)
+        Me.addVelocityi(magnitude, CInt(angle_.getValue()), CInt(otherAngle.getValue()))
         End Sub
     
 
-        Public Overridable Overloads Sub setVelocityi(ByVal magnitude As Long, ByVal angle As Integer, ByVal otherAngle As Integer)
-        Dim xVector As Long = (Me.f_axisMathVectorUtil.calculateX(magnitude, angle) \ Me.f_velocityXBasicDecimal.getScaledFactorValue())
-        Dim yVector As Long = (Me.f_axisMathVectorUtil.calculateY(magnitude, angle) \ Me.f_velocityYBasicDecimal.getScaledFactorValue())
+        Public Overridable Overloads Sub setVelocityi(ByVal magnitude As Long, ByVal angle_ As Integer, ByVal otherAngle As Integer)
+        Dim xVector As Long = (Me.f_axisMathVectorUtil.calculateX(magnitude, angle_) \ Me.f_velocityXBasicDecimal.getScaledFactorValue())
+        Dim yVector As Long = (Me.f_axisMathVectorUtil.calculateY(magnitude, angle_) \ Me.f_velocityYBasicDecimal.getScaledFactorValue())
         Dim zVector As Long = (Me.f_axisMathVectorUtil.calculateZ(magnitude, otherAngle) \ Me.f_velocityZBasicDecimal.getScaledFactorValue())
         Me.f_velocityXBasicDecimal.setlong(xVector)
         Me.f_velocityYBasicDecimal.setlong(yVector)
@@ -126,9 +126,9 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Sub addVelocityi(ByVal magnitude As Long, ByVal angle As Integer, ByVal otherAngle As Integer)
-        Dim xVector As Long = (Me.f_axisMathVectorUtil.calculateX(magnitude, angle) \ Me.f_velocityXBasicDecimal.getScaledFactorValue())
-        Dim yVector As Long = (Me.f_axisMathVectorUtil.calculateY(magnitude, angle) \ Me.f_velocityYBasicDecimal.getScaledFactorValue())
+        Public Overridable Overloads Sub addVelocityi(ByVal magnitude As Long, ByVal angle_ As Integer, ByVal otherAngle As Integer)
+        Dim xVector As Long = (Me.f_axisMathVectorUtil.calculateX(magnitude, angle_) \ Me.f_velocityXBasicDecimal.getScaledFactorValue())
+        Dim yVector As Long = (Me.f_axisMathVectorUtil.calculateY(magnitude, angle_) \ Me.f_velocityYBasicDecimal.getScaledFactorValue())
         Dim zVector As Long = (Me.f_axisMathVectorUtil.calculateZ(magnitude, otherAngle) \ Me.f_velocityZBasicDecimal.getScaledFactorValue())
         Me.f_velocityXBasicDecimal.addlong(xVector)
         Me.f_velocityYBasicDecimal.addlong(yVector)
@@ -137,19 +137,19 @@ Namespace AllBinary
     
 
         Public Overrides Function ToString() As String
-        Dim commonSeps As CommonSeps = CommonSeps.getInstance()
-        Dim positionStrings As PositionStrings = PositionStrings.getInstance()
+        Dim commonSeps_ As CommonSeps = CommonSeps.getInstance()
+        Dim positionStrings_ As PositionStrings = PositionStrings.getInstance()
         Dim stringBuffer As StringMaker = New StringMaker()
-        Dim stringUtil As StringUtil = StringUtil.getInstance()
+        Dim stringUtil_ As StringUtil = StringUtil.getInstance()
         stringBuffer.append("Velocity ")
-        stringBuffer.append(positionStrings.f_X_LABEL)
-        stringBuffer.append(stringUtil.toString(Me.f_velocityXBasicDecimal))
-        stringBuffer.append(commonSeps.f_SPACE)
-        stringBuffer.append(positionStrings.f_Y_LABEL)
-        stringBuffer.append(stringUtil.toString(Me.f_velocityYBasicDecimal))
-        stringBuffer.append(commonSeps.f_SPACE)
-        stringBuffer.append(positionStrings.f_Z_LABEL)
-        stringBuffer.append(stringUtil.toString(Me.f_velocityZBasicDecimal))
+        stringBuffer.append(positionStrings_.f_X_LABEL)
+        stringBuffer.append(stringUtil_.toString(Me.f_velocityXBasicDecimal))
+        stringBuffer.append(commonSeps_.f_SPACE)
+        stringBuffer.append(positionStrings_.f_Y_LABEL)
+        stringBuffer.append(stringUtil_.toString(Me.f_velocityYBasicDecimal))
+        stringBuffer.append(commonSeps_.f_SPACE)
+        stringBuffer.append(positionStrings_.f_Z_LABEL)
+        stringBuffer.append(stringUtil_.toString(Me.f_velocityZBasicDecimal))
         Return JR.toString(stringBuffer)
         End Function
 

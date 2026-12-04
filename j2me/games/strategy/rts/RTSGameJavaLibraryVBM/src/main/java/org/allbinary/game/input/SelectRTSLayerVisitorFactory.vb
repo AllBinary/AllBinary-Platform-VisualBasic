@@ -38,7 +38,7 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Function create(ByVal selectedRTSLayersPlayerGameInput As SelectedRTSLayersPlayerGameInput) As Visitor
+        Public Overridable Overloads Function create(ByVal selectedRTSLayersPlayerGameInput_ As SelectedRTSLayersPlayerGameInput) As Visitor
         Return New SelectRTSLayerVisitor()
         End Function
 

@@ -37,15 +37,15 @@ Namespace AllBinary
     
 
         Public Overrides Function ToString() As String
-        Dim commonSeps As CommonSeps = CommonSeps.getInstance()
-        Dim commonLabels As CommonLabels = CommonLabels.getInstance()
+        Dim commonSeps_ As CommonSeps = CommonSeps.getInstance()
+        Dim commonLabels_ As CommonLabels = CommonLabels.getInstance()
         Dim stringBuffer As StringMaker = New StringMaker()
         stringBuffer.append(PositionStrings.getInstance().f_DX_LABEL).appendfloat(CSng(Me.f_dx))
         stringBuffer.append(PositionStrings.getInstance().f_DY_LABEL).appendfloat(CSng(Me.f_dy))
-        stringBuffer.append(commonLabels.f_WIDTH_LABEL)
+        stringBuffer.append(commonLabels_.f_WIDTH_LABEL)
         stringBuffer.appendint(Me.f_width)
-        stringBuffer.append(commonSeps.f_SPACE)
-        stringBuffer.append(commonLabels.f_HEIGHT_LABEL)
+        stringBuffer.append(commonSeps_.f_SPACE)
+        stringBuffer.append(commonLabels_.f_HEIGHT_LABEL)
         stringBuffer.appendint(Me.f_height)
         Return JR.toString(stringBuffer)
         End Function

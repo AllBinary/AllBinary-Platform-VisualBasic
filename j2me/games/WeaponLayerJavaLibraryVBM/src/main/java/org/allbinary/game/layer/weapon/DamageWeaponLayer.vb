@@ -24,8 +24,8 @@ Namespace AllBinary
         Inherits WeaponLayer
     
 
-        Public Sub New(ByVal name As String, ByVal remoteInfo As RemoteInfo, ByVal movement As Movement, ByVal animationInterface As Animation, ByVal destroyedAnimationInterface As Animation, ByVal rectangle As Rectangle, ByVal viewPosition As ViewPositionBase, ByVal username As String, ByVal actorSessionId As Integer, ByVal id As Integer, ByVal multiPlayerType As Integer)
-            MyBase.New(name, remoteInfo, multiPlayerType, movement, animationInterface, destroyedAnimationInterface, rectangle, viewPosition)
+        Public Sub New(ByVal name As String, ByVal remoteInfo_ As RemoteInfo, ByVal movement_ As Movement, ByVal animationInterface_ As Animation, ByVal destroyedAnimationInterface As Animation, ByVal rectangle_ As Rectangle, ByVal viewPosition As ViewPositionBase, ByVal username As String, ByVal actorSessionId As Integer, ByVal id_ As Integer, ByVal multiPlayerType As Integer)
+            MyBase.New(name, remoteInfo_, multiPlayerType, movement_, animationInterface_, destroyedAnimationInterface, rectangle_, viewPosition)
         
         Me.setCollidableInferface(New CollidableDamageWeaponBehavior(True))
         End Sub

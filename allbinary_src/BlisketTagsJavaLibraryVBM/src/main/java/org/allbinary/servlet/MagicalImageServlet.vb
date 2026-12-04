@@ -36,14 +36,14 @@ Namespace AllBinary
     
 
         Public Overridable Overloads Sub processRequest(ByVal request As HttpServletRequest, ByVal response As HttpServletResponse)
-        Dim inputStream As InputStream = Nothing
+        Dim inputStream_ As InputStream = Nothing
         Try
             BlisketServletUtil.getInstance().init(request)
             Dim requestURI As String = request.getRequestURI()
-            Dim file As AbFile = AbFile.createAbFile(JR.str(URLGLOBALS.getWebappPath()) & JR.str(requestURI))
-            inputStream = CloudStreamUtil.getInstance().getFileAnyWhere(file)
-            Dim outputStream As ByteArrayOutputStream = New ByteArrayOutputStream(8000)
-            Dim byteArray As SByte() = StreamUtil.getInstance().getByteArray(inputStream, outputStream, New SByte((16384) - 1) {})
+            Dim file_ As AbFile = AbFile.createAbFile(JR.str(URLGLOBALS.getWebappPath()) & JR.str(requestURI))
+            inputStream_ = CloudStreamUtil.getInstance().getFileAnyWhere(file_)
+            Dim outputStream_ As ByteArrayOutputStream = New ByteArrayOutputStream(8000)
+            Dim byteArray As SByte() = StreamUtil.getInstance().getByteArray(inputStream_, outputStream_, New SByte((16384) - 1) {})
             response.setContentType("image/jpeg;charset=utf-8")
             response.getOutputStream().write(byteArray)
         Catch jex1 As System.Exception
@@ -58,7 +58,7 @@ Namespace AllBinary
             End If
         Finally
             StreamUtil.getInstance().close(response.getOutputStream())
-            If Not (StreamUtil.getInstance().close(inputStream)) Then
+            If Not (StreamUtil.getInstance().close(inputStream_)) Then
                 response.sendError(HttpServletResponse.f_SC_NOT_FOUND)
             End If
         End Try

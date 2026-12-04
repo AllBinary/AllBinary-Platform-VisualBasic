@@ -952,10 +952,6 @@ Namespace AllBinary
             Me.glTexParameterf(jp0, jp1, jp2)
         End Sub
 
-        Private Sub jimpl_GL10_glTexParameteri_86(ByVal jp0 As Integer, ByVal jp1 As Integer, ByVal jp2 As Integer) Implements GL10.glTexParameteri
-            Throw New JUnsupportedOperationException()
-        End Sub
-
         Private Sub jimpl_GL10_glTexSubImage2D_87(ByVal jp0 As Integer, ByVal jp1 As Integer, ByVal jp2 As Integer, ByVal jp3 As Integer, ByVal jp4 As Integer, ByVal jp5 As Integer, ByVal jp6 As Integer, ByVal jp7 As Integer, ByVal jp8 As Buffer) Implements GL10.glTexSubImage2D
             Me.glTexSubImage2D(jp0, jp1, jp2, jp3, jp4, jp5, jp6, jp7, jp8)
         End Sub
@@ -970,22 +966,6 @@ Namespace AllBinary
 
         Private Sub jimpl_GL10_glViewport_90(ByVal jp0 As Integer, ByVal jp1 As Integer, ByVal jp2 As Integer, ByVal jp3 As Integer) Implements GL10.glViewport
             Me.glViewport(jp0, jp1, jp2, jp3)
-        End Sub
-
-        Private Sub jimpl_GL10_glBegin_91(ByVal jp0 As Integer) Implements GL10.glBegin
-            Throw New JUnsupportedOperationException()
-        End Sub
-
-        Private Sub jimpl_GL10_glEnd_92() Implements GL10.glEnd
-            Throw New JUnsupportedOperationException()
-        End Sub
-
-        Private Sub jimpl_GL10_glVertex3f_93(ByVal jp0 As Single, ByVal jp1 As Single, ByVal jp2 As Single) Implements GL10.glVertex3f
-            Throw New JUnsupportedOperationException()
-        End Sub
-
-        Private Sub jimpl_GL10_glPolygonMode_94(ByVal jp0 As Integer, ByVal jp1 As Integer) Implements GL10.glPolygonMode
-            Throw New JUnsupportedOperationException()
         End Sub
     End Class
 

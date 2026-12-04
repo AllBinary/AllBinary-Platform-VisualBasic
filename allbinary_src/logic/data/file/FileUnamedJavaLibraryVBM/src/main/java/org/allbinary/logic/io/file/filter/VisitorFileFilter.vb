@@ -30,16 +30,16 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Function accept(ByVal file As File) As Boolean
-        Dim abFile As AbFile = FileWrapperUtil.wrapFile(file)
-        Dim isFileAcceptable As Boolean = JR.booleanValue((CObj(Me.f_booleanVisitorInterface.visit(abFile))))
-        Return isFileAcceptable OrElse file.isDirectory()
+        Public Overridable Overloads Function accept(ByVal file_ As File) As Boolean
+        Dim abFile_ As AbFile = FileWrapperUtil.wrapFile(file_)
+        Dim isFileAcceptable As Boolean = JR.booleanValue((CObj(Me.f_booleanVisitorInterface.visit(abFile_))))
+        Return isFileAcceptable OrElse file_.isDirectory()
         End Function
     
 
-        Public Overridable Overloads Function accept(ByVal file As AbFile) As Boolean
-        Dim isFileAcceptable As Boolean = JR.booleanValue((CObj(Me.f_booleanVisitorInterface.visit(file))))
-        Return isFileAcceptable OrElse file.isDirectory()
+        Public Overridable Overloads Function accept(ByVal file_ As AbFile) As Boolean
+        Dim isFileAcceptable As Boolean = JR.booleanValue((CObj(Me.f_booleanVisitorInterface.visit(file_))))
+        Return isFileAcceptable OrElse file_.isDirectory()
         End Function
 
         Private Function jimpl_FileFilter_accept_1(ByVal jp0 As File) As Boolean Implements FileFilter.accept

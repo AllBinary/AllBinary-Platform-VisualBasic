@@ -48,14 +48,14 @@ Namespace AllBinary
     
 
         Public Overloads Overrides Sub process(ByVal activity As Activity)
-        Dim touchScreenFactory As TouchScreenFactory = TouchScreenFactory.getInstance()
-        Dim touchScreenTypeFactory As TouchScreenTypeFactory = TouchScreenTypeFactory.getInstance()
-        touchScreenFactory.setTouch(Me.isTouch(activity))
-        touchScreenFactory.setMultiTouch(Me.isMultiTouch(activity))
-        touchScreenFactory.setMultiTouchDistinct(Me.isMultiTouchDistinct(activity))
-        touchScreenTypeFactory.update(activity)
-        Dim commonStrings As CommonStrings = CommonStrings.getInstance()
-        PreLogUtil.put(JR.toString(touchScreenFactory), Me, commonStrings.f_PROCESS)
+        Dim touchScreenFactory_ As TouchScreenFactory = TouchScreenFactory.getInstance()
+        Dim touchScreenTypeFactory_ As TouchScreenTypeFactory = TouchScreenTypeFactory.getInstance()
+        touchScreenFactory_.setTouch(Me.isTouch(activity))
+        touchScreenFactory_.setMultiTouch(Me.isMultiTouch(activity))
+        touchScreenFactory_.setMultiTouchDistinct(Me.isMultiTouchDistinct(activity))
+        touchScreenTypeFactory_.update(activity)
+        Dim commonStrings_ As CommonStrings = CommonStrings.getInstance()
+        PreLogUtil.put(JR.toString(touchScreenFactory_), Me, commonStrings_.f_PROCESS)
         End Sub
     
 

@@ -42,26 +42,26 @@ Namespace AllBinary
 
         Public Overridable Overloads Function getFileInputStreamInstance(ByVal path As String, ByVal fileName As String) As AbFileInputStream
         Dim FILEABPATH As AbPath = New AbPath(path, fileName)
-        Dim file As AbFile = AbFile.createAbFileFromAbPath(FILEABPATH)
-        Return AbFileInputStream.createFromAbFile(file)
+        Dim file_ As AbFile = AbFile.createAbFileFromAbPath(FILEABPATH)
+        Return AbFileInputStream.createFromAbFile(file_)
         End Function
     
 
         Public Overridable Overloads Function getFileOutputStreamInstance(ByVal path As String, ByVal fileName As String) As AbFileOutputStream
         Dim FILEABPATH As AbPath = New AbPath(path, fileName)
-        Dim file As AbFile = AbFile.createAbFileFromAbPath(FILEABPATH)
-        If file.exists() Then
-            file.delete()
-            file.createNewFile()
+        Dim file_ As AbFile = AbFile.createAbFileFromAbPath(FILEABPATH)
+        If file_.exists() Then
+            file_.delete()
+            file_.createNewFile()
         End If
-        Return AbFileOutputStream.createFromAbFile(file)
+        Return AbFileOutputStream.createFromAbFile(file_)
         End Function
     
 
         Public Overridable Overloads Sub delete(ByVal path As String, ByVal fileName As String)
         Dim FILEABPATH As AbPath = New AbPath(path, fileName)
-        Dim file As AbFile = AbFile.createAbFileFromAbPath(FILEABPATH)
-        file.delete()
+        Dim file_ As AbFile = AbFile.createAbFileFromAbPath(FILEABPATH)
+        file_.delete()
         End Sub
     End Class
 

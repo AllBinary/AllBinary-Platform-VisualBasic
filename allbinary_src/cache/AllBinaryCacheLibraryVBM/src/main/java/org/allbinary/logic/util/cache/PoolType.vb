@@ -24,8 +24,8 @@ Namespace AllBinary
         Public f_cacheType As CacheType
     
 
-        Public Sub New(ByVal cacheType As CacheType)
-        Me.f_cacheType = cacheType
+        Public Sub New(ByVal cacheType_ As CacheType)
+        Me.f_cacheType = cacheType_
         End Sub
     
 

@@ -22,7 +22,7 @@ Namespace AllBinary
 
     Public Interface StoreThemeCategoryInterface
         Inherits CategoryInterface, TableMappingInterface, ValidationInterface, CompositeTransformInfoInterface
-        Overloads Sub addTheme(ByVal themeValidation As ThemeValidation)
+        Overloads Sub addTheme(ByVal themeValidation_ As ThemeValidation)
         Overloads Function getThemes() As BasicArrayList
     End Interface
 

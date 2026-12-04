@@ -31,7 +31,7 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overloads Overrides Function isColorAllowed(ByVal frame As Integer, ByVal point As GPoint, ByVal color As Color) As Boolean
+        Public Overloads Overrides Function isColorAllowed(ByVal frame As Integer, ByVal point As GPoint, ByVal color_ As Color) As Boolean
         Return True
         End Function
     

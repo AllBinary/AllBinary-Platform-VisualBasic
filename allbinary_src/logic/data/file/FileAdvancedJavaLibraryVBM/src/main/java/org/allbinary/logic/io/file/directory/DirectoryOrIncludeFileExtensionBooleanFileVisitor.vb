@@ -39,12 +39,12 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overloads Overrides Function visit(ByVal file As AbFile) As Object
-        If file.isDirectory() Then
+        Public Overloads Overrides Function visit(ByVal file_ As AbFile) As Object
+        If file_.isDirectory() Then
             Return True
         End If
-        If (Me.f_includesString Is Nothing) OrElse (JString.indexOf(file.getAbsolutePath(), Me.f_includesString) >= 0) Then
-            Return MyBase.visit(file)
+        If (Me.f_includesString Is Nothing) OrElse (JString.indexOf(file_.getAbsolutePath(), Me.f_includesString) >= 0) Then
+            Return MyBase.visit(file_)
         Else
             Return False
         End If

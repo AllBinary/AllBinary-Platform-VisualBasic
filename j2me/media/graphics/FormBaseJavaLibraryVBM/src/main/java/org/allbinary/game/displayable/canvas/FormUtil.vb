@@ -38,9 +38,9 @@ Namespace AllBinary
 
         Public Overridable Overloads Function createFormRectangle() As Rectangle
         Dim displayInfo As DisplayInfoSingleton = DisplayInfoSingleton.getInstance()
-        Dim pointFactory As PointFactory = PointFactory.getInstance()
-        Dim rectangle As Rectangle = New Rectangle(pointFactory.createXY(30, 10), displayInfo.getLastWidth() - 30, displayInfo.getLastHeight() - 35)
-        Return rectangle
+        Dim pointFactory_ As PointFactory = PointFactory.getInstance()
+        Dim rectangle_ As Rectangle = New Rectangle(pointFactory_.createXY(30, 10), displayInfo.getLastWidth() - 30, displayInfo.getLastHeight() - 35)
+        Return rectangle_
         End Function
     End Class
 

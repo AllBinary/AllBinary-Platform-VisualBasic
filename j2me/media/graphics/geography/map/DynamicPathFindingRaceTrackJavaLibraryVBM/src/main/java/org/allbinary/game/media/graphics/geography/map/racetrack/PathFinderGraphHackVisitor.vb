@@ -29,34 +29,34 @@ Namespace AllBinary
         End Sub
     
 
-        Public Sub New(ByVal geographicMapInterface As BasicGeographicMap, ByVal edgeMinimum As Integer, ByVal minPathWeight As Integer, ByVal maxPathWeight As Integer)
-            MyBase.New(geographicMapInterface, edgeMinimum, minPathWeight, maxPathWeight)
+        Public Sub New(ByVal geographicMapInterface_ As BasicGeographicMap, ByVal edgeMinimum As Integer, ByVal minPathWeight As Integer, ByVal maxPathWeight As Integer)
+            MyBase.New(geographicMapInterface_, edgeMinimum, minPathWeight, maxPathWeight)
             Me.jfields_PathFinderGraphHackVisitor()
         
         End Sub
     
 
-        Public Overloads Overrides Sub visit(ByVal graph As SimpleWeightedGraph, ByVal startPathFindingNodeList As BasicArrayList, ByVal endPathFindingNodeList As BasicArrayList)
-        Me.fixStart(graph, startPathFindingNodeList)
-        Me.fixEnd(graph, endPathFindingNodeList)
-        Me.fixOverPassEdges(graph)
+        Public Overloads Overrides Sub visit(ByVal graph_ As SimpleWeightedGraph, ByVal startPathFindingNodeList As BasicArrayList, ByVal endPathFindingNodeList As BasicArrayList)
+        Me.fixStart(graph_, startPathFindingNodeList)
+        Me.fixEnd(graph_, endPathFindingNodeList)
+        Me.fixOverPassEdges(graph_)
         End Sub
     
 
-        Public Overloads Sub fixStart(ByVal graph As SimpleWeightedGraph, ByVal startPathFindingNodeList As BasicArrayList)
+        Public Overloads Sub fixStart(ByVal graph_ As SimpleWeightedGraph, ByVal startPathFindingNodeList As BasicArrayList)
         Dim geographicMapCellPositionFactory As BasicGeographicMapCellPositionFactory = Me.f_geographicMapInterface.getGeographicMapCellPositionFactory()
         Dim tiledLayer As AllBinaryTiledLayer = Me.f_geographicMapInterface.getAllBinaryTiledLayer()
         If True Then
         Dim index As Integer = startPathFindingNodeList.size() - 1
         Do While index >= 0
             Dim startPathFindingNode As PathFindingNode = CType(startPathFindingNodeList.[get](index), PathFindingNode)
-            Dim geographicMapCellPosition As GeographicMapCellPosition = startPathFindingNode.f_geographicMapCellPosition
-            Dim column As Integer = geographicMapCellPosition.getColumn()
-            Dim row As Integer = geographicMapCellPosition.getRow()
+            Dim geographicMapCellPosition_ As GeographicMapCellPosition = startPathFindingNode.f_geographicMapCellPosition
+            Dim column As Integer = geographicMapCellPosition_.getColumn()
+            Dim row As Integer = geographicMapCellPosition_.getRow()
             Dim nextRow As Integer = row + 1
             If tiledLayer.isOnTileLayer(column, nextRow) Then
                 Dim geographicMapCellPositionNeighbor As GeographicMapCellPosition = geographicMapCellPositionFactory.getAt(column, nextRow)
-                graph.removeEdge(geographicMapCellPosition, geographicMapCellPositionNeighbor)
+                graph_.removeEdge(geographicMapCellPosition_, geographicMapCellPositionNeighbor)
             End If
         jcontinue1:
             index -= 1
@@ -66,21 +66,21 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overloads Sub fixEnd(ByVal graph As SimpleWeightedGraph, ByVal endPathFindingNodeList As BasicArrayList)
+        Public Overloads Sub fixEnd(ByVal graph_ As SimpleWeightedGraph, ByVal endPathFindingNodeList As BasicArrayList)
         Dim geographicMapCellPositionFactory As BasicGeographicMapCellPositionFactory = Me.f_geographicMapInterface.getGeographicMapCellPositionFactory()
         Dim tiledLayer As AllBinaryTiledLayer = Me.f_geographicMapInterface.getAllBinaryTiledLayer()
         If True Then
         Dim index As Integer = endPathFindingNodeList.size() - 1
         Do While index >= 0
             Dim endPathFindingNode As PathFindingNode = CType(endPathFindingNodeList.[get](index), PathFindingNode)
-            Dim geographicMapCellPosition As GeographicMapCellPosition = endPathFindingNode.f_geographicMapCellPosition
-            graph.addVertex(geographicMapCellPosition)
-            Dim column As Integer = geographicMapCellPosition.getColumn()
-            Dim row As Integer = geographicMapCellPosition.getRow()
+            Dim geographicMapCellPosition_ As GeographicMapCellPosition = endPathFindingNode.f_geographicMapCellPosition
+            graph_.addVertex(geographicMapCellPosition_)
+            Dim column As Integer = geographicMapCellPosition_.getColumn()
+            Dim row As Integer = geographicMapCellPosition_.getRow()
             Dim nextRow As Integer = row + 1
             If tiledLayer.isOnTileLayer(column, nextRow) Then
                 Dim geographicMapCellPositionNeighbor As GeographicMapCellPosition = geographicMapCellPositionFactory.getAt(column, nextRow)
-                graph.addEdge(geographicMapCellPosition, geographicMapCellPositionNeighbor)
+                graph_.addEdge(geographicMapCellPosition_, geographicMapCellPositionNeighbor)
             End If
         jcontinue2:
             index -= 1
@@ -90,10 +90,10 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overloads Sub fixOverPassEdges(ByVal graph As SimpleWeightedGraph)
+        Public Overloads Sub fixOverPassEdges(ByVal graph_ As SimpleWeightedGraph)
         Dim geographicMapCellPositionFactory As BasicGeographicMapCellPositionFactory = Me.f_geographicMapInterface.getGeographicMapCellPositionFactory()
-        Dim raceTrackGeographicMap As RaceTrackGeographicMap = CType(Me.f_geographicMapInterface, RaceTrackGeographicMap)
-        Dim CellPositionArray As CellPosition() = raceTrackGeographicMap.getRaceTrackData().getOverPassGeographicMapCellPositionArray()
+        Dim raceTrackGeographicMap_ As RaceTrackGeographicMap = CType(Me.f_geographicMapInterface, RaceTrackGeographicMap)
+        Dim CellPositionArray As CellPosition() = raceTrackGeographicMap_.getRaceTrackData().getOverPassGeographicMapCellPositionArray()
         If True Then
         Dim index As Integer = CellPositionArray.Length - 1
         Do While index >= 0
@@ -102,11 +102,11 @@ Namespace AllBinary
             Dim underPassGeographicMapCellPosition As GeographicMapCellPosition = geographicMapCellPositionFactory.getAt(overPassGeographicMapCellPosition.getColumn(), overPassGeographicMapCellPosition.getRow())
             Dim rightUnderPassGeographicMapCellPosition As GeographicMapCellPosition = geographicMapCellPositionFactory.getAt(overPassGeographicMapCellPosition.getColumn() + 1, overPassGeographicMapCellPosition.getRow())
             Dim leftUnderPassGeographicMapCellPosition As GeographicMapCellPosition = geographicMapCellPositionFactory.getAt(overPassGeographicMapCellPosition.getColumn() - 1, overPassGeographicMapCellPosition.getRow())
-            graph.removeEdge(underPassGeographicMapCellPosition, rightUnderPassGeographicMapCellPosition)
-            graph.removeEdge(underPassGeographicMapCellPosition, leftUnderPassGeographicMapCellPosition)
-            graph.addVertex(overPassGeographicMapCellPosition)
-            graph.addEdge(overPassGeographicMapCellPosition, rightUnderPassGeographicMapCellPosition)
-            graph.addEdge(overPassGeographicMapCellPosition, leftUnderPassGeographicMapCellPosition)
+            graph_.removeEdge(underPassGeographicMapCellPosition, rightUnderPassGeographicMapCellPosition)
+            graph_.removeEdge(underPassGeographicMapCellPosition, leftUnderPassGeographicMapCellPosition)
+            graph_.addVertex(overPassGeographicMapCellPosition)
+            graph_.addEdge(overPassGeographicMapCellPosition, rightUnderPassGeographicMapCellPosition)
+            graph_.addEdge(overPassGeographicMapCellPosition, leftUnderPassGeographicMapCellPosition)
         jcontinue3:
             index -= 1
         Loop
@@ -138,8 +138,8 @@ Namespace AllBinary
 
         Public Overloads Sub removeOverPassEdges(ByVal pathList As BasicArrayList)
         Dim geographicMapCellPositionFactory As BasicGeographicMapCellPositionFactory = Me.f_geographicMapInterface.getGeographicMapCellPositionFactory()
-        Dim raceTrackGeographicMap As RaceTrackGeographicMap = CType(Me.f_geographicMapInterface, RaceTrackGeographicMap)
-        Dim CellPositionArray As CellPosition() = raceTrackGeographicMap.getRaceTrackData().getOverPassGeographicMapCellPositionArray()
+        Dim raceTrackGeographicMap_ As RaceTrackGeographicMap = CType(Me.f_geographicMapInterface, RaceTrackGeographicMap)
+        Dim CellPositionArray As CellPosition() = raceTrackGeographicMap_.getRaceTrackData().getOverPassGeographicMapCellPositionArray()
         If True Then
         Dim index As Integer = CellPositionArray.Length - 1
         Do While index >= 0
@@ -157,8 +157,8 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overloads Overrides Function isValid(ByVal graphPath As GraphPath) As Boolean
-        If ((graphPath.getEdgeList().size() > Me.f_edgeMinimum) AndAlso (graphPath.getWeight() < Me.f_maxPathWeight)) AndAlso (graphPath.getWeight() > Me.f_minPathWeight) Then
+        Public Overloads Overrides Function isValid(ByVal graphPath_ As GraphPath) As Boolean
+        If ((graphPath_.getEdgeList().size() > Me.f_edgeMinimum) AndAlso (graphPath_.getWeight() < Me.f_maxPathWeight)) AndAlso (graphPath_.getWeight() > Me.f_minPathWeight) Then
             Return True
         Else
             Return False

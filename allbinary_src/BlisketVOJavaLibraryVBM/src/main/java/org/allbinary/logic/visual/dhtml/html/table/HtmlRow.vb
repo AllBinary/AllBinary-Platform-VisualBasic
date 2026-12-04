@@ -46,8 +46,8 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Sub addCell(ByVal htmlCell As HtmlCell)
-        Me.f_htmlCellsVector.add(htmlCell)
+        Public Overridable Overloads Sub addCell(ByVal htmlCell_ As HtmlCell)
+        Me.f_htmlCellsVector.add(htmlCell_)
         Me.f_numberOfColumns += 1
         End Sub
     
@@ -58,8 +58,8 @@ Namespace AllBinary
     
 
         Public Overrides Function ToString() As String
-        Dim stringUtil As StringUtil = StringUtil.getInstance()
-        Dim result As String = stringUtil.f_EMPTY_STRING
+        Dim stringUtil_ As StringUtil = StringUtil.getInstance()
+        Dim result As String = stringUtil_.f_EMPTY_STRING
         Dim attributeKeys As Object() = Me.f_otherAttributes.keySet().toArray()
         Dim attributeSize As Integer = attributeKeys.Length
         Dim cellSize As Integer = Me.f_htmlCellsVector.size()
@@ -71,7 +71,7 @@ Namespace AllBinary
         Do While i < attributeSize
             Dim key As String = CType(attributeKeys(i), String)
             Dim value As String = CType(Me.f_otherAttributes.[get](key), String)
-            If (value IsNot Nothing) AndAlso (JString.compareTo(value, stringUtil.f_EMPTY_STRING) <> 0) Then
+            If (value IsNot Nothing) AndAlso (JString.compareTo(value, stringUtil_.f_EMPTY_STRING) <> 0) Then
                 result = JR.str(result) & JR.str(key)
                 result = JR.str(result) & JR.str(("=" & """" & ""))
                 result = JR.str(result) & JR.str(value)

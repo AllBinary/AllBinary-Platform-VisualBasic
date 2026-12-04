@@ -32,8 +32,8 @@ Namespace AllBinary
         End Function
     
 
-        Public Shared Overloads Function getInstance(ByVal transformInfoInterface As TransformInfoInterface) As UserInterface
-        Dim httpTransformInfoInterface As TransformInfoHttpInterface = CType(transformInfoInterface, TransformInfoHttpInterface)
+        Public Shared Overloads Function getInstance(ByVal transformInfoInterface_ As TransformInfoInterface) As UserInterface
+        Dim httpTransformInfoInterface As TransformInfoHttpInterface = CType(transformInfoInterface_, TransformInfoHttpInterface)
         Dim httpServletRequest As HttpServletRequest = CType(httpTransformInfoInterface.getPageContext().getRequest(), HttpServletRequest)
         Dim hashMap As HashMap = New RequestParams(httpServletRequest).toHashMap()
         Dim role As String = CType(httpTransformInfoInterface.getPropertiesHashMap().[get](JString.toString(UserRoleData.f_NAME)), String)

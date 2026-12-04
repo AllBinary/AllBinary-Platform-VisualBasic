@@ -36,8 +36,8 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Sub setInputToGameKeyMapping(ByVal inputToGameKeyMapping As InputToGameKeyMapping)
-        Me.f_inputToGameKeyMapping = inputToGameKeyMapping
+        Public Overridable Overloads Sub setInputToGameKeyMapping(ByVal inputToGameKeyMapping_ As InputToGameKeyMapping)
+        Me.f_inputToGameKeyMapping = inputToGameKeyMapping_
         End Sub
     
 

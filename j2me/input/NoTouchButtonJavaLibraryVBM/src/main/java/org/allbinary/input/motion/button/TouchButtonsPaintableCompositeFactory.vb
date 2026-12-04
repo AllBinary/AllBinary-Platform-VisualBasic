@@ -26,7 +26,7 @@ Namespace AllBinary
         End Sub
     
 
-        Public Shared Overloads Function getInstance(ByVal inputMappingInterface As InputMappingInterface, ByVal basicColor As BasicColor) As ProcessPaintable
+        Public Shared Overloads Function getInstance(ByVal inputMappingInterface_ As InputMappingInterface, ByVal basicColor_ As BasicColor) As ProcessPaintable
         Return New ProcessPaintable()
         End Function
     End Class

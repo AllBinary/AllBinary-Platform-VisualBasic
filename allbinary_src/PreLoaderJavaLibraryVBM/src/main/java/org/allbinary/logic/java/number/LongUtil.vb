@@ -30,12 +30,12 @@ Namespace AllBinary
         Public Shared Overloads Function fillIn(ByVal [end] As String) As String
         Dim frameStringBuffer As StringMaker = New StringMaker()
         If frameStringBuffer.length() < LongData.f_MAX_LONG_LENGTH Then
-            Dim commonPhoneStrings As CommonPhoneStrings = CommonPhoneStrings.getInstance()
+            Dim commonPhoneStrings_ As CommonPhoneStrings = CommonPhoneStrings.getInstance()
             Dim size As Integer = LongData.f_MAX_LONG_LENGTH - frameStringBuffer.length()
             If True Then
             Dim index As Integer = 0
             Do While index < size
-                frameStringBuffer.append(commonPhoneStrings.f_ZERO)
+                frameStringBuffer.append(commonPhoneStrings_.f_ZERO)
             jcontinue1:
                 index += 1
             Loop

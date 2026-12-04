@@ -28,17 +28,17 @@ Namespace AllBinary
         End Sub
     
 
-        Public Shared Overloads Function getInstance(ByVal document As Document) As UserConfigurationInterface
-        Dim configurationNode As Node = DomSearchHelper.getNode(UserConfigurationData.f_NAME, document.getChildNodes())
+        Public Shared Overloads Function getInstance(ByVal document_ As Document) As UserConfigurationInterface
+        Dim configurationNode As Node = DomSearchHelper.getNode(UserConfigurationData.f_NAME, document_.getChildNodes())
         Return CType(New UserConfigurationView(configurationNode).getUserConfigurationInterface(), UserConfigurationInterface)
         End Function
     
 
-        Public Shared Overloads Function getInstance(ByVal userRole As UserRole) As UserConfigurationInterface
-        Dim abPath As AbPath = New AbPath(JR.str(URLGLOBALS.getMainPath()) & JR.str(FREEBLISKET_PATH_GLOBALS.getInstance().f_USERCONFIGURATIONPATH), JR.str(UserConfigurationInterfaceFactory.f_configurationName) & JR.str(JR.toString(userRole)) & JR.str(AbPathData.getInstance().f_EXTENSION_SEP) & JR.str(UserConfigurationData.f_UNCRYPTED_EXTENSION))
-        Dim documentString As String = New CryptFileReader(UserConfigurationData.f_UNCRYPTED_EXTENSION, UserConfigurationData.f_ENCRYPTED_EXTENSION).[get](abPath)
-        Dim document As Document = DomDocumentHelper.create(documentString)
-        Return UserConfigurationInterfaceFactory.getInstance(document)
+        Public Shared Overloads Function getInstance(ByVal userRole_ As UserRole) As UserConfigurationInterface
+        Dim abPath_ As AbPath = New AbPath(JR.str(URLGLOBALS.getMainPath()) & JR.str(FREEBLISKET_PATH_GLOBALS.getInstance().f_USERCONFIGURATIONPATH), JR.str(UserConfigurationInterfaceFactory.f_configurationName) & JR.str(JR.toString(userRole_)) & JR.str(AbPathData.getInstance().f_EXTENSION_SEP) & JR.str(UserConfigurationData.f_UNCRYPTED_EXTENSION))
+        Dim documentString As String = New CryptFileReader(UserConfigurationData.f_UNCRYPTED_EXTENSION, UserConfigurationData.f_ENCRYPTED_EXTENSION).[get](abPath_)
+        Dim document_ As Document = DomDocumentHelper.create(documentString)
+        Return UserConfigurationInterfaceFactory.getInstance(document_)
         End Function
     
 

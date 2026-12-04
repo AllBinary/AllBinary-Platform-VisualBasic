@@ -38,7 +38,7 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overloads Overrides Sub process(ByVal gl As GL10, ByVal anyType As Object)
+        Public Overloads Overrides Sub process(ByVal gl_ As GL10, ByVal anyType As Object)
         Throw JR.toThrow(New JRuntimeException())
         End Sub
     End Class

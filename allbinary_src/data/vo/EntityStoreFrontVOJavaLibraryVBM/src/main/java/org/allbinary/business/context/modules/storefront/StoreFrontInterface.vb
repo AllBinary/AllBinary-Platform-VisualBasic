@@ -48,7 +48,7 @@ Namespace AllBinary
         Overloads Function getPackageLocation() As String
         Overloads Function getInventoryControl() As String
         Overloads Function getContextConfigurationInterface() As ContextConfigurationInterface
-        Overloads Sub setContextConfigurationInterface(ByVal contextConfigurationInterface As ContextConfigurationInterface)
+        Overloads Sub setContextConfigurationInterface(ByVal contextConfigurationInterface_ As ContextConfigurationInterface)
         Overloads Function getFtp() As String
         Overloads Function getFtpPath() As String
         Overloads Function getFtpUserName() As String

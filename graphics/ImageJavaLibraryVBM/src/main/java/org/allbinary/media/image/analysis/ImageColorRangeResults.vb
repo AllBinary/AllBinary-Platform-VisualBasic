@@ -36,8 +36,8 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Sub setColorRangeInterface(ByVal colorRangeInterface As ColorRangeInterface)
-        Me.f_colorRangeInterface = colorRangeInterface
+        Public Overridable Overloads Sub setColorRangeInterface(ByVal colorRangeInterface_ As ColorRangeInterface)
+        Me.f_colorRangeInterface = colorRangeInterface_
         End Sub
     
 

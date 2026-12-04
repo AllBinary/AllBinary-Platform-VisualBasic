@@ -56,26 +56,26 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Function getFontBitmapGL(ByVal gl As GL10, ByVal filename As String, ByVal cellSize As Integer, ByVal basicColor As BasicColor) As Image
+        Public Overridable Overloads Function getFontBitmapGL(ByVal gl_ As GL10, ByVal filename As String, ByVal cellSize As Integer, ByVal basicColor_ As BasicColor) As Image
         Try
             If JR.same(Me.f_fontImage, OpenGLESImage.f_NULL_OPENGL_IMAGE) Then
-                Dim canvasStrings As CanvasStrings = CanvasStrings.getInstance()
-                Dim openGLCapabilities As OpenGLCapabilities = OpenGLCapabilities.getInstance()
-                If openGLCapabilities.isTextureSizeValid(1024) AndAlso (Me.f_scale = 2) Then
+                Dim canvasStrings_ As CanvasStrings = CanvasStrings.getInstance()
+                Dim openGLCapabilities_ As OpenGLCapabilities = OpenGLCapabilities.getInstance()
+                If openGLCapabilities_.isTextureSizeValid(1024) AndAlso (Me.f_scale = 2) Then
                     Dim FONT_ATLAS_1024 As String = "/font_1024.png"
-                    Dim image As Image = Image.createImageFromInputStream(ResourceUtil.getInstance().getResourceAsStream(FONT_ATLAS_1024))
-                    image.setName(canvasStrings.f_FONT_ATLAS)
-                    Me.f_fontImage = CType(Me.f_preResourceImageUtil.encapsulate(image), OpenGLESImage)
-                ElseIf openGLCapabilities.isTextureSizeValid(512) Then
+                    Dim image_ As Image = Image.createImageFromInputStream(ResourceUtil.getInstance().getResourceAsStream(FONT_ATLAS_1024))
+                    image_.setName(canvasStrings_.f_FONT_ATLAS)
+                    Me.f_fontImage = CType(Me.f_preResourceImageUtil.encapsulate(image_), OpenGLESImage)
+                ElseIf openGLCapabilities_.isTextureSizeValid(512) Then
                     Dim FONT_ATLAS_512 As String = "/font_512.png"
-                    Dim image As Image = Image.createImageFromInputStream(ResourceUtil.getInstance().getResourceAsStream(FONT_ATLAS_512))
-                    image.setName(canvasStrings.f_FONT_ATLAS)
-                    Me.f_fontImage = CType(Me.f_preResourceImageUtil.encapsulate(image), OpenGLESImage)
+                    Dim image_ As Image = Image.createImageFromInputStream(ResourceUtil.getInstance().getResourceAsStream(FONT_ATLAS_512))
+                    image_.setName(canvasStrings_.f_FONT_ATLAS)
+                    Me.f_fontImage = CType(Me.f_preResourceImageUtil.encapsulate(image_), OpenGLESImage)
                 Else
                     Dim FONT_ATLAS_512 As String = "/font_512.png"
-                    Dim image As Image = Image.createImageFromInputStream(ResourceUtil.getInstance().getResourceAsStream(FONT_ATLAS_512))
-                    image.setName(canvasStrings.f_FONT_ATLAS)
-                    Me.f_fontImage = CType(Me.f_preResourceImageUtil.encapsulate(image), OpenGLESImage)
+                    Dim image_ As Image = Image.createImageFromInputStream(ResourceUtil.getInstance().getResourceAsStream(FONT_ATLAS_512))
+                    image_.setName(canvasStrings_.f_FONT_ATLAS)
+                    Me.f_fontImage = CType(Me.f_preResourceImageUtil.encapsulate(image_), OpenGLESImage)
                 End If
                 Return Me.f_fontImage
             Else
@@ -85,8 +85,8 @@ Namespace AllBinary
             Dim jt1 As Object = JR.throwable(jex1)
             If TypeOf jt1 Is JException Then
                 Dim e As JException = jt1
-            Dim commonStrings As CommonStrings = CommonStrings.getInstance()
-            PreLogUtil.putOE(commonStrings.f_EXCEPTION, Me, commonStrings.f_EXCEPTION, e)
+            Dim commonStrings_ As CommonStrings = CommonStrings.getInstance()
+            PreLogUtil.putOE(commonStrings_.f_EXCEPTION, Me, commonStrings_.f_EXCEPTION, e)
             Throw JR.toThrow(New JRuntimeException())
             Else
                 Throw
@@ -96,13 +96,13 @@ Namespace AllBinary
     
 
         Public Overridable Overloads Sub saveFontAtlasAsFile()
-        Dim image As Image = Me.getFontBitmap(Nothing, Me.f_cellSize, BasicColorFactory.getInstance().f_WHITE)
-        Dim imageLoader As ImageLoader = New ImageLoader()
-        Dim width As Integer = image.getWidth()
-        Dim height As Integer = image.getHeight()
+        Dim image_ As Image = Me.getFontBitmap(Nothing, Me.f_cellSize, BasicColorFactory.getInstance().f_WHITE)
+        Dim imageLoader_ As ImageLoader = New ImageLoader()
+        Dim width As Integer = image_.getWidth()
+        Dim height As Integer = image_.getHeight()
         Dim pixels As Integer() = New Integer((width * height) - 1) {}
-        image.getRGB(pixels, 0, width, 0, 0, width, height)
-        Dim imageData As ImageData = New ImageData(width, height, 32, New PaletteData(&HFF0000, &HFF00, &HFF))
+        image_.getRGB(pixels, 0, width, 0, 0, width, height)
+        Dim imageData_ As ImageData = New ImageData(width, height, 32, New PaletteData(&HFF0000, &HFF00, &HFF))
         If True Then
         Dim index As Integer = 0
         Do While index < pixels.Length
@@ -115,28 +115,28 @@ Namespace AllBinary
         If True Then
         Dim row As Integer = 0
         Do While row < height
-            imageData.setPixels(0, row, width, pixels, row * width)
+            imageData_.setPixels(0, row, width, pixels, row * width)
         jcontinue2:
             row += 1
         Loop
         End If
         jbreak2:
-        imageData.f_transparentPixel = imageData.getPixel(0, 0)
-        imageLoader.f_data = New ImageData() {imageData}
-        imageLoader.save(JR.str(CommonSeps.getInstance().f_PERIOD) & JR.str(CanvasStrings.getInstance().f_FONT_ATLAS), SWT.f_IMAGE_PNG)
+        imageData_.f_transparentPixel = imageData_.getPixel(0, 0)
+        imageLoader_.f_data = New ImageData() {imageData_}
+        imageLoader_.save(JR.str(CommonSeps.getInstance().f_PERIOD) & JR.str(CanvasStrings.getInstance().f_FONT_ATLAS), SWT.f_IMAGE_PNG)
         End Sub
     
 
-        Public Overridable Overloads Function getFontBitmap(ByVal filename As String, ByVal cellSize As Integer, ByVal basicColor As BasicColor) As Image
+        Public Overridable Overloads Function getFontBitmap(ByVal filename As String, ByVal cellSize As Integer, ByVal basicColor_ As BasicColor) As Image
         Dim cellsPerRow2 As Integer = Me.f_CELLS_PER_ROW * 2
         Dim cellsPerRow3 As Integer = Me.f_CELLS_PER_ROW * 3
         Dim cellsPerRow4 As Integer = Me.f_CELLS_PER_ROW * 4
         Dim cellsPerRow5 As Integer = Me.f_CELLS_PER_ROW * 5
         Dim cellsPerRow6 As Integer = Me.f_CELLS_PER_ROW * 6
         Dim cellsPerRow7 As Integer = Me.f_CELLS_PER_ROW * 7
-        Dim image As Image = Image.createImageWH(Me.f_textureSize, Me.f_textureSize)
-        Dim graphics As Graphics = image.getGraphics()
-        graphics.setColor(basicColor.intValue())
+        Dim image_ As Image = Image.createImageWH(Me.f_textureSize, Me.f_textureSize)
+        Dim graphics_ As Graphics = image_.getGraphics()
+        graphics_.setColor(basicColor_.intValue())
         Dim biggestHeight As Integer = 0
         Dim bounds As Rectangle = New Rectangle(PointFactory.getInstance().createXY(0, 0), cellSize, cellSize)
         Dim x As Integer = 0
@@ -176,18 +176,18 @@ Namespace AllBinary
             End If
             y = y + cellSize
             y = y - (cellSize >> 2)
-            graphics.drawChar(Me.f_characterArray(0), x, y, 0)
+            graphics_.drawChar(Me.f_characterArray(0), x, y, 0)
         jcontinue3:
             index += 1
         Loop
         End If
         jbreak3:
-        Return image
+        Return image_
         End Function
     
 
         Public Overridable Overloads Function getFontWidths(ByVal filename As String, ByVal fontSize As Integer) As Integer()
-        Dim commonStrings As CommonStrings = CommonStrings.getInstance()
+        Dim commonStrings_ As CommonStrings = CommonStrings.getInstance()
         If True Then
         Dim index As Integer = 0
         Do While index < Me.f_size

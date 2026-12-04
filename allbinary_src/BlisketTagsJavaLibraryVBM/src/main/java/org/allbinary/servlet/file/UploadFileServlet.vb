@@ -39,7 +39,7 @@ Namespace AllBinary
 
         Public Overridable Overloads Sub processRequest(ByVal request As HttpServletRequest, ByVal response As HttpServletResponse)
         Dim isError As Boolean = False
-        Dim inputStream As InputStream = Nothing
+        Dim inputStream_ As InputStream = Nothing
         Try
             BlisketServletUtil.getInstance().init(request)
             Me.f_requestHashMap = New MultipartRequestParams(request).toHashMap()
@@ -50,9 +50,9 @@ Namespace AllBinary
                 Return
             End If
             Dim hashMap As HashMap = StdUtil.getInstance().createHashMap()
-            Dim authenticationHelper As AuthenticationHelper = CType(New AuthenticationHelperFactory().getInstance(hashMap, request), AuthenticationHelper)
-            If authenticationHelper.isAuthenticated() Then
-                If AuthenticationHelperUtil.getInstance().isAuthorized(authenticationHelper, filePath) Then
+            Dim authenticationHelper_ As AuthenticationHelper = CType(New AuthenticationHelperFactory().getInstance(hashMap, request), AuthenticationHelper)
+            If authenticationHelper_.isAuthenticated() Then
+                If AuthenticationHelperUtil.getInstance().isAuthorized(authenticationHelper_, filePath) Then
                     Me.saveFile(filePath)
                     response.setContentType("text/plain")
                     response.getOutputStream().write(JString.getBytes("OK!"))
@@ -80,7 +80,7 @@ Namespace AllBinary
             If Not (isError) Then
                 StreamUtil.getInstance().close(response.getOutputStream())
             End If
-            If Not (StreamUtil.getInstance().close(inputStream)) Then
+            If Not (StreamUtil.getInstance().close(inputStream_)) Then
             End If
         End Try
         End Sub
@@ -95,22 +95,22 @@ Namespace AllBinary
                 If JString.endsWith(filePath, "/") OrElse JString.endsWith(filePath, ("" & "\" & "")) Then
                     filePath = JR.str(filePath) & JR.str(Me.f_fileName)
                 End If
-                Dim file As AbFile = AbFile.createAbFile(JR.str(URLGLOBALS.getWebappPath()) & JR.str(filePath))
+                Dim file_ As AbFile = AbFile.createAbFile(JR.str(URLGLOBALS.getWebappPath()) & JR.str(filePath))
                 If LogConfigTypes.f_LOGGING.contains(LogConfigTypeFactory.getInstance().f_HTTPREQUEST) Then
                     Dim stringBuffer As StringMaker = New StringMaker()
                     stringBuffer.append("Uploaded File: ")
                     stringBuffer.append(Me.f_fileName)
                     stringBuffer.append(" New File: ")
-                    stringBuffer.append(file.getPath())
+                    stringBuffer.append(file_.getPath())
                     Me.f_logUtil.putF(JR.toString(stringBuffer), Me, "saveFile()")
                 End If
                 HttpFileUploadUtil.log(fileItem)
                 Dim byteArray As SByte() = fileItem.[get]()
-                If file.isFile() Then
-                    file.delete()
-                    file.createNewFile()
+                If file_.isFile() Then
+                    file_.delete()
+                    file_.createNewFile()
                 End If
-                fileOutputStream = AbFileOutputStream.createFromAbFile(file)
+                fileOutputStream = AbFileOutputStream.createFromAbFile(file_)
                 fileOutputStream.write(byteArray)
             End If
         Finally

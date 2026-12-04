@@ -43,14 +43,14 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Function getInstance(ByVal document As Document) As BasicArrayList
-        Dim commonStrings As CommonStrings = CommonStrings.getInstance()
-        Dim nodeList As NodeList = document.getElementsByTagName(StylesData.getInstance().f_NAME)
+        Public Overridable Overloads Function getInstance(ByVal document_ As Document) As BasicArrayList
+        Dim commonStrings_ As CommonStrings = CommonStrings.getInstance()
+        Dim nodeList As NodeList = document_.getElementsByTagName(StylesData.getInstance().f_NAME)
         If LogConfigTypes.f_LOGGING.contains(LogConfigTypeFactory.getInstance().f_VIEW) Then
-            Me.f_logUtil.putF("Style Present: " & JR.str(XmlDocumentHelper.toString(document)), Me, commonStrings.f_GET_INSTANCE)
+            Me.f_logUtil.putF("Style Present: " & JR.str(XmlDocumentHelper.toString(document_)), Me, commonStrings_.f_GET_INSTANCE)
         End If
         If LogConfigTypes.f_LOGGING.contains(LogConfigTypeFactory.getInstance().f_VIEW) Then
-            Me.f_logUtil.putF("Styles Present: " & JR.str(nodeList.getLength()), Me, commonStrings.f_GET_INSTANCE)
+            Me.f_logUtil.putF("Styles Present: " & JR.str(nodeList.getLength()), Me, commonStrings_.f_GET_INSTANCE)
         End If
         If True Then
         Dim index As Integer = 0
@@ -58,7 +58,7 @@ Namespace AllBinary
             Dim stylesNode As Node = nodeList.item(index)
             Dim styleNodeList As BasicArrayList = DomSearchHelper.getAllNodes(StyleData.getInstance().f_NAME, stylesNode.getChildNodes())
             If LogConfigTypes.f_LOGGING.contains(LogConfigTypeFactory.getInstance().f_VIEW) Then
-                Me.f_logUtil.putF("Number Of Style Nodes Present: " & JR.str(styleNodeList.size()), Me, commonStrings.f_GET_INSTANCE)
+                Me.f_logUtil.putF("Number Of Style Nodes Present: " & JR.str(styleNodeList.size()), Me, commonStrings_.f_GET_INSTANCE)
             End If
             If True Then
             Dim styleNodesIndex As Integer = 0
@@ -66,7 +66,7 @@ Namespace AllBinary
                 Dim styleNode As Node = CType(styleNodeList.[get](styleNodesIndex), Node)
                 Dim cssElementStyleNodeList As BasicArrayList = DomSearchHelper.getAllNodes(CssElementData.getInstance().f_NAME, styleNode.getChildNodes())
                 If LogConfigTypes.f_LOGGING.contains(LogConfigTypeFactory.getInstance().f_VIEW) Then
-                    Me.f_logUtil.putF("Number Of Element Nodes Present: " & JR.str(cssElementStyleNodeList.size()), Me, commonStrings.f_GET_INSTANCE)
+                    Me.f_logUtil.putF("Number Of Element Nodes Present: " & JR.str(cssElementStyleNodeList.size()), Me, commonStrings_.f_GET_INSTANCE)
                 End If
                 Return CssElementsValidationFactory.getInstance(cssElementStyleNodeList)
             jcontinue2:
@@ -80,7 +80,7 @@ Namespace AllBinary
         End If
         jbreak1:
         If LogConfigTypes.f_LOGGING.contains(LogConfigTypeFactory.getInstance().f_VIEW) Then
-            Me.f_logUtil.putF("No Style Present", Me, commonStrings.f_GET_INSTANCE)
+            Me.f_logUtil.putF("No Style Present", Me, commonStrings_.f_GET_INSTANCE)
         End If
         Return New BasicArrayListD()
         End Function

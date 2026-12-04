@@ -39,9 +39,9 @@ Namespace AllBinary
         End Sub
     
 
-        Public Sub New(ByVal document As Document)
+        Public Sub New(ByVal document_ As Document)
             Me.jfields_HeadingValidation()
-        Dim headingNodeList As NodeList = document.getElementsByTagName(HeadingData.f_NAME)
+        Dim headingNodeList As NodeList = document_.getElementsByTagName(HeadingData.f_NAME)
         Dim titleNode As Node = DomSearchHelper.getNode(TitleData.getInstance().f_NAME, headingNodeList.item(0).getChildNodes())
         Dim logoNode As Node = DomSearchHelper.getNode(LogoData.getInstance().f_NAME, headingNodeList.item(0).getChildNodes())
         Me.f_title = New TitleValidation(titleNode)
@@ -138,16 +138,16 @@ Namespace AllBinary
         End Function
     
 
-        Public Overloads Overrides Function toValidationInfoNode(ByVal document As Document) As Node
+        Public Overloads Overrides Function toValidationInfoNode(ByVal document_ As Document) As Node
         Return Nothing
         End Function
     
 
-        Public Overridable Overloads Function toXmlNode(ByVal document As Document) As Node
-        Dim node As Node = document.createElement(HeadingData.f_NAME)
-        node.appendChild(Me.f_logo.toXmlNode(document))
-        node.appendChild(Me.f_title.toXmlNode(document))
-        Return node
+        Public Overridable Overloads Function toXmlNode(ByVal document_ As Document) As Node
+        Dim node_ As Node = document_.createElement(HeadingData.f_NAME)
+        node_.appendChild(Me.f_logo.toXmlNode(document_))
+        node_.appendChild(Me.f_title.toXmlNode(document_))
+        Return node_
         End Function
 
         Private Function jimpl_DomNodeInterface_toXmlNode_1(ByVal jp0 As Document) As Node Implements DomNodeInterface.toXmlNode

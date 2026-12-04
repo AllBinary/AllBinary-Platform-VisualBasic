@@ -36,7 +36,7 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Sub setListener(ByVal resizableListenerInterface As ResizableListenerInterface)
+        Public Overridable Overloads Sub setListener(ByVal resizableListenerInterface_ As ResizableListenerInterface)
         End Sub
     
 

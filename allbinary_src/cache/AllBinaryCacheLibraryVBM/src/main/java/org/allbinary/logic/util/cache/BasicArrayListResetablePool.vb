@@ -24,8 +24,8 @@ Namespace AllBinary
         Inherits AbstractArrayListPool
     
 
-        Public Sub New(ByVal cacheableInterfaceFactoryInterface As CacheableInterfaceFactoryInterface)
-            MyBase.New(cacheableInterfaceFactoryInterface)
+        Public Sub New(ByVal cacheableInterfaceFactoryInterface_ As CacheableInterfaceFactoryInterface)
+            MyBase.New(cacheableInterfaceFactoryInterface_)
         
         End Sub
     

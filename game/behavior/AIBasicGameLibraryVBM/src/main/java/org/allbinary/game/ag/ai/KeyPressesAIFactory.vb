@@ -27,12 +27,12 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Function getInstance(ByVal hashtable As ABHashtable, ByVal ownerLayerInterface As AllBinaryLayer, ByVal gameInput As GameInput) As ArtificialIntelligenceInterface
+        Public Overridable Overloads Function getInstance(ByVal hashtable_ As ABHashtable, ByVal ownerLayerInterface As AllBinaryLayer, ByVal gameInput_ As GameInput) As ArtificialIntelligenceInterface
         Dim isSingleKeyProcessing As Boolean = InputFeatureFactory.getInstance().isSingleKeyProcessing()
         If isSingleKeyProcessing Then
-            Return New KeyPressesAI(hashtable, ownerLayerInterface, gameInput)
+            Return New KeyPressesAI(hashtable_, ownerLayerInterface, gameInput_)
         Else
-            Return New MultiKeyPressesAI(hashtable, ownerLayerInterface, gameInput)
+            Return New MultiKeyPressesAI(hashtable_, ownerLayerInterface, gameInput_)
         End If
         End Function
 

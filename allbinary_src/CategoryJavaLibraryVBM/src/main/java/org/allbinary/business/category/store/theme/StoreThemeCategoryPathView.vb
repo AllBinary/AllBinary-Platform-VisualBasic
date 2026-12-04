@@ -25,29 +25,29 @@ Namespace AllBinary
         Implements DomNodeInterface
     
 
-        Public Sub New(ByVal categoryInterface As StoreThemeCategoryInterface)
-            MyBase.New(CType(categoryInterface, StoreThemeCategoryInterface))
+        Public Sub New(ByVal categoryInterface_ As StoreThemeCategoryInterface)
+            MyBase.New(CType(categoryInterface_, StoreThemeCategoryInterface))
         
         End Sub
     
 
-        Public Overloads Overrides Function toXmlNode(ByVal document As Document) As Node
-        Dim node As Node = MyBase.toXmlNode(document)
-        Dim storeThemeCategoryInterface As StoreThemeCategoryInterface = CType(Me.getCategoryInterface(), StoreThemeCategoryInterface)
-        Dim themeArray As Object() = storeThemeCategoryInterface.getThemes().toArray()
+        Public Overloads Overrides Function toXmlNode(ByVal document_ As Document) As Node
+        Dim node_ As Node = MyBase.toXmlNode(document_)
+        Dim storeThemeCategoryInterface_ As StoreThemeCategoryInterface = CType(Me.getCategoryInterface(), StoreThemeCategoryInterface)
+        Dim themeArray As Object() = storeThemeCategoryInterface_.getThemes().toArray()
         Dim size As Integer = themeArray.Length
         If True Then
         Dim i As Integer = 0
         Do While i < size
-            Dim themeValidation As ThemeValidation = CType(themeArray(i), ThemeValidation)
-            Dim domNodeInterface As DomNodeInterface = CType(New ThemePropertiesView(CType(themeValidation, ThemeInterface)), DomNodeInterface)
-            node.appendChild(domNodeInterface.toXmlNode(document))
+            Dim themeValidation_ As ThemeValidation = CType(themeArray(i), ThemeValidation)
+            Dim domNodeInterface_ As DomNodeInterface = CType(New ThemePropertiesView(CType(themeValidation_, ThemeInterface)), DomNodeInterface)
+            node_.appendChild(domNodeInterface_.toXmlNode(document_))
         jcontinue1:
             i += 1
         Loop
         End If
         jbreak1:
-        Return node
+        Return node_
         End Function
 
         Private Function jimpl_DomNodeInterface_toXmlNode_1(ByVal jp0 As Document) As Node Implements DomNodeInterface.toXmlNode

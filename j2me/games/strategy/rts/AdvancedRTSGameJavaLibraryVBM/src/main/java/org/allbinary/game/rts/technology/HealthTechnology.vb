@@ -86,8 +86,8 @@ Namespace AllBinary
 
         Public Overridable Overloads Sub upgrade()
         Me.f_level += 1
-        Dim unitTechnologySingletonFactory As UnitTechnologySingletonFactory = UnitTechnologySingletonFactory.getInstance()
-        unitTechnologySingletonFactory.setHealth(unitTechnologySingletonFactory.getHealth() + (Me.getLevel() * 100))
+        Dim unitTechnologySingletonFactory_ As UnitTechnologySingletonFactory = UnitTechnologySingletonFactory.getInstance()
+        unitTechnologySingletonFactory_.setHealth(unitTechnologySingletonFactory_.getHealth() + (Me.getLevel() * 100))
         End Sub
     
 

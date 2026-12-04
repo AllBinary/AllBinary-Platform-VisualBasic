@@ -37,11 +37,11 @@ Namespace AllBinary
         Try
             Me.f_logUtil.putF(Me.f_commonStrings.f_START, Me, Me.f_commonStrings.f_CONSTRUCTOR)
             Dim list As BasicArrayList = New BasicArrayListD()
-            Dim touchButtonLocationHelper As TouchButtonLocationHelper = New TouchButtonLocationHelper()
-            Dim commonButtons As CommonButtons = CommonButtons.getInstance()
-            Dim basicTouchButtonCellPositionFactory As BasicTouchButtonCellPositionFactory = New BasicTouchButtonCellPositionFactory()
-            Dim LEFT As TouchButton = TouchButton.createButton(BasicTouchInputFactory.getInstance().f_LEFT, TouchButtonStrafeLeftResource.getInstance(), commonButtons.f_NORMAL_BUTTON, basicTouchButtonCellPositionFactory.f_TOP_LEFT, touchButtonLocationHelper.getColumnsRemainderHalf(), touchButtonLocationHelper.getRowsRemainderHalf())
-            Dim RIGHT As TouchButton = TouchButton.createButton(BasicTouchInputFactory.getInstance().f_RIGHT, TouchButtonStrafeRightResource.getInstance(), commonButtons.f_NORMAL_BUTTON, basicTouchButtonCellPositionFactory.f_TOP_RIGHT, touchButtonLocationHelper.getColumnsRemainderHalf(), touchButtonLocationHelper.getRowsRemainderHalf())
+            Dim touchButtonLocationHelper_ As TouchButtonLocationHelper = New TouchButtonLocationHelper()
+            Dim commonButtons_ As CommonButtons = CommonButtons.getInstance()
+            Dim basicTouchButtonCellPositionFactory_ As BasicTouchButtonCellPositionFactory = New BasicTouchButtonCellPositionFactory()
+            Dim LEFT As TouchButton = TouchButton.createButton(BasicTouchInputFactory.getInstance().f_LEFT, TouchButtonStrafeLeftResource.getInstance(), commonButtons_.f_NORMAL_BUTTON, basicTouchButtonCellPositionFactory_.f_TOP_LEFT, touchButtonLocationHelper_.getColumnsRemainderHalf(), touchButtonLocationHelper_.getRowsRemainderHalf())
+            Dim RIGHT As TouchButton = TouchButton.createButton(BasicTouchInputFactory.getInstance().f_RIGHT, TouchButtonStrafeRightResource.getInstance(), commonButtons_.f_NORMAL_BUTTON, basicTouchButtonCellPositionFactory_.f_TOP_RIGHT, touchButtonLocationHelper_.getColumnsRemainderHalf(), touchButtonLocationHelper_.getRowsRemainderHalf())
             list.add(LEFT)
             list.add(RIGHT)
             Return list

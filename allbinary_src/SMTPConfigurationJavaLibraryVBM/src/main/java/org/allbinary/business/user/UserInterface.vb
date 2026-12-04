@@ -67,7 +67,7 @@ Namespace AllBinary
         Overloads Function getPassword() As String
         Overloads Function getPermissions() As String
         Overloads Function getUserConfigurationInterface() As UserConfigurationInterface
-        Overloads Sub setUserConfigurationInterface(ByVal userConfigurationInterface As UserConfigurationInterface)
+        Overloads Sub setUserConfigurationInterface(ByVal userConfigurationInterface_ As UserConfigurationInterface)
         Overloads Function toPasswordHashMap() As HashMap
         Overloads Sub validateSession(ByVal weblisketSession As WeblisketSessionInterface)
         Overloads Sub updateSession(ByVal weblisketSession As WeblisketSessionInterface)

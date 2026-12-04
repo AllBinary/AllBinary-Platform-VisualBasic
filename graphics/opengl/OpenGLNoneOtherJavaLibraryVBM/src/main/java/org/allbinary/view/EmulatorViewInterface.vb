@@ -9,9 +9,9 @@ Imports Microsoft.VisualBasic
 Namespace AllBinary
 
     Public Interface EmulatorViewInterface
-        Overloads Sub setMidlet(ByVal midlet As MIDlet)
+        Overloads Sub setMidlet(ByVal midlet_ As MIDlet)
         Overloads Sub onEmulatorInitComplete(ByVal midletActivity As Object)
-        Overloads Sub onSetDisplayable(ByVal displayable As Displayable)
+        Overloads Sub onSetDisplayable(ByVal displayable_ As Displayable)
     End Interface
 
 End Namespace

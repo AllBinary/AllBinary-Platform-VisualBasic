@@ -31,25 +31,25 @@ Namespace AllBinary
         End Sub
     
 
-        Public Sub New(ByVal dataId As Object, ByVal tiledLayer As TiledLayer, ByVal mapTwoDArray As Integer()(), ByVal debugColor As Integer)
-            MyBase.New(dataId, tiledLayer.getWidth(), tiledLayer.getHeight(), tiledLayer.getCellWidth(), tiledLayer.getCellHeight())
+        Public Sub New(ByVal dataId As Object, ByVal tiledLayer_ As TiledLayer, ByVal mapTwoDArray As Integer()(), ByVal debugColor As Integer)
+            MyBase.New(dataId, tiledLayer_.getWidth(), tiledLayer_.getHeight(), tiledLayer_.getCellWidth(), tiledLayer_.getCellHeight())
             Me.jfields_AllBinaryJ2METiledLayer()
         
-        Me.f_tiledLayerP = tiledLayer
+        Me.f_tiledLayerP = tiledLayer_
         Me.f_debugColor = debugColor
         Me.setCells(mapTwoDArray)
         End Sub
     
 
-        Public Overloads Overrides Sub paint(ByVal graphics As Graphics)
-        Me.f_tiledLayerP.paint(graphics)
+        Public Overloads Overrides Sub paint(ByVal graphics_ As Graphics)
+        Me.f_tiledLayerP.paint(graphics_)
         End Sub
     
 
-        Public Overridable Overloads Sub paintDebug(ByVal graphics As Graphics)
-        Dim font As Font = graphics.getFont()
-        graphics.setFont(Me.f_font2)
-        graphics.setColor(Me.f_debugColor)
+        Public Overridable Overloads Sub paintDebug(ByVal graphics_ As Graphics)
+        Dim font_ As Font = graphics_.getFont()
+        graphics_.setFont(Me.f_font2)
+        graphics_.setColor(Me.f_debugColor)
         Dim x As Integer = Me.f_tiledLayerP.getX()
         Dim y As Integer = Me.f_tiledLayerP.getY()
         Dim firstColumn As Integer = 0
@@ -60,8 +60,8 @@ Namespace AllBinary
         Dim tile As Integer = 0
         Dim tileHeight As Integer = Me.f_tiledLayerP.getCellHeight()
         Dim tileWidth As Integer = Me.f_tiledLayerP.getCellWidth()
-        Dim commonSeps As CommonSeps = CommonSeps.getInstance()
-        Dim stringMaker As StringMaker = New StringMaker()
+        Dim commonSeps_ As CommonSeps = CommonSeps.getInstance()
+        Dim stringMaker_ As StringMaker = New StringMaker()
         If True Then
         Dim rowIndex As Integer = firstRow
         Do While rowIndex < totalRows
@@ -77,8 +77,8 @@ Namespace AllBinary
                     GoTo jcontinue2
                 End If
                 tile -= 1
-                stringMaker.delete(0, stringMaker.length())
-                graphics.drawString(JR.toString(stringMaker.appendint(columnIndex).append(commonSeps.f_COMMA).appendint(rowIndex).append(commonSeps.f_COLON).appendint(tile)), x + 5, y + 10, 0)
+                stringMaker_.delete(0, stringMaker_.length())
+                graphics_.drawString(JR.toString(stringMaker_.appendint(columnIndex).append(commonSeps_.f_COMMA).appendint(rowIndex).append(commonSeps_.f_COLON).appendint(tile)), x + 5, y + 10, 0)
             jcontinue2:
                 columnIndex += 1
                 x = x + tileWidth
@@ -91,7 +91,7 @@ Namespace AllBinary
         Loop
         End If
         jbreak1:
-        graphics.setFont(font)
+        graphics_.setFont(font_)
         End Sub
     
 

@@ -29,10 +29,10 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Sub [set](ByVal simpleWeaponProperties As SimpleWeaponProperties)
-        Me.setDamage(simpleWeaponProperties.getDamage())
-        Me.setDissipation(simpleWeaponProperties.getDissipation())
-        Me.setRange(simpleWeaponProperties.getRange())
+        Public Overridable Overloads Sub [set](ByVal simpleWeaponProperties_ As SimpleWeaponProperties)
+        Me.setDamage(simpleWeaponProperties_.getDamage())
+        Me.setDissipation(simpleWeaponProperties_.getDissipation())
+        Me.setRange(simpleWeaponProperties_.getRange())
         End Sub
     
 

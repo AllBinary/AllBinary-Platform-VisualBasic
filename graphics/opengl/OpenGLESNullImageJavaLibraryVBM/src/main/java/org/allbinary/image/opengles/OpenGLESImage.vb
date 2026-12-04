@@ -46,28 +46,28 @@ Namespace AllBinary
         End Sub
     
 
-        Public Sub New(ByVal image As Image, ByVal bitmapFactory As PlatformBitmapBaseFactory, ByVal textureFactory As PlatformTextureBaseFactory)
+        Public Sub New(ByVal image_ As Image, ByVal bitmapFactory As PlatformBitmapBaseFactory, ByVal textureFactory As PlatformTextureBaseFactory)
             Me.jfields_OpenGLESImage()
-        Me.f_openGLBitmap = bitmapFactory.createBitmap(image)
+        Me.f_openGLBitmap = bitmapFactory.createBitmap(image_)
         Me.f_textureFactory = textureFactory
         End Sub
     
 
-        Public Overridable Overloads Sub [set](ByVal gl As GL)
+        Public Overridable Overloads Sub [set](ByVal gl_ As GL)
         Throw JR.toThrow(New JException(Me.f_commonStrings.f_NOT_IMPLEMENTED))
         End Sub
     
 
-        Public Overridable Overloads Function initTexture(ByVal gl As GL10) As Boolean
+        Public Overridable Overloads Function initTexture(ByVal gl_ As GL10) As Boolean
         Return False
         End Function
     
 
-        Public Overridable Overloads Sub drawRegion(ByVal gl As GL10, ByVal viewHeight As Integer, ByVal x_src As Single, ByVal y_src As Single, ByVal width As Single, ByVal height As Single, ByVal x As Integer, ByVal y As Integer, ByVal z As Integer)
+        Public Overridable Overloads Sub drawRegion(ByVal gl_ As GL10, ByVal viewHeight As Integer, ByVal x_src As Single, ByVal y_src As Single, ByVal width As Single, ByVal height As Single, ByVal x As Integer, ByVal y As Integer, ByVal z As Integer)
         End Sub
     
 
-        Public Overridable Overloads Sub draw(ByVal gl As GL10, ByVal x As Integer, ByVal y As Integer, ByVal z As Integer)
+        Public Overridable Overloads Sub draw(ByVal gl_ As GL10, ByVal x As Integer, ByVal y As Integer, ByVal z As Integer)
         End Sub
     
 

@@ -107,10 +107,10 @@ Namespace AllBinary
             If JString.compareTo(newPassword, newReenteredPassword) <> 0 Then
                 Return False
             End If
-            Dim installerInfo As InstallerInfo = New InstallerInfo()
-            If installerInfo.isValid(userName, password) Then
-                installerInfo.setPassword(newPassword)
-                installerInfo.write()
+            Dim installerInfo_ As InstallerInfo = New InstallerInfo()
+            If installerInfo_.isValid(userName, password) Then
+                installerInfo_.setPassword(newPassword)
+                installerInfo_.write()
                 Me.f_weblisketSession.setUserName(userName)
                 Me.f_weblisketSession.setPassword(newPassword)
                 Return True
@@ -158,8 +158,8 @@ Namespace AllBinary
             If Me.f_role IsNot Nothing Then
                 Dim timeCreated As Long = Me.f_weblisketSession.getCreationTime()
                 Dim sessionTimout As Long = Me.f_role.getSessionTimeout()
-                Dim calendar As Calendar = Calendar.getInstance()
-                Dim timeFirst As Long = calendar.getTimeInMillis() - sessionTimout
+                Dim calendar_ As Calendar = Calendar.getInstance()
+                Dim timeFirst As Long = calendar_.getTimeInMillis() - sessionTimout
                 If timeFirst > timeCreated Then
                     If LogConfigTypes.f_LOGGING.contains(LogConfigTypeFactory.getInstance().f_AUTHENTICATION) Then
                         Dim stringBuffer As StringMaker = New StringMaker()
@@ -199,8 +199,8 @@ Namespace AllBinary
             Dim timeCreated As Long = Me.f_weblisketSession.getCreationTime()
             Dim lastAccess As Long = Me.f_weblisketSession.getLastAccessedTime()
             Dim timePassed As Long = Me.f_role.getSessionInactivityTimeout()
-            Dim calendar As Calendar = Calendar.getInstance()
-            Dim timeFirst As Long = calendar.getTimeInMillis() - lastAccess
+            Dim calendar_ As Calendar = Calendar.getInstance()
+            Dim timeFirst As Long = calendar_.getTimeInMillis() - lastAccess
             If LogConfigTypes.f_LOGGING.contains(LogConfigTypeFactory.getInstance().f_AUTHENTICATION) Then
                 Dim stringBuffer As StringMaker = New StringMaker()
                 stringBuffer.append("Session Is Rarely Used - Timeout: ")
@@ -324,8 +324,8 @@ Namespace AllBinary
             End If
             If (((Me.f_userName IsNot Nothing) AndAlso (JString.compareTo(Me.f_userName, StringUtil.getInstance().f_EMPTY_STRING) <> 0)) AndAlso (Me.f_password IsNot Nothing)) AndAlso (JString.compareTo(Me.f_password, StringUtil.getInstance().f_EMPTY_STRING) <> 0) Then
                 Dim login As String = Nothing
-                Dim installerInfo As InstallerInfo = New InstallerInfo()
-                If installerInfo.isValid(Me.f_userName, Me.f_password) Then
+                Dim installerInfo_ As InstallerInfo = New InstallerInfo()
+                If installerInfo_.isValid(Me.f_userName, Me.f_password) Then
                     login = GLOBALS2.f_LOGINSUCCESS
                 Else
                     login = GLOBALS2.f_LOGINFAILED
@@ -381,7 +381,7 @@ Namespace AllBinary
 
         Public Overridable Overloads Function doStartTag() As Integer
         Try
-            Dim stringUtil As StringUtil = StringUtil.getInstance()
+            Dim stringUtil_ As StringUtil = StringUtil.getInstance()
             Me.f_request = CType(Me.f_pageContext.getRequest(), HttpServletRequest)
             Me.f_weblisketSession = New BasicWeblisketSession(Me.f_pageContext)
             Me.getFormData()
@@ -428,7 +428,7 @@ Namespace AllBinary
                             End If
                         End If
                     End If
-                    If ((((Me.f_userName Is Nothing) OrElse (JString.compareTo(Me.f_userName, stringUtil.f_EMPTY_STRING) = 0)) AndAlso ((Me.f_password Is Nothing) OrElse (JString.compareTo(Me.f_password, stringUtil.f_EMPTY_STRING) = 0))) AndAlso (Me.f_roles IsNot Nothing)) AndAlso Me.isAuthenticationSessionValid() Then
+                    If ((((Me.f_userName Is Nothing) OrElse (JString.compareTo(Me.f_userName, stringUtil_.f_EMPTY_STRING) = 0)) AndAlso ((Me.f_password Is Nothing) OrElse (JString.compareTo(Me.f_password, stringUtil_.f_EMPTY_STRING) = 0))) AndAlso (Me.f_roles IsNot Nothing)) AndAlso Me.isAuthenticationSessionValid() Then
                         If LogConfigTypes.f_LOGGING.contains(LogConfigTypeFactory.getInstance().f_JSPTAG) Then
                             Me.f_logUtil.putF("Authenticated session is valid", Me, Me.f_tagStrings.f_DO_START_TAG)
                         End If

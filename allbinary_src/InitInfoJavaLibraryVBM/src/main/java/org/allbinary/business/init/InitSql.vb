@@ -66,9 +66,9 @@ Namespace AllBinary
         End Sub
     
 
-        Public Sub New(ByVal databaseConnectionInfoInterface As DbConnectionInfo)
+        Public Sub New(ByVal databaseConnectionInfoInterface_ As DbConnectionInfo)
             Me.jfields_InitSql()
-        Me.setDatabaseConnectionInfoInterface(databaseConnectionInfoInterface)
+        Me.setDatabaseConnectionInfoInterface(databaseConnectionInfoInterface_)
         End Sub
     
 
@@ -77,8 +77,8 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Sub setDatabaseConnectionInfoInterface(ByVal databaseConnectionInfoInterface As DbConnectionInfo)
-        Me.f_databaseConnectionInfoInterface = databaseConnectionInfoInterface
+        Public Overridable Overloads Sub setDatabaseConnectionInfoInterface(ByVal databaseConnectionInfoInterface_ As DbConnectionInfo)
+        Me.f_databaseConnectionInfoInterface = databaseConnectionInfoInterface_
         End Sub
     
 

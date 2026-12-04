@@ -46,10 +46,10 @@ Namespace AllBinary
 
         Public Sub New()
             Me.jfields_MathData()
-        Dim commonSeps As CommonSeps = CommonSeps.getInstance()
-        Me.f_EQUALS = commonSeps.f_EQUALS
-        Me.f_MINUS = commonSeps.f_DASH
-        Me.f_DIVIDE = commonSeps.f_FORWARD_SLASH
+        Dim commonSeps_ As CommonSeps = CommonSeps.getInstance()
+        Me.f_EQUALS = commonSeps_.f_EQUALS
+        Me.f_MINUS = commonSeps_.f_DASH
+        Me.f_DIVIDE = commonSeps_.f_FORWARD_SLASH
         Me.f_MULTIPLY = CommonPhoneStrings.getInstance().f_STAR
         End Sub
     End Class

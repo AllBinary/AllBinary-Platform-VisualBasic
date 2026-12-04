@@ -1134,18 +1134,18 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Function sin(ByVal angle As Integer) As Long
-        Return Me.f_noDecimalSin(angle)
+        Public Overridable Overloads Function sin(ByVal angle_ As Integer) As Long
+        Return Me.f_noDecimalSin(angle_)
         End Function
     
 
-        Public Overridable Overloads Function cos(ByVal angle As Integer) As Long
-        Return Me.f_noDecimalCos(angle)
+        Public Overridable Overloads Function cos(ByVal angle_ As Integer) As Long
+        Return Me.f_noDecimalCos(angle_)
         End Function
     
 
-        Public Overridable Overloads Function tan(ByVal angle As Integer) As Long
-        Return Me.f_noDecimalTan(angle)
+        Public Overridable Overloads Function tan(ByVal angle_ As Integer) As Long
+        Return Me.f_noDecimalTan(angle_)
         End Function
     
 
@@ -1233,8 +1233,8 @@ Namespace AllBinary
         Public Overridable Overloads Function antiTanDebug(ByVal screenX As Integer, ByVal screenY As Integer, ByVal targetX As Integer, ByVal targetY As Integer) As Short
         Dim METHOD_NAME As String = "antiTanDebug"
         Dim TARGET_ANGLE As String = " Targeting angle: "
-        Dim stringMaker As StringMaker = New StringMaker()
-        PreLogUtil.put(JR.toString(stringMaker.append("screenX: ").appendint(screenX).append(" screenY: ").appendint(screenY).append(" targetX: ").appendint(targetX).append(" targetY: ").appendint(targetY)), Me, METHOD_NAME)
+        Dim stringMaker_ As StringMaker = New StringMaker()
+        PreLogUtil.put(JR.toString(stringMaker_.append("screenX: ").appendint(screenX).append(" screenY: ").appendint(screenY).append(" targetX: ").appendint(targetX).append(" targetY: ").appendint(targetY)), Me, METHOD_NAME)
         Dim targetX2 As Integer = -(targetX)
         Dim targetY2 As Integer = -(targetY)
         Dim screenX2 As Integer = -(screenX)
@@ -1250,8 +1250,8 @@ Namespace AllBinary
         dy(2) = (screenY2 - targetY)
         dy(3) = (screenY2 - targetY2)
         Dim angleOfTarget As Short = 0S
-        Dim angleFactory As AngleFactory = AngleFactory.getInstance()
-        Dim angle As Angle = Nothing
+        Dim angleFactory_ As AngleFactory = AngleFactory.getInstance()
+        Dim angle_ As Angle = Nothing
         If True Then
         Dim index As Integer = 0
         Do While index < dx.Length
@@ -1259,9 +1259,9 @@ Namespace AllBinary
             Dim index2 As Integer = 0
             Do While index2 < dy.Length
                 angleOfTarget = Me.antiTan(dx(index), dy(index2))
-                angle = angleFactory.getAt(CInt(angleOfTarget))
-                stringMaker.delete(0, stringMaker.length())
-                PreLogUtil.put(JR.toString(stringMaker.append(CommonLabels.getInstance().f_INDEX_LABEL).appendint(index).append(" index2: ").appendint(index2).append(PositionStrings.getInstance().f_DX_LABEL).appendint(dx(index)).append(PositionStrings.getInstance().f_DY_LABEL).appendint(dy(index2)).append(TARGET_ANGLE).appendshort(angleOfTarget).append(CommonSeps.getInstance().f_EQUALS).appendshort(angle.getValue())), Me, METHOD_NAME)
+                angle_ = angleFactory_.getAt(CInt(angleOfTarget))
+                stringMaker_.delete(0, stringMaker_.length())
+                PreLogUtil.put(JR.toString(stringMaker_.append(CommonLabels.getInstance().f_INDEX_LABEL).appendint(index).append(" index2: ").appendint(index2).append(PositionStrings.getInstance().f_DX_LABEL).appendint(dx(index)).append(PositionStrings.getInstance().f_DY_LABEL).appendint(dy(index2)).append(TARGET_ANGLE).appendshort(angleOfTarget).append(CommonSeps.getInstance().f_EQUALS).appendshort(angle_.getValue())), Me, METHOD_NAME)
             jcontinue6:
                 index2 += 1
             Loop

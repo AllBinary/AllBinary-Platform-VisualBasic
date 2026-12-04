@@ -129,12 +129,12 @@ Namespace AllBinary
         Public Shared Overloads Sub main(ByVal args As String())
         Dim randomFactory As MyRandomFactory = MyRandomFactory.getInstance()
         Dim stringBuilder As StringMaker = New StringMaker()
-        Dim commonSeps As CommonSeps = CommonSeps.getInstance()
+        Dim commonSeps_ As CommonSeps = CommonSeps.getInstance()
         Dim size2 As Integer = 100
         If True Then
         Dim index As Integer = 0
         Do While index < size2
-            stringBuilder.appendint(randomFactory.getAbsoluteNextInt(3)).append(commonSeps.f_COMMA)
+            stringBuilder.appendint(randomFactory.getAbsoluteNextInt(3)).append(commonSeps_.f_COMMA)
         jcontinue3:
             index += 1
         Loop
@@ -159,7 +159,7 @@ Namespace AllBinary
         If True Then
         Dim index As Integer = 0
         Do While index < size
-            stringBuilder.appendint(intArray(index)).append(commonSeps.f_COMMA)
+            stringBuilder.appendint(intArray(index)).append(commonSeps_.f_COMMA)
         jcontinue5:
             index += 1
         Loop
@@ -170,7 +170,7 @@ Namespace AllBinary
         If True Then
         Dim index As Integer = 0
         Do While index < size
-            stringBuilder.appendint(intArray2(index)).append(commonSeps.f_COMMA)
+            stringBuilder.appendint(intArray2(index)).append(commonSeps_.f_COMMA)
         jcontinue6:
             index += 1
         Loop

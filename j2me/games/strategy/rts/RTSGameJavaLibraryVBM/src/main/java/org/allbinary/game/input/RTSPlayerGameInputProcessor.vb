@@ -25,8 +25,8 @@ Namespace AllBinary
         Public f_rtsPlayerGameInput As RTSPlayerGameInput
     
 
-        Public Sub New(ByVal rtsPlayerGameInput As RTSPlayerGameInput)
-        Me.f_rtsPlayerGameInput = rtsPlayerGameInput
+        Public Sub New(ByVal rtsPlayerGameInput_ As RTSPlayerGameInput)
+        Me.f_rtsPlayerGameInput = rtsPlayerGameInput_
         End Sub
     End Class
 

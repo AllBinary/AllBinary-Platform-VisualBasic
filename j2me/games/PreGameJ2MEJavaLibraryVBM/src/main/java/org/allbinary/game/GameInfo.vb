@@ -47,13 +47,13 @@ Namespace AllBinary
         End Sub
     
 
-        Public Sub New(ByVal gameType As GameType, ByVal gameMode As GameMode, ByVal playerType As PlayerType, ByVal highestLevel As Integer, ByVal currentLevel As Integer)
+        Public Sub New(ByVal gameType_ As GameType, ByVal gameMode_ As GameMode, ByVal playerType_ As PlayerType, ByVal highestLevel As Integer, ByVal currentLevel As Integer)
             Me.jfields_GameInfo()
-        Me.f_gameType = gameType
-        Me.f_gameMode = gameMode
+        Me.f_gameType = gameType_
+        Me.f_gameMode = gameMode_
         Me.setHighestLevel(highestLevel)
         Me.f_currentLevel = currentLevel
-        Me.f_playerType = playerType
+        Me.f_playerType = playerType_
         End Sub
     
 
@@ -118,37 +118,37 @@ Namespace AllBinary
     
 
         Public Overridable Overloads Function toHashtable() As ABHashtable
-        Dim hashtable As ABHashtable = StdUtil.getInstance().createHashtable()
-        hashtable.put(Me.f_gameInfoData.f_GAME_TYPE, JR.toString(Me.getGameType()))
-        hashtable.put(Me.f_gameInfoData.f_GAME_MODE, JR.toString(Me.f_gameMode))
-        hashtable.put(Me.f_gameInfoData.f_PLAYER_TYPE, JR.toString(Me.f_playerType))
-        hashtable.put(Me.f_gameInfoData.f_HIGHEST_LEVEL, JInteger.toString(Me.getHighestLevel()))
-        hashtable.put(Me.f_gameInfoData.f_CURRENT_LEVEL, JInteger.toString(Me.f_currentLevel))
-        Return hashtable
+        Dim hashtable_ As ABHashtable = StdUtil.getInstance().createHashtable()
+        hashtable_.put(Me.f_gameInfoData.f_GAME_TYPE, JR.toString(Me.getGameType()))
+        hashtable_.put(Me.f_gameInfoData.f_GAME_MODE, JR.toString(Me.f_gameMode))
+        hashtable_.put(Me.f_gameInfoData.f_PLAYER_TYPE, JR.toString(Me.f_playerType))
+        hashtable_.put(Me.f_gameInfoData.f_HIGHEST_LEVEL, JInteger.toString(Me.getHighestLevel()))
+        hashtable_.put(Me.f_gameInfoData.f_CURRENT_LEVEL, JInteger.toString(Me.f_currentLevel))
+        Return hashtable_
         End Function
     
 
         Public Overrides Function ToString() As String
         Dim stringBuffer As StringMaker = New StringMaker()
-        Dim commonSeps As CommonSeps = CommonSeps.getInstance()
+        Dim commonSeps_ As CommonSeps = CommonSeps.getInstance()
         stringBuffer.append(Me.f_gameInfoData.f_GAME_TYPE)
-        stringBuffer.append(commonSeps.f_EQUALS)
+        stringBuffer.append(commonSeps_.f_EQUALS)
         stringBuffer.append(JR.toString(Me.getGameType()))
-        stringBuffer.append(commonSeps.f_COMMA_SEP)
+        stringBuffer.append(commonSeps_.f_COMMA_SEP)
         stringBuffer.append(Me.f_gameInfoData.f_GAME_MODE)
-        stringBuffer.append(commonSeps.f_EQUALS)
+        stringBuffer.append(commonSeps_.f_EQUALS)
         stringBuffer.append(JR.toString(Me.f_gameMode))
-        stringBuffer.append(commonSeps.f_COMMA_SEP)
+        stringBuffer.append(commonSeps_.f_COMMA_SEP)
         stringBuffer.append(Me.f_gameInfoData.f_PLAYER_TYPE)
-        stringBuffer.append(commonSeps.f_EQUALS)
+        stringBuffer.append(commonSeps_.f_EQUALS)
         stringBuffer.append(StringUtil.getInstance().toString(Me.f_playerType))
-        stringBuffer.append(commonSeps.f_COMMA_SEP)
+        stringBuffer.append(commonSeps_.f_COMMA_SEP)
         stringBuffer.append(Me.f_gameInfoData.f_HIGHEST_LEVEL)
-        stringBuffer.append(commonSeps.f_EQUALS)
+        stringBuffer.append(commonSeps_.f_EQUALS)
         stringBuffer.appendint(Me.getHighestLevel())
-        stringBuffer.append(commonSeps.f_COMMA_SEP)
+        stringBuffer.append(commonSeps_.f_COMMA_SEP)
         stringBuffer.append(Me.f_gameInfoData.f_CURRENT_LEVEL)
-        stringBuffer.append(commonSeps.f_EQUALS)
+        stringBuffer.append(commonSeps_.f_EQUALS)
         stringBuffer.appendint(Me.f_currentLevel)
         Return JR.toString(stringBuffer)
         End Function

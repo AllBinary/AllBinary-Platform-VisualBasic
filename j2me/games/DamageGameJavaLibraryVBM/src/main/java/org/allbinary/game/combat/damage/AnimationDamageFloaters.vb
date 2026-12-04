@@ -34,7 +34,7 @@ Namespace AllBinary
         End Sub
     
 
-        Public Sub New(ByVal layerInterface As AllBinaryLayer, ByVal animationInterfaceArray As IndexedAnimation(), ByVal dx As Integer, ByVal dy As Integer)
+        Public Sub New(ByVal layerInterface_ As AllBinaryLayer, ByVal animationInterfaceArray As IndexedAnimation(), ByVal dx As Integer, ByVal dy As Integer)
             Me.jfields_AnimationDamageFloaters()
         Me.f_animationInterfaceArray = animationInterfaceArray
         If True Then
@@ -46,7 +46,7 @@ Namespace AllBinary
         Loop
         End If
         jbreak1:
-        Me.f_layerInterface = layerInterface
+        Me.f_layerInterface = layerInterface_
         Me.f_circularIndexUtil = CircularIndexUtil.createInstance(Me.f_animationInterfaceArray.Length)
         Me.f_dx = dx
         Me.f_dy = dy
@@ -60,19 +60,19 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overloads Overrides Sub paint(ByVal graphics As Graphics)
+        Public Overloads Overrides Sub paint(ByVal graphics_ As Graphics)
         Try
-            Dim viewPosition As ViewPositionBase = Me.f_layerInterface.getViewPosition()
-            Dim x As Integer = viewPosition.getX()
-            Dim y As Integer = viewPosition.getY()
+            Dim viewPosition_ As ViewPositionBase = Me.f_layerInterface.getViewPosition()
+            Dim x As Integer = viewPosition_.getX()
+            Dim y As Integer = viewPosition_.getY()
             If True Then
             Dim index As Integer = 0
             Do While index < Me.f_animationInterfaceArray.Length
-                Dim animationInterface As IndexedAnimation = Me.f_animationInterfaceArray(index)
-                If animationInterface.getFrame() < (animationInterface.getAnimationSize() - 1) Then
-                    Dim delta As Integer = animationInterface.getFrame() * 20
-                    animationInterface.paintXY(graphics, x + Me.f_dx, (y - delta) + Me.f_dy)
-                    animationInterface.nextFrame()
+                Dim animationInterface_ As IndexedAnimation = Me.f_animationInterfaceArray(index)
+                If animationInterface_.getFrame() < (animationInterface_.getAnimationSize() - 1) Then
+                    Dim delta As Integer = animationInterface_.getFrame() * 20
+                    animationInterface_.paintXY(graphics_, x + Me.f_dx, (y - delta) + Me.f_dy)
+                    animationInterface_.nextFrame()
                 End If
             jcontinue2:
                 index += 1
@@ -83,9 +83,9 @@ Namespace AllBinary
             Dim jt1 As Object = JR.throwable(jex1)
             If TypeOf jt1 Is JException Then
                 Dim e As JException = jt1
-            Dim commonStrings As CommonStrings = CommonStrings.getInstance()
-            Dim canvasStrings As CanvasStrings = CanvasStrings.getInstance()
-            Me.f_logUtil.put(commonStrings.f_EXCEPTION, Me, canvasStrings.f_PAINT, e)
+            Dim commonStrings_ As CommonStrings = CommonStrings.getInstance()
+            Dim canvasStrings_ As CanvasStrings = CanvasStrings.getInstance()
+            Me.f_logUtil.put(commonStrings_.f_EXCEPTION, Me, canvasStrings_.f_PAINT, e)
             Else
                 Throw
             End If

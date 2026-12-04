@@ -43,11 +43,11 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Function view(ByVal validationComponentInterface As ValidationComponentInterface) As String
-        Dim commonStrings As CommonStrings = CommonStrings.getInstance()
+        Public Overridable Overloads Function view(ByVal validationComponentInterface_ As ValidationComponentInterface) As String
+        Dim commonStrings_ As CommonStrings = CommonStrings.getInstance()
         Try
             If LogConfigTypes.f_LOGGING.contains(LogConfigTypeFactory.getInstance().f_VIEW) Then
-                Me.f_logUtil.putF("View Name: " & JR.str(validationComponentInterface.getTransformInfoInterface().getName()), Me, "view()")
+                Me.f_logUtil.putF("View Name: " & JR.str(validationComponentInterface_.getTransformInfoInterface().getName()), Me, "view()")
             End If
             Return StringUtil.getInstance().f_EMPTY_STRING
         Catch jex1 As System.Exception
@@ -55,7 +55,7 @@ Namespace AllBinary
             If TypeOf jt1 Is JException Then
                 Dim e As JException = jt1
             If LogConfigTypes.f_LOGGING.contains(LogConfigTypeFactory.getInstance().f_VIEWERROR) Then
-                Me.f_logUtil.put(commonStrings.f_EXCEPTION, Me, "view()", e)
+                Me.f_logUtil.put(commonStrings_.f_EXCEPTION, Me, "view()", e)
             End If
             Throw JR.toThrow(e)
             Else

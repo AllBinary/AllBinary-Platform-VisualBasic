@@ -30,8 +30,8 @@ Namespace AllBinary
         End Sub
     
 
-        Public Sub New(ByVal node As Node)
-            MyBase.New(New CssProperty(node))
+        Public Sub New(ByVal node_ As Node)
+            MyBase.New(New CssProperty(node_))
         
         End Sub
     End Class

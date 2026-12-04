@@ -33,9 +33,9 @@ Namespace AllBinary
         End Sub
     
 
-        Public Sub New(ByVal node As Node)
+        Public Sub New(ByVal node_ As Node)
             Me.jfields_ImageTypes()
-        Dim nodeList As NodeList = node.getChildNodes()
+        Dim nodeList As NodeList = node_.getChildNodes()
         If True Then
         Dim index As Integer = 0
         Do While index < nodeList.getLength()
@@ -55,18 +55,18 @@ Namespace AllBinary
     
 
         Public Shared Overloads Function valueOf(ByVal anyType As Object()) As ImageTypes
-        Dim imageTypes As ImageTypes = New ImageTypes()
+        Dim imageTypes_ As ImageTypes = New ImageTypes()
         If True Then
         Dim index As Integer = 0
         Do While index < anyType.Length
             Dim imageType As InputImageType = InputImageType.getInstance(CType(anyType(index), String))
-            imageTypes.getVector().add(imageType)
+            imageTypes_.getVector().add(imageType)
         jcontinue2:
             index += 1
         Loop
         End If
         jbreak2:
-        Return imageTypes
+        Return imageTypes_
         End Function
     
 
@@ -75,14 +75,14 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Function toXmlNode(ByVal document As Document) As Node
-        Dim newNode As Node = document.createElement(ImageActionScriptOutputData.f_TYPES)
+        Public Overridable Overloads Function toXmlNode(ByVal document_ As Document) As Node
+        Dim newNode As Node = document_.createElement(ImageActionScriptOutputData.f_TYPES)
         Dim size As Integer = Me.f_vector.size()
         If True Then
         Dim index As Integer = 0
         Do While index < size
             Dim imageType As InputImageType = CType(Me.f_vector.[get](index), InputImageType)
-            newNode.appendChild(ModDomHelper.createTextNode(document, ImageActionScriptOutputData.f_TYPE, imageType.getName()))
+            newNode.appendChild(ModDomHelper.createTextNode(document_, ImageActionScriptOutputData.f_TYPE, imageType.getName()))
         jcontinue3:
             index += 1
         Loop

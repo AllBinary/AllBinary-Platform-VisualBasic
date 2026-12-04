@@ -26,13 +26,13 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Function getCellTypeAt(ByVal geographicMapInterfaceArray As BasicGeographicMap(), ByVal geographicMapCellTypeArray As GeographicMapCellType(), ByVal geographicMapCellPosition As GeographicMapCellPosition) As GeographicMapCellType()
+        Public Overridable Overloads Function getCellTypeAt(ByVal geographicMapInterfaceArray As BasicGeographicMap(), ByVal geographicMapCellTypeArray As GeographicMapCellType(), ByVal geographicMapCellPosition_ As GeographicMapCellPosition) As GeographicMapCellType()
         Dim size As Integer = geographicMapInterfaceArray.Length
         Dim cellType As GeographicMapCellType = GeographicMapCellType.f_NULL_GEOGRAPHIC_MAP_CELL_TYPE
         If True Then
         Dim index As Integer = size
         Do While (JR.preDec(index)) >= 0
-            cellType = geographicMapInterfaceArray(index).getCellTypeAt(geographicMapCellPosition)
+            cellType = geographicMapInterfaceArray(index).getCellTypeAt(geographicMapCellPosition_)
             geographicMapCellTypeArray(index) = cellType
         jcontinue1:
         Loop

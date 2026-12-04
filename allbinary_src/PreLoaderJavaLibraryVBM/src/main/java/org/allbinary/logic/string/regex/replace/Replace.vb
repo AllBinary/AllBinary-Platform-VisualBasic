@@ -57,12 +57,12 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Function all(ByVal replace As String) As String
-        Return Me.upTo(replace, JInteger.f_MIN_VALUE)
+        Public Overridable Overloads Function all(ByVal replace_ As String) As String
+        Return Me.upTo(replace_, JInteger.f_MIN_VALUE)
         End Function
     
 
-        Public Overridable Overloads Function upTo(ByVal replace As String, ByVal total As Integer) As String
+        Public Overridable Overloads Function upTo(ByVal replace_ As String, ByVal total As Integer) As String
         Dim newStringBuffer As StringMaker = New StringMaker()
         Dim totalNumberOfReplaces As Integer = 0
         Dim keys As String() = Nothing
@@ -80,8 +80,8 @@ Namespace AllBinary
             Dim [end] As Integer = 0
             Dim nextSecondKey As String = Nothing
             Dim begin2 As Integer = 0
-            Do While index < JString.length(replace)
-                Dim begin As Integer = JString.indexOf(replace, keys(0), index)
+            Do While index < JString.length(replace_)
+                Dim begin As Integer = JString.indexOf(replace_, keys(0), index)
                 If begin <> (-1) Then
                     foundTotal += 1L
                     If (foundTotal Mod 100) = 0L Then
@@ -90,22 +90,22 @@ Namespace AllBinary
                     nextKey = keys(0)
                     [end] = begin + JString.length(nextKey)
                     newStringBuffer.delete(0, newStringBuffer.length())
-                    newStringBuffer.append(JString.substring(replace, 0, begin))
+                    newStringBuffer.append(JString.substring(replace_, 0, begin))
                     newStringBuffer.append(values(0))
                     index = newStringBuffer.length()
-                    newStringBuffer.append(JString.substring(replace, [end], JString.length(replace)))
-                    replace = JR.toString(newStringBuffer)
+                    newStringBuffer.append(JString.substring(replace_, [end], JString.length(replace_)))
+                    replace_ = JR.toString(newStringBuffer)
                     If keys.Length > 1 Then
                         nextSecondKey = keys(1)
-                        begin2 = JString.indexOf(replace, nextSecondKey, index)
+                        begin2 = JString.indexOf(replace_, nextSecondKey, index)
                         If begin2 <> (-1) Then
                             Dim end2 As Integer = begin2 + JString.length(nextSecondKey)
                             newStringBuffer.delete(0, newStringBuffer.length())
-                            newStringBuffer.append(JString.substring(replace, 0, begin2))
+                            newStringBuffer.append(JString.substring(replace_, 0, begin2))
                             newStringBuffer.append(values(1))
                             index = newStringBuffer.length()
-                            newStringBuffer.append(JString.substring(replace, end2, JString.length(replace)))
-                            replace = JR.toString(newStringBuffer)
+                            newStringBuffer.append(JString.substring(replace_, end2, JString.length(replace_)))
+                            replace_ = JR.toString(newStringBuffer)
                         End If
                     End If
                     totalNumberOfReplaces += 1
@@ -128,11 +128,11 @@ Namespace AllBinary
                 Me.f_logUtil.putF("Total Number Of Replaces: " & JR.str(totalNumberOfReplaces), Me, Me.f_ALL)
             End If
         End If
-        Return replace
+        Return replace_
         End Function
     
 
-        Public Overridable Overloads Function line(ByVal replace As String) As String
+        Public Overridable Overloads Function line(ByVal replace_ As String) As String
         Dim newStringBuffer As StringMaker = New StringMaker()
         Dim totalNumberOfReplaces As Integer = 0
         Dim key As String = Nothing
@@ -145,17 +145,17 @@ Namespace AllBinary
             key = CType(keyArray(index2), String)
             value = CType(Me.f_hashMap.[get](key), String)
             Dim index As Integer = 0
-            Do While index < JString.length(replace)
+            Do While index < JString.length(replace_)
                 newStringBuffer.delete(0, newStringBuffer.length())
-                Dim begin As Integer = JString.indexOf(replace, key, index)
+                Dim begin As Integer = JString.indexOf(replace_, key, index)
                 If begin <> (-1) Then
                     JSystem.f_out.println(Me.f_FOUND_KEY)
-                    Dim [end] As Integer = JString.indexOf(replace, ChrW(10), begin + JString.length(key)) + 1
+                    Dim [end] As Integer = JString.indexOf(replace_, ChrW(10), begin + JString.length(key)) + 1
                     If [end] >= 0 Then
-                        newStringBuffer.append(JString.substring(replace, 0, begin))
+                        newStringBuffer.append(JString.substring(replace_, 0, begin))
                         index = newStringBuffer.length()
-                        newStringBuffer.append(JString.substring(replace, [end], JString.length(replace)))
-                        replace = JR.toString(newStringBuffer)
+                        newStringBuffer.append(JString.substring(replace_, [end], JString.length(replace_)))
+                        replace_ = JR.toString(newStringBuffer)
                         totalNumberOfReplaces += 1
                     End If
                 Else
@@ -172,22 +172,22 @@ Namespace AllBinary
         If LogConfigTypes.f_LOGGING.contains(LogConfigTypeFactory.getInstance().f_REPLACE) Then
             Me.f_logUtil.putF("Total Number Of Replaces: " & JR.str(totalNumberOfReplaces), Me, Me.f_ALL)
         End If
-        Return replace
+        Return replace_
         End Function
     
 
         Public Shared Overloads Sub main(ByVal args As String())
         Try
-            Dim stringUtil As StringUtil = StringUtil.getInstance()
-            Dim appUrlGlobals As AppUrlGlobals = New AppUrlGlobals()
-            appUrlGlobals.setWebappPath("G:/mnt/bc/mydev/work/allbinary_src/ToolsJavaLibrary/tools")
-            URLGLOBALS.init(appUrlGlobals)
+            Dim stringUtil_ As StringUtil = StringUtil.getInstance()
+            Dim appUrlGlobals_ As AppUrlGlobals = New AppUrlGlobals()
+            appUrlGlobals_.setWebappPath("G:/mnt/bc/mydev/work/allbinary_src/ToolsJavaLibrary/tools")
+            URLGLOBALS.init(appUrlGlobals_)
             Dim testString As String = ("" & """" & "super gun" & """" & " big tank " & """" & "goodgunriflegun")
-            Dim replace As Replace = New Replace("gun", "abcdefghijklmnopqrstuxwxyzabcdefghijklmnopqrstuxwxyz")
+            Dim replace_ As Replace = New Replace("gun", "abcdefghijklmnopqrstuxwxyzabcdefghijklmnopqrstuxwxyz")
             JSystem.f_out.println("Old String: " & JR.str(testString))
-            testString = replace.all(testString)
+            testString = replace_.all(testString)
             JSystem.f_out.println("New String: " & JR.str(testString))
-            Dim replaceCat As Replace = New Replace("abcdefghijklmnopqrstuxwxyzabcdefghijklmnopqrstuxwxyz", stringUtil.f_EMPTY_STRING)
+            Dim replaceCat As Replace = New Replace("abcdefghijklmnopqrstuxwxyzabcdefghijklmnopqrstuxwxyz", stringUtil_.f_EMPTY_STRING)
             testString = replaceCat.all(testString)
             JSystem.f_out.println("New String: " & JR.str(testString))
         Catch jex1 As System.Exception

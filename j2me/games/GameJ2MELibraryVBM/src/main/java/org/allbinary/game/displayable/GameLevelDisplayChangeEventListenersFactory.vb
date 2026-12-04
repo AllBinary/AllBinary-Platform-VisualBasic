@@ -42,20 +42,20 @@ Namespace AllBinary
         End Function
     
 
-        Public Overloads Sub add(ByVal displayChangeEventListener As DisplayChangeEventListener)
-        Me.f_list.add(displayChangeEventListener)
-        DisplayChangeEventHandler.getInstance().addListenerInterface(displayChangeEventListener)
+        Public Overloads Sub add(ByVal displayChangeEventListener_ As DisplayChangeEventListener)
+        Me.f_list.add(displayChangeEventListener_)
+        DisplayChangeEventHandler.getInstance().addListenerInterface(displayChangeEventListener_)
         End Sub
     
 
         Public Overloads Sub clear()
-        Dim displayChangeEventHandler As BasicEventHandler = DisplayChangeEventHandler.getInstance()
-        Dim displayChangeEventListener As DisplayChangeEventListener = Nothing
+        Dim displayChangeEventHandler_ As BasicEventHandler = DisplayChangeEventHandler.getInstance()
+        Dim displayChangeEventListener_ As DisplayChangeEventListener = Nothing
         If True Then
         Dim index As Integer = Me.f_list.size()
         Do While (JR.preDec(index)) >= 0
-            displayChangeEventListener = CType(Me.f_list.f_objectArray(index), DisplayChangeEventListener)
-            displayChangeEventHandler.removeListener(displayChangeEventListener)
+            displayChangeEventListener_ = CType(Me.f_list.f_objectArray(index), DisplayChangeEventListener)
+            displayChangeEventHandler_.removeListener(displayChangeEventListener_)
         jcontinue1:
         Loop
         End If

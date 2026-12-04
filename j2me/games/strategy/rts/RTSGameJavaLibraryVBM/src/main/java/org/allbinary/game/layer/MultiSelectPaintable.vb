@@ -44,11 +44,11 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overloads Overrides Sub updateMeasurement(ByVal graphics As Graphics)
-        MyBase.updateMeasurement(graphics)
-        Dim font As Font = graphics.getFont()
-        Me.f_totalWidth = font.stringWidth(Me.f_TOTAL)
-        Me.f_textLine2Y = (Me.f_y + font.getHeight())
+        Public Overloads Overrides Sub updateMeasurement(ByVal graphics_ As Graphics)
+        MyBase.updateMeasurement(graphics_)
+        Dim font_ As Font = graphics_.getFont()
+        Me.f_totalWidth = font_.stringWidth(Me.f_TOTAL)
+        Me.f_textLine2Y = (Me.f_y + font_.getHeight())
         End Sub
     
 
@@ -59,9 +59,9 @@ Namespace AllBinary
         If True Then
         Dim index As Integer = list.size() - 1
         Do While index >= 0
-            Dim rtsLayer As RTSLayer = CType(list.[get](index), RTSLayer)
-            If Not (Me.f_rootNameList.contains(rtsLayer.getRootName())) Then
-                Me.f_rootNameList.add(rtsLayer.getRootName())
+            Dim rtsLayer_ As RTSLayer = CType(list.[get](index), RTSLayer)
+            If Not (Me.f_rootNameList.contains(rtsLayer_.getRootName())) Then
+                Me.f_rootNameList.add(rtsLayer_.getRootName())
             End If
         jcontinue1:
             index -= 1
@@ -92,13 +92,13 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overloads Overrides Sub paint(ByVal graphics As Graphics)
-        graphics.setColor(Me.f_backgroundColor)
-        graphics.drawRect(Me.getX(), Me.f_y, Me.getWidth(), Me.getHeight())
-        graphics.setColor(Me.getColor())
-        graphics.drawString(Me.f_TOTAL, Me.f_textX, Me.f_y, 0)
-        graphics.drawChars(Me.f_totalCharArray, 0, Me.getPrimitiveLongUtil().getCurrentTotalDigits(), Me.f_textX + Me.f_totalWidth, Me.f_y, 0)
-        graphics.drawString(Me.f_rootNamesString, Me.f_textX, Me.f_textLine2Y, 0)
+        Public Overloads Overrides Sub paint(ByVal graphics_ As Graphics)
+        graphics_.setColor(Me.f_backgroundColor)
+        graphics_.drawRect(Me.getX(), Me.f_y, Me.getWidth(), Me.getHeight())
+        graphics_.setColor(Me.getColor())
+        graphics_.drawString(Me.f_TOTAL, Me.f_textX, Me.f_y, 0)
+        graphics_.drawChars(Me.f_totalCharArray, 0, Me.getPrimitiveLongUtil().getCurrentTotalDigits(), Me.f_textX + Me.f_totalWidth, Me.f_y, 0)
+        graphics_.drawString(Me.f_rootNamesString, Me.f_textX, Me.f_textLine2Y, 0)
         End Sub
     End Class
 

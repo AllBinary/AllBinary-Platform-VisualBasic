@@ -30,8 +30,8 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Sub init(ByVal rectangle As Rectangle)
-        MyBase.init(rectangle, FormTypeFactory.getInstance().f_TEMP_HORIZONTAL_FORM)
+        Public Overridable Overloads Sub init(ByVal rectangle_ As Rectangle)
+        MyBase.init(rectangle_, FormTypeFactory.getInstance().f_TEMP_HORIZONTAL_FORM)
         End Sub
     End Class
 

@@ -25,13 +25,13 @@ Namespace AllBinary
         Public f_scrollSelectionForm As ScrollSelectionForm
     
 
-        Public Sub New(ByVal scrollSelectionForm As ScrollSelectionForm)
-        Me.f_scrollSelectionForm = scrollSelectionForm
+        Public Sub New(ByVal scrollSelectionForm_ As ScrollSelectionForm)
+        Me.f_scrollSelectionForm = scrollSelectionForm_
         End Sub
     
 
-        Public Overloads Overrides Function paint(ByVal graphics As Graphics, ByVal index As Integer, ByVal item As ABCustomItem, ByVal dx As Integer, ByVal dy As Integer) As Integer
-        Return Me.f_scrollSelectionForm.paintItemVertical(graphics, index, item, dx, dy)
+        Public Overloads Overrides Function paint(ByVal graphics_ As Graphics, ByVal index As Integer, ByVal item As ABCustomItem, ByVal dx As Integer, ByVal dy As Integer) As Integer
+        Return Me.f_scrollSelectionForm.paintItemVertical(graphics_, index, item, dx, dy)
         End Function
     End Class
 

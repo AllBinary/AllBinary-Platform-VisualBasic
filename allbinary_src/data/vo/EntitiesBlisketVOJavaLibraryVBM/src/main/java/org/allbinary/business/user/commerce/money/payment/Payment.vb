@@ -97,18 +97,18 @@ Namespace AllBinary
     
 
         Public Overridable Overloads Function isValid() As Object
-        Dim stringUtil As StringUtil = StringUtil.getInstance()
+        Dim stringUtil_ As StringUtil = StringUtil.getInstance()
         Dim aFalse As Object = False
-        If (Me.f_name Is Nothing) OrElse (JString.compareTo(Me.f_name, stringUtil.f_EMPTY_STRING) = 0) Then
+        If (Me.f_name Is Nothing) OrElse (JString.compareTo(Me.f_name, stringUtil_.f_EMPTY_STRING) = 0) Then
             Return aFalse
         End If
-        If (Me.f_type Is Nothing) OrElse (JString.compareTo(Me.f_type, stringUtil.f_EMPTY_STRING) = 0) Then
+        If (Me.f_type Is Nothing) OrElse (JString.compareTo(Me.f_type, stringUtil_.f_EMPTY_STRING) = 0) Then
             Return aFalse
         End If
-        If (Me.f_expiration Is Nothing) OrElse (JString.compareTo(Me.f_expiration, stringUtil.f_EMPTY_STRING) = 0) Then
+        If (Me.f_expiration Is Nothing) OrElse (JString.compareTo(Me.f_expiration, stringUtil_.f_EMPTY_STRING) = 0) Then
             Return aFalse
         End If
-        If (Me.f_number Is Nothing) OrElse (JString.compareTo(Me.f_number, stringUtil.f_EMPTY_STRING) = 0) Then
+        If (Me.f_number Is Nothing) OrElse (JString.compareTo(Me.f_number, stringUtil_.f_EMPTY_STRING) = 0) Then
             Return aFalse
         End If
         If JString.length(Me.f_number) > CreditCardType.f_MAXLEN Then
@@ -301,10 +301,10 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Function toXmlNode(ByVal document As Document) As Node
+        Public Overridable Overloads Function toXmlNode(ByVal document_ As Document) As Node
         Dim hashMap As HashMap = Me.toHashMap()
-        Dim node As Node = ModDomHelper.createNameValueNodes(document, PaymentData.f_PAYMENT, hashMap)
-        Return node
+        Dim node_ As Node = ModDomHelper.createNameValueNodes(document_, PaymentData.f_PAYMENT, hashMap)
+        Return node_
         End Function
     
 
@@ -323,7 +323,7 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Function toValidationInfoNode(ByVal document As Document) As Node
+        Public Overridable Overloads Function toValidationInfoNode(ByVal document_ As Document) As Node
         Return Nothing
         End Function
     

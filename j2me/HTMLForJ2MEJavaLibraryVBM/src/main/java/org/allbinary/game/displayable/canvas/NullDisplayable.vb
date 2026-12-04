@@ -32,7 +32,7 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overloads Overrides Sub paint(ByVal graphics As Graphics)
+        Public Overloads Overrides Sub paint(ByVal graphics_ As Graphics)
         Me.f_baseGameStatistics.nextRefresh()
         End Sub
     End Class

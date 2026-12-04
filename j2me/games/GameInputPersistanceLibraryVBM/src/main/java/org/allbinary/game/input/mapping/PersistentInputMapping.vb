@@ -114,18 +114,18 @@ Namespace AllBinary
         Dim list As BasicArrayList = Me.f_inputPersistance.getList()
         Dim totalMappedTo As Integer = 0
         Dim size As Integer = list.size()
-        Dim hashtable As ABHashtable = Nothing
-        Dim enumeration As Enumeration = Nothing
+        Dim hashtable_ As ABHashtable = Nothing
+        Dim enumeration_ As Enumeration = Nothing
         Dim mappedToInput As Input = Nothing
         Dim gameActionInput As Input = Nothing
         If True Then
         Dim index As Integer = 0
         Do While index < size
-            hashtable = CType(list.f_objectArray(index), ABHashtable)
-            enumeration = hashtable.keys()
-            Do While Me.f_enumerationUtil.hasMoreElements(enumeration)
-                mappedToInput = CType(Me.f_enumerationUtil.nextElement(enumeration), Input)
-                gameActionInput = CType(hashtable.[get](mappedToInput), Input)
+            hashtable_ = CType(list.f_objectArray(index), ABHashtable)
+            enumeration_ = hashtable_.keys()
+            Do While Me.f_enumerationUtil.hasMoreElements(enumeration_)
+                mappedToInput = CType(Me.f_enumerationUtil.nextElement(enumeration_), Input)
+                gameActionInput = CType(hashtable_.[get](mappedToInput), Input)
                 totalMappedTo += 1
                 Me.getInputMapping().add(gameActionInput, mappedToInput)
             jcontinue2:
@@ -145,8 +145,8 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Sub setInputMappingEventListenerInterface(ByVal inputMappingEventListenerInterface As InputMappingEventListenerInterface)
-        Me.f_inputMappingEventListenerInterface = inputMappingEventListenerInterface
+        Public Overridable Overloads Sub setInputMappingEventListenerInterface(ByVal inputMappingEventListenerInterface_ As InputMappingEventListenerInterface)
+        Me.f_inputMappingEventListenerInterface = inputMappingEventListenerInterface_
         End Sub
     
 
@@ -160,12 +160,12 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Function isDelete(ByVal input As Input) As Boolean
+        Public Overridable Overloads Function isDelete(ByVal input_ As Input) As Boolean
         Throw JR.toThrow(New JException(Me.f_commonStrings.f_NOT_IMPLEMENTED))
         End Function
     
 
-        Public Overridable Overloads Function isSystemInput(ByVal input As Input) As Boolean
+        Public Overridable Overloads Function isSystemInput(ByVal input_ As Input) As Boolean
         Throw JR.toThrow(New JException(Me.f_commonStrings.f_NOT_IMPLEMENTED))
         End Function
     End Class

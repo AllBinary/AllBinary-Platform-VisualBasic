@@ -32,7 +32,7 @@ Namespace AllBinary
         End Sub
     
 
-        Public Sub New(ByVal categoryFactoryInterface As CategoryFactoryInterface)
+        Public Sub New(ByVal categoryFactoryInterface_ As CategoryFactoryInterface)
             MyBase.New(New InventoryDbInitInfo())
             Me.jfields_CategoryEntity()
         
@@ -48,9 +48,9 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overloads Overrides Sub insert(ByVal category As Category)
+        Public Overloads Overrides Sub insert(ByVal category_ As Category)
         Try
-            Dim categoryVector As BasicArrayList = category.toVector()
+            Dim categoryVector As BasicArrayList = category_.toVector()
             Dim values As BasicArrayList = New BasicArrayListD()
             values.add(categoryVector.[get](0))
             values.add(categoryVector.[get](1))

@@ -28,9 +28,9 @@ Namespace AllBinary
     
 
         Public Shared Overloads Function getName(ByVal anyType As Object) As String
-        Dim classLoader As ClassLoader = ClassLoader.getSystemClassLoader()
-        If classLoader IsNot Nothing Then
-            Return "ClassLoader: " & JR.str(JR.getClass(classLoader))
+        Dim classLoader_ As ClassLoader = ClassLoader.getSystemClassLoader()
+        If classLoader_ IsNot Nothing Then
+            Return "ClassLoader: " & JR.str(JR.getClass(classLoader_))
         End If
         Throw JR.toThrow(New JException("Unable to get ClassLoader"))
         End Function

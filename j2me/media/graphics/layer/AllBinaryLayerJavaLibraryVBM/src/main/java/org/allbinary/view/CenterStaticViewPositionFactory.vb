@@ -28,8 +28,8 @@ Namespace AllBinary
     
 
         Public Overridable Overloads Function getInstance(ByVal z As Integer) As ViewPositionBase
-        Dim displayInfoSingleton As DisplayInfoSingleton = DisplayInfoSingleton.getInstance()
-        Return New StaticViewPosition((displayInfoSingleton.getLastWidth() >> 1), (displayInfoSingleton.getLastHeight() >> 1), z)
+        Dim displayInfoSingleton_ As DisplayInfoSingleton = DisplayInfoSingleton.getInstance()
+        Return New StaticViewPosition((displayInfoSingleton_.getLastWidth() >> 1), (displayInfoSingleton_.getLastHeight() >> 1), z)
         End Function
     End Class
 

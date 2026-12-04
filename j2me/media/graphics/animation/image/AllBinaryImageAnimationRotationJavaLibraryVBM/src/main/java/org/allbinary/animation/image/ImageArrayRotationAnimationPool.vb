@@ -29,8 +29,8 @@ Namespace AllBinary
         End Sub
     
 
-        Public Sub New(ByVal cacheableInterfaceFactoryInterface As CacheableInterfaceFactoryInterface)
-            MyBase.New(cacheableInterfaceFactoryInterface)
+        Public Sub New(ByVal cacheableInterfaceFactoryInterface_ As CacheableInterfaceFactoryInterface)
+            MyBase.New(cacheableInterfaceFactoryInterface_)
         
         End Sub
     
@@ -41,11 +41,11 @@ Namespace AllBinary
     
 
         Public Overloads Overrides Function remove(ByVal key As Object) As CacheableInterface
-        Dim cacheableInterface As CacheableInterface = MyBase.remove(key)
+        Dim cacheableInterface_ As CacheableInterface = MyBase.remove(key)
         Dim allBinaryImageRotationAnimationInfo As ImageArrayRotationAnimationInfo = CType(key, ImageArrayRotationAnimationInfo)
-        Dim imageArrayRotationAnimationCacheable As ImageArrayRotationAnimationCacheable = (CType(cacheableInterface, ImageArrayRotationAnimationCacheable))
-        imageArrayRotationAnimationCacheable.setImageArray(allBinaryImageRotationAnimationInfo.getImageArray())
-        Return cacheableInterface
+        Dim imageArrayRotationAnimationCacheable_ As ImageArrayRotationAnimationCacheable = (CType(cacheableInterface_, ImageArrayRotationAnimationCacheable))
+        imageArrayRotationAnimationCacheable_.setImageArray(allBinaryImageRotationAnimationInfo.getImageArray())
+        Return cacheableInterface_
         End Function
     End Class
 

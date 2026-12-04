@@ -46,16 +46,16 @@ Namespace AllBinary
     
 
         Public Overridable Overloads Function getOperatingSystemInstance() As GenericOperatingSystem
-        Dim commonStrings As CommonStrings = CommonStrings.getInstance()
+        Dim commonStrings_ As CommonStrings = CommonStrings.getInstance()
         Try
             Dim osString As String = JR.toString(New StringMaker().append("OperatingSystem Info: ").append(JR.toString(Me.f_genericOperatingSystem)))
             JSystem.f_out.println(osString)
-            Me.f_logUtil.putF(osString, Me, commonStrings.f_GET_INSTANCE)
+            Me.f_logUtil.putF(osString, Me, commonStrings_.f_GET_INSTANCE)
         Catch jex1 As System.Exception
             Dim jt1 As Object = JR.throwable(jex1)
             If TypeOf jt1 Is JException Then
                 Dim e As JException = jt1
-            Me.f_logUtil.put(commonStrings.f_EXCEPTION, Me, commonStrings.f_GET_INSTANCE, e)
+            Me.f_logUtil.put(commonStrings_.f_EXCEPTION, Me, commonStrings_.f_GET_INSTANCE, e)
             Else
                 Throw
             End If

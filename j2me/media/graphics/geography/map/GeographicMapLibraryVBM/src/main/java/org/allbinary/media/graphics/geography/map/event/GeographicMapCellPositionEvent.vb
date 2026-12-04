@@ -29,11 +29,11 @@ Namespace AllBinary
         End Sub
     
 
-        Public Sub New(ByVal anyType As Object, ByVal geographicMapCellPosition As CellPosition)
+        Public Sub New(ByVal anyType As Object, ByVal geographicMapCellPosition_ As CellPosition)
             MyBase.New(anyType)
             Me.jfields_GeographicMapCellPositionEvent()
         
-        Me.f_geographicMapCellPosition = geographicMapCellPosition
+        Me.f_geographicMapCellPosition = geographicMapCellPosition_
         End Sub
     
 
@@ -42,8 +42,8 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Sub setGeographicMapCellPosition(ByVal geographicMapCellPosition As GeographicMapCellPosition)
-        Me.f_geographicMapCellPosition = geographicMapCellPosition
+        Public Overridable Overloads Sub setGeographicMapCellPosition(ByVal geographicMapCellPosition_ As GeographicMapCellPosition)
+        Me.f_geographicMapCellPosition = geographicMapCellPosition_
         End Sub
     
 

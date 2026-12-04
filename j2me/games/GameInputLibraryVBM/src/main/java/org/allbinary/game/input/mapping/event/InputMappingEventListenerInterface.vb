@@ -22,7 +22,7 @@ Namespace AllBinary
 
     Public Interface InputMappingEventListenerInterface
         Inherits EventListenerInterface
-        Overloads Sub onInputMappingEvent(ByVal inputMappingEvent As InputMappingEvent)
+        Overloads Sub onInputMappingEvent(ByVal inputMappingEvent_ As InputMappingEvent)
     End Interface
 
 End Namespace

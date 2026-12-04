@@ -30,8 +30,8 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overloads Overrides Sub process(ByVal graphics As Graphics)
-        Me.f_updateMeasurementProcessor.updateMeasurement(graphics)
+        Public Overloads Overrides Sub process(ByVal graphics_ As Graphics)
+        Me.f_updateMeasurementProcessor.updateMeasurement(graphics_)
         End Sub
     End Class
 

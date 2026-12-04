@@ -39,7 +39,7 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Sub processAI(ByVal layerManager As AllBinaryLayerManager)
+        Public Overridable Overloads Sub processAI(ByVal layerManager_ As AllBinaryLayerManager)
         End Sub
     
 

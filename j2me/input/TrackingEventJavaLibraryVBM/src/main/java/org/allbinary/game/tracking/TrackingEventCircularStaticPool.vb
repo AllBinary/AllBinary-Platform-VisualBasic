@@ -47,10 +47,10 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Function getNextInstance(ByVal layerInterface As AllBinaryLayer) As TrackingEvent
-        Dim trackingEvent As TrackingEvent = CType(Me.f_EVENT_POOL.getNextInstance(), TrackingEvent)
-        trackingEvent.setLayerInterfaceForCircularStaticPool(layerInterface)
-        Return trackingEvent
+        Public Overridable Overloads Function getNextInstance(ByVal layerInterface_ As AllBinaryLayer) As TrackingEvent
+        Dim trackingEvent_ As TrackingEvent = CType(Me.f_EVENT_POOL.getNextInstance(), TrackingEvent)
+        trackingEvent_.setLayerInterfaceForCircularStaticPool(layerInterface_)
+        Return trackingEvent_
         End Function
     End Class
 

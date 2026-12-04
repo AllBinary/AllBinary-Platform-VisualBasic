@@ -76,7 +76,7 @@ Namespace AllBinary
     
 
         Public Overridable Overloads Sub firstProcess()
-        Dim logUtil As LogUtil = LogUtil.getInstance()
+        Dim logUtil_ As LogUtil = LogUtil.getInstance()
         Dim isHTML As Boolean = J2MEUtil.isHTML()
         If isHTML Then
             Me.f_processor = Processor.getInstance()
@@ -90,7 +90,7 @@ Namespace AllBinary
                 Dim jt1 As Object = JR.throwable(jex1)
                 If TypeOf jt1 Is JException Then
                     Dim e As JException = jt1
-                logUtil.putF(Me.f_commonStrings.f_EXCEPTION, Me, Me.f_commonStrings.f_END_METHOD_NAME)
+                logUtil_.putF(Me.f_commonStrings.f_EXCEPTION, Me, Me.f_commonStrings.f_END_METHOD_NAME)
                 Else
                     Throw
                 End If
@@ -105,8 +105,8 @@ Namespace AllBinary
 
         Public Overridable Overloads Sub waitForLoadNow()
         If Me.f_firstTime Then
-            Dim abToGBUtil As ABToGBUtil = ABToGBUtil.getInstance()
-            Dim abCanvas As AllBinaryGameCanvas = CType(abToGBUtil.f_abCanvas, AllBinaryGameCanvas)
+            Dim abToGBUtil_ As ABToGBUtil = ABToGBUtil.getInstance()
+            Dim abCanvas As AllBinaryGameCanvas = CType(abToGBUtil_.f_abCanvas, AllBinaryGameCanvas)
             Do While (Me.f_loadNowList.isEmpty() AndAlso ((Not (abCanvas.isInitialized())) OrElse (abCanvas.isInitialized() AndAlso Me.f_hasAnyLazyAnimationFactories))) AndAlso (Not (Me.f_progressEnded))
                 Thread.sleep(120)
             jcontinue1:
@@ -118,7 +118,7 @@ Namespace AllBinary
     
 
         Public Overridable Overloads Sub loadImageForAnimation()
-        Dim lazyImageRotationAnimation As LazyImageRotationAnimation = Nothing
+        Dim lazyImageRotationAnimation_ As LazyImageRotationAnimation = Nothing
         If True Then
             If Me.f_loadNowList.isEmpty() Then
                 Me.f_endProcessor.process()
@@ -131,41 +131,41 @@ Namespace AllBinary
                         End If
                         Return
                     Else
-                        lazyImageRotationAnimation = CType(Me.f_loadAfterList.[get](0), LazyImageRotationAnimation)
-                        If Me.loadImageForLazyAnimation(lazyImageRotationAnimation) Then
-                            Me.f_loadAfterList.remove(lazyImageRotationAnimation)
+                        lazyImageRotationAnimation_ = CType(Me.f_loadAfterList.[get](0), LazyImageRotationAnimation)
+                        If Me.loadImageForLazyAnimation(lazyImageRotationAnimation_) Then
+                            Me.f_loadAfterList.remove(lazyImageRotationAnimation_)
                         End If
                     End If
                 Else
-                    lazyImageRotationAnimation = CType(Me.f_loadSoonList.[get](0), LazyImageRotationAnimation)
-                    If Me.loadImageForLazyAnimation(lazyImageRotationAnimation) Then
-                        Me.f_loadSoonList.remove(lazyImageRotationAnimation)
+                    lazyImageRotationAnimation_ = CType(Me.f_loadSoonList.[get](0), LazyImageRotationAnimation)
+                    If Me.loadImageForLazyAnimation(lazyImageRotationAnimation_) Then
+                        Me.f_loadSoonList.remove(lazyImageRotationAnimation_)
                     End If
                 End If
                 Return
             End If
-            lazyImageRotationAnimation = CType(Me.f_loadNowList.[get](0), LazyImageRotationAnimation)
+            lazyImageRotationAnimation_ = CType(Me.f_loadNowList.[get](0), LazyImageRotationAnimation)
         End If
-        If Me.loadImageForLazyAnimation(lazyImageRotationAnimation) Then
+        If Me.loadImageForLazyAnimation(lazyImageRotationAnimation_) Then
             If True Then
-                Me.f_loadNowList.remove(lazyImageRotationAnimation)
+                Me.f_loadNowList.remove(lazyImageRotationAnimation_)
             End If
-            If lazyImageRotationAnimation.f_layoutIndex <> 0 Then
-                Dim list As BasicArrayList = Me.getAssociated(lazyImageRotationAnimation)
+            If lazyImageRotationAnimation_.f_layoutIndex <> 0 Then
+                Dim list_ As BasicArrayList = Me.getAssociated(lazyImageRotationAnimation_)
                 If True Then
-                    Dim size As Integer = list.size()
+                    Dim size As Integer = list_.size()
                     If size > 0 Then
-                        Me.f_loadSoonList.addAllList(list)
+                        Me.f_loadSoonList.addAllList(list_)
                     End If
                 End If
             End If
-            Dim progressCanvas As ProgressCanvas = ProgressCanvasFactory.getInstance()
+            Dim progressCanvas_ As ProgressCanvas = ProgressCanvasFactory.getInstance()
             Dim isHTML As Boolean = J2MEUtil.isHTML()
             If Me.f_loadNowList.isEmpty() AndAlso ((Not (isHTML)) OrElse Me.f_firstTime) Then
-                progressCanvas.endFromInitialLazyLoadingComplete()
+                progressCanvas_.endFromInitialLazyLoadingComplete()
             Else
                 If (Me.f_totalLoaded Mod 10) = 0 Then
-                    progressCanvas.addNormalPortion(1, Me.f_LOAD_IMAGE_FOR_ANIMATION)
+                    progressCanvas_.addNormalPortion(1, Me.f_LOAD_IMAGE_FOR_ANIMATION)
                 End If
             End If
         End If
@@ -198,14 +198,14 @@ Namespace AllBinary
             jcontinue5:
             Loop
             jbreak5:
-            Dim lazyImageRotationAnimation As LazyImageRotationAnimation = Nothing
+            Dim lazyImageRotationAnimation_ As LazyImageRotationAnimation = Nothing
             If True Then
                 If Not (Me.f_loadAfterList.isEmpty()) Then
-                lazyImageRotationAnimation = CType(Me.f_loadAfterList.removeAt(0), LazyImageRotationAnimation)
+                lazyImageRotationAnimation_ = CType(Me.f_loadAfterList.removeAt(0), LazyImageRotationAnimation)
                 End If
             End If
-            If lazyImageRotationAnimation IsNot Nothing Then
-                Me.loadImageForLazyAnimation(lazyImageRotationAnimation)
+            If lazyImageRotationAnimation_ IsNot Nothing Then
+                Me.loadImageForLazyAnimation(lazyImageRotationAnimation_)
             End If
         jcontinue4:
         Loop
@@ -213,10 +213,10 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overloads Function loadImageForLazyAnimation(ByVal lazyImageRotationAnimation As LazyImageRotationAnimation) As Boolean
-        Dim image As Image = lazyImageRotationAnimation.f_animationInterfaceFactoryInterface.getImage()
-        If Me.loadImage(image) Then
-            lazyImageRotationAnimation.setRealAnimation()
+        Public Overloads Function loadImageForLazyAnimation(ByVal lazyImageRotationAnimation_ As LazyImageRotationAnimation) As Boolean
+        Dim image_ As Image = lazyImageRotationAnimation_.f_animationInterfaceFactoryInterface.getImage()
+        If Me.loadImage(image_) Then
+            lazyImageRotationAnimation_.setRealAnimation()
             Return True
         End If
         Return False
@@ -224,36 +224,36 @@ Namespace AllBinary
     
 
         Public Overloads Sub loadNextImage()
-        Dim image As Image = Nothing
+        Dim image_ As Image = Nothing
         If True Then
             If Me.f_loadList.size() = 0 Then
                 Return
             End If
-            image = CType(Me.f_loadList.removeAt(0), Image)
+            image_ = CType(Me.f_loadList.removeAt(0), Image)
         End If
-        Me.loadImage(image)
+        Me.loadImage(image_)
         End Sub
     
 
-        Public Overloads Function loadImage(ByVal image As Image) As Boolean
-        If image.isReady() Then
+        Public Overloads Function loadImage(ByVal image_ As Image) As Boolean
+        If image_.isReady() Then
             Return True
         Else
-            If image.getImage() IsNot Nothing Then
-                If image.setReady() Then
-                    If image.isReady() Then
+            If image_.getImage() IsNot Nothing Then
+                If image_.setReady() Then
+                    If image_.isReady() Then
                         Me.f_totalLoaded += 1
                         Return True
                     End If
                 End If
             Else
-                Dim key As String = image.getName()
+                Dim key As String = image_.getName()
                 Dim image2 As Image = Me.creatImage(key)
                 If image2.isReady() Then
-                    Me.init(image, image2)
+                    Me.init(image_, image2)
                     Return True
                 Else
-                    image.setImage(image2.getImage())
+                    image_.setImage(image2.getImage())
                 End If
             End If
         End If
@@ -261,29 +261,29 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Sub init(ByVal image As Image, ByVal image2 As Image)
-        image.init(image2.getImage())
+        Public Overridable Overloads Sub init(ByVal image_ As Image, ByVal image2 As Image)
+        image_.init(image2.getImage())
         End Sub
     
 
         Public Overridable Overloads Function creatImage(ByVal key As String) As Image
-        Dim inputStream As InputStream = Me.f_resourceUtil.getResourceAsStream(key)
-        Dim image As Image = ImageFactory.getInstance().createImageFromInputStream(inputStream)
-        image.setName(key)
-        Return image
+        Dim inputStream_ As InputStream = Me.f_resourceUtil.getResourceAsStream(key)
+        Dim image_ As Image = ImageFactory.getInstance().createImageFromInputStream(inputStream_)
+        image_.setName(key)
+        Return image_
         End Function
     
 
         Public Overloads Overrides Function [get](ByVal caller As String, ByVal width As Integer, ByVal height As Integer) As Image
         Dim foundIndex As Integer = Me.getIndexWH(width, height)
-        Dim image As Image = Me.getFromAvailable(foundIndex, width, height)
-        If JR.same(image, NullImage.f_NULL_IMAGE) Then
+        Dim image_ As Image = Me.getFromAvailable(foundIndex, width, height)
+        If JR.same(image_, NullImage.f_NULL_IMAGE) Then
             Me.f_volume = Me.f_volume + (width * height)
             If Me.f_volume > 32000 Then
                 Me.f_tsUtil.gc()
                 Me.f_volume = 0
             End If
-            image = Me.createImage(caller, width, height)
+            image_ = Me.createImage(caller, width, height)
             If Me.f_nextIndex > (Me.f_widths.Length - 1) Then
                 If foundIndex = (-1) Then
                     foundIndex = Me.f_nextIndex
@@ -291,43 +291,43 @@ Namespace AllBinary
                     Me.f_heights(Me.f_nextIndex) = height
                     Me.f_nextIndex += 1
                 End If
-                Me.f_listOfList(foundIndex).add(image)
+                Me.f_listOfList(foundIndex).add(image_)
             End If
         End If
-        Return image
+        Return image_
         End Function
     
 
         Public Overloads Overrides Function getWithKey(ByVal key As Object) As Image
-        Dim image As Image = Me.getImage(key)
-        If JR.same(image, NullImage.f_NULL_IMAGE) Then
-            Dim inputStream As InputStream = Nothing
+        Dim image_ As Image = Me.getImage(key)
+        If JR.same(image_, NullImage.f_NULL_IMAGE) Then
+            Dim inputStream_ As InputStream = Nothing
             Try
-                image = Me.createImageFromInputStream(key, inputStream)
+                image_ = Me.createImageFromInputStream(key, inputStream_)
             Catch jex2 As System.Exception
                 Dim jt2 As Object = JR.throwable(jex2)
                 If TypeOf jt2 Is JException Then
                     Dim e As JException = jt2
                 Me.f_logUtil.put("Exception: Trying Again After GC", Me, Me.f_commonStrings.f_GET, e)
-                Me.f_logUtil.putF(JR.toString(New StringMaker().append("InputStream: ").append(StringUtil.getInstance().toString(inputStream))), Me, Me.f_commonStrings.f_GET)
+                Me.f_logUtil.putF(JR.toString(New StringMaker().append("InputStream: ").append(StringUtil.getInstance().toString(inputStream_))), Me, Me.f_commonStrings.f_GET)
                 Me.f_tsUtil.gc()
                 Me.f_tsUtil.gc()
                 Me.f_logUtil.putF(Memory.getInfo(), Me, Me.f_commonStrings.f_GET)
                 Thread.sleep(100)
-                image = Me.createImageFromInputStream(key, inputStream)
+                image_ = Me.createImageFromInputStream(key, inputStream_)
                 Else
                     Throw
                 End If
             End Try
-            Me.f_hashtable.put(key, image)
+            Me.f_hashtable.put(key, image_)
         End If
-        Return image
+        Return image_
         End Function
     
 
         Public Overridable Overloads Function getIndex(ByVal key As Object) As Integer
-        Dim gdResources As GDResources = GDResources.getInstance()
-        Dim resourceStringArray As String() = gdResources.f_resourceStringArray
+        Dim gdResources_ As GDResources = GDResources.getInstance()
+        Dim resourceStringArray As String() = gdResources_.f_resourceStringArray
         Dim size As Integer = resourceStringArray.Length
         If True Then
         Dim index As Integer = 0
@@ -345,30 +345,30 @@ Namespace AllBinary
         End Function
     
 
-        Public Overloads Overrides Function createImageFromInputStream(ByVal key As Object, ByVal inputStream As InputStream) As Image
-        Dim gdLazyResources As GDLazyResources = GDLazyResources.getInstance()
-        Dim resourceStringArray As String() = gdLazyResources.f_requiredResourcesBeforeLoadingArray
+        Public Overloads Overrides Function createImageFromInputStream(ByVal key As Object, ByVal inputStream_ As InputStream) As Image
+        Dim gdLazyResources_ As GDLazyResources = GDLazyResources.getInstance()
+        Dim resourceStringArray As String() = gdLazyResources_.f_requiredResourcesBeforeLoadingArray
         Dim size As Integer = resourceStringArray.Length
         If True Then
-        Dim index As Integer = 0
-        Do While index < size
-            If JR.same(key, resourceStringArray(index)) Then
+        Dim index_f As Integer = 0
+        Do While index_f < size
+            If JR.same(key, resourceStringArray(index_f)) Then
                 Return Me.creatImage(CType(key, String))
             End If
         jcontinue7:
-            index += 1
+            index_f += 1
         Loop
         End If
         jbreak7:
         Me.runTask()
         Dim index As Integer = Me.getIndex(key)
-        Dim width As Integer = gdLazyResources.f_imageResourceWidthArray(index)
-        Dim height As Integer = gdLazyResources.f_imageResourceHeightArray(index)
-        Dim image As Image = Me.createImageLater(CType(key, String), width, height)
+        Dim width As Integer = gdLazyResources_.f_imageResourceWidthArray(index)
+        Dim height As Integer = gdLazyResources_.f_imageResourceHeightArray(index)
+        Dim image_ As Image = Me.createImageLater(CType(key, String), width, height)
         If True Then
-            Me.f_loadList.add(image)
+            Me.f_loadList.add(image_)
         End If
-        Return image
+        Return image_
         End Function
     
 
@@ -377,8 +377,8 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Function getAssociated(ByVal lazyImageRotationAnimation As LazyImageRotationAnimation) As BasicArrayList
-        Dim list As BasicArrayList = New BasicArrayListD()
+        Public Overridable Overloads Function getAssociated(ByVal lazyImageRotationAnimation_ As LazyImageRotationAnimation) As BasicArrayList
+        Dim list_ As BasicArrayList = New BasicArrayListD()
         If True Then
             Dim lazyImageRotationAnimation2 As LazyImageRotationAnimation = Nothing
             Dim size As Integer = Me.f_loadAfterList.size()
@@ -386,42 +386,42 @@ Namespace AllBinary
             Dim index As Integer = 0
             Do While index < size
                 lazyImageRotationAnimation2 = CType(Me.f_loadAfterList.[get](index), LazyImageRotationAnimation)
-                If lazyImageRotationAnimation2.f_instanceId = lazyImageRotationAnimation.f_instanceId Then
-                    list.add(lazyImageRotationAnimation2)
+                If lazyImageRotationAnimation2.f_instanceId = lazyImageRotationAnimation_.f_instanceId Then
+                    list_.add(lazyImageRotationAnimation2)
                 End If
             jcontinue8:
                 index += 1
             Loop
             End If
             jbreak8:
-            Dim size2 As Integer = list.size()
+            Dim size2 As Integer = list_.size()
             If True Then
             Dim index As Integer = 0
             Do While index < size2
-                Me.f_loadAfterList.remove(list.[get](index))
+                Me.f_loadAfterList.remove(list_.[get](index))
             jcontinue9:
                 index += 1
             Loop
             End If
             jbreak9:
         End If
-        Return list
+        Return list_
         End Function
     
 
-        Public Overridable Overloads Sub add(ByVal lazyImageRotationAnimation As LazyImageRotationAnimation)
+        Public Overridable Overloads Sub add(ByVal lazyImageRotationAnimation_ As LazyImageRotationAnimation)
         If True Then
-            Me.f_loadAfterList.add(lazyImageRotationAnimation)
+            Me.f_loadAfterList.add(lazyImageRotationAnimation_)
         End If
         End Sub
     
 
-        Public Overridable Overloads Sub insertFirst(ByVal lazyImageRotationAnimation As LazyImageRotationAnimation)
-        If Me.f_loadNowList.contains(lazyImageRotationAnimation) Then
+        Public Overridable Overloads Sub insertFirst(ByVal lazyImageRotationAnimation_ As LazyImageRotationAnimation)
+        If Me.f_loadNowList.contains(lazyImageRotationAnimation_) Then
         Else
             If True Then
-                Me.f_loadNowList.add(lazyImageRotationAnimation)
-                Me.f_loadAfterList.remove(lazyImageRotationAnimation)
+                Me.f_loadNowList.add(lazyImageRotationAnimation_)
+                Me.f_loadAfterList.remove(lazyImageRotationAnimation_)
             End If
         End If
         Me.runTask()
@@ -470,8 +470,8 @@ Namespace AllBinary
         
 
         Public Overridable Overloads Sub process()
-            Dim progressCanvas As ProgressCanvas = ProgressCanvasFactory.getInstance()
-            progressCanvas.endIfPaintedSinceStart()
+            Dim progressCanvas_ As ProgressCanvas = ProgressCanvasFactory.getInstance()
+            progressCanvas_.endIfPaintedSinceStart()
         End Sub
     End Class
 
@@ -485,11 +485,11 @@ Namespace AllBinary
         Public Overridable Overloads Sub process()
             Dim size As Integer = Me.f_gdResources.f_currentLayoutRequiredTotal
             If size = 0 Then
-                Dim progressCanvas As ProgressCanvas = ProgressCanvasFactory.getInstance()
-                progressCanvas.endIfPaintedSinceStart()
+                Dim progressCanvas_ As ProgressCanvas = ProgressCanvasFactory.getInstance()
+                progressCanvas_.endIfPaintedSinceStart()
             ElseIf Me.f_totalLoaded > (size \ 12) Then
-                Dim progressCanvas As ProgressCanvas = ProgressCanvasFactory.getInstance()
-                progressCanvas.endIfPaintedSinceStart()
+                Dim progressCanvas_ As ProgressCanvas = ProgressCanvasFactory.getInstance()
+                progressCanvas_.endIfPaintedSinceStart()
                 Me.f_endProcessor = New NotHTMLEndProcessor()
             End If
         End Sub

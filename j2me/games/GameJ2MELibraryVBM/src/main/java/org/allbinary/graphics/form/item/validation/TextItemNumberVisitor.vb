@@ -37,8 +37,8 @@ Namespace AllBinary
         Public Overloads Overrides Function visit(ByVal anyType As Object) As Object
         Dim value As String = CType(anyType, String)
         If JString.length(value) < 2 Then
-            Dim stringValidationUtil As StringValidationUtil = StringValidationUtil.getInstance()
-            If stringValidationUtil.isNumber(value) Then
+            Dim stringValidationUtil_ As StringValidationUtil = StringValidationUtil.getInstance()
+            If stringValidationUtil_.isNumber(value) Then
                 Return BooleanFactory.getInstance().f_TRUE
             Else
                 Try
@@ -47,8 +47,8 @@ Namespace AllBinary
                     Dim jt1 As Object = JR.throwable(jex1)
                     If TypeOf jt1 Is JException Then
                         Dim e As JException = jt1
-                    Dim commonStrings As CommonStrings = CommonStrings.getInstance()
-                    Me.f_logUtil.put(commonStrings.f_EXCEPTION, Me, commonStrings.f_VISIT, e)
+                    Dim commonStrings_ As CommonStrings = CommonStrings.getInstance()
+                    Me.f_logUtil.put(commonStrings_.f_EXCEPTION, Me, commonStrings_.f_VISIT, e)
                     Else
                         Throw
                     End If

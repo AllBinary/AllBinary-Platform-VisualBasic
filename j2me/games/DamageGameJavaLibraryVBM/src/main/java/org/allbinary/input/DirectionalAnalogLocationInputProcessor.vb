@@ -59,8 +59,8 @@ Namespace AllBinary
             Dim jt1 As Object = JR.throwable(jex1)
             If TypeOf jt1 Is JException Then
                 Dim e As JException = jt1
-            Dim commonStrings As CommonStrings = CommonStrings.getInstance()
-            Me.f_logUtil.put(commonStrings.f_EXCEPTION, Me, commonStrings.f_CONSTRUCTOR, e)
+            Dim commonStrings_ As CommonStrings = CommonStrings.getInstance()
+            Me.f_logUtil.put(commonStrings_.f_EXCEPTION, Me, commonStrings_.f_CONSTRUCTOR, e)
             Else
                 Throw
             End If
@@ -68,36 +68,36 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overloads Overrides Sub process(ByVal allbinaryLayerManager As AllBinaryLayerManager, ByVal analogLocationInput As AnalogLocationInput)
+        Public Overloads Overrides Sub process(ByVal allbinaryLayerManager_ As AllBinaryLayerManager, ByVal analogLocationInput_ As AnalogLocationInput)
         Try
-            Dim customGPoint As CustomGPoint = Nothing
-            customGPoint = analogLocationInput.getCustomGPoint()
-            Dim x As Integer = customGPoint.getX()
-            Dim y As Integer = customGPoint.getY()
-            Dim leftTrigger As Integer = analogLocationInput.getLeftTrigger()
-            Dim rightTrigger As Integer = analogLocationInput.getRightTrigger()
+            Dim customGPoint_ As CustomGPoint = Nothing
+            customGPoint_ = analogLocationInput_.getCustomGPoint()
+            Dim x As Integer = customGPoint_.getX()
+            Dim y As Integer = customGPoint_.getY()
+            Dim leftTrigger As Integer = analogLocationInput_.getLeftTrigger()
+            Dim rightTrigger As Integer = analogLocationInput_.getRightTrigger()
             If x < 0 Then
-                Me.f_inputProcessorArray(Me.f_leftGameKeyEvent.getKey()).processAnalog(allbinaryLayerManager, Me.f_leftGameKeyEvent, x)
+                Me.f_inputProcessorArray(Me.f_leftGameKeyEvent.getKey()).processAnalog(allbinaryLayerManager_, Me.f_leftGameKeyEvent, x)
             ElseIf x > 0 Then
-                Me.f_inputProcessorArray(Me.f_rightGameKeyEvent.getKey()).processAnalog(allbinaryLayerManager, Me.f_rightGameKeyEvent, x)
+                Me.f_inputProcessorArray(Me.f_rightGameKeyEvent.getKey()).processAnalog(allbinaryLayerManager_, Me.f_rightGameKeyEvent, x)
             End If
             If y < 0 Then
-                Me.f_inputProcessorArray(Me.f_downGameKeyEvent.getKey()).processAnalog(allbinaryLayerManager, Me.f_downGameKeyEvent, y)
+                Me.f_inputProcessorArray(Me.f_downGameKeyEvent.getKey()).processAnalog(allbinaryLayerManager_, Me.f_downGameKeyEvent, y)
             ElseIf y > 0 Then
-                Me.f_inputProcessorArray(Me.f_upGameKeyEvent.getKey()).processAnalog(allbinaryLayerManager, Me.f_upGameKeyEvent, y)
+                Me.f_inputProcessorArray(Me.f_upGameKeyEvent.getKey()).processAnalog(allbinaryLayerManager_, Me.f_upGameKeyEvent, y)
             End If
             If leftTrigger > 0 Then
-                Me.f_inputProcessorArray(Me.f_leftTriggerGameKeyEvent.getKey()).processAnalog(allbinaryLayerManager, Me.f_leftTriggerGameKeyEvent, leftTrigger)
+                Me.f_inputProcessorArray(Me.f_leftTriggerGameKeyEvent.getKey()).processAnalog(allbinaryLayerManager_, Me.f_leftTriggerGameKeyEvent, leftTrigger)
             End If
             If rightTrigger > 0 Then
-                Me.f_inputProcessorArray(Me.f_rightTriggerGameKeyEvent.getKey()).processAnalog(allbinaryLayerManager, Me.f_rightTriggerGameKeyEvent, rightTrigger)
+                Me.f_inputProcessorArray(Me.f_rightTriggerGameKeyEvent.getKey()).processAnalog(allbinaryLayerManager_, Me.f_rightTriggerGameKeyEvent, rightTrigger)
             End If
         Catch jex2 As System.Exception
             Dim jt2 As Object = JR.throwable(jex2)
             If TypeOf jt2 Is JException Then
                 Dim e As JException = jt2
-            Dim commonStrings As CommonStrings = CommonStrings.getInstance()
-            Me.f_logUtil.put("Unable to process analog input", Me, commonStrings.f_PROCESS, e)
+            Dim commonStrings_ As CommonStrings = CommonStrings.getInstance()
+            Me.f_logUtil.put("Unable to process analog input", Me, commonStrings_.f_PROCESS, e)
             Else
                 Throw
             End If

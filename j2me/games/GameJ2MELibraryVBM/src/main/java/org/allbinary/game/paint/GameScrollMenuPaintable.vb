@@ -25,10 +25,10 @@ Namespace AllBinary
         Implements ColorChangeListener
     
 
-        Public Sub New(ByVal mainDemoStatePaintable As Paintable, ByVal ownershipPaintable As Paintable, ByVal helpPaintableInterface As Paintable, ByVal basicColor As BasicColor)
+        Public Sub New(ByVal mainDemoStatePaintable As Paintable, ByVal ownershipPaintable As Paintable, ByVal helpPaintableInterface As Paintable, ByVal basicColor_ As BasicColor)
             MyBase.New(mainDemoStatePaintable, ownershipPaintable, helpPaintableInterface)
         
-        Me.setColor(basicColor)
+        Me.setColor(basicColor_)
         ColorChangeEventHandler.getInstance().addListenerInterface(Me)
         End Sub
     
@@ -42,21 +42,21 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Sub setColor(ByVal basicColor As BasicColor)
-        Dim mainGameDemoStatePaintable As MainGameDemoStatePaintable = CType(Me.getMainDemoStatePaintable(), MainGameDemoStatePaintable)
-        Dim formPaintable As FormPaintable = CType(mainGameDemoStatePaintable.getMenuPaintableInterface(), FormPaintable)
-        Dim scrollSelectionForm As ScrollSelectionForm = CType(formPaintable.getForm(), ScrollSelectionForm)
-        mainGameDemoStatePaintable.getOwnershipPaintableInterface().setBasicColorP(basicColor)
-        scrollSelectionForm.setButtonBasicColor(basicColor)
+        Public Overridable Overloads Sub setColor(ByVal basicColor_ As BasicColor)
+        Dim mainGameDemoStatePaintable_ As MainGameDemoStatePaintable = CType(Me.getMainDemoStatePaintable(), MainGameDemoStatePaintable)
+        Dim formPaintable_ As FormPaintable = CType(mainGameDemoStatePaintable_.getMenuPaintableInterface(), FormPaintable)
+        Dim scrollSelectionForm_ As ScrollSelectionForm = CType(formPaintable_.getForm(), ScrollSelectionForm)
+        mainGameDemoStatePaintable_.getOwnershipPaintableInterface().setBasicColorP(basicColor_)
+        scrollSelectionForm_.setButtonBasicColor(basicColor_)
         Dim item As ABTextItem = Nothing
         Dim stringComponent As ABStringComponent = Nothing
         If True Then
-        Dim index As Integer = scrollSelectionForm.size() - 1
+        Dim index As Integer = scrollSelectionForm_.size() - 1
         Do While index >= 0
-            item = CType(scrollSelectionForm.[get](index), ABTextItem)
+            item = CType(scrollSelectionForm_.[get](index), ABTextItem)
             stringComponent = item.getLabelStringComponent()
             If stringComponent IsNot Nothing Then
-                stringComponent.setForegroundBasicColor(basicColor)
+                stringComponent.setForegroundBasicColor(basicColor_)
             End If
         jcontinue1:
             index -= 1

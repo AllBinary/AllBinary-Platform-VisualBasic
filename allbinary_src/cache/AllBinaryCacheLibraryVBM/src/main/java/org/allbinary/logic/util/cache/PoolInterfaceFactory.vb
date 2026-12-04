@@ -27,8 +27,8 @@ Namespace AllBinary
         End Sub
     
 
-        Public Shared Overloads Function getInstance(ByVal cacheableInterfaceFactoryInterface As CacheableInterfaceFactoryInterface, ByVal poolType As PoolType, ByVal cachePolicy As CachePolicy) As PoolInterface
-        Throw JR.toThrow(New JException("No Such PoolType: " & JR.str(JR.toString(poolType))))
+        Public Shared Overloads Function getInstance(ByVal cacheableInterfaceFactoryInterface_ As CacheableInterfaceFactoryInterface, ByVal poolType_ As PoolType, ByVal cachePolicy_ As CachePolicy) As PoolInterface
+        Throw JR.toThrow(New JException("No Such PoolType: " & JR.str(JR.toString(poolType_))))
         End Function
     End Class
 

@@ -42,8 +42,8 @@ Namespace AllBinary
         End Sub
     
 
-        Public Sub New(ByVal transformInfoInterface As TransformInfoInterface)
-            MyBase.New(transformInfoInterface)
+        Public Sub New(ByVal transformInfoInterface_ As TransformInfoInterface)
+            MyBase.New(transformInfoInterface_)
             Me.jfields_DownloadableInventoryItemView()
         
         Me.f_request = CType(Me.getPageContext().getRequest(), HttpServletRequest)
@@ -51,8 +51,8 @@ Namespace AllBinary
         End Sub
     
 
-        Public Sub New(ByVal transformInfoInterface As TransformInfoInterface, ByVal empty As String)
-            MyBase.New(transformInfoInterface)
+        Public Sub New(ByVal transformInfoInterface_ As TransformInfoInterface, ByVal empty As String)
+            MyBase.New(transformInfoInterface_)
             Me.jfields_DownloadableInventoryItemView()
         
         Me.f_request = CType(Me.getPageContext().getRequest(), HttpServletRequest)
@@ -71,11 +71,11 @@ Namespace AllBinary
     
 
         Public Overridable Overloads Sub addDomNodeInterfaces()
-        Dim vector As BasicArrayList = New BasicArrayListD()
+        Dim vector_ As BasicArrayList = New BasicArrayListD()
         If Me.f_downloadableItem IsNot Nothing Then
-            vector.add(New DownloadableItemView(Me.f_downloadableItem))
+            vector_.add(New DownloadableItemView(Me.f_downloadableItem))
         End If
-        Me.addDomNodeInterface(New BasicItemView(Me.f_itemInterface, vector))
+        Me.addDomNodeInterface(New BasicItemView(Me.f_itemInterface, vector_))
         End Sub
     
 
@@ -107,11 +107,11 @@ Namespace AllBinary
         stringBuffer.append(fullPath)
         stringBuffer.append(fileName)
         Me.f_logUtil.putF("FileName: " & JR.str(fileName), Me, "processFile()")
-        Dim file As AbFile = AbFile.createAbFile(JR.toString(stringBuffer))
-        Me.f_logUtil.putF(file.getPath(), Me, "processFiles()")
-        file.createNewFile()
+        Dim file_ As AbFile = AbFile.createAbFile(JR.toString(stringBuffer))
+        Me.f_logUtil.putF(file_.getPath(), Me, "processFiles()")
+        file_.createNewFile()
         Dim byteArray As SByte() = fileItem.[get]()
-        FileUtil.getInstance().write(New ByteArrayInputStream(byteArray), file)
+        FileUtil.getInstance().write(New ByteArrayInputStream(byteArray), file_)
         End Sub
     
 
@@ -122,24 +122,24 @@ Namespace AllBinary
         stringBuffer.append(fullPath)
         stringBuffer.append(fileName)
         Me.f_logUtil.putF("FileName: " & JR.str(fileName), Me, "unzip()")
-        Dim file As AbFile = AbFile.createAbFile(JR.toString(stringBuffer))
-        Me.f_logUtil.putF(file.getPath(), Me, "unzip()")
-        ZipFileUtil.getInstance().unzip(fullPath, file, fileName)
+        Dim file_ As AbFile = AbFile.createAbFile(JR.toString(stringBuffer))
+        Me.f_logUtil.putF(file_.getPath(), Me, "unzip()")
+        ZipFileUtil.getInstance().unzip(fullPath, file_, fileName)
         End Sub
     
 
         Public Overloads Function getItemFilePath() As String
-        Dim storeFrontInterface As StoreFrontInterface = StoreFrontFactory.getInstance(Me.getWeblisketSession().getStoreName())
-        Dim filePathData As FilePathData = FilePathData.getInstance()
+        Dim storeFrontInterface_ As StoreFrontInterface = StoreFrontFactory.getInstance(Me.getWeblisketSession().getStoreName())
+        Dim filePathData_ As FilePathData = FilePathData.getInstance()
         Dim stringBuffer As StringMaker = New StringMaker()
         stringBuffer.append(URLGLOBALS.getWebappPath())
-        stringBuffer.append(storeFrontInterface.getCurrentHostNamePath())
+        stringBuffer.append(storeFrontInterface_.getCurrentHostNamePath())
         stringBuffer.append(Me.f_itemInterface.getCategory())
-        stringBuffer.appendchar(filePathData.f_SEPARATORCHAR)
+        stringBuffer.appendchar(filePathData_.f_SEPARATORCHAR)
         stringBuffer.append(Me.f_itemInterface.getId())
-        stringBuffer.appendchar(filePathData.f_SEPARATORCHAR)
+        stringBuffer.appendchar(filePathData_.f_SEPARATORCHAR)
         stringBuffer.append(Me.f_downloadableItem.getId())
-        stringBuffer.appendchar(filePathData.f_SEPARATORCHAR)
+        stringBuffer.appendchar(filePathData_.f_SEPARATORCHAR)
         Return JR.toString(stringBuffer)
         End Function
     

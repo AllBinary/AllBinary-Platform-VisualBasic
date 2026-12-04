@@ -56,7 +56,7 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Function getFontBitmap(ByVal filename As String, ByVal fontSize As Integer, ByVal cellSize As Integer, ByVal basicColor As BasicColor) As Image
+        Public Overridable Overloads Function getFontBitmap(ByVal filename As String, ByVal fontSize As Integer, ByVal cellSize As Integer, ByVal basicColor_ As BasicColor) As Image
         Throw JR.toThrow(New JRuntimeException())
         End Function
     
@@ -65,7 +65,7 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Function getFontBitmapGL(ByVal gl As GL10, ByVal filename As String, ByVal cellSize As Integer, ByVal basicColor As BasicColor) As Image
+        Public Overridable Overloads Function getFontBitmapGL(ByVal gl_ As GL10, ByVal filename As String, ByVal cellSize As Integer, ByVal basicColor_ As BasicColor) As Image
         Throw JR.toThrow(New JRuntimeException())
         End Function
     

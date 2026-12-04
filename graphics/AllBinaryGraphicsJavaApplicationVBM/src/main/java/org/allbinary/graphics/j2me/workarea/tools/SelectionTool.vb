@@ -42,13 +42,13 @@ Namespace AllBinary
         End Sub
     
 
-        Public Sub New(ByVal canvasJPanel As CanvasJPanel)
+        Public Sub New(ByVal canvasJPanel_ As CanvasJPanel)
             Me.jfields_SelectionTool()
-        Me.f_canvasJPanel = canvasJPanel
+        Me.f_canvasJPanel = canvasJPanel_
         End Sub
     
 
-        Public Overridable Overloads Sub setColor(ByVal color As Color)
+        Public Overridable Overloads Sub setColor(ByVal color_ As Color)
         End Sub
     
 
@@ -62,7 +62,7 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Sub setPointsInterface(ByVal points As Points)
+        Public Overridable Overloads Sub setPointsInterface(ByVal points_ As Points)
         End Sub
     
 
@@ -84,7 +84,7 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Sub setFulcrumPoint(ByVal point As GPoint)
+        Public Overridable Overloads Sub setFulcrumPoint(ByVal point_ As GPoint)
         End Sub
     
 
@@ -172,7 +172,7 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Function toDom(ByVal canvasDom As CanvasDom) As Node
+        Public Overridable Overloads Function toDom(ByVal canvasDom_ As CanvasDom) As Node
         Return Nothing
         End Function
     
@@ -182,7 +182,7 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Sub addPoint(ByVal point As GPoint)
+        Public Overridable Overloads Sub addPoint(ByVal point_ As GPoint)
         End Sub
     
 
@@ -196,57 +196,57 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Sub mouseClicked(ByVal mouseEvent As MouseEvent, ByVal xPixelsPerCell As Integer, ByVal yPixelsPerCell As Integer)
+        Public Overridable Overloads Sub mouseClicked(ByVal mouseEvent_ As MouseEvent, ByVal xPixelsPerCell As Integer, ByVal yPixelsPerCell As Integer)
         End Sub
     
 
-        Public Overridable Overloads Sub mouseMoved(ByVal mouseEvent As MouseEvent, ByVal xPixelsPerCell As Integer, ByVal yPixelsPerCell As Integer)
+        Public Overridable Overloads Sub mouseMoved(ByVal mouseEvent_ As MouseEvent, ByVal xPixelsPerCell As Integer, ByVal yPixelsPerCell As Integer)
         End Sub
     
 
-        Public Overridable Overloads Sub mouseEntered(ByVal mouseEvent As MouseEvent)
+        Public Overridable Overloads Sub mouseEntered(ByVal mouseEvent_ As MouseEvent)
         End Sub
     
 
-        Public Overridable Overloads Sub mouseExited(ByVal mouseEvent As MouseEvent)
+        Public Overridable Overloads Sub mouseExited(ByVal mouseEvent_ As MouseEvent)
         End Sub
     
 
-        Public Overridable Overloads Sub mousePressed(ByVal mouseEvent As MouseEvent, ByVal xPixelsPerCell As Integer, ByVal yPixelsPerCell As Integer)
+        Public Overridable Overloads Sub mousePressed(ByVal mouseEvent_ As MouseEvent, ByVal xPixelsPerCell As Integer, ByVal yPixelsPerCell As Integer)
         Me.f_logUtil.putF(Me.f_commonStrings.f_START, Me, MouseStrings.getInstance().f_MOUSE_PRESSED)
-        Me.f_startPoint = PointFactory.getInstance().createXY(mouseEvent.getX(), mouseEvent.getY())
+        Me.f_startPoint = PointFactory.getInstance().createXY(mouseEvent_.getX(), mouseEvent_.getY())
         Me.f_endPoint = Me.f_startPoint
         End Sub
     
 
-        Public Overridable Overloads Sub mouseReleased(ByVal mouseEvent As MouseEvent, ByVal xPixelsPerCell As Integer, ByVal yPixelsPerCell As Integer)
+        Public Overridable Overloads Sub mouseReleased(ByVal mouseEvent_ As MouseEvent, ByVal xPixelsPerCell As Integer, ByVal yPixelsPerCell As Integer)
         Me.f_logUtil.putF(Me.f_commonStrings.f_START, Me, MouseStrings.getInstance().f_MOUSE_RELEASED)
-        Me.f_endPoint = PointFactory.getInstance().createXY(mouseEvent.getX(), mouseEvent.getY())
+        Me.f_endPoint = PointFactory.getInstance().createXY(mouseEvent_.getX(), mouseEvent_.getY())
         Me.f_active = False
         Me.makeSelection()
         End Sub
     
 
-        Public Overridable Overloads Sub mouseDragged(ByVal mouseEvent As MouseEvent, ByVal xPixelsPerCell As Integer, ByVal yPixelsPerCell As Integer)
-        Me.f_endPoint = PointFactory.getInstance().createXY(mouseEvent.getX(), mouseEvent.getY())
+        Public Overridable Overloads Sub mouseDragged(ByVal mouseEvent_ As MouseEvent, ByVal xPixelsPerCell As Integer, ByVal yPixelsPerCell As Integer)
+        Me.f_endPoint = PointFactory.getInstance().createXY(mouseEvent_.getX(), mouseEvent_.getY())
         End Sub
     
 
-        Public Overridable Overloads Sub keyPressed(ByVal keyEvent As KeyEvent)
-        If keyEvent.getKeyCode() = keyEvent.f_VK_CONTROL Then
+        Public Overridable Overloads Sub keyPressed(ByVal keyEvent_ As KeyEvent)
+        If JR.same(keyEvent_.getKeyCode(), keyEvent_.f_VK_CONTROL) Then
             Me.f_controlIdDown = True
         End If
         End Sub
     
 
-        Public Overridable Overloads Sub keyReleased(ByVal keyEvent As KeyEvent)
-        If keyEvent.getKeyCode() = keyEvent.f_VK_CONTROL Then
+        Public Overridable Overloads Sub keyReleased(ByVal keyEvent_ As KeyEvent)
+        If JR.same(keyEvent_.getKeyCode(), keyEvent_.f_VK_CONTROL) Then
             Me.f_controlIdDown = False
         End If
         End Sub
     
 
-        Public Overridable Overloads Sub keyTyped(ByVal keyEvent As KeyEvent)
+        Public Overridable Overloads Sub keyTyped(ByVal keyEvent_ As KeyEvent)
         End Sub
     
 

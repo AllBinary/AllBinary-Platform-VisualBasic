@@ -36,20 +36,20 @@ Namespace AllBinary
         End Sub
     
 
-        Public Sub New(ByVal player As Player, ByVal repeatTime As Integer)
+        Public Sub New(ByVal player_ As Player, ByVal repeatTime As Integer)
             Me.jfields_PlayerComposite()
-        Me.f_player = player
+        Me.f_player = player_
         Me.f_timeElapsedHelper.f_delay = repeatTime
         End Sub
     
 
-        Public Overridable Overloads Sub addPlayerListener(ByVal playerListener As PlayerListener)
-        Me.f_player.addPlayerListener(playerListener)
+        Public Overridable Overloads Sub addPlayerListener(ByVal playerListener_ As PlayerListener)
+        Me.f_player.addPlayerListener(playerListener_)
         End Sub
     
 
-        Public Overridable Overloads Sub removePlayerListener(ByVal playerListener As PlayerListener)
-        Me.f_player.removePlayerListener(playerListener)
+        Public Overridable Overloads Sub removePlayerListener(ByVal playerListener_ As PlayerListener)
+        Me.f_player.removePlayerListener(playerListener_)
         End Sub
     
 
@@ -83,8 +83,8 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Sub setTimeBase(ByVal timeBase As TimeBase)
-        Call (CType(Me.f_player, TimeBaseInterface)).setTimeBase(timeBase)
+        Public Overridable Overloads Sub setTimeBase(ByVal timeBase_ As TimeBase)
+        Call (CType(Me.f_player, TimeBaseInterface)).setTimeBase(timeBase_)
         End Sub
     
 
@@ -187,8 +187,8 @@ Namespace AllBinary
     
 
         Public Overridable Overloads Sub setVolume(ByVal leftVolume As Integer, ByVal rightVolume As Integer)
-        Dim controllable2 As Controllable2 = (CType(Me.f_player, Controllable2))
-        controllable2.setVolume(leftVolume, rightVolume)
+        Dim controllable2_ As Controllable2 = (CType(Me.f_player, Controllable2))
+        controllable2_.setVolume(leftVolume, rightVolume)
         End Sub
     
 
@@ -258,14 +258,6 @@ Namespace AllBinary
 
         Private Sub jimpl_Player_removePlayerListener_14(ByVal jp0 As PlayerListener) Implements Player.removePlayerListener
             Me.removePlayerListener(jp0)
-        End Sub
-
-        Private Function jimpl_Player_getTimeBase_15() As TimeBase Implements Player.getTimeBase
-            Return Me.getTimeBase()
-        End Function
-
-        Private Sub jimpl_Player_setTimeBase_16(ByVal jp0 As TimeBase) Implements Player.setTimeBase
-            Me.setTimeBase(jp0)
         End Sub
     End Class
 

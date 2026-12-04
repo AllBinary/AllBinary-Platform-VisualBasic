@@ -32,9 +32,9 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Sub onInputMappingEvent(ByVal inputMappingEvent As InputMappingEvent)
+        Public Overridable Overloads Sub onInputMappingEvent(ByVal inputMappingEvent_ As InputMappingEvent)
         GameKeyCompleteMotionGestureInputEventFactory.getInstance().updateAll()
-        BasicTouchInputFactory.getInstance().updateAll(inputMappingEvent.getInputToGameKeyMapping())
+        BasicTouchInputFactory.getInstance().updateAll(inputMappingEvent_.getInputToGameKeyMapping())
         End Sub
 
         Private Sub jimpl_InputMappingEventListenerInterface_onInputMappingEvent_1(ByVal jp0 As InputMappingEvent) Implements InputMappingEventListenerInterface.onInputMappingEvent

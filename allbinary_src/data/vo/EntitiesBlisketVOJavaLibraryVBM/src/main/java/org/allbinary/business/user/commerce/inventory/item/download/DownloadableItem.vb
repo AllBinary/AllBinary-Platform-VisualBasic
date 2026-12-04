@@ -36,10 +36,10 @@ Namespace AllBinary
         Public f_retries As String
     
 
-        Public Sub New(ByVal id As String)
+        Public Sub New(ByVal id_ As String)
         Dim EMPTY_STRING As String = StringUtil.getInstance().f_EMPTY_STRING
         Me.f_id = New ProductIdGenerator().getNext()
-        Me.f_basicItemId = id
+        Me.f_basicItemId = id_
         Me.f_enabled = EntryData.getInstance().f_YES
         Me.f_system = "Java"
         Me.f_platform = "Android"
@@ -89,8 +89,8 @@ Namespace AllBinary
     
 
         Public Overridable Overloads Function toVector() As BasicArrayList
-        Dim calendar As Calendar = Calendar.getInstance()
-        Dim time As String = JR.toString(JR.boxLong(calendar.getTimeInMillis()))
+        Dim calendar_ As Calendar = Calendar.getInstance()
+        Dim time As String = JR.toString(JR.boxLong(calendar_.getTimeInMillis()))
         Dim values As BasicArrayList = New BasicArrayListD()
         values.add(Me.getId())
         values.add(Me.f_basicItemId)
@@ -126,8 +126,8 @@ Namespace AllBinary
         values.put(DownloadItemData.f_SIZE, JR.toString(Me.getSize()))
         values.put(DownloadItemData.f_VALID_TIME, JR.toString(Me.getValidTime()))
         values.put(DownloadItemData.f_RETRIES, Me.getRetries())
-        Dim calendar As Calendar = Calendar.getInstance()
-        Dim time As String = JString.newString(JR.toString(JR.boxLong(calendar.getTimeInMillis())))
+        Dim calendar_ As Calendar = Calendar.getInstance()
+        Dim time As String = JString.newString(JR.toString(JR.boxLong(calendar_.getTimeInMillis())))
         values.put(EntryData.getInstance().f_LASTMODIFIED, time)
         Return values
         End Function

@@ -22,7 +22,7 @@ Namespace AllBinary
 
     Public Interface CompleteMotionGestureInputEventListenerInterface
         Inherits EventListenerInterface
-        Overloads Sub onCompleteMotionGestureInputEvent(ByVal completeMotionGestureInputEvent As CompleteMotionGestureInputEvent)
+        Overloads Sub onCompleteMotionGestureInputEvent(ByVal completeMotionGestureInputEvent_ As CompleteMotionGestureInputEvent)
     End Interface
 
 End Namespace

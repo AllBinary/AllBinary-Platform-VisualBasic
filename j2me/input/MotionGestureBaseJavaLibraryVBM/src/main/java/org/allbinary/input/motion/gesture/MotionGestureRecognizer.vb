@@ -42,29 +42,29 @@ Namespace AllBinary
         End Sub
     
 
-        Public Sub New(ByVal id As Integer)
+        Public Sub New(ByVal id_ As Integer)
             Me.jfields_MotionGestureRecognizer()
-        Me.f_motionEventCircularPool = MotionEventCircularPool.createPool(id)
+        Me.f_motionEventCircularPool = MotionEventCircularPool.createPool(id_)
         Dim motionGesturesHandler As BasicEventHandler = New BasicEventHandler()
-        Dim movedMotionGesturesHandler As BasicEventHandler = motionGesturesHandler
-        Dim scrolledMotionGesturesHandler As BasicEventHandler = motionGesturesHandler
+        Dim movedMotionGesturesHandler_ As BasicEventHandler = motionGesturesHandler
+        Dim scrolledMotionGesturesHandler_ As BasicEventHandler = motionGesturesHandler
         Try
             motionGesturesHandler = BasicMotionGesturesHandler.getInstance()
-            movedMotionGesturesHandler = MovedMotionGesturesHandler.getInstance()
-            scrolledMotionGesturesHandler = ScrolledMotionGesturesHandler.getInstance()
+            movedMotionGesturesHandler_ = MovedMotionGesturesHandler.getInstance()
+            scrolledMotionGesturesHandler_ = ScrolledMotionGesturesHandler.getInstance()
         Catch jex1 As System.Exception
             Dim jt1 As Object = JR.throwable(jex1)
             If TypeOf jt1 Is JException Then
                 Dim e As JException = jt1
-            Dim commonStrings As CommonStrings = CommonStrings.getInstance()
-            Me.f_logUtil.put(commonStrings.f_EXCEPTION, Me, commonStrings.f_CONSTRUCTOR, e)
+            Dim commonStrings_ As CommonStrings = CommonStrings.getInstance()
+            Me.f_logUtil.put(commonStrings_.f_EXCEPTION, Me, commonStrings_.f_CONSTRUCTOR, e)
             Else
                 Throw
             End If
         End Try
         Me.f_motionGesturesHandler = CType(motionGesturesHandler, BasicMotionGesturesHandler)
-        Me.f_movedMotionGesturesHandler = movedMotionGesturesHandler
-        Me.f_scrolledMotionGesturesHandler = scrolledMotionGesturesHandler
+        Me.f_movedMotionGesturesHandler = movedMotionGesturesHandler_
+        Me.f_scrolledMotionGesturesHandler = scrolledMotionGesturesHandler_
         End Sub
     
 
@@ -104,8 +104,8 @@ Namespace AllBinary
         Dim gradient As Double = Me.f_line.getGradient()
         Dim absGradient As Double = CDbl(Me.f_j2seMath.abs(CSng(gradient)))
         Dim conf As MotionGestureConfiguration = MotionGestureConfigurationFactory.getInstance()
-        Dim touchMotionGestureFactory As TouchMotionGestureFactory = TouchMotionGestureFactory.getInstance()
-        Dim newMotionGesture As MotionGestureInput = touchMotionGestureFactory.f_NO_MOTION
+        Dim touchMotionGestureFactory_ As TouchMotionGestureFactory = TouchMotionGestureFactory.getInstance()
+        Dim newMotionGesture As MotionGestureInput = touchMotionGestureFactory_.f_NO_MOTION
         Dim diagonalToleranceHigher As Double = 12.0R
         Dim diagonalToleranceLower As Double = 12.0R
         If conf.isDiagonalMotionGestureAllowed() Then
@@ -114,29 +114,29 @@ Namespace AllBinary
         End If
         If absGradient > JMath.tan(JMath.toRadians(diagonalToleranceHigher)) Then
             If Me.f_line.getDeltaY() > 0 Then
-                newMotionGesture = touchMotionGestureFactory.f_UP
+                newMotionGesture = touchMotionGestureFactory_.f_UP
             Else
-                newMotionGesture = touchMotionGestureFactory.f_DOWN
+                newMotionGesture = touchMotionGestureFactory_.f_DOWN
             End If
         Else
             If absGradient < JMath.tan(JMath.toRadians(diagonalToleranceLower)) Then
                 If Me.f_line.getDeltaX() > 0 Then
-                    newMotionGesture = touchMotionGestureFactory.f_LEFT
+                    newMotionGesture = touchMotionGestureFactory_.f_LEFT
                 Else
-                    newMotionGesture = touchMotionGestureFactory.f_RIGHT
+                    newMotionGesture = touchMotionGestureFactory_.f_RIGHT
                 End If
             Else
                 If gradient > 0 Then
                     If Me.f_line.getDeltaX() > 0 Then
-                        newMotionGesture = touchMotionGestureFactory.f_DIAGONAL_UP_LEFT
+                        newMotionGesture = touchMotionGestureFactory_.f_DIAGONAL_UP_LEFT
                     Else
-                        newMotionGesture = touchMotionGestureFactory.f_DIAGONAL_DOWN_RIGHT
+                        newMotionGesture = touchMotionGestureFactory_.f_DIAGONAL_DOWN_RIGHT
                     End If
                 Else
                     If Me.f_line.getDeltaX() > 0 Then
-                        newMotionGesture = touchMotionGestureFactory.f_DIAGONAL_DOWN_LEFT
+                        newMotionGesture = touchMotionGestureFactory_.f_DIAGONAL_DOWN_LEFT
                     Else
-                        newMotionGesture = touchMotionGestureFactory.f_DIAGONAL_UP_RIGHT
+                        newMotionGesture = touchMotionGestureFactory_.f_DIAGONAL_UP_RIGHT
                     End If
                 End If
             End If
@@ -161,12 +161,12 @@ Namespace AllBinary
     
 
         Public Overridable Overloads Function processScrolledMotionEvent(ByVal current As GPoint, ByVal deviceId As Integer, ByVal button As Integer) As Boolean
-        Dim touchMotionGestureFactory As TouchMotionGestureFactory = TouchMotionGestureFactory.getInstance()
-        Dim newMotionGesture As MotionGestureInput = touchMotionGestureFactory.f_NO_MOTION
+        Dim touchMotionGestureFactory_ As TouchMotionGestureFactory = TouchMotionGestureFactory.getInstance()
+        Dim newMotionGesture As MotionGestureInput = touchMotionGestureFactory_.f_NO_MOTION
         If button > 0 Then
-            newMotionGesture = touchMotionGestureFactory.f_SCROLL_UP
+            newMotionGesture = touchMotionGestureFactory_.f_SCROLL_UP
         ElseIf button < 0 Then
-            newMotionGesture = touchMotionGestureFactory.f_SCROLL_DOWN
+            newMotionGesture = touchMotionGestureFactory_.f_SCROLL_DOWN
         End If
         Dim [event] As MotionGestureEvent = Me.f_motionEventCircularPool.getInstance(newMotionGesture)
         [event].setPreviousPoint(Me.f_previous)

@@ -24,8 +24,8 @@ Namespace AllBinary
         Inherits Control
     
 
-        Public Sub New(ByVal type As Type)
-            MyBase.New(type)
+        Public Sub New(ByVal type_ As Type)
+            MyBase.New(type_)
         
         End Sub
     End Class

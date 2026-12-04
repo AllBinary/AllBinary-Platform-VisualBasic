@@ -31,8 +31,8 @@ Namespace AllBinary
         End Sub
     
 
-        Public Sub New(ByVal image As Image, ByVal animationBehavior As AnimationBehavior)
-            MyBase.New(image, PrimitiveIntUtil.getArrayInstance(), animationBehavior)
+        Public Sub New(ByVal image_ As Image, ByVal animationBehavior_ As AnimationBehavior)
+            MyBase.New(image_, PrimitiveIntUtil.getArrayInstance(), animationBehavior_)
             Me.jfields_RightToLeftImageAnimation()
         
         Me.setFrame(Me.getSize() - 1)
@@ -63,8 +63,8 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overloads Overrides Sub paintXY(ByVal graphics As Graphics, ByVal x As Integer, ByVal y As Integer)
-        graphics.drawRegion(Me.getImage(), Me.f_startWidth, Me.getStartY(), Me.f_currentWidth, Me.getDrawHeight(), Sprite.f_TRANS_NONE, x + Me.f_startWidth, y, Me.f_anchor)
+        Public Overloads Overrides Sub paintXY(ByVal graphics_ As Graphics, ByVal x As Integer, ByVal y As Integer)
+        graphics_.drawRegion(Me.getImage(), Me.f_startWidth, Me.getStartY(), Me.f_currentWidth, Me.getDrawHeight(), Sprite.f_TRANS_NONE, x + Me.f_startWidth, y, Me.f_anchor)
         End Sub
     End Class
 

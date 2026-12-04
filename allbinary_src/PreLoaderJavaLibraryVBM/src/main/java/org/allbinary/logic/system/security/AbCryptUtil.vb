@@ -43,16 +43,16 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Function decrypt(ByVal inputStream As InputStream, ByVal key As String) As SByte()
-        Dim outputStream As ByteArrayOutputStream = Nothing
+        Public Overridable Overloads Function decrypt(ByVal inputStream_ As InputStream, ByVal key As String) As SByte()
+        Dim outputStream_ As ByteArrayOutputStream = Nothing
         Try
-            outputStream = CType(Me.f_streamUtil.[get](inputStream, New ByteArrayOutputStream(), New SByte((16384) - 1) {}), ByteArrayOutputStream)
-            Dim abCrypt As AbCrypt = New AbCrypt(KeySpecFactory.getInstance().f_DESEDE)
-            abCrypt.init(key)
-            Return abCrypt.decrypt(outputStream.toByteArray())
+            outputStream_ = CType(Me.f_streamUtil.[get](inputStream_, New ByteArrayOutputStream(), New SByte((16384) - 1) {}), ByteArrayOutputStream)
+            Dim abCrypt_ As AbCrypt = New AbCrypt(KeySpecFactory.getInstance().f_DESEDE)
+            abCrypt_.init(key)
+            Return abCrypt_.decrypt(outputStream_.toByteArray())
         Finally
-            Me.f_streamUtil.close(outputStream)
-            Me.f_streamUtil.close(inputStream)
+            Me.f_streamUtil.close(outputStream_)
+            Me.f_streamUtil.close(inputStream_)
         End Try
         End Function
     End Class

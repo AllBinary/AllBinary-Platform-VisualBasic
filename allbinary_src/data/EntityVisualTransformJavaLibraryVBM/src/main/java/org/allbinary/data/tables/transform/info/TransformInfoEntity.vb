@@ -37,14 +37,14 @@ Namespace AllBinary
         End Sub
     
 
-        Public Sub New(ByVal transformInfoObjectConfigGeneratorFactoryInterface As TransformInfoObjectConfigGeneratorFactoryInterface, ByVal transformInfoObjectConfigAndManipulatorFactoryInterface As TransformInfoObjectConfigAndManipulatorFactoryBase, ByVal transformInfoFactoryInterface As TransformInfoFactoryInterface)
+        Public Sub New(ByVal transformInfoObjectConfigGeneratorFactoryInterface_ As TransformInfoObjectConfigGeneratorFactoryInterface, ByVal transformInfoObjectConfigAndManipulatorFactoryInterface_ As TransformInfoObjectConfigAndManipulatorFactoryBase, ByVal transformInfoFactoryInterface_ As TransformInfoFactoryInterface)
             MyBase.New(New UserDbInitInfo())
             Me.jfields_TransformInfoEntity()
         
         Me.setTableName(Me.f_tableName)
-        Me.f_transformInfoObjectConfigGeneratorFactoryInterface = transformInfoObjectConfigGeneratorFactoryInterface
-        Me.f_transformInfoObjectConfigAndManipulatorFactoryInterface = transformInfoObjectConfigAndManipulatorFactoryInterface
-        Me.f_transformInfoFactoryInterface = transformInfoFactoryInterface
+        Me.f_transformInfoObjectConfigGeneratorFactoryInterface = transformInfoObjectConfigGeneratorFactoryInterface_
+        Me.f_transformInfoObjectConfigAndManipulatorFactoryInterface = transformInfoObjectConfigAndManipulatorFactoryInterface_
+        Me.f_transformInfoFactoryInterface = transformInfoFactoryInterface_
         End Sub
     
 
@@ -89,20 +89,20 @@ Namespace AllBinary
     
 
         Public Overridable Overloads Function [get](ByVal name As String, ByVal propertiesHashMap As HashMap, ByVal pageContext As PageContext) As TransformInfoInterface
-        Dim transformInfoData As TransformInfoData = TransformInfoData.getInstance()
+        Dim transformInfoData_ As TransformInfoData = TransformInfoData.getInstance()
         Dim keysAndValues As HashMap = StdUtil.getInstance().createHashMap()
-        keysAndValues.put(transformInfoData.f_NAME, name)
+        keysAndValues.put(transformInfoData_.f_NAME, name)
         Dim hashMap As HashMap = MyBase.getRow(keysAndValues)
         If hashMap IsNot Nothing Then
-            Dim anyType As Object = hashMap.[get](transformInfoData.f_OBJECTCONFIG)
+            Dim anyType As Object = hashMap.[get](transformInfoData_.f_OBJECTCONFIG)
             If anyType IsNot Nothing Then
-                Dim [string] As String = CType(anyType, String)
-                hashMap.put(transformInfoData.f_OBJECTCONFIG, JString.newString(Encoder.decode([string])))
+                Dim string_ As String = CType(anyType, String)
+                hashMap.put(transformInfoData_.f_OBJECTCONFIG, JString.newString(Encoder.decode(string_)))
             End If
-            Dim objectData As Object = hashMap.[get](transformInfoData.f_DATA)
+            Dim objectData As Object = hashMap.[get](transformInfoData_.f_DATA)
             If objectData IsNot Nothing Then
-                Dim [string] As String = CType(objectData, String)
-                hashMap.put(transformInfoData.f_DATA, JString.newString(Encoder.decode([string])))
+                Dim string_ As String = CType(objectData, String)
+                hashMap.put(transformInfoData_.f_DATA, JString.newString(Encoder.decode(string_)))
             End If
             Return Me.f_transformInfoFactoryInterface.getInstance(hashMap, propertiesHashMap, pageContext)
         Else
@@ -149,36 +149,36 @@ Namespace AllBinary
     
 
         Public Overloads Function createTableStatement() As String
-        Dim transformInfoData As TransformInfoData = TransformInfoData.getInstance()
+        Dim transformInfoData_ As TransformInfoData = TransformInfoData.getInstance()
         Dim stringBuffer As StringMaker = New StringMaker()
         stringBuffer.append(Me.f_sqlStrings.f_CREATE_TABLE)
         stringBuffer.append(Me.f_tableName)
         stringBuffer.append(Me.f_sqlStrings.f_START)
-        stringBuffer.append(transformInfoData.f_NAME)
+        stringBuffer.append(transformInfoData_.f_NAME)
         stringBuffer.append(Me.f_sqlTypeStrings.f_MAX_CHAR_COLUMN_NOT_NULL)
         stringBuffer.append(StoreFrontData.getInstance().f_NAME)
         stringBuffer.append(Me.f_sqlTypeStrings.f_MAX_CHAR_COLUMN_NOT_NULL)
-        stringBuffer.append(transformInfoData.f_OBJECTFILENAME)
+        stringBuffer.append(transformInfoData_.f_OBJECTFILENAME)
         stringBuffer.append(Me.f_sqlTypeStrings.f_MAX_CHAR_COLUMN_NOT_NULL)
-        stringBuffer.append(transformInfoData.f_OBJECT)
+        stringBuffer.append(transformInfoData_.f_OBJECT)
         stringBuffer.append(Me.f_sqlTypeStrings.f_BLOB_NOT_NULL)
-        stringBuffer.append(transformInfoData.f_OBJECTCONFIGFILENAME)
+        stringBuffer.append(transformInfoData_.f_OBJECTCONFIGFILENAME)
         stringBuffer.append(Me.f_sqlTypeStrings.f_MAX_CHAR_COLUMN_NOT_NULL)
-        stringBuffer.append(transformInfoData.f_OBJECTCONFIG)
+        stringBuffer.append(transformInfoData_.f_OBJECTCONFIG)
         stringBuffer.append(Me.f_sqlTypeStrings.f_BLOB_NOT_NULL)
-        stringBuffer.append(transformInfoData.f_TEMPLATEFILENAME)
+        stringBuffer.append(transformInfoData_.f_TEMPLATEFILENAME)
         stringBuffer.append(Me.f_sqlTypeStrings.f_MAX_CHAR_COLUMN_NOT_NULL)
-        stringBuffer.append(transformInfoData.f_TEMPLATE)
+        stringBuffer.append(transformInfoData_.f_TEMPLATE)
         stringBuffer.append(Me.f_sqlTypeStrings.f_BLOB_NOT_NULL)
-        stringBuffer.append(transformInfoData.f_DATAFILENAME)
+        stringBuffer.append(transformInfoData_.f_DATAFILENAME)
         stringBuffer.append(Me.f_sqlTypeStrings.f_MAX_CHAR_COLUMN_NOT_NULL)
-        stringBuffer.append(transformInfoData.f_DATA)
+        stringBuffer.append(transformInfoData_.f_DATA)
         stringBuffer.append(Me.f_sqlTypeStrings.f_BLOB_NOT_NULL)
         stringBuffer.append(EntryData.getInstance().f_LASTMODIFIED)
         stringBuffer.append(EntryData.getInstance().f_TIMECREATED)
         stringBuffer.append(Me.f_sqlTypeStrings.f_MAX_BIG_INT_UNSIGNED_NOT_NULL)
         stringBuffer.append(Me.f_sqlStrings.f_PRIMARY_KEY)
-        stringBuffer.append(transformInfoData.f_NAME)
+        stringBuffer.append(transformInfoData_.f_NAME)
         stringBuffer.append(Me.f_sqlStrings.f_END)
         Return JR.toString(stringBuffer)
         End Function

@@ -24,8 +24,8 @@ Namespace AllBinary
         Inherits AbSqlBasic
     
 
-        Public Sub New(ByVal databaseConnectionInfoInterface As DbConnectionInfo)
-            MyBase.New(databaseConnectionInfoInterface)
+        Public Sub New(ByVal databaseConnectionInfoInterface_ As DbConnectionInfo)
+            MyBase.New(databaseConnectionInfoInterface_)
         
         End Sub
     End Class

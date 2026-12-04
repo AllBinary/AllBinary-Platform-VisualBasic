@@ -30,8 +30,8 @@ Namespace AllBinary
         End Sub
     
 
-        Public Sub New(ByVal transformInfoInterface As TransformInfoInterface)
-            MyBase.New(transformInfoInterface)
+        Public Sub New(ByVal transformInfoInterface_ As TransformInfoInterface)
+            MyBase.New(transformInfoInterface_)
             Me.jfields_AddTaxValidationView()
         
         End Sub
@@ -40,12 +40,12 @@ Namespace AllBinary
         Public Overridable Overloads Function isValid() As Object
         Try
             Me.f_streetAddress = New StreetAddress(Me.getRequest())
-            Dim storeFrontInterface As StoreFrontInterface = StoreFrontFactory.getInstance(Me.getTransformInfoInterface().getStoreName())
-            Dim taxInterface As TaxModuleInterface = TaxFactory.getInstance().getInstance(Me.f_abeClientInformation, storeFrontInterface)
+            Dim storeFrontInterface_ As StoreFrontInterface = StoreFrontFactory.getInstance(Me.getTransformInfoInterface().getStoreName())
+            Dim taxInterface As TaxModuleInterface = TaxFactory.getInstance().getInstance(Me.f_abeClientInformation, storeFrontInterface_)
             If taxInterface Is Nothing Then
                 Return False
             End If
-            If JR.same(taxInterface.isValid(Me.f_streetAddress, storeFrontInterface), False) Then
+            If JR.same(taxInterface.isValid(Me.f_streetAddress, storeFrontInterface_), False) Then
                 Return False
             End If
             Dim billingAddressesEntity As ShippingAddressesEntity = New ShippingAddressesEntity(Me.getWeblisketSession().getUserName())
@@ -85,12 +85,12 @@ Namespace AllBinary
         Public Overridable Overloads Function validationInfo() As String
         Try
             Dim stringBuffer As StringMaker = New StringMaker()
-            Dim storeFrontInterface As StoreFrontInterface = StoreFrontFactory.getInstance(Me.getTransformInfoInterface().getStoreName())
-            Dim taxInterface As TaxModuleInterface = TaxFactory.getInstance().getInstance(Me.f_abeClientInformation, storeFrontInterface)
+            Dim storeFrontInterface_ As StoreFrontInterface = StoreFrontFactory.getInstance(Me.getTransformInfoInterface().getStoreName())
+            Dim taxInterface As TaxModuleInterface = TaxFactory.getInstance().getInstance(Me.f_abeClientInformation, storeFrontInterface_)
             If taxInterface Is Nothing Then
                 stringBuffer.append("Unable to Load Tax Component<br/>")
             Else
-                If JR.same(taxInterface.isValid(Me.f_streetAddress, storeFrontInterface), False) Then
+                If JR.same(taxInterface.isValid(Me.f_streetAddress, storeFrontInterface_), False) Then
                     stringBuffer.append("Unable to validate address with Tax Component<br/>")
                 End If
             End If
@@ -130,7 +130,7 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Function toValidationInfoNode(ByVal document As Document) As Node
+        Public Overridable Overloads Function toValidationInfoNode(ByVal document_ As Document) As Node
         Return Nothing
         End Function
     

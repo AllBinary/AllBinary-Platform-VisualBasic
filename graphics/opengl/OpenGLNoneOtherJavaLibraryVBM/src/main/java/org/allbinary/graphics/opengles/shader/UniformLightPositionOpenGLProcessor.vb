@@ -24,11 +24,11 @@ Namespace AllBinary
         Inherits OpenGLObject3dProcessor
     
 
-        Public Sub New(ByVal shaderComposite As ShaderComposite, ByVal handleIndex As Integer)
+        Public Sub New(ByVal shaderComposite_ As ShaderComposite, ByVal handleIndex As Integer)
         End Sub
     
 
-        Public Overloads Overrides Sub process(ByVal gl As GL10, ByVal unused As Object)
+        Public Overloads Overrides Sub process(ByVal gl_ As GL10, ByVal unused As Object)
         End Sub
     End Class
 

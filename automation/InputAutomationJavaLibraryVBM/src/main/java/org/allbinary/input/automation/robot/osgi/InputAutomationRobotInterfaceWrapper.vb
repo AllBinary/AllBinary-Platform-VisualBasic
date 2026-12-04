@@ -24,8 +24,8 @@ Namespace AllBinary
         Public f_inputRobotInterface As InputRobotInterface
     
 
-        Public Sub New(ByVal inputRobotInterface As InputRobotInterface)
-        Me.setInputRobotInterface(inputRobotInterface)
+        Public Sub New(ByVal inputRobotInterface_ As InputRobotInterface)
+        Me.setInputRobotInterface(inputRobotInterface_)
         End Sub
     
 
@@ -34,8 +34,8 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Sub setInputRobotInterface(ByVal inputRobotInterface As InputRobotInterface)
-        Me.f_inputRobotInterface = inputRobotInterface
+        Public Overridable Overloads Sub setInputRobotInterface(ByVal inputRobotInterface_ As InputRobotInterface)
+        Me.f_inputRobotInterface = inputRobotInterface_
         End Sub
     End Class
 

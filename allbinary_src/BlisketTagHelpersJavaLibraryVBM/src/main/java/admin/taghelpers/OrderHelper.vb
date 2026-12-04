@@ -50,29 +50,29 @@ Namespace AllBinary
         Public Overridable Overloads Function setPaymentGateway() As Object
         Try
             Dim paymentGatewayBoolean As Object = False
-            Dim orderInterface As OrderInterface = Me.f_weblisketSession.getOrder()
+            Dim orderInterface_ As OrderInterface = Me.f_weblisketSession.getOrder()
             Dim requestPaymentGateway As String = CType(Me.f_request.getParameter(JR.toString(PaymentGatewayData.f_NAME)), String)
             If Not (StringValidationUtil.getInstance().isEmpty(requestPaymentGateway)) Then
                 Me.f_weblisketSession.setPaymentMethod(requestPaymentGateway)
-                orderInterface.setPaymentMethod(requestPaymentGateway)
+                orderInterface_.setPaymentMethod(requestPaymentGateway)
                 paymentGatewayBoolean = True
             End If
-            Dim paymentGatewayEntityInterface As PaymentGatewayEntity = CType(PaymentGatewayEntityFactory.getInstance(), PaymentGatewayEntity)
-            Dim paymentTypeVector As BasicArrayList = paymentGatewayEntityInterface.findPaymentTypeVectorByStore(Me.f_weblisketSession.getStoreName())
+            Dim paymentGatewayEntityInterface_ As PaymentGatewayEntity = CType(PaymentGatewayEntityFactory.getInstance(), PaymentGatewayEntity)
+            Dim paymentTypeVector As BasicArrayList = paymentGatewayEntityInterface_.findPaymentTypeVectorByStore(Me.f_weblisketSession.getStoreName())
             If paymentTypeVector.size() = 1 Then
                 Dim paymentType As BasicPaymentType = CType(paymentTypeVector.[get](0), BasicPaymentType)
-                Dim paymentGatewayInterface As PaymentGatewayInterface = CType(paymentGatewayEntityInterface.getPaymentGatewayInterface(Me.f_weblisketSession.getStoreName(), paymentType), PaymentGatewayInterface)
-                Dim paymentGateway As String = paymentGatewayInterface.getName()
+                Dim paymentGatewayInterface_ As PaymentGatewayInterface = CType(paymentGatewayEntityInterface_.getPaymentGatewayInterface(Me.f_weblisketSession.getStoreName(), paymentType), PaymentGatewayInterface)
+                Dim paymentGateway As String = paymentGatewayInterface_.getName()
                 Me.f_weblisketSession.setPaymentMethod(paymentGateway)
-                orderInterface.setPaymentMethod(paymentGateway)
+                orderInterface_.setPaymentMethod(paymentGateway)
                 paymentGatewayBoolean = True
             End If
             If LogConfigTypes.f_LOGGING.contains(LogConfigTypeFactory.getInstance().f_SQLTAGS) Then
                 Dim stringBuffer As StringMaker = New StringMaker()
                 stringBuffer.append("Successfully set PaymentGateway Order: ")
-                stringBuffer.append(orderInterface.getId())
+                stringBuffer.append(orderInterface_.getId())
                 stringBuffer.append(" to: ")
-                stringBuffer.append(orderInterface.getPaymentMethod())
+                stringBuffer.append(orderInterface_.getPaymentMethod())
                 Me.f_logUtil.putF(JR.toString(stringBuffer), Me, "setPaymentGateway()")
             End If
             Return paymentGatewayBoolean
@@ -84,11 +84,11 @@ Namespace AllBinary
                 Dim stringBuffer As StringMaker = New StringMaker()
                 stringBuffer.append("Failed to set PaymentGateway for Order: ")
                 Try
-                    Dim orderInterface As OrderInterface = Me.f_weblisketSession.getOrder()
-                    If orderInterface IsNot Nothing Then
-                        stringBuffer.append(orderInterface.getId())
+                    Dim orderInterface_ As OrderInterface = Me.f_weblisketSession.getOrder()
+                    If orderInterface_ IsNot Nothing Then
+                        stringBuffer.append(orderInterface_.getId())
                         stringBuffer.append(" to: ")
-                        stringBuffer.append(orderInterface.getPaymentMethod())
+                        stringBuffer.append(orderInterface_.getPaymentMethod())
                     End If
                 Catch jex2 As System.Exception
                     Dim jt2 As Object = JR.throwable(jex2)
@@ -111,9 +111,9 @@ Namespace AllBinary
 
         Public Overridable Overloads Function process() As String
         Try
-            Dim order As OrderInterface = Me.f_weblisketSession.getOrder()
-            order.setStoreName(Me.f_storeFrontInterface.getName())
-            Dim result As String = OrderProcessorUtil.getInstance().process(Me.f_weblisketSession.getUserName(), CType(order, Order))
+            Dim order_ As OrderInterface = Me.f_weblisketSession.getOrder()
+            order_.setStoreName(Me.f_storeFrontInterface.getName())
+            Dim result As String = OrderProcessorUtil.getInstance().process(Me.f_weblisketSession.getUserName(), CType(order_, Order))
             If LogConfigTypes.f_LOGGING.contains(LogConfigTypeFactory.getInstance().f_SQLTAGS) Then
                 Me.f_logUtil.putF("Successfully Processed Order: " & JR.str(result), Me, "processOrder()")
             End If

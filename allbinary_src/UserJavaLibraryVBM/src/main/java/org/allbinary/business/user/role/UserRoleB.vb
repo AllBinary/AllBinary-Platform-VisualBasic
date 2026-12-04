@@ -44,9 +44,9 @@ Namespace AllBinary
             If True Then
             Dim index As Integer = 0
             Do While index < size
-                Dim userRole As UserRole = CType(roleVector.[get](index), UserRole)
-                If JString.compareTo(role, JR.toString(userRole)) = 0 Then
-                    Return userRole
+                Dim userRole_ As UserRole = CType(roleVector.[get](index), UserRole)
+                If JString.compareTo(role, JR.toString(userRole_)) = 0 Then
+                    Return userRole_
                 End If
             jcontinue1:
                 index += 1

@@ -30,25 +30,25 @@ Namespace AllBinary
         End Sub
     
 
-        Public Sub New(ByVal transformInfoInterface As TransformInfoInterface)
-            MyBase.New(transformInfoInterface)
+        Public Sub New(ByVal transformInfoInterface_ As TransformInfoInterface)
+            MyBase.New(transformInfoInterface_)
             Me.jfields_MiniBasketView()
         
         End Sub
     
 
-        Public Overridable Overloads Function toXmlNode(ByVal document As Document) As Node
+        Public Overridable Overloads Function toXmlNode(ByVal document_ As Document) As Node
         Try
-            Dim basketInterface As BasketInterface = Me.getWeblisketSession().getOrder().getBasket()
-            Dim basketNode As Node = document.createElement(BasketData.f_BASKET)
-            Dim totalNumberNode As Node = document.createElement(SearchData.f_TOTAL_NUMBER_ITEMS)
-            Dim totalNumberTextNode As Node = document.createTextNode(JR.toString(basketInterface.getNumberOfItems()))
+            Dim basketInterface_ As BasketInterface = Me.getWeblisketSession().getOrder().getBasket()
+            Dim basketNode As Node = document_.createElement(BasketData.f_BASKET)
+            Dim totalNumberNode As Node = document_.createElement(SearchData.f_TOTAL_NUMBER_ITEMS)
+            Dim totalNumberTextNode As Node = document_.createTextNode(JR.toString(basketInterface_.getNumberOfItems()))
             totalNumberNode.appendChild(totalNumberTextNode)
-            Dim totalWeightNode As Node = document.createElement(BasketData.f_TOTALWEIGHT)
-            Dim totalWeightTextNode As Node = document.createTextNode(JString.toString(basketInterface.getTotalWeight()))
+            Dim totalWeightNode As Node = document_.createElement(BasketData.f_TOTALWEIGHT)
+            Dim totalWeightTextNode As Node = document_.createTextNode(JString.toString(basketInterface_.getTotalWeight()))
             totalWeightNode.appendChild(totalWeightTextNode)
-            Dim subTotalNode As Node = document.createElement(BasketData.f_SUBTOTAL)
-            Dim subTotalTextNode As Node = document.createTextNode(JR.toString(basketInterface.getSubTotal()))
+            Dim subTotalNode As Node = document_.createElement(BasketData.f_SUBTOTAL)
+            Dim subTotalTextNode As Node = document_.createTextNode(JR.toString(basketInterface_.getSubTotal()))
             subTotalNode.appendChild(subTotalTextNode)
             basketNode.appendChild(totalNumberNode)
             basketNode.appendChild(totalWeightNode)

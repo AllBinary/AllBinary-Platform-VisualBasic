@@ -34,10 +34,10 @@ Namespace AllBinary
         Public f_player As Player
     
 
-        Public Sub New(ByVal animationInterface As Animation, ByVal movieIndexedAnimationInterface As IndexedAnimation, ByVal player As Player, ByVal captionDx As Integer, ByVal captionDy As Integer, ByVal dx As Integer, ByVal dy As Integer, ByVal time As Integer, ByVal animationBehavior As AnimationBehavior)
-            MyBase.New(animationBehavior)
+        Public Sub New(ByVal animationInterface_ As Animation, ByVal movieIndexedAnimationInterface As IndexedAnimation, ByVal player_ As Player, ByVal captionDx As Integer, ByVal captionDy As Integer, ByVal dx As Integer, ByVal dy As Integer, ByVal time As Integer, ByVal animationBehavior_ As AnimationBehavior)
+            MyBase.New(animationBehavior_)
         
-        Me.f_animationInterface = animationInterface
+        Me.f_animationInterface = animationInterface_
         Me.f_movieIndexedAnimationInterface = movieIndexedAnimationInterface
         Me.f_captionDx = captionDx
         Me.f_captionDy = captionDy
@@ -47,7 +47,7 @@ Namespace AllBinary
         Me.f_END_EVENT = New AllBinaryEventObject(Me)
         Dim timePerFrame As Integer = Me.f_time \ Me.getSize()
         Me.f_timeDelayHelper = New TimeDelayHelper(timePerFrame)
-        Me.f_player = player
+        Me.f_player = player_
         Me.f_player.start()
         End Sub
     
@@ -100,15 +100,15 @@ Namespace AllBinary
         End Function
     
 
-        Public Overloads Overrides Sub paintXY(ByVal graphics As Graphics, ByVal x As Integer, ByVal y As Integer)
-        Me.f_animationInterface.paintXY(graphics, x + Me.f_captionDx, y + Me.f_captionDy)
-        Me.f_movieIndexedAnimationInterface.paintXY(graphics, (x + Me.f_captionDx) + Me.f_dx, (y + Me.f_captionDy) + Me.f_dy)
+        Public Overloads Overrides Sub paintXY(ByVal graphics_ As Graphics, ByVal x As Integer, ByVal y As Integer)
+        Me.f_animationInterface.paintXY(graphics_, x + Me.f_captionDx, y + Me.f_captionDy)
+        Me.f_movieIndexedAnimationInterface.paintXY(graphics_, (x + Me.f_captionDx) + Me.f_dx, (y + Me.f_captionDy) + Me.f_dy)
         End Sub
     
 
-        Public Overloads Overrides Sub paintThreedXYZ(ByVal graphics As Graphics, ByVal x As Integer, ByVal y As Integer, ByVal z As Integer)
-        Me.f_animationInterface.paintThreedXYZ(graphics, x + Me.f_captionDx, y + Me.f_captionDy, z)
-        Me.f_movieIndexedAnimationInterface.paintThreedXYZ(graphics, (x + Me.f_captionDx) + Me.f_dx, (y + Me.f_captionDy) + Me.f_dy, z)
+        Public Overloads Overrides Sub paintThreedXYZ(ByVal graphics_ As Graphics, ByVal x As Integer, ByVal y As Integer, ByVal z As Integer)
+        Me.f_animationInterface.paintThreedXYZ(graphics_, x + Me.f_captionDx, y + Me.f_captionDy, z)
+        Me.f_movieIndexedAnimationInterface.paintThreedXYZ(graphics_, (x + Me.f_captionDx) + Me.f_dx, (y + Me.f_captionDy) + Me.f_dy, z)
         End Sub
     End Class
 

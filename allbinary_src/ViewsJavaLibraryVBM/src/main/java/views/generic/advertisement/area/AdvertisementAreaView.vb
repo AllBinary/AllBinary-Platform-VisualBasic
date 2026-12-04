@@ -31,18 +31,18 @@ Namespace AllBinary
         End Sub
     
 
-        Public Sub New(ByVal transformInfoInterface As TransformInfoInterface)
-            MyBase.New(transformInfoInterface)
+        Public Sub New(ByVal transformInfoInterface_ As TransformInfoInterface)
+            MyBase.New(transformInfoInterface_)
             Me.jfields_AdvertisementAreaView()
         
         Me.f_advertisementAreaName = CType(Me.getPropertiesHashMap().[get](AdvertisementAreaData.getInstance().f_NAME), String)
         End Sub
     
 
-        Public Overridable Overloads Function toXmlNode(ByVal document As Document) As Node
+        Public Overridable Overloads Function toXmlNode(ByVal document_ As Document) As Node
         Try
-            Dim advertisementAreasEntityInterface As AdvertisementAreasEntityInterface = AdvertisementAreasEntityFactory.getInstance()
-            Dim advertisementAreaInterface As AdvertisementAreaInterface = advertisementAreasEntityInterface.[get](Me.getTransformInfoInterface().getStoreName(), Me.f_advertisementAreaName)
+            Dim advertisementAreasEntityInterface_ As AdvertisementAreasEntityInterface = AdvertisementAreasEntityFactory.getInstance()
+            Dim advertisementAreaInterface_ As AdvertisementAreaInterface = advertisementAreasEntityInterface_.[get](Me.getTransformInfoInterface().getStoreName(), Me.f_advertisementAreaName)
             Return Nothing
         Catch jex1 As System.Exception
             Dim jt1 As Object = JR.throwable(jex1)

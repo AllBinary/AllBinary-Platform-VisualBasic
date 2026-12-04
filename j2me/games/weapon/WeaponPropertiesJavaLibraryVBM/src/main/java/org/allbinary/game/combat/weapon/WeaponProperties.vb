@@ -49,8 +49,8 @@ Namespace AllBinary
             Me.jfields_WeaponProperties()
         If ((speed < Me.f_MAX) AndAlso (speed <> 0L)) AndAlso (Not (WeaponProperties.f_messageSent)) Then
             Dim MESSAGE As String = "Danger Danger Danger: Speed probably to slow if using 1 degree calculations as velocity for a single axis could be below 1024: "
-            Dim commonStrings As CommonStrings = CommonStrings.getInstance()
-            PreLogUtil.put(JR.toString(New StringMaker().append(MESSAGE).appendlong(speed)), Me, commonStrings.f_CONSTRUCTOR)
+            Dim commonStrings_ As CommonStrings = CommonStrings.getInstance()
+            PreLogUtil.put(JR.toString(New StringMaker().append(MESSAGE).appendlong(speed)), Me, commonStrings_.f_CONSTRUCTOR)
             WeaponProperties.f_messageSent = True
         End If
         Me.setReloadTime(reloadTime)

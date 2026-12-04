@@ -62,19 +62,19 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Sub addInput(ByVal htmlInput As HtmlInput)
-        Me.f_inputs.add(htmlInput)
+        Public Overridable Overloads Sub addInput(ByVal htmlInput_ As HtmlInput)
+        Me.f_inputs.add(htmlInput_)
         End Sub
     
 
-        Public Overridable Overloads Sub addTable(ByVal htmlTable As HtmlTable)
-        Me.f_inputs.add(htmlTable)
+        Public Overridable Overloads Sub addTable(ByVal htmlTable_ As HtmlTable)
+        Me.f_inputs.add(htmlTable_)
         End Sub
     
 
         Public Overrides Function ToString() As String
-        Dim stringUtil As StringUtil = StringUtil.getInstance()
-        Dim result As String = stringUtil.f_EMPTY_STRING
+        Dim stringUtil_ As StringUtil = StringUtil.getInstance()
+        Dim result As String = stringUtil_.f_EMPTY_STRING
         Dim inputArray As Object() = Me.f_inputs.toArray()
         Dim inputSize As Integer = inputArray.Length
         result = Me.f_FORMBEGIN

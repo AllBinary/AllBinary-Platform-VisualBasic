@@ -25,8 +25,8 @@ Namespace AllBinary
         Public f_midlet As MIDlet
     
 
-        Public Sub New(ByVal midlet As MIDlet)
-        Me.f_midlet = midlet
+        Public Sub New(ByVal midlet_ As MIDlet)
+        Me.f_midlet = midlet_
         End Sub
     
 

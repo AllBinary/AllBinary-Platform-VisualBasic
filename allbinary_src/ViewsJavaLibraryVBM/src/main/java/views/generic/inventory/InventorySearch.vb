@@ -34,19 +34,19 @@ Namespace AllBinary
         End Sub
     
 
-        Public Sub New(ByVal searchRequest As SearchRequest)
+        Public Sub New(ByVal searchRequest_ As SearchRequest)
             MyBase.New()
             Me.jfields_InventorySearch()
         
-        Me.f_searchRequest = searchRequest
+        Me.f_searchRequest = searchRequest_
         End Sub
     
 
         Public Overridable Overloads Function searchSingleStaticPage() As String
         Try
             Dim storeFront As StoreFrontInterface = Me.f_searchRequest.getStoreFront()
-            Dim searchParams As SearchParams = Me.f_searchRequest.getParams()
-            Dim columnValueHashMap As HashMap = searchParams.[get]()
+            Dim searchParams_ As SearchParams = Me.f_searchRequest.getParams()
+            Dim columnValueHashMap As HashMap = searchParams_.[get]()
             Dim file As String = New StaticPagesEntity().getFile(storeFront.getName(), New Replace("-", CommonSeps.getInstance().f_SPACE).all(CType(columnValueHashMap.[get](Me.f_basicItemData.f_KEYWORDS), String)))
             If StringValidationUtil.getInstance().isEmpty(file) Then
                 Return Nothing
@@ -97,16 +97,16 @@ Namespace AllBinary
     
 
         Public Overridable Overloads Function search() As String()
-        Dim abeClientInformation As AbeClientInformationInterface = ServiceClientInformationInterfaceFactory.getInstance()
-        Dim inventorySearchUtil As InventorySearchUtil = InventorySearchUtil.getInstance()
-        Dim vector As BasicArrayList = inventorySearchUtil.getBasicItemIdColumn(Me.f_searchRequest)
-        Return inventorySearchUtil.search(abeClientInformation, Me.f_searchRequest, vector)
+        Dim abeClientInformation_ As AbeClientInformationInterface = ServiceClientInformationInterfaceFactory.getInstance()
+        Dim inventorySearchUtil_ As InventorySearchUtil = InventorySearchUtil.getInstance()
+        Dim vector As BasicArrayList = inventorySearchUtil_.getBasicItemIdColumn(Me.f_searchRequest)
+        Return inventorySearchUtil_.search(abeClientInformation_, Me.f_searchRequest, vector)
         End Function
     
 
         Public Overridable Overloads Function getProduct(ByVal product As String) As String
-        Dim abeClientInformation As AbeClientInformationInterface = ServiceClientInformationInterfaceFactory.getInstance()
-        Return InventorySearchProductUtil.getInstance().getProduct(abeClientInformation, Me.f_searchRequest, product)
+        Dim abeClientInformation_ As AbeClientInformationInterface = ServiceClientInformationInterfaceFactory.getInstance()
+        Return InventorySearchProductUtil.getInstance().getProduct(abeClientInformation_, Me.f_searchRequest, product)
         End Function
 
         Private Function jimpl_InventoryViewSearchInterface_searchSingleStaticPage_1() As String Implements InventoryViewSearchInterface.searchSingleStaticPage

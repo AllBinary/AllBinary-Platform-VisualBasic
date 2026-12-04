@@ -47,11 +47,11 @@ Namespace AllBinary
     
 
         Public Overridable Overloads Function getInstance(ByVal itemName As String) As GraphicsItemInterfaceFactoryInterface
-        Dim graphicsItemInterfaceFactoryInterface As GraphicsItemInterfaceFactoryInterface = CType(Me.f_graphicItems.[get](itemName), GraphicsItemInterfaceFactoryInterface)
-        If graphicsItemInterfaceFactoryInterface Is Nothing Then
-            graphicsItemInterfaceFactoryInterface = Me.f_DEFAULT
+        Dim graphicsItemInterfaceFactoryInterface_ As GraphicsItemInterfaceFactoryInterface = CType(Me.f_graphicItems.[get](itemName), GraphicsItemInterfaceFactoryInterface)
+        If graphicsItemInterfaceFactoryInterface_ Is Nothing Then
+            graphicsItemInterfaceFactoryInterface_ = Me.f_DEFAULT
         End If
-        Return graphicsItemInterfaceFactoryInterface
+        Return graphicsItemInterfaceFactoryInterface_
         End Function
     
 

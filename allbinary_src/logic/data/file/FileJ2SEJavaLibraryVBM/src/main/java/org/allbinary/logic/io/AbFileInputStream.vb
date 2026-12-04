@@ -30,13 +30,13 @@ Namespace AllBinary
         End Sub
     
 
-        Public Shared Overloads Function createFromAbFile(ByVal file As AbFile) As AbFileInputStream
-        Return New AbFileInputStream(AbFileNativeUtil.[get](file).getPath())
+        Public Shared Overloads Function createFromAbFile(ByVal file_ As AbFile) As AbFileInputStream
+        Return New AbFileInputStream(AbFileNativeUtil.[get](file_).getPath())
         End Function
     
 
-        Public Shared Overloads Function createFromFile(ByVal file As File) As AbFileInputStream
-        Return New AbFileInputStream(file.getPath())
+        Public Shared Overloads Function createFromFile(ByVal file_ As File) As AbFileInputStream
+        Return New AbFileInputStream(file_.getPath())
         End Function
     End Class
 

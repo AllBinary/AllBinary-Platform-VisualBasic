@@ -32,13 +32,13 @@ Namespace AllBinary
     
 
         Public Overridable Overloads Sub addPlayer(ByVal playerInputId As Integer)
-        Dim analogLocationInput As AnalogLocationInput = AnalogLocationInput.f_NULL_ANALOG_LOCATION_INPUT
+        Dim analogLocationInput_ As AnalogLocationInput = AnalogLocationInput.f_NULL_ANALOG_LOCATION_INPUT
         If playerInputId < Me.f_list.size() Then
-            analogLocationInput = CType(Me.f_list.[get](playerInputId), AnalogLocationInput)
+            analogLocationInput_ = CType(Me.f_list.[get](playerInputId), AnalogLocationInput)
         End If
-        If JR.same(analogLocationInput, AnalogLocationInput.f_NULL_ANALOG_LOCATION_INPUT) Then
-            analogLocationInput = New AnalogLocationInput(playerInputId)
-            Me.f_list.add(analogLocationInput)
+        If JR.same(analogLocationInput_, AnalogLocationInput.f_NULL_ANALOG_LOCATION_INPUT) Then
+            analogLocationInput_ = New AnalogLocationInput(playerInputId)
+            Me.f_list.add(analogLocationInput_)
         End If
         End Sub
     

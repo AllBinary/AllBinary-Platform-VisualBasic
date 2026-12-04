@@ -44,16 +44,16 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Sub [set](ByVal unitLayer As UnitLayer, ByVal ownerAdvancedRTSGameLayer As AdvancedRTSGameLayer)
+        Public Overridable Overloads Sub [set](ByVal unitLayer_ As UnitLayer, ByVal ownerAdvancedRTSGameLayer As AdvancedRTSGameLayer)
         Try
             Dim list As BasicArrayList = ownerAdvancedRTSGameLayer.getWaypointBehavior().getOwnedWaypointList()
-            Dim unitWaypointBehavior As UnitWaypointBehavior = CType(unitLayer.getWaypointBehavior(), UnitWaypointBehavior)
+            Dim unitWaypointBehavior_ As UnitWaypointBehavior = CType(unitLayer_.getWaypointBehavior(), UnitWaypointBehavior)
             If True Then
             Dim index As Integer = list.size() - 1
             Do While index >= 0
                 Dim ownedWaypointLayer As RTSLayer = CType(list.[get](index), RTSLayer)
                 Me.f_WAYPOINT_EVENT.setRtsLayer(ownedWaypointLayer)
-                unitWaypointBehavior.onWaypointEvent(Me.f_WAYPOINT_EVENT)
+                unitWaypointBehavior_.onWaypointEvent(Me.f_WAYPOINT_EVENT)
             jcontinue1:
                 index -= 1
             Loop
@@ -62,14 +62,14 @@ Namespace AllBinary
             Dim waypointLayer As PathFindingLayerInterface = PrimaryWaypointHelper.getInstance().getWaypointLayer()
             If Not JR.same(waypointLayer, NullPathFindingLayer.f_NULL_PATH_FINDING_LAYER) Then
                 Me.f_WAYPOINT_EVENT.setRtsLayer(waypointLayer)
-                unitWaypointBehavior.onWaypointEvent(Me.f_WAYPOINT_EVENT)
+                unitWaypointBehavior_.onWaypointEvent(Me.f_WAYPOINT_EVENT)
             End If
         Catch jex1 As System.Exception
             Dim jt1 As Object = JR.throwable(jex1)
             If TypeOf jt1 Is JException Then
                 Dim e As JException = jt1
-            Dim commonStrings As CommonStrings = CommonStrings.getInstance()
-            Me.f_logUtil.put(commonStrings.f_EXCEPTION, Me, "set", e)
+            Dim commonStrings_ As CommonStrings = CommonStrings.getInstance()
+            Me.f_logUtil.put(commonStrings_.f_EXCEPTION, Me, "set", e)
             Else
                 Throw
             End If

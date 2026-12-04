@@ -31,9 +31,9 @@ Namespace AllBinary
         End Sub
     
 
-        Public Shared Overloads Sub shutdown(ByVal soundsFactoryInterface As SoundsFactoryInterface)
-        Dim logUtil As LogUtil = LogUtil.getInstance()
-        logUtil.putF("No Media Shutdown for Android Process", AllBinaryMediaManagerShutdown.f_instance, "shutdown")
+        Public Shared Overloads Sub shutdown(ByVal soundsFactoryInterface_ As SoundsFactoryInterface)
+        Dim logUtil_ As LogUtil = LogUtil.getInstance()
+        logUtil_.putF("No Media Shutdown for Android Process", AllBinaryMediaManagerShutdown.f_instance, "shutdown")
         End Sub
     End Class
 

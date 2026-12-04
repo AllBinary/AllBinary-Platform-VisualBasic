@@ -57,15 +57,15 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Sub init(ByVal simpleTiledLayer As SimpleTiledLayer)
+        Public Overridable Overloads Sub init(ByVal simpleTiledLayer_ As SimpleTiledLayer)
         Me.f_paintSimpleTiledLayer = Me.f_ALL_VISIBLE_TILEDLAYER
         Me.f_currentIndex = 0
-        Dim rows As Integer = simpleTiledLayer.getRows()
-        Dim columns As Integer = simpleTiledLayer.getColumns()
+        Dim rows As Integer = simpleTiledLayer_.getRows()
+        Dim columns As Integer = simpleTiledLayer_.getColumns()
         Me.f_stationaryVisibleCellPositions = JR.newArray2(Of Short)(rows, columns)
         Me.f_visibleCellPositions = JR.newArray2(Of Short)(rows, columns)
         Me.f_currentlyVisibleCellPositions = JR.newArray2(Of Short)(rows, columns)
-        Me.setSimpleTiledLayer(simpleTiledLayer)
+        Me.setSimpleTiledLayer(simpleTiledLayer_)
         End Sub
     
 
@@ -79,8 +79,8 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Sub onMoveEvent(ByVal scrollMapEvent As ScrollMapEvent)
-        Me.move(scrollMapEvent.getDx(), scrollMapEvent.getDy())
+        Public Overridable Overloads Sub onMoveEvent(ByVal scrollMapEvent_ As ScrollMapEvent)
+        Me.move(scrollMapEvent_.getDx(), scrollMapEvent_.getDy())
         End Sub
     
 
@@ -88,8 +88,8 @@ Namespace AllBinary
         If True Then
         Dim index As Integer = list.size() - 1
         Do While index >= 0
-            Dim cellPosition As CellPosition = CType(list.[get](index), CellPosition)
-            Me.f_stationaryVisibleCellPositions(cellPosition.getRow())(cellPosition.getColumn()) += 1
+            Dim cellPosition_ As CellPosition = CType(list.[get](index), CellPosition)
+            Me.f_stationaryVisibleCellPositions(cellPosition_.getRow())(cellPosition_.getColumn()) += 1
         jcontinue1:
             index -= 1
         Loop
@@ -102,8 +102,8 @@ Namespace AllBinary
         If True Then
         Dim index As Integer = list.size() - 1
         Do While index >= 0
-            Dim cellPosition As CellPosition = CType(list.[get](index), CellPosition)
-            Me.f_stationaryVisibleCellPositions(cellPosition.getRow())(cellPosition.getColumn()) -= 1
+            Dim cellPosition_ As CellPosition = CType(list.[get](index), CellPosition)
+            Me.f_stationaryVisibleCellPositions(cellPosition_.getRow())(cellPosition_.getColumn()) -= 1
         jcontinue2:
             index -= 1
         Loop
@@ -155,8 +155,8 @@ Namespace AllBinary
         If True Then
         Dim index As Integer = list.size() - 1
         Do While index >= 0
-            Dim cellPosition As CellPosition = CType(list.[get](index), CellPosition)
-            Me.f_visibleCellPositions(cellPosition.getRow())(cellPosition.getColumn()) += 1
+            Dim cellPosition_ As CellPosition = CType(list.[get](index), CellPosition)
+            Me.f_visibleCellPositions(cellPosition_.getRow())(cellPosition_.getColumn()) += 1
         jcontinue5:
             index -= 1
         Loop
@@ -165,8 +165,8 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Function isVisible(ByVal cellPosition As CellPosition) As Boolean
-        If Me.f_visibleCellPositions(cellPosition.getRow())(cellPosition.getColumn()) > 0 Then
+        Public Overridable Overloads Function isVisible(ByVal cellPosition_ As CellPosition) As Boolean
+        If Me.f_visibleCellPositions(cellPosition_.getRow())(cellPosition_.getColumn()) > 0 Then
             Return True
         Else
             Return False
@@ -179,13 +179,13 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Sub paint(ByVal graphics As Graphics)
-        Me.f_paintSimpleTiledLayer.paint(graphics, Me.f_currentlyVisibleCellPositions)
+        Public Overridable Overloads Sub paint(ByVal graphics_ As Graphics)
+        Me.f_paintSimpleTiledLayer.paint(graphics_, Me.f_currentlyVisibleCellPositions)
         End Sub
     
 
-        Public Overloads Sub setSimpleTiledLayer(ByVal simpleTiledLayer As SimpleTiledLayer)
-        Me.f_simpleTiledLayer = simpleTiledLayer
+        Public Overloads Sub setSimpleTiledLayer(ByVal simpleTiledLayer_ As SimpleTiledLayer)
+        Me.f_simpleTiledLayer = simpleTiledLayer_
         End Sub
     
 

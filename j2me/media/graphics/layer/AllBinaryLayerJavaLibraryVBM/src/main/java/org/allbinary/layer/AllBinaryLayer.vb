@@ -41,14 +41,14 @@ Namespace AllBinary
         End Sub
     
 
-        Public Sub New(ByVal name As String, ByVal rectangle As Rectangle, ByVal viewPosition As ViewPositionBase)
-            MyBase.New(rectangle.getWidth(), rectangle.getHeight())
+        Public Sub New(ByVal name As String, ByVal rectangle_ As Rectangle, ByVal viewPosition As ViewPositionBase)
+            MyBase.New(rectangle_.getWidth(), rectangle_.getHeight())
             Me.jfields_AllBinaryLayer()
         
         Dim localName As String = Nothing
         localName = JR.toString(New StringMaker().append(name).append(CommonSeps.getInstance().f_COLON).append(JInteger.toHexString(TsUtil.getInstance().hashCode(Me))))
         Me.f_name = localName
-        Dim point As GPoint = rectangle.getPoint()
+        Dim point As GPoint = rectangle_.getPoint()
         Me.setPosition(point.getX(), point.getY(), point.getZ())
         Me.setHalfWidth((Me.getWidth() >> 1))
         Me.setHalfHeight((Me.getHeight() >> 1))
@@ -102,8 +102,8 @@ Namespace AllBinary
         End Function
     
 
-        Public Overloads Overrides Sub paint(ByVal graphics As Graphics)
-        MyBase.paint(graphics)
+        Public Overloads Overrides Sub paint(ByVal graphics_ As Graphics)
+        MyBase.paint(graphics_)
         End Sub
     
 
@@ -111,7 +111,7 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Sub paintThreed(ByVal graphics As Graphics)
+        Public Overridable Overloads Sub paintThreed(ByVal graphics_ As Graphics)
         End Sub
     
 
@@ -211,27 +211,27 @@ Namespace AllBinary
     
 
         Public Overloads Overrides Sub toStringAppend(ByVal stringBuffer As StringMaker)
-        Dim commonSeps As CommonSeps = CommonSeps.getInstance()
-        Dim positionStrings As PositionStrings = PositionStrings.getInstance()
-        Dim commonLabels As CommonLabels = CommonLabels.getInstance()
+        Dim commonSeps_ As CommonSeps = CommonSeps.getInstance()
+        Dim positionStrings_ As PositionStrings = PositionStrings.getInstance()
+        Dim commonLabels_ As CommonLabels = CommonLabels.getInstance()
         stringBuffer.append(Me.getName())
-        stringBuffer.append(commonSeps.f_COLON)
+        stringBuffer.append(commonSeps_.f_COLON)
         stringBuffer.append(AllBinaryLayer.f_TYPE)
         stringBuffer.appendint(Me.[getType]())
-        stringBuffer.append(commonSeps.f_SPACE)
-        stringBuffer.append(positionStrings.f_X_LABEL)
+        stringBuffer.append(commonSeps_.f_SPACE)
+        stringBuffer.append(positionStrings_.f_X_LABEL)
         stringBuffer.appendint(Me.getXP())
-        stringBuffer.append(commonSeps.f_SPACE)
-        stringBuffer.append(positionStrings.f_Y_LABEL)
+        stringBuffer.append(commonSeps_.f_SPACE)
+        stringBuffer.append(positionStrings_.f_Y_LABEL)
         stringBuffer.appendint(Me.getYP())
-        stringBuffer.append(commonSeps.f_SPACE)
-        stringBuffer.append(positionStrings.f_Z_LABEL)
+        stringBuffer.append(commonSeps_.f_SPACE)
+        stringBuffer.append(positionStrings_.f_Z_LABEL)
         stringBuffer.appendint(Me.getZP())
-        stringBuffer.append(commonSeps.f_SPACE)
-        stringBuffer.append(commonLabels.f_WIDTH_LABEL)
+        stringBuffer.append(commonSeps_.f_SPACE)
+        stringBuffer.append(commonLabels_.f_WIDTH_LABEL)
         stringBuffer.appendint(Me.getWidth())
-        stringBuffer.append(commonSeps.f_SPACE)
-        stringBuffer.append(commonLabels.f_HEIGHT_LABEL)
+        stringBuffer.append(commonSeps_.f_SPACE)
+        stringBuffer.append(commonLabels_.f_HEIGHT_LABEL)
         stringBuffer.appendint(Me.getHeight())
         End Sub
     

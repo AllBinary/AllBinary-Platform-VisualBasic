@@ -26,8 +26,8 @@ Namespace AllBinary
         End Sub
     
 
-        Public Shared Overloads Function getInstance(ByVal inputMappingInterface As InputMappingInterface, ByVal basicColor As BasicColor) As ProcessPaintable
-        Return New TouchButtonsPaintableComposite(inputMappingInterface, basicColor)
+        Public Shared Overloads Function getInstance(ByVal inputMappingInterface_ As InputMappingInterface, ByVal basicColor_ As BasicColor) As ProcessPaintable
+        Return New TouchButtonsPaintableComposite(inputMappingInterface_, basicColor_)
         End Function
     End Class
 

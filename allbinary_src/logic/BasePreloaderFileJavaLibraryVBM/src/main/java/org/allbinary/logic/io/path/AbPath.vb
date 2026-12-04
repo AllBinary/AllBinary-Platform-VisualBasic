@@ -63,14 +63,14 @@ Namespace AllBinary
 
         Public Sub New(ByVal aPath As String, ByVal name As String)
             Me.jfields_AbPath()
-        Dim stringValidationUtil As StringValidationUtil = StringValidationUtil.getInstance()
-        If Not (stringValidationUtil.isEmpty(aPath)) Then
+        Dim stringValidationUtil_ As StringValidationUtil = StringValidationUtil.getInstance()
+        If Not (stringValidationUtil_.isEmpty(aPath)) Then
             Me.f_schema = Me.getSchema(aPath)
             Me.f_nameP = name
             Me.f_path = Me.f_abPathUtil.adjustEnd(Me.f_abPathUtil.adjust(Me.getPathFromPath(aPath)))
         Else
             Me.init()
-            If Not (stringValidationUtil.isEmpty(name)) Then
+            If Not (stringValidationUtil_.isEmpty(name)) Then
                 Me.f_nameP = name
             End If
         End If
@@ -101,7 +101,7 @@ Namespace AllBinary
     
 
         Public Overridable Overloads Function getPathFromPath(ByVal aPath As String) As String
-        Dim filePathData As FilePathData = FilePathData.getInstance()
+        Dim filePathData_ As FilePathData = FilePathData.getInstance()
         Dim tempPath As String = aPath
         If Not (Me.hasSchema()) Then
             tempPath = Me.f_abPathUtil.adjustStart(tempPath)
@@ -109,7 +109,7 @@ Namespace AllBinary
             Dim beginIndex As Integer = JString.indexOf(tempPath, Me.f_commonSeps.f_COLON)
             If beginIndex >= 0 Then
                 beginIndex += 1
-                Do While (JString.charAt(tempPath, beginIndex) = Me.f_abPathData.f_SEPARATORCHAR) OrElse (JString.charAt(tempPath, beginIndex) = filePathData.f_SEPARATORCHAR)
+                Do While (JString.charAt(tempPath, beginIndex) = Me.f_abPathData.f_SEPARATORCHAR) OrElse (JString.charAt(tempPath, beginIndex) = filePathData_.f_SEPARATORCHAR)
                     beginIndex += 1
                     Me.f_numberOfSeps += 1
                     If Me.f_numberOfSeps > 2 Then
@@ -149,11 +149,11 @@ Namespace AllBinary
 
         Public Overridable Overloads Function toFileSystemString() As String
         If Me.hasSchema() Then
-            Dim filePathData As FilePathData = FilePathData.getInstance()
+            Dim filePathData_ As FilePathData = FilePathData.getInstance()
             Dim stringBuffer As StringMaker = New StringMaker()
             stringBuffer.append(Me.f_schema)
             stringBuffer.append(Me.f_commonSeps.f_COLON)
-            stringBuffer.append(filePathData.f_PATH_START)
+            stringBuffer.append(filePathData_.f_PATH_START)
             stringBuffer.append(FilePathUtil.adjust(Me.getPath()))
             stringBuffer.append(Me.f_nameP)
             Return JR.toString(stringBuffer)

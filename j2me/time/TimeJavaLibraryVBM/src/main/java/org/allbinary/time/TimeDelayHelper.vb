@@ -147,9 +147,9 @@ Namespace AllBinary
         Public Overridable Overloads Function toStringAt(ByVal currentTime As Long) As String
         Dim elapsed As Long = Me.getElapsed(currentTime)
         If elapsed > 0 Then
-            Dim commonLabels As CommonLabels = CommonLabels.getInstance()
+            Dim commonLabels_ As CommonLabels = CommonLabels.getInstance()
             Dim elapsedAsString As String = JLong.toString(elapsed)
-            Return JR.toString(New StringMaker().append(commonLabels.f_START).appendlong(Me.f_startTime).append(commonLabels.f_CURRENT).appendlong(currentTime).append(commonLabels.f_ELAPSED).append(elapsedAsString))
+            Return JR.toString(New StringMaker().append(commonLabels_.f_START).appendlong(Me.f_startTime).append(commonLabels_.f_CURRENT).appendlong(currentTime).append(commonLabels_.f_ELAPSED).append(elapsedAsString))
         Else
             Return StringUtil.getInstance().f_EMPTY_STRING
         End If
@@ -160,9 +160,9 @@ Namespace AllBinary
         Dim currentTime As Long = JSystem.currentTimeMillis()
         Dim elapsed As Long = Me.getElapsed(currentTime)
         If elapsed > 0 Then
-            Dim commonLabels As CommonLabels = CommonLabels.getInstance()
+            Dim commonLabels_ As CommonLabels = CommonLabels.getInstance()
             Dim elapsedAsString As String = JLong.toString(elapsed)
-            Return JR.toString(New StringMaker().append(commonLabels.f_START).appendlong(Me.f_startTime).append(commonLabels.f_CURRENT).appendlong(currentTime).append(commonLabels.f_ELAPSED).append(elapsedAsString))
+            Return JR.toString(New StringMaker().append(commonLabels_.f_START).appendlong(Me.f_startTime).append(commonLabels_.f_CURRENT).appendlong(currentTime).append(commonLabels_.f_ELAPSED).append(elapsedAsString))
         Else
             Return StringUtil.getInstance().f_EMPTY_STRING
         End If

@@ -30,30 +30,30 @@ Namespace AllBinary
         End Sub
     
 
-        Public Sub New(ByVal transformInfoInterface As TransformInfoInterface)
-            MyBase.New(transformInfoInterface)
+        Public Sub New(ByVal transformInfoInterface_ As TransformInfoInterface)
+            MyBase.New(transformInfoInterface_)
             Me.jfields_InventoryView()
         
         End Sub
     
 
-        Public Overridable Overloads Function toXmlNode(ByVal document As Document) As Node
+        Public Overridable Overloads Function toXmlNode(ByVal document_ As Document) As Node
         Try
             If LogConfigTypes.f_LOGGING.contains(LogConfigTypeFactory.getInstance().f_VIEW) Then
                 Me.f_logUtil.putF("Starting", Me, "toXmlNode")
             End If
-            Dim inventoryEntityInterface As InventoryEntity = InventoryEntityFactory.getInstance().getInventoryEntityInstance()
-            Dim inventoryNode As Node = document.createElement(InventoryData.f_INVENTORY)
-            Dim itemVector As BasicArrayList = inventoryEntityInterface.getItems(StoreFrontFactory.getInstance(Me.getTransformInfoInterface().getStoreName()))
-            inventoryNode.appendChild(ModDomHelper.createNameValueNodes(document, SearchData.f_TOTAL_NUMBER_ITEMS_ON_THIS_PAGE, JR.toString(JR.boxInteger(itemVector.size()))))
+            Dim inventoryEntityInterface_ As InventoryEntity = InventoryEntityFactory.getInstance().getInventoryEntityInstance()
+            Dim inventoryNode As Node = document_.createElement(InventoryData.f_INVENTORY)
+            Dim itemVector As BasicArrayList = inventoryEntityInterface_.getItems(StoreFrontFactory.getInstance(Me.getTransformInfoInterface().getStoreName()))
+            inventoryNode.appendChild(ModDomHelper.createNameValueNodes(document_, SearchData.f_TOTAL_NUMBER_ITEMS_ON_THIS_PAGE, JR.toString(JR.boxInteger(itemVector.size()))))
             Dim size As Integer = itemVector.size()
             If True Then
             Dim index As Integer = 0
             Do While index < size
-                Dim itemInterface As ItemInterface = CType(itemVector.[get](index), ItemInterface)
-                If itemInterface IsNot Nothing Then
-                    Dim node As Node = New BasicItemView(itemInterface, New BasicArrayListD()).toXmlNode(document)
-                    inventoryNode.appendChild(node)
+                Dim itemInterface_ As ItemInterface = CType(itemVector.[get](index), ItemInterface)
+                If itemInterface_ IsNot Nothing Then
+                    Dim node_ As Node = New BasicItemView(itemInterface_, New BasicArrayListD()).toXmlNode(document_)
+                    inventoryNode.appendChild(node_)
                 Else
                     Me.f_logUtil.putF("Inventory", Me, "toXmlNode")
                 End If

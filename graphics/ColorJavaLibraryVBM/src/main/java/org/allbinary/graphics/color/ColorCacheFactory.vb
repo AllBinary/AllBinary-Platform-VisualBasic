@@ -25,18 +25,18 @@ Namespace AllBinary
 
         Shared Sub New()
             ColorCacheFactory.f_cacheInterface = Nothing
-        Dim logUtil As LogUtil = LogUtil.getInstance()
-        Dim commonStrings As CommonStrings = CommonStrings.getInstance()
+        Dim logUtil_ As LogUtil = LogUtil.getInstance()
+        Dim commonStrings_ As CommonStrings = CommonStrings.getInstance()
         Dim STATIC_BLOCK As String = "Static Block"
         Try
-            logUtil.putF(commonStrings.f_START, "ColorCacheFactory", STATIC_BLOCK)
+            logUtil_.putF(commonStrings_.f_START, "ColorCacheFactory", STATIC_BLOCK)
             ColorCacheFactory.f_cacheInterface = AutomaticCacheInterfaceFactory.getInstance(New ColorCacheableFactory(), CacheTypeFactory.getInstance().f_CACHE, CachePolicyFactory.getInstance().f_THIRTY_MINUTES_TEN_THOUSAND_MAX)
-            logUtil.putF(commonStrings.f_END, "ColorCacheFactory", STATIC_BLOCK)
+            logUtil_.putF(commonStrings_.f_END, "ColorCacheFactory", STATIC_BLOCK)
         Catch jex1 As System.Exception
             Dim jt1 As Object = JR.throwable(jex1)
             If TypeOf jt1 Is JException Then
                 Dim e As JException = jt1
-            logUtil.put(commonStrings.f_EXCEPTION, "ColorCacheFactory", STATIC_BLOCK, e)
+            logUtil_.put(commonStrings_.f_EXCEPTION, "ColorCacheFactory", STATIC_BLOCK, e)
             Else
                 Throw
             End If

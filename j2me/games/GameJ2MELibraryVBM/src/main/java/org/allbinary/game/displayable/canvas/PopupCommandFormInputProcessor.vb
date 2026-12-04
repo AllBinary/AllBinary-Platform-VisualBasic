@@ -24,7 +24,7 @@ Namespace AllBinary
         Inherits CommandFormInputProcessor
     
 
-        Public Sub New(ByVal gameKeyEventList As BasicArrayList, ByVal playerInputId As Integer, ByVal gameCanvas As MyCanvas, ByVal form As ScrollSelectionForm, ByVal popupMenuInputProcessor As PopupMenuInputProcessor)
+        Public Sub New(ByVal gameKeyEventList As BasicArrayList, ByVal playerInputId As Integer, ByVal gameCanvas As MyCanvas, ByVal form As ScrollSelectionForm, ByVal popupMenuInputProcessor_ As PopupMenuInputProcessor)
             MyBase.New(gameKeyEventList, playerInputId, gameCanvas, form)
         
         End Sub
@@ -35,8 +35,8 @@ Namespace AllBinary
         End Function
     
 
-        Public Overloads Overrides Sub processMotionInput(ByVal motionGestureEvent As MotionGestureEvent)
-        MyBase.processMotionInput(motionGestureEvent)
+        Public Overloads Overrides Sub processMotionInput(ByVal motionGestureEvent_ As MotionGestureEvent)
+        MyBase.processMotionInput(motionGestureEvent_)
         End Sub
     End Class
 

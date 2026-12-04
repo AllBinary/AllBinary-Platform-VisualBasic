@@ -30,11 +30,11 @@ Namespace AllBinary
         End Sub
     
 
-        Public Sub New(ByVal image As Image, ByVal angleInfo As AngleInfo, ByVal totalAngle As Short, ByVal animationBehavior As AnimationBehavior)
-            MyBase.New(angleInfo, CircularIndexUtil.createInstance(CInt(totalAngle) \ CInt(angleInfo.getAngleIncrementInfo().getAngleIncrement())), animationBehavior)
+        Public Sub New(ByVal image_ As Image, ByVal angleInfo_ As AngleInfo, ByVal totalAngle As Short, ByVal animationBehavior_ As AnimationBehavior)
+            MyBase.New(angleInfo_, CircularIndexUtil.createInstance(CInt(totalAngle) \ CInt(angleInfo_.getAngleIncrementInfo().getAngleIncrement())), animationBehavior_)
             Me.jfields_ImageBaseRotationAnimation()
         
-        Me.f_image = image
+        Me.f_image = image_
         End Sub
     
 
@@ -52,8 +52,8 @@ Namespace AllBinary
         End Function
     
 
-        Public Overloads Overrides Sub paintXY(ByVal graphics As Graphics, ByVal x As Integer, ByVal y As Integer)
-        graphics.drawImage(Me.f_image, x, y, Me.f_anchor)
+        Public Overloads Overrides Sub paintXY(ByVal graphics_ As Graphics, ByVal x As Integer, ByVal y As Integer)
+        graphics_.drawImage(Me.f_image, x, y, Me.f_anchor)
         End Sub
     
 

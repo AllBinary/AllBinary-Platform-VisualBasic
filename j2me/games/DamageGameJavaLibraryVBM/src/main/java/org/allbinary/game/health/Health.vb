@@ -80,8 +80,8 @@ Namespace AllBinary
             ForcedLogUtil.log(JR.toString(stringBuffer), Me)
             Return
         End If
-        Dim health As Integer = Me.getHealth() - ahealth
-        Me.setHealth(health)
+        Dim health_ As Integer = Me.getHealth() - ahealth
+        Me.setHealth(health_)
         End Sub
     
 
@@ -104,13 +104,13 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Sub setHealth(ByVal health As Integer)
-        If health > Me.getMaxHealth() Then
+        Public Overridable Overloads Sub setHealth(ByVal health_ As Integer)
+        If health_ > Me.getMaxHealth() Then
             Me.f_health = Me.getMaxHealth()
-        ElseIf health < 0 Then
+        ElseIf health_ < 0 Then
             Me.f_health = 0
         Else
-            Me.f_health = health
+            Me.f_health = health_
         End If
         If Me.f_healthListenerInterface IsNot Nothing Then
             Me.f_healthListenerInterface.onHealthChange()

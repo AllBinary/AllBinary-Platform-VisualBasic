@@ -38,11 +38,11 @@ Namespace AllBinary
 
         Public Sub New()
             Me.jfields_AndroidGameStatistics()
-        Dim stringUtil As StringUtil = StringUtil.getInstance()
+        Dim stringUtil_ As StringUtil = StringUtil.getInstance()
         If True Then
         Dim index As Integer = 0
         Do While index < Me.f_ANDROID_STRING_ARRAY.Length
-            Me.f_ANDROID_STRING_ARRAY(index) = stringUtil.f_EMPTY_STRING
+            Me.f_ANDROID_STRING_ARRAY(index) = stringUtil_.f_EMPTY_STRING
         jcontinue1:
             index += 1
         Loop

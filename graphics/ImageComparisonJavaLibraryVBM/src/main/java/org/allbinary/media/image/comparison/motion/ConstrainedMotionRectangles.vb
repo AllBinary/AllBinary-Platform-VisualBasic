@@ -31,51 +31,51 @@ Namespace AllBinary
         End Sub
     
 
-        Public Sub New(ByVal motionRectangleConstraintsInterface As MotionRectangleConstraintsInterface, ByVal motionRectangles As MotionRectangles)
-            MyBase.New(ConstrainedMotionRectangles.f_NAME, motionRectangles.getImageComparisonResult())
+        Public Sub New(ByVal motionRectangleConstraintsInterface_ As MotionRectangleConstraintsInterface, ByVal motionRectangles_ As MotionRectangles)
+            MyBase.New(ConstrainedMotionRectangles.f_NAME, motionRectangles_.getImageComparisonResult())
             Me.jfields_ConstrainedMotionRectangles()
         
-        Me.setMotionRectangleConstraintsInterface(motionRectangleConstraintsInterface)
+        Me.setMotionRectangleConstraintsInterface(motionRectangleConstraintsInterface_)
         End Sub
     
 
-        Public Overridable Overloads Sub applyMotionRectangleConstraints(ByVal motionRectangles As MotionRectangles)
-        Me.f_logUtil.putF("Start - Size Before: " & JR.str(motionRectangles.getVector().size()), Me, "applyMotionRectangleConstraints")
-        Dim bufferedImageArray As BufferedImage() = motionRectangles.getImageComparisonResult().getBufferedImages()
+        Public Overridable Overloads Sub applyMotionRectangleConstraints(ByVal motionRectangles_ As MotionRectangles)
+        Me.f_logUtil.putF("Start - Size Before: " & JR.str(motionRectangles_.getVector().size()), Me, "applyMotionRectangleConstraints")
+        Dim bufferedImageArray As BufferedImage() = motionRectangles_.getImageComparisonResult().getBufferedImages()
         Dim bufferedImage As BufferedImage = bufferedImageArray(1)
-        Dim vector As BasicArrayList = New BasicArrayListD()
-        Dim vector2 As BasicArrayList = motionRectangles.getVector()
+        Dim vector_ As BasicArrayList = New BasicArrayListD()
+        Dim vector2 As BasicArrayList = motionRectangles_.getVector()
         Dim size As Integer = vector2.size()
         If True Then
         Dim index As Integer = 0
         Do While index < size
-            Dim motionRectangle As MotionRectangle = CType(vector2.[get](index), MotionRectangle)
-            Dim rectangle As Rectangle = motionRectangle.getRectangle()
-            Dim isTooSmall As Boolean = Me.getMotionRectangleConstraintsInterface().isTooSmall(rectangle)
+            Dim motionRectangle_ As MotionRectangle = CType(vector2.[get](index), MotionRectangle)
+            Dim rectangle_ As Rectangle = motionRectangle_.getRectangle()
+            Dim isTooSmall As Boolean = Me.getMotionRectangleConstraintsInterface().isTooSmall(rectangle_)
             If isTooSmall Then
                 GoTo jcontinue1
             End If
-            Dim isAreaTooSmall As Boolean = Me.getMotionRectangleConstraintsInterface().isAreaTooSmall(rectangle)
+            Dim isAreaTooSmall As Boolean = Me.getMotionRectangleConstraintsInterface().isAreaTooSmall(rectangle_)
             If isAreaTooSmall Then
                 GoTo jcontinue1
             End If
-            Dim isTooBig As Boolean = Me.getMotionRectangleConstraintsInterface().isTooBig(rectangle)
+            Dim isTooBig As Boolean = Me.getMotionRectangleConstraintsInterface().isTooBig(rectangle_)
             If isTooBig Then
                 GoTo jcontinue1
             End If
-            Dim isValid As Boolean = Me.getMotionRectangleConstraintsInterface().isValid(Me.getImageComparisonResult().getFrameTwo(), bufferedImage, motionRectangle.getRectangle())
+            Dim isValid As Boolean = Me.getMotionRectangleConstraintsInterface().isValid(Me.getImageComparisonResult().getFrameTwo(), bufferedImage, motionRectangle_.getRectangle())
             If Not (isValid) Then
                 GoTo jcontinue1
             End If
             If (((Not (isTooSmall)) AndAlso (Not (isAreaTooSmall))) AndAlso (Not (isTooBig))) AndAlso isValid Then
-            vector.add(motionRectangle)
+            vector_.add(motionRectangle_)
             End If
         jcontinue1:
             index += 1
         Loop
         End If
         jbreak1:
-        Me.setVector(vector)
+        Me.setVector(vector_)
         End Sub
     
 
@@ -84,8 +84,8 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Sub setMotionRectangleConstraintsInterface(ByVal motionRectangleConstraintsInterface As MotionRectangleConstraintsInterface)
-        Me.f_motionRectangleConstraintsInterface = motionRectangleConstraintsInterface
+        Public Overridable Overloads Sub setMotionRectangleConstraintsInterface(ByVal motionRectangleConstraintsInterface_ As MotionRectangleConstraintsInterface)
+        Me.f_motionRectangleConstraintsInterface = motionRectangleConstraintsInterface_
         End Sub
     End Class
 

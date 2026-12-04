@@ -48,9 +48,9 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Sub addListener(ByVal layerManagerEventListener As LayerManagerEventListener)
-        If Not (Me.f_list.contains(layerManagerEventListener)) Then
-            Me.f_list.add(layerManagerEventListener)
+        Public Overridable Overloads Sub addListener(ByVal layerManagerEventListener_ As LayerManagerEventListener)
+        If Not (Me.f_list.contains(layerManagerEventListener_)) Then
+            Me.f_list.add(layerManagerEventListener_)
         End If
         End Sub
     
@@ -61,9 +61,9 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overloads Overrides Sub removeListener(ByVal eventListenerInterface As EventListenerInterface)
-        Me.f_list.remove(eventListenerInterface)
-        MyBase.removeListener(eventListenerInterface)
+        Public Overloads Overrides Sub removeListener(ByVal eventListenerInterface_ As EventListenerInterface)
+        Me.f_list.remove(eventListenerInterface_)
+        MyBase.removeListener(eventListenerInterface_)
         End Sub
     
 
@@ -72,8 +72,8 @@ Namespace AllBinary
         Dim index As Integer = Me.f_list.size()
         Do While (JR.preDec(index)) >= 0
             Try
-                Dim layerManagerEventListener As LayerManagerEventListener = CType(Me.f_list.f_objectArray(index), LayerManagerEventListener)
-                layerManagerEventListener.onCreateLayerManagerEvent(CType(eventObject, LayerManagerEvent))
+                Dim layerManagerEventListener_ As LayerManagerEventListener = CType(Me.f_list.f_objectArray(index), LayerManagerEventListener)
+                layerManagerEventListener_.onCreateLayerManagerEvent(CType(eventObject, LayerManagerEvent))
             Catch jex1 As System.Exception
                 Dim jt1 As Object = JR.throwable(jex1)
                 If TypeOf jt1 Is JException Then
@@ -96,8 +96,8 @@ Namespace AllBinary
         Dim index As Integer = Me.f_list.size()
         Do While (JR.preDec(index)) >= 0
             Try
-                Dim layerManagerEventListener As LayerManagerEventListener = CType(Me.f_list.f_objectArray(index), LayerManagerEventListener)
-                layerManagerEventListener.onDeleteLayerManagerEvent(CType(eventObject, LayerManagerEvent))
+                Dim layerManagerEventListener_ As LayerManagerEventListener = CType(Me.f_list.f_objectArray(index), LayerManagerEventListener)
+                layerManagerEventListener_.onDeleteLayerManagerEvent(CType(eventObject, LayerManagerEvent))
             Catch jex2 As System.Exception
                 Dim jt2 As Object = JR.throwable(jex2)
                 If TypeOf jt2 Is JException Then
@@ -112,14 +112,14 @@ Namespace AllBinary
         End If
         jbreak2:
         Dim eventListenerInterfaceList As BasicArrayList = Me.f_eventListenerInterfaceList
-        Dim eventListenerInterface As EventListenerInterface = Nothing
-        Dim layerManagerEventListenerInterface As LayerManagerEventListenerInterface = Nothing
+        Dim eventListenerInterface_ As EventListenerInterface = Nothing
+        Dim layerManagerEventListenerInterface_ As LayerManagerEventListenerInterface = Nothing
         Dim listenerIndex As Integer = 0
         Do While listenerIndex < eventListenerInterfaceList.size()
             Try
-                eventListenerInterface = CType(eventListenerInterfaceList.f_objectArray(listenerIndex), EventListenerInterface)
-                layerManagerEventListenerInterface = (CType(eventListenerInterface, LayerManagerEventListenerInterface))
-                layerManagerEventListenerInterface.onDeleteLayerManagerEvent(CType(eventObject, LayerManagerEvent))
+                eventListenerInterface_ = CType(eventListenerInterfaceList.f_objectArray(listenerIndex), EventListenerInterface)
+                layerManagerEventListenerInterface_ = (CType(eventListenerInterface_, LayerManagerEventListenerInterface))
+                layerManagerEventListenerInterface_.onDeleteLayerManagerEvent(CType(eventObject, LayerManagerEvent))
             Catch jex3 As System.Exception
                 Dim jt3 As Object = JR.throwable(jex3)
                 If TypeOf jt3 Is JException Then
@@ -136,9 +136,9 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overloads Overrides Sub process(ByVal eventObject As AllBinaryEventObject, ByVal eventListenerInterface As EventListenerInterface)
-        Dim layerManagerEventListenerInterface As LayerManagerEventListenerInterface = (CType(eventListenerInterface, LayerManagerEventListenerInterface))
-        layerManagerEventListenerInterface.onCreateLayerManagerEvent(CType(eventObject, LayerManagerEvent))
+        Public Overloads Overrides Sub process(ByVal eventObject As AllBinaryEventObject, ByVal eventListenerInterface_ As EventListenerInterface)
+        Dim layerManagerEventListenerInterface_ As LayerManagerEventListenerInterface = (CType(eventListenerInterface_, LayerManagerEventListenerInterface))
+        layerManagerEventListenerInterface_.onCreateLayerManagerEvent(CType(eventObject, LayerManagerEvent))
         End Sub
     End Class
 

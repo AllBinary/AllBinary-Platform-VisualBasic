@@ -42,20 +42,20 @@ Namespace AllBinary
         End Function
     
 
-        Public Shared Overloads Sub save(ByVal file As AbFile, ByVal document As Document)
-        Dim dataOutputStream As AbDataOutputStream = Nothing
+        Public Shared Overloads Sub save(ByVal file_ As AbFile, ByVal document_ As Document)
+        Dim dataOutputStream_ As AbDataOutputStream = Nothing
         Try
             Dim copyTransformerFactory As TransformerFactory = TransformerFactory.newInstance()
             Dim copyTransformer As Transformer = copyTransformerFactory.newTransformer()
-            Dim domSource As DOMSource = New DOMSource(document)
-            If file.isFile() Then
-                file.delete()
+            Dim domSource As DOMSource = New DOMSource(document_)
+            If file_.isFile() Then
+                file_.delete()
             End If
-            file.createNewFile()
-            dataOutputStream = DataOutputStreamFactory.getInstance().getInstanceForAbFile(file)
-            Dim streamResult As StreamResult = New StreamResult(dataOutputStream)
+            file_.createNewFile()
+            dataOutputStream_ = DataOutputStreamFactory.getInstance().getInstanceForAbFile(file_)
+            Dim streamResult As StreamResult = New StreamResult(dataOutputStream_)
             copyTransformer.transform(domSource, streamResult)
-            dataOutputStream.flush()
+            dataOutputStream_.flush()
         Catch jex1 As System.Exception
             Dim jt1 As Object = JR.throwable(jex1)
             If TypeOf jt1 Is JException Then
@@ -65,7 +65,7 @@ Namespace AllBinary
                 Throw
             End If
         Finally
-            StreamUtil.getInstance().close(dataOutputStream)
+            StreamUtil.getInstance().close(dataOutputStream_)
         End Try
         End Sub
     End Class

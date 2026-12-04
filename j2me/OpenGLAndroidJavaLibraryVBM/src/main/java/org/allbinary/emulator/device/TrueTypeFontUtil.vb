@@ -54,10 +54,10 @@ Namespace AllBinary
 
         Public Overridable Overloads Sub saveFontAtlasAsFile()
         Try
-            Dim commonStrings As CommonStrings = CommonStrings.getInstance()
-            Dim file As File = ResourceUtil.getInstance().getContext().getFilesDir()
-            Dim path As String = JR.str(file.getAbsolutePath()) & JR.str(CanvasStrings.getInstance().f_FONT_ATLAS)
-            Me.f_logUtil.putF(path, Me, commonStrings.f_CONSTRUCTOR)
+            Dim commonStrings_ As CommonStrings = CommonStrings.getInstance()
+            Dim file_ As File = ResourceUtil.getInstance().getContext().getFilesDir()
+            Dim path As String = JR.str(file_.getAbsolutePath()) & JR.str(CanvasStrings.getInstance().f_FONT_ATLAS)
+            Me.f_logUtil.putF(path, Me, commonStrings_.f_CONSTRUCTOR)
             Dim fos As FileOutputStream = New FileOutputStream(path)
             Dim bitmap As Bitmap = (CType(Me.f_fontImage.f_openGLBitmap.getImage(), AndroidImageInterface)).getBitmap()
             bitmap.compress(Bitmap.f_CompressFormat.f_PNG, 100, fos)
@@ -65,8 +65,8 @@ Namespace AllBinary
             Dim jt1 As Object = JR.throwable(jex1)
             If TypeOf jt1 Is JException Then
                 Dim e As JException = jt1
-            Dim commonStrings As CommonStrings = CommonStrings.getInstance()
-            PreLogUtil.putOE(commonStrings.f_EXCEPTION, Me, commonStrings.f_EXCEPTION, e)
+            Dim commonStrings_ As CommonStrings = CommonStrings.getInstance()
+            PreLogUtil.putOE(commonStrings_.f_EXCEPTION, Me, commonStrings_.f_EXCEPTION, e)
             Else
                 Throw
             End If
@@ -74,7 +74,7 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Function getFontBitmapGL(ByVal gl As GL10, ByVal filename As String, ByVal cellSize As Integer, ByVal basicColor As BasicColor) As Image
+        Public Overridable Overloads Function getFontBitmapGL(ByVal gl_ As GL10, ByVal filename As String, ByVal cellSize As Integer, ByVal basicColor_ As BasicColor) As Image
         If JR.same(Me.f_fontImage, OpenGLESImage.f_NULL_OPENGL_IMAGE) Then
             Dim cellsPerRow2 As Integer = Me.f_CELLS_PER_ROW * 2
             Dim cellsPerRow3 As Integer = Me.f_CELLS_PER_ROW * 3
@@ -85,12 +85,12 @@ Namespace AllBinary
             Dim typeface As Typeface = Typeface.f_DEFAULT
             Dim textureSize As Integer = Me.getAsTextureSize(Me.f_CELLS_PER_ROW * cellSize)
             Dim bitmap As Bitmap = Bitmap.createBitmap(textureSize, textureSize, Bitmap.f_Config.f_ARGB_8888)
-            Dim canvas As Canvas = New Canvas(bitmap)
+            Dim canvas_ As Canvas = New Canvas(bitmap)
             Dim paint As Paint = New Paint()
             paint.setTypeface(typeface)
             paint.setTextSize(CSng(Me.f_realFontSize))
-            paint.setAlpha(CInt(basicColor.f_alpha))
-            paint.setColor(basicColor.intValue())
+            paint.setAlpha(CInt(basicColor_.f_alpha))
+            paint.setColor(basicColor_.intValue())
             Dim biggestHeight As Integer = 0
             Dim bounds As Rect = New Rect()
             Dim x As Integer = 0
@@ -131,15 +131,15 @@ Namespace AllBinary
                 End If
                 y = y + cellSize
                 y = y - (cellSize >> 2)
-                canvas.drawText(Me.f_characterArray, 0, 1, (CSng(x)) - 3, (CSng(y)) - 6, paint)
+                canvas_.drawText(Me.f_characterArray, 0, 1, (CSng(x)) - 3, (CSng(y)) - 6, paint)
             jcontinue1:
                 index += 1
             Loop
             End If
             jbreak1:
-            canvas.save()
-            Dim image As Image = AndroidImmutableImage.create(bitmap)
-            Me.f_fontImage = CType(Me.f_preResourceImageUtil.encapsulate(image), OpenGLESImage)
+            canvas_.save()
+            Dim image_ As Image = AndroidImmutableImage.create(bitmap)
+            Me.f_fontImage = CType(Me.f_preResourceImageUtil.encapsulate(image_), OpenGLESImage)
             Return Me.f_fontImage
         Else
             Return Me.f_fontImage

@@ -25,17 +25,17 @@ Namespace AllBinary
         Public f_contextConfigurationInterface As ContextConfigurationInterface
     
 
-        Public Sub New(ByVal node As Node)
-        Dim childNodeList As NodeList = node.getChildNodes()
+        Public Sub New(ByVal node_ As Node)
+        Dim childNodeList As NodeList = node_.getChildNodes()
         Me.f_contextConfigurationInterface = New ContextConfiguration()
         Dim emailConfigurationNode As Node = DomSearchHelper.getNode(EmailServerConfigurationData.f_NAME, childNodeList)
-        Dim emailServerConfigurationView As EmailServerConfigurationView = New EmailServerConfigurationView(emailConfigurationNode)
-        Me.f_contextConfigurationInterface.setEmailServerConfigurationInterface(CType(emailServerConfigurationView.getEmailConfigurationInterface(), EmailServerConfigurationInterface))
+        Dim emailServerConfigurationView_ As EmailServerConfigurationView = New EmailServerConfigurationView(emailConfigurationNode)
+        Me.f_contextConfigurationInterface.setEmailServerConfigurationInterface(CType(emailServerConfigurationView_.getEmailConfigurationInterface(), EmailServerConfigurationInterface))
         End Sub
     
 
-        Public Sub New(ByVal contextConfigurationInterface As ContextConfigurationInterface)
-        Me.f_contextConfigurationInterface = contextConfigurationInterface
+        Public Sub New(ByVal contextConfigurationInterface_ As ContextConfigurationInterface)
+        Me.f_contextConfigurationInterface = contextConfigurationInterface_
         End Sub
     
 
@@ -44,11 +44,11 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Function toXmlNode(ByVal document As Document) As Node
-        Dim node As Node = document.createElement(ContextConfigurationData.getInstance().f_NAME)
-        Dim emailServerConfigurationView As EmailServerConfigurationView = New EmailServerConfigurationView(Me.getContextConfigurationInterface().getEmailServerConfigurationInterface())
-        node.appendChild(emailServerConfigurationView.toXmlNode(document))
-        Return node
+        Public Overridable Overloads Function toXmlNode(ByVal document_ As Document) As Node
+        Dim node_ As Node = document_.createElement(ContextConfigurationData.getInstance().f_NAME)
+        Dim emailServerConfigurationView_ As EmailServerConfigurationView = New EmailServerConfigurationView(Me.getContextConfigurationInterface().getEmailServerConfigurationInterface())
+        node_.appendChild(emailServerConfigurationView_.toXmlNode(document_))
+        Return node_
         End Function
 
         Private Function jimpl_DomNodeInterface_toXmlNode_1(ByVal jp0 As Document) As Node Implements DomNodeInterface.toXmlNode

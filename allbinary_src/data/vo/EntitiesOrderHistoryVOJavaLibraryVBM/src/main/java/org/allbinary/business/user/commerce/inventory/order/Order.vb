@@ -41,10 +41,10 @@ Namespace AllBinary
         End Sub
     
 
-        Public Sub New(ByVal storeName As String, ByVal basket As BasketInterface, ByVal id As String, ByVal shippingType As String, ByVal special As String, ByVal paymentMethod As String)
+        Public Sub New(ByVal storeName As String, ByVal basket As BasketInterface, ByVal id_ As String, ByVal shippingType As String, ByVal special As String, ByVal paymentMethod As String)
         Me.f_storeName = storeName
         Me.f_basket = basket
-        Me.f_id = id
+        Me.f_id = id_
         Me.f_shippingType = shippingType
         Me.f_special = special
         Me.f_paymentMethod = paymentMethod
@@ -178,7 +178,7 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Function emailOrder(ByVal userName As String, ByVal paymentMethod As String, ByVal storeFrontInterface As StoreFrontInterface) As String
+        Public Overridable Overloads Function emailOrder(ByVal userName As String, ByVal paymentMethod As String, ByVal storeFrontInterface_ As StoreFrontInterface) As String
         Return "Create your own Order.emailOrder"
         End Function
     
@@ -198,25 +198,25 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Function toXmlNode(ByVal document As Document) As Node
+        Public Overridable Overloads Function toXmlNode(ByVal document_ As Document) As Node
         Dim hashMap As HashMap = Me.toHashMapOrder()
         Dim keySet As [Set] = hashMap.keySet()
         Dim keyArray As Object() = keySet.toArray()
         Dim size As Integer = keyArray.Length
-        Dim node As Node = document.createElement(OrderData.f_ORDER)
+        Dim node_ As Node = document_.createElement(OrderData.f_ORDER)
         If True Then
         Dim i As Integer = 0
         Do While i < size
             Dim name As String = CType(keyArray(i), String)
             Dim value As String = CType(hashMap.[get](name), String)
             value = StringUtil.getInstance().getNonNull(value)
-            node.appendChild(ModDomHelper.createNameValueNodes(document, name, value))
+            node_.appendChild(ModDomHelper.createNameValueNodes(document_, name, value))
         jcontinue1:
             i += 1
         Loop
         End If
         jbreak1:
-        Return node
+        Return node_
         End Function
 
         Private Sub jimpl_OrderInterface_setShippingMethod_1(ByVal jp0 As String) Implements OrderInterface.setShippingMethod

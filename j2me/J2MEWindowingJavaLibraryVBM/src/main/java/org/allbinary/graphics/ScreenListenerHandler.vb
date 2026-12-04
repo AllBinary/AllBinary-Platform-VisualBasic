@@ -42,8 +42,8 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Sub setListener(ByVal screenListenerInterface As ScreenListenerInterface)
-        Me.f_screenListenerInterface = screenListenerInterface
+        Public Overridable Overloads Sub setListener(ByVal screenListenerInterface_ As ScreenListenerInterface)
+        Me.f_screenListenerInterface = screenListenerInterface_
         End Sub
     
 

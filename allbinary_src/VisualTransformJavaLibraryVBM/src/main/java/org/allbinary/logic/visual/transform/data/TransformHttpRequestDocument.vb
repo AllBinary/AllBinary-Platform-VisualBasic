@@ -35,7 +35,7 @@ Namespace AllBinary
         End Sub
     
 
-        Public Sub New(ByVal pageContext As PageContext, ByVal weblisketSession As WeblisketSession)
+        Public Sub New(ByVal pageContext As PageContext, ByVal weblisketSession_ As WeblisketSession)
             Me.jfields_TransformHttpRequestDocument()
         Try
             Dim contentType As String = AcceptableResponseGenerator.getInstance().[get](CType(pageContext.getRequest(), HttpServletRequest))
@@ -65,10 +65,10 @@ Namespace AllBinary
         End Sub
     
 
-        Public Sub New(ByVal searchRequest As SearchRequest)
+        Public Sub New(ByVal searchRequest_ As SearchRequest)
             Me.jfields_TransformHttpRequestDocument()
         Try
-            Dim contentType As String = searchRequest.getContentType()
+            Dim contentType As String = searchRequest_.getContentType()
             Me.f_document = DomDocumentHelper.create()
             Dim contentTypeNode As Node = Me.f_document.createElement(contentType)
             Dim languageTypeNode As Node = Me.f_document.createElement(TransformHttpRequestDocument.f_language)

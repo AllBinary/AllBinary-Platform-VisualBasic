@@ -25,10 +25,10 @@ Namespace AllBinary
         Overloads Function getMinDimension() As Dimension
         Overloads Function getMinArea() As Integer
         Overloads Function getMaxDimension() As Dimension
-        Overloads Function isTooSmall(ByVal rectangle As Rectangle) As Boolean
-        Overloads Function isAreaTooSmall(ByVal rectangle As Rectangle) As Boolean
-        Overloads Function isTooBig(ByVal rectangle As Rectangle) As Boolean
-        Overloads Function isValid(ByVal frame As Object, ByVal bufferedImage As BufferedImage, ByVal rectangle As Rectangle) As Boolean
+        Overloads Function isTooSmall(ByVal rectangle_ As Rectangle) As Boolean
+        Overloads Function isAreaTooSmall(ByVal rectangle_ As Rectangle) As Boolean
+        Overloads Function isTooBig(ByVal rectangle_ As Rectangle) As Boolean
+        Overloads Function isValid(ByVal frame As Object, ByVal bufferedImage As BufferedImage, ByVal rectangle_ As Rectangle) As Boolean
     End Interface
 
 End Namespace

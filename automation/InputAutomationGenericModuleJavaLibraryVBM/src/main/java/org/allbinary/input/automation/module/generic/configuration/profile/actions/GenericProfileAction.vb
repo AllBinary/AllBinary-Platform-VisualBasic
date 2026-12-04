@@ -32,15 +32,15 @@ Namespace AllBinary
         End Sub
     
 
-        Public Sub New(ByVal genericProfileActionJPanel As GenericProfileActionJPanel, ByVal node As Node)
+        Public Sub New(ByVal genericProfileActionJPanel_ As GenericProfileActionJPanel, ByVal node_ As Node)
             Me.jfields_GenericProfileAction()
-        Dim actionNameNode As Node = DomSearchHelper.getNode(GenericProfileActionData.f_NAME, node.getChildNodes())
+        Dim actionNameNode As Node = DomSearchHelper.getNode(GenericProfileActionData.f_NAME, node_.getChildNodes())
         If actionNameNode IsNot Nothing Then
             Me.f_name = DomNodeHelper.getTextNodeValue(actionNameNode)
         Else
             Throw JR.toThrow(New JException("Profile Action Name Node Null"))
         End If
-        Me.setGenericProfileActionScript(New GenericProfileActionScript(Me.f_genericProfileActionJPanel, node))
+        Me.setGenericProfileActionScript(New GenericProfileActionScript(Me.f_genericProfileActionJPanel, node_))
         End Sub
     
 
@@ -69,10 +69,10 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Function toXmlNode(ByVal document As Document) As Node
-        Dim node As Node = ModDomHelper.createNodeWithValueNodes(document, GenericProfileActionData.f_NAME, Me.toHashMap())
-        node.appendChild(Me.getGenericProfileActionScript().toXmlNode(document))
-        Return node
+        Public Overridable Overloads Function toXmlNode(ByVal document_ As Document) As Node
+        Dim node_ As Node = ModDomHelper.createNodeWithValueNodes(document_, GenericProfileActionData.f_NAME, Me.toHashMap())
+        node_.appendChild(Me.getGenericProfileActionScript().toXmlNode(document_))
+        Return node_
         End Function
     
 
@@ -81,8 +81,8 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Sub setGenericProfileActionScript(ByVal genericProfileActionScript As GenericProfileActionScript)
-        Me.f_genericProfileActionScript = genericProfileActionScript
+        Public Overridable Overloads Sub setGenericProfileActionScript(ByVal genericProfileActionScript_ As GenericProfileActionScript)
+        Me.f_genericProfileActionScript = genericProfileActionScript_
         End Sub
 
         Private Function jimpl_DomNodeInterface_toXmlNode_1(ByVal jp0 As Document) As Node Implements DomNodeInterface.toXmlNode

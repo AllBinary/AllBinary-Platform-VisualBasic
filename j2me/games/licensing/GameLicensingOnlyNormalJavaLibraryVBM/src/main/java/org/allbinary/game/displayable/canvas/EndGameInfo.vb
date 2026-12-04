@@ -39,7 +39,7 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Sub update(ByVal gameInfo As GameInfo, ByVal myCanvas As MyCanvas)
+        Public Overridable Overloads Sub update(ByVal gameInfo_ As GameInfo, ByVal myCanvas_ As MyCanvas)
         Me.setGameOverStr(Me.f_NORMAL_GAME_OVER)
         Me.setWinStr(Me.f_NORMAL_GAME_OVER_WIN)
         End Sub

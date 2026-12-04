@@ -23,8 +23,8 @@ Namespace AllBinary
     Public Interface LayerProcessorInterface
         Inherits BasicLayerProcessorInterface
         Overloads Function getLayerManager() As LayerManager
-        Overloads Sub processAt(ByVal allBinaryLayerManager As AllBinaryLayerManager, ByVal layerInterface As AllBinaryLayer, ByVal index As Integer)
-        Overloads Function isProcessorLayer(ByVal layerInterface As AllBinaryLayer) As Boolean
+        Overloads Sub processAt(ByVal allBinaryLayerManager_ As AllBinaryLayerManager, ByVal layerInterface_ As AllBinaryLayer, ByVal index As Integer)
+        Overloads Function isProcessorLayer(ByVal layerInterface_ As AllBinaryLayer) As Boolean
     End Interface
 
 End Namespace

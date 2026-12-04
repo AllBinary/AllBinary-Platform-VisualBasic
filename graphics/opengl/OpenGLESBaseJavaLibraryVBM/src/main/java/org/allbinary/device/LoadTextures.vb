@@ -26,7 +26,7 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Sub load(ByVal gl As GL10)
+        Public Overridable Overloads Sub load(ByVal gl_ As GL10)
         End Sub
     End Class
 

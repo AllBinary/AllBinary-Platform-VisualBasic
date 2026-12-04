@@ -37,9 +37,9 @@ Namespace AllBinary
         End Function
     
 
-        Public Sub New(ByVal angleIncrementInfo As AngleIncrementInfo)
+        Public Sub New(ByVal angleIncrementInfo_ As AngleIncrementInfo)
             Me.jfields_AngleInfo()
-        Me.f_angleIncrementInfo = angleIncrementInfo
+        Me.f_angleIncrementInfo = angleIncrementInfo_
         End Sub
     
 

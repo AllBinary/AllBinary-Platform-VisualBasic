@@ -40,19 +40,19 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Sub processPossibleTarget(ByVal associatedAdvancedRTSGameLayer As PathFindingLayerInterface, ByVal unitWaypointBehavior2 As WaypointBehaviorBase, ByVal layerInterface As PathFindingLayerInterface, ByVal anotherTargetDistance As Integer, ByVal isShorterThanCurrentTargetDistance As Boolean, ByVal isCurrentTargetDestroyed As Boolean)
+        Public Overridable Overloads Sub processPossibleTarget(ByVal associatedAdvancedRTSGameLayer As PathFindingLayerInterface, ByVal unitWaypointBehavior2 As WaypointBehaviorBase, ByVal layerInterface_ As PathFindingLayerInterface, ByVal anotherTargetDistance As Integer, ByVal isShorterThanCurrentTargetDistance As Boolean, ByVal isCurrentTargetDestroyed As Boolean)
         End Sub
     
 
-        Public Overridable Overloads Sub processSetTarget(ByVal associatedAdvancedRTSGameLayer As PathFindingLayerInterface, ByVal unitWaypointBehavior2 As WaypointBehaviorBase, ByVal layerInterface As PathFindingLayerInterface, ByVal anotherTargetDistance As Integer)
+        Public Overridable Overloads Sub processSetTarget(ByVal associatedAdvancedRTSGameLayer As PathFindingLayerInterface, ByVal unitWaypointBehavior2 As WaypointBehaviorBase, ByVal layerInterface_ As PathFindingLayerInterface, ByVal anotherTargetDistance As Integer)
         End Sub
     
 
-        Public Overridable Overloads Sub processPossibleTargetCloser(ByVal associatedAdvancedRTSGameLayer As PathFindingLayerInterface, ByVal unitWaypointBehavior2 As WaypointBehaviorBase, ByVal layerInterface As PathFindingLayerInterface, ByVal anotherTargetDistance As Integer)
+        Public Overridable Overloads Sub processPossibleTargetCloser(ByVal associatedAdvancedRTSGameLayer As PathFindingLayerInterface, ByVal unitWaypointBehavior2 As WaypointBehaviorBase, ByVal layerInterface_ As PathFindingLayerInterface, ByVal anotherTargetDistance As Integer)
         End Sub
     
 
-        Public Overridable Overloads Sub setTarget(ByVal associatedAdvancedRTSGameLayer As PathFindingLayerInterface, ByVal unitWaypointBehavior2 As WaypointBehaviorBase, ByVal layerInterface As PathFindingLayerInterface, ByVal anotherTargetDistance As Integer)
+        Public Overridable Overloads Sub setTarget(ByVal associatedAdvancedRTSGameLayer As PathFindingLayerInterface, ByVal unitWaypointBehavior2 As WaypointBehaviorBase, ByVal layerInterface_ As PathFindingLayerInterface, ByVal anotherTargetDistance As Integer)
         End Sub
     
 
@@ -72,7 +72,7 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Sub processWaypointTrackedVisit(ByVal associatedAdvancedRTSGameLayer As PathFindingLayerInterface, ByVal geographicMapCellPosition As GeographicMapCellPosition)
+        Public Overridable Overloads Sub processWaypointTrackedVisit(ByVal associatedAdvancedRTSGameLayer As PathFindingLayerInterface, ByVal geographicMapCellPosition_ As GeographicMapCellPosition)
         End Sub
     
 

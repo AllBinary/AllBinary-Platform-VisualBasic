@@ -85,8 +85,8 @@ Namespace AllBinary
         Public Overloads Overrides Function restore() As String
         Try
             Dim success As String = "Restore Successful"
-            Dim basicGroupItemsEntity As BasicGroupItemsEntity = BasicGroupItemsEntityFactory.getInstance().getBasicGroupItemsEntityInstance()
-            Dim result As String = AbSqlTableUtil.getInstance().restoreTable(basicGroupItemsEntity, Me.f_portion)
+            Dim basicGroupItemsEntity_ As BasicGroupItemsEntity = BasicGroupItemsEntityFactory.getInstance().getBasicGroupItemsEntityInstance()
+            Dim result As String = AbSqlTableUtil.getInstance().restoreTable(basicGroupItemsEntity_, Me.f_portion)
             If LogConfigTypes.f_LOGGING.contains(LogConfigTypeFactory.getInstance().f_SQLTAGS) Then
                 Me.f_logUtil.putF(success, Me, "restore()")
             End If

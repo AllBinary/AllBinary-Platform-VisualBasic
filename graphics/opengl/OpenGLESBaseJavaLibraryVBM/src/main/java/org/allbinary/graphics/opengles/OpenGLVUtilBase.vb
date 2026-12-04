@@ -26,15 +26,15 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Sub glTexEnvix(ByVal gl As GL10, ByVal target As Integer, ByVal pname As Integer, ByVal param As Integer)
+        Public Overridable Overloads Sub glTexEnvix(ByVal gl_ As GL10, ByVal target As Integer, ByVal pname As Integer, ByVal param As Integer)
         End Sub
     
 
-        Public Overridable Overloads Sub glTexParameterix(ByVal gl As GL10, ByVal target As Integer, ByVal pname As Integer, ByVal param As Integer)
+        Public Overridable Overloads Sub glTexParameterix(ByVal gl_ As GL10, ByVal target As Integer, ByVal pname As Integer, ByVal param As Integer)
         End Sub
     
 
-        Public Overridable Overloads Sub glGenerateMipmap(ByVal gl As GL10, ByVal textureId As Integer, ByVal target As Integer, ByVal generateMipMap As Boolean)
+        Public Overridable Overloads Sub glGenerateMipmap(ByVal gl_ As GL10, ByVal textureId As Integer, ByVal target As Integer, ByVal generateMipMap As Boolean)
         End Sub
     End Class
 

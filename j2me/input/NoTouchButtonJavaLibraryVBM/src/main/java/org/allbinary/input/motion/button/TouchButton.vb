@@ -41,12 +41,12 @@ Namespace AllBinary
         End Sub
     
 
-        Public Sub New(ByVal touchButtonInput As TouchButtonInput, ByVal animationInterface As AnimationInterface, ByVal rawRectangle As Rectangle, ByVal cellPosition As CellPosition, ByVal xBorder As Integer, ByVal yBorder As Integer)
+        Public Sub New(ByVal touchButtonInput_ As TouchButtonInput, ByVal animationInterface_ As AnimationInterface, ByVal rawRectangle As Rectangle, ByVal cellPosition_ As CellPosition, ByVal xBorder As Integer, ByVal yBorder As Integer)
             Me.jfields_TouchButton()
-        Me.f_touchButtonInput = touchButtonInput
-        Me.f_animationInterface = CType(animationInterface, Animation)
+        Me.f_touchButtonInput = touchButtonInput_
+        Me.f_animationInterface = CType(animationInterface_, Animation)
         Me.f_rawRectangle = rawRectangle
-        Me.f_cellPosition = cellPosition
+        Me.f_cellPosition = cellPosition_
         Me.f_xBorder = xBorder
         Me.f_yBorder = yBorder
         Me.updateRectangle()
@@ -54,8 +54,8 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overloads Overrides Sub paint(ByVal graphics As Graphics)
-        Me.f_animationInterface.paintXY(graphics, Me.f_animationX, Me.f_animationY)
+        Public Overloads Overrides Sub paint(ByVal graphics_ As Graphics)
+        Me.f_animationInterface.paintXY(graphics_, Me.f_animationX, Me.f_animationY)
         End Sub
     
 
@@ -63,11 +63,11 @@ Namespace AllBinary
         Try
             Dim x As Integer = Me.f_rawRectangle.getWidth() * Me.f_cellPosition.getColumn()
             Dim y As Integer = Me.f_rawRectangle.getHeight() * Me.f_cellPosition.getRow()
-            Dim pointFactory As PointFactory = PointFactory.getInstance()
-            Me.f_rectangle = New Rectangle(pointFactory.createXY(x + Me.f_xBorder, y + Me.f_yBorder), Me.f_rawRectangle.getWidth(), Me.f_rawRectangle.getHeight())
-            Dim point As GPoint = Me.f_rectangle.getPoint()
-            Me.f_animationX = point.getX()
-            Me.f_animationY = point.getY()
+            Dim pointFactory_ As PointFactory = PointFactory.getInstance()
+            Me.f_rectangle = New Rectangle(pointFactory_.createXY(x + Me.f_xBorder, y + Me.f_yBorder), Me.f_rawRectangle.getWidth(), Me.f_rawRectangle.getHeight())
+            Dim point_ As GPoint = Me.f_rectangle.getPoint()
+            Me.f_animationX = point_.getX()
+            Me.f_animationY = point_.getY()
         Catch jex1 As System.Exception
             Dim jt1 As Object = JR.throwable(jex1)
             If TypeOf jt1 Is JException Then
@@ -97,11 +97,11 @@ Namespace AllBinary
 
         Public Overrides Function ToString() As String
         Dim stringBuffer As StringMaker = New StringMaker()
-        Dim stringUtil As StringUtil = StringUtil.getInstance()
+        Dim stringUtil_ As StringUtil = StringUtil.getInstance()
         stringBuffer.append("TouchButton: ")
-        stringBuffer.append(stringUtil.toString(Me.f_rectangle))
+        stringBuffer.append(stringUtil_.toString(Me.f_rectangle))
         stringBuffer.append(" CellPosition: ")
-        stringBuffer.append(stringUtil.toString(Me.f_cellPosition))
+        stringBuffer.append(stringUtil_.toString(Me.f_cellPosition))
         stringBuffer.append(" xBorder: ")
         stringBuffer.appendint(Me.f_xBorder)
         stringBuffer.append(" yBorder: ")

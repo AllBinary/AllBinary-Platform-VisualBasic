@@ -31,8 +31,8 @@ Namespace AllBinary
         End Sub
     
 
-        Public Sub New(ByVal gameInfo As GameInfo)
-            MyBase.New(BasicColorFactory.getInstance().f_BLACK, BasicColorFactory.getInstance().f_WHITE, gameInfo)
+        Public Sub New(ByVal gameInfo_ As GameInfo)
+            MyBase.New(BasicColorFactory.getInstance().f_BLACK, BasicColorFactory.getInstance().f_WHITE, gameInfo_)
             Me.jfields_FakeLayerManager()
         
         End Sub

@@ -30,8 +30,8 @@ Namespace AllBinary
         End Sub
     
 
-        Public Sub New(ByVal transformInfoInterface As TransformInfoInterface)
-            MyBase.New(transformInfoInterface)
+        Public Sub New(ByVal transformInfoInterface_ As TransformInfoInterface)
+            MyBase.New(transformInfoInterface_)
             Me.jfields_EditThemeValidationView()
         
         End Sub
@@ -40,16 +40,16 @@ Namespace AllBinary
         Public Overridable Overloads Function isValid() As Object
         Try
             Dim isValid_ As Object = True
-            Dim categoryFactoryInterface As CategoryFactoryInterface = New StoreThemeCategoryFactory(Me.getTransformInfoInterface())
-            Dim categoryLoaderInterface As CategoryLoaderInterface = CategoryLoaderFactory.getInstance(categoryFactoryInterface)
-            Dim rootStoreThemeCategoryInterface As StoreThemeCategoryInterface = CType(categoryFactoryInterface.getRootInstance(), StoreThemeCategoryInterface)
-            Dim storeThemeCategoryInterface As StoreThemeCategoryInterface = CType(categoryLoaderInterface.getAll(CType(rootStoreThemeCategoryInterface, CategoryInterface)), StoreThemeCategoryInterface)
-            Me.f_validationInterface = New StoreThemeCategoryPathValidationView(CType(storeThemeCategoryInterface, StoreThemeCategoryInterface))
+            Dim categoryFactoryInterface_ As CategoryFactoryInterface = New StoreThemeCategoryFactory(Me.getTransformInfoInterface())
+            Dim categoryLoaderInterface_ As CategoryLoaderInterface = CategoryLoaderFactory.getInstance(categoryFactoryInterface_)
+            Dim rootStoreThemeCategoryInterface As StoreThemeCategoryInterface = CType(categoryFactoryInterface_.getRootInstance(), StoreThemeCategoryInterface)
+            Dim storeThemeCategoryInterface_ As StoreThemeCategoryInterface = CType(categoryLoaderInterface_.getAll(CType(rootStoreThemeCategoryInterface, CategoryInterface)), StoreThemeCategoryInterface)
+            Me.f_validationInterface = New StoreThemeCategoryPathValidationView(CType(storeThemeCategoryInterface_, StoreThemeCategoryInterface))
             isValid_ = Me.f_validationInterface.isValid()
-            Dim domNodeInterface As DomNodeInterface = CType(Me.f_validationInterface, DomNodeInterface)
-            Dim document As Document = DomDocumentHelper.create()
-            document.appendChild(domNodeInterface.toXmlNode(document))
-            Dim documentString As String = XmlDocumentHelper.toString(document)
+            Dim domNodeInterface_ As DomNodeInterface = CType(Me.f_validationInterface, DomNodeInterface)
+            Dim document_ As Document = DomDocumentHelper.create()
+            document_.appendChild(domNodeInterface_.toXmlNode(document_))
+            Dim documentString As String = XmlDocumentHelper.toString(document_)
             If LogConfigTypes.f_LOGGING.contains(LogConfigTypeFactory.getInstance().f_VIEWERROR) Then
                 Me.f_logUtil.putF("Setting Data: " & JR.str(documentString), Me, Me.f_commonStrings.f_CONSTRUCTOR)
             End If
@@ -95,7 +95,7 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Function toValidationInfoNode(ByVal document As Document) As Node
+        Public Overridable Overloads Function toValidationInfoNode(ByVal document_ As Document) As Node
         Return Nothing
         End Function
     

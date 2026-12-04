@@ -37,8 +37,8 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Sub setImageComparisonResult(ByVal imageComparisonResult As ImageComparisonResult)
-        Me.f_imageComparisonResult = imageComparisonResult
+        Public Overridable Overloads Sub setImageComparisonResult(ByVal imageComparisonResult_ As ImageComparisonResult)
+        Me.f_imageComparisonResult = imageComparisonResult_
         End Sub
     End Class
 

@@ -63,14 +63,14 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Sub add(ByVal userName As String, ByVal orderNumber As String, ByVal transactionResultInterface As TransactionResultInterface)
+        Public Overridable Overloads Sub add(ByVal userName As String, ByVal orderNumber As String, ByVal transactionResultInterface_ As TransactionResultInterface)
         Try
             Dim values As BasicArrayList = New BasicArrayListD()
             values.add(orderNumber)
             values.add(userName)
-            values.addAllList(transactionResultInterface.getValues())
-            Dim calendar As Calendar = Calendar.getInstance()
-            Dim time As String = JR.toString(JR.boxLong(calendar.getTimeInMillis()))
+            values.addAllList(transactionResultInterface_.getValues())
+            Dim calendar_ As Calendar = Calendar.getInstance()
+            Dim time As String = JR.toString(JR.boxLong(calendar_.getTimeInMillis()))
             values.add(time)
             values.add(time)
             MyBase.insert(values)
@@ -98,11 +98,11 @@ Namespace AllBinary
             updateKeyAndValue.put(OrderData.f_ID, orderNumber)
             resultHashMap = MyBase.getRow(updateKeyAndValue)
             If resultHashMap IsNot Nothing Then
-                Dim transactionResult As TransactionResult = New TransactionResult(resultHashMap)
+                Dim transactionResult_ As TransactionResult = New TransactionResult(resultHashMap)
                 If LogConfigTypes.f_LOGGING.contains(LogConfigTypeFactory.getInstance().f_SQLLOGGING) Then
                     Me.f_logUtil.putF(Me.f_commonStrings.f_SUCCESS, Me, "getTransactionResultInterface")
                 End If
-                Return CType(transactionResult, TransactionResultInterface)
+                Return CType(transactionResult_, TransactionResultInterface)
             Else
                 Return Nothing
             End If
@@ -122,18 +122,18 @@ Namespace AllBinary
     
 
         Public Overloads Function createTableStatement() As String
-        Dim paymentTransactionKeysFactory As PaymentTransactionKeysFactory = PaymentTransactionKeysFactory.getInstance()
+        Dim paymentTransactionKeysFactory_ As PaymentTransactionKeysFactory = PaymentTransactionKeysFactory.getInstance()
         Dim stringBuffer As StringMaker = New StringMaker()
         stringBuffer.append(Me.f_sqlStrings.f_CREATE_TABLE).append(Me.f_tableName).append(Me.f_sqlStrings.f_START).append(OrderData.f_ID).append(Me.f_sqlTypeStrings.f_MAX_CHAR_COLUMN_NOT_NULL).append(UserData.f_USERNAME).append(Me.f_sqlTypeStrings.f_MAX_CHAR_COLUMN_NOT_NULL)
-        stringBuffer.append(JR.toString(paymentTransactionKeysFactory.f_RESULT)).append(Me.f_sqlTypeStrings.f_MAX_INT_NOT_NULL).append(JR.toString(paymentTransactionKeysFactory.f_PNREF)).append(Me.f_sqlTypeStrings.f_TWELVE_CHAR_COLUMN_NOT_NULL)
-        stringBuffer.append(JR.toString(paymentTransactionKeysFactory.f_RESPMSG)).append(Me.f_sqlTypeStrings.f_BLOB_NOT_NULL).append(JR.toString(paymentTransactionKeysFactory.f_AUTHCODE)).append(Me.f_sqlTypeStrings.f_SIX_CHAR_COLUMN_NOT_NULL).append(JR.toString(paymentTransactionKeysFactory.f_AVSADDR)).append(Me.f_sqlTypeStrings.f_ONE_CHAR_COLUMN_NOT_NULL)
-        stringBuffer.append(JR.toString(paymentTransactionKeysFactory.f_AVSZIP)).append(Me.f_sqlTypeStrings.f_ONE_CHAR_COLUMN_NOT_NULL).append(JR.toString(paymentTransactionKeysFactory.f_ORIGRESULT)).append(Me.f_sqlTypeStrings.f_MAX_CHAR_COLUMN_NOT_NULL).append(JR.toString(paymentTransactionKeysFactory.f_STATUS)).append(Me.f_sqlTypeStrings.f_MAX_CHAR_COLUMN_NOT_NULL)
-        stringBuffer.append(JR.toString(paymentTransactionKeysFactory.f_FRAUDCODE)).append(Me.f_sqlTypeStrings.f_TWO_INT_NOT_NULL)
-        stringBuffer.append(JR.toString(paymentTransactionKeysFactory.f_FRAUDMSG)).append(Me.f_sqlTypeStrings.f_MAX_INT_NOT_NULL)
-        stringBuffer.append(JR.toString(paymentTransactionKeysFactory.f_ERRCODE)).append(Me.f_sqlTypeStrings.f_MAX_INT_NOT_NULL)
-        stringBuffer.append(JR.toString(paymentTransactionKeysFactory.f_SCORE)).append(Me.f_sqlTypeStrings.f_THREE_INT_NOT_NULL)
-        stringBuffer.append(JR.toString(paymentTransactionKeysFactory.f_REASON1)).append(Me.f_sqlTypeStrings.f_FOUR_INT_NOT_NULL).append(JR.toString(paymentTransactionKeysFactory.f_REASON2)).append(Me.f_sqlTypeStrings.f_FOUR_INT_NOT_NULL).append(JR.toString(paymentTransactionKeysFactory.f_REASON3))
-        stringBuffer.append(Me.f_sqlTypeStrings.f_FOUR_INT_NOT_NULL).append(JR.toString(paymentTransactionKeysFactory.f_EXCEPTION1)).append(Me.f_sqlTypeStrings.f_FOUR_INT_NOT_NULL).append(JR.toString(paymentTransactionKeysFactory.f_EXCEPTION2)).append(Me.f_sqlTypeStrings.f_FOUR_INT_NOT_NULL).append(JR.toString(paymentTransactionKeysFactory.f_EXCEPTION3)).append(Me.f_sqlTypeStrings.f_FOUR_INT_NOT_NULL).append(JR.toString(paymentTransactionKeysFactory.f_EXCEPTION4)).append(Me.f_sqlTypeStrings.f_FOUR_INT_NOT_NULL).append(JR.toString(paymentTransactionKeysFactory.f_EXCEPTION5)).append(Me.f_sqlTypeStrings.f_FOUR_INT_NOT_NULL).append(JR.toString(paymentTransactionKeysFactory.f_EXCEPTION6)).append(Me.f_sqlTypeStrings.f_FOUR_INT_NOT_NULL).append(JR.toString(paymentTransactionKeysFactory.f_EXCEPTION7)).append(Me.f_sqlTypeStrings.f_FOUR_INT_NOT_NULL).append(EntryData.getInstance().f_LASTMODIFIED).append(Me.f_sqlTypeStrings.f_MAX_BIG_INT_UNSIGNED_NOT_NULL).append(EntryData.getInstance().f_TIMECREATED).append(Me.f_sqlTypeStrings.f_MAX_BIG_INT_UNSIGNED_NOT_NULL).append(Me.f_sqlStrings.f_PRIMARY_KEY).append(OrderData.f_ID).append(Me.f_sqlStrings.f_END)
+        stringBuffer.append(JR.toString(paymentTransactionKeysFactory_.f_RESULT)).append(Me.f_sqlTypeStrings.f_MAX_INT_NOT_NULL).append(JR.toString(paymentTransactionKeysFactory_.f_PNREF)).append(Me.f_sqlTypeStrings.f_TWELVE_CHAR_COLUMN_NOT_NULL)
+        stringBuffer.append(JR.toString(paymentTransactionKeysFactory_.f_RESPMSG)).append(Me.f_sqlTypeStrings.f_BLOB_NOT_NULL).append(JR.toString(paymentTransactionKeysFactory_.f_AUTHCODE)).append(Me.f_sqlTypeStrings.f_SIX_CHAR_COLUMN_NOT_NULL).append(JR.toString(paymentTransactionKeysFactory_.f_AVSADDR)).append(Me.f_sqlTypeStrings.f_ONE_CHAR_COLUMN_NOT_NULL)
+        stringBuffer.append(JR.toString(paymentTransactionKeysFactory_.f_AVSZIP)).append(Me.f_sqlTypeStrings.f_ONE_CHAR_COLUMN_NOT_NULL).append(JR.toString(paymentTransactionKeysFactory_.f_ORIGRESULT)).append(Me.f_sqlTypeStrings.f_MAX_CHAR_COLUMN_NOT_NULL).append(JR.toString(paymentTransactionKeysFactory_.f_STATUS)).append(Me.f_sqlTypeStrings.f_MAX_CHAR_COLUMN_NOT_NULL)
+        stringBuffer.append(JR.toString(paymentTransactionKeysFactory_.f_FRAUDCODE)).append(Me.f_sqlTypeStrings.f_TWO_INT_NOT_NULL)
+        stringBuffer.append(JR.toString(paymentTransactionKeysFactory_.f_FRAUDMSG)).append(Me.f_sqlTypeStrings.f_MAX_INT_NOT_NULL)
+        stringBuffer.append(JR.toString(paymentTransactionKeysFactory_.f_ERRCODE)).append(Me.f_sqlTypeStrings.f_MAX_INT_NOT_NULL)
+        stringBuffer.append(JR.toString(paymentTransactionKeysFactory_.f_SCORE)).append(Me.f_sqlTypeStrings.f_THREE_INT_NOT_NULL)
+        stringBuffer.append(JR.toString(paymentTransactionKeysFactory_.f_REASON1)).append(Me.f_sqlTypeStrings.f_FOUR_INT_NOT_NULL).append(JR.toString(paymentTransactionKeysFactory_.f_REASON2)).append(Me.f_sqlTypeStrings.f_FOUR_INT_NOT_NULL).append(JR.toString(paymentTransactionKeysFactory_.f_REASON3))
+        stringBuffer.append(Me.f_sqlTypeStrings.f_FOUR_INT_NOT_NULL).append(JR.toString(paymentTransactionKeysFactory_.f_EXCEPTION1)).append(Me.f_sqlTypeStrings.f_FOUR_INT_NOT_NULL).append(JR.toString(paymentTransactionKeysFactory_.f_EXCEPTION2)).append(Me.f_sqlTypeStrings.f_FOUR_INT_NOT_NULL).append(JR.toString(paymentTransactionKeysFactory_.f_EXCEPTION3)).append(Me.f_sqlTypeStrings.f_FOUR_INT_NOT_NULL).append(JR.toString(paymentTransactionKeysFactory_.f_EXCEPTION4)).append(Me.f_sqlTypeStrings.f_FOUR_INT_NOT_NULL).append(JR.toString(paymentTransactionKeysFactory_.f_EXCEPTION5)).append(Me.f_sqlTypeStrings.f_FOUR_INT_NOT_NULL).append(JR.toString(paymentTransactionKeysFactory_.f_EXCEPTION6)).append(Me.f_sqlTypeStrings.f_FOUR_INT_NOT_NULL).append(JR.toString(paymentTransactionKeysFactory_.f_EXCEPTION7)).append(Me.f_sqlTypeStrings.f_FOUR_INT_NOT_NULL).append(EntryData.getInstance().f_LASTMODIFIED).append(Me.f_sqlTypeStrings.f_MAX_BIG_INT_UNSIGNED_NOT_NULL).append(EntryData.getInstance().f_TIMECREATED).append(Me.f_sqlTypeStrings.f_MAX_BIG_INT_UNSIGNED_NOT_NULL).append(Me.f_sqlStrings.f_PRIMARY_KEY).append(OrderData.f_ID).append(Me.f_sqlStrings.f_END)
         Return JR.toString(stringBuffer)
         End Function
     

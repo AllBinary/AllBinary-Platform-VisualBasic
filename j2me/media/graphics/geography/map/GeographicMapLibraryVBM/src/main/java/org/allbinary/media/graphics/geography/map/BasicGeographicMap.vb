@@ -38,13 +38,13 @@ Namespace AllBinary
         End Sub
     
 
-        Public Sub New(ByVal id As Object, ByVal name As String, ByVal cellTypeIdToGeographicMapCellType As Integer(), ByVal tiledLayer As AllBinaryTiledLayer, ByVal foregroundBasicColor As BasicColor, ByVal backgroundBasicColor As BasicColor, ByVal geographicMapCellPositionFactoryInterface As GeographicMapCellPositionFactoryInterface, ByVal geographicMapCellPositionBaseFactory As GeographicMapCellPositionBaseFactory, ByVal geographicMapCellTypeFactory As GeographicMapCellTypeFactory)
-            MyBase.New(id, name, cellTypeIdToGeographicMapCellType, tiledLayer, foregroundBasicColor, backgroundBasicColor)
+        Public Sub New(ByVal id_ As Object, ByVal name As String, ByVal cellTypeIdToGeographicMapCellType As Integer(), ByVal tiledLayer As AllBinaryTiledLayer, ByVal foregroundBasicColor As BasicColor, ByVal backgroundBasicColor As BasicColor, ByVal geographicMapCellPositionFactoryInterface_ As GeographicMapCellPositionFactoryInterface, ByVal geographicMapCellPositionBaseFactory_ As GeographicMapCellPositionBaseFactory, ByVal geographicMapCellTypeFactory_ As GeographicMapCellTypeFactory)
+            MyBase.New(id_, name, cellTypeIdToGeographicMapCellType, tiledLayer, foregroundBasicColor, backgroundBasicColor)
             Me.jfields_BasicGeographicMap()
         
-        Me.f_geographicMapCellPositionFactoryInterface = geographicMapCellPositionFactoryInterface
-        Me.f_geographicMapCellPositionFactory = geographicMapCellPositionBaseFactory.getInstance(Me)
-        Me.f_geographicMapCellTypeFactory = geographicMapCellTypeFactory
+        Me.f_geographicMapCellPositionFactoryInterface = geographicMapCellPositionFactoryInterface_
+        Me.f_geographicMapCellPositionFactory = geographicMapCellPositionBaseFactory_.getInstance(Me)
+        Me.f_geographicMapCellTypeFactory = geographicMapCellTypeFactory_
         End Sub
     
 
@@ -135,18 +135,18 @@ Namespace AllBinary
     
 
         Public Overridable Overloads Function getCellPositionAtXY(ByVal x As Integer, ByVal y As Integer) As GeographicMapCellPosition
-        Dim allBinaryTiledLayer As AllBinaryTiledLayer = Me.getAllBinaryTiledLayer()
-        Dim i_column As Integer = Me.f_mathUtil.abs(x \ allBinaryTiledLayer.getCellHeight())
-        Dim i_row As Integer = Me.f_mathUtil.abs(y \ allBinaryTiledLayer.getCellWidth())
+        Dim allBinaryTiledLayer_ As AllBinaryTiledLayer = Me.getAllBinaryTiledLayer()
+        Dim i_column As Integer = Me.f_mathUtil.abs(x \ allBinaryTiledLayer_.getCellHeight())
+        Dim i_row As Integer = Me.f_mathUtil.abs(y \ allBinaryTiledLayer_.getCellWidth())
         Return Me.f_geographicMapCellPositionFactory.getAt(i_column, i_row)
         End Function
     
 
         Public Overridable Overloads Function getCellPositionAtXYNoThrow(ByVal x As Integer, ByVal y As Integer) As GeographicMapCellPosition
-        Dim allBinaryTiledLayer As AllBinaryTiledLayer = Me.getAllBinaryTiledLayer()
-        Dim i_column As Integer = Me.f_mathUtil.abs(x \ allBinaryTiledLayer.getCellHeight())
-        Dim i_row As Integer = Me.f_mathUtil.abs(y \ allBinaryTiledLayer.getCellWidth())
-        If (allBinaryTiledLayer.getColumns() > i_column) AndAlso (allBinaryTiledLayer.getRows() > i_row) Then
+        Dim allBinaryTiledLayer_ As AllBinaryTiledLayer = Me.getAllBinaryTiledLayer()
+        Dim i_column As Integer = Me.f_mathUtil.abs(x \ allBinaryTiledLayer_.getCellHeight())
+        Dim i_row As Integer = Me.f_mathUtil.abs(y \ allBinaryTiledLayer_.getCellWidth())
+        If (allBinaryTiledLayer_.getColumns() > i_column) AndAlso (allBinaryTiledLayer_.getRows() > i_row) Then
             Try
                 Return Me.f_geographicMapCellPositionFactory.getAt(i_column, i_row)
             Catch jex1 As System.Exception
@@ -164,11 +164,11 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Function isOnMap(ByVal geographicMapCellPosition As GeographicMapCellPosition) As Boolean
-        Dim allBinaryTiledLayer As AllBinaryTiledLayer = Me.getAllBinaryTiledLayer()
-        Dim i_column As Integer = geographicMapCellPosition.getColumn()
-        Dim i_row As Integer = geographicMapCellPosition.getRow()
-        If (allBinaryTiledLayer.getColumns() > i_column) AndAlso (allBinaryTiledLayer.getRows() > i_row) Then
+        Public Overridable Overloads Function isOnMap(ByVal geographicMapCellPosition_ As GeographicMapCellPosition) As Boolean
+        Dim allBinaryTiledLayer_ As AllBinaryTiledLayer = Me.getAllBinaryTiledLayer()
+        Dim i_column As Integer = geographicMapCellPosition_.getColumn()
+        Dim i_row As Integer = geographicMapCellPosition_.getRow()
+        If (allBinaryTiledLayer_.getColumns() > i_column) AndAlso (allBinaryTiledLayer_.getRows() > i_row) Then
             Return True
         Else
             Return False
@@ -178,18 +178,18 @@ Namespace AllBinary
 
         Public Overridable Overloads Function getCellPositionAtNoThrow(ByVal x As Integer, ByVal y As Integer, ByVal x2 As Integer, ByVal y2 As Integer, ByVal geographicMapCellPositionList As BasicArrayList) As BasicArrayList
         geographicMapCellPositionList.clear()
-        Dim allBinaryTiledLayer As AllBinaryTiledLayer = Me.getAllBinaryTiledLayer()
-        Dim i_columnMin As Integer = Me.f_mathUtil.abs(x \ allBinaryTiledLayer.getCellHeight())
-        Dim i_rowMin As Integer = Me.f_mathUtil.abs(y \ allBinaryTiledLayer.getCellWidth())
-        Dim i_columnMax As Integer = Me.f_mathUtil.abs(x2 \ allBinaryTiledLayer.getCellHeight()) + 1
-        Dim i_rowMax As Integer = Me.f_mathUtil.abs(y2 \ allBinaryTiledLayer.getCellWidth()) + 1
+        Dim allBinaryTiledLayer_ As AllBinaryTiledLayer = Me.getAllBinaryTiledLayer()
+        Dim i_columnMin As Integer = Me.f_mathUtil.abs(x \ allBinaryTiledLayer_.getCellHeight())
+        Dim i_rowMin As Integer = Me.f_mathUtil.abs(y \ allBinaryTiledLayer_.getCellWidth())
+        Dim i_columnMax As Integer = Me.f_mathUtil.abs(x2 \ allBinaryTiledLayer_.getCellHeight()) + 1
+        Dim i_rowMax As Integer = Me.f_mathUtil.abs(y2 \ allBinaryTiledLayer_.getCellWidth()) + 1
         If True Then
         Dim columnIndex As Integer = i_columnMin
         Do While columnIndex < i_columnMax
             If True Then
             Dim rowIndex As Integer = i_rowMin
             Do While rowIndex < i_rowMax
-                If (allBinaryTiledLayer.getColumns() > columnIndex) AndAlso (allBinaryTiledLayer.getRows() > rowIndex) Then
+                If (allBinaryTiledLayer_.getColumns() > columnIndex) AndAlso (allBinaryTiledLayer_.getRows() > rowIndex) Then
                     geographicMapCellPositionList.add(Me.f_geographicMapCellPositionFactory.getAt(columnIndex, rowIndex))
                 End If
             jcontinue5:
@@ -206,12 +206,12 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Function getCellPositionsAt(ByVal layer As Layer, ByVal currentCellPositionArray As GeographicMapCellPosition()(), ByVal cellPositionArray As GeographicMapCellPosition()()) As Boolean
+        Public Overridable Overloads Function getCellPositionsAt(ByVal layer_ As Layer, ByVal currentCellPositionArray As GeographicMapCellPosition()(), ByVal cellPositionArray As GeographicMapCellPosition()()) As Boolean
         Dim hasChanged As Boolean = False
         Dim size As Integer = cellPositionArray.Length
         Dim size2 As Integer = cellPositionArray(0).Length
-        Dim xPortion As Integer = layer.getXP() \ (size - 1)
-        Dim yPortion As Integer = layer.getYP() \ (size - 1)
+        Dim xPortion As Integer = layer_.getXP() \ (size - 1)
+        Dim yPortion As Integer = layer_.getYP() \ (size - 1)
         If True Then
         Dim index As Integer = 0
         Do While index < size
@@ -221,7 +221,7 @@ Namespace AllBinary
                 Dim x As Integer = xPortion * index
                 Dim y As Integer = yPortion * index
                 cellPositionArray(index)(index2) = Me.getCellPositionAtXY(x, y)
-                If currentCellPositionArray(index)(index2) <> cellPositionArray(index)(index2) Then
+                If Not JR.same(currentCellPositionArray(index)(index2), cellPositionArray(index)(index2)) Then
                     hasChanged = True
                 End If
             jcontinue7:
@@ -239,8 +239,8 @@ Namespace AllBinary
     
 
         Public Overridable Overloads Function getCellTypeAtXY(ByVal x As Integer, ByVal y As Integer) As GeographicMapCellType
-        Dim cellPosition As GeographicMapCellPosition = Me.getCellPositionAtXY(x, y)
-        Return Me.getCellTypeAt(cellPosition)
+        Dim cellPosition_ As GeographicMapCellPosition = Me.getCellPositionAtXY(x, y)
+        Return Me.getCellTypeAt(cellPosition_)
         End Function
     
 
@@ -284,8 +284,8 @@ Namespace AllBinary
         End Function
     
 
-        Public Overloads Overrides Function getCellTypeAt(ByVal cellPosition As GeographicMapCellPosition) As GeographicMapCellType
-        Return MyBase.getCellTypeAt(cellPosition)
+        Public Overloads Overrides Function getCellTypeAt(ByVal cellPosition_ As GeographicMapCellPosition) As GeographicMapCellType
+        Return MyBase.getCellTypeAt(cellPosition_)
         End Function
     
 

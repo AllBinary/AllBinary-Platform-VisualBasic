@@ -39,9 +39,9 @@ Namespace AllBinary
     
 
         Public Overloads Function createTableStatement() As String
-        Dim abeHttpRequestInfoData As AbeHttpRequestInfoData = AbeHttpRequestInfoData.getInstance()
+        Dim abeHttpRequestInfoData_ As AbeHttpRequestInfoData = AbeHttpRequestInfoData.getInstance()
         Dim stringBuffer As StringMaker = New StringMaker()
-        stringBuffer.append(Me.f_sqlStrings.f_CREATE_TABLE).append(Me.f_tableName).append(Me.f_sqlStrings.f_START).append(Me.f_sqlStrings.f_ID).append(Me.f_sqlTypeStrings.f_MAX_CHAR_COLUMN_NOT_NULL).append(abeHttpRequestInfoData.f_HTTP_USER_AGENT).append(Me.f_sqlTypeStrings.f_MAX_CHAR_COLUMN_NOT_NULL).append(abeHttpRequestInfoData.f_REMOTE_HOST).append(Me.f_sqlTypeStrings.f_MAX_CHAR_COLUMN).append(abeHttpRequestInfoData.f_REMOTE_ADDRESS).append(Me.f_sqlTypeStrings.f_MAX_CHAR_COLUMN_NOT_NULL).append(abeHttpRequestInfoData.f_REQUEST_FILE_PATH).append(Me.f_sqlTypeStrings.f_MAX_CHAR_COLUMN_NOT_NULL).append(abeHttpRequestInfoData.f_REMOTE_PORT).append(Me.f_sqlTypeStrings.f_MAX_INT_UNSIGNED_NOT_NULL).append(EntryData.getInstance().f_TIMECREATED).append(Me.f_sqlTypeStrings.f_MAX_BIG_INT_UNSIGNED_NOT_NULL).append(Me.f_sqlStrings.f_PRIMARY_KEY).append(Me.f_sqlStrings.f_ID).append(Me.f_sqlStrings.f_END)
+        stringBuffer.append(Me.f_sqlStrings.f_CREATE_TABLE).append(Me.f_tableName).append(Me.f_sqlStrings.f_START).append(Me.f_sqlStrings.f_ID).append(Me.f_sqlTypeStrings.f_MAX_CHAR_COLUMN_NOT_NULL).append(abeHttpRequestInfoData_.f_HTTP_USER_AGENT).append(Me.f_sqlTypeStrings.f_MAX_CHAR_COLUMN_NOT_NULL).append(abeHttpRequestInfoData_.f_REMOTE_HOST).append(Me.f_sqlTypeStrings.f_MAX_CHAR_COLUMN).append(abeHttpRequestInfoData_.f_REMOTE_ADDRESS).append(Me.f_sqlTypeStrings.f_MAX_CHAR_COLUMN_NOT_NULL).append(abeHttpRequestInfoData_.f_REQUEST_FILE_PATH).append(Me.f_sqlTypeStrings.f_MAX_CHAR_COLUMN_NOT_NULL).append(abeHttpRequestInfoData_.f_REMOTE_PORT).append(Me.f_sqlTypeStrings.f_MAX_INT_UNSIGNED_NOT_NULL).append(EntryData.getInstance().f_TIMECREATED).append(Me.f_sqlTypeStrings.f_MAX_BIG_INT_UNSIGNED_NOT_NULL).append(Me.f_sqlStrings.f_PRIMARY_KEY).append(Me.f_sqlStrings.f_ID).append(Me.f_sqlStrings.f_END)
         Return JR.toString(stringBuffer)
         End Function
     

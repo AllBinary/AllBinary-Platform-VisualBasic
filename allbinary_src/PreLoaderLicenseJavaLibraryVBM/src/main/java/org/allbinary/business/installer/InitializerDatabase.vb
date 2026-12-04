@@ -39,18 +39,18 @@ Namespace AllBinary
         End Sub
     
 
-        Public Sub New(ByVal abeClientInformation As AbeClientInformationInterface, ByVal map As Map)
+        Public Sub New(ByVal abeClientInformation As AbeClientInformationInterface, ByVal map_ As Map)
             Me.jfields_InitializerDatabase()
         Dim stringBuffer As StringMaker = New StringMaker()
         Dim hashMap As HashMap = StdUtil.getInstance().createHashMap()
-        Dim keys As [Set] = map.keySet()
+        Dim keys As [Set] = map_.keySet()
         Dim keyArray As Object() = keys.toArray()
         Dim size As Integer = keyArray.Length
         If True Then
         Dim index As Integer = 0
         Do While index < size
             Dim key As String = CType(keyArray(index), String)
-            Dim values As String() = CType(map.[get](key), String())
+            Dim values As String() = CType(map_.[get](key), String())
             hashMap.put(JString.newString(key), JString.newString(values(0)))
             stringBuffer.delete(0, stringBuffer.length())
             stringBuffer.append("key: ")
@@ -75,23 +75,23 @@ Namespace AllBinary
 
         Public Overridable Overloads Sub getFormData(ByVal abeClientInformation As AbeClientInformationInterface, ByVal hashMap As HashMap)
         Try
-            Dim initializerData As InitializerData = InitializerData.getInstance()
-            Me.setAdminDbUserName(CType(hashMap.[get](initializerData.f_DBUSER), String))
-            Me.setAdminDbPassword(CType(hashMap.[get](initializerData.f_DBPASSWORD), String))
-            Me.setAdminJdbcDriver(CType(hashMap.[get](initializerData.f_ADMINJDBCDRIVER), String))
-            Me.setAdminSchema(CType(hashMap.[get](initializerData.f_ADMINSCHEMA), String))
-            Me.setAdminServer(CType(hashMap.[get](initializerData.f_ADMINSERVER), String))
-            Me.setAdminPort(CType(hashMap.[get](initializerData.f_ADMINPORT), String))
-            Dim dbConnectionInfo As DbConnectionInfo = New DbConnectionInfo()
+            Dim initializerData_ As InitializerData = InitializerData.getInstance()
+            Me.setAdminDbUserName(CType(hashMap.[get](initializerData_.f_DBUSER), String))
+            Me.setAdminDbPassword(CType(hashMap.[get](initializerData_.f_DBPASSWORD), String))
+            Me.setAdminJdbcDriver(CType(hashMap.[get](initializerData_.f_ADMINJDBCDRIVER), String))
+            Me.setAdminSchema(CType(hashMap.[get](initializerData_.f_ADMINSCHEMA), String))
+            Me.setAdminServer(CType(hashMap.[get](initializerData_.f_ADMINSERVER), String))
+            Me.setAdminPort(CType(hashMap.[get](initializerData_.f_ADMINPORT), String))
+            Dim dbConnectionInfo_ As DbConnectionInfo = New DbConnectionInfo()
             Dim adminDbName As String = StringUtil.getInstance().f_EMPTY_STRING
-            dbConnectionInfo.setJdbcDriver(Me.getAdminJdbcDriver())
-            dbConnectionInfo.setName(adminDbName)
-            dbConnectionInfo.setUserName(Me.getAdminDbUserName())
-            dbConnectionInfo.setPassword(Me.getAdminDbPassword())
-            dbConnectionInfo.setSchema(Me.getAdminSchema())
-            dbConnectionInfo.setServer(Me.getAdminServer())
-            dbConnectionInfo.setPort(Me.getAdminPort())
-            Me.f_initDb = New DynamicInitDb(abeClientInformation, CType(dbConnectionInfo, DatabaseConnectionInfoInterface))
+            dbConnectionInfo_.setJdbcDriver(Me.getAdminJdbcDriver())
+            dbConnectionInfo_.setName(adminDbName)
+            dbConnectionInfo_.setUserName(Me.getAdminDbUserName())
+            dbConnectionInfo_.setPassword(Me.getAdminDbPassword())
+            dbConnectionInfo_.setSchema(Me.getAdminSchema())
+            dbConnectionInfo_.setServer(Me.getAdminServer())
+            dbConnectionInfo_.setPort(Me.getAdminPort())
+            Me.f_initDb = New DynamicInitDb(abeClientInformation, CType(dbConnectionInfo_, DatabaseConnectionInfoInterface))
         Catch jex1 As System.Exception
             Dim jt1 As Object = JR.throwable(jex1)
             If TypeOf jt1 Is JException Then
@@ -113,8 +113,8 @@ Namespace AllBinary
             If TypeOf jt2 Is JException Then
                 Dim e As JException = jt2
             If LogConfigTypes.f_LOGGING.contains(LogConfigTypeFactory.getInstance().f_PRELOADERERROR) Then
-                Dim commonStrings As CommonStrings = CommonStrings.getInstance()
-                Me.f_logUtil.put(commonStrings.f_EXCEPTION, Me, commonStrings.f_IS_VALID, e)
+                Dim commonStrings_ As CommonStrings = CommonStrings.getInstance()
+                Me.f_logUtil.put(commonStrings_.f_EXCEPTION, Me, commonStrings_.f_IS_VALID, e)
             End If
             Return False
             Else
@@ -129,11 +129,11 @@ Namespace AllBinary
         If Not (Me.isJdbcDriverValid(Me.f_adminJdbcDriver)) Then
             isValid_ = False
         End If
-        Dim stringValidationUtil As StringValidationUtil = StringValidationUtil.getInstance()
-        If Not (stringValidationUtil.isValidRequired(Me.f_adminDbUserName, InitializerDatabase.f_MIN, InitializerDatabase.f_MAX)) Then
+        Dim stringValidationUtil_ As StringValidationUtil = StringValidationUtil.getInstance()
+        If Not (stringValidationUtil_.isValidRequired(Me.f_adminDbUserName, InitializerDatabase.f_MIN, InitializerDatabase.f_MAX)) Then
             isValid_ = False
         End If
-        If Not (stringValidationUtil.isValidNotRequired(Me.f_adminDbPassword, InitializerDatabase.f_MINPASSWORD, InitializerDatabase.f_MAX)) Then
+        If Not (stringValidationUtil_.isValidNotRequired(Me.f_adminDbPassword, InitializerDatabase.f_MINPASSWORD, InitializerDatabase.f_MAX)) Then
             isValid_ = False
         End If
         Return isValid_
@@ -157,11 +157,11 @@ Namespace AllBinary
             isJdbcDriversValid = False
             stringBuffer.append(Me.getJdbcDriverValidationInfo(Me.getAdminJdbcDriver()))
         End If
-        Dim stringValidationUtil As StringValidationUtil = StringValidationUtil.getInstance()
-        If Not (stringValidationUtil.isValidRequired(Me.f_adminDbUserName, InitializerDatabase.f_MIN, InitializerDatabase.f_MAX)) Then
+        Dim stringValidationUtil_ As StringValidationUtil = StringValidationUtil.getInstance()
+        If Not (stringValidationUtil_.isValidRequired(Me.f_adminDbUserName, InitializerDatabase.f_MIN, InitializerDatabase.f_MAX)) Then
             stringBuffer.append("Admin username should be < " & JR.str(InitializerDatabase.f_MAX) & " and > " & JR.str(InitializerDatabase.f_MIN) & " characters in length.<br />")
         End If
-        If Not (stringValidationUtil.isValidNotRequired(Me.f_adminDbPassword, InitializerDatabase.f_MINPASSWORD, InitializerDatabase.f_MAX)) Then
+        If Not (stringValidationUtil_.isValidNotRequired(Me.f_adminDbPassword, InitializerDatabase.f_MINPASSWORD, InitializerDatabase.f_MAX)) Then
             stringBuffer.append("Admin password should be < " & JR.str(InitializerDatabase.f_MAX) & " and > " & JR.str(InitializerDatabase.f_MINPASSWORD) & " characters in length.<br />")
         End If
         If Not (isJdbcDriversValid) Then

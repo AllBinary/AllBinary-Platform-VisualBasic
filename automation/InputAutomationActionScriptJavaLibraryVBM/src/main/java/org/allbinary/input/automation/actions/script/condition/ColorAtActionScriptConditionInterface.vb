@@ -22,9 +22,9 @@ Namespace AllBinary
 
     Public Interface ColorAtActionScriptConditionInterface
         Overloads Function getPoint() As Point
-        Overloads Sub setPoint(ByVal point As Point)
+        Overloads Sub setPoint(ByVal point_ As Point)
         Overloads Function getColorRangeInterface() As ColorRangeInterface
-        Overloads Sub setColorRangeInterface(ByVal colorRangeInterface As ColorRangeInterface)
+        Overloads Sub setColorRangeInterface(ByVal colorRangeInterface_ As ColorRangeInterface)
         Overloads Sub log()
     End Interface
 

@@ -25,27 +25,27 @@ Namespace AllBinary
         Public f_categoryInterface As CategoryInterface
     
 
-        Public Sub New(ByVal categoryInterface As CategoryInterface)
-        Me.f_categoryInterface = categoryInterface
+        Public Sub New(ByVal categoryInterface_ As CategoryInterface)
+        Me.f_categoryInterface = categoryInterface_
         End Sub
     
 
-        Public Overridable Overloads Function toXmlNode(ByVal document As Document) As Node
-        Dim node As Node = New CategoryView(Me.f_categoryInterface).toXmlNode(document)
+        Public Overridable Overloads Function toXmlNode(ByVal document_ As Document) As Node
+        Dim node_ As Node = New CategoryView(Me.f_categoryInterface).toXmlNode(document_)
         Dim childArray As Object() = Me.f_categoryInterface.getChildNodes().toArray()
         Dim size As Integer = childArray.Length
         If True Then
         Dim i As Integer = 0
         Do While i < size
             Dim childCategoryInterface As CategoryInterface = CType(childArray(i), CategoryInterface)
-            Dim childCategoryNode As Node = New CategoriesView(childCategoryInterface).toXmlNode(document)
-            node.appendChild(childCategoryNode)
+            Dim childCategoryNode As Node = New CategoriesView(childCategoryInterface).toXmlNode(document_)
+            node_.appendChild(childCategoryNode)
         jcontinue1:
             i += 1
         Loop
         End If
         jbreak1:
-        Return node
+        Return node_
         End Function
 
         Private Function jimpl_DomNodeInterface_toXmlNode_1(ByVal jp0 As Document) As Node Implements DomNodeInterface.toXmlNode

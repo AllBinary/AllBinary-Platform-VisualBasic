@@ -38,9 +38,9 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overloads Overrides Sub process(ByVal eventObject As AllBinaryEventObject, ByVal eventListenerInterface As EventListenerInterface)
-        Dim trackingEventListenerInterface As TrackingEventListenerInterface = CType(eventListenerInterface, TrackingEventListenerInterface)
-        trackingEventListenerInterface.onMovement(CType(eventObject, TrackingEvent))
+        Public Overloads Overrides Sub process(ByVal eventObject As AllBinaryEventObject, ByVal eventListenerInterface_ As EventListenerInterface)
+        Dim trackingEventListenerInterface_ As TrackingEventListenerInterface = CType(eventListenerInterface_, TrackingEventListenerInterface)
+        trackingEventListenerInterface_.onMovement(CType(eventObject, TrackingEvent))
         End Sub
     End Class
 

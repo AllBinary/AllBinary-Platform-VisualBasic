@@ -79,8 +79,8 @@ Namespace AllBinary
         values.put(PermissionItemData.f_START_TIME, Me.f_startTime)
         values.put(PermissionItemData.f_END_TIME, Me.f_endTime)
         values.put(Me.f_basicItemData.f_PRICE, Me.f_price)
-        Dim calendar As Calendar = Calendar.getInstance()
-        Dim time As String = JString.newString(JR.toString(JR.boxLong(calendar.getTimeInMillis())))
+        Dim calendar_ As Calendar = Calendar.getInstance()
+        Dim time As String = JString.newString(JR.toString(JR.boxLong(calendar_.getTimeInMillis())))
         values.put(EntryData.getInstance().f_LASTMODIFIED, time)
         Return values
         End Function
@@ -88,8 +88,8 @@ Namespace AllBinary
 
         Public Overloads Overrides Function insert() As String
         Try
-            Dim calendar As Calendar = Calendar.getInstance()
-            Dim time As String = JString.newString(JR.toString(JR.boxLong(calendar.getTimeInMillis())))
+            Dim calendar_ As Calendar = Calendar.getInstance()
+            Dim time As String = JString.newString(JR.toString(JR.boxLong(calendar_.getTimeInMillis())))
             Dim values As BasicArrayList = New BasicArrayListD()
             values.add(Me.f_id)
             values.add(Me.f_number)

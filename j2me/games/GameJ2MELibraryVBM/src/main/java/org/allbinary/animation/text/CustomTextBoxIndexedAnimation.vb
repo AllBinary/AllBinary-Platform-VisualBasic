@@ -35,32 +35,32 @@ Namespace AllBinary
         End Sub
     
 
-        Public Sub New(ByVal customTextBox As CustomTextBox)
+        Public Sub New(ByVal customTextBox_ As CustomTextBox)
             MyBase.New(AnimationBehavior.getInstance())
             Me.jfields_CustomTextBoxIndexedAnimation()
         
-        Me.f_customTextBox = customTextBox
+        Me.f_customTextBox = customTextBox_
         End Sub
     
 
-        Public Overloads Overrides Sub setBasicColorP(ByVal basicColor As BasicColor)
-        Me.f_customTextBox.getTextFieldItem().setForegroundBasicColorP(basicColor)
+        Public Overloads Overrides Sub setBasicColorP(ByVal basicColor_ As BasicColor)
+        Me.f_customTextBox.getTextFieldItem().setForegroundBasicColorP(basicColor_)
         End Sub
     
 
-        Public Overloads Overrides Sub setBackgroundBasicColorP(ByVal basicColor As BasicColor)
-        Me.f_customTextBox.getTextFieldItem().setBackgroundBasicColorP(basicColor)
+        Public Overloads Overrides Sub setBackgroundBasicColorP(ByVal basicColor_ As BasicColor)
+        Me.f_customTextBox.getTextFieldItem().setBackgroundBasicColorP(basicColor_)
         End Sub
     
 
-        Public Overridable Overloads Sub setTextWithOnMeasure(ByVal text As String, ByVal textChangeListener As TextChangeListener)
+        Public Overridable Overloads Sub setTextWithOnMeasure(ByVal text As String, ByVal textChangeListener_ As TextChangeListener)
         Me.setText(text)
-        Me.f_textChangeListener = textChangeListener
+        Me.f_textChangeListener = textChangeListener_
         End Sub
     
 
-        Public Overridable Overloads Sub updateMeasurement(ByVal graphics As Graphics)
-        Dim font As Font = graphics.getFont()
+        Public Overridable Overloads Sub updateMeasurement(ByVal graphics_ As Graphics)
+        Dim font_ As Font = graphics_.getFont()
         Me.f_textChangeListener.onMeasure()
         Me.f_textChangeListener = TextChangeListener.getInstance()
         End Sub
@@ -90,12 +90,12 @@ Namespace AllBinary
         End Function
     
 
-        Public Overloads Overrides Sub paintXY(ByVal graphics As Graphics, ByVal x As Integer, ByVal y As Integer)
-        Me.f_customTextBox.paintXY(graphics, x, y)
+        Public Overloads Overrides Sub paintXY(ByVal graphics_ As Graphics, ByVal x As Integer, ByVal y As Integer)
+        Me.f_customTextBox.paintXY(graphics_, x, y)
         End Sub
     
 
-        Public Overloads Overrides Sub paintThreedXYZ(ByVal graphics As Graphics, ByVal x As Integer, ByVal y As Integer, ByVal z As Integer)
+        Public Overloads Overrides Sub paintThreedXYZ(ByVal graphics_ As Graphics, ByVal x As Integer, ByVal y As Integer, ByVal z As Integer)
         End Sub
     
 

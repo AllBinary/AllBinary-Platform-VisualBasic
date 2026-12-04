@@ -68,20 +68,20 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Sub add(ByVal id As Integer, ByVal input As Input)
-        Me.f_inputIntegerArray(id) = input
+        Public Overridable Overloads Sub add(ByVal id_ As Integer, ByVal input_ As Input)
+        Me.f_inputIntegerArray(id_) = input_
         End Sub
     
 
-        Public Overridable Overloads Function getInstanceById(ByVal id As Integer) As Input
-        If id < 0 Then
-            id = -(id)
+        Public Overridable Overloads Function getInstanceById(ByVal id_ As Integer) As Input
+        If id_ < 0 Then
+            id_ = -(id_)
         End If
-        If id > Me.f_inputIntegerArray.Length Then
-            Me.f_logUtil.putF(JR.toString(New StringMaker().append("Warning id: ").appendint(id)), Me, Me.f_commonStrings.f_GET_INSTANCE)
+        If id_ > Me.f_inputIntegerArray.Length Then
+            Me.f_logUtil.putF(JR.toString(New StringMaker().append("Warning id: ").appendint(id_)), Me, Me.f_commonStrings.f_GET_INSTANCE)
             Return Me.f_NO_INPUT
         End If
-        Return Me.f_inputIntegerArray(id)
+        Return Me.f_inputIntegerArray(id_)
         End Function
     End Class
 

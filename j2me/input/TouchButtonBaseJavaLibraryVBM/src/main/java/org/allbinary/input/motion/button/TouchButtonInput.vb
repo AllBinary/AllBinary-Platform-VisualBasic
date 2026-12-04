@@ -36,25 +36,25 @@ Namespace AllBinary
         End Sub
     
 
-        Public Sub New(ByVal id As Integer, ByVal name As String)
-            MyBase.New(id, name)
+        Public Sub New(ByVal id_ As Integer, ByVal name As String)
+            MyBase.New(id_, name)
             Me.jfields_TouchButtonInput()
         
-        Dim inputFactory As InputFactory = InputFactory.getInstance()
-        inputFactory.add(Me.getId(), Me)
+        Dim inputFactory_ As InputFactory = InputFactory.getInstance()
+        inputFactory_.add(Me.getId(), Me)
         End Sub
     
 
-        Public Overloads Sub update(ByVal inputToGameKeyMapping As InputToGameKeyMapping)
+        Public Overloads Sub update(ByVal inputToGameKeyMapping_ As InputToGameKeyMapping)
         Try
-            Dim gameKey As GameKey = inputToGameKeyMapping.getInstance(Me.getId())
-            Me.f_gameKeyEvent = Me.f_gameKeyEventFactory.getInstanceForInput(Me, gameKey)
+            Dim gameKey_ As GameKey = inputToGameKeyMapping_.getInstance(Me.getId())
+            Me.f_gameKeyEvent = Me.f_gameKeyEventFactory.getInstanceForInput(Me, gameKey_)
         Catch jex1 As System.Exception
             Dim jt1 As Object = JR.throwable(jex1)
             If TypeOf jt1 Is JException Then
                 Dim e As JException = jt1
-            Dim commonStrings As CommonStrings = CommonStrings.getInstance()
-            Me.f_logUtil.put(commonStrings.f_EXCEPTION, Me, commonStrings.f_UPDATE, e)
+            Dim commonStrings_ As CommonStrings = CommonStrings.getInstance()
+            Me.f_logUtil.put(commonStrings_.f_EXCEPTION, Me, commonStrings_.f_UPDATE, e)
             Else
                 Throw
             End If

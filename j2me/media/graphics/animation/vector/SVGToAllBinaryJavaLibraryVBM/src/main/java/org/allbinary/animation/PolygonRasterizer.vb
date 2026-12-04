@@ -44,7 +44,7 @@ Namespace AllBinary
         If numPoints < 3 Then
         Return
         End If
-        Dim fixedPoint As FixedPoint = FixedPoint.getInstance()
+        Dim fixedPoint_ As FixedPoint = FixedPoint.getInstance()
         Dim x As Integer() = New Integer((numPoints) - 1) {}
         Dim y As Integer() = New Integer((numPoints) - 1) {}
         Dim minY As Integer = height
@@ -52,8 +52,8 @@ Namespace AllBinary
         If True Then
         Dim i As Integer = 0
         Do While i < numPoints
-            x(i) = fixedPoint.toInt(polyX(i))
-            y(i) = fixedPoint.toInt(polyY(i))
+            x(i) = fixedPoint_.toInt(polyX(i))
+            y(i) = fixedPoint_.toInt(polyY(i))
             If y(i) < minY Then
             minY = y(i)
             End If

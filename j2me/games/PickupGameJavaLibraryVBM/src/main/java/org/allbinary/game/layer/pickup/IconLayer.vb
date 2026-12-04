@@ -30,20 +30,20 @@ Namespace AllBinary
         End Sub
     
 
-        Public Sub New(ByVal animationInterface As Animation, ByVal width As Integer, ByVal height As Integer)
+        Public Sub New(ByVal animationInterface_ As Animation, ByVal width As Integer, ByVal height As Integer)
             MyBase.New(StringUtil.getInstance().f_EMPTY_STRING, New Rectangle(PointFactory.getInstance().f_ZERO_ZERO, width, height), ViewPosition.getInstanceD())
         
-        Me.f_animationInterface = animationInterface
+        Me.f_animationInterface = animationInterface_
         End Sub
     
 
-        Public Overloads Overrides Sub paint(ByVal graphics As Graphics)
-        Me.f_animationInterface.paintXY(graphics, Me.f_x, Me.f_y)
+        Public Overloads Overrides Sub paint(ByVal graphics_ As Graphics)
+        Me.f_animationInterface.paintXY(graphics_, Me.f_x, Me.f_y)
         End Sub
     
 
-        Public Overloads Overrides Sub paintThreed(ByVal graphics As Graphics)
-        Me.f_animationInterface.paintThreedXYZ(graphics, Me.f_x, Me.f_y, Me.f_z)
+        Public Overloads Overrides Sub paintThreed(ByVal graphics_ As Graphics)
+        Me.f_animationInterface.paintThreedXYZ(graphics_, Me.f_x, Me.f_y, Me.f_z)
         End Sub
     
 

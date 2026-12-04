@@ -73,8 +73,8 @@ Namespace AllBinary
             Loop
             End If
             jbreak1:
-            Dim visitorFileFilter As VisitorFileFilter = New VisitorFileFilter(New DirectoryOrIncludeFileExtensionBooleanFileVisitor(includeExtensionBasicArrayList))
-            Dim files As BasicArrayList = Me.f_subDirectory.search(visitorFileFilter, AbFile.createAbFile(path))
+            Dim visitorFileFilter_ As VisitorFileFilter = New VisitorFileFilter(New DirectoryOrIncludeFileExtensionBooleanFileVisitor(includeExtensionBasicArrayList))
+            Dim files As BasicArrayList = Me.f_subDirectory.search(visitorFileFilter_, AbFile.createAbFile(path))
             Return files
         Catch jex2 As System.Exception
             Dim jt2 As Object = JR.throwable(jex2)
@@ -94,8 +94,8 @@ Namespace AllBinary
         Try
             Dim includeExtensionBasicArrayList As BasicArrayList = New BasicArrayListD()
             includeExtensionBasicArrayList.add(includeExtension)
-            Dim visitorFileFilter As VisitorFileFilter = New VisitorFileFilter(New DirectoryOrIncludeFileExtensionBooleanFileVisitor(includeExtensionBasicArrayList))
-            Dim files As BasicArrayList = Me.f_subDirectory.search(visitorFileFilter, AbFile.createAbFile(path))
+            Dim visitorFileFilter_ As VisitorFileFilter = New VisitorFileFilter(New DirectoryOrIncludeFileExtensionBooleanFileVisitor(includeExtensionBasicArrayList))
+            Dim files As BasicArrayList = Me.f_subDirectory.search(visitorFileFilter_, AbFile.createAbFile(path))
             Return files
         Catch jex3 As System.Exception
             Dim jt3 As Object = JR.throwable(jex3)
@@ -115,8 +115,8 @@ Namespace AllBinary
         Try
             Dim includeExtensionBasicArrayList As BasicArrayList = New BasicArrayListD()
             includeExtensionBasicArrayList.add(includeExtension)
-            Dim visitorFileFilter As VisitorFileFilter = New VisitorFileFilter(New DirectoryOrIncludeFileExtensionBooleanFileVisitor(includeExtensionBasicArrayList, pathIncludes))
-            Dim files As BasicArrayList = Me.f_subDirectory.search(visitorFileFilter, AbFile.createAbFile(path))
+            Dim visitorFileFilter_ As VisitorFileFilter = New VisitorFileFilter(New DirectoryOrIncludeFileExtensionBooleanFileVisitor(includeExtensionBasicArrayList, pathIncludes))
+            Dim files As BasicArrayList = Me.f_subDirectory.search(visitorFileFilter_, AbFile.createAbFile(path))
             Return files
         Catch jex4 As System.Exception
             Dim jt4 As Object = JR.throwable(jex4)
@@ -145,8 +145,8 @@ Namespace AllBinary
             Loop
             End If
             jbreak2:
-            Dim visitorFileFilter As VisitorFileFilter = New VisitorFileFilter(New DirectoryOrIncludeFileExtensionAndTrackedBooleanFileVisitor(includeExtensionBasicArrayList))
-            Dim files As BasicArrayList = Me.f_subDirectory.search(visitorFileFilter, AbFile.createAbFile(path))
+            Dim visitorFileFilter_ As VisitorFileFilter = New VisitorFileFilter(New DirectoryOrIncludeFileExtensionAndTrackedBooleanFileVisitor(includeExtensionBasicArrayList))
+            Dim files As BasicArrayList = Me.f_subDirectory.search(visitorFileFilter_, AbFile.createAbFile(path))
             Return files
         Catch jex5 As System.Exception
             Dim jt5 As Object = JR.throwable(jex5)
@@ -166,8 +166,8 @@ Namespace AllBinary
         Try
             Dim includeExtensionBasicArrayList As BasicArrayList = New BasicArrayListD()
             includeExtensionBasicArrayList.add(includeExtension)
-            Dim visitorFileFilter As VisitorFileFilter = New VisitorFileFilter(New DirectoryOrIncludeFileExtensionAndTrackedBooleanFileVisitor(includeExtensionBasicArrayList))
-            Dim files As BasicArrayList = Me.f_subDirectory.search(visitorFileFilter, AbFile.createAbFile(path))
+            Dim visitorFileFilter_ As VisitorFileFilter = New VisitorFileFilter(New DirectoryOrIncludeFileExtensionAndTrackedBooleanFileVisitor(includeExtensionBasicArrayList))
+            Dim files As BasicArrayList = Me.f_subDirectory.search(visitorFileFilter_, AbFile.createAbFile(path))
             Return files
         Catch jex6 As System.Exception
             Dim jt6 As Object = JR.throwable(jex6)
@@ -185,8 +185,8 @@ Namespace AllBinary
 
         Public Overridable Overloads Function getDirectories(ByVal path As String) As BasicArrayList
         Try
-            Dim visitorFileFilter As VisitorFileFilter = New VisitorFileFilter(New DirectoryBooleanFileVisitor())
-            Dim files As BasicArrayList = Me.f_subDirectory.search(visitorFileFilter, AbFile.createAbFile(path))
+            Dim visitorFileFilter_ As VisitorFileFilter = New VisitorFileFilter(New DirectoryBooleanFileVisitor())
+            Dim files As BasicArrayList = Me.f_subDirectory.search(visitorFileFilter_, AbFile.createAbFile(path))
             Return files
         Catch jex7 As System.Exception
             Dim jt7 As Object = JR.throwable(jex7)

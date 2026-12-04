@@ -23,7 +23,7 @@ Namespace AllBinary
     Public Interface AnimationInterfaceFactoryInterface
         Inherits BasicAnimationInterfaceFactoryInterface
         Overloads Function getInstance(ByVal instanceId As Integer) As Animation
-        Overloads Sub setInitialScale(ByVal scaleProperties As ScaleProperties)
+        Overloads Sub setInitialScale(ByVal scaleProperties_ As ScaleProperties)
     End Interface
 
 End Namespace

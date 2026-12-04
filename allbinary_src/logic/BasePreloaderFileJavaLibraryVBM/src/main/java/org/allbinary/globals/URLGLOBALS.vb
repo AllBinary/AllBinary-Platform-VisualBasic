@@ -31,8 +31,8 @@ Namespace AllBinary
         End Sub
     
 
-        Public Shared Overloads Sub init(ByVal urlGlobalsInterface As UrlGlobalsInterface)
-        URLGLOBALS.f_urlGlobalsInterface = urlGlobalsInterface
+        Public Shared Overloads Sub init(ByVal urlGlobalsInterface_ As UrlGlobalsInterface)
+        URLGLOBALS.f_urlGlobalsInterface = urlGlobalsInterface_
         End Sub
     
 

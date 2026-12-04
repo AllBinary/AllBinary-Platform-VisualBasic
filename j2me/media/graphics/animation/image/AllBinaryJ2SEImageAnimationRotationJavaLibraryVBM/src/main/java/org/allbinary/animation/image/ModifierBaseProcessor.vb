@@ -36,11 +36,11 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Sub updateColor(ByVal imageModifierUtil As ImageModifierUtil, ByVal originalImage As Image, ByVal imageToShow As Image, ByVal index As Integer, ByVal basicColor As BasicColor)
+        Public Overridable Overloads Sub updateColor(ByVal imageModifierUtil_ As ImageModifierUtil, ByVal originalImage As Image, ByVal imageToShow As Image, ByVal index As Integer, ByVal basicColor_ As BasicColor)
         End Sub
     
 
-        Public Overridable Overloads Sub updateAlpha(ByVal imageModifierUtil As ImageModifierUtil, ByVal originalImage As Image, ByVal imageToShow As Image, ByVal index As Integer, ByVal alpha As Integer)
+        Public Overridable Overloads Sub updateAlpha(ByVal imageModifierUtil_ As ImageModifierUtil, ByVal originalImage As Image, ByVal imageToShow As Image, ByVal index As Integer, ByVal alpha As Integer)
         End Sub
     End Class
 

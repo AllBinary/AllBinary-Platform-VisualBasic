@@ -53,18 +53,18 @@ Namespace AllBinary
     
 
         Public Overridable Overloads Function toVector() As BasicArrayList
-        Dim vector As BasicArrayList = New BasicArrayListD()
-        vector.add(Me.getFreeMemoryBytesString())
-        vector.add(Me.getFreeMemoryKilobytesString())
-        vector.add(Me.getFreeMemoryMegabytesString())
-        vector.add(Me.getMaxMemoryBytesString())
-        vector.add(Me.getMaxMemoryKilobytesString())
-        vector.add(Me.getMaxMemoryMegabytesString())
-        vector.add(Me.getNumberOfThreadsString())
-        vector.add(Me.getTotalMemoryBytesString())
-        vector.add(Me.getTotalMemoryKilobytesString())
-        vector.add(Me.getTotalMemoryMegabytesString())
-        Return vector
+        Dim vector_ As BasicArrayList = New BasicArrayListD()
+        vector_.add(Me.getFreeMemoryBytesString())
+        vector_.add(Me.getFreeMemoryKilobytesString())
+        vector_.add(Me.getFreeMemoryMegabytesString())
+        vector_.add(Me.getMaxMemoryBytesString())
+        vector_.add(Me.getMaxMemoryKilobytesString())
+        vector_.add(Me.getMaxMemoryMegabytesString())
+        vector_.add(Me.getNumberOfThreadsString())
+        vector_.add(Me.getTotalMemoryBytesString())
+        vector_.add(Me.getTotalMemoryKilobytesString())
+        vector_.add(Me.getTotalMemoryMegabytesString())
+        Return vector_
         End Function
 
         Private Function jimpl_TableMappingInterface_getKey_1() As Object Implements TableMappingInterface.getKey

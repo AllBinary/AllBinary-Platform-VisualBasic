@@ -45,30 +45,30 @@ Namespace AllBinary
         End Sub
     
 
-        Public Sub New(ByVal total As Integer, ByVal countedPickedUpLayerInterfaceFactory As CountedPickedUpLayerInterfaceFactory)
+        Public Sub New(ByVal total As Integer, ByVal countedPickedUpLayerInterfaceFactory_ As CountedPickedUpLayerInterfaceFactory)
             Me.jfields_CountedLayerInterfaceFactoryPart()
         Me.f_primitiveLongUtil = PrimitiveLongUtil.createPowerOfTen(1000)
-        Me.init(total, countedPickedUpLayerInterfaceFactory)
+        Me.init(total, countedPickedUpLayerInterfaceFactory_)
         End Sub
     
 
-        Public Overridable Overloads Sub updateMeasurement(ByVal graphics As Graphics)
-        Dim font As Font = graphics.getFont()
-        Me.setXOffset(font.charsWidth(Me.f_totalString, 0, Me.f_primitiveLongUtil.getCurrentTotalDigits()) + (font.getSize() >> 1))
+        Public Overridable Overloads Sub updateMeasurement(ByVal graphics_ As Graphics)
+        Dim font_ As Font = graphics_.getFont()
+        Me.setXOffset(font_.charsWidth(Me.f_totalString, 0, Me.f_primitiveLongUtil.getCurrentTotalDigits()) + (font_.getSize() >> 1))
         Me.f_myFontProcessor = MyFontProcessor.getInstance()
         End Sub
     
 
-        Public Overloads Sub init(ByVal total As Integer, ByVal countedPickedUpLayerInterfaceFactory As CountedPickedUpLayerInterfaceFactory)
-        Me.setCountedPickedUpLayerInterfaceFactory(countedPickedUpLayerInterfaceFactory)
+        Public Overloads Sub init(ByVal total As Integer, ByVal countedPickedUpLayerInterfaceFactory_ As CountedPickedUpLayerInterfaceFactory)
+        Me.setCountedPickedUpLayerInterfaceFactory(countedPickedUpLayerInterfaceFactory_)
         Me.f_total = total
         End Sub
     
 
-        Public Overridable Overloads Function getInstance(ByVal hashtable As ABHashtable, ByVal x As Integer, ByVal y As Integer, ByVal z As Integer) As AllBinaryLayer
+        Public Overridable Overloads Function getInstance(ByVal hashtable_ As ABHashtable, ByVal x As Integer, ByVal y As Integer, ByVal z As Integer) As AllBinaryLayer
         If Me.f_total > 0 Then
             Me.setTotal(Me.f_total - 1)
-            Return Me.getCountedPickedUpLayerInterfaceFactory().getNextInstance(hashtable, x, y, z)
+            Return Me.getCountedPickedUpLayerInterfaceFactory().getNextInstance(hashtable_, x, y, z)
         Else
             Throw JR.toThrow(New JException("No more left. Could use a listener to automatically remove"))
         End If
@@ -87,12 +87,12 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Sub paint(ByVal graphics As Graphics)
-        Me.f_myFontProcessor.process(graphics)
+        Public Overridable Overloads Sub paint(ByVal graphics_ As Graphics)
+        Me.f_myFontProcessor.process(graphics_)
         End Sub
     
 
-        Public Overridable Overloads Sub paintThreed(ByVal graphics As Graphics)
+        Public Overridable Overloads Sub paintThreed(ByVal graphics_ As Graphics)
         End Sub
     
 
@@ -101,8 +101,8 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Sub setAnimationInterface(ByVal animationInterface As Animation)
-        Me.f_animationInterface = animationInterface
+        Public Overridable Overloads Sub setAnimationInterface(ByVal animationInterface_ As Animation)
+        Me.f_animationInterface = animationInterface_
         End Sub
     
 
@@ -126,8 +126,8 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Sub setCountedPickedUpLayerInterfaceFactory(ByVal countedPickedUpLayerInterfaceFactory As CountedPickedUpLayerInterfaceFactory)
-        Me.f_countedPickedUpLayerInterfaceFactory = countedPickedUpLayerInterfaceFactory
+        Public Overridable Overloads Sub setCountedPickedUpLayerInterfaceFactory(ByVal countedPickedUpLayerInterfaceFactory_ As CountedPickedUpLayerInterfaceFactory)
+        Me.f_countedPickedUpLayerInterfaceFactory = countedPickedUpLayerInterfaceFactory_
         End Sub
 
         Private Sub jimpl_UpdateMyFontInterface_updateMeasurement_1(ByVal jp0 As Graphics) Implements UpdateMyFontInterface.updateMeasurement

@@ -21,8 +21,8 @@ Imports Microsoft.VisualBasic
 Namespace AllBinary
 
     Public Interface HighScoresFactoryInterface
-        Overloads Sub fetchHighScores(ByVal gameInfo As GameInfo, ByVal highScoresResultsListener As HighScoresResultsListener)
-        Overloads Sub fetchHighScoresPreload(ByVal gameInfo As GameInfo, ByVal highScoresResultsListener As HighScoresResultsListener, ByVal preload As Boolean)
+        Overloads Sub fetchHighScores(ByVal gameInfo_ As GameInfo, ByVal highScoresResultsListener_ As HighScoresResultsListener)
+        Overloads Sub fetchHighScoresPreload(ByVal gameInfo_ As GameInfo, ByVal highScoresResultsListener_ As HighScoresResultsListener, ByVal preload As Boolean)
         Overloads Function createHighScoresHelper() As HighScoresHelperBaseInterface
     End Interface
 

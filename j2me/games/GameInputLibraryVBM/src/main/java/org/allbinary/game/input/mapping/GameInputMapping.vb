@@ -30,15 +30,15 @@ Namespace AllBinary
         End Sub
     
 
-        Public Sub New(ByVal name As String, ByVal gameKey As GameKey)
+        Public Sub New(ByVal name As String, ByVal gameKey_ As GameKey)
             Me.jfields_GameInputMapping()
         Me.setName(name)
-        Me.setGameKey(gameKey)
+        Me.setGameKey(gameKey_)
         End Sub
     
 
-        Public Overloads Sub setGameKey(ByVal gameKey As GameKey)
-        Me.f_gameKey = gameKey
+        Public Overloads Sub setGameKey(ByVal gameKey_ As GameKey)
+        Me.f_gameKey = gameKey_
         End Sub
     
 

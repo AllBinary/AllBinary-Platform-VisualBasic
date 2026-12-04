@@ -24,8 +24,8 @@ Namespace AllBinary
         Inherits Gauge
     
 
-        Public Sub New(ByVal gameConfiguration As GameConfiguration)
-            MyBase.New(gameConfiguration.getName(), gameConfiguration.isModifiable().booleanValue(), gameConfiguration.getMaxValue().intValue() - gameConfiguration.getMinValue().intValue(), gameConfiguration.getValue().intValue() - gameConfiguration.getMinValue().intValue())
+        Public Sub New(ByVal gameConfiguration_ As GameConfiguration)
+            MyBase.New(gameConfiguration_.getName(), gameConfiguration_.isModifiable().booleanValue(), gameConfiguration_.getMaxValue().intValue() - gameConfiguration_.getMinValue().intValue(), gameConfiguration_.getValue().intValue() - gameConfiguration_.getMinValue().intValue())
         
         End Sub
     End Class

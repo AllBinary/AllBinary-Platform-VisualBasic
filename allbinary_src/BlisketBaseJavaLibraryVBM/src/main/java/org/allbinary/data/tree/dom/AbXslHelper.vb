@@ -48,8 +48,8 @@ Namespace AllBinary
 
         Public Overridable Overloads Function translate(ByVal xsltFilePath As String, ByVal xmlFilePath As String) As String
         Try
-            Dim outputStream As ByteArrayOutputStream = New ByteArrayOutputStream()
-            Return JR.toString(XslHelper.getInstance().translate(New StreamSource(xsltFilePath), New StreamSource(xmlFilePath), New StreamResult(outputStream)))
+            Dim outputStream_ As ByteArrayOutputStream = New ByteArrayOutputStream()
+            Return JR.toString(XslHelper.getInstance().translate(New StreamSource(xsltFilePath), New StreamSource(xmlFilePath), New StreamResult(outputStream_)))
         Catch jex1 As System.Exception
             Dim jt1 As Object = JR.throwable(jex1)
             If TypeOf jt1 Is JException Then

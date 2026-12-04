@@ -53,8 +53,8 @@ Namespace AllBinary
         Public Overloads Function isValid() As Boolean
         Try
             Dim helperClass As String = JR.getClass(Me.getHelper())
-            Dim method As Method = helperClass.getMethod(Me.f_commonStrings.f_IS_VALID, Nothing)
-            Dim result As Object = CObj(method.invoke(Me.getHelper(), Nothing))
+            Dim method_ As Method = helperClass.getMethod(Me.f_commonStrings.f_IS_VALID, Nothing)
+            Dim result As Object = CObj(method_.invoke(Me.getHelper(), Nothing))
             Return JR.booleanValue(result)
         Catch jex1 As System.Exception
             Dim jt1 As Object = JR.throwable(jex1)
@@ -74,8 +74,8 @@ Namespace AllBinary
         Public Overloads Function validationInfo() As String
         Try
             Dim addressHelperClass As String = JR.getClass(Me.getHelper())
-            Dim method As Method = addressHelperClass.getMethod("validationInfo", Nothing)
-            Dim result As String = CType(method.invoke(Me.getHelper(), Nothing), String)
+            Dim method_ As Method = addressHelperClass.getMethod("validationInfo", Nothing)
+            Dim result As String = CType(method_.invoke(Me.getHelper(), Nothing), String)
             Return result
         Catch jex2 As System.Exception
             Dim jt2 As Object = JR.throwable(jex2)

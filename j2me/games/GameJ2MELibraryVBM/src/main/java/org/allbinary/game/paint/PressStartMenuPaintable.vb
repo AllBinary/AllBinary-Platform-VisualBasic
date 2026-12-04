@@ -59,15 +59,15 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Sub updateMeasurement(ByVal graphics As Graphics)
-        Dim font As Font = graphics.getFont()
-        Me.f_beginWidth = (graphics.getFont().stringWidth(Me.f_startString) >> 1)
-        Me.f_line = (4 * MyFontProcessor.defaultCharWidth(font)) + (font.getHeight() >> 1)
+        Public Overridable Overloads Sub updateMeasurement(ByVal graphics_ As Graphics)
+        Dim font_ As Font = graphics_.getFont()
+        Me.f_beginWidth = (graphics_.getFont().stringWidth(Me.f_startString) >> 1)
+        Me.f_line = (4 * MyFontProcessor.defaultCharWidth(font_)) + (font_.getHeight() >> 1)
         Me.f_myFontProcessor = MyFontProcessor.getInstance()
         End Sub
     
 
-        Public Overloads Overrides Sub paint(ByVal graphics As Graphics)
+        Public Overloads Overrides Sub paint(ByVal graphics_ As Graphics)
         If Me.f_timeDelayHelper.isTimeTNT() Then
             If Me.isFlash() Then
                 Me.setFlash(False)
@@ -76,8 +76,8 @@ Namespace AllBinary
             End If
         End If
         If Me.isFlash() Then
-            Me.f_myFontProcessor.process(graphics)
-            graphics.drawString(Me.f_startString, Me.f_displayInfo.getLastHalfWidth() - Me.f_beginWidth, Me.f_displayInfo.getLastHeight() - Me.f_line, Me.f_anchor)
+            Me.f_myFontProcessor.process(graphics_)
+            graphics_.drawString(Me.f_startString, Me.f_displayInfo.getLastHalfWidth() - Me.f_beginWidth, Me.f_displayInfo.getLastHeight() - Me.f_line, Me.f_anchor)
         End If
         End Sub
     

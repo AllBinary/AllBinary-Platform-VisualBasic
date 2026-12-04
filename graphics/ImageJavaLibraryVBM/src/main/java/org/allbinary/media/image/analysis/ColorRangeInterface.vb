@@ -33,7 +33,7 @@ Namespace AllBinary
         Overloads Sub setMinBlue(ByVal minBlue As Integer)
         Overloads Function getMaxBlue() As Integer
         Overloads Sub setMaxBlue(ByVal maxBlue As Integer)
-        Overloads Function isInRange(ByVal color As Color) As Boolean
+        Overloads Function isInRange(ByVal color_ As Color) As Boolean
     End Interface
 
 End Namespace

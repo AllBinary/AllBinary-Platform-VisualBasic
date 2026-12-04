@@ -52,8 +52,8 @@ Namespace AllBinary
 
         Public Overloads Sub [set]()
         Me.setImageTypeJlistModel()
-        Dim imageTypes As ImageTypes = Me.f_capturedImageActionScriptOutputInterface.getImageTypes()
-        Dim vector As BasicArrayList = imageTypes.getVector()
+        Dim imageTypes_ As ImageTypes = Me.f_capturedImageActionScriptOutputInterface.getImageTypes()
+        Dim vector As BasicArrayList = imageTypes_.getVector()
         Dim selectedArray As Integer() = New Integer((vector.size()) - 1) {}
         Dim size As Integer = vector.size()
         If True Then
@@ -79,8 +79,8 @@ Namespace AllBinary
 
         Public Overloads Sub update()
         Dim anyType As Object() = Me.f_itemTypesJList.getSelectedValues()
-        Dim imageTypes As ImageTypes = ImageTypes.valueOf(anyType)
-        Me.f_capturedImageActionScriptOutputInterface.setImageTypes(imageTypes)
+        Dim imageTypes_ As ImageTypes = ImageTypes.valueOf(anyType)
+        Me.f_capturedImageActionScriptOutputInterface.setImageTypes(imageTypes_)
         If Me.f_saveJCheckBox.isSelected() Then
             Me.f_capturedImageActionScriptOutputInterface.setSaved(True)
         Else
@@ -154,10 +154,10 @@ Namespace AllBinary
         Me.f_capturedImageActionJButton.setText("Edit")
         Me.f_capturedImageActionJButton.addActionListener(New ImageActionScriptOutputJPanel_jAnon4(Me))
         Me.f_jLabel1.setText("Capture Image:")
-        Dim layout As GroupLayout = New GroupLayout(Me)
-        Me.setLayout(layout)
-        layout.setHorizontalGroup(layout.createParallelGroup(GroupLayout.f_Alignment.f_LEADING).addGroup(layout.createSequentialGroup().addComponent(Me.f_jLabel1).addPreferredGap(LayoutStyle.f_ComponentPlacement.f_RELATED, GroupLayout.f_DEFAULT_SIZE, JShort.f_MAX_VALUE).addComponent(Me.f_capturedImageActionJButton)))
-        layout.setVerticalGroup(layout.createParallelGroup(GroupLayout.f_Alignment.f_LEADING).addGroup(layout.createParallelGroup(GroupLayout.f_Alignment.f_BASELINE).addComponent(Me.f_jLabel1).addComponent(Me.f_capturedImageActionJButton)))
+        Dim layout_ As GroupLayout = New GroupLayout(Me)
+        Me.setLayout(layout_)
+        layout_.setHorizontalGroup(layout_.createParallelGroup(GroupLayout.f_Alignment.f_LEADING).addGroup(layout_.createSequentialGroup().addComponent(Me.f_jLabel1).addPreferredGap(LayoutStyle.f_ComponentPlacement.f_RELATED, GroupLayout.f_DEFAULT_SIZE, JShort.f_MAX_VALUE).addComponent(Me.f_capturedImageActionJButton)))
+        layout_.setVerticalGroup(layout_.createParallelGroup(GroupLayout.f_Alignment.f_LEADING).addGroup(layout_.createParallelGroup(GroupLayout.f_Alignment.f_BASELINE).addComponent(Me.f_jLabel1).addComponent(Me.f_capturedImageActionJButton)))
         End Sub
     
 

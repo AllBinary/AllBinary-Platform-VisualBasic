@@ -37,7 +37,7 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Sub putL(ByVal log As Log)
+        Public Overridable Overloads Sub putL(ByVal log_ As Log)
         Throw JR.toThrow(New JRuntimeException())
         End Sub
     
@@ -50,7 +50,7 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Sub put(ByVal specialMessage As String, ByVal anyType As Object, ByVal functionName As String, ByVal exception As Object)
+        Public Overridable Overloads Sub put(ByVal specialMessage As String, ByVal anyType As Object, ByVal functionName As String, ByVal exception_ As Object)
         Throw JR.toThrow(New JRuntimeException())
         End Sub
     End Class

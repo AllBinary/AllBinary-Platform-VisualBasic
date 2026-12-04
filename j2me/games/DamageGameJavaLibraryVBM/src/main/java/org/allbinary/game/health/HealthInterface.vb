@@ -28,7 +28,7 @@ Namespace AllBinary
         Overloads Function getMaxHealth() As Integer
         Overloads Sub setMaxHealth(ByVal maxHealth As Integer)
         Overloads Function getHealth() As Integer
-        Overloads Sub addListener(ByVal healthListenerInterface As HealthListenerInterface)
+        Overloads Sub addListener(ByVal healthListenerInterface_ As HealthListenerInterface)
     End Interface
 
 End Namespace

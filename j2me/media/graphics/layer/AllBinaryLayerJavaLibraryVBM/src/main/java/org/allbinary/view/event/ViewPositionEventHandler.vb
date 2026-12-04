@@ -44,9 +44,9 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Sub addListener(ByVal layerInterface As AllBinaryLayer)
-        If Not (Me.f_list.contains(layerInterface)) Then
-            Me.f_list.add(layerInterface)
+        Public Overridable Overloads Sub addListener(ByVal layerInterface_ As AllBinaryLayer)
+        If Not (Me.f_list.contains(layerInterface_)) Then
+            Me.f_list.add(layerInterface_)
         End If
         End Sub
     
@@ -57,9 +57,9 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overloads Overrides Sub removeListener(ByVal eventListenerInterface As EventListenerInterface)
-        Me.f_list.remove(eventListenerInterface)
-        MyBase.removeListener(eventListenerInterface)
+        Public Overloads Overrides Sub removeListener(ByVal eventListenerInterface_ As EventListenerInterface)
+        Me.f_list.remove(eventListenerInterface_)
+        MyBase.removeListener(eventListenerInterface_)
         End Sub
     
 
@@ -68,8 +68,8 @@ Namespace AllBinary
         Dim index As Integer = Me.f_list.size()
         Do While (JR.preDec(index)) >= 0
             Try
-                Dim layerInterface As AllBinaryLayer = CType(Me.f_list.f_objectArray(index), AllBinaryLayer)
-                layerInterface.onChangeEvent(CType(eventObject, ViewPositionEvent))
+                Dim layerInterface_ As AllBinaryLayer = CType(Me.f_list.f_objectArray(index), AllBinaryLayer)
+                layerInterface_.onChangeEvent(CType(eventObject, ViewPositionEvent))
             Catch jex1 As System.Exception
                 Dim jt1 As Object = JR.throwable(jex1)
                 If TypeOf jt1 Is JException Then
@@ -87,9 +87,9 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overloads Overrides Sub process(ByVal eventObject As AllBinaryEventObject, ByVal eventListenerInterface As EventListenerInterface)
-        Dim viewPositionEventListenerInterface As ViewPositionEventListenerInterface = (CType(eventListenerInterface, ViewPositionEventListenerInterface))
-        viewPositionEventListenerInterface.onChangeEvent(CType(eventObject, ViewPositionEvent))
+        Public Overloads Overrides Sub process(ByVal eventObject As AllBinaryEventObject, ByVal eventListenerInterface_ As EventListenerInterface)
+        Dim viewPositionEventListenerInterface_ As ViewPositionEventListenerInterface = (CType(eventListenerInterface_, ViewPositionEventListenerInterface))
+        viewPositionEventListenerInterface_.onChangeEvent(CType(eventObject, ViewPositionEvent))
         End Sub
     End Class
 

@@ -28,13 +28,13 @@ Namespace AllBinary
     
 
         Public Shared Overloads Sub init()
-        Dim features As Features = Features.getInstance()
-        Dim sensorFeatureFactory As SensorFeatureFactory = SensorFeatureFactory.getInstance()
-        If features.isFeature(sensorFeatureFactory.f_ORIENTATION_SENSORS) Then
+        Dim features_ As Features = Features.getInstance()
+        Dim sensorFeatureFactory_ As SensorFeatureFactory = SensorFeatureFactory.getInstance()
+        If features_.isFeature(sensorFeatureFactory_.f_ORIENTATION_SENSORS) Then
             Throw JR.toThrow(New JException("No Orientation Sensors"))
-        ElseIf features.isFeature(sensorFeatureFactory.f_SIMULATED_ORIENTATION_SENSORS) Then
+        ElseIf features_.isFeature(sensorFeatureFactory_.f_SIMULATED_ORIENTATION_SENSORS) Then
             Throw JR.toThrow(New JException("No Simulation Sensors"))
-        ElseIf features.isFeature(sensorFeatureFactory.f_NO_ORIENTATION) Then
+        ElseIf features_.isFeature(sensorFeatureFactory_.f_NO_ORIENTATION) Then
             AccelerometerSensorFactory.f_allBinaryAccelerometerSensor = New NoAccelerometerSensor()
         Else
             Throw JR.toThrow(New JException("Not Such SensorFeature"))

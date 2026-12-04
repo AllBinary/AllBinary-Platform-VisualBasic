@@ -31,24 +31,24 @@ Namespace AllBinary
         End Sub
     
 
-        Public Sub New(ByVal transformInfoInterface As TransformInfoInterface)
-            MyBase.New(transformInfoInterface)
+        Public Sub New(ByVal transformInfoInterface_ As TransformInfoInterface)
+            MyBase.New(transformInfoInterface_)
             Me.jfields_UsersView()
         
         End Sub
     
 
-        Public Overridable Overloads Function toXmlNode(ByVal document As Document) As Node
+        Public Overridable Overloads Function toXmlNode(ByVal document_ As Document) As Node
         Try
-            Dim usersNode As Node = document.createElement(UsersData.f_NAME)
+            Dim usersNode As Node = document_.createElement(UsersData.f_NAME)
             Dim size As Integer = Me.f_userVector.size()
             If True Then
             Dim index As Integer = 0
             Do While index < size
-                Dim userInterface As User = CType(Me.f_userVector.[get](index), User)
-                If userInterface IsNot Nothing Then
-                    Dim node As Node = New UserDomNode(userInterface).toXmlNode(document)
-                    usersNode.appendChild(node)
+                Dim userInterface_ As User = CType(Me.f_userVector.[get](index), User)
+                If userInterface_ IsNot Nothing Then
+                    Dim node_ As Node = New UserDomNode(userInterface_).toXmlNode(document_)
+                    usersNode.appendChild(node_)
                 Else
                     Me.f_logUtil.putF("UserHelper", Me, "toXmlNode")
                 End If

@@ -28,10 +28,10 @@ Namespace AllBinary
         End Sub
     
 
-        Public Shared Overloads Function createForm(ByVal title As String, ByVal items As ABCustomItem(), ByVal rectangle As Rectangle, ByVal formType As FormType, ByVal border As Integer, ByVal backgroundBasicColor As BasicColor, ByVal foregroundBasicColor As BasicColor) As ScrollSelectionForm
-        Dim scrollSelectionForm As ScrollSelectionForm = New MultipleScrollSelectionHorizontalForm(title, items, ItemPaintableFactory.getInstance(), border, backgroundBasicColor, foregroundBasicColor)
-        scrollSelectionForm.init(rectangle, formType)
-        Return scrollSelectionForm
+        Public Shared Overloads Function createForm(ByVal title As String, ByVal items As ABCustomItem(), ByVal rectangle_ As Rectangle, ByVal formType_ As FormType, ByVal border As Integer, ByVal backgroundBasicColor As BasicColor, ByVal foregroundBasicColor As BasicColor) As ScrollSelectionForm
+        Dim scrollSelectionForm_ As ScrollSelectionForm = New MultipleScrollSelectionHorizontalForm(title, items, ItemPaintableFactory.getInstance(), border, backgroundBasicColor, foregroundBasicColor)
+        scrollSelectionForm_.init(rectangle_, formType_)
+        Return scrollSelectionForm_
         End Function
     
 
@@ -46,44 +46,44 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Sub fillRect(ByVal graphics As Graphics)
-        graphics.setColor(Me.f_backgroundColor)
-        graphics.fillRect(Me.f_x, Me.f_y, Me.f_rectangle.getWidth(), Me.f_rectangle.getHeight())
+        Public Overridable Overloads Sub fillRect(ByVal graphics_ As Graphics)
+        graphics_.setColor(Me.f_backgroundColor)
+        graphics_.fillRect(Me.f_x, Me.f_y, Me.f_rectangle.getWidth(), Me.f_rectangle.getHeight())
         End Sub
     
 
-        Public Overloads Overrides Sub init(ByVal rectangle As Rectangle, ByVal formType As FormType)
-        MyBase.init(rectangle, formType)
-        Dim formTypeFactory As FormTypeFactory = FormTypeFactory.getInstance()
-        If JR.same(formType, formTypeFactory.f_HORIZONTAL_FORM) Then
+        Public Overloads Overrides Sub init(ByVal rectangle_ As Rectangle, ByVal formType_ As FormType)
+        MyBase.init(rectangle_, formType_)
+        Dim formTypeFactory_ As FormTypeFactory = FormTypeFactory.getInstance()
+        If JR.same(formType_, formTypeFactory_.f_HORIZONTAL_FORM) Then
             Me.f_multipleScrollSelectionHorizontalFormTypeItemIndexPaintable = New MultipleScrollSelectionFormHorizontalPaintable(Me)
-        ElseIf JR.same(formType, formTypeFactory.f_VERTICAL_CENTER_FORM) Then
+        ElseIf JR.same(formType_, formTypeFactory_.f_VERTICAL_CENTER_FORM) Then
             Me.f_multipleScrollSelectionHorizontalFormTypeItemIndexPaintable = New MultipleScrollSelectionFormVerticalPaintable(Me)
-        ElseIf JR.same(formType, formTypeFactory.f_NULL_FORM_TYPE) Then
+        ElseIf JR.same(formType_, formTypeFactory_.f_NULL_FORM_TYPE) Then
         Else
-            Throw JR.toThrow(New JException(formTypeFactory.f_UNK))
+            Throw JR.toThrow(New JException(formTypeFactory_.f_UNK))
         End If
         End Sub
     
 
-        Public Overridable Overloads Sub updateMeasurement(ByVal graphics As Graphics)
-        Dim font As Font = graphics.getFont()
-        Me.f_fontHeight = font.getHeight()
+        Public Overridable Overloads Sub updateMeasurement(ByVal graphics_ As Graphics)
+        Dim font_ As Font = graphics_.getFont()
+        Me.f_fontHeight = font_.getHeight()
         Me.f_myFontProcessor = MyFontProcessor.getInstance()
         End Sub
     
 
-        Public Overridable Overloads Function paintHorizontal(ByVal graphics As Graphics, ByVal index As Integer, ByVal item As ABCustomItem, ByVal dx As Integer, ByVal dy As Integer) As Integer
-        Dim dx2 As Integer = Me.paintItem(graphics, index, item, dx, dy) + Me.f_border
-        Me.f_paintable.paint(graphics, index, dx, dy)
+        Public Overridable Overloads Function paintHorizontal(ByVal graphics_ As Graphics, ByVal index As Integer, ByVal item As ABCustomItem, ByVal dx As Integer, ByVal dy As Integer) As Integer
+        Dim dx2 As Integer = Me.paintItem(graphics_, index, item, dx, dy) + Me.f_border
+        Me.f_paintable.paint(graphics_, index, dx, dy)
         dx = dx2
         Return dx
         End Function
     
 
-        Public Overridable Overloads Function paintVertical(ByVal graphics As Graphics, ByVal index As Integer, ByVal item As ABCustomItem, ByVal dx As Integer, ByVal dy As Integer) As Integer
-        Me.paintItem(graphics, index, item, dx, dy)
-        Me.f_paintable.paint(graphics, index, dx, dy)
+        Public Overridable Overloads Function paintVertical(ByVal graphics_ As Graphics, ByVal index As Integer, ByVal item As ABCustomItem, ByVal dx As Integer, ByVal dy As Integer) As Integer
+        Me.paintItem(graphics_, index, item, dx, dy)
+        Me.f_paintable.paint(graphics_, index, dx, dy)
         Return dx
         End Function
     
@@ -93,15 +93,15 @@ Namespace AllBinary
         End Function
     
 
-        Public Overloads Overrides Sub paint(ByVal graphics As Graphics)
+        Public Overloads Overrides Sub paint(ByVal graphics_ As Graphics)
         Try
-            Me.f_myFontProcessor.process(graphics)
+            Me.f_myFontProcessor.process(graphics_)
             Dim start As Integer = Me.getStartIndex()
             Dim size As Integer = Me.size()
             Dim dx As Integer = Me.f_x
             Dim dy As Integer = Me.f_y
-            Me.f_rectPaintable.paint(graphics)
-            graphics.drawString(Me.getTitle(), Me.f_x, Me.f_y - Me.f_fontHeight, 0)
+            Me.f_rectPaintable.paint(graphics_)
+            graphics_.drawString(Me.getTitle(), Me.f_x, Me.f_y - Me.f_fontHeight, 0)
             Dim item As ABCustomItem = Nothing
             If True Then
             Dim index As Integer = start
@@ -114,7 +114,7 @@ Namespace AllBinary
                         PreLogUtil.put(JR.toString(New StringMaker().append("painting beyond maxx: ").appendint(Me.f_rectangle.getMaxX())), Me, Me.f_canvasStrings.f_PAINT)
                     End If
                 End If
-                dx = Me.f_multipleScrollSelectionHorizontalFormTypeItemIndexPaintable.paint(graphics, index, item, dx, dy)
+                dx = Me.f_multipleScrollSelectionHorizontalFormTypeItemIndexPaintable.paint(graphics_, index, item, dx, dy)
             jcontinue1:
                 index += 1
             Loop

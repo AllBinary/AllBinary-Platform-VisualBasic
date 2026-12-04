@@ -64,17 +64,17 @@ Namespace AllBinary
         End Sub
     
 
-        Public Sub New(ByVal imageProcessorInput As ImageProcessorInput)
+        Public Sub New(ByVal imageProcessorInput_ As ImageProcessorInput)
             Me.jfields_ImageUnifierJPanel()
         Me.initComponents()
-        Me.setImageProcessorInput(imageProcessorInput)
+        Me.setImageProcessorInput(imageProcessorInput_)
         End Sub
     
 
         Public Overridable Overloads Sub init()
         Try
-            Dim imageProcessorInput As ImageProcessorInput = Me.getImageProcessorInput()
-            Dim bufferedImageArray As BufferedImage() = imageProcessorInput.getBufferedImageArray()
+            Dim imageProcessorInput_ As ImageProcessorInput = Me.getImageProcessorInput()
+            Dim bufferedImageArray As BufferedImage() = imageProcessorInput_.getBufferedImageArray()
             Me.f_icon = New ImageIconUnique((bufferedImageArray.Length) - 1) {}
             Dim defaultListModel As DefaultListModel = New DefaultListModel()
             If True Then
@@ -181,8 +181,8 @@ Namespace AllBinary
 
         Public Overloads Sub updateImage(ByVal tempBufferedImageArray As BufferedImage())
         Me.f_result = ImageUnifierUtil.getInstance().getImage(tempBufferedImageArray, Me.f_imageUnifierProperties)
-        Dim image As Icon = New ImageIcon(Me.f_result)
-        Dim label As JLabel = New JLabel(image)
+        Dim image_ As Icon = New ImageIcon(Me.f_result)
+        Dim label As JLabel = New JLabel(image_)
         Me.f_jScrollPane2.getViewport().add(label)
         Me.updateUI()
         End Sub
@@ -193,9 +193,9 @@ Namespace AllBinary
             Me.f_imageUnifierProperties = New ImageUnifierProperties()
             Me.f_imageUnifierProperties.setRows(JR.boxInteger(Me.f_rowsJTextField.getText()))
             Me.f_imageUnifierProperties.setColumns(JR.boxInteger(Me.f_columnsJTextField.getText()))
-            Dim imageUnifierCell As ImageUnifierCell = New ImageUnifierCell(JR.boxInteger(Me.f_cellWidthJTextField.getText()), JR.boxInteger(Me.f_cellHeightJTextField.getText()))
-            Me.f_imageUnifierProperties.setImageUnifierCell(imageUnifierCell)
-            Dim cellRatio As Double = ((CDbl(imageUnifierCell.getWidth())) / imageUnifierCell.getHeight())
+            Dim imageUnifierCell_ As ImageUnifierCell = New ImageUnifierCell(JR.boxInteger(Me.f_cellWidthJTextField.getText()), JR.boxInteger(Me.f_cellHeightJTextField.getText()))
+            Me.f_imageUnifierProperties.setImageUnifierCell(imageUnifierCell_)
+            Dim cellRatio As Double = ((CDbl(imageUnifierCell_.getWidth())) / imageUnifierCell_.getHeight())
             Dim cellRatioString As String = JR.toString(JR.boxDouble(cellRatio))
             If JString.length(cellRatioString) > 4 Then
                 cellRatioString = JString.substring(cellRatioString, 0, 4)
@@ -207,7 +207,7 @@ Namespace AllBinary
     
 
         Public Overloads Sub initComponents()
-        Dim commonPhoneStrings As CommonPhoneStrings = CommonPhoneStrings.getInstance()
+        Dim commonPhoneStrings_ As CommonPhoneStrings = CommonPhoneStrings.getInstance()
         Me.f_jScrollPane1 = New JScrollPane()
         Me.f_imageJList = New JList()
         Me.f_jScrollPane2 = New JScrollPane()
@@ -243,12 +243,12 @@ Namespace AllBinary
         Me.f_fudgeItJButton.setText("Fudge It!")
         Me.f_fudgeItJButton.addActionListener(New ImageUnifierJPanel_jAnon4(Me))
         Me.f_jLabel2.setText("Columns:")
-        Me.f_columnsJTextField.setText(commonPhoneStrings.f_TWO)
+        Me.f_columnsJTextField.setText(commonPhoneStrings_.f_TWO)
         Me.f_columnsJTextField.addActionListener(New ImageUnifierJPanel_jAnon5(Me))
         Me.f_columnsJTextField.addPropertyChangeListener(New ImageUnifierJPanel_jAnon6(Me))
         Me.f_columnsJTextField.addKeyListener(New ImageUnifierJPanel_jAnon7(Me))
         Me.f_jLabel1.setText("Rows:")
-        Me.f_rowsJTextField.setText(commonPhoneStrings.f_TWO)
+        Me.f_rowsJTextField.setText(commonPhoneStrings_.f_TWO)
         Me.f_rowsJTextField.addActionListener(New ImageUnifierJPanel_jAnon8(Me))
         Me.f_jLabel3.setText("Cell Width:")
         Me.f_cellWidthJTextField.setText("200")
@@ -268,10 +268,10 @@ Namespace AllBinary
         Me.f_jPanel1.setLayout(jPanel1Layout)
         jPanel1Layout.setHorizontalGroup(jPanel1Layout.createParallelGroup(GroupLayout.f_Alignment.f_LEADING).addGroup(GroupLayout.f_Alignment.f_TRAILING, jPanel1Layout.createSequentialGroup().addContainerGap().addGroup(jPanel1Layout.createParallelGroup(GroupLayout.f_Alignment.f_TRAILING).addComponent(Me.f_jButton1, GroupLayout.f_DEFAULT_SIZE, 151, JShort.f_MAX_VALUE).addGroup(jPanel1Layout.createSequentialGroup().addComponent(Me.f_upJButton, GroupLayout.f_PREFERRED_SIZE, 71, GroupLayout.f_PREFERRED_SIZE).addPreferredGap(LayoutStyle.f_ComponentPlacement.f_RELATED, 10, JShort.f_MAX_VALUE).addComponent(Me.f_downJButton, GroupLayout.f_PREFERRED_SIZE, 70, GroupLayout.f_PREFERRED_SIZE)).addComponent(Me.f_fudgeItJButton, GroupLayout.f_Alignment.f_LEADING, GroupLayout.f_DEFAULT_SIZE, 151, JShort.f_MAX_VALUE).addGroup(GroupLayout.f_Alignment.f_LEADING, jPanel1Layout.createSequentialGroup().addComponent(Me.f_jLabel3).addPreferredGap(LayoutStyle.f_ComponentPlacement.f_RELATED, 99, GroupLayout.f_PREFERRED_SIZE)).addGroup(GroupLayout.f_Alignment.f_LEADING, jPanel1Layout.createSequentialGroup().addComponent(Me.f_jLabel4).addPreferredGap(LayoutStyle.f_ComponentPlacement.f_RELATED, 96, GroupLayout.f_PREFERRED_SIZE)).addComponent(Me.f_avgRatioJTextField, GroupLayout.f_Alignment.f_LEADING, GroupLayout.f_DEFAULT_SIZE, 151, JShort.f_MAX_VALUE).addComponent(Me.f_jLabel6, GroupLayout.f_Alignment.f_LEADING, GroupLayout.f_DEFAULT_SIZE, 151, JShort.f_MAX_VALUE).addComponent(Me.f_cellRatioJTextField, GroupLayout.f_Alignment.f_LEADING, GroupLayout.f_DEFAULT_SIZE, 151, JShort.f_MAX_VALUE).addComponent(Me.f_jLabel5, GroupLayout.f_Alignment.f_LEADING, GroupLayout.f_DEFAULT_SIZE, 151, JShort.f_MAX_VALUE).addComponent(Me.f_cellHeightJTextField, GroupLayout.f_Alignment.f_LEADING, GroupLayout.f_DEFAULT_SIZE, 151, JShort.f_MAX_VALUE).addComponent(Me.f_cellWidthJTextField, GroupLayout.f_Alignment.f_LEADING, GroupLayout.f_DEFAULT_SIZE, 151, JShort.f_MAX_VALUE).addComponent(Me.f_jButton2, GroupLayout.f_Alignment.f_LEADING, GroupLayout.f_DEFAULT_SIZE, 151, JShort.f_MAX_VALUE).addGroup(GroupLayout.f_Alignment.f_LEADING, jPanel1Layout.createSequentialGroup().addGroup(jPanel1Layout.createParallelGroup(GroupLayout.f_Alignment.f_LEADING).addComponent(Me.f_jLabel2).addComponent(Me.f_jLabel1)).addPreferredGap(LayoutStyle.f_ComponentPlacement.f_RELATED).addGroup(jPanel1Layout.createParallelGroup(GroupLayout.f_Alignment.f_LEADING).addComponent(Me.f_rowsJTextField, GroupLayout.f_DEFAULT_SIZE, 103, JShort.f_MAX_VALUE).addGroup(jPanel1Layout.createSequentialGroup().addComponent(Me.f_columnsJTextField, GroupLayout.f_DEFAULT_SIZE, 102, JShort.f_MAX_VALUE).addGap(1, 1, 1)))).addComponent(Me.f_jButtonOrder, GroupLayout.f_DEFAULT_SIZE, 151, JShort.f_MAX_VALUE)).addContainerGap()))
         jPanel1Layout.setVerticalGroup(jPanel1Layout.createParallelGroup(GroupLayout.f_Alignment.f_LEADING).addGroup(jPanel1Layout.createSequentialGroup().addContainerGap().addComponent(Me.f_jButton1).addPreferredGap(LayoutStyle.f_ComponentPlacement.f_RELATED).addGroup(jPanel1Layout.createParallelGroup(GroupLayout.f_Alignment.f_BASELINE).addComponent(Me.f_upJButton).addComponent(Me.f_downJButton)).addPreferredGap(LayoutStyle.f_ComponentPlacement.f_RELATED).addComponent(Me.f_jButtonOrder).addPreferredGap(LayoutStyle.f_ComponentPlacement.f_RELATED).addComponent(Me.f_fudgeItJButton).addPreferredGap(LayoutStyle.f_ComponentPlacement.f_RELATED).addGroup(jPanel1Layout.createParallelGroup(GroupLayout.f_Alignment.f_BASELINE).addComponent(Me.f_jLabel2).addComponent(Me.f_columnsJTextField, GroupLayout.f_PREFERRED_SIZE, GroupLayout.f_DEFAULT_SIZE, GroupLayout.f_PREFERRED_SIZE)).addPreferredGap(LayoutStyle.f_ComponentPlacement.f_RELATED).addGroup(jPanel1Layout.createParallelGroup(GroupLayout.f_Alignment.f_BASELINE).addComponent(Me.f_jLabel1).addComponent(Me.f_rowsJTextField, GroupLayout.f_PREFERRED_SIZE, GroupLayout.f_DEFAULT_SIZE, GroupLayout.f_PREFERRED_SIZE)).addPreferredGap(LayoutStyle.f_ComponentPlacement.f_RELATED).addComponent(Me.f_jLabel3).addPreferredGap(LayoutStyle.f_ComponentPlacement.f_RELATED).addComponent(Me.f_cellWidthJTextField, GroupLayout.f_PREFERRED_SIZE, GroupLayout.f_DEFAULT_SIZE, GroupLayout.f_PREFERRED_SIZE).addPreferredGap(LayoutStyle.f_ComponentPlacement.f_RELATED).addComponent(Me.f_jLabel4).addPreferredGap(LayoutStyle.f_ComponentPlacement.f_RELATED).addComponent(Me.f_cellHeightJTextField, GroupLayout.f_PREFERRED_SIZE, GroupLayout.f_DEFAULT_SIZE, GroupLayout.f_PREFERRED_SIZE).addPreferredGap(LayoutStyle.f_ComponentPlacement.f_RELATED).addComponent(Me.f_jButton2).addPreferredGap(LayoutStyle.f_ComponentPlacement.f_RELATED).addComponent(Me.f_jLabel5).addPreferredGap(LayoutStyle.f_ComponentPlacement.f_RELATED, GroupLayout.f_DEFAULT_SIZE, JShort.f_MAX_VALUE).addComponent(Me.f_cellRatioJTextField, GroupLayout.f_PREFERRED_SIZE, GroupLayout.f_DEFAULT_SIZE, GroupLayout.f_PREFERRED_SIZE).addGap(7, 7, 7).addComponent(Me.f_jLabel6).addPreferredGap(LayoutStyle.f_ComponentPlacement.f_RELATED).addComponent(Me.f_avgRatioJTextField, GroupLayout.f_PREFERRED_SIZE, GroupLayout.f_DEFAULT_SIZE, GroupLayout.f_PREFERRED_SIZE).addGap(66, 66, 66)))
-        Dim layout As GroupLayout = New GroupLayout(Me)
-        Me.setLayout(layout)
-        layout.setHorizontalGroup(layout.createParallelGroup(GroupLayout.f_Alignment.f_LEADING).addGroup(layout.createSequentialGroup().addComponent(Me.f_jScrollPane1, GroupLayout.f_PREFERRED_SIZE, 84, GroupLayout.f_PREFERRED_SIZE).addPreferredGap(LayoutStyle.f_ComponentPlacement.f_RELATED).addComponent(Me.f_jPanel1, GroupLayout.f_PREFERRED_SIZE, GroupLayout.f_DEFAULT_SIZE, GroupLayout.f_PREFERRED_SIZE).addPreferredGap(LayoutStyle.f_ComponentPlacement.f_RELATED).addComponent(Me.f_jScrollPane2, GroupLayout.f_DEFAULT_SIZE, 527, JShort.f_MAX_VALUE)))
-        layout.setVerticalGroup(layout.createParallelGroup(GroupLayout.f_Alignment.f_LEADING).addGroup(GroupLayout.f_Alignment.f_TRAILING, layout.createSequentialGroup().addGroup(layout.createParallelGroup(GroupLayout.f_Alignment.f_TRAILING).addComponent(Me.f_jPanel1, GroupLayout.f_Alignment.f_LEADING, 0, 445, JShort.f_MAX_VALUE).addComponent(Me.f_jScrollPane2, GroupLayout.f_Alignment.f_LEADING, GroupLayout.f_DEFAULT_SIZE, 445, JShort.f_MAX_VALUE).addComponent(Me.f_jScrollPane1, GroupLayout.f_Alignment.f_LEADING, GroupLayout.f_DEFAULT_SIZE, 445, JShort.f_MAX_VALUE)).addContainerGap()))
+        Dim layout_ As GroupLayout = New GroupLayout(Me)
+        Me.setLayout(layout_)
+        layout_.setHorizontalGroup(layout_.createParallelGroup(GroupLayout.f_Alignment.f_LEADING).addGroup(layout_.createSequentialGroup().addComponent(Me.f_jScrollPane1, GroupLayout.f_PREFERRED_SIZE, 84, GroupLayout.f_PREFERRED_SIZE).addPreferredGap(LayoutStyle.f_ComponentPlacement.f_RELATED).addComponent(Me.f_jPanel1, GroupLayout.f_PREFERRED_SIZE, GroupLayout.f_DEFAULT_SIZE, GroupLayout.f_PREFERRED_SIZE).addPreferredGap(LayoutStyle.f_ComponentPlacement.f_RELATED).addComponent(Me.f_jScrollPane2, GroupLayout.f_DEFAULT_SIZE, 527, JShort.f_MAX_VALUE)))
+        layout_.setVerticalGroup(layout_.createParallelGroup(GroupLayout.f_Alignment.f_LEADING).addGroup(GroupLayout.f_Alignment.f_TRAILING, layout_.createSequentialGroup().addGroup(layout_.createParallelGroup(GroupLayout.f_Alignment.f_TRAILING).addComponent(Me.f_jPanel1, GroupLayout.f_Alignment.f_LEADING, 0, 445, JShort.f_MAX_VALUE).addComponent(Me.f_jScrollPane2, GroupLayout.f_Alignment.f_LEADING, GroupLayout.f_DEFAULT_SIZE, 445, JShort.f_MAX_VALUE).addComponent(Me.f_jScrollPane1, GroupLayout.f_Alignment.f_LEADING, GroupLayout.f_DEFAULT_SIZE, 445, JShort.f_MAX_VALUE)).addContainerGap()))
         End Sub
     
 
@@ -320,8 +320,8 @@ Namespace AllBinary
         Public Overloads Sub jButton1ActionPerformed(ByVal evt As ActionEvent)
         Try
             Dim fileArray As File() = Me.f_imageProcessorInput.getFiles()
-            Dim file As File = fileArray(0)
-            Dim filePath As String = file.getAbsolutePath()
+            Dim file_ As File = fileArray(0)
+            Dim filePath As String = file_.getAbsolutePath()
             Dim extensionIndex As Integer = JString.indexOf(filePath, Me.f_imageStrings.f_PNG_EXTENSION)
             filePath = JR.toString(New StringMaker().append(JString.substring(filePath, 0, extensionIndex)).append(CommonSeps.getInstance().f_UNDERSCORE).appendint(CInt(Me.f_imageUnifierProperties.getColumns())).append("_By_").appendint(CInt(Me.f_imageUnifierProperties.getRows())).append("_Unified").append(Me.f_imageStrings.f_PNG_EXTENSION))
             Me.f_logUtil.putF("New File Path: " & JR.str(filePath), Me, StringUtil.getInstance().f_EMPTY_STRING)
@@ -389,8 +389,8 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Sub setImageProcessorInput(ByVal imageProcessorInput As ImageProcessorInput)
-        Me.f_imageProcessorInput = imageProcessorInput
+        Public Overridable Overloads Sub setImageProcessorInput(ByVal imageProcessorInput_ As ImageProcessorInput)
+        Me.f_imageProcessorInput = imageProcessorInput_
         Me.init()
         End Sub
 

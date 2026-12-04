@@ -29,8 +29,8 @@ Namespace AllBinary
         End Sub
     
 
-        Public Sub New(ByVal basicTerrainInfo As Object)
-            MyBase.New(basicTerrainInfo)
+        Public Sub New(ByVal basicTerrainInfo_ As Object)
+            MyBase.New(basicTerrainInfo_)
             Me.jfields_TerrainEvent()
         
         Me.setBasicTerrainInfo(Me.f_basicTerrainInfo)
@@ -51,13 +51,13 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Sub setBasicTerrainInfo(ByVal basicTerrainInfo As BasicTerrainInfo)
-        Me.f_basicTerrainInfo = basicTerrainInfo
+        Public Overridable Overloads Sub setBasicTerrainInfo(ByVal basicTerrainInfo_ As BasicTerrainInfo)
+        Me.f_basicTerrainInfo = basicTerrainInfo_
         End Sub
     
 
-        Public Overridable Overloads Sub setBasicTerrainInfoForCircularStaticPool(ByVal basicTerrainInfo As BasicTerrainInfo)
-        Me.f_basicTerrainInfo = basicTerrainInfo
+        Public Overridable Overloads Sub setBasicTerrainInfoForCircularStaticPool(ByVal basicTerrainInfo_ As BasicTerrainInfo)
+        Me.f_basicTerrainInfo = basicTerrainInfo_
         End Sub
     End Class
 

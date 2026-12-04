@@ -25,7 +25,7 @@ Namespace AllBinary
         Overloads Function getComponent() As Object
         Overloads Sub setName(ByVal name As String)
         Overloads Sub setComponentName(ByVal name As String)
-        Overloads Function search(ByVal advertisementSearchInterface As AdvertisementSearchInterface) As AdvertisementsInterface
+        Overloads Function search(ByVal advertisementSearchInterface_ As AdvertisementSearchInterface) As AdvertisementsInterface
     End Interface
 
 End Namespace

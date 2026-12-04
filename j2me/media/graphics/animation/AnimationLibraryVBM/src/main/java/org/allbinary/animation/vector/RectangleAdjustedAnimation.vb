@@ -29,12 +29,12 @@ Namespace AllBinary
         Public f_offsetY As Integer
     
 
-        Public Sub New(ByVal width As Integer, ByVal height As Integer, ByVal offsetX As Integer, ByVal offsetY As Integer, ByVal basicColor As BasicColor)
+        Public Sub New(ByVal width As Integer, ByVal height As Integer, ByVal offsetX As Integer, ByVal offsetY As Integer, ByVal basicColor_ As BasicColor)
         Me.f_width = width
         Me.f_height = height
         Me.f_offsetX = offsetX
         Me.f_offsetY = offsetY
-        Me.setBasicColorP(basicColor)
+        Me.setBasicColorP(basicColor_)
         End Sub
     
 
@@ -42,9 +42,9 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overloads Overrides Sub paintXY(ByVal graphics As Graphics, ByVal x As Integer, ByVal y As Integer)
-        Me.f_basicSetColorUtil.setBasicColorP3(graphics, Me.getBasicColorP(), Me.getColor())
-        graphics.drawRect(x + Me.f_offsetX, y + Me.f_offsetY, Me.f_width, Me.f_height)
+        Public Overloads Overrides Sub paintXY(ByVal graphics_ As Graphics, ByVal x As Integer, ByVal y As Integer)
+        Me.f_basicSetColorUtil.setBasicColorP3(graphics_, Me.getBasicColorP(), Me.getColor())
+        graphics_.drawRect(x + Me.f_offsetX, y + Me.f_offsetY, Me.f_width, Me.f_height)
         End Sub
     
 
@@ -73,8 +73,8 @@ Namespace AllBinary
         End Function
     
 
-        Public Overloads Overrides Sub setBasicColorP(ByVal basicColor As BasicColor)
-        MyBase.setBasicColorP(basicColor)
+        Public Overloads Overrides Sub setBasicColorP(ByVal basicColor_ As BasicColor)
+        MyBase.setBasicColorP(basicColor_)
         End Sub
 
         Private Function jimpl_ColorCompositeInterface_getBasicColorP_1() As BasicColor Implements ColorCompositeInterface.getBasicColorP

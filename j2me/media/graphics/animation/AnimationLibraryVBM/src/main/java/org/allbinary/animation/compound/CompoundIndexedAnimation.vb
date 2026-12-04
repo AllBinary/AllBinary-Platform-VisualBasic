@@ -27,8 +27,8 @@ Namespace AllBinary
         Public f_animationInterfaceArray As Animation()
     
 
-        Public Sub New(ByVal animationInterfaceArray As Animation(), ByVal animationBehavior As AnimationBehavior)
-            MyBase.New(animationBehavior)
+        Public Sub New(ByVal animationInterfaceArray As Animation(), ByVal animationBehavior_ As AnimationBehavior)
+            MyBase.New(animationBehavior_)
         
         Me.f_animationInterfaceArray = animationInterfaceArray
         Me.f_circularIndexUtil = CircularIndexUtil.createInstance(Me.f_animationInterfaceArray.Length)
@@ -36,26 +36,26 @@ Namespace AllBinary
     
 
         Public Overloads Overrides Sub setFrame(ByVal index As Integer)
-        Dim indexedAnimation As IndexedAnimation = CType(Me.f_animationInterfaceArray(Me.f_circularIndexUtil.getIndex()), IndexedAnimation)
-        indexedAnimation.setFrame(index)
+        Dim indexedAnimation_ As IndexedAnimation = CType(Me.f_animationInterfaceArray(Me.f_circularIndexUtil.getIndex()), IndexedAnimation)
+        indexedAnimation_.setFrame(index)
         End Sub
     
 
         Public Overloads Overrides Function getFrame() As Integer
-        Dim indexedAnimation As IndexedAnimation = CType(Me.f_animationInterfaceArray(Me.f_circularIndexUtil.getIndex()), IndexedAnimation)
-        Return indexedAnimation.getFrame()
+        Dim indexedAnimation_ As IndexedAnimation = CType(Me.f_animationInterfaceArray(Me.f_circularIndexUtil.getIndex()), IndexedAnimation)
+        Return indexedAnimation_.getFrame()
         End Function
     
 
         Public Overloads Overrides Function getSize() As Integer
-        Dim indexedAnimation As IndexedAnimation = CType(Me.f_animationInterfaceArray(Me.f_circularIndexUtil.getIndex()), IndexedAnimation)
-        Return indexedAnimation.getSize()
+        Dim indexedAnimation_ As IndexedAnimation = CType(Me.f_animationInterfaceArray(Me.f_circularIndexUtil.getIndex()), IndexedAnimation)
+        Return indexedAnimation_.getSize()
         End Function
     
 
         Public Overloads Overrides Sub previousFrame()
-        Dim indexedAnimation As IndexedAnimation = CType(Me.f_animationInterfaceArray(Me.f_circularIndexUtil.getIndex()), IndexedAnimation)
-        indexedAnimation.previousFrame()
+        Dim indexedAnimation_ As IndexedAnimation = CType(Me.f_animationInterfaceArray(Me.f_circularIndexUtil.getIndex()), IndexedAnimation)
+        indexedAnimation_.previousFrame()
         End Sub
     
 
@@ -73,13 +73,13 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overloads Overrides Sub paintXY(ByVal graphics As Graphics, ByVal x As Integer, ByVal y As Integer)
-        Me.f_animationInterfaceArray(Me.f_circularIndexUtil.getIndex()).paintXY(graphics, x, y)
+        Public Overloads Overrides Sub paintXY(ByVal graphics_ As Graphics, ByVal x As Integer, ByVal y As Integer)
+        Me.f_animationInterfaceArray(Me.f_circularIndexUtil.getIndex()).paintXY(graphics_, x, y)
         End Sub
     
 
-        Public Overloads Overrides Sub paintThreedXYZ(ByVal graphics As Graphics, ByVal x As Integer, ByVal y As Integer, ByVal z As Integer)
-        Me.f_animationInterfaceArray(Me.f_circularIndexUtil.getIndex()).paintThreedXYZ(graphics, x, y, z)
+        Public Overloads Overrides Sub paintThreedXYZ(ByVal graphics_ As Graphics, ByVal x As Integer, ByVal y As Integer, ByVal z As Integer)
+        Me.f_animationInterfaceArray(Me.f_circularIndexUtil.getIndex()).paintThreedXYZ(graphics_, x, y, z)
         End Sub
     
 
@@ -119,11 +119,11 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overloads Overrides Sub [set](ByVal gl As GL)
+        Public Overloads Overrides Sub [set](ByVal gl_ As GL)
         If True Then
         Dim index As Integer = Me.f_animationInterfaceArray.Length
         Do While (JR.preDec(index)) >= 0
-            Me.f_animationInterfaceArray(index).[set](gl)
+            Me.f_animationInterfaceArray(index).[set](gl_)
         jcontinue1:
         Loop
         End If

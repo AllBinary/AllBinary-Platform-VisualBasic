@@ -44,9 +44,9 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Sub setMainView(ByVal id As Integer)
+        Public Overridable Overloads Sub setMainView(ByVal id_ As Integer)
         Dim viewGroup As ViewGroup = CType(Me.f_activity.findViewById(Me.f_rootViewId), ViewGroup)
-        If id <> Me.f_currentMainViewId Then
+        If id_ <> Me.f_currentMainViewId Then
             If True Then
             Dim index As Integer = 0
             Do While index < Me.f_topViewArray.Length
@@ -59,7 +59,7 @@ Namespace AllBinary
             If True Then
             Dim index As Integer = 0
             Do While index < Me.f_mainViewArray.Length
-                If id <> Me.f_mainViewArray(index).getId() Then
+                If id_ <> Me.f_mainViewArray(index).getId() Then
                     viewGroup.removeView(Me.f_mainViewArray(index))
                 End If
             jcontinue2:
@@ -70,9 +70,9 @@ Namespace AllBinary
             If True Then
             Dim index As Integer = 0
             Do While index < Me.f_mainViewArray.Length
-                If id = Me.f_mainViewArray(index).getId() Then
+                If id_ = Me.f_mainViewArray(index).getId() Then
                     viewGroup.addView(Me.f_mainViewArray(index))
-                    Me.f_currentMainViewId = id
+                    Me.f_currentMainViewId = id_
                 End If
             jcontinue3:
                 index += 1

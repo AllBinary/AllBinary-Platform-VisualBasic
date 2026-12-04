@@ -38,9 +38,9 @@ Namespace AllBinary
         End Sub
     
 
-        Public Sub New(ByVal id As Object, ByVal name As String, ByVal cellTypeIdToGeographicMapCellType As Integer(), ByVal tiledLayer As AllBinaryTiledLayer, ByVal foregroundBasicColor As BasicColor, ByVal backgroundBasicColor As BasicColor)
+        Public Sub New(ByVal id_ As Object, ByVal name As String, ByVal cellTypeIdToGeographicMapCellType As Integer(), ByVal tiledLayer As AllBinaryTiledLayer, ByVal foregroundBasicColor As BasicColor, ByVal backgroundBasicColor As BasicColor)
             Me.jfields_SimpleGeographicMap()
-        Me.f_id = id
+        Me.f_id = id_
         Me.f_name = name
         Me.f_cellTypeIdToGeographicMapCellType = cellTypeIdToGeographicMapCellType
         Me.f_tiledLayer = tiledLayer
@@ -68,9 +68,9 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Function getCellTypeAt(ByVal cellPosition As GeographicMapCellPosition) As GeographicMapCellType
-        Dim i_column As Integer = cellPosition.getColumn()
-        Dim i_row As Integer = cellPosition.getRow()
+        Public Overridable Overloads Function getCellTypeAt(ByVal cellPosition_ As GeographicMapCellPosition) As GeographicMapCellType
+        Dim i_column As Integer = cellPosition_.getColumn()
+        Dim i_row As Integer = cellPosition_.getRow()
         Dim cellTypeId As Integer = Me.f_tiledLayer.getCell(i_column, i_row)
         If cellTypeId < 0 Then
             cellTypeId = Me.f_tiledLayer.getAnimatedTile(cellTypeId)

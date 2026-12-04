@@ -54,23 +54,23 @@ Namespace AllBinary
         End Sub
     
 
-        Public Sub New(ByVal colorAtActionScriptConditionInterface As ColorAtActionScriptConditionInterface)
+        Public Sub New(ByVal colorAtActionScriptConditionInterface_ As ColorAtActionScriptConditionInterface)
             Me.jfields_ColorAtActionScriptConditionJPanel()
         Me.f_logUtil.putF(Me.f_commonStrings.f_START, Me, Me.f_commonStrings.f_CONSTRUCTOR)
         Me.initComponents()
-        Me.f_colorAtActionScriptConditionInterface = colorAtActionScriptConditionInterface
+        Me.f_colorAtActionScriptConditionInterface = colorAtActionScriptConditionInterface_
         Me.[set]()
         End Sub
     
 
         Public Overloads Sub [set]()
-        Dim colorRangeInterface As ColorRangeInterface = Me.f_colorAtActionScriptConditionInterface.getColorRangeInterface()
-        Me.getMinRedJTextField().setText(JInteger.toString(colorRangeInterface.getMinRed()))
-        Me.getMaxRedJTextField().setText(JInteger.toString(colorRangeInterface.getMaxRed()))
-        Me.getMinGreenJTextField().setText(JInteger.toString(colorRangeInterface.getMinGreen()))
-        Me.getMaxGreenJTextField().setText(JInteger.toString(colorRangeInterface.getMaxGreen()))
-        Me.getMinBlueJTextField().setText(JInteger.toString(colorRangeInterface.getMinBlue()))
-        Me.getMaxBlueJTextField().setText(JInteger.toString(colorRangeInterface.getMaxBlue()))
+        Dim colorRangeInterface_ As ColorRangeInterface = Me.f_colorAtActionScriptConditionInterface.getColorRangeInterface()
+        Me.getMinRedJTextField().setText(JInteger.toString(colorRangeInterface_.getMinRed()))
+        Me.getMaxRedJTextField().setText(JInteger.toString(colorRangeInterface_.getMaxRed()))
+        Me.getMinGreenJTextField().setText(JInteger.toString(colorRangeInterface_.getMinGreen()))
+        Me.getMaxGreenJTextField().setText(JInteger.toString(colorRangeInterface_.getMaxGreen()))
+        Me.getMinBlueJTextField().setText(JInteger.toString(colorRangeInterface_.getMinBlue()))
+        Me.getMaxBlueJTextField().setText(JInteger.toString(colorRangeInterface_.getMaxBlue()))
         Me.getColorAtXJTextField().setText(JInteger.toString(Me.f_colorAtActionScriptConditionInterface.getPoint().f_x))
         Me.getColorAtYJTextField().setText(JInteger.toString(Me.f_colorAtActionScriptConditionInterface.getPoint().f_y))
         Me.f_colorAtActionScriptConditionInterface.log()
@@ -78,13 +78,13 @@ Namespace AllBinary
     
 
         Public Overloads Sub update()
-        Dim colorRangeInterface As ColorRangeInterface = Me.f_colorAtActionScriptConditionInterface.getColorRangeInterface()
-        colorRangeInterface.setMinRed(JInteger.valueOf(Me.getMinRedJTextField().getText()).intValue())
-        colorRangeInterface.setMaxRed(JInteger.valueOf(Me.getMaxRedJTextField().getText()).intValue())
-        colorRangeInterface.setMinGreen(JInteger.valueOf(Me.getMinGreenJTextField().getText()).intValue())
-        colorRangeInterface.setMaxGreen(JInteger.valueOf(Me.getMaxGreenJTextField().getText()).intValue())
-        colorRangeInterface.setMinBlue(JInteger.valueOf(Me.getMinBlueJTextField().getText()).intValue())
-        colorRangeInterface.setMaxBlue(JInteger.valueOf(Me.getMaxBlueJTextField().getText()).intValue())
+        Dim colorRangeInterface_ As ColorRangeInterface = Me.f_colorAtActionScriptConditionInterface.getColorRangeInterface()
+        colorRangeInterface_.setMinRed(JInteger.valueOf(Me.getMinRedJTextField().getText()).intValue())
+        colorRangeInterface_.setMaxRed(JInteger.valueOf(Me.getMaxRedJTextField().getText()).intValue())
+        colorRangeInterface_.setMinGreen(JInteger.valueOf(Me.getMinGreenJTextField().getText()).intValue())
+        colorRangeInterface_.setMaxGreen(JInteger.valueOf(Me.getMaxGreenJTextField().getText()).intValue())
+        colorRangeInterface_.setMinBlue(JInteger.valueOf(Me.getMinBlueJTextField().getText()).intValue())
+        colorRangeInterface_.setMaxBlue(JInteger.valueOf(Me.getMaxBlueJTextField().getText()).intValue())
         Dim xString As String = Me.getColorAtXJTextField().getText()
         If (Not (StringValidationUtil.getInstance().isEmpty(xString))) AndAlso StringValidationUtil.getInstance().isNumber(xString) Then
             Me.f_colorAtActionScriptConditionInterface.getPoint().f_x = JInteger.parseInt(xString)
@@ -241,10 +241,10 @@ Namespace AllBinary
         Me.f_colorAtActionJButton.setText("Edit")
         Me.f_colorAtActionJButton.addActionListener(New ColorAtActionScriptConditionJPanel_jAnon2(Me))
         Me.f_jLabel1.setText("Color At:")
-        Dim layout As GroupLayout = New GroupLayout(Me)
-        Me.setLayout(layout)
-        layout.setHorizontalGroup(layout.createParallelGroup(GroupLayout.f_Alignment.f_LEADING).addGroup(layout.createSequentialGroup().addComponent(Me.f_jLabel1).addPreferredGap(LayoutStyle.f_ComponentPlacement.f_RELATED, 15, JShort.f_MAX_VALUE).addComponent(Me.f_colorAtActionJButton)))
-        layout.setVerticalGroup(layout.createParallelGroup(GroupLayout.f_Alignment.f_LEADING).addGroup(layout.createParallelGroup(GroupLayout.f_Alignment.f_BASELINE).addComponent(Me.f_jLabel1).addComponent(Me.f_colorAtActionJButton)))
+        Dim layout_ As GroupLayout = New GroupLayout(Me)
+        Me.setLayout(layout_)
+        layout_.setHorizontalGroup(layout_.createParallelGroup(GroupLayout.f_Alignment.f_LEADING).addGroup(layout_.createSequentialGroup().addComponent(Me.f_jLabel1).addPreferredGap(LayoutStyle.f_ComponentPlacement.f_RELATED, 15, JShort.f_MAX_VALUE).addComponent(Me.f_colorAtActionJButton)))
+        layout_.setVerticalGroup(layout_.createParallelGroup(GroupLayout.f_Alignment.f_LEADING).addGroup(layout_.createParallelGroup(GroupLayout.f_Alignment.f_BASELINE).addComponent(Me.f_jLabel1).addComponent(Me.f_colorAtActionJButton)))
         End Sub
     
 

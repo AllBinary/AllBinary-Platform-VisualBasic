@@ -49,34 +49,34 @@ Namespace AllBinary
     
 
         Public Overridable Overloads Function getNextGroup() As Group
-        Dim group As Group = CType(Me.f_list.f_objectArray(Me.f_index), Group)
+        Dim group_ As Group = CType(Me.f_list.f_objectArray(Me.f_index), Group)
         Me.f_index += 1
-        Return group
+        Return group_
         End Function
     
 
         Public Overridable Overloads Function getNextGroupByName(ByVal name As String) As Group
-        Dim group As Group = Me.getNextGroup()
-        group.setName(name)
-        Return group
+        Dim group_ As Group = Me.getNextGroup()
+        group_.setName(name)
+        Return group_
         End Function
     
 
         Public Overridable Overloads Sub init(ByVal groups As Short, ByVal nameArray As String())
-        Dim stringMaker As StringMaker = New StringMaker()
-        Dim stringUtil As StringUtil = StringUtil.getInstance()
+        Dim stringMaker_ As StringMaker = New StringMaker()
+        Dim stringUtil_ As StringUtil = StringUtil.getInstance()
         Dim TEAM As String = "Team "
         Me.f_list.clear()
         Me.f_index = 0
         Dim size As Integer = Me.f_list.size()
         Dim name As String = Nothing
         Do While size < groups
-            name = stringUtil.f_EMPTY_STRING
+            name = stringUtil_.f_EMPTY_STRING
             If size < nameArray.Length Then
                 name = nameArray(size)
             Else
-                stringMaker.delete(0, stringMaker.length())
-                name = JR.toString(stringMaker.append(TEAM).appendint(size))
+                stringMaker_.delete(0, stringMaker_.length())
+                name = JR.toString(stringMaker_.append(TEAM).appendint(size))
             End If
             Me.f_list.add(New Group(name, CShort((size + 3))))
             size += 1

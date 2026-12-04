@@ -43,14 +43,14 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Function getInstance(ByVal transformInfoInterface As TransformInfoInterface) As PaymentProcessorInterface
+        Public Overridable Overloads Function getInstance(ByVal transformInfoInterface_ As TransformInfoInterface) As PaymentProcessorInterface
         Try
-            Dim paymentTransactionInterface As PaymentTransactionInterface = PaymentTransactionInterfaceRequestFactory.getInstance().getInstance(transformInfoInterface)
-            Dim gatewayName As String = paymentTransactionInterface.getOrderHistory().getPaymentMethod()
+            Dim paymentTransactionInterface_ As PaymentTransactionInterface = PaymentTransactionInterfaceRequestFactory.getInstance().getInstance(transformInfoInterface_)
+            Dim gatewayName As String = paymentTransactionInterface_.getOrderHistory().getPaymentMethod()
             If Not (StringValidationUtil.getInstance().isEmpty(gatewayName)) Then
-                Dim paymentType As PaymentType = PaymentTypeUtil.getInstance().[get](gatewayName)
-                Dim paymentProcessorInterfaceFactoryInterface As PaymentProcessorInterfaceFactoryInterface = paymentType.getPaymentProcessorInterfaceFactoryInterface()
-                Return CType(paymentProcessorInterfaceFactoryInterface.getInstance(transformInfoInterface, paymentTransactionInterface), PaymentProcessorInterface)
+                Dim paymentType_ As PaymentType = PaymentTypeUtil.getInstance().[get](gatewayName)
+                Dim paymentProcessorInterfaceFactoryInterface_ As PaymentProcessorInterfaceFactoryInterface = paymentType_.getPaymentProcessorInterfaceFactoryInterface()
+                Return CType(paymentProcessorInterfaceFactoryInterface_.getInstance(transformInfoInterface_, paymentTransactionInterface_), PaymentProcessorInterface)
             End If
             Throw JR.toThrow(New JException("Error Getting PaymentProcessorInterface"))
         Catch jex1 As System.Exception
@@ -58,8 +58,8 @@ Namespace AllBinary
             If TypeOf jt1 Is JException Then
                 Dim e As JException = jt1
             If LogConfigTypes.f_LOGGING.contains(LogConfigTypeFactory.getInstance().f_PAYMENTERROR) Then
-                Dim commonStrings As CommonStrings = CommonStrings.getInstance()
-                Me.f_logUtil.put(commonStrings.f_EXCEPTION, Me, commonStrings.f_GET_INSTANCE, e)
+                Dim commonStrings_ As CommonStrings = CommonStrings.getInstance()
+                Me.f_logUtil.put(commonStrings_.f_EXCEPTION, Me, commonStrings_.f_GET_INSTANCE, e)
             End If
             Throw JR.toThrow(e)
             Else

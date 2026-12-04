@@ -35,10 +35,10 @@ Namespace AllBinary
     
 
         Public Sub New()
-        Dim openGLConfiguration As OpenGLConfiguration = OpenGLConfiguration.getInstance()
-        Dim features As Features = Features.getInstance()
-        Dim openGLFeatureFactory As OpenGLFeatureFactory = OpenGLFeatureFactory.getInstance()
-        Me.f_anyThreed = openGLConfiguration.isOpenGL() AndAlso (features.isFeature(openGLFeatureFactory.f_OPENGL_2D_AND_3D) OrElse features.isFeature(openGLFeatureFactory.f_OPENGL_3D))
+        Dim openGLConfiguration_ As OpenGLConfiguration = OpenGLConfiguration.getInstance()
+        Dim features_ As Features = Features.getInstance()
+        Dim openGLFeatureFactory_ As OpenGLFeatureFactory = OpenGLFeatureFactory.getInstance()
+        Me.f_anyThreed = openGLConfiguration_.isOpenGL() AndAlso (features_.isFeature(openGLFeatureFactory_.f_OPENGL_2D_AND_3D) OrElse features_.isFeature(openGLFeatureFactory_.f_OPENGL_3D))
         End Sub
     
 

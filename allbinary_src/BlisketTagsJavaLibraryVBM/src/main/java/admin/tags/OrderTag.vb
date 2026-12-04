@@ -51,8 +51,8 @@ Namespace AllBinary
         Try
             Dim anyType As Object = New OrderHelperFactory().getInstance(Me.f_propertiesHashMap, Me.f_pageContext)
             Dim helperClass As String = JR.getClass(anyType)
-            Dim method As Method = helperClass.getMethod(Me.f_commonStrings.f_PROCESS, Nothing)
-            Dim result As String = CType(method.invoke(anyType, Nothing), String)
+            Dim method_ As Method = helperClass.getMethod(Me.f_commonStrings.f_PROCESS, Nothing)
+            Dim result As String = CType(method_.invoke(anyType, Nothing), String)
             Return result
         Catch jex1 As System.Exception
             Dim jt1 As Object = JR.throwable(jex1)
@@ -77,8 +77,8 @@ Namespace AllBinary
         Try
             Dim anyType As Object = New OrderHelperFactory().getInstance(Me.f_propertiesHashMap, Me.f_pageContext)
             Dim addressHelperClass As String = JR.getClass(anyType)
-            Dim method As Method = addressHelperClass.getMethod("setPaymentGateway", Nothing)
-            Dim result As Object = CObj(method.invoke(anyType, Nothing))
+            Dim method_ As Method = addressHelperClass.getMethod("setPaymentGateway", Nothing)
+            Dim result As Object = CObj(method_.invoke(anyType, Nothing))
             Return result
         Catch jex2 As System.Exception
             Dim jt2 As Object = JR.throwable(jex2)

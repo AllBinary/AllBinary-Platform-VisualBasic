@@ -198,9 +198,9 @@ Namespace AllBinary
 
         Public Overloads Function setToBillingAddress() As String
         Try
-            Dim streetAddress As StreetAddress = BillingAddressesEntityFactory.getInstance().getInstance(Me.f_weblisketSession.getUserName()).getDefault()
-            If streetAddress IsNot Nothing Then
-                ShippingAddressesEntityFactory.getInstance().getInstance(Me.f_weblisketSession.getUserName()).add(streetAddress)
+            Dim streetAddress_ As StreetAddress = BillingAddressesEntityFactory.getInstance().getInstance(Me.f_weblisketSession.getUserName()).getDefault()
+            If streetAddress_ IsNot Nothing Then
+                ShippingAddressesEntityFactory.getInstance().getInstance(Me.f_weblisketSession.getUserName()).add(streetAddress_)
             Else
                 Return "No Billing Address"
             End If

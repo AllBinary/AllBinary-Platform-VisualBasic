@@ -24,14 +24,14 @@ Namespace AllBinary
         Inherits RTSPlayerGameInputProcessor
     
 
-        Public Sub New(ByVal rtsPlayerGameInput As RTSPlayerGameInput)
-            MyBase.New(rtsPlayerGameInput)
+        Public Sub New(ByVal rtsPlayerGameInput_ As RTSPlayerGameInput)
+            MyBase.New(rtsPlayerGameInput_)
         
         End Sub
     
 
-        Public Overloads Overrides Sub processEvent(ByVal allbinaryLayerManager As AllBinaryLayerManager, ByVal gameKeyEvent As GameKeyEvent)
-        Me.f_rtsPlayerGameInput.addForRemoval(gameKeyEvent)
+        Public Overloads Overrides Sub processEvent(ByVal allbinaryLayerManager_ As AllBinaryLayerManager, ByVal gameKeyEvent_ As GameKeyEvent)
+        Me.f_rtsPlayerGameInput.addForRemoval(gameKeyEvent_)
         End Sub
     End Class
 

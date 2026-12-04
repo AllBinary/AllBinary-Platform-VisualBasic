@@ -53,62 +53,62 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Sub addDefault(ByVal gameFeature As Feature)
-        Me.add(gameFeature)
-        If Not (Me.f_defaultList.contains(gameFeature)) Then
-            Me.f_defaultList.add(gameFeature)
+        Public Overridable Overloads Sub addDefault(ByVal gameFeature_ As Feature)
+        Me.add(gameFeature_)
+        If Not (Me.f_defaultList.contains(gameFeature_)) Then
+            Me.f_defaultList.add(gameFeature_)
         End If
         End Sub
     
 
-        Public Overridable Overloads Sub add(ByVal gameFeature As Feature)
-        If Not (Me.f_list.contains(gameFeature)) Then
-            Me.f_logUtil.putF(JR.toString(New StringMaker().append(CommonLabels.getInstance().f_START_LABEL).append(JR.toString(gameFeature))), Me, Me.f_commonStrings.f_ADD)
-            Me.f_list.add(gameFeature)
-            GameFeatureEventHandler.getInstance().fireEvent(New GameFeatureEvent(gameFeature, JR.toString(gameFeature)))
+        Public Overridable Overloads Sub add(ByVal gameFeature_ As Feature)
+        If Not (Me.f_list.contains(gameFeature_)) Then
+            Me.f_logUtil.putF(JR.toString(New StringMaker().append(CommonLabels.getInstance().f_START_LABEL).append(JR.toString(gameFeature_))), Me, Me.f_commonStrings.f_ADD)
+            Me.f_list.add(gameFeature_)
+            GameFeatureEventHandler.getInstance().fireEvent(New GameFeatureEvent(gameFeature_, JR.toString(gameFeature_)))
         End If
         End Sub
     
 
-        Public Overridable Overloads Sub removeDefault(ByVal gameFeature As Feature)
-        Me.f_logUtil.putF(JR.toString(New StringMaker().append(CommonLabels.getInstance().f_START_LABEL).append(JR.toString(gameFeature))), Me, "removeDefault")
-        Me.remove(gameFeature)
-        Me.f_defaultList.remove(gameFeature)
+        Public Overridable Overloads Sub removeDefault(ByVal gameFeature_ As Feature)
+        Me.f_logUtil.putF(JR.toString(New StringMaker().append(CommonLabels.getInstance().f_START_LABEL).append(JR.toString(gameFeature_))), Me, "removeDefault")
+        Me.remove(gameFeature_)
+        Me.f_defaultList.remove(gameFeature_)
         End Sub
     
 
-        Public Overridable Overloads Sub remove(ByVal gameFeature As Feature)
-        If Me.f_list.contains(gameFeature) Then
+        Public Overridable Overloads Sub remove(ByVal gameFeature_ As Feature)
+        If Me.f_list.contains(gameFeature_) Then
             Me.f_logUtil.putF(Me.f_commonStrings.f_START, Me, Me.f_commonStrings.f_REMOVE)
-            Me.f_list.remove(gameFeature)
-            GameFeatureEventHandler.getInstance().fireEvent(New GameFeatureEvent(gameFeature, JR.toString(gameFeature)))
+            Me.f_list.remove(gameFeature_)
+            GameFeatureEventHandler.getInstance().fireEvent(New GameFeatureEvent(gameFeature_, JR.toString(gameFeature_)))
         End If
         End Sub
     
 
         Public Overloads Sub init()
         Try
-            Dim gameFeatureFactory As GameFeatureFactory = GameFeatureFactory.getInstance()
-            Dim inputFeatureFactory As InputFeatureFactory = InputFeatureFactory.getInstance()
-            Dim sensorFeatureFactory As SensorFeatureFactory = SensorFeatureFactory.getInstance()
-            Dim touchFeatureFactory As TouchFeatureFactory = TouchFeatureFactory.getInstance()
-            Me.addDefault(gameFeatureFactory.f_ARTIFICIAL_INTELLEGENCE_PROCESSOR)
-            Me.addDefault(gameFeatureFactory.f_COLLIDABLE_INTERFACE_LAYER_PROCESSOR)
-            Me.addDefault(gameFeatureFactory.f_GAME_INPUT_LAYER_PROCESSOR)
-            Me.addDefault(gameFeatureFactory.f_TICKABLE_LAYER_PROCESSOR)
-            Me.addDefault(inputFeatureFactory.f_MULTI_KEY_PRESS)
-            Me.addDefault(inputFeatureFactory.f_REMOVE_DUPLICATE_KEY_PRESSES)
-            Me.addDefault(gameFeatureFactory.f_SCREEN_SHAKE)
-            Me.addDefault(gameFeatureFactory.f_POST_IMAGE_LOADING_MODIFICATION)
-            Dim operatingSystemInterface As GenericOperatingSystem = OperatingSystemFactory.getInstance().getOperatingSystemInstance()
-            If operatingSystemInterface.isOverScan() Then
-                Me.addDefault(sensorFeatureFactory.f_NO_ORIENTATION)
-                Me.addDefault(touchFeatureFactory.f_HIDE_SCREEN_BUTTONS)
+            Dim gameFeatureFactory_ As GameFeatureFactory = GameFeatureFactory.getInstance()
+            Dim inputFeatureFactory_ As InputFeatureFactory = InputFeatureFactory.getInstance()
+            Dim sensorFeatureFactory_ As SensorFeatureFactory = SensorFeatureFactory.getInstance()
+            Dim touchFeatureFactory_ As TouchFeatureFactory = TouchFeatureFactory.getInstance()
+            Me.addDefault(gameFeatureFactory_.f_ARTIFICIAL_INTELLEGENCE_PROCESSOR)
+            Me.addDefault(gameFeatureFactory_.f_COLLIDABLE_INTERFACE_LAYER_PROCESSOR)
+            Me.addDefault(gameFeatureFactory_.f_GAME_INPUT_LAYER_PROCESSOR)
+            Me.addDefault(gameFeatureFactory_.f_TICKABLE_LAYER_PROCESSOR)
+            Me.addDefault(inputFeatureFactory_.f_MULTI_KEY_PRESS)
+            Me.addDefault(inputFeatureFactory_.f_REMOVE_DUPLICATE_KEY_PRESSES)
+            Me.addDefault(gameFeatureFactory_.f_SCREEN_SHAKE)
+            Me.addDefault(gameFeatureFactory_.f_POST_IMAGE_LOADING_MODIFICATION)
+            Dim operatingSystemInterface_ As GenericOperatingSystem = OperatingSystemFactory.getInstance().getOperatingSystemInstance()
+            If operatingSystemInterface_.isOverScan() Then
+                Me.addDefault(sensorFeatureFactory_.f_NO_ORIENTATION)
+                Me.addDefault(touchFeatureFactory_.f_HIDE_SCREEN_BUTTONS)
             Else
-                Me.addDefault(sensorFeatureFactory.f_ORIENTATION_SENSORS)
-                Me.addDefault(touchFeatureFactory.f_AUTO_HIDE_SHOW_SCREEN_BUTTONS)
+                Me.addDefault(sensorFeatureFactory_.f_ORIENTATION_SENSORS)
+                Me.addDefault(touchFeatureFactory_.f_AUTO_HIDE_SHOW_SCREEN_BUTTONS)
             End If
-            Me.addDefault(touchFeatureFactory.f_TOUCH_ENABLED)
+            Me.addDefault(touchFeatureFactory_.f_TOUCH_ENABLED)
             Me.addDefault(MainFeatureFactory.getInstance().f_FULL_SCREEN)
             Me.addDefault(MainFeatureFactory.getInstance().f_LOAD_ONDEMAND)
         Catch jex1 As System.Exception
@@ -123,21 +123,21 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Function isDefault(ByVal gameFeature As Feature) As Boolean
-        Return Me.f_defaultList.contains(gameFeature)
+        Public Overridable Overloads Function isDefault(ByVal gameFeature_ As Feature) As Boolean
+        Return Me.f_defaultList.contains(gameFeature_)
         End Function
     
 
-        Public Overridable Overloads Function isFeature(ByVal gameFeature As Feature) As Boolean
-        Return Me.f_list.contains(gameFeature)
+        Public Overridable Overloads Function isFeature(ByVal gameFeature_ As Feature) As Boolean
+        Return Me.f_list.contains(gameFeature_)
         End Function
     
 
-        Public Overridable Overloads Sub toggle(ByVal gameFeature As Feature)
-        If Me.isFeature(gameFeature) Then
-            Me.remove(gameFeature)
+        Public Overridable Overloads Sub toggle(ByVal gameFeature_ As Feature)
+        If Me.isFeature(gameFeature_) Then
+            Me.remove(gameFeature_)
         Else
-            Me.add(gameFeature)
+            Me.add(gameFeature_)
         End If
         End Sub
     End Class

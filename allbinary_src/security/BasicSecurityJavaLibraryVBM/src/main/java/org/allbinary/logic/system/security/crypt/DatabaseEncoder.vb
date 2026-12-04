@@ -48,8 +48,8 @@ Namespace AllBinary
             Dim jt1 As Object = JR.throwable(jex1)
             If TypeOf jt1 Is JException Then
                 Dim e As JException = jt1
-            Dim commonStrings As CommonStrings = CommonStrings.getInstance()
-            PreLogUtil.putOE(commonStrings.f_EXCEPTION, "DatabaseEncoder", "decode", e)
+            Dim commonStrings_ As CommonStrings = CommonStrings.getInstance()
+            PreLogUtil.putOE(commonStrings_.f_EXCEPTION, "DatabaseEncoder", "decode", e)
             Return StringUtil.getInstance().f_EMPTY_STRING
             Else
                 Throw
@@ -60,8 +60,8 @@ Namespace AllBinary
 
         Public Shared Overloads Function decode(ByVal value As String) As SByte()
         Try
-            Dim tokenizer As Tokenizer = New Tokenizer(CommonSeps.getInstance().f_SPACE)
-            Dim vector As BasicArrayList = tokenizer.getTokensFromString(value, New BasicArrayListD())
+            Dim tokenizer_ As Tokenizer = New Tokenizer(CommonSeps.getInstance().f_SPACE)
+            Dim vector As BasicArrayList = tokenizer_.getTokensFromString(value, New BasicArrayListD())
             Dim size As Integer = vector.size()
             Dim decode_ As SByte() = New SByte((size) - 1) {}
             Dim byteOfData As String = Nothing
@@ -80,8 +80,8 @@ Namespace AllBinary
             Dim jt1 As Object = JR.throwable(jex1)
             If TypeOf jt1 Is JException Then
                 Dim e As JException = jt1
-            Dim commonStrings As CommonStrings = CommonStrings.getInstance()
-            PreLogUtil.putSE(commonStrings.f_EXCEPTION, "DatabaseEncoder", "decode", e)
+            Dim commonStrings_ As CommonStrings = CommonStrings.getInstance()
+            PreLogUtil.putSE(commonStrings_.f_EXCEPTION, "DatabaseEncoder", "decode", e)
             Return NullUtil.getInstance().f_NULL_BYTE_ARRAY
             Else
                 Throw

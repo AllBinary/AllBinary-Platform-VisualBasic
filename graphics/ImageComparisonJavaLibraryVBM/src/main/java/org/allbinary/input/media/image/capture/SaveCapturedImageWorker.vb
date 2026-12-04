@@ -56,8 +56,8 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Sub onEvent(ByVal allBinaryEventObject As AllBinaryEventObject)
-        Me.onCaptureEvent(CType(allBinaryEventObject, CapturedImageWorkerResultsEvent))
+        Public Overridable Overloads Sub onEvent(ByVal allBinaryEventObject_ As AllBinaryEventObject)
+        Me.onCaptureEvent(CType(allBinaryEventObject_, CapturedImageWorkerResultsEvent))
         End Sub
     
 
@@ -67,10 +67,10 @@ Namespace AllBinary
             Me.setRunning(True)
             Dim timeHelper As TimeDelayHelper = New TimeDelayHelper(1000)
             timeHelper.setStartTimeTNT()
-            Dim capturedImageWorkerResultsEvent As CapturedImageWorkerResultsEvent = (CType(Me.f_capturedImageWorkerResultsEventVector.[get](0), CapturedImageWorkerResultsEvent))
-            Dim screenBufferedImage As BufferedImage = capturedImageWorkerResultsEvent.getBufferedImage()
-            Call New CapturedImageInputOutput().save(screenBufferedImage, capturedImageWorkerResultsEvent.getFrame())
-            Me.f_capturedImageWorkerResultsEventVector.remove(capturedImageWorkerResultsEvent)
+            Dim capturedImageWorkerResultsEvent_ As CapturedImageWorkerResultsEvent = (CType(Me.f_capturedImageWorkerResultsEventVector.[get](0), CapturedImageWorkerResultsEvent))
+            Dim screenBufferedImage As BufferedImage = capturedImageWorkerResultsEvent_.getBufferedImage()
+            Call New CapturedImageInputOutput().save(screenBufferedImage, capturedImageWorkerResultsEvent_.getFrame())
+            Me.f_capturedImageWorkerResultsEventVector.remove(capturedImageWorkerResultsEvent_)
             Me.f_logUtil.putF(JR.str(CommonLabels.getInstance().f_ELAPSED) & JR.str(timeHelper.getElapsedTNT()), Me, Me.f_commonStrings.f_RUN)
             Me.setRunning(False)
             Me.f_logUtil.putF(Me.f_commonStrings.f_END, Me, Me.f_commonStrings.f_RUN)

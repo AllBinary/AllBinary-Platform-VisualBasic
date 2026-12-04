@@ -38,17 +38,17 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overloads Overrides Sub onCompleteMotionGestureInputEvent(ByVal completeMotionGestureInputEvent As CompleteMotionGestureInputEvent)
+        Public Overloads Overrides Sub onCompleteMotionGestureInputEvent(ByVal completeMotionGestureInputEvent_ As CompleteMotionGestureInputEvent)
         Try
-            Dim gameKeyCompleteMotionGestureInputEvent As GameKeyCompleteMotionGestureInputEvent = CType(completeMotionGestureInputEvent, GameKeyCompleteMotionGestureInputEvent)
-            Dim gameKeyEvent As GameKeyEvent = gameKeyCompleteMotionGestureInputEvent.getGameKeyEvent()
-            PressGameKeyEventHandler.getInstance().fireEvent(gameKeyEvent)
+            Dim gameKeyCompleteMotionGestureInputEvent_ As GameKeyCompleteMotionGestureInputEvent = CType(completeMotionGestureInputEvent_, GameKeyCompleteMotionGestureInputEvent)
+            Dim gameKeyEvent_ As GameKeyEvent = gameKeyCompleteMotionGestureInputEvent_.getGameKeyEvent()
+            PressGameKeyEventHandler.getInstance().fireEvent(gameKeyEvent_)
         Catch jex1 As System.Exception
             Dim jt1 As Object = JR.throwable(jex1)
             If TypeOf jt1 Is JException Then
                 Dim e As JException = jt1
-            Dim commonStrings As CommonStrings = CommonStrings.getInstance()
-            Me.f_logUtil.put(commonStrings.f_EXCEPTION, Me, "onCompleteMotionGestureInputEvent", e)
+            Dim commonStrings_ As CommonStrings = CommonStrings.getInstance()
+            Me.f_logUtil.put(commonStrings_.f_EXCEPTION, Me, "onCompleteMotionGestureInputEvent", e)
             Else
                 Throw
             End If

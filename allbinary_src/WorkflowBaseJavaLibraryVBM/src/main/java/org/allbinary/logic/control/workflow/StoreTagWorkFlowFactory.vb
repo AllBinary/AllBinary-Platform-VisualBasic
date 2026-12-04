@@ -52,8 +52,8 @@ Namespace AllBinary
                 stringBuffer.append(workFlowClassName)
                 stringBuffer.append("->")
                 stringBuffer.append(JR.getClass(StoreTagWorkFlowFactory.f_instance))
-                Dim commonStrings As CommonStrings = CommonStrings.getInstance()
-                Me.f_logUtil.putF(JR.toString(stringBuffer), Me, commonStrings.f_GET_INSTANCE)
+                Dim commonStrings_ As CommonStrings = CommonStrings.getInstance()
+                Me.f_logUtil.putF(JR.toString(stringBuffer), Me, commonStrings_.f_GET_INSTANCE)
             End If
             Dim params As Object() = New Object((2) - 1) {}
             Dim classes As String() = New String((2) - 1) {}
@@ -73,8 +73,8 @@ Namespace AllBinary
                 stringBuffer.append(workFlowClassName)
                 stringBuffer.append("->")
                 stringBuffer.append(JR.getClass(StoreTagWorkFlowFactory.f_instance))
-                Dim commonStrings As CommonStrings = CommonStrings.getInstance()
-                Me.f_logUtil.put(JR.toString(stringBuffer), Me, commonStrings.f_GET_INSTANCE, e)
+                Dim commonStrings_ As CommonStrings = CommonStrings.getInstance()
+                Me.f_logUtil.put(JR.toString(stringBuffer), Me, commonStrings_.f_GET_INSTANCE, e)
             End If
             Throw JR.toThrow(e)
             ElseIf TypeOf jt1 Is JException Then
@@ -86,8 +86,8 @@ Namespace AllBinary
                 stringBuffer.append(workFlowClassName)
                 stringBuffer.append("->")
                 stringBuffer.append(JR.getClass(StoreTagWorkFlowFactory.f_instance))
-                Dim commonStrings As CommonStrings = CommonStrings.getInstance()
-                Me.f_logUtil.put(JR.toString(stringBuffer), Me, commonStrings.f_GET_INSTANCE, e)
+                Dim commonStrings_ As CommonStrings = CommonStrings.getInstance()
+                Me.f_logUtil.put(JR.toString(stringBuffer), Me, commonStrings_.f_GET_INSTANCE, e)
             End If
             Throw JR.toThrow(e)
             Else

@@ -26,8 +26,8 @@ Namespace AllBinary
         Public f_dy As Integer
     
 
-        Public Sub New(ByVal image As Image, ByVal angleInfo As AngleInfo, ByVal totalAngle As Short, ByVal dx As Integer, ByVal dy As Integer, ByVal animationBehavior As AnimationBehavior)
-            MyBase.New(image, angleInfo, totalAngle, animationBehavior)
+        Public Sub New(ByVal image_ As Image, ByVal angleInfo_ As AngleInfo, ByVal totalAngle As Short, ByVal dx As Integer, ByVal dy As Integer, ByVal animationBehavior_ As AnimationBehavior)
+            MyBase.New(image_, angleInfo_, totalAngle, animationBehavior_)
         
         Me.init(dx, dy)
         End Sub
@@ -39,8 +39,8 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overloads Overrides Sub paintXY(ByVal graphics As Graphics, ByVal x As Integer, ByVal y As Integer)
-        MyBase.paintXY(graphics, x + Me.f_dx, y + Me.f_dy)
+        Public Overloads Overrides Sub paintXY(ByVal graphics_ As Graphics, ByVal x As Integer, ByVal y As Integer)
+        MyBase.paintXY(graphics_, x + Me.f_dx, y + Me.f_dy)
         End Sub
     End Class
 

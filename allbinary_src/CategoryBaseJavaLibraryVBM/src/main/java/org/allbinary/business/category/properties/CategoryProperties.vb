@@ -37,9 +37,9 @@ Namespace AllBinary
         End Sub
     
 
-        Public Sub New(ByVal node As Node)
+        Public Sub New(ByVal node_ As Node)
             Me.jfields_CategoryProperties()
-        Me.f_category = CategoryUtil.getNameFromNode(node)
+        Me.f_category = CategoryUtil.getNameFromNode(node_)
         End Sub
     
 
@@ -69,11 +69,11 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Function getPath(ByVal categoryHierarchyInterface As CategoryHierarchyInterface) As AbPath
-        Dim abPathData As AbPathData = AbPathData.getInstance()
+        Public Overridable Overloads Function getPath(ByVal categoryHierarchyInterface_ As CategoryHierarchyInterface) As AbPath
+        Dim abPathData_ As AbPathData = AbPathData.getInstance()
         Dim pathStringBuffer As StringMaker = New StringMaker()
         Dim list As BasicArrayList = New BasicArrayListD()
-        Dim nextParentCategoryInterface As CategoryInterface = categoryHierarchyInterface.getParent()
+        Dim nextParentCategoryInterface As CategoryInterface = categoryHierarchyInterface_.getParent()
         If Not JR.same(Me, nextParentCategoryInterface.getProperties()) Then
             Dim depthIndex As Integer = 0
             Do While nextParentCategoryInterface IsNot Nothing
@@ -84,7 +84,7 @@ Namespace AllBinary
                     list.addAt(0, JR.toString(nextParentCategoryInterface.getPath()))
                 Else
                     pathStringBuffer.delete(0, pathStringBuffer.length())
-                    list.addAt(0, JR.toString(pathStringBuffer.append(abPathData.f_SEPARATOR).append(nextParentCategoryInterface.getProperties().getValue())))
+                    list.addAt(0, JR.toString(pathStringBuffer.append(abPathData_.f_SEPARATOR).append(nextParentCategoryInterface.getProperties().getValue())))
                 End If
                 If JR.same(nextParentCategoryInterface, nextParentCategoryInterface.getHierarchy().getParent()) Then
                     GoTo jbreak1
@@ -99,7 +99,7 @@ Namespace AllBinary
             jbreak1:
         End If
         pathStringBuffer.delete(0, pathStringBuffer.length())
-        pathStringBuffer.append(abPathData.f_SEPARATOR).append(Me.getValue())
+        pathStringBuffer.append(abPathData_.f_SEPARATOR).append(Me.getValue())
         Dim size As Integer = list.size()
         If True Then
         Dim index As Integer = 0
@@ -110,7 +110,7 @@ Namespace AllBinary
         Loop
         End If
         jbreak2:
-        pathStringBuffer.append(abPathData.f_SEPARATOR)
+        pathStringBuffer.append(abPathData_.f_SEPARATOR)
         If LogConfigTypes.f_LOGGING.contains(LogConfigTypeFactory.getInstance().f_CATEGORY) Then
             Me.f_logUtil.putF("path = " & JR.str(JR.toString(pathStringBuffer)), Me, "getPath")
         End If
@@ -161,7 +161,7 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Function toValidationInfoNode(ByVal document As Document) As Node
+        Public Overridable Overloads Function toValidationInfoNode(ByVal document_ As Document) As Node
         Return Nothing
         End Function
     

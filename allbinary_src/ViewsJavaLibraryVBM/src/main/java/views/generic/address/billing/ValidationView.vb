@@ -25,15 +25,15 @@ Namespace AllBinary
         Implements ValidationComponentInterface
     
 
-        Public Sub New(ByVal transformInfoInterface As TransformInfoInterface)
-            MyBase.New(transformInfoInterface)
+        Public Sub New(ByVal transformInfoInterface_ As TransformInfoInterface)
+            MyBase.New(transformInfoInterface_)
         
         End Sub
     
 
         Public Overridable Overloads Function isValid() As Object
-        Dim billingAddressesEntity As BillingAddressesEntity = New BillingAddressesEntity(Me.getWeblisketSession().getUserName())
-        Me.f_streetAddresses = billingAddressesEntity.[get]()
+        Dim billingAddressesEntity_ As BillingAddressesEntity = New BillingAddressesEntity(Me.getWeblisketSession().getUserName())
+        Me.f_streetAddresses = billingAddressesEntity_.[get]()
         If Me.f_streetAddresses Is Nothing Then
             Return False
         End If
@@ -54,7 +54,7 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Function toValidationInfoNode(ByVal document As Document) As Node
+        Public Overridable Overloads Function toValidationInfoNode(ByVal document_ As Document) As Node
         Return Nothing
         End Function
     

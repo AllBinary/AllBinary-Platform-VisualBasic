@@ -36,11 +36,11 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Function getExitInstance(ByVal midlet As MIDlet) As Processor
-        If AppletUtil.isAppletLoader(midlet) OrElse J2MEUtil.isJ2ME() Then
+        Public Overridable Overloads Function getExitInstance(ByVal midlet_ As MIDlet) As Processor
+        If AppletUtil.isAppletLoader(midlet_) OrElse J2MEUtil.isJ2ME() Then
             Return Processor.getInstance()
         Else
-            Return New MidletExitProcessor(midlet)
+            Return New MidletExitProcessor(midlet_)
         End If
         End Function
     End Class

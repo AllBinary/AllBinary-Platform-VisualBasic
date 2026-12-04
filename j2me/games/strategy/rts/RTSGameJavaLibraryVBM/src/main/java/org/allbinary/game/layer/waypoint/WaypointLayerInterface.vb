@@ -21,10 +21,10 @@ Imports Microsoft.VisualBasic
 Namespace AllBinary
 
     Public Interface WaypointLayerInterface
-        Overloads Sub init(ByVal geographicMapCellHistory As GeographicMapCellHistory, ByVal geographicMapCellPositionBasicArrayList As BasicArrayList)
-        Overloads Function getMoveOutOfBuildAreaPath(ByVal geographicMapCellPosition As GeographicMapCellPosition) As BasicArrayList
+        Overloads Sub init(ByVal geographicMapCellHistory_ As GeographicMapCellHistory, ByVal geographicMapCellPositionBasicArrayList As BasicArrayList)
+        Overloads Function getMoveOutOfBuildAreaPath(ByVal geographicMapCellPosition_ As GeographicMapCellPosition) As BasicArrayList
         Overloads Sub setClosestGeographicMapCellHistory(ByVal pathsList As BasicArrayList)
-        Overloads Sub teleportTo(ByVal geographicMapCellPosition As GeographicMapCellPosition)
+        Overloads Sub teleportTo(ByVal geographicMapCellPosition_ As GeographicMapCellPosition)
         Overloads Sub setLoad(ByVal resource As Integer)
         Overloads Function getSurroundingGeographicMapCellPositionList() As BasicArrayList
         Overloads Function isSelected() As Boolean
@@ -32,7 +32,7 @@ Namespace AllBinary
         Overloads Function isShowMoreCaptionStates() As Boolean
         Overloads Sub trackTo(ByVal reason As String)
         Overloads Sub trackToDXY(ByVal dx As Integer, ByVal dy As Integer)
-        Overloads Function buildingChase(ByVal allbinaryLayer As AllBinaryLayer, ByVal cellPosition As GeographicMapCellPosition) As Boolean
+        Overloads Function buildingChase(ByVal allbinaryLayer_ As AllBinaryLayer, ByVal cellPosition_ As GeographicMapCellPosition) As Boolean
         Overloads Function getTrackingEvent() As TrackingEvent
         Overloads Sub allStop()
         Overloads Function isWaypointListEmptyOrOnlyTargets() As Boolean

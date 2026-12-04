@@ -55,10 +55,10 @@ Namespace AllBinary
     
 
         Public Overridable Overloads Function createImage(ByVal originalImage As Image) As Image
-        Dim image As Image = Me.f_imageCreationUtil.createImageWH(originalImage.getWidth(), originalImage.getHeight())
-        If image.isMutable() Then
-            image.getGraphics().drawImage(originalImage, 0, 0, Me.f_anchor)
-            Return image
+        Dim image_ As Image = Me.f_imageCreationUtil.createImageWH(originalImage.getWidth(), originalImage.getHeight())
+        If image_.isMutable() Then
+            image_.getGraphics().drawImage(originalImage, 0, 0, Me.f_anchor)
+            Return image_
         Else
             Throw JR.toThrow(New JException("Not Mutable"))
         End If
@@ -78,8 +78,8 @@ Namespace AllBinary
         End If
         Dim originalBufferedImage As BufferedImage = Me.f_imageUtil.getBufferedImage(originalImage)
         Dim bufferedImage As BufferedImage = Me.f_imageUtil.createBufferedImageWithLargerCanvas(originalBufferedImage, newWidth, newHeight)
-        Dim image As J2SEImmutableImage = New J2SEImmutableImage(bufferedImage)
-        Return image
+        Dim image_ As J2SEImmutableImage = New J2SEImmutableImage(bufferedImage)
+        Return image_
         End Function
     End Class
 

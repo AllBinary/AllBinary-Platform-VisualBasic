@@ -31,17 +31,17 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Function createBitmap(ByVal width As Integer, ByVal height As Integer, ByVal config As OpenGLBitmapConfig) As OpenGLBitmap
+        Public Overridable Overloads Function createBitmap(ByVal width As Integer, ByVal height As Integer, ByVal config_ As OpenGLBitmapConfig) As OpenGLBitmap
         Return New OpenGLBitmap(NullUtil.getInstance().f_NULL_OBJECT)
         End Function
     
 
-        Public Overridable Overloads Function decodeStream(ByVal inputStream As InputStream) As OpenGLBitmap
+        Public Overridable Overloads Function decodeStream(ByVal inputStream_ As InputStream) As OpenGLBitmap
         Return New OpenGLBitmap(NullUtil.getInstance().f_NULL_OBJECT)
         End Function
     
 
-        Public Overloads Overrides Function createBitmap(ByVal image As Image) As PlatformBitmapBase
+        Public Overloads Overrides Function createBitmap(ByVal image_ As Image) As PlatformBitmapBase
         Return New OpenGLBitmap(NullUtil.getInstance().f_NULL_OBJECT)
         End Function
     End Class

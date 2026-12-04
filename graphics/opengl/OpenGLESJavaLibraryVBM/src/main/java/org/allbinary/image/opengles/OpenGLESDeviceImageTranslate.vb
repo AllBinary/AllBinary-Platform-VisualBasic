@@ -39,13 +39,13 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overloads Overrides Sub translate(ByVal gl As GL10, ByVal openGLESImage As OpenGLESImage, ByVal x As Single, ByVal y As Single)
-        openGLESImage.f_imageProcessor.translate(gl, Me.f_translateX + (openGLESImage.f_openGLESImageProperties.f_scaleX * x), Me.f_translateY + (openGLESImage.f_openGLESImageProperties.f_scaleY * y))
+        Public Overloads Overrides Sub translate(ByVal gl_ As GL10, ByVal openGLESImage_ As OpenGLESImage, ByVal x As Single, ByVal y As Single)
+        openGLESImage_.f_imageProcessor.translate(gl_, Me.f_translateX + (openGLESImage_.f_openGLESImageProperties.f_scaleX * x), Me.f_translateY + (openGLESImage_.f_openGLESImageProperties.f_scaleY * y))
         End Sub
     
 
-        Public Overloads Overrides Sub translate2(ByVal gl As GL10, ByVal openGLESImage As OpenGLESImage)
-        openGLESImage.f_imageProcessor.translate(gl, Me.f_translateX2, Me.f_translateY2)
+        Public Overloads Overrides Sub translate2(ByVal gl_ As GL10, ByVal openGLESImage_ As OpenGLESImage)
+        openGLESImage_.f_imageProcessor.translate(gl_, Me.f_translateX2, Me.f_translateY2)
         End Sub
     End Class
 

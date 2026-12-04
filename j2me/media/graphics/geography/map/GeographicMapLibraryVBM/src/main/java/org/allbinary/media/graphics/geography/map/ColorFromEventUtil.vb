@@ -46,10 +46,10 @@ Namespace AllBinary
 
         Public Overridable Overloads Function getForegroundColor(ByVal gameCanvasInterface As AllBinaryGameCanvas) As BasicColor
         Dim color As BasicColor = Me.f_YELLOW
-        Dim geographicMapCompositeInterface As GeographicMapCompositeInterface = CType(gameCanvasInterface.getLayerManager(), GeographicMapCompositeInterface)
-        Dim geographicMapInterface As BasicGeographicMap = geographicMapCompositeInterface.getGeographicMapInterface()(0)
-        If geographicMapInterface IsNot Nothing Then
-            Dim foregroundBasicColor As BasicColor = geographicMapInterface.getForegroundBasicColor()
+        Dim geographicMapCompositeInterface_ As GeographicMapCompositeInterface = CType(gameCanvasInterface.getLayerManager(), GeographicMapCompositeInterface)
+        Dim geographicMapInterface_ As BasicGeographicMap = geographicMapCompositeInterface_.getGeographicMapInterface()(0)
+        If geographicMapInterface_ IsNot Nothing Then
+            Dim foregroundBasicColor As BasicColor = geographicMapInterface_.getForegroundBasicColor()
             color = foregroundBasicColor
         End If
         Return color

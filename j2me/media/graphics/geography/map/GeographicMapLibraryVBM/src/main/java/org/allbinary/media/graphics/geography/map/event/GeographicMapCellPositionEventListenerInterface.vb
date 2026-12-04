@@ -22,8 +22,8 @@ Namespace AllBinary
 
     Public Interface GeographicMapCellPositionEventListenerInterface
         Inherits EventListenerInterface
-        Overloads Sub onGeographicMapCellPositionEvent(ByVal geographicMapCellPositionEvent As GeographicMapCellPositionEvent)
-        Overloads Sub onRemoveGeographicMapCellPositionEvent(ByVal geographicMapCellPositionEvent As GeographicMapCellPositionEvent)
+        Overloads Sub onGeographicMapCellPositionEvent(ByVal geographicMapCellPositionEvent_ As GeographicMapCellPositionEvent)
+        Overloads Sub onRemoveGeographicMapCellPositionEvent(ByVal geographicMapCellPositionEvent_ As GeographicMapCellPositionEvent)
     End Interface
 
 End Namespace

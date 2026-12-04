@@ -34,9 +34,9 @@ Namespace AllBinary
         End Sub
     
 
-        Public Sub New(ByVal geographicMapInterface As BasicGeographicMap)
+        Public Sub New(ByVal geographicMapInterface_ As BasicGeographicMap)
             Me.jfields_BasicGeographicMapCellPositionFactory()
-        Me.f_geographicMapInterface = geographicMapInterface
+        Me.f_geographicMapInterface = geographicMapInterface_
         Me.f_geographicMapCellPositionFactoryInterface = Me.f_geographicMapInterface.getGeographicMapCellPositionFactoryInterface()
         Me.f_tiledLayer = Me.f_geographicMapInterface.getAllBinaryTiledLayer()
         Me.f_columns = Me.f_tiledLayer.getColumns()
@@ -77,15 +77,15 @@ Namespace AllBinary
         Dim columns As Integer = Me.getColumns()
         Dim rows As Integer = Me.getRows()
         Try
-            Dim cellPosition As GeographicMapCellPosition = Nothing
+            Dim cellPosition_ As GeographicMapCellPosition = Nothing
             If True Then
             Dim column As Integer = 0
             Do While column < columns
                 If True Then
                 Dim row As Integer = 0
                 Do While row < rows
-                    cellPosition = Me.getAt(column, row)
-                    geographicMapCelPositionFactoryInitVisitorInterface.visit(tiledLayer, cellPosition)
+                    cellPosition_ = Me.getAt(column, row)
+                    geographicMapCelPositionFactoryInitVisitorInterface.visit(tiledLayer, cellPosition_)
                 jcontinue4:
                     row += 1
                 Loop
@@ -100,8 +100,8 @@ Namespace AllBinary
             Dim jt1 As Object = JR.throwable(jex1)
             If TypeOf jt1 Is JException Then
                 Dim e As JException = jt1
-            Dim commonSeps As CommonSeps = CommonSeps.getInstance()
-            Me.f_logUtil.put(JR.toString(New StringMaker().append(commonSeps.f_BRACKET_OPEN).appendint(rows).append(commonSeps.f_BRACKET_CLOSE).append(commonSeps.f_BRACKET_OPEN).appendint(columns).append(commonSeps.f_BRACKET_CLOSE)), Me, "visit", e)
+            Dim commonSeps_ As CommonSeps = CommonSeps.getInstance()
+            Me.f_logUtil.put(JR.toString(New StringMaker().append(commonSeps_.f_BRACKET_OPEN).appendint(rows).append(commonSeps_.f_BRACKET_CLOSE).append(commonSeps_.f_BRACKET_OPEN).appendint(columns).append(commonSeps_.f_BRACKET_CLOSE)), Me, "visit", e)
             Throw JR.toThrow(e)
             Else
                 Throw

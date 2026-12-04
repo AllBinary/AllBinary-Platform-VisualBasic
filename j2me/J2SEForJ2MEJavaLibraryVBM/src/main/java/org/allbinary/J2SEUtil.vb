@@ -42,8 +42,8 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Function getMapAsArray(ByVal map As Map) As Object()
-        Dim objectArray As Object() = map.keySet().toArray()
+        Public Overridable Overloads Function getMapAsArray(ByVal map_ As Map) As Object()
+        Dim objectArray As Object() = map_.keySet().toArray()
         Return objectArray
         End Function
     

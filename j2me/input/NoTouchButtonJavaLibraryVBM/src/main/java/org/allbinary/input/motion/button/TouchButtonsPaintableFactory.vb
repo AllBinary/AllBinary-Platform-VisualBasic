@@ -26,7 +26,7 @@ Namespace AllBinary
         End Sub
     
 
-        Public Shared Overloads Function getInstance(ByVal basicColor As BasicColor) As Paintable
+        Public Shared Overloads Function getInstance(ByVal basicColor_ As BasicColor) As Paintable
         Return New Paintable()
         End Function
     End Class

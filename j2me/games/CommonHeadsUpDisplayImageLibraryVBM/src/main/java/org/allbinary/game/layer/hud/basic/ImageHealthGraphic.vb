@@ -25,15 +25,15 @@ Namespace AllBinary
         Public f_image As Image()
     
 
-        Public Sub New(ByVal animationInterface As AnimationInterface, ByVal healthInterface As HealthInterface, ByVal location As Integer, ByVal direction As Integer)
-            MyBase.New(animationInterface, healthInterface, location, direction)
+        Public Sub New(ByVal animationInterface_ As AnimationInterface, ByVal healthInterface_ As HealthInterface, ByVal location As Integer, ByVal direction As Integer)
+            MyBase.New(animationInterface_, healthInterface_, location, direction)
         
         Me.f_image = New Image((Me.f_healthInterface.getMaxHealth()) - 1) {}
-        Dim imageCacheFactory As ImageCacheFactory = ImageCacheFactory.getInstance()
+        Dim imageCacheFactory_ As ImageCacheFactory = ImageCacheFactory.getInstance()
         If True Then
         Dim numOfHealth As Integer = 0
         Do While numOfHealth <= Me.f_max
-            Me.f_image(numOfHealth) = imageCacheFactory.[get](Me, numOfHealth + (1 * 10), 10)
+            Me.f_image(numOfHealth) = imageCacheFactory_.[get](Me, numOfHealth + (1 * 10), 10)
         jcontinue1:
             numOfHealth += 1
         Loop
@@ -59,8 +59,8 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Sub paint(ByVal graphics As Graphics)
-        graphics.drawImage(Me.f_image(Me.f_max), Me.f_x, Me.f_y, Anchor.f_TOP_LEFT)
+        Public Overridable Overloads Sub paint(ByVal graphics_ As Graphics)
+        graphics_.drawImage(Me.f_image(Me.f_max), Me.f_x, Me.f_y, Anchor.f_TOP_LEFT)
         End Sub
     End Class
 

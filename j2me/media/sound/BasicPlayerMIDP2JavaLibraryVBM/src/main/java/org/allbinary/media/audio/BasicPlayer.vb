@@ -63,15 +63,15 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Sub addPlayerListener(ByVal playerListener As PlayerListener)
-        If Not (Me.f_listenersList.contains(playerListener)) Then
-            Me.f_listenersList.add(playerListener)
+        Public Overridable Overloads Sub addPlayerListener(ByVal playerListener_ As PlayerListener)
+        If Not (Me.f_listenersList.contains(playerListener_)) Then
+            Me.f_listenersList.add(playerListener_)
         End If
         End Sub
     
 
-        Public Overridable Overloads Sub removePlayerListener(ByVal playerListener As PlayerListener)
-        Me.f_listenersList.remove(playerListener)
+        Public Overridable Overloads Sub removePlayerListener(ByVal playerListener_ As PlayerListener)
+        Me.f_listenersList.remove(playerListener_)
         End Sub
     
 
@@ -100,8 +100,8 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Sub setTimeBase(ByVal timeBase As TimeBase)
-        Me.f_timeBase = timeBase
+        Public Overridable Overloads Sub setTimeBase(ByVal timeBase_ As TimeBase)
+        Me.f_timeBase = timeBase_
         End Sub
     
 
@@ -199,14 +199,6 @@ Namespace AllBinary
 
         Private Sub jimpl_Player_removePlayerListener_14(ByVal jp0 As PlayerListener) Implements Player.removePlayerListener
             Me.removePlayerListener(jp0)
-        End Sub
-
-        Private Function jimpl_Player_getTimeBase_15() As TimeBase Implements Player.getTimeBase
-            Return Me.getTimeBase()
-        End Function
-
-        Private Sub jimpl_Player_setTimeBase_16(ByVal jp0 As TimeBase) Implements Player.setTimeBase
-            Me.setTimeBase(jp0)
         End Sub
 
         Private Function jimpl_TimeBaseInterface_getTimeBase_1() As TimeBase Implements TimeBaseInterface.getTimeBase

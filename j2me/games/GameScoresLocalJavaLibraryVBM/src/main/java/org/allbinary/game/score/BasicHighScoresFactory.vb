@@ -28,22 +28,22 @@ Namespace AllBinary
         End Sub
     
 
-        Public Sub New(ByVal abeClientInformation As AbeClientInformationInterface, ByVal softwareInformation As SoftwareInformation)
+        Public Sub New(ByVal abeClientInformation As AbeClientInformationInterface, ByVal softwareInformation_ As SoftwareInformation)
             Me.jfields_BasicHighScoresFactory()
         Me.f_abeClientInformation = abeClientInformation
         End Sub
     
 
-        Public Overloads Overrides Sub fetchHighScores(ByVal gameInfo As GameInfo, ByVal highScoresResultsListener As HighScoresResultsListener)
+        Public Overloads Overrides Sub fetchHighScores(ByVal gameInfo_ As GameInfo, ByVal highScoresResultsListener_ As HighScoresResultsListener)
         Me.f_logUtil.putF("Getting Local HighScores", Me, Me.f_FETCH)
-        Me.fetchHighScoresPreload(gameInfo, highScoresResultsListener, True)
+        Me.fetchHighScoresPreload(gameInfo_, highScoresResultsListener_, True)
         End Sub
     
 
-        Public Overloads Overrides Sub fetchHighScoresPreload(ByVal gameInfo As GameInfo, ByVal highScoresResultsListener As HighScoresResultsListener, ByVal preload As Boolean)
+        Public Overloads Overrides Sub fetchHighScoresPreload(ByVal gameInfo_ As GameInfo, ByVal highScoresResultsListener_ As HighScoresResultsListener, ByVal preload As Boolean)
         Try
-            Me.f_highScoresArray(0) = RecordStoreHighScores.getInstance(Me.f_abeClientInformation, gameInfo, Me.f_TOP, Me.f_PERSONAL_HIGH_SCORES, Me.f_SCORES, New ScoreComparator(True))
-            highScoresResultsListener.setHighScoresArray(Me.f_highScoresArray)
+            Me.f_highScoresArray(0) = RecordStoreHighScores.getInstance(Me.f_abeClientInformation, gameInfo_, Me.f_TOP, Me.f_PERSONAL_HIGH_SCORES, Me.f_SCORES, New ScoreComparator(True))
+            highScoresResultsListener_.setHighScoresArray(Me.f_highScoresArray)
         Catch jex1 As System.Exception
             Dim jt1 As Object = JR.throwable(jex1)
             If TypeOf jt1 Is JException Then

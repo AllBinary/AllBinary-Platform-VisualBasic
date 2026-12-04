@@ -71,8 +71,8 @@ Namespace AllBinary
         End Function
     
 
-        Public Overloads Overrides Sub setAllbinaryLayer(ByVal allbinaryLayer As Object)
-        Me.f_allbinaryLayer = CType(allbinaryLayer, AllBinaryLayer)
+        Public Overloads Overrides Sub setAllbinaryLayer(ByVal allbinaryLayer_ As Object)
+        Me.f_allbinaryLayer = CType(allbinaryLayer_, AllBinaryLayer)
         End Sub
     End Class
 

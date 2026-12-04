@@ -27,13 +27,13 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Function getInstance(ByVal hashtable As ABHashtable, ByVal ownerLayerInterface As AllBinaryLayer, ByVal gameInput As GameInput) As ArtificialIntelligenceInterface
-        Dim visitor As Visitor = CType(hashtable.[get](CObj(BasicAI.f_AI_VISITOR)), Visitor)
-        If visitor Is Nothing Then
+        Public Overridable Overloads Function getInstance(ByVal hashtable_ As ABHashtable, ByVal ownerLayerInterface As AllBinaryLayer, ByVal gameInput_ As GameInput) As ArtificialIntelligenceInterface
+        Dim visitor_ As Visitor = CType(hashtable_.[get](CObj(BasicAI.f_AI_VISITOR)), Visitor)
+        If visitor_ Is Nothing Then
             Throw JR.toThrow(New JException("No Visitor Provided"))
         End If
-        Dim inputProbability As InputProbability = CType(hashtable.[get](CObj(InputProbability.f_INPUT_PROBABILITY)), InputProbability)
-        Return New BasicRandomAI(ownerLayerInterface, gameInput, inputProbability, visitor)
+        Dim inputProbability_ As InputProbability = CType(hashtable_.[get](CObj(InputProbability.f_INPUT_PROBABILITY)), InputProbability)
+        Return New BasicRandomAI(ownerLayerInterface, gameInput_, inputProbability_, visitor_)
         End Function
 
         Private Function jimpl_ArtificialIntelligenceInterfaceFactoryInterface_getInstance_1(ByVal jp0 As ABHashtable, ByVal jp1 As AllBinaryLayer, ByVal jp2 As GameInput) As ArtificialIntelligenceInterface Implements ArtificialIntelligenceInterfaceFactoryInterface.getInstance

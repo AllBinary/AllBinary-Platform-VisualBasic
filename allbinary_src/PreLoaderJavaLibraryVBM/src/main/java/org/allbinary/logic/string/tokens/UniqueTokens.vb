@@ -61,22 +61,22 @@ Namespace AllBinary
         Try
             Dim hashSet As HashSet = New HashSet()
             Dim index As Integer = 0
-            Dim commonSeps As CommonSeps = CommonSeps.getInstance()
+            Dim commonSeps_ As CommonSeps = CommonSeps.getInstance()
             Do While index < stringVector.size()
                 Dim keywords As String = CType(stringVector.[get](index), String)
-                Dim tokenizer As Tokenizer = New Tokenizer(commonSeps.f_COMMA)
-                Dim keywordVector As BasicArrayList = tokenizer.getTokensFromString(keywords, New BasicArrayListD())
+                Dim tokenizer_ As Tokenizer = New Tokenizer(commonSeps_.f_COMMA)
+                Dim keywordVector As BasicArrayList = tokenizer_.getTokensFromString(keywords, New BasicArrayListD())
                 If True Then
                 Dim forIndex As Integer = 0
                 Do While forIndex < keywordVector.size()
                     Dim cleanString As String = CType(keywordVector.[get](forIndex), String)
                     cleanString = JString.trim(cleanString)
                     If JString.indexOf(cleanString, "-"c) <> (-1) Then
-                    cleanString = New Replace("-", commonSeps.f_SPACE).all(cleanString)
+                    cleanString = New Replace("-", commonSeps_.f_SPACE).all(cleanString)
                     End If
                     hashSet.add(cleanString)
                     If JString.indexOf(cleanString, " "c) <> (-1) Then
-                        Dim spaceTokenizer As Tokenizer = New Tokenizer(commonSeps.f_SPACE)
+                        Dim spaceTokenizer As Tokenizer = New Tokenizer(commonSeps_.f_SPACE)
                         Dim subKeywordVector As BasicArrayList = spaceTokenizer.getTokensFromString(cleanString, New BasicArrayListD())
                         If True Then
                         Dim spaceIndex As Integer = 0

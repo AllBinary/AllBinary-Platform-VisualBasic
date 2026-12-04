@@ -30,31 +30,31 @@ Namespace AllBinary
         End Sub
     
 
-        Public Sub New(ByVal commandListener As CommandListener, ByVal title As String, ByVal backgrounBasicColor As BasicColor, ByVal foregroundBasicColor As BasicColor)
-            MyBase.New(commandListener, title, backgrounBasicColor, foregroundBasicColor)
+        Public Sub New(ByVal commandListener_ As CommandListener, ByVal title As String, ByVal backgrounBasicColor As BasicColor, ByVal foregroundBasicColor As BasicColor)
+            MyBase.New(commandListener_, title, backgrounBasicColor, foregroundBasicColor)
             Me.jfields_LoadGameForm()
         
         Me.f_logUtil.putF(Me.f_commonStrings.f_START, Me, Me.f_commonStrings.f_CONSTRUCTOR)
         Me.update()
-        Me.initCommands(commandListener)
+        Me.initCommands(commandListener_)
         End Sub
     
 
         Public Overloads Overrides Sub initCommands(ByVal cmdListener As CommandListener)
-        Dim gameCommandsFactory As GameCommandsFactory = GameCommandsFactory.getInstance()
+        Dim gameCommandsFactory_ As GameCommandsFactory = GameCommandsFactory.getInstance()
         Me.removeAllCommands()
-        Me.addCommand(gameCommandsFactory.f_LOAD_FILE)
-        Me.addCommand(gameCommandsFactory.f_DELETE_FILE)
-        Me.addCommand(gameCommandsFactory.f_CLOSE_AND_SHOW_GAME_CANVAS)
+        Me.addCommand(gameCommandsFactory_.f_LOAD_FILE)
+        Me.addCommand(gameCommandsFactory_.f_DELETE_FILE)
+        Me.addCommand(gameCommandsFactory_.f_CLOSE_AND_SHOW_GAME_CANVAS)
         Me.setCommandListener(cmdListener)
         End Sub
     
 
         Public Overloads Overrides Sub update()
-        Dim list As BasicArrayList = GamePersistanceSingleton.getInstance().getIds()
+        Dim list_ As BasicArrayList = GamePersistanceSingleton.getInstance().getIds()
         Me.deleteAll()
-        If list.size() > 0 Then
-            Me.add(list, "Select A Saved Game", Choice.JStatic.f_EXCLUSIVE)
+        If list_.size() > 0 Then
+            Me.add(list_, "Select A Saved Game", Choice.JStatic.f_EXCLUSIVE)
             Me.f_areChoices = True
         Else
             Me.f_meUtil.appendItem(Me, New StringItem("No Saved Games", StringUtil.getInstance().f_EMPTY_STRING, LcduiItem.f_PLAIN))
@@ -64,39 +64,39 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overloads Sub add(ByVal list As BasicArrayList, ByVal name As String, ByVal [option] As Integer)
-        Dim choiceGroup As ChoiceGroup = Me.getChoiceGroup(list, name, [option])
-        If list.size() > 0 Then
-            choiceGroup.setSelectedIndex(0, True)
+        Public Overloads Sub add(ByVal list_ As BasicArrayList, ByVal name As String, ByVal [option] As Integer)
+        Dim choiceGroup_ As ChoiceGroup = Me.getChoiceGroup(list_, name, [option])
+        If list_.size() > 0 Then
+            choiceGroup_.setSelectedIndex(0, True)
         End If
-        Me.f_meUtil.appendItem(Me, choiceGroup)
+        Me.f_meUtil.appendItem(Me, choiceGroup_)
         End Sub
     
 
-        Public Overloads Function getChoiceGroup(ByVal list As BasicArrayList, ByVal name As String, ByVal [option] As Integer) As ChoiceGroup
+        Public Overloads Function getChoiceGroup(ByVal list_ As BasicArrayList, ByVal name As String, ByVal [option] As Integer) As ChoiceGroup
         Dim METHOD_NAME As String = "getChoiceGroup"
         Dim ADDING_CHOICE As String = "Adding Choice: "
-        Dim choiceGroup As ChoiceGroup = New ChoiceGroup(name, [option], StringUtil.getInstance().getArrayInstance(), NullImage.f_NULL_IMAGE_ARRAY)
-        Dim size As Integer = list.size()
+        Dim choiceGroup_ As ChoiceGroup = New ChoiceGroup(name, [option], StringUtil.getInstance().getArrayInstance(), NullImage.f_NULL_IMAGE_ARRAY)
+        Dim size As Integer = list_.size()
         If True Then
         Dim index As Integer = 0
         Do While index < size
-            Dim anyType As Object = list.f_objectArray(index)
+            Dim anyType As Object = list_.f_objectArray(index)
             Me.f_logUtil.putF(JR.toString(New StringMaker().append(ADDING_CHOICE).append(JR.toString(anyType))), Me, METHOD_NAME)
-            choiceGroup.append(JR.toString(anyType), NullImage.f_NULL_IMAGE)
+            choiceGroup_.append(JR.toString(anyType), NullImage.f_NULL_IMAGE)
         jcontinue1:
             index += 1
         Loop
         End If
         jbreak1:
-        Return choiceGroup
+        Return choiceGroup_
         End Function
     
 
         Public Overridable Overloads Function getSelectedId() As Integer
         If Me.f_areChoices Then
-            Dim choiceGroup As ChoiceGroup = CType(Me.[get](0), ChoiceGroup)
-            Return choiceGroup.getSelectedIndex()
+            Dim choiceGroup_ As ChoiceGroup = CType(Me.[get](0), ChoiceGroup)
+            Return choiceGroup_.getSelectedIndex()
         Else
             Return -1
         End If
@@ -105,8 +105,8 @@ Namespace AllBinary
 
         Public Overridable Overloads Function getSelectedText() As Integer
         If Me.f_areChoices Then
-            Dim choiceGroup As ChoiceGroup = CType(Me.[get](0), ChoiceGroup)
-            Dim value As Integer = JInteger.valueOf(choiceGroup.getString(choiceGroup.getSelectedIndex())).intValue()
+            Dim choiceGroup_ As ChoiceGroup = CType(Me.[get](0), ChoiceGroup)
+            Dim value As Integer = JInteger.valueOf(choiceGroup_.getString(choiceGroup_.getSelectedIndex())).intValue()
             Return value
         Else
             Return -1

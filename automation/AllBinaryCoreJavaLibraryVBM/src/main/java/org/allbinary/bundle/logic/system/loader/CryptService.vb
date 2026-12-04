@@ -39,10 +39,10 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Function getDecryptedInputStream(ByVal abeClientInformation As AbeClientInformationInterface, ByVal name As String, ByVal inputStream As InputStream) As InputStream
+        Public Overridable Overloads Function getDecryptedInputStream(ByVal abeClientInformation As AbeClientInformationInterface, ByVal name As String, ByVal inputStream_ As InputStream) As InputStream
         Try
             Dim key As String = AbKeys.getInstance().getKey(abeClientInformation, name)
-            Dim decrypted As SByte() = Me.f_abCryptUtil.decrypt(inputStream, key)
+            Dim decrypted As SByte() = Me.f_abCryptUtil.decrypt(inputStream_, key)
             Return New ByteArrayInputStream(decrypted)
         Catch jex1 As System.Exception
             Dim jt1 As Object = JR.throwable(jex1)
@@ -63,12 +63,12 @@ Namespace AllBinary
         Public Overloads Sub showLicenseDialog(ByVal abeClientInformation As AbeClientInformationInterface, ByVal e As JException)
         Try
             Me.f_logUtil.put(Me.f_commonStrings.f_EXCEPTION, Me, Me.f_commonStrings.f_INIT, e)
-            Dim basicTextJDialog As BasicTextJDialog = New BasicTextJDialog(e.getMessage())
+            Dim basicTextJDialog_ As BasicTextJDialog = New BasicTextJDialog(e.getMessage())
             Try
-                Dim abeLicenseInterface As AbeLicenseInterface = AbeLicenseInterfaceFactory.getInstance().getLicenseInstance(abeClientInformation)
-                If Not JR.same(abeLicenseInterface, AbeNoLicense.getInstance()) Then
-                    If abeLicenseInterface.isValid() Then
-                        basicTextJDialog.setText("Subscription Invalid")
+                Dim abeLicenseInterface_ As AbeLicenseInterface = AbeLicenseInterfaceFactory.getInstance().getLicenseInstance(abeClientInformation)
+                If Not JR.same(abeLicenseInterface_, AbeNoLicense.getInstance()) Then
+                    If abeLicenseInterface_.isValid() Then
+                        basicTextJDialog_.setText("Subscription Invalid")
                     End If
                 End If
             Catch jex3 As System.Exception
@@ -80,8 +80,8 @@ Namespace AllBinary
                     Throw
                 End If
             End Try
-            basicTextJDialog.addCloseListener(New ExitCloseListener())
-            basicTextJDialog.setVisible(True)
+            basicTextJDialog_.addCloseListener(New ExitCloseListener())
+            basicTextJDialog_.setVisible(True)
         Catch jex2 As System.Exception
             Dim jt2 As Object = JR.throwable(jex2)
             If TypeOf jt2 Is JException Then

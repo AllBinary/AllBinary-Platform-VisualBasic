@@ -26,32 +26,32 @@ Namespace AllBinary
         Public f_resizeCanvasForRotation As Boolean
     
 
-        Public Shared Overloads Function createFactory(ByVal image As Image, ByVal width As Integer, ByVal height As Integer, ByVal animationBehaviorFactory As AnimationBehaviorFactory) As AllBinaryAndroidImageRotationAnimationFactory
-        Return New AllBinaryAndroidImageRotationAnimationFactory(image, width, height, CShort((CInt(AngleFactory.getInstance().f_TOTAL_ANGLE) \ GameConfigurationCentral.getInstance().getGameControlFidelity())), animationBehaviorFactory, False)
+        Public Shared Overloads Function createFactory(ByVal image_ As Image, ByVal width As Integer, ByVal height As Integer, ByVal animationBehaviorFactory_ As AnimationBehaviorFactory) As AllBinaryAndroidImageRotationAnimationFactory
+        Return New AllBinaryAndroidImageRotationAnimationFactory(image_, width, height, CShort((CInt(AngleFactory.getInstance().f_TOTAL_ANGLE) \ GameConfigurationCentral.getInstance().getGameControlFidelity())), animationBehaviorFactory_, False)
         End Function
     
 
-        Public Shared Overloads Function createFactoryA(ByVal image As Image, ByVal width As Integer, ByVal height As Integer, ByVal angleIncrement As Short, ByVal animationBehaviorFactory As AnimationBehaviorFactory) As AllBinaryAndroidImageRotationAnimationFactory
-        Return New AllBinaryAndroidImageRotationAnimationFactory(image, width, height, angleIncrement, animationBehaviorFactory, False)
+        Public Shared Overloads Function createFactoryA(ByVal image_ As Image, ByVal width As Integer, ByVal height As Integer, ByVal angleIncrement As Short, ByVal animationBehaviorFactory_ As AnimationBehaviorFactory) As AllBinaryAndroidImageRotationAnimationFactory
+        Return New AllBinaryAndroidImageRotationAnimationFactory(image_, width, height, angleIncrement, animationBehaviorFactory_, False)
         End Function
     
 
-        Public Shared Overloads Function createFactoryU(ByVal image As Image, ByVal animationBehaviorFactory As AnimationBehaviorFactory) As AllBinaryAndroidImageRotationAnimationFactory
-        Dim androidImageRotationAnimationFactory As AllBinaryAndroidImageRotationAnimationFactory = New AllBinaryAndroidImageRotationAnimationFactory(image, image.getWidth(), image.getHeight(), CShort((CInt(AngleFactory.getInstance().f_TOTAL_ANGLE) \ GameConfigurationCentral.getInstance().getGameControlFidelity())), animationBehaviorFactory, False)
-        androidImageRotationAnimationFactory.init(-((image.getWidth() >> 2)), -((image.getHeight() >> 2)))
+        Public Shared Overloads Function createFactoryU(ByVal image_ As Image, ByVal animationBehaviorFactory_ As AnimationBehaviorFactory) As AllBinaryAndroidImageRotationAnimationFactory
+        Dim androidImageRotationAnimationFactory As AllBinaryAndroidImageRotationAnimationFactory = New AllBinaryAndroidImageRotationAnimationFactory(image_, image_.getWidth(), image_.getHeight(), CShort((CInt(AngleFactory.getInstance().f_TOTAL_ANGLE) \ GameConfigurationCentral.getInstance().getGameControlFidelity())), animationBehaviorFactory_, False)
+        androidImageRotationAnimationFactory.init(-((image_.getWidth() >> 2)), -((image_.getHeight() >> 2)))
         Return androidImageRotationAnimationFactory
         End Function
     
 
-        Public Shared Overloads Function createFactoryDXYU(ByVal image As Image, ByVal dx As Integer, ByVal dy As Integer, ByVal animationBehaviorFactory As AnimationBehaviorFactory) As AllBinaryAndroidImageRotationAnimationFactory
-        Dim androidImageRotationAnimationFactory As AllBinaryAndroidImageRotationAnimationFactory = New AllBinaryAndroidImageRotationAnimationFactory(image, image.getWidth(), image.getHeight(), CShort((CInt(AngleFactory.getInstance().f_TOTAL_ANGLE) \ GameConfigurationCentral.getInstance().getGameControlFidelity())), animationBehaviorFactory, False)
+        Public Shared Overloads Function createFactoryDXYU(ByVal image_ As Image, ByVal dx As Integer, ByVal dy As Integer, ByVal animationBehaviorFactory_ As AnimationBehaviorFactory) As AllBinaryAndroidImageRotationAnimationFactory
+        Dim androidImageRotationAnimationFactory As AllBinaryAndroidImageRotationAnimationFactory = New AllBinaryAndroidImageRotationAnimationFactory(image_, image_.getWidth(), image_.getHeight(), CShort((CInt(AngleFactory.getInstance().f_TOTAL_ANGLE) \ GameConfigurationCentral.getInstance().getGameControlFidelity())), animationBehaviorFactory_, False)
         androidImageRotationAnimationFactory.init(dx, dy)
         Return androidImageRotationAnimationFactory
         End Function
     
 
-        Public Shared Overloads Function createFactoryADXY(ByVal image As Image, ByVal width As Integer, ByVal height As Integer, ByVal dx As Integer, ByVal dy As Integer, ByVal angleIncrement As Short, ByVal animationBehaviorFactory As AnimationBehaviorFactory, ByVal resizeCanvasForRotation As Boolean) As AllBinaryAndroidImageRotationAnimationFactory
-        Dim androidImageRotationAnimationFactory As AllBinaryAndroidImageRotationAnimationFactory = New AllBinaryAndroidImageRotationAnimationFactory(image, width, height, angleIncrement, animationBehaviorFactory, resizeCanvasForRotation)
+        Public Shared Overloads Function createFactoryADXY(ByVal image_ As Image, ByVal width As Integer, ByVal height As Integer, ByVal dx As Integer, ByVal dy As Integer, ByVal angleIncrement As Short, ByVal animationBehaviorFactory_ As AnimationBehaviorFactory, ByVal resizeCanvasForRotation As Boolean) As AllBinaryAndroidImageRotationAnimationFactory
+        Dim androidImageRotationAnimationFactory As AllBinaryAndroidImageRotationAnimationFactory = New AllBinaryAndroidImageRotationAnimationFactory(image_, width, height, angleIncrement, animationBehaviorFactory_, resizeCanvasForRotation)
         androidImageRotationAnimationFactory.init(dx, dy)
         Return androidImageRotationAnimationFactory
         End Function
@@ -65,8 +65,8 @@ Namespace AllBinary
         End Sub
     
 
-        Public Sub New(ByVal image As Image, ByVal width As Integer, ByVal height As Integer, ByVal angleIncrement As Short, ByVal animationBehaviorFactory As AnimationBehaviorFactory, ByVal resizeCanvasForRotation As Boolean)
-            MyBase.New(image, PrimitiveIntUtil.getArrayInstance(), width, height, 0, 0, animationBehaviorFactory)
+        Public Sub New(ByVal image_ As Image, ByVal width As Integer, ByVal height As Integer, ByVal angleIncrement As Short, ByVal animationBehaviorFactory_ As AnimationBehaviorFactory, ByVal resizeCanvasForRotation As Boolean)
+            MyBase.New(image_, PrimitiveIntUtil.getArrayInstance(), width, height, 0, 0, animationBehaviorFactory_)
         
         Me.f_angleIncrement = angleIncrement
         Me.f_resizeCanvasForRotation = resizeCanvasForRotation
@@ -74,8 +74,8 @@ Namespace AllBinary
     
 
         Public Overloads Function getCanvasImage() As Image
-        Dim features As Features = Features.getInstance()
-        If Me.f_resizeCanvasForRotation AndAlso (Not (features.isDefault(OpenGLFeatureFactory.getInstance().f_OPENGL))) Then
+        Dim features_ As Features = Features.getInstance()
+        If Me.f_resizeCanvasForRotation AndAlso (Not (features_.isDefault(OpenGLFeatureFactory.getInstance().f_OPENGL))) Then
             Return ImageCopyUtil.getInstance().createImageScale(Me.getImage(), 1.44F, False)
         Else
             Return Me.getImage()

@@ -35,9 +35,9 @@ Namespace AllBinary
         End Sub
     
 
-        Public Sub New(ByVal document As Document)
+        Public Sub New(ByVal document_ As Document)
             Me.jfields_GenericCssStyleValidation()
-        Dim nodeList As NodeList = document.getElementsByTagName(StylesData.getInstance().f_NAME)
+        Dim nodeList As NodeList = document_.getElementsByTagName(StylesData.getInstance().f_NAME)
         End Sub
     
 
@@ -100,14 +100,14 @@ Namespace AllBinary
         End Function
     
 
-        Public Overloads Overrides Function toValidationInfoNode(ByVal document As Document) As Node
+        Public Overloads Overrides Function toValidationInfoNode(ByVal document_ As Document) As Node
         Return Nothing
         End Function
     
 
-        Public Overridable Overloads Function toXmlNode(ByVal document As Document) As Node
-        Dim node As Node = ModDomHelper.createNameValueNodes(document, BodyData.getInstance().f_NAME, StringUtil.getInstance().f_EMPTY_STRING)
-        Return node
+        Public Overridable Overloads Function toXmlNode(ByVal document_ As Document) As Node
+        Dim node_ As Node = ModDomHelper.createNameValueNodes(document_, BodyData.getInstance().f_NAME, StringUtil.getInstance().f_EMPTY_STRING)
+        Return node_
         End Function
 
         Private Function jimpl_DomNodeInterface_toXmlNode_1(ByVal jp0 As Document) As Node Implements DomNodeInterface.toXmlNode

@@ -50,8 +50,8 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Sub land(ByVal velocityProperties As VelocityProperties)
-        velocityProperties.getVelocityYBasicDecimalP().setint(0)
+        Public Overridable Overloads Sub land(ByVal velocityProperties_ As VelocityProperties)
+        velocityProperties_.getVelocityYBasicDecimalP().setint(0)
         Me.landReset()
         End Sub
     
@@ -64,12 +64,12 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Sub up(ByVal velocityProperties As VelocityProperties, ByVal acceleration As BasicAccelerationProperties, ByVal jumpBehavior As InitialJumpBehavior, ByVal accelerationMultiplier As Integer)
+        Public Overridable Overloads Sub up(ByVal velocityProperties_ As VelocityProperties, ByVal acceleration As BasicAccelerationProperties, ByVal jumpBehavior As InitialJumpBehavior, ByVal accelerationMultiplier As Integer)
         If Not (Me.f_isJumpOver) Then
             If Me.f_gravityActionIndex < Me.f_maxGravityActionIndex Then
                 Dim acceleration2 As Integer = (-(acceleration.getForward())) * accelerationMultiplier
-                velocityProperties.getVelocityYBasicDecimalP().addint(acceleration2)
-                velocityProperties.limitXYToForwardAndReverseMaxVelocity()
+                velocityProperties_.getVelocityYBasicDecimalP().addint(acceleration2)
+                velocityProperties_.limitXYToForwardAndReverseMaxVelocity()
                 Me.f_gravityActionIndex += 1
             Else
             End If
@@ -82,8 +82,8 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Sub inputFrames(ByVal velocityProperties As VelocityProperties)
-        If (Me.f_gravityActionIndex > 0) AndAlso (velocityProperties.getVelocityYBasicDecimalP().getUnscaled() > 0) Then
+        Public Overridable Overloads Sub inputFrames(ByVal velocityProperties_ As VelocityProperties)
+        If (Me.f_gravityActionIndex > 0) AndAlso (velocityProperties_.getVelocityYBasicDecimalP().getUnscaled() > 0) Then
             Me.f_isJumpOver = True
         End If
         End Sub

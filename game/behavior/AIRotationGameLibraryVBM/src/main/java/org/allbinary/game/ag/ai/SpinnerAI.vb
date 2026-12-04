@@ -26,14 +26,14 @@ Namespace AllBinary
         Public f_direction As Integer()
     
 
-        Public Sub New(ByVal direction As Integer(), ByVal ownerLayerInterface As AllBinaryLayer, ByVal gameInput As GameInput)
-            MyBase.New(ownerLayerInterface, gameInput)
+        Public Sub New(ByVal direction As Integer(), ByVal ownerLayerInterface As AllBinaryLayer, ByVal gameInput_ As GameInput)
+            MyBase.New(ownerLayerInterface, gameInput_)
         
         Me.f_direction = direction
         End Sub
     
 
-        Public Overloads Overrides Sub processAI(ByVal allBinaryLayerManager As AllBinaryLayerManager)
+        Public Overloads Overrides Sub processAI(ByVal allBinaryLayerManager_ As AllBinaryLayerManager)
         If Me.f_isEven Then
             MyBase.processKeyAI(Me.f_direction(0))
             Me.f_isEven = False

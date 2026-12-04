@@ -64,19 +64,19 @@ Namespace AllBinary
     
 
         Public Overridable Overloads Function getNode(ByVal treePathArray As TreePath()) As BasicArrayList
-        Dim basicArrayList As BasicArrayList = New BasicArrayListD()
+        Dim basicArrayList_ As BasicArrayList = New BasicArrayListD()
         If treePathArray IsNot Nothing Then
             If True Then
             Dim index As Integer = 0
             Do While index < treePathArray.Length
-                basicArrayList.add(Me.getNode(treePathArray(index)))
+                basicArrayList_.add(Me.getNode(treePathArray(index)))
             jcontinue1:
                 index += 1
             Loop
             End If
             jbreak1:
         End If
-        Return basicArrayList
+        Return basicArrayList_
         End Function
     
 
@@ -237,7 +237,7 @@ Namespace AllBinary
             Dim selectedTreePathArray As TreePath() = Me.f_workAreaJTree.getSelectionPaths()
             Dim list As BasicArrayList = Me.getNode(selectedTreePathArray)
             If list.size() > 0 Then
-                If (evt.getModifiers() And evt.f_BUTTON3_MASK) = evt.f_BUTTON3_MASK Then
+                If JR.same((evt.getModifiers() And evt.f_BUTTON3_MASK), evt.f_BUTTON3_MASK) Then
                     If True Then
                     Dim index As Integer = 0
                     Do While index < selectedTreePathArray.Length
@@ -253,7 +253,7 @@ Namespace AllBinary
                     End If
                     jbreak3:
                 End If
-                If (evt.getModifiers() And evt.f_BUTTON1_MASK) = evt.f_BUTTON1_MASK Then
+                If JR.same((evt.getModifiers() And evt.f_BUTTON1_MASK), evt.f_BUTTON1_MASK) Then
                     Me.deselectAll()
                     If True Then
                     Dim index As Integer = 0

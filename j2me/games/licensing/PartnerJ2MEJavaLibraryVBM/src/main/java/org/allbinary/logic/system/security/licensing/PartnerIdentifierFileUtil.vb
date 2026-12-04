@@ -46,23 +46,23 @@ Namespace AllBinary
 
         Public Overridable Overloads Function [get]() As String
         Try
-            Dim resourceUtil As ResourceUtil = ResourceUtil.getInstance()
-            Dim inputStream As InputStream = resourceUtil.getResourceAsStream(Me.f_FILE_NAME)
-            Dim inputStreamReader As InputStreamReader = New InputStreamReader(inputStream)
+            Dim resourceUtil_ As ResourceUtil = ResourceUtil.getInstance()
+            Dim inputStream_ As InputStream = resourceUtil_.getResourceAsStream(Me.f_FILE_NAME)
+            Dim inputStreamReader_ As InputStreamReader = New InputStreamReader(inputStream_)
             Dim chars As Char() = New Char((30) - 1) {}
-            Dim size As Integer = inputStreamReader.read(chars)
+            Dim size As Integer = inputStreamReader_.read(chars)
             Dim partnerString As String = StringUtil.getInstance().f_EMPTY_STRING
             If size > 0 Then
                 partnerString = JString.newString(chars, 0, size)
             End If
-            inputStreamReader.close()
+            inputStreamReader_.close()
             Return partnerString
         Catch jex1 As System.Exception
             Dim jt1 As Object = JR.throwable(jex1)
             If TypeOf jt1 Is JException Then
                 Dim e As JException = jt1
-            Dim commonStrings As CommonStrings = CommonStrings.getInstance()
-            Me.f_logUtil.put(commonStrings.f_EXCEPTION, Me, commonStrings.f_GET, e)
+            Dim commonStrings_ As CommonStrings = CommonStrings.getInstance()
+            Me.f_logUtil.put(commonStrings_.f_EXCEPTION, Me, commonStrings_.f_GET, e)
             Return StringUtil.getInstance().f_NULL_STRING
             Else
                 Throw

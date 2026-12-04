@@ -48,7 +48,7 @@ Namespace AllBinary
         End Function
     
 
-        Public Sub New(ByVal commandListener As CommandListener, ByVal formTitle As String, ByVal backgrounBasicColor As BasicColor, ByVal foregroundBasicColor As BasicColor)
+        Public Sub New(ByVal commandListener_ As CommandListener, ByVal formTitle As String, ByVal backgrounBasicColor As BasicColor, ByVal foregroundBasicColor As BasicColor)
             MyBase.New(formTitle)
             Me.jfields_CommandForm()
         
@@ -58,8 +58,8 @@ Namespace AllBinary
         Catch jex1 As System.Exception
             Dim jt1 As Object = JR.throwable(jex1)
             If TypeOf jt1 Is JException Then
-                Dim e As JException = jt1
-            Me.f_logUtil.put(Me.f_commonStrings.f_EXCEPTION, Me, Me.f_commonStrings.f_CONSTRUCTOR, e)
+                Dim e_ As JException = jt1
+            Me.f_logUtil.put(Me.f_commonStrings.f_EXCEPTION, Me, Me.f_commonStrings.f_CONSTRUCTOR, e_)
             Else
                 Throw
             End If
@@ -91,9 +91,9 @@ Namespace AllBinary
         End Function
     
 
-        Public Overloads Overrides Sub addCommand(ByVal command As Command)
-        Me.f_commandStack.push(command)
-        MyBase.addCommand(command)
+        Public Overloads Overrides Sub addCommand(ByVal command_ As Command)
+        Me.f_commandStack.push(command_)
+        MyBase.addCommand(command_)
         End Sub
     
 

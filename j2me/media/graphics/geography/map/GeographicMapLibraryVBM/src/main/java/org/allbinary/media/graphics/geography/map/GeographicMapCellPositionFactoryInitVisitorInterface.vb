@@ -21,7 +21,7 @@ Imports Microsoft.VisualBasic
 Namespace AllBinary
 
     Public Interface GeographicMapCellPositionFactoryInitVisitorInterface
-        Overloads Sub visit(ByVal tiledLayer As AllBinaryTiledLayer, ByVal cellPosition As GeographicMapCellPosition)
+        Overloads Sub visit(ByVal tiledLayer As AllBinaryTiledLayer, ByVal cellPosition_ As GeographicMapCellPosition)
     End Interface
 
 End Namespace

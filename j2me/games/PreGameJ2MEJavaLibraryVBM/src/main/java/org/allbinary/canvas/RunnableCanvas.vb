@@ -69,14 +69,14 @@ Namespace AllBinary
         End Sub
     
 
-        Public Sub New(ByVal commandListener As CommandListener, ByVal childNameList As BasicArrayList, ByVal hasParam As Boolean)
+        Public Sub New(ByVal commandListener_ As CommandListener, ByVal childNameList As BasicArrayList, ByVal hasParam As Boolean)
             MyBase.New(CommonStrings.getInstance().f_UNKNOWN, childNameList)
             Me.jfields_RunnableCanvas()
         
         Me.f_logUtil.putF(JR.toString(New StringMaker().append("RunnableCanvas delay: ").appendint(Me.f_loopTimeHelper.f_delay)), Me, Me.f_commonStrings.f_CONSTRUCTOR)
         Me.f_runnableCanvasRefreshHelper = New RunnableCanvasRefreshHelper(Me)
-        If commandListener IsNot Nothing Then
-            Me.initCommands(commandListener)
+        If commandListener_ IsNot Nothing Then
+            Me.initCommands(commandListener_)
         ElseIf hasParam Then
             Me.f_logUtil.putF("commandListener was null", Me, "initCommands")
         End If
@@ -97,8 +97,8 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Sub setThread(ByVal thread As Thread)
-        Me.f_thread_u0 = thread
+        Public Overridable Overloads Sub setThread(ByVal thread_ As Thread)
+        Me.f_thread_u0 = thread_
         End Sub
     
 
@@ -184,7 +184,7 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overloads Overrides Sub waitOnNotify(ByVal wait As Long)
+        Public Overridable Overloads Sub waitOnNotify(ByVal wait As Long)
         If Not (Me.f_notified) Then
             If wait > 0 Then
                 Me.f_threadObjectUtil.waitObjectFor(Me, wait)
@@ -213,16 +213,16 @@ Namespace AllBinary
         Public Overridable Overloads Sub processLoopSleep()
         Me.f_runnableCanvasRefreshHelper.process()
         If Me.isPaused() Then
-            Dim stringMaker As StringMaker = New StringMaker()
+            Dim stringMaker_ As StringMaker = New StringMaker()
             If Me.isRunning() AndAlso (Not (Me.isSingleThread())) Then
-                stringMaker.delete(0, stringMaker.length())
+                stringMaker_.delete(0, stringMaker_.length())
                 Dim currentTimeMillis As Long = Me.f_systemWrapper.currentTimeMillis()
-                Me.f_logUtil.putF(JR.toString(stringMaker.append(Me.f_START_PAUSE).appendlong(currentTimeMillis).append(Me.f_PAUSE_SLEEP).appendlong(Me.f_pauseWait)), Me, Me.f_PROCESS_LOOP_SLEEP)
+                Me.f_logUtil.putF(JR.toString(stringMaker_.append(Me.f_START_PAUSE).appendlong(currentTimeMillis).append(Me.f_PAUSE_SLEEP).appendlong(Me.f_pauseWait)), Me, Me.f_PROCESS_LOOP_SLEEP)
                 Do While (Me.isPaused() AndAlso Me.isRunning()) AndAlso (Not (Me.isSingleThread()))
                     Me.processSleep()
                     If Not (Me.isPausable()) Then
-                        stringMaker.delete(0, stringMaker.length())
-                        Me.f_logUtil.putF(JR.toString(stringMaker.append(Me.f_END_PAUSE).appendlong(currentTimeMillis)), Me, Me.f_PROCESS_LOOP_SLEEP)
+                        stringMaker_.delete(0, stringMaker_.length())
+                        Me.f_logUtil.putF(JR.toString(stringMaker_.append(Me.f_END_PAUSE).appendlong(currentTimeMillis)), Me, Me.f_PROCESS_LOOP_SLEEP)
                         Return
                     End If
                 jcontinue1:

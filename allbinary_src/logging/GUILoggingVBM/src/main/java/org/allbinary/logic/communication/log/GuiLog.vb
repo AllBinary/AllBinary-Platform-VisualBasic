@@ -71,9 +71,9 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Function put(ByVal specialMessage As String, ByVal anyType As Object, ByVal functionName As String, ByVal exception As JException) As String
+        Public Overridable Overloads Function put(ByVal specialMessage As String, ByVal anyType As Object, ByVal functionName As String, ByVal exception_ As JException) As String
         Try
-            Dim data As String = Me.f_logFormatUtil.[get](specialMessage, JR.getClass(anyType), functionName, exception)
+            Dim data As String = Me.f_logFormatUtil.[get](specialMessage, JR.getClass(anyType), functionName, exception_)
             Me.showDialog(data)
             JSystem.f_out.println(data)
             Return data
@@ -95,9 +95,9 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Function put(ByVal specialMessage As String, ByVal className As String, ByVal functionName As String, ByVal exception As JException) As String
+        Public Overridable Overloads Function put(ByVal specialMessage As String, ByVal className As String, ByVal functionName As String, ByVal exception_ As JException) As String
         Try
-            Dim data As String = Me.f_logFormatUtil.[get](specialMessage, className, functionName, exception)
+            Dim data As String = Me.f_logFormatUtil.[get](specialMessage, className, functionName, exception_)
             Me.showDialog(data)
             JSystem.f_out.println(data)
             Return data

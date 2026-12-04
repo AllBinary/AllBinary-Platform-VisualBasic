@@ -42,8 +42,8 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Sub [set](ByVal openGLESGraphicsFactory As OpenGLESGraphicsFactory)
-        Me.f_openGLESGraphicsFactory = openGLESGraphicsFactory
+        Public Overridable Overloads Sub [set](ByVal openGLESGraphicsFactory_ As OpenGLESGraphicsFactory)
+        Me.f_openGLESGraphicsFactory = openGLESGraphicsFactory_
         End Sub
     
 

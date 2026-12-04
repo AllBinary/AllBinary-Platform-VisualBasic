@@ -64,7 +64,7 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Sub add(ByVal [string] As String)
+        Public Overridable Overloads Sub add(ByVal string_ As String)
         End Sub
     
 
@@ -143,12 +143,12 @@ Namespace AllBinary
             Me.f_STRING_ARRAY(7) = JLong.toString(Me.f_totalRefreshes)
             Me.f_STRING_ARRAY(9) = JLong.toString(Me.f_totalRefreshes \ totalTime)
         Else
-            Dim [string] As String = Me.f_EMPTY_STRING
-            Me.f_STRING_ARRAY(1) = [string]
-            Me.f_STRING_ARRAY(3) = [string]
-            Me.f_STRING_ARRAY(5) = [string]
-            Me.f_STRING_ARRAY(7) = [string]
-            Me.f_STRING_ARRAY(9) = [string]
+            Dim string_ As String = Me.f_EMPTY_STRING
+            Me.f_STRING_ARRAY(1) = string_
+            Me.f_STRING_ARRAY(3) = string_
+            Me.f_STRING_ARRAY(5) = string_
+            Me.f_STRING_ARRAY(7) = string_
+            Me.f_STRING_ARRAY(9) = string_
         End If
         Return Me.f_STRING_ARRAY
         End Function

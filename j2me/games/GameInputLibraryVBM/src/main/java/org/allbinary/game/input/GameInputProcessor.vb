@@ -37,23 +37,23 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Sub processEvent(ByVal allbinaryLayerManager As AllBinaryLayerManager, ByVal gameKeyEvent As GameKeyEvent)
+        Public Overridable Overloads Sub processEvent(ByVal allbinaryLayerManager_ As AllBinaryLayerManager, ByVal gameKeyEvent_ As GameKeyEvent)
         End Sub
     
 
-        Public Overridable Overloads Sub processReleasedEvent(ByVal allbinaryLayerManager As AllBinaryLayerManager, ByVal gameKeyEvent As GameKeyEvent)
+        Public Overridable Overloads Sub processReleasedEvent(ByVal allbinaryLayerManager_ As AllBinaryLayerManager, ByVal gameKeyEvent_ As GameKeyEvent)
         End Sub
     
 
-        Public Overridable Overloads Sub processAnalog(ByVal allbinaryLayerManager As AllBinaryLayerManager, ByVal gameKeyEvent As GameKeyEvent, ByVal analogValue As Integer)
+        Public Overridable Overloads Sub processAnalog(ByVal allbinaryLayerManager_ As AllBinaryLayerManager, ByVal gameKeyEvent_ As GameKeyEvent, ByVal analogValue As Integer)
         End Sub
     
 
-        Public Overridable Overloads Sub process(ByVal allbinaryLayerManager As AllBinaryLayerManager, ByVal keyAsInteger As Object)
+        Public Overridable Overloads Sub process(ByVal allbinaryLayerManager_ As AllBinaryLayerManager, ByVal keyAsInteger As Object)
         End Sub
     
 
-        Public Overridable Overloads Sub processReleased(ByVal allbinaryLayerManager As AllBinaryLayerManager, ByVal keyAsInteger As Object)
+        Public Overridable Overloads Sub processReleased(ByVal allbinaryLayerManager_ As AllBinaryLayerManager, ByVal keyAsInteger As Object)
         End Sub
     End Class
 

@@ -105,18 +105,18 @@ Namespace AllBinary
         End Sub
     
 
-        Public Sub New(ByVal abeClientInformation As AbeClientInformationInterface, ByVal commandListener As CommandListener, ByVal highScoresFactoryInterface As HighScoresFactoryInterface, ByVal paintable As Paintable, ByVal overlayPaintable As InitUpdatePaintable, ByVal gameInitializationInterfaceFactoryInterface As BasicBuildGameInitializerFactory, ByVal isContinue As Boolean)
-            MyBase.New(commandListener, CurrentDisplayableFactory.getInstance().f_DEFAULT_CHILD_NAME_LIST, True)
+        Public Sub New(ByVal abeClientInformation As AbeClientInformationInterface, ByVal commandListener_ As CommandListener, ByVal highScoresFactoryInterface_ As HighScoresFactoryInterface, ByVal paintable_ As Paintable, ByVal overlayPaintable As InitUpdatePaintable, ByVal gameInitializationInterfaceFactoryInterface_ As BasicBuildGameInitializerFactory, ByVal isContinue As Boolean)
+            MyBase.New(commandListener_, CurrentDisplayableFactory.getInstance().f_DEFAULT_CHILD_NAME_LIST, True)
             Me.jfields_DemoCanvas()
         
         Me.f_abeClientInformation = abeClientInformation
         Me.setWait(NullWaitGameRunnable.getInstance().f_WAIT)
-        Me.f_gameInitializationInterfaceFactoryInterface = gameInitializationInterfaceFactoryInterface
-        GameInitializationUtil.getInstance().initDemo(abeClientInformation, Me, gameInitializationInterfaceFactoryInterface)
+        Me.f_gameInitializationInterfaceFactoryInterface = gameInitializationInterfaceFactoryInterface_
+        GameInitializationUtil.getInstance().initDemo(abeClientInformation, Me, gameInitializationInterfaceFactoryInterface_)
         ResizableListenerHandler.getInstance().fireEvent(False)
         Me.f_overlayPaintable = overlayPaintable
-        Me.f_highScoresFactoryInterface = highScoresFactoryInterface
-        Me.setDefaultPaintableInterface(paintable)
+        Me.f_highScoresFactoryInterface = highScoresFactoryInterface_
+        Me.setDefaultPaintableInterface(paintable_)
         Me.setPaintableInterface(Me.getDefaultPaintableInterface())
         If isContinue Then
             Me.addCommand(GameCommandsFactory.getInstance().f_CONTINUE_COMMAND)
@@ -134,14 +134,14 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Sub onDisplayChangeEvent(ByVal displayChangeEvent As DisplayChangeEvent)
+        Public Overridable Overloads Sub onDisplayChangeEvent(ByVal displayChangeEvent_ As DisplayChangeEvent)
         Try
             Me.f_logUtil.putF(JR.toString(New StringMaker().append(Me.f_commonLabels.f_START_LABEL).append(JR.toString(Me.f_displayInfo))), Me, Me.f_canvasStrings.f_ON_DISPLAY_CHANGE_EVENT)
-            Dim scrollSelectionForm As ScrollSelectionForm = Me.getMenuForm()
-            If scrollSelectionForm IsNot Nothing Then
-                Dim formType As FormType = FormTypeFactory.getInstance().getFormType()
-                Dim rectangle As Rectangle = Me.f_formUtil.createFormRectangle()
-                scrollSelectionForm.init(rectangle, formType)
+            Dim scrollSelectionForm_ As ScrollSelectionForm = Me.getMenuForm()
+            If scrollSelectionForm_ IsNot Nothing Then
+                Dim formType_ As FormType = FormTypeFactory.getInstance().getFormType()
+                Dim rectangle_ As Rectangle = Me.f_formUtil.createFormRectangle()
+                scrollSelectionForm_.init(rectangle_, formType_)
             End If
             Me.f_overlayPaintable.init()
         Catch jex1 As System.Exception
@@ -157,18 +157,18 @@ Namespace AllBinary
     
 
         Public Overridable Overloads Function getCustomCommands() As Object()
-        Dim gameCommandsFactory As GameCommandsFactory = GameCommandsFactory.getInstance()
+        Dim gameCommandsFactory_ As GameCommandsFactory = GameCommandsFactory.getInstance()
         If J2MEUtil.isHTML() Then
-            Dim commandArray As Object() = New Object() {gameCommandsFactory.f_START_COMMAND, HighScoreCommands.getInstance().f_DISPLAY, GameInputMappingCanvas.f_DISPLAY, gameCommandsFactory.f_DISPLAY_ABOUT}
+            Dim commandArray As Object() = New Object() {gameCommandsFactory_.f_START_COMMAND, HighScoreCommands.getInstance().f_DISPLAY, GameInputMappingCanvas.f_DISPLAY, gameCommandsFactory_.f_DISPLAY_ABOUT}
             Return commandArray
         Else
             Dim commandList As BasicArrayList = New BasicArrayListD()
-            commandList.add(gameCommandsFactory.f_START_COMMAND)
-            Dim inApplicationPurchaseFactory As InApplicationPurchaseFactory = InApplicationPurchaseFactory.getInstance()
-            If inApplicationPurchaseFactory.isEnabled() Then
-                Dim list As BasicArrayList = LockableFeatureFactory.getInstance().getList()
-                If (list.size() > 0) AndAlso (Not (inApplicationPurchaseFactory.isPurchased(CType(list.[get](0), LockableFeature)))) Then
-                    commandList.add(gameCommandsFactory.f_BUY_COMMAND)
+            commandList.add(gameCommandsFactory_.f_START_COMMAND)
+            Dim inApplicationPurchaseFactory_ As InApplicationPurchaseFactory = InApplicationPurchaseFactory.getInstance()
+            If inApplicationPurchaseFactory_.isEnabled() Then
+                Dim list_ As BasicArrayList = LockableFeatureFactory.getInstance().getList()
+                If (list_.size() > 0) AndAlso (Not (inApplicationPurchaseFactory_.isPurchased(CType(list_.[get](0), LockableFeature)))) Then
+                    commandList.add(gameCommandsFactory_.f_BUY_COMMAND)
                 End If
             End If
             commandList.add(HighScoreCommands.getInstance().f_DISPLAY)
@@ -177,8 +177,8 @@ Namespace AllBinary
                 If SWTUtil.f_isSWT Then
                     commandList.add(GameInputMappingCanvas.f_DISPLAY)
                 ElseIf Not (isOverScan) Then
-                    commandList.add(gameCommandsFactory.f_DISPLAY_OPTIONS)
-                    commandList.add(gameCommandsFactory.f_DISPLAY_LOAD_FORM)
+                    commandList.add(gameCommandsFactory_.f_DISPLAY_OPTIONS)
+                    commandList.add(gameCommandsFactory_.f_DISPLAY_LOAD_FORM)
                     commandList.add(GameInputMappingCanvas.f_DISPLAY)
                 End If
             Catch jex2 As System.Exception
@@ -189,7 +189,7 @@ Namespace AllBinary
                     Throw
                 End If
             End Try
-            commandList.add(gameCommandsFactory.f_DISPLAY_ABOUT)
+            commandList.add(gameCommandsFactory_.f_DISPLAY_ABOUT)
             Dim commandArray As Object() = commandList.toArray()
             Return commandArray
         End If
@@ -230,16 +230,16 @@ Namespace AllBinary
 
         Public Overridable Overloads Sub initMenu()
         Me.close()
-        Dim commandTextItemArrayFactory As CommandTextItemArrayFactory = DemoLimitedCommandTextItemArrayFactory.getInstance().getCommandTextItemArrayFactory()
-        Dim items As ABCustomItem() = commandTextItemArrayFactory.getInstance(Me.getCommandStack(), Me.f_basicColorFactory.f_BLACK, Me.f_basicColorFactory.f_WHITE)
-        Dim formType As FormType = FormTypeFactory.getInstance().getFormType()
-        Dim rectangle As Rectangle = Me.f_formUtil.createFormRectangle()
+        Dim commandTextItemArrayFactory_ As CommandTextItemArrayFactory = DemoLimitedCommandTextItemArrayFactory.getInstance().getCommandTextItemArrayFactory()
+        Dim items As ABCustomItem() = commandTextItemArrayFactory_.getInstance(Me.getCommandStack(), Me.f_basicColorFactory.f_BLACK, Me.f_basicColorFactory.f_WHITE)
+        Dim formType_ As FormType = FormTypeFactory.getInstance().getFormType()
+        Dim rectangle_ As Rectangle = Me.f_formUtil.createFormRectangle()
         PreLogUtil.put(JR.toString(New StringMaker().append(Me.f_commonLabels.f_START_LABEL).append(JR.toString(Me.f_displayInfo))), Me, "initMenu")
-        Dim scrollSelectionForm As ScrollSelectionForm = CommandCurrentSelectionFormFactory.getInstance(StringUtil.getInstance().f_EMPTY_STRING, items, rectangle, formType, 15, True, Me.f_basicColorFactory.f_BLACK, Me.f_basicColorFactory.f_WHITE)
-        Me.setMenuForm(scrollSelectionForm)
+        Dim scrollSelectionForm_ As ScrollSelectionForm = CommandCurrentSelectionFormFactory.getInstance(StringUtil.getInstance().f_EMPTY_STRING, items, rectangle_, formType_, 15, True, Me.f_basicColorFactory.f_BLACK, Me.f_basicColorFactory.f_WHITE)
+        Me.setMenuForm(scrollSelectionForm_)
         Dim formType2 As FormType = FormTypeFactory.getInstance().getFormType()
         Dim rectangle2 As Rectangle = Me.f_formUtil.createFormRectangle()
-        scrollSelectionForm.init(rectangle2, formType2)
+        scrollSelectionForm_.init(rectangle2, formType2)
         If Not JR.same(Me.getMenuForm(), ScrollSelectionFormNoneFactory.getInstance()) Then
             Me.setMenuInputProcessor(New CommandFormInputProcessor(New BasicArrayListD(), -1, Me, Me.getMenuForm()))
         End If
@@ -298,10 +298,10 @@ Namespace AllBinary
 
         Public Overloads Sub addGameKeyEvent(ByVal keyCode As Integer, ByVal repeated As Boolean)
         Try
-            Dim gameKey As GameKey = Me.f_inputToGameKeyMapping.getInstanceForCanvas(Me, keyCode)
-            If Not JR.same(gameKey, Me.f_NONE) Then
-                Dim gameKeyEvent As GameKeyEvent = Me.f_gameKeyEventFactory.getInstanceForInput(Me, gameKey)
-                DownGameKeyEventHandler.getInstance().fireEvent(gameKeyEvent)
+            Dim gameKey_ As GameKey = Me.f_inputToGameKeyMapping.getInstanceForCanvas(Me, keyCode)
+            If Not JR.same(gameKey_, Me.f_NONE) Then
+                Dim gameKeyEvent_ As GameKeyEvent = Me.f_gameKeyEventFactory.getInstanceForInput(Me, gameKey_)
+                DownGameKeyEventHandler.getInstance().fireEvent(gameKeyEvent_)
             Else
                 If Me.f_lastKeyNotMapped <> keyCode Then
                     Me.f_lastKeyNotMapped = keyCode
@@ -322,10 +322,10 @@ Namespace AllBinary
 
         Public Overloads Sub removeGameKeyEvent(ByVal keyCode As Integer, ByVal repeated As Boolean)
         Try
-            Dim gameKey As GameKey = Me.f_inputToGameKeyMapping.getInstanceForCanvas(Me, keyCode)
-            If Not JR.same(gameKey, Me.f_NONE) Then
-                Dim gameKeyEvent As GameKeyEvent = Me.f_gameKeyEventFactory.getInstanceForInput(Me, gameKey)
-                UpGameKeyEventHandler.getInstance().fireEvent(gameKeyEvent)
+            Dim gameKey_ As GameKey = Me.f_inputToGameKeyMapping.getInstanceForCanvas(Me, keyCode)
+            If Not JR.same(gameKey_, Me.f_NONE) Then
+                Dim gameKeyEvent_ As GameKeyEvent = Me.f_gameKeyEventFactory.getInstanceForInput(Me, gameKey_)
+                UpGameKeyEventHandler.getInstance().fireEvent(gameKeyEvent_)
             Else
                 Me.f_logUtil.putF(JR.toString(New StringMaker().append(Me.f_gameInputStrings.f_NO_KEY).appendint(keyCode)), Me, Me.f_gameInputStrings.f_REMOVE_KEY_EVENT)
             End If
@@ -372,7 +372,7 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Sub setLoadStateHashtable(ByVal hashtable As ABHashtable)
+        Public Overridable Overloads Sub setLoadStateHashtable(ByVal hashtable_ As ABHashtable)
         Me.f_logUtil.putF("Trying to continue a demo lol - only continue a game canvas not the demo", Me, "setLoadStateHashtable")
         End Sub
     
@@ -393,20 +393,20 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overloads Overrides Sub paint(ByVal graphics As Graphics)
-        Me.f_paintableInterface.paint(graphics)
-        Me.f_paintedSpecialAnimationInterface.paintXY(graphics, 0, 0)
-        Me.f_highScoresPaintable.paint(graphics)
-        Me.getBasicGameDemoPaintable().paint(graphics)
-        Me.f_overlayPaintable.paint(graphics)
-        Me.f_fullscreenPaintable.paint(graphics)
-        Me.f_progressPaintable.paint(graphics)
+        Public Overloads Overrides Sub paint(ByVal graphics_ As Graphics)
+        Me.f_paintableInterface.paint(graphics_)
+        Me.f_paintedSpecialAnimationInterface.paintXY(graphics_, 0, 0)
+        Me.f_highScoresPaintable.paint(graphics_)
+        Me.getBasicGameDemoPaintable().paint(graphics_)
+        Me.f_overlayPaintable.paint(graphics_)
+        Me.f_fullscreenPaintable.paint(graphics_)
+        Me.f_progressPaintable.paint(graphics_)
         End Sub
     
 
-        Public Overloads Overrides Sub paintThreed(ByVal graphics As Graphics)
-        Me.f_paintableInterface.paintThreed(graphics)
-        Me.f_paintedSpecialAnimationInterface.paintThreedXYZ(graphics, 0, 0, 0)
+        Public Overridable Overloads Sub paintThreed(ByVal graphics_ As Graphics)
+        Me.f_paintableInterface.paintThreed(graphics_)
+        Me.f_paintedSpecialAnimationInterface.paintThreedXYZ(graphics_, 0, 0, 0)
         End Sub
     
 
@@ -423,11 +423,11 @@ Namespace AllBinary
             If Not (Me.f_highScoresHelper.isAnyHighScores()) Then
                 newState = 0
             Else
-                Dim highScores As HighScores = Me.f_highScoresHelper.getNextHighScores()
-                If JR.same(highScores, NullHighScoresSingletonFactory.getInstance()) Then
+                Dim highScores_ As HighScores = Me.f_highScoresHelper.getNextHighScores()
+                If JR.same(highScores_, NullHighScoresSingletonFactory.getInstance()) Then
                     newState = 0
                 Else
-                    Me.getRealHighScoresPaintable().setHighScores(highScores)
+                    Me.getRealHighScoresPaintable().setHighScores(highScores_)
                 End If
             End If
         End If
@@ -450,8 +450,8 @@ Namespace AllBinary
         ElseIf Me.f_state = 2 Then
             Me.f_highScoresPaintable = Me.getRealHighScoresPaintable()
         End If
-        Dim gameAdState As GameAdState = Me.f_gameAdStateFactory.getCurrentInstance()
-        gameAdState.processPageAdState()
+        Dim gameAdState_ As GameAdState = Me.f_gameAdStateFactory.getCurrentInstance()
+        gameAdState_.processPageAdState()
         End Sub
     
 
@@ -478,8 +478,8 @@ Namespace AllBinary
         Me.f_basicColor = Me.f_gameCanvas.getLayerManager().getForegroundBasicColor()
         Me.getRealHighScoresPaintable().setBasicColorP(Me.f_basicColor)
         Me.f_gameCanvas.setGameCanvasStartListener(Me)
-        Dim gameInfo As GameInfo = Me.f_gameCanvas.getLayerManager().getGameInfo()
-        Me.getHighScoresFactoryInterface().fetchHighScores(gameInfo, Me.f_highScoresHelper)
+        Dim gameInfo_ As GameInfo = Me.f_gameCanvas.getLayerManager().getGameInfo()
+        Me.getHighScoresFactoryInterface().fetchHighScores(gameInfo_, Me.f_highScoresHelper)
         End Sub
     
 
@@ -512,25 +512,25 @@ Namespace AllBinary
         Me.getMenuInputProcessor().processInputList()
         Me.preDemoProcess()
         If Me.f_state = 0 Then
-            Dim indexedAnimationBehavior As IndexedAnimationBehavior = (CType(Me.getSpecialAnimationInterface().getAnimationBehavior(), IndexedAnimationBehavior))
-            If indexedAnimationBehavior.f_loopIndex < 1 Then
+            Dim indexedAnimationBehavior_ As IndexedAnimationBehavior = (CType(Me.getSpecialAnimationInterface().getAnimationBehavior(), IndexedAnimationBehavior))
+            If indexedAnimationBehavior_.f_loopIndex < 1 Then
                 Me.f_timeDelayHelper.setStartTimeTNT()
             End If
-            Dim demoGameMidlet As DemoGameMidlet = CType(Me.getCustomCommandListener(), DemoGameMidlet)
+            Dim demoGameMidlet_ As DemoGameMidlet = CType(Me.getCustomCommandListener(), DemoGameMidlet)
             If (Not JR.same(Me.f_gameCanvas, NullGameCanvas.getInstance())) AndAlso Me.f_gameCanvas.isGameOver() Then
                 Me.stopGameDemo()
                 Dim randomLevel As Integer = Me.getNextRandom()
-                Dim gameInfo As GameInfo = Me.f_gameCanvas.getLayerManager().getGameInfo()
-                gameInfo.setCurrentLevel(randomLevel)
+                Dim gameInfo_ As GameInfo = Me.f_gameCanvas.getLayerManager().getGameInfo()
+                gameInfo_.setCurrentLevel(randomLevel)
                 Me.f_gameCanvas.setGameOver(False)
                 Me.start()
-            ElseIf (JR.same(Me.f_gameCanvas, NullGameCanvas.getInstance())) AndAlso demoGameMidlet.isReady() Then
+            ElseIf (JR.same(Me.f_gameCanvas, NullGameCanvas.getInstance())) AndAlso demoGameMidlet_.isReady() Then
                 If Not (Me.f_demoGameRunnable.isRunning()) Then
                     Me.startDemoGame()
                     Me.f_demoGameRunnable.setRunning(True)
-                    Dim thread As Thread = Me.f_threadFactoryUtil.getInstanceForRunnable(Me.f_demoGameRunnable)
-                    Me.f_demoGameRunnable.setThread(thread)
-                    Me.f_threadFactoryUtil.start(thread)
+                    Dim thread_ As Thread = Me.f_threadFactoryUtil.getInstanceForRunnable(Me.f_demoGameRunnable)
+                    Me.f_demoGameRunnable.setThread(thread_)
+                    Me.f_threadFactoryUtil.start(thread_)
                 End If
             End If
         End If
@@ -555,7 +555,7 @@ Namespace AllBinary
         Dim METHOD_NAME As String = "showGamePaintable"
         PreLogUtil.put(Me.f_commonStrings.f_START, Me, METHOD_NAME)
         Dim isDefault As Boolean = J2MEUtil.isHTML()
-        If ((Not JR.same(Me.f_gameCanvas, NullGameCanvas.getInstance())) AndAlso ((Me.f_gameCanvas.isRunning() OrElse isDefault) OrElse SWTUtil.f_isSWT)) AndAlso (Not ((Me.f_gameCanvas.[getType]() = NullGameCanvas.f_TYPE))) Then
+        If ((Not JR.same(Me.f_gameCanvas, NullGameCanvas.getInstance())) AndAlso ((Me.f_gameCanvas.isRunning() OrElse isDefault) OrElse SWTUtil.f_isSWT)) AndAlso (Not ((JR.same(Me.f_gameCanvas.[getType](), NullGameCanvas.f_TYPE)))) Then
             Me.f_gameRunnable = Me.f_gameCanvas.f_gameRunnable
             PreLogUtil.put("Showing Game", Me, METHOD_NAME)
             Me.setPaintableInterface(Me.f_gameCanvas)
@@ -588,22 +588,22 @@ Namespace AllBinary
         Public Overloads Overrides Sub run()
         Me.f_logUtil.putF(Me.f_commonStrings.f_START_RUNNABLE, Me, Me.f_commonStrings.f_RUN)
         Try
-            Dim progressCanvas As ProgressCanvas = ProgressCanvasFactory.getInstance()
-            Dim features As Features = Features.getInstance()
-            Dim openGLFeatureFactory As OpenGLFeatureFactory = OpenGLFeatureFactory.getInstance()
-            progressCanvas.addNormalPortion(50, "Demo Thread")
+            Dim progressCanvas_ As ProgressCanvas = ProgressCanvasFactory.getInstance()
+            Dim features_ As Features = Features.getInstance()
+            Dim openGLFeatureFactory_ As OpenGLFeatureFactory = OpenGLFeatureFactory.getInstance()
+            progressCanvas_.addNormalPortion(50, "Demo Thread")
             Me.setCurrentThread()
             Me.setRunning(True)
-            If features.isFeature(MainFeatureFactory.getInstance().f_LOAD_ONDEMAND) Then
-                progressCanvas.[end]()
+            If features_.isFeature(MainFeatureFactory.getInstance().f_LOAD_ONDEMAND) Then
+                progressCanvas_.[end]()
             Else
-                progressCanvas.addNormalPortion(50, "Demo Thread Running")
+                progressCanvas_.addNormalPortion(50, "Demo Thread Running")
             End If
             Me.f_fullScreenUtil.initOnRun(Me, Me.getCustomCommandListener())
             Me.initMenu()
             Me.initPostPaint()
             Me.updateDemoState()
-            If features.isDefault(openGLFeatureFactory.f_OPENGL_AS_GAME_THREAD) Then
+            If features_.isDefault(openGLFeatureFactory_.f_OPENGL_AS_GAME_THREAD) Then
                 Do While (JR.same(Me.f_gameCanvas, NullGameCanvas.getInstance())) OrElse (Not (Me.f_gameCanvas.isInitialized()))
                     Me.f_loopTimeHelper.setStartTimeTNT()
                     Me.processGame()
@@ -611,17 +611,17 @@ Namespace AllBinary
                 jcontinue2:
                 Loop
                 jbreak2:
-                Dim demoGameRunnable As DemoGameRunnable = New DemoGameRunnable(Me)
-                Dim currentDisplayableFactory As CurrentDisplayableFactory = CurrentDisplayableFactory.getInstance()
-                currentDisplayableFactory.setRunnable(demoGameRunnable)
-                currentDisplayableFactory.setMyCanvas(Me)
+                Dim demoGameRunnable_ As DemoGameRunnable = New DemoGameRunnable(Me)
+                Dim currentDisplayableFactory_ As CurrentDisplayableFactory = CurrentDisplayableFactory.getInstance()
+                currentDisplayableFactory_.setRunnable(demoGameRunnable_)
+                currentDisplayableFactory_.setMyCanvas(Me)
                 OpenGLThreadUtil.getInstance().onResume()
             End If
-            If features.isDefault(openGLFeatureFactory.f_OPENGL_AS_GAME_THREAD) OrElse J2MEUtil.isHTML() Then
-                Dim demoGameRunnable As DemoGameRunnable = New DemoGameRunnable(Me)
-                Dim currentDisplayableFactory As CurrentDisplayableFactory = CurrentDisplayableFactory.getInstance()
-                currentDisplayableFactory.setRunnable(demoGameRunnable)
-                currentDisplayableFactory.setMyCanvas(Me)
+            If features_.isDefault(openGLFeatureFactory_.f_OPENGL_AS_GAME_THREAD) OrElse J2MEUtil.isHTML() Then
+                Dim demoGameRunnable_ As DemoGameRunnable = New DemoGameRunnable(Me)
+                Dim currentDisplayableFactory_ As CurrentDisplayableFactory = CurrentDisplayableFactory.getInstance()
+                currentDisplayableFactory_.setRunnable(demoGameRunnable_)
+                currentDisplayableFactory_.setMyCanvas(Me)
             Else
                 Do While Me.isRunning()
                     Me.run3()
@@ -653,13 +653,13 @@ Namespace AllBinary
         Public Overloads Overrides Sub setRunning(ByVal running As Boolean)
         MyBase.setRunning(running)
         Try
-            Dim features As Features = Features.getInstance()
-            Dim openGLFeatureFactory As OpenGLFeatureFactory = OpenGLFeatureFactory.getInstance()
+            Dim features_ As Features = Features.getInstance()
+            Dim openGLFeatureFactory_ As OpenGLFeatureFactory = OpenGLFeatureFactory.getInstance()
             If running Then
             Else
-                If (features.isDefault(openGLFeatureFactory.f_OPENGL) OrElse J2MEUtil.isHTML()) OrElse SWTUtil.f_isSWT Then
-                    Dim currentDisplayableFactory As CurrentDisplayableFactory = CurrentDisplayableFactory.getInstance()
-                    currentDisplayableFactory.clearRunnable()
+                If (features_.isDefault(openGLFeatureFactory_.f_OPENGL) OrElse J2MEUtil.isHTML()) OrElse SWTUtil.f_isSWT Then
+                    Dim currentDisplayableFactory_ As CurrentDisplayableFactory = CurrentDisplayableFactory.getInstance()
+                    currentDisplayableFactory_.clearRunnable()
                     Me.[end]()
                 End If
             End If
@@ -676,12 +676,12 @@ Namespace AllBinary
     
 
         Public Overridable Overloads Sub [end]()
-        Dim progressCanvas As ProgressCanvas = ProgressCanvasFactory.getInstance()
-        Dim features As Features = Features.getInstance()
+        Dim progressCanvas_ As ProgressCanvas = ProgressCanvasFactory.getInstance()
+        Dim features_ As Features = Features.getInstance()
         Me.f_baseGameStatistics.add(JR.toString(New StringMaker().append(DemoCanvas.f_BOT_GAME_STATS).append(JR.toString(Me.f_baseGameStatistics)).append(CommonSeps.getInstance().f_NEW_LINE)))
         Me.f_baseGameStatistics.init()
-        If features.isFeature(MainFeatureFactory.getInstance().f_LOAD_ONDEMAND) Then
-            progressCanvas.start()
+        If features_.isFeature(MainFeatureFactory.getInstance().f_LOAD_ONDEMAND) Then
+            progressCanvas_.start()
         End If
         Me.f_logUtil.putF("Demo End", Me, Me.f_commonStrings.f_RUN)
         Me.close()
@@ -690,7 +690,7 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Sub setGameState(ByVal gameState As GameState)
+        Public Overridable Overloads Sub setGameState(ByVal gameState_ As GameState)
         End Sub
     
 
@@ -736,9 +736,9 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Sub setSpecialAnimationInterface(ByVal specialAnimationInterface As SpecialAnimation)
-        specialAnimationInterface.setFrame(0)
-        Me.f_specialAnimationInterface = specialAnimationInterface
+        Public Overridable Overloads Sub setSpecialAnimationInterface(ByVal specialAnimationInterface_ As SpecialAnimation)
+        specialAnimationInterface_.setFrame(0)
+        Me.f_specialAnimationInterface = specialAnimationInterface_
         End Sub
     
 
@@ -747,8 +747,8 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Sub setPaintableInterface(ByVal paintableInterface As PaintableInterface)
-        Me.f_paintableInterface = paintableInterface
+        Public Overridable Overloads Sub setPaintableInterface(ByVal paintableInterface_ As PaintableInterface)
+        Me.f_paintableInterface = paintableInterface_
         End Sub
     
 
@@ -828,9 +828,9 @@ Namespace AllBinary
     
 
         Public Overridable Overloads Function isRunningInAnotherThread() As Boolean
-        Dim features As Features = Features.getInstance()
-        Dim openGLFeatureFactory As OpenGLFeatureFactory = OpenGLFeatureFactory.getInstance()
-        If features.isDefault(openGLFeatureFactory.f_OPENGL_AS_GAME_THREAD) Then
+        Dim features_ As Features = Features.getInstance()
+        Dim openGLFeatureFactory_ As OpenGLFeatureFactory = OpenGLFeatureFactory.getInstance()
+        If features_.isDefault(openGLFeatureFactory_.f_OPENGL_AS_GAME_THREAD) Then
             Return True
         Else
             Return Me.isRunning()

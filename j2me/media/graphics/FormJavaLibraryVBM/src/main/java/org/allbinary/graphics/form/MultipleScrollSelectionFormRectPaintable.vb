@@ -30,8 +30,8 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overloads Overrides Sub paint(ByVal graphics As Graphics)
-        Me.f_multipleScrollSelectionForm.fillRect(graphics)
+        Public Overloads Overrides Sub paint(ByVal graphics_ As Graphics)
+        Me.f_multipleScrollSelectionForm.fillRect(graphics_)
         End Sub
     End Class
 

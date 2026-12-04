@@ -27,8 +27,8 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Sub friction(ByVal velocityProperties As VelocityProperties, ByVal nominator As Integer)
-        DragVelocityBehavior.f_instance.reduce(velocityProperties, nominator, FrictionData.getFrictionDenominator())
+        Public Overridable Overloads Sub friction(ByVal velocityProperties_ As VelocityProperties, ByVal nominator As Integer)
+        DragVelocityBehavior.f_instance.reduce(velocityProperties_, nominator, FrictionData.getFrictionDenominator())
         End Sub
     End Class
 

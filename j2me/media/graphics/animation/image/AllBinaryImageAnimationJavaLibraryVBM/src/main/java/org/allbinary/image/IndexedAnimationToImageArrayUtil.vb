@@ -26,14 +26,14 @@ Namespace AllBinary
         End Sub
     
 
-        Public Shared Overloads Function getInstance(ByVal width As Integer, ByVal height As Integer, ByVal sequentialAnimationInterface As IndexedAnimation) As Image()
-        Dim size As Integer = sequentialAnimationInterface.getAnimationSize()
+        Public Shared Overloads Function getInstance(ByVal width As Integer, ByVal height As Integer, ByVal sequentialAnimationInterface_ As IndexedAnimation) As Image()
+        Dim size As Integer = sequentialAnimationInterface_.getAnimationSize()
         Dim imageArray As Image() = New Image((size) - 1) {}
         If True Then
         Dim index As Integer = 0
         Do While index < size
-            sequentialAnimationInterface.setFrame(index)
-            imageArray(index) = AnimationFrameToImageUtil.getInstance().getInstanceWH(width, height, sequentialAnimationInterface)
+            sequentialAnimationInterface_.setFrame(index)
+            imageArray(index) = AnimationFrameToImageUtil.getInstance().getInstanceWH(width, height, sequentialAnimationInterface_)
         jcontinue1:
             index += 1
         Loop

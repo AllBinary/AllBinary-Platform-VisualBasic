@@ -26,21 +26,21 @@ Namespace AllBinary
         Public f_gl11 As GL2
     
 
-        Public Sub New(ByVal gl As GL)
-            Me.New(gl, CType(gl, GL2))
+        Public Sub New(ByVal gl_ As GL)
+            Me.New(gl_, CType(gl_, GL2))
         
         End Sub
     
 
-        Public Sub New(ByVal gl As GL, ByVal gl2 As GL2)
-            MyBase.New(gl, gl2)
+        Public Sub New(ByVal gl_ As GL, ByVal gl2 As GL2)
+            MyBase.New(gl_, gl2)
         
         Me.f_gl11 = Me.getJOGLGL()
         End Sub
     
 
-        Public Overridable Overloads Sub glBindBuffer(ByVal target As Integer, ByVal buffer As Integer)
-        Me.f_gl11.glBindBuffer(target, buffer)
+        Public Overridable Overloads Sub glBindBuffer(ByVal target As Integer, ByVal buffer_ As Integer)
+        Me.f_gl11.glBindBuffer(target, buffer_)
         End Sub
     
 
@@ -179,8 +179,8 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Function glIsBuffer(ByVal buffer As Integer) As Boolean
-        Return Me.f_gl11.glIsBuffer(buffer)
+        Public Overridable Overloads Function glIsBuffer(ByVal buffer_ As Integer) As Boolean
+        Return Me.f_gl11.glIsBuffer(buffer_)
         End Function
     
 
@@ -456,10 +456,6 @@ Namespace AllBinary
             Me.glAlphaFunc(jp0, jp1)
         End Sub
 
-        Private Sub jimpl_GL10_glAlphaFuncx_3(ByVal jp0 As Integer, ByVal jp1 As Integer) Implements GL10.glAlphaFuncx
-            Throw New JUnsupportedOperationException()
-        End Sub
-
         Private Sub jimpl_GL10_glBindTexture_4(ByVal jp0 As Integer, ByVal jp1 As Integer) Implements GL10.glBindTexture
             Me.glBindTexture(jp0, jp1)
         End Sub
@@ -476,16 +472,8 @@ Namespace AllBinary
             Me.glClearColor(jp0, jp1, jp2, jp3)
         End Sub
 
-        Private Sub jimpl_GL10_glClearColorx_8(ByVal jp0 As Integer, ByVal jp1 As Integer, ByVal jp2 As Integer, ByVal jp3 As Integer) Implements GL10.glClearColorx
-            Throw New JUnsupportedOperationException()
-        End Sub
-
         Private Sub jimpl_GL10_glClearDepthf_9(ByVal jp0 As Single) Implements GL10.glClearDepthf
             Me.glClearDepthf(jp0)
-        End Sub
-
-        Private Sub jimpl_GL10_glClearDepthx_10(ByVal jp0 As Integer) Implements GL10.glClearDepthx
-            Throw New JUnsupportedOperationException()
         End Sub
 
         Private Sub jimpl_GL10_glClearStencil_11(ByVal jp0 As Integer) Implements GL10.glClearStencil
@@ -498,10 +486,6 @@ Namespace AllBinary
 
         Private Sub jimpl_GL10_glColor4f_13(ByVal jp0 As Single, ByVal jp1 As Single, ByVal jp2 As Single, ByVal jp3 As Single) Implements GL10.glColor4f
             Me.glColor4f(jp0, jp1, jp2, jp3)
-        End Sub
-
-        Private Sub jimpl_GL10_glColor4x_14(ByVal jp0 As Integer, ByVal jp1 As Integer, ByVal jp2 As Integer, ByVal jp3 As Integer) Implements GL10.glColor4x
-            Throw New JUnsupportedOperationException()
         End Sub
 
         Private Sub jimpl_GL10_glColorMask_15(ByVal jp0 As Boolean, ByVal jp1 As Boolean, ByVal jp2 As Boolean, ByVal jp3 As Boolean) Implements GL10.glColorMask
@@ -552,10 +536,6 @@ Namespace AllBinary
             Me.glDepthRangef(jp0, jp1)
         End Sub
 
-        Private Sub jimpl_GL10_glDepthRangex_27(ByVal jp0 As Integer, ByVal jp1 As Integer) Implements GL10.glDepthRangex
-            Throw New JUnsupportedOperationException()
-        End Sub
-
         Private Sub jimpl_GL10_glDisable_28(ByVal jp0 As Integer) Implements GL10.glDisable
             Me.glDisable(jp0)
         End Sub
@@ -600,28 +580,12 @@ Namespace AllBinary
             Me.glFogfv(jp0, jp1)
         End Sub
 
-        Private Sub jimpl_GL10_glFogx_39(ByVal jp0 As Integer, ByVal jp1 As Integer) Implements GL10.glFogx
-            Throw New JUnsupportedOperationException()
-        End Sub
-
-        Private Sub jimpl_GL10_glFogxv_40(ByVal jp0 As Integer, ByVal jp1 As Integer(), ByVal jp2 As Integer) Implements GL10.glFogxv
-            Throw New JUnsupportedOperationException()
-        End Sub
-
-        Private Sub jimpl_GL10_glFogxv_41(ByVal jp0 As Integer, ByVal jp1 As IntBuffer) Implements GL10.glFogxv
-            Throw New JUnsupportedOperationException()
-        End Sub
-
         Private Sub jimpl_GL10_glFrontFace_42(ByVal jp0 As Integer) Implements GL10.glFrontFace
             Me.glFrontFace(jp0)
         End Sub
 
         Private Sub jimpl_GL10_glFrustumf_43(ByVal jp0 As Single, ByVal jp1 As Single, ByVal jp2 As Single, ByVal jp3 As Single, ByVal jp4 As Single, ByVal jp5 As Single) Implements GL10.glFrustumf
             Me.glFrustumf(jp0, jp1, jp2, jp3, jp4, jp5)
-        End Sub
-
-        Private Sub jimpl_GL10_glFrustumx_44(ByVal jp0 As Integer, ByVal jp1 As Integer, ByVal jp2 As Integer, ByVal jp3 As Integer, ByVal jp4 As Integer, ByVal jp5 As Integer) Implements GL10.glFrustumx
-            Throw New JUnsupportedOperationException()
         End Sub
 
         Private Sub jimpl_GL10_glGenTextures_45(ByVal jp0 As Integer, ByVal jp1 As Integer(), ByVal jp2 As Integer) Implements GL10.glGenTextures
@@ -664,18 +628,6 @@ Namespace AllBinary
             Me.glLightModelfv(jp0, jp1)
         End Sub
 
-        Private Sub jimpl_GL10_glLightModelx_55(ByVal jp0 As Integer, ByVal jp1 As Integer) Implements GL10.glLightModelx
-            Throw New JUnsupportedOperationException()
-        End Sub
-
-        Private Sub jimpl_GL10_glLightModelxv_56(ByVal jp0 As Integer, ByVal jp1 As Integer(), ByVal jp2 As Integer) Implements GL10.glLightModelxv
-            Throw New JUnsupportedOperationException()
-        End Sub
-
-        Private Sub jimpl_GL10_glLightModelxv_57(ByVal jp0 As Integer, ByVal jp1 As IntBuffer) Implements GL10.glLightModelxv
-            Throw New JUnsupportedOperationException()
-        End Sub
-
         Private Sub jimpl_GL10_glLightf_58(ByVal jp0 As Integer, ByVal jp1 As Integer, ByVal jp2 As Single) Implements GL10.glLightf
             Me.glLightf(jp0, jp1, jp2)
         End Sub
@@ -688,24 +640,8 @@ Namespace AllBinary
             Me.glLightfv(jp0, jp1, jp2)
         End Sub
 
-        Private Sub jimpl_GL10_glLightx_61(ByVal jp0 As Integer, ByVal jp1 As Integer, ByVal jp2 As Integer) Implements GL10.glLightx
-            Throw New JUnsupportedOperationException()
-        End Sub
-
-        Private Sub jimpl_GL10_glLightxv_62(ByVal jp0 As Integer, ByVal jp1 As Integer, ByVal jp2 As Integer(), ByVal jp3 As Integer) Implements GL10.glLightxv
-            Throw New JUnsupportedOperationException()
-        End Sub
-
-        Private Sub jimpl_GL10_glLightxv_63(ByVal jp0 As Integer, ByVal jp1 As Integer, ByVal jp2 As IntBuffer) Implements GL10.glLightxv
-            Throw New JUnsupportedOperationException()
-        End Sub
-
         Private Sub jimpl_GL10_glLineWidth_64(ByVal jp0 As Single) Implements GL10.glLineWidth
             Me.glLineWidth(jp0)
-        End Sub
-
-        Private Sub jimpl_GL10_glLineWidthx_65(ByVal jp0 As Integer) Implements GL10.glLineWidthx
-            Throw New JUnsupportedOperationException()
         End Sub
 
         Private Sub jimpl_GL10_glLoadIdentity_66() Implements GL10.glLoadIdentity
@@ -718,14 +654,6 @@ Namespace AllBinary
 
         Private Sub jimpl_GL10_glLoadMatrixf_68(ByVal jp0 As FloatBuffer) Implements GL10.glLoadMatrixf
             Me.glLoadMatrixf(jp0)
-        End Sub
-
-        Private Sub jimpl_GL10_glLoadMatrixx_69(ByVal jp0 As Integer(), ByVal jp1 As Integer) Implements GL10.glLoadMatrixx
-            Throw New JUnsupportedOperationException()
-        End Sub
-
-        Private Sub jimpl_GL10_glLoadMatrixx_70(ByVal jp0 As IntBuffer) Implements GL10.glLoadMatrixx
-            Throw New JUnsupportedOperationException()
         End Sub
 
         Private Sub jimpl_GL10_glLogicOp_71(ByVal jp0 As Integer) Implements GL10.glLogicOp
@@ -744,18 +672,6 @@ Namespace AllBinary
             Me.glMaterialfv(jp0, jp1, jp2)
         End Sub
 
-        Private Sub jimpl_GL10_glMaterialx_75(ByVal jp0 As Integer, ByVal jp1 As Integer, ByVal jp2 As Integer) Implements GL10.glMaterialx
-            Throw New JUnsupportedOperationException()
-        End Sub
-
-        Private Sub jimpl_GL10_glMaterialxv_76(ByVal jp0 As Integer, ByVal jp1 As Integer, ByVal jp2 As Integer(), ByVal jp3 As Integer) Implements GL10.glMaterialxv
-            Throw New JUnsupportedOperationException()
-        End Sub
-
-        Private Sub jimpl_GL10_glMaterialxv_77(ByVal jp0 As Integer, ByVal jp1 As Integer, ByVal jp2 As IntBuffer) Implements GL10.glMaterialxv
-            Throw New JUnsupportedOperationException()
-        End Sub
-
         Private Sub jimpl_GL10_glMatrixMode_78(ByVal jp0 As Integer) Implements GL10.glMatrixMode
             Me.glMatrixMode(jp0)
         End Sub
@@ -768,28 +684,12 @@ Namespace AllBinary
             Me.glMultMatrixf(jp0)
         End Sub
 
-        Private Sub jimpl_GL10_glMultMatrixx_81(ByVal jp0 As Integer(), ByVal jp1 As Integer) Implements GL10.glMultMatrixx
-            Throw New JUnsupportedOperationException()
-        End Sub
-
-        Private Sub jimpl_GL10_glMultMatrixx_82(ByVal jp0 As IntBuffer) Implements GL10.glMultMatrixx
-            Throw New JUnsupportedOperationException()
-        End Sub
-
         Private Sub jimpl_GL10_glMultiTexCoord4f_83(ByVal jp0 As Integer, ByVal jp1 As Single, ByVal jp2 As Single, ByVal jp3 As Single, ByVal jp4 As Single) Implements GL10.glMultiTexCoord4f
             Me.glMultiTexCoord4f(jp0, jp1, jp2, jp3, jp4)
         End Sub
 
-        Private Sub jimpl_GL10_glMultiTexCoord4x_84(ByVal jp0 As Integer, ByVal jp1 As Integer, ByVal jp2 As Integer, ByVal jp3 As Integer, ByVal jp4 As Integer) Implements GL10.glMultiTexCoord4x
-            Throw New JUnsupportedOperationException()
-        End Sub
-
         Private Sub jimpl_GL10_glNormal3f_85(ByVal jp0 As Single, ByVal jp1 As Single, ByVal jp2 As Single) Implements GL10.glNormal3f
             Me.glNormal3f(jp0, jp1, jp2)
-        End Sub
-
-        Private Sub jimpl_GL10_glNormal3x_86(ByVal jp0 As Integer, ByVal jp1 As Integer, ByVal jp2 As Integer) Implements GL10.glNormal3x
-            Throw New JUnsupportedOperationException()
         End Sub
 
         Private Sub jimpl_GL10_glNormalPointer_87(ByVal jp0 As Integer, ByVal jp1 As Integer, ByVal jp2 As Buffer) Implements GL10.glNormalPointer
@@ -800,10 +700,6 @@ Namespace AllBinary
             Me.glOrthof(jp0, jp1, jp2, jp3, jp4, jp5)
         End Sub
 
-        Private Sub jimpl_GL10_glOrthox_89(ByVal jp0 As Integer, ByVal jp1 As Integer, ByVal jp2 As Integer, ByVal jp3 As Integer, ByVal jp4 As Integer, ByVal jp5 As Integer) Implements GL10.glOrthox
-            Throw New JUnsupportedOperationException()
-        End Sub
-
         Private Sub jimpl_GL10_glPixelStorei_90(ByVal jp0 As Integer, ByVal jp1 As Integer) Implements GL10.glPixelStorei
             Me.glPixelStorei(jp0, jp1)
         End Sub
@@ -812,16 +708,8 @@ Namespace AllBinary
             Me.glPointSize(jp0)
         End Sub
 
-        Private Sub jimpl_GL10_glPointSizex_92(ByVal jp0 As Integer) Implements GL10.glPointSizex
-            Throw New JUnsupportedOperationException()
-        End Sub
-
         Private Sub jimpl_GL10_glPolygonOffset_93(ByVal jp0 As Single, ByVal jp1 As Single) Implements GL10.glPolygonOffset
             Me.glPolygonOffset(jp0, jp1)
-        End Sub
-
-        Private Sub jimpl_GL10_glPolygonOffsetx_94(ByVal jp0 As Integer, ByVal jp1 As Integer) Implements GL10.glPolygonOffsetx
-            Throw New JUnsupportedOperationException()
         End Sub
 
         Private Sub jimpl_GL10_glPopMatrix_95() Implements GL10.glPopMatrix
@@ -846,10 +734,6 @@ Namespace AllBinary
 
         Private Sub jimpl_GL10_glSampleCoverage_100(ByVal jp0 As Single, ByVal jp1 As Boolean) Implements GL10.glSampleCoverage
             Me.glSampleCoverage(jp0, jp1)
-        End Sub
-
-        Private Sub jimpl_GL10_glSampleCoveragex_101(ByVal jp0 As Integer, ByVal jp1 As Boolean) Implements GL10.glSampleCoveragex
-            Throw New JUnsupportedOperationException()
         End Sub
 
         Private Sub jimpl_GL10_glScalef_102(ByVal jp0 As Single, ByVal jp1 As Single, ByVal jp2 As Single) Implements GL10.glScalef
@@ -896,18 +780,6 @@ Namespace AllBinary
             Me.glTexEnvfv(jp0, jp1, jp2)
         End Sub
 
-        Private Sub jimpl_GL10_glTexEnvx_113(ByVal jp0 As Integer, ByVal jp1 As Integer, ByVal jp2 As Integer) Implements GL10.glTexEnvx
-            Throw New JUnsupportedOperationException()
-        End Sub
-
-        Private Sub jimpl_GL10_glTexEnvxv_114(ByVal jp0 As Integer, ByVal jp1 As Integer, ByVal jp2 As Integer(), ByVal jp3 As Integer) Implements GL10.glTexEnvxv
-            Throw New JUnsupportedOperationException()
-        End Sub
-
-        Private Sub jimpl_GL10_glTexEnvxv_115(ByVal jp0 As Integer, ByVal jp1 As Integer, ByVal jp2 As IntBuffer) Implements GL10.glTexEnvxv
-            Throw New JUnsupportedOperationException()
-        End Sub
-
         Private Sub jimpl_GL10_glTexImage2D_116(ByVal jp0 As Integer, ByVal jp1 As Integer, ByVal jp2 As Integer, ByVal jp3 As Integer, ByVal jp4 As Integer, ByVal jp5 As Integer, ByVal jp6 As Integer, ByVal jp7 As Integer, ByVal jp8 As Buffer) Implements GL10.glTexImage2D
             Me.glTexImage2D(jp0, jp1, jp2, jp3, jp4, jp5, jp6, jp7, jp8)
         End Sub
@@ -920,20 +792,12 @@ Namespace AllBinary
             Me.glTexParameteri(jp0, jp1, jp2)
         End Sub
 
-        Private Sub jimpl_GL10_glTexParameterx_119(ByVal jp0 As Integer, ByVal jp1 As Integer, ByVal jp2 As Integer) Implements GL10.glTexParameterx
-            Throw New JUnsupportedOperationException()
-        End Sub
-
         Private Sub jimpl_GL10_glTexSubImage2D_120(ByVal jp0 As Integer, ByVal jp1 As Integer, ByVal jp2 As Integer, ByVal jp3 As Integer, ByVal jp4 As Integer, ByVal jp5 As Integer, ByVal jp6 As Integer, ByVal jp7 As Integer, ByVal jp8 As Buffer) Implements GL10.glTexSubImage2D
             Me.glTexSubImage2D(jp0, jp1, jp2, jp3, jp4, jp5, jp6, jp7, jp8)
         End Sub
 
         Private Sub jimpl_GL10_glTranslatef_121(ByVal jp0 As Single, ByVal jp1 As Single, ByVal jp2 As Single) Implements GL10.glTranslatef
             Me.glTranslatef(jp0, jp1, jp2)
-        End Sub
-
-        Private Sub jimpl_GL10_glTranslatex_122(ByVal jp0 As Integer, ByVal jp1 As Integer, ByVal jp2 As Integer) Implements GL10.glTranslatex
-            Throw New JUnsupportedOperationException()
         End Sub
 
         Private Sub jimpl_GL10_glVertexPointer_123(ByVal jp0 As Integer, ByVal jp1 As Integer, ByVal jp2 As Integer, ByVal jp3 As Buffer) Implements GL10.glVertexPointer

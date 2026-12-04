@@ -30,8 +30,8 @@ Namespace AllBinary
         End Sub
     
 
-        Public Sub New(ByVal categoryPropertiesInterface As CategoryPropertiesInterface)
-            MyBase.New(categoryPropertiesInterface)
+        Public Sub New(ByVal categoryPropertiesInterface_ As CategoryPropertiesInterface)
+            MyBase.New(categoryPropertiesInterface_)
             Me.jfields_CategoryPropertiesValidationView()
         
         End Sub
@@ -67,7 +67,7 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Function toValidationInfoNode(ByVal document As Document) As Node
+        Public Overridable Overloads Function toValidationInfoNode(ByVal document_ As Document) As Node
         Return Nothing
         End Function
 

@@ -29,8 +29,8 @@ Namespace AllBinary
         End Sub
     
 
-        Public Sub New(ByVal currentPoints As Integer()()(), ByVal basicColor As BasicColor, ByVal animationBehavior As AnimationBehavior)
-            MyBase.New(currentPoints, basicColor, animationBehavior)
+        Public Sub New(ByVal currentPoints As Integer()()(), ByVal basicColor_ As BasicColor, ByVal animationBehavior_ As AnimationBehavior)
+            MyBase.New(currentPoints, basicColor_, animationBehavior_)
             Me.jfields_TimedVectorAnimation()
         
         End Sub

@@ -36,23 +36,23 @@ Namespace AllBinary
 
         Public Sub New()
             Me.jfields_GenericOperatingSystem()
-        Dim systemProperties As SystemProperties = SystemProperties.getInstance()
-        Dim stringValidationUtil As StringValidationUtil = StringValidationUtil.getInstance()
+        Dim systemProperties_ As SystemProperties = SystemProperties.getInstance()
+        Dim stringValidationUtil_ As StringValidationUtil = StringValidationUtil.getInstance()
         Dim EMPTY_STRING As String = StringUtil.getInstance().f_EMPTY_STRING
-        If stringValidationUtil.isEmpty(systemProperties.getName()) Then
+        If stringValidationUtil_.isEmpty(systemProperties_.getName()) Then
             Me.f_osName = EMPTY_STRING
         Else
-            Me.f_osName = systemProperties.getName()
+            Me.f_osName = systemProperties_.getName()
         End If
-        If stringValidationUtil.isEmpty(systemProperties.getArch()) Then
+        If stringValidationUtil_.isEmpty(systemProperties_.getArch()) Then
             Me.f_osArch = EMPTY_STRING
         Else
-            Me.f_osArch = systemProperties.getArch()
+            Me.f_osArch = systemProperties_.getArch()
         End If
-        If stringValidationUtil.isEmpty(systemProperties.getVersion()) Then
+        If stringValidationUtil_.isEmpty(systemProperties_.getVersion()) Then
             Me.f_osVersion = EMPTY_STRING
         Else
-            Me.f_osVersion = systemProperties.getVersion()
+            Me.f_osVersion = systemProperties_.getVersion()
         End If
         End Sub
     

@@ -34,9 +34,9 @@ Namespace AllBinary
         End Sub
     
 
-        Public Sub New(ByVal transformInfoInterface As TransformInfoInterface)
+        Public Sub New(ByVal transformInfoInterface_ As TransformInfoInterface)
             Me.jfields_AbTransformer()
-        Me.f_transformInfoInterface = transformInfoInterface
+        Me.f_transformInfoInterface = transformInfoInterface_
         End Sub
     
 
@@ -45,8 +45,8 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Sub setInputStream(ByVal inputStream As InputStream)
-        Me.f_inputStream = inputStream
+        Public Overridable Overloads Sub setInputStream(ByVal inputStream_ As InputStream)
+        Me.f_inputStream = inputStream_
         End Sub
     
 
@@ -82,8 +82,8 @@ Namespace AllBinary
             If LogConfigTypes.f_LOGGING.contains(LogConfigTypeFactory.getInstance().f_XSLLOGGING) Then
                 Me.f_logUtil.putF("translated xml: " & JR.str(result), Me, "translate(String xmlDocumentStr)")
             End If
-            Dim transformInfoObjectConfigGeneratorInterface As TransformInfoObjectConfigGenerator = TransformInfoObjectConfigGeneratorFactory.getInstance().getInstance(Me.getTransformInfoInterface())
-            Return transformInfoObjectConfigGeneratorInterface.process(result)
+            Dim transformInfoObjectConfigGeneratorInterface_ As TransformInfoObjectConfigGenerator = TransformInfoObjectConfigGeneratorFactory.getInstance().getInstance(Me.getTransformInfoInterface())
+            Return transformInfoObjectConfigGeneratorInterface_.process(result)
         Catch jex1 As System.Exception
             Dim jt1 As Object = JR.throwable(jex1)
             If TypeOf jt1 Is JException Then

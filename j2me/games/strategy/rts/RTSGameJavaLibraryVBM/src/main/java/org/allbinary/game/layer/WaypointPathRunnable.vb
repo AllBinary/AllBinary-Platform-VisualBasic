@@ -38,19 +38,19 @@ Namespace AllBinary
         Try
             Me.f_pathFindingLayer.getWaypointRunnableLogHelper().start(Me.f_pathFindingLayer)
             Dim waypointBehavior As WaypointBehaviorBase = Me.f_pathFindingLayer.getWaypointBehavior()
-            Dim geographicMapCellPosition As GeographicMapCellPosition = Me.f_pathFindingLayer.getCurrentGeographicMapCellPosition()
-            If geographicMapCellPosition Is Nothing Then
+            Dim geographicMapCellPosition_ As GeographicMapCellPosition = Me.f_pathFindingLayer.getCurrentGeographicMapCellPosition()
+            If geographicMapCellPosition_ Is Nothing Then
                 Throw JR.toThrow(New JException("Should never be running here"))
             End If
-            waypointBehavior.setWaypointPathsList(Me.f_targetPathFindingLayer.getWaypointBehavior().getWaypoint().getPathsListRunnable(geographicMapCellPosition))
+            waypointBehavior.setWaypointPathsList(Me.f_targetPathFindingLayer.getWaypointBehavior().getWaypoint().getPathsListRunnable(geographicMapCellPosition_))
             Me.f_pathFindingLayer.getWaypointRunnableLogHelper().[end](Me.f_pathFindingLayer)
             Thread.sleep((CLng(15)) + (Me.f_priorityP * 2))
         Catch jex1 As System.Exception
             Dim jt1 As Object = JR.throwable(jex1)
             If TypeOf jt1 Is JException Then
                 Dim e As JException = jt1
-            Dim commonStrings As CommonStrings = CommonStrings.getInstance()
-            Me.f_logUtil.put(commonStrings.f_EXCEPTION, Me, commonStrings.f_RUN, e)
+            Dim commonStrings_ As CommonStrings = CommonStrings.getInstance()
+            Me.f_logUtil.put(commonStrings_.f_EXCEPTION, Me, commonStrings_.f_RUN, e)
             Me.setRunning(False)
             Else
                 Throw

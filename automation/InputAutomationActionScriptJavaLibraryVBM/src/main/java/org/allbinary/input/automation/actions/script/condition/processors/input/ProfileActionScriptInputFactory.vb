@@ -27,16 +27,16 @@ Namespace AllBinary
         End Sub
     
 
-        Public Shared Overloads Function getInstance(ByVal node As Node) As ProfileActionScriptInputInterface
-        Dim profileActionScriptInputInterface As ProfileActionScriptInputInterface = Nothing
-        If DomSearchHelper.getNodeNoThrow(KeyboardActionScriptInputData.f_NAME, node.getChildNodes()) IsNot Nothing Then
-            profileActionScriptInputInterface = New KeyboardActionScriptInput(node)
-        ElseIf DomSearchHelper.getNodeNoThrow(MouseActionScriptInputData.f_NAME, node.getChildNodes()) IsNot Nothing Then
-            profileActionScriptInputInterface = New MouseActionScriptInput(node)
+        Public Shared Overloads Function getInstance(ByVal node_ As Node) As ProfileActionScriptInputInterface
+        Dim profileActionScriptInputInterface_ As ProfileActionScriptInputInterface = Nothing
+        If DomSearchHelper.getNodeNoThrow(KeyboardActionScriptInputData.f_NAME, node_.getChildNodes()) IsNot Nothing Then
+            profileActionScriptInputInterface_ = New KeyboardActionScriptInput(node_)
+        ElseIf DomSearchHelper.getNodeNoThrow(MouseActionScriptInputData.f_NAME, node_.getChildNodes()) IsNot Nothing Then
+            profileActionScriptInputInterface_ = New MouseActionScriptInput(node_)
         Else
             Throw JR.toThrow(New JException("No Such ActionScript Input"))
         End If
-        Return profileActionScriptInputInterface
+        Return profileActionScriptInputInterface_
         End Function
     End Class
 

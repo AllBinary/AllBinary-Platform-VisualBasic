@@ -25,8 +25,8 @@ Namespace AllBinary
         Public f_animationInterfaceArray As RotationAnimation()
     
 
-        Public Sub New(ByVal animationInterfaceArray As RotationAnimation(), ByVal animationBehavior As AnimationBehavior)
-            MyBase.New(AngleInfo.getInstance(AngleFactory.getInstance().f_QUARTER_TOTAL_ANGLE), CircularIndexUtil.createInstance(4), animationBehavior)
+        Public Sub New(ByVal animationInterfaceArray As RotationAnimation(), ByVal animationBehavior_ As AnimationBehavior)
+            MyBase.New(AngleInfo.getInstance(AngleFactory.getInstance().f_QUARTER_TOTAL_ANGLE), CircularIndexUtil.createInstance(4), animationBehavior_)
         
         Me.f_animationInterfaceArray = animationInterfaceArray
         End Sub
@@ -116,11 +116,11 @@ Namespace AllBinary
         End Function
     
 
-        Public Overloads Overrides Sub paintXY(ByVal graphics As Graphics, ByVal x As Integer, ByVal y As Integer)
+        Public Overloads Overrides Sub paintXY(ByVal graphics_ As Graphics, ByVal x As Integer, ByVal y As Integer)
         If True Then
         Dim index As Integer = Me.f_animationInterfaceArray.Length
         Do While (JR.preDec(index)) >= 0
-            Me.f_animationInterfaceArray(index).paintXY(graphics, x, y)
+            Me.f_animationInterfaceArray(index).paintXY(graphics_, x, y)
         jcontinue6:
         Loop
         End If
@@ -128,11 +128,11 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overloads Overrides Sub paintThreedXYZ(ByVal graphics As Graphics, ByVal x As Integer, ByVal y As Integer, ByVal z As Integer)
+        Public Overloads Overrides Sub paintThreedXYZ(ByVal graphics_ As Graphics, ByVal x As Integer, ByVal y As Integer, ByVal z As Integer)
         If True Then
         Dim index As Integer = Me.f_animationInterfaceArray.Length
         Do While (JR.preDec(index)) >= 0
-            Me.f_animationInterfaceArray(index).paintThreedXYZ(graphics, x, y, z)
+            Me.f_animationInterfaceArray(index).paintThreedXYZ(graphics_, x, y, z)
         jcontinue7:
         Loop
         End If
@@ -140,11 +140,11 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overloads Overrides Sub setFrameByDirection(ByVal direction As Direction)
+        Public Overloads Overrides Sub setFrameByDirection(ByVal direction_ As Direction)
         If True Then
         Dim index As Integer = Me.f_animationInterfaceArray.Length
         Do While (JR.preDec(index)) >= 0
-            Me.f_animationInterfaceArray(index).setFrameByDirection(direction)
+            Me.f_animationInterfaceArray(index).setFrameByDirection(direction_)
         jcontinue8:
         Loop
         End If
@@ -152,11 +152,11 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overloads Overrides Sub setFrameToAngle(ByVal angle As Angle)
+        Public Overloads Overrides Sub setFrameToAngle(ByVal angle_ As Angle)
         If True Then
         Dim index As Integer = Me.f_animationInterfaceArray.Length
         Do While (JR.preDec(index)) >= 0
-            Me.f_animationInterfaceArray(index).setFrameToAngle(angle)
+            Me.f_animationInterfaceArray(index).setFrameToAngle(angle_)
         jcontinue9:
         Loop
         End If
@@ -169,11 +169,11 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overloads Overrides Sub adjustFrame(ByVal angle As Short)
+        Public Overloads Overrides Sub adjustFrame(ByVal angle_ As Short)
         If True Then
         Dim index As Integer = Me.f_animationInterfaceArray.Length
         Do While (JR.preDec(index)) >= 0
-            Me.f_animationInterfaceArray(index).adjustFrame(angle)
+            Me.f_animationInterfaceArray(index).adjustFrame(angle_)
         jcontinue10:
         Loop
         End If
@@ -196,11 +196,11 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overloads Overrides Sub [set](ByVal gl As GL)
+        Public Overloads Overrides Sub [set](ByVal gl_ As GL)
         If True Then
         Dim index As Integer = Me.f_animationInterfaceArray.Length
         Do While (JR.preDec(index)) >= 0
-            Me.f_animationInterfaceArray(index).[set](gl)
+            Me.f_animationInterfaceArray(index).[set](gl_)
         jcontinue11:
         Loop
         End If

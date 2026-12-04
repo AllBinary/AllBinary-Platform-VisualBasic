@@ -38,9 +38,9 @@ Namespace AllBinary
         End Function
     
 
-        Public Overloads Overrides Sub process(ByVal eventObject As AllBinaryEventObject, ByVal eventListenerInterface As EventListenerInterface)
-        Dim buildingEventListenerInterface As BuildingEventListenerInterface = (CType(eventListenerInterface, BuildingEventListenerInterface))
-        buildingEventListenerInterface.onBuildingEvent(CType(eventObject, RTSLayerEvent))
+        Public Overloads Overrides Sub process(ByVal eventObject As AllBinaryEventObject, ByVal eventListenerInterface_ As EventListenerInterface)
+        Dim buildingEventListenerInterface_ As BuildingEventListenerInterface = (CType(eventListenerInterface_, BuildingEventListenerInterface))
+        buildingEventListenerInterface_.onBuildingEvent(CType(eventObject, RTSLayerEvent))
         End Sub
     End Class
 

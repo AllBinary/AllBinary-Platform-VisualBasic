@@ -44,8 +44,8 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Sub add(ByVal gameKeyCompleteMotionGestureInputEvent As GameKeyCompleteMotionGestureInputEvent)
-        Me.f_eventList.add(gameKeyCompleteMotionGestureInputEvent)
+        Public Overridable Overloads Sub add(ByVal gameKeyCompleteMotionGestureInputEvent_ As GameKeyCompleteMotionGestureInputEvent)
+        Me.f_eventList.add(gameKeyCompleteMotionGestureInputEvent_)
         End Sub
     
 
@@ -54,8 +54,8 @@ Namespace AllBinary
         If True Then
         Dim index As Integer = Me.f_eventList.size() - 1
         Do While index >= 0
-            Dim gameKeyCompleteMotionGestureInputEvent As GameKeyCompleteMotionGestureInputEvent = CType(Me.f_eventList.f_objectArray(index), GameKeyCompleteMotionGestureInputEvent)
-            gameKeyCompleteMotionGestureInputEvent.update()
+            Dim gameKeyCompleteMotionGestureInputEvent_ As GameKeyCompleteMotionGestureInputEvent = CType(Me.f_eventList.f_objectArray(index), GameKeyCompleteMotionGestureInputEvent)
+            gameKeyCompleteMotionGestureInputEvent_.update()
         jcontinue1:
             index -= 1
         Loop

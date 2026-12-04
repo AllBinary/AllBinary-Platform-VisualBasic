@@ -25,18 +25,18 @@ Namespace AllBinary
         Public f_timeLastModified As TimeLastModified
     
 
-        Public Sub New(ByVal timeLastModified As TimeLastModified)
-        Me.setTimeLastModified(timeLastModified)
+        Public Sub New(ByVal timeLastModified_ As TimeLastModified)
+        Me.setTimeLastModified(timeLastModified_)
         End Sub
     
 
-        Public Sub New(ByVal node As Node)
-        Me.setTimeLastModified(New TimeLastModified(DomNodeHelper.getTextNodeValue(node)))
+        Public Sub New(ByVal node_ As Node)
+        Me.setTimeLastModified(New TimeLastModified(DomNodeHelper.getTextNodeValue(node_)))
         End Sub
     
 
-        Public Overridable Overloads Function toXmlNode(ByVal document As Document) As Node
-        Return ModDomHelper.createTextNode(document, EntryData.getInstance().f_TIMECREATED, JR.toString(Me.getTimeLastModified()))
+        Public Overridable Overloads Function toXmlNode(ByVal document_ As Document) As Node
+        Return ModDomHelper.createTextNode(document_, EntryData.getInstance().f_TIMECREATED, JR.toString(Me.getTimeLastModified()))
         End Function
     
 
@@ -45,8 +45,8 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Sub setTimeLastModified(ByVal timeLastModified As TimeLastModified)
-        Me.f_timeLastModified = timeLastModified
+        Public Overridable Overloads Sub setTimeLastModified(ByVal timeLastModified_ As TimeLastModified)
+        Me.f_timeLastModified = timeLastModified_
         End Sub
 
         Private Function jimpl_DomNodeInterface_toXmlNode_1(ByVal jp0 As Document) As Node Implements DomNodeInterface.toXmlNode

@@ -46,13 +46,13 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Function getService(ByVal bundle As Bundle, ByVal registration As ServiceRegistration) As Object
+        Public Overridable Overloads Function getService(ByVal bundle_ As Bundle, ByVal registration As ServiceRegistration) As Object
         Me.f_logUtil.putF(Me.f_commonStrings.f_START, Me, "getService")
         Return InputAutomationJFrame.getInstance()
         End Function
     
 
-        Public Overridable Overloads Sub ungetService(ByVal bundle As Bundle, ByVal registration As ServiceRegistration, ByVal service As Object)
+        Public Overridable Overloads Sub ungetService(ByVal bundle_ As Bundle, ByVal registration As ServiceRegistration, ByVal service As Object)
         End Sub
     End Class
 

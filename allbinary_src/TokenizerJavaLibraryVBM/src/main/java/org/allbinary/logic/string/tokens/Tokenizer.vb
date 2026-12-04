@@ -48,16 +48,16 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Function getInsideSep(ByVal [string] As String) As BasicArrayList
+        Public Overridable Overloads Function getInsideSep(ByVal string_ As String) As BasicArrayList
         Dim tokenList As BasicArrayList = New BasicArrayListD()
         Dim index As Integer = 0
-        Dim size As Integer = JString.length([string])
+        Dim size As Integer = JString.length(string_)
         Do While index < size
-            index = JString.indexOf([string], Me.f_sep, index)
+            index = JString.indexOf(string_, Me.f_sep, index)
             If index <> (-1) Then
-                Dim [end] As Integer = JString.indexOf([string], Me.f_endSep, index + JString.length(Me.f_sep))
+                Dim [end] As Integer = JString.indexOf(string_, Me.f_endSep, index + JString.length(Me.f_sep))
                 If [end] <> (-1) Then
-                    tokenList.add(JString.substring([string], index + JString.length(Me.f_sep), [end] - (JString.length(Me.f_endSep) - 1)))
+                    tokenList.add(JString.substring(string_, index + JString.length(Me.f_sep), [end] - (JString.length(Me.f_endSep) - 1)))
                     index = [end] + JString.length(Me.f_endSep)
                 Else
                 End If
@@ -71,16 +71,16 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Function getTokensFromString(ByVal [string] As String, ByVal tokenVector As BasicArrayList) As BasicArrayList
+        Public Overridable Overloads Function getTokensFromString(ByVal string_ As String, ByVal tokenVector As BasicArrayList) As BasicArrayList
         Dim index As Integer = 0
         Dim [end] As Integer = 0
-        Do While index < JString.length([string])
-            [end] = JString.indexOf([string], Me.f_sep, index)
+        Do While index < JString.length(string_)
+            [end] = JString.indexOf(string_, Me.f_sep, index)
             If [end] <> (-1) Then
-                tokenVector.add(JString.substring([string], index, [end]))
+                tokenVector.add(JString.substring(string_, index, [end]))
                 index = [end] + JString.length(Me.f_sep)
             Else
-                tokenVector.add(JString.substring([string], index, JString.length([string])))
+                tokenVector.add(JString.substring(string_, index, JString.length(string_)))
                 GoTo jbreak2
             End If
         jcontinue2:
@@ -92,16 +92,16 @@ Namespace AllBinary
 
         Public Overridable Overloads Function getTokens(ByVal stringVector As BasicArrayList) As ABHashtable
         Dim tokenHashtable As ABHashtable = StdUtil.getInstance().createHashtable()
-        Dim [string] As String = StringUtil.getInstance().f_EMPTY_STRING
+        Dim string_ As String = StringUtil.getInstance().f_EMPTY_STRING
         Dim [end] As Integer = 0
         Dim size As Integer = stringVector.size()
         If True Then
         Dim index As Integer = 0
         Do While index < size
-            [string] = CType(stringVector.f_objectArray(index), String)
-            [end] = JString.indexOf([string], Me.f_sep)
+            string_ = CType(stringVector.f_objectArray(index), String)
+            [end] = JString.indexOf(string_, Me.f_sep)
             If [end] >= 0 Then
-                tokenHashtable.put(JString.substring([string], 0, [end]), JString.substring([string], [end] + 1, JString.length([string])))
+                tokenHashtable.put(JString.substring(string_, 0, [end]), JString.substring(string_, [end] + 1, JString.length(string_)))
             End If
         jcontinue3:
             index += 1

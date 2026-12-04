@@ -47,8 +47,8 @@ Namespace AllBinary
         Try
             Dim anyType As Object = New PaymentHelperFactory().getInstance(Me.getPropertiesHashMap(), Me.f_pageContext)
             Dim addressHelperClass As String = JR.getClass(anyType)
-            Dim method As Method = addressHelperClass.getMethod("select", Nothing)
-            Dim result As String = CType(method.invoke(anyType, Nothing), String)
+            Dim method_ As Method = addressHelperClass.getMethod("select", Nothing)
+            Dim result As String = CType(method_.invoke(anyType, Nothing), String)
             Return result
         Catch jex1 As System.Exception
             Dim jt1 As Object = JR.throwable(jex1)

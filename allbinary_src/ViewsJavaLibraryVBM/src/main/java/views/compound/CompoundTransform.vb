@@ -31,8 +31,8 @@ Namespace AllBinary
         End Sub
     
 
-        Public Sub New(ByVal transformInfoInterface As TransformInfoInterface)
-            MyBase.New(transformInfoInterface)
+        Public Sub New(ByVal transformInfoInterface_ As TransformInfoInterface)
+            MyBase.New(transformInfoInterface_)
             Me.jfields_CompoundTransform()
         
         Me.setURIResolver(CType(New StoreUriResolver(Me.getTransformInfoInterface(), CType(Me.getURIResolver(), BasicUriResolver)), URIResolver))

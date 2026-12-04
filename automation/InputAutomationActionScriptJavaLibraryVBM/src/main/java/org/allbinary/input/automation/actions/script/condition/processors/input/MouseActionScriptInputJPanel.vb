@@ -49,11 +49,11 @@ Namespace AllBinary
         End Sub
     
 
-        Public Sub New(ByVal mouseActionScriptInputInterface As MouseActionScriptInputInterface)
+        Public Sub New(ByVal mouseActionScriptInputInterface_ As MouseActionScriptInputInterface)
             Me.jfields_MouseActionScriptInputJPanel()
-        Me.f_logUtil.putF(JR.str(CommonLabels.getInstance().f_START) & JR.str(mouseActionScriptInputInterface), Me, Me.f_commonStrings.f_CONSTRUCTOR)
+        Me.f_logUtil.putF(JR.str(CommonLabels.getInstance().f_START) & JR.str(mouseActionScriptInputInterface_), Me, Me.f_commonStrings.f_CONSTRUCTOR)
         Me.initComponents()
-        Me.f_mouseActionScriptInputInterface = mouseActionScriptInputInterface
+        Me.f_mouseActionScriptInputInterface = mouseActionScriptInputInterface_
         Dim defaultComboBoxModel As DefaultComboBoxModel = New DefaultComboBoxModel()
         defaultComboBoxModel.addElement(TempInputRobotNames.f_LOW_NAME)
         defaultComboBoxModel.addElement(TempInputRobotNames.f_SYS_NAME)
@@ -186,10 +186,10 @@ Namespace AllBinary
         Me.f_mouseActionJButton.setText("Edit")
         Me.f_mouseActionJButton.addActionListener(New MouseActionScriptInputJPanel_jAnon3(Me))
         Me.f_jLabel1.setText("Mouse:")
-        Dim layout As GroupLayout = New GroupLayout(Me)
-        Me.setLayout(layout)
-        layout.setHorizontalGroup(layout.createParallelGroup(GroupLayout.f_Alignment.f_LEADING).addGroup(layout.createSequentialGroup().addComponent(Me.f_jLabel1).addPreferredGap(LayoutStyle.f_ComponentPlacement.f_RELATED, 36, JShort.f_MAX_VALUE).addComponent(Me.f_mouseActionJButton)))
-        layout.setVerticalGroup(layout.createParallelGroup(GroupLayout.f_Alignment.f_LEADING).addGroup(layout.createParallelGroup(GroupLayout.f_Alignment.f_BASELINE).addComponent(Me.f_jLabel1).addComponent(Me.f_mouseActionJButton)))
+        Dim layout_ As GroupLayout = New GroupLayout(Me)
+        Me.setLayout(layout_)
+        layout_.setHorizontalGroup(layout_.createParallelGroup(GroupLayout.f_Alignment.f_LEADING).addGroup(layout_.createSequentialGroup().addComponent(Me.f_jLabel1).addPreferredGap(LayoutStyle.f_ComponentPlacement.f_RELATED, 36, JShort.f_MAX_VALUE).addComponent(Me.f_mouseActionJButton)))
+        layout_.setVerticalGroup(layout_.createParallelGroup(GroupLayout.f_Alignment.f_LEADING).addGroup(layout_.createParallelGroup(GroupLayout.f_Alignment.f_BASELINE).addComponent(Me.f_jLabel1).addComponent(Me.f_mouseActionJButton)))
         End Sub
     
 

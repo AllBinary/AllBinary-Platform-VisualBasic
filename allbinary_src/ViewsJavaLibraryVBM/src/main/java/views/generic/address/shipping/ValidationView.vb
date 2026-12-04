@@ -25,8 +25,8 @@ Namespace AllBinary
         Implements ValidationComponentInterface
     
 
-        Public Sub New(ByVal transformInfoInterface As TransformInfoInterface)
-            MyBase.New(transformInfoInterface)
+        Public Sub New(ByVal transformInfoInterface_ As TransformInfoInterface)
+            MyBase.New(transformInfoInterface_)
         
         End Sub
     
@@ -41,9 +41,9 @@ Namespace AllBinary
         If True Then
         Dim index As Integer = 0
         Do While index < size
-            Dim streetAddress As StreetAddress = CType(Me.f_streetAddressList.[get](index), StreetAddress)
-            If JR.same(streetAddress.isValid(), False) Then
-                Me.f_streetAddressList.remove(streetAddress)
+            Dim streetAddress_ As StreetAddress = CType(Me.f_streetAddressList.[get](index), StreetAddress)
+            If JR.same(streetAddress_.isValid(), False) Then
+                Me.f_streetAddressList.remove(streetAddress_)
             End If
         jcontinue1:
             index += 1
@@ -67,7 +67,7 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Function toValidationInfoNode(ByVal document As Document) As Node
+        Public Overridable Overloads Function toValidationInfoNode(ByVal document_ As Document) As Node
         Return Nothing
         End Function
     

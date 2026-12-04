@@ -42,41 +42,41 @@ Namespace AllBinary
         End Sub
     
 
-        Public Sub New(ByVal rectangle As Rectangle, ByVal backgroundBasicColor As BasicColor, ByVal foregroundBasicColor As BasicColor)
+        Public Sub New(ByVal rectangle_ As Rectangle, ByVal backgroundBasicColor As BasicColor, ByVal foregroundBasicColor As BasicColor)
             Me.jfields_BasicPopupMenuPaintable()
         Me.f_foregroundBasicColor = foregroundBasicColor
         Me.f_label = BasicPopupMenuPaintable.f_NAME
-        Me.f_rectangle = rectangle
+        Me.f_rectangle = rectangle_
         If J2MEUtil.isJ2ME() OrElse J2MEUtil.isHTML() Then
             Me.f_animationInterface = NullAnimationFactory.getFactoryInstance().getInstance(0)
         Else
             Me.f_animationInterface = New RectangleFilledAnimation(Me.f_rectangle.getWidth(), Me.f_rectangle.getHeight(), BasicColorFactory.getInstance().f_TRANSPARENT_GREY)
         End If
-        Me.init(rectangle)
+        Me.init(rectangle_)
         End Sub
     
 
-        Public Overridable Overloads Sub updateMeasurement(ByVal graphics As Graphics)
-        Dim font As Font = graphics.getFont()
-        Dim features As Features = Features.getInstance()
-        Dim isOpenGL As Boolean = features.isDefault(OpenGLFeatureFactory.getInstance().f_OPENGL)
-        Me.f_drawStringUtil.updateMeasurement(graphics, Me.f_label)
+        Public Overridable Overloads Sub updateMeasurement(ByVal graphics_ As Graphics)
+        Dim font_ As Font = graphics_.getFont()
+        Dim features_ As Features = Features.getInstance()
+        Dim isOpenGL As Boolean = features_.isDefault(OpenGLFeatureFactory.getInstance().f_OPENGL)
+        Me.f_drawStringUtil.updateMeasurement(graphics_, Me.f_label)
         Dim BORDER As Integer = 0
         If J2MEUtil.isHTML() OrElse isOpenGL Then
-            BORDER = MyFontProcessor.defaultCharWidth(font) \ 2
+            BORDER = MyFontProcessor.defaultCharWidth(font_) \ 2
         ElseIf (AndroidUtil.isAndroid() OrElse J2MEUtil.isJ2SE()) OrElse SWTUtil.f_isSWT Then
-            BORDER = MyFontProcessor.defaultCharWidth(font)
+            BORDER = MyFontProcessor.defaultCharWidth(font_)
         Else
-            BORDER = MyFontProcessor.defaultCharWidth(font) * 2
+            BORDER = MyFontProcessor.defaultCharWidth(font_) * 2
         End If
         Me.f_BORDER = BORDER
-        Me.f_heightOffset = Me.f_rectangle.getHeight() - (font.getHeight() * JString.length(BasicPopupMenuPaintable.f_NAME))
+        Me.f_heightOffset = Me.f_rectangle.getHeight() - (font_.getHeight() * JString.length(BasicPopupMenuPaintable.f_NAME))
         If OpenGLFeatureUtil.getInstance().isAnyThreed() Then
-            Me.f_heightOffset = Me.f_heightOffset - (font.getHeight() + 2)
+            Me.f_heightOffset = Me.f_heightOffset - (font_.getHeight() + 2)
             If AndroidUtil.isAndroid() Then
-                Me.f_heightOffset = font.getHeight()
+                Me.f_heightOffset = font_.getHeight()
             Else
-                Me.f_heightOffset = Me.f_heightOffset - (font.getHeight() + 2)
+                Me.f_heightOffset = Me.f_heightOffset - (font_.getHeight() + 2)
             End If
         End If
         Me.f_offset = (Me.f_heightOffset >> 1) + (If(SWTJOGLProcessor.getInstance().isJOGL(), 4, 0))
@@ -84,30 +84,30 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Sub init(ByVal rectangle As Rectangle)
-        Me.f_rectangle = rectangle
+        Public Overridable Overloads Sub init(ByVal rectangle_ As Rectangle)
+        Me.f_rectangle = rectangle_
         Dim width As Integer = Me.f_rectangle.getWidth()
         Dim height As Integer = Me.f_rectangle.getHeight()
         If J2MEUtil.isJ2ME() OrElse J2MEUtil.isHTML() Then
         Else
-            Dim rectangleFilledAnimation As RectangleFilledAnimation = CType(Me.f_animationInterface, RectangleFilledAnimation)
-            rectangleFilledAnimation.setWidth(width)
-            rectangleFilledAnimation.setHeight(height)
+            Dim rectangleFilledAnimation_ As RectangleFilledAnimation = CType(Me.f_animationInterface, RectangleFilledAnimation)
+            rectangleFilledAnimation_.setWidth(width)
+            rectangleFilledAnimation_.setHeight(height)
         End If
         End Sub
     
 
-        Public Overloads Overrides Sub paint(ByVal graphics As Graphics)
-        Me.f_myFontProcessor.process(graphics)
+        Public Overloads Overrides Sub paint(ByVal graphics_ As Graphics)
+        Me.f_myFontProcessor.process(graphics_)
         Dim point As GPoint = Me.f_rectangle.getPoint()
         Dim x As Integer = point.getX()
         Dim y As Integer = point.getY()
         Dim width As Integer = Me.f_rectangle.getWidth()
         Dim height As Integer = Me.f_rectangle.getHeight()
-        Me.f_animationInterface.paintXY(graphics, x, y)
-        Me.f_basicSetColorUtil.setBasicColorP(graphics, Me.f_foregroundBasicColor)
-        Me.f_drawStringUtil.paintVerticle(graphics, Me.f_label, x + Me.f_BORDER, y + Me.f_offset, 0)
-        graphics.drawRect(x, y, width, height)
+        Me.f_animationInterface.paintXY(graphics_, x, y)
+        Me.f_basicSetColorUtil.setBasicColorP(graphics_, Me.f_foregroundBasicColor)
+        Me.f_drawStringUtil.paintVerticle(graphics_, Me.f_label, x + Me.f_BORDER, y + Me.f_offset, 0)
+        graphics_.drawRect(x, y, width, height)
         End Sub
 
         Private Sub jimpl_UpdateMyFontInterface_updateMeasurement_1(ByVal jp0 As Graphics) Implements UpdateMyFontInterface.updateMeasurement

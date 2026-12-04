@@ -50,21 +50,21 @@ Namespace AllBinary
         End Sub
     
 
-        Public Sub New(ByVal storeFrontInterface As StoreFrontInterface, ByVal itemInterface As ItemInterface)
+        Public Sub New(ByVal storeFrontInterface_ As StoreFrontInterface, ByVal itemInterface_ As ItemInterface)
             Me.jfields_InventoryUploadMediaUtil()
-        Me.f_storeFrontInterface = storeFrontInterface
-        Me.f_itemInterface = itemInterface
+        Me.f_storeFrontInterface = storeFrontInterface_
+        Me.f_itemInterface = itemInterface_
         End Sub
     
 
-        Public Overridable Overloads Function saveFiles(ByVal byteArray As SByte(), ByVal fileName As String, ByVal mediaData As MediaData) As ItemInterface
+        Public Overridable Overloads Function saveFiles(ByVal byteArray As SByte(), ByVal fileName As String, ByVal mediaData_ As MediaData) As ItemInterface
         If LogConfigTypes.f_LOGGING.contains(LogConfigTypeFactory.getInstance().f_CATEGORY) Then
             Me.f_logUtil.putF("Start FileName: " & JR.str(fileName), Me, "saveFiles()")
         End If
         If StringValidationUtil.getInstance().isEmpty(fileName) Then
             Throw JR.toThrow(New JException("Image File Name Was Null"))
         End If
-        Dim fileUtil As FileUtil = FileUtil.getInstance()
+        Dim fileUtil_ As FileUtil = FileUtil.getInstance()
         Dim stringBuffer As StringMaker = New StringMaker()
         stringBuffer.append(URLGLOBALS.getWebappPath())
         stringBuffer.append(Me.f_storeFrontInterface.getCurrentHostNamePath())
@@ -78,19 +78,19 @@ Namespace AllBinary
         stringBuffer.append(fullPath)
         stringBuffer.append(fileName)
         stringBuffer.append(AbPathData.getInstance().f_EXTENSION_SEP)
-        stringBuffer.append(mediaData.getName())
+        stringBuffer.append(mediaData_.getName())
         Dim originalImageFile As AbFile = AbFile.createAbFile(JR.toString(stringBuffer))
         If LogConfigTypes.f_LOGGING.contains(LogConfigTypeFactory.getInstance().f_CATEGORY) Then
             Me.f_logUtil.putF("Saving Original Image: " & JR.str(originalImageFile), Me, "saveFiles()")
         End If
         originalImageFile.createNewFile()
-        fileUtil.write(New ByteArrayInputStream(byteArray), originalImageFile)
+        fileUtil_.write(New ByteArrayInputStream(byteArray), originalImageFile)
         Dim uploadMedia As UploadMediaSingleton = UploadMediaSingleton.getInstance()
-        Dim isMediaSupported As Boolean = uploadMedia.isWriterSupported(mediaData.getName()) OrElse uploadMedia.isReaderSupported(mediaData.getName())
+        Dim isMediaSupported As Boolean = uploadMedia.isWriterSupported(mediaData_.getName()) OrElse uploadMedia.isReaderSupported(mediaData_.getName())
         If LogConfigTypes.f_LOGGING.contains(LogConfigTypeFactory.getInstance().f_CATEGORY) Then
             stringBuffer.delete(0, stringBuffer.length())
             stringBuffer.append("Is Image Type: ")
-            stringBuffer.append(mediaData.getName())
+            stringBuffer.append(mediaData_.getName())
             stringBuffer.append(" supported: ")
             stringBuffer.appendboolean(isMediaSupported)
             Me.f_logUtil.putF(JR.toString(stringBuffer), Me, "saveFiles()")
@@ -98,13 +98,13 @@ Namespace AllBinary
         Dim defaultMediaData As MediaData = MediaData.getDefault()
         Me.setFileNames(fileName)
         If isMediaSupported Then
-            Dim isMediaResizable As Boolean = uploadMedia.isWriterMedia(mediaData.getName(), MediaTypeData.getInstance().f_RESIZABLE_MEDIA)
+            Dim isMediaResizable As Boolean = uploadMedia.isWriterMedia(mediaData_.getName(), MediaTypeData.getInstance().f_RESIZABLE_MEDIA)
             If LogConfigTypes.f_LOGGING.contains(LogConfigTypeFactory.getInstance().f_CATEGORY) Then
                 stringBuffer.delete(0, stringBuffer.length())
                 stringBuffer.append("Is ")
-                stringBuffer.append(JR.toString(mediaData))
+                stringBuffer.append(JR.toString(mediaData_))
                 stringBuffer.append(" Image Resize Supported:")
-                stringBuffer.appendboolean(uploadMedia.isSupported(mediaData.getName()))
+                stringBuffer.appendboolean(uploadMedia.isSupported(mediaData_.getName()))
                 stringBuffer.append(" WriterMedia: ")
                 stringBuffer.appendboolean(isMediaResizable)
                 Me.f_logUtil.putF(JR.toString(stringBuffer), Me, "saveFiles()")
@@ -113,17 +113,17 @@ Namespace AllBinary
                 If LogConfigTypes.f_LOGGING.contains(LogConfigTypeFactory.getInstance().f_CATEGORY) Then
                     Me.f_logUtil.putF("Saving Small Image: " & JR.str(Me.f_itemInterface.getSmallImage()), Me, "saveFiles()")
                 End If
-                Me.f_mediaUtil.saveImageFile(originalImageFile, Me.f_itemInterface.getSmallImage(), fullPath, mediaData, Me.f_SMALLWIDTH, Me.f_SMALLHEIGHT)
-                Me.f_mediaUtil.saveImageFile(originalImageFile, Me.f_itemInterface.getMediumImage(), fullPath, mediaData, Me.f_MEDIUMWIDTH, Me.f_MEDIUMHEIGHT)
-                Me.f_mediaUtil.saveImageFile(originalImageFile, Me.f_itemInterface.getLargeImage(), fullPath, mediaData, Me.f_LARGEWIDTH, Me.f_LARGEHEIGHT)
+                Me.f_mediaUtil.saveImageFile(originalImageFile, Me.f_itemInterface.getSmallImage(), fullPath, mediaData_, Me.f_SMALLWIDTH, Me.f_SMALLHEIGHT)
+                Me.f_mediaUtil.saveImageFile(originalImageFile, Me.f_itemInterface.getMediumImage(), fullPath, mediaData_, Me.f_MEDIUMWIDTH, Me.f_MEDIUMHEIGHT)
+                Me.f_mediaUtil.saveImageFile(originalImageFile, Me.f_itemInterface.getLargeImage(), fullPath, mediaData_, Me.f_LARGEWIDTH, Me.f_LARGEHEIGHT)
             Else
-                Dim isConvertable As Boolean = mediaData.isConvertableTo(defaultMediaData)
+                Dim isConvertable As Boolean = mediaData_.isConvertableTo(defaultMediaData)
                 If LogConfigTypes.f_LOGGING.contains(LogConfigTypeFactory.getInstance().f_CATEGORY) Then
                     stringBuffer.delete(0, stringBuffer.length())
                     stringBuffer.append("Converting: ")
                     stringBuffer.append(defaultMediaData.getName())
                     stringBuffer.append(" into ")
-                    stringBuffer.append(mediaData.getName())
+                    stringBuffer.append(mediaData_.getName())
                     stringBuffer.append(" if Convertable is it: ")
                     stringBuffer.appendboolean(isConvertable)
                     Me.f_logUtil.putF(JR.toString(stringBuffer), Me, "saveFiles()")
@@ -138,19 +138,19 @@ Namespace AllBinary
                 Else
                     Dim smallImageFile As AbFile = AbFile.createAbFile(Me.f_itemInterface.getSmallImage())
                     smallImageFile.createNewFile()
-                    fileUtil.write(New ByteArrayInputStream(byteArray), smallImageFile)
+                    fileUtil_.write(New ByteArrayInputStream(byteArray), smallImageFile)
                     Dim mediumImageFile As AbFile = AbFile.createAbFile(Me.f_itemInterface.getMediumImage())
                     smallImageFile.createNewFile()
-                    fileUtil.write(New ByteArrayInputStream(byteArray), mediumImageFile)
+                    fileUtil_.write(New ByteArrayInputStream(byteArray), mediumImageFile)
                     Dim largeImageFile As AbFile = AbFile.createAbFile(Me.f_itemInterface.getSmallImage())
                     largeImageFile.createNewFile()
-                    fileUtil.write(New ByteArrayInputStream(byteArray), largeImageFile)
+                    fileUtil_.write(New ByteArrayInputStream(byteArray), largeImageFile)
                 End If
             End If
         End If
         If LogConfigTypes.f_LOGGING.contains(LogConfigTypeFactory.getInstance().f_CATEGORY) Then
-            Dim commonStrings As CommonStrings = CommonStrings.getInstance()
-            Me.f_logUtil.putF(commonStrings.f_END, Me, "saveFiles()")
+            Dim commonStrings_ As CommonStrings = CommonStrings.getInstance()
+            Me.f_logUtil.putF(commonStrings_.f_END, Me, "saveFiles()")
         End If
         Return Me.f_itemInterface
         End Function

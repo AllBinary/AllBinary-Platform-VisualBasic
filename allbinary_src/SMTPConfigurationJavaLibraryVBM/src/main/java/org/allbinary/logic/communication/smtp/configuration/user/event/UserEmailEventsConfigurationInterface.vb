@@ -22,8 +22,8 @@ Namespace AllBinary
 
     Public Interface UserEmailEventsConfigurationInterface
         Overloads Function getEventConfigurationHashMap() As HashMap
-        Overloads Sub addUserEmailEventConfiguration(ByVal userEmailEventConfigurationInterface As UserEmailEventConfigurationInterface)
-        Overloads Function getEventListener(ByVal abeClientInformation As AbeClientInformationInterface, ByVal userEmailEventNameData As UserEmailEventNameData, ByVal userInterface As UserInterface) As UserEmailEventListenerInterface
+        Overloads Sub addUserEmailEventConfiguration(ByVal userEmailEventConfigurationInterface_ As UserEmailEventConfigurationInterface)
+        Overloads Function getEventListener(ByVal abeClientInformation As AbeClientInformationInterface, ByVal userEmailEventNameData_ As UserEmailEventNameData, ByVal userInterface_ As UserInterface) As UserEmailEventListenerInterface
     End Interface
 
 End Namespace

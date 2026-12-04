@@ -38,7 +38,7 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Sub onShakeEvent(ByVal shakeEvent As ShakeEvent)
+        Public Overridable Overloads Sub onShakeEvent(ByVal shakeEvent_ As ShakeEvent)
         End Sub
     
 

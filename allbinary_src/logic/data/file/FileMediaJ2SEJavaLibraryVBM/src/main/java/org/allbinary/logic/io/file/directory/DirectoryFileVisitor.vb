@@ -34,15 +34,15 @@ Namespace AllBinary
     
 
         Public Overridable Overloads Function visit(ByVal anyType As Object) As Object
-        Dim file As File = CType(anyType, File)
+        Dim file_ As File = CType(anyType, File)
         Dim index As Integer = 1
-        Dim aFile As File = file.getParentFile()
+        Dim aFile As File = file_.getParentFile()
         Do While (JR.assign(aFile, aFile.getParentFile())) IsNot Nothing
             index += 1
         jcontinue1:
         Loop
         jbreak1:
-        If file.isDirectory() AndAlso (index < 5) Then
+        If file_.isDirectory() AndAlso (index < 5) Then
             Return True
         End If
         Return False

@@ -37,20 +37,20 @@ Namespace AllBinary
         End Sub
     
 
-        Public Sub New(ByVal motionRectangleConstraintsInterface As MotionRectangleConstraintsInterface)
+        Public Sub New(ByVal motionRectangleConstraintsInterface_ As MotionRectangleConstraintsInterface)
             Me.jfields_MotionRectanglesWorker()
-        Me.f_motionRectangleConstraintsInterface = motionRectangleConstraintsInterface
+        Me.f_motionRectangleConstraintsInterface = motionRectangleConstraintsInterface_
         End Sub
     
 
-        Public Overridable Overloads Sub onImageComparisonResultsEvent(ByVal imageComparisonResultsEvent As ImageComparisonResultsEvent)
-        Me.f_imageComparisonInfoVector.add(imageComparisonResultsEvent)
+        Public Overridable Overloads Sub onImageComparisonResultsEvent(ByVal imageComparisonResultsEvent_ As ImageComparisonResultsEvent)
+        Me.f_imageComparisonInfoVector.add(imageComparisonResultsEvent_)
         Me.run()
         End Sub
     
 
-        Public Overridable Overloads Sub onEvent(ByVal allBinaryEventObject As AllBinaryEventObject)
-        Me.onImageComparisonResultsEvent(CType(allBinaryEventObject, ImageComparisonResultsEvent))
+        Public Overridable Overloads Sub onEvent(ByVal allBinaryEventObject_ As AllBinaryEventObject)
+        Me.onImageComparisonResultsEvent(CType(allBinaryEventObject_, ImageComparisonResultsEvent))
         End Sub
     
 
@@ -70,18 +70,18 @@ Namespace AllBinary
             Me.setRunning(True)
             Dim timeHelper As TimeDelayHelper = New TimeDelayHelper(1000)
             timeHelper.setStartTimeTNT()
-            Dim imageComparisonResultsEvent As ImageComparisonResultsEvent = CType(Me.f_imageComparisonInfoVector.[get](0), ImageComparisonResultsEvent)
-            Dim imageComparisonInfo As ImageComparisonResult = CType(imageComparisonResultsEvent.getImageComparisonResult(), ImageComparisonResult)
+            Dim imageComparisonResultsEvent_ As ImageComparisonResultsEvent = CType(Me.f_imageComparisonInfoVector.[get](0), ImageComparisonResultsEvent)
+            Dim imageComparisonInfo As ImageComparisonResult = CType(imageComparisonResultsEvent_.getImageComparisonResult(), ImageComparisonResult)
             Me.f_logUtil.putF(JR.toString(imageComparisonInfo), Me, Me.f_commonStrings.f_RUN)
-            Dim allMotionRectangles As AllMotionRectangles = New AllMotionRectangles(imageComparisonInfo)
-            AllMotionRectanglesResultsCacheSingleton.getInstance().add(New MotionRectanglesResultsFrameCacheable(allMotionRectangles, imageComparisonInfo.getFrameTwo()))
-            Dim consolidatedMotionRectangles As ConsolidateMotionRectangles = New ConsolidateMotionRectangles(allMotionRectangles)
+            Dim allMotionRectangles_ As AllMotionRectangles = New AllMotionRectangles(imageComparisonInfo)
+            AllMotionRectanglesResultsCacheSingleton.getInstance().add(New MotionRectanglesResultsFrameCacheable(allMotionRectangles_, imageComparisonInfo.getFrameTwo()))
+            Dim consolidatedMotionRectangles As ConsolidateMotionRectangles = New ConsolidateMotionRectangles(allMotionRectangles_)
             ConsolidatedMotionRectanglesResultsCacheSingleton.getInstance().add(New MotionRectanglesResultsFrameCacheable(consolidatedMotionRectangles, imageComparisonInfo.getFrameTwo()))
-            Dim constrainedMotionRectangles As ConstrainedMotionRectangles = New ConstrainedMotionRectangles(Me.f_motionRectangleConstraintsInterface, consolidatedMotionRectangles)
-            constrainedMotionRectangles.applyMotionRectangleConstraints(consolidatedMotionRectangles)
-            ConstrainedMotionRectanglesResultsCacheSingleton.getInstance().add(New MotionRectanglesResultsFrameCacheable(constrainedMotionRectangles, imageComparisonInfo.getFrameTwo()))
-            Me.fireEvent(New MotionRectanglesResultsEvent(Me, imageComparisonInfo.getFrameTwo(), CType(constrainedMotionRectangles, MotionRectangles)))
-            Me.f_imageComparisonInfoVector.remove(imageComparisonResultsEvent)
+            Dim constrainedMotionRectangles_ As ConstrainedMotionRectangles = New ConstrainedMotionRectangles(Me.f_motionRectangleConstraintsInterface, consolidatedMotionRectangles)
+            constrainedMotionRectangles_.applyMotionRectangleConstraints(consolidatedMotionRectangles)
+            ConstrainedMotionRectanglesResultsCacheSingleton.getInstance().add(New MotionRectanglesResultsFrameCacheable(constrainedMotionRectangles_, imageComparisonInfo.getFrameTwo()))
+            Me.fireEvent(New MotionRectanglesResultsEvent(Me, imageComparisonInfo.getFrameTwo(), CType(constrainedMotionRectangles_, MotionRectangles)))
+            Me.f_imageComparisonInfoVector.remove(imageComparisonResultsEvent_)
             Me.f_index += 1L
             Me.f_logUtil.putF(JR.str(CommonLabels.getInstance().f_ELAPSED) & JR.str(timeHelper.getElapsedTNT()), Me, Me.f_commonStrings.f_RUN)
             Me.setRunning(False)

@@ -39,44 +39,44 @@ Namespace AllBinary
         End Sub
     
 
-        Public Sub New(ByVal groupInterface As Group(), ByVal isUnitProducer As Boolean)
-            MyBase.New(groupInterface)
+        Public Sub New(ByVal groupInterface_ As Group(), ByVal isUnitProducer As Boolean)
+            MyBase.New(groupInterface_)
             Me.jfields_BuildingRTSFormInput()
         
         Me.f_isUnitProducer = isUnitProducer
-        Dim smallIntegerSingletonFactory As SmallIntegerSingletonFactory = SmallIntegerSingletonFactory.getInstance()
-        Dim basicColorFactory As BasicColorFactory = BasicColorFactory.getInstance()
-        Me.f_buildOnPathGameNotificationEvent = New GameNotificationEvent(Me, RTSGameStrings.getInstance().f_BUILD_ON_PATH, smallIntegerSingletonFactory.getAt(2), basicColorFactory.f_PINK, BooleanFactory.getInstance().f_FALSE)
-        Me.f_spotTakenGameNotificationEvent = New GameNotificationEvent(Me, RTSGameStrings.getInstance().f_SPOT_TAKEN, smallIntegerSingletonFactory.getAt(2), basicColorFactory.f_PINK, BooleanFactory.getInstance().f_FALSE)
-        Me.f_selectBuildSpotGameNotificationEvent = New GameNotificationEvent(Me, RTSGameStrings.getInstance().f_SELECT_BUILD_SPOT, smallIntegerSingletonFactory.getAt(2), basicColorFactory.f_PINK, BooleanFactory.getInstance().f_FALSE)
-        Me.f_roadCollisionGameNotificationEvent = New GameNotificationEvent(Me, RTSGameStrings.getInstance().f_ROAD_COLLISION, smallIntegerSingletonFactory.getAt(2), basicColorFactory.f_PINK, BooleanFactory.getInstance().f_FALSE)
-        Me.f_noMoneyGameNotificationEvent = New GameNotificationEvent(Me, RTSGameStrings.getInstance().f_NO_MONEY, smallIntegerSingletonFactory.getAt(2), basicColorFactory.f_PINK, BooleanFactory.getInstance().f_FALSE)
-        Me.f_buildingCollisionGameNotificationEvent = New GameNotificationEvent(Me, RTSGameStrings.getInstance().f_BUILDING_COLLISION, smallIntegerSingletonFactory.getAt(2), basicColorFactory.f_PINK, BooleanFactory.getInstance().f_FALSE)
-        Me.f_structureToCloseCollisionGameNotificationEvent = New GameNotificationEvent(Me, RTSGameStrings.getInstance().f_STRUCTURE_TO_CLOSE, smallIntegerSingletonFactory.getAt(2), basicColorFactory.f_PINK, BooleanFactory.getInstance().f_FALSE)
-        Me.f_buildingGameNotificationEvent = New GameNotificationEvent(Me, RTSGameStrings.getInstance().f_BUILDING, smallIntegerSingletonFactory.getAt(2), basicColorFactory.f_PINK, BooleanFactory.getInstance().f_FALSE)
-        Me.f_mapEdgeGameNotificationEvent = New GameNotificationEvent(Me, RTSGameStrings.getInstance().f_MAP_EDGE, smallIntegerSingletonFactory.getAt(2), basicColorFactory.f_PINK, BooleanFactory.getInstance().f_FALSE)
+        Dim smallIntegerSingletonFactory_ As SmallIntegerSingletonFactory = SmallIntegerSingletonFactory.getInstance()
+        Dim basicColorFactory_ As BasicColorFactory = BasicColorFactory.getInstance()
+        Me.f_buildOnPathGameNotificationEvent = New GameNotificationEvent(Me, RTSGameStrings.getInstance().f_BUILD_ON_PATH, smallIntegerSingletonFactory_.getAt(2), basicColorFactory_.f_PINK, BooleanFactory.getInstance().f_FALSE)
+        Me.f_spotTakenGameNotificationEvent = New GameNotificationEvent(Me, RTSGameStrings.getInstance().f_SPOT_TAKEN, smallIntegerSingletonFactory_.getAt(2), basicColorFactory_.f_PINK, BooleanFactory.getInstance().f_FALSE)
+        Me.f_selectBuildSpotGameNotificationEvent = New GameNotificationEvent(Me, RTSGameStrings.getInstance().f_SELECT_BUILD_SPOT, smallIntegerSingletonFactory_.getAt(2), basicColorFactory_.f_PINK, BooleanFactory.getInstance().f_FALSE)
+        Me.f_roadCollisionGameNotificationEvent = New GameNotificationEvent(Me, RTSGameStrings.getInstance().f_ROAD_COLLISION, smallIntegerSingletonFactory_.getAt(2), basicColorFactory_.f_PINK, BooleanFactory.getInstance().f_FALSE)
+        Me.f_noMoneyGameNotificationEvent = New GameNotificationEvent(Me, RTSGameStrings.getInstance().f_NO_MONEY, smallIntegerSingletonFactory_.getAt(2), basicColorFactory_.f_PINK, BooleanFactory.getInstance().f_FALSE)
+        Me.f_buildingCollisionGameNotificationEvent = New GameNotificationEvent(Me, RTSGameStrings.getInstance().f_BUILDING_COLLISION, smallIntegerSingletonFactory_.getAt(2), basicColorFactory_.f_PINK, BooleanFactory.getInstance().f_FALSE)
+        Me.f_structureToCloseCollisionGameNotificationEvent = New GameNotificationEvent(Me, RTSGameStrings.getInstance().f_STRUCTURE_TO_CLOSE, smallIntegerSingletonFactory_.getAt(2), basicColorFactory_.f_PINK, BooleanFactory.getInstance().f_FALSE)
+        Me.f_buildingGameNotificationEvent = New GameNotificationEvent(Me, RTSGameStrings.getInstance().f_BUILDING, smallIntegerSingletonFactory_.getAt(2), basicColorFactory_.f_PINK, BooleanFactory.getInstance().f_FALSE)
+        Me.f_mapEdgeGameNotificationEvent = New GameNotificationEvent(Me, RTSGameStrings.getInstance().f_MAP_EDGE, smallIntegerSingletonFactory_.getAt(2), basicColorFactory_.f_PINK, BooleanFactory.getInstance().f_FALSE)
         End Sub
     
 
-        Public Overloads Overrides Sub setAllBinaryGameLayerManager(ByVal allBinaryGameLayerManager As AllBinaryGameLayerManager)
-        MyBase.setAllBinaryGameLayerManager(allBinaryGameLayerManager)
-        Dim geographicMapCompositeInterface As GeographicMapCompositeInterface = CType(allBinaryGameLayerManager, GeographicMapCompositeInterface)
-        Dim geographicMapInterface As BasicGeographicMap = geographicMapCompositeInterface.getGeographicMapInterface()(0)
-        Me.f_buildOnPathGameNotificationEvent.setBasicColorP(geographicMapInterface.getForegroundBasicColor())
-        Me.f_spotTakenGameNotificationEvent.setBasicColorP(geographicMapInterface.getForegroundBasicColor())
-        Me.f_selectBuildSpotGameNotificationEvent.setBasicColorP(geographicMapInterface.getForegroundBasicColor())
-        Me.f_roadCollisionGameNotificationEvent.setBasicColorP(geographicMapInterface.getForegroundBasicColor())
-        Me.f_noMoneyGameNotificationEvent.setBasicColorP(geographicMapInterface.getForegroundBasicColor())
-        Me.f_buildingCollisionGameNotificationEvent.setBasicColorP(geographicMapInterface.getForegroundBasicColor())
-        Me.f_structureToCloseCollisionGameNotificationEvent.setBasicColorP(geographicMapInterface.getForegroundBasicColor())
-        Me.f_buildingGameNotificationEvent.setBasicColorP(geographicMapInterface.getForegroundBasicColor())
-        Me.f_mapEdgeGameNotificationEvent.setBasicColorP(geographicMapInterface.getForegroundBasicColor())
+        Public Overloads Overrides Sub setAllBinaryGameLayerManager(ByVal allBinaryGameLayerManager_ As AllBinaryGameLayerManager)
+        MyBase.setAllBinaryGameLayerManager(allBinaryGameLayerManager_)
+        Dim geographicMapCompositeInterface_ As GeographicMapCompositeInterface = CType(allBinaryGameLayerManager_, GeographicMapCompositeInterface)
+        Dim geographicMapInterface_ As BasicGeographicMap = geographicMapCompositeInterface_.getGeographicMapInterface()(0)
+        Me.f_buildOnPathGameNotificationEvent.setBasicColorP(geographicMapInterface_.getForegroundBasicColor())
+        Me.f_spotTakenGameNotificationEvent.setBasicColorP(geographicMapInterface_.getForegroundBasicColor())
+        Me.f_selectBuildSpotGameNotificationEvent.setBasicColorP(geographicMapInterface_.getForegroundBasicColor())
+        Me.f_roadCollisionGameNotificationEvent.setBasicColorP(geographicMapInterface_.getForegroundBasicColor())
+        Me.f_noMoneyGameNotificationEvent.setBasicColorP(geographicMapInterface_.getForegroundBasicColor())
+        Me.f_buildingCollisionGameNotificationEvent.setBasicColorP(geographicMapInterface_.getForegroundBasicColor())
+        Me.f_structureToCloseCollisionGameNotificationEvent.setBasicColorP(geographicMapInterface_.getForegroundBasicColor())
+        Me.f_buildingGameNotificationEvent.setBasicColorP(geographicMapInterface_.getForegroundBasicColor())
+        Me.f_mapEdgeGameNotificationEvent.setBasicColorP(geographicMapInterface_.getForegroundBasicColor())
         End Sub
     
 
-        Public Overloads Overrides Sub processGameSpecific(ByVal associatedRtsLayer As CollidableDestroyableDamageableLayer, ByVal rtsPlayerLayerInterface As RTSPlayerLayerInterface, ByVal layerManager As AllBinaryLayerManager, ByVal item As ABCustomItem, ByVal itemIndex As Integer)
-        MyBase.process(layerManager)
-        Me.buildFromMotionInput(rtsPlayerLayerInterface, layerManager, item, itemIndex)
+        Public Overloads Overrides Sub processGameSpecific(ByVal associatedRtsLayer As CollidableDestroyableDamageableLayer, ByVal rtsPlayerLayerInterface_ As RTSPlayerLayerInterface, ByVal layerManager_ As AllBinaryLayerManager, ByVal item As ABCustomItem, ByVal itemIndex As Integer)
+        MyBase.process(layerManager_)
+        Me.buildFromMotionInput(rtsPlayerLayerInterface_, layerManager_, item, itemIndex)
         End Sub
     
 
@@ -87,8 +87,8 @@ Namespace AllBinary
 
         Public Overloads Function isDemoLocked(ByVal item As ABCustomItem) As Boolean
         Dim factoryItem As LayerInterfaceFactoryImageItem = CType(item, LayerInterfaceFactoryImageItem)
-        Dim layerInterfaceFactoryInterface As DemoLockedWithCostLayerInterfaceFactoryInterface = CType(factoryItem.getLayerInterfaceFactoryInterface(), DemoLockedWithCostLayerInterfaceFactoryInterface)
-        If LockedUtil.getInstance().isLocked() AndAlso layerInterfaceFactoryInterface.isDemoLocked() Then
+        Dim layerInterfaceFactoryInterface_ As DemoLockedWithCostLayerInterfaceFactoryInterface = CType(factoryItem.getLayerInterfaceFactoryInterface(), DemoLockedWithCostLayerInterfaceFactoryInterface)
+        If LockedUtil.getInstance().isLocked() AndAlso layerInterfaceFactoryInterface_.isDemoLocked() Then
             Return True
         Else
             Return False
@@ -96,74 +96,74 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Sub buildFromMotionInput(ByVal rtsPlayerLayerInterface As RTSPlayerLayerInterface, ByVal layerManager As AllBinaryLayerManager, ByVal item As ABCustomItem, ByVal itemIndex As Integer)
-        Dim commonStrings As CommonStrings = CommonStrings.getInstance()
-        Me.f_logUtil.putF(commonStrings.f_START, Me, "buildFromMotionInput")
-        If layerManager Is Nothing Then
+        Public Overridable Overloads Sub buildFromMotionInput(ByVal rtsPlayerLayerInterface_ As RTSPlayerLayerInterface, ByVal layerManager_ As AllBinaryLayerManager, ByVal item As ABCustomItem, ByVal itemIndex As Integer)
+        Dim commonStrings_ As CommonStrings = CommonStrings.getInstance()
+        Me.f_logUtil.putF(commonStrings_.f_START, Me, "buildFromMotionInput")
+        If layerManager_ Is Nothing Then
             Throw JR.toThrow(New JRuntimeException())
         End If
-        Dim geographicMapCompositeInterface As GeographicMapCompositeInterface = CType(layerManager, GeographicMapCompositeInterface)
-        Dim geographicMapInterface As BasicGeographicMap = geographicMapCompositeInterface.getGeographicMapInterface()(0)
+        Dim geographicMapCompositeInterface_ As GeographicMapCompositeInterface = CType(layerManager_, GeographicMapCompositeInterface)
+        Dim geographicMapInterface_ As BasicGeographicMap = geographicMapCompositeInterface_.getGeographicMapInterface()(0)
         If Me.isDemoLocked(item) Then
-            rtsPlayerLayerInterface.add(ErrorSound.getInstance())
-            LockedFeatureNotificationUtil.getInstance().fireWithColor(geographicMapInterface.getForegroundBasicColor())
+            rtsPlayerLayerInterface_.add(ErrorSound.getInstance())
+            LockedFeatureNotificationUtil.getInstance().fireWithColor(geographicMapInterface_.getForegroundBasicColor())
             Return
         End If
-        Dim geographicMapCellPosition As GeographicMapCellPosition = Me.getSelectedGeographicCellPosition()
-        If Not JR.same(geographicMapCellPosition, SimpleGeographicMapCellPositionFactory.f_NULL_GEOGRAPHIC_MAP_CELL_POSITION) Then
+        Dim geographicMapCellPosition_ As GeographicMapCellPosition = Me.getSelectedGeographicCellPosition()
+        If Not JR.same(geographicMapCellPosition_, SimpleGeographicMapCellPositionFactory.f_NULL_GEOGRAPHIC_MAP_CELL_POSITION) Then
             If Not (Me.isPositionBlocked()) Then
-                Dim geographicMapCellType As GeographicMapCellType = geographicMapInterface.getCellTypeAt(geographicMapCellPosition)
-                Dim raceTrackGeographicMapCellTypeFactory As RaceTrackGeographicMapCellTypeFactory = CType(geographicMapInterface.getGeographicMapCellTypeFactory(), RaceTrackGeographicMapCellTypeFactory)
-                If Not (raceTrackGeographicMapCellTypeFactory.isPath(geographicMapCellType)) Then
-                    If Me.f_newUnconstructedRTSLayerInterfaceArray(itemIndex) = CollidableDestroyableDamageableLayer.getNullInstance() Then
-                        Me.f_newUnconstructedRTSLayerInterfaceArray(itemIndex) = Me.getInstance(layerManager, item, geographicMapCellPosition)
+                Dim geographicMapCellType_ As GeographicMapCellType = geographicMapInterface_.getCellTypeAt(geographicMapCellPosition_)
+                Dim raceTrackGeographicMapCellTypeFactory_ As RaceTrackGeographicMapCellTypeFactory = CType(geographicMapInterface_.getGeographicMapCellTypeFactory(), RaceTrackGeographicMapCellTypeFactory)
+                If Not (raceTrackGeographicMapCellTypeFactory_.isPath(geographicMapCellType_)) Then
+                    If JR.same(Me.f_newUnconstructedRTSLayerInterfaceArray(itemIndex), CollidableDestroyableDamageableLayer.getNullInstance()) Then
+                        Me.f_newUnconstructedRTSLayerInterfaceArray(itemIndex) = Me.getInstance(layerManager_, item, geographicMapCellPosition_)
                     Else
                         Dim positionedLayer As RTSLayer = CType(Me.f_newUnconstructedRTSLayerInterfaceArray(itemIndex), RTSLayer)
-                        Dim cellPoint As GPoint = geographicMapCellPosition.getPoint()
+                        Dim cellPoint As GPoint = geographicMapCellPosition_.getPoint()
                         positionedLayer.setPosition(cellPoint.getX(), cellPoint.getY(), cellPoint.getZ())
-                        positionedLayer.f_geographicMapCellPositionAreaBase.update(geographicMapInterface)
+                        positionedLayer.f_geographicMapCellPositionAreaBase.update(geographicMapInterface_)
                     End If
-                    Dim rtsLayer As RTSLayer = CType(Me.f_newUnconstructedRTSLayerInterfaceArray(itemIndex), RTSLayer)
-                    Me.attemptBuild(rtsPlayerLayerInterface, layerManager, rtsLayer, itemIndex)
+                    Dim rtsLayer_ As RTSLayer = CType(Me.f_newUnconstructedRTSLayerInterfaceArray(itemIndex), RTSLayer)
+                    Me.attemptBuild(rtsPlayerLayerInterface_, layerManager_, rtsLayer_, itemIndex)
                 Else
-                    rtsPlayerLayerInterface.add(ErrorSound.getInstance())
-                    If Not (rtsPlayerLayerInterface.implmentsArtificialIntelligenceCompositeInterface()) Then
+                    rtsPlayerLayerInterface_.add(ErrorSound.getInstance())
+                    If Not (rtsPlayerLayerInterface_.implmentsArtificialIntelligenceCompositeInterface()) Then
                         GameNotificationEventHandler.getInstance().fireEvent(Me.f_buildOnPathGameNotificationEvent)
                     End If
                 End If
             Else
-                rtsPlayerLayerInterface.add(ErrorSound.getInstance())
-                If Not (rtsPlayerLayerInterface.implmentsArtificialIntelligenceCompositeInterface()) Then
+                rtsPlayerLayerInterface_.add(ErrorSound.getInstance())
+                If Not (rtsPlayerLayerInterface_.implmentsArtificialIntelligenceCompositeInterface()) Then
                     GameNotificationEventHandler.getInstance().fireEvent(Me.f_spotTakenGameNotificationEvent)
                 End If
             End If
         Else
-            rtsPlayerLayerInterface.add(ErrorSound.getInstance())
-            If Not (rtsPlayerLayerInterface.implmentsArtificialIntelligenceCompositeInterface()) Then
+            rtsPlayerLayerInterface_.add(ErrorSound.getInstance())
+            If Not (rtsPlayerLayerInterface_.implmentsArtificialIntelligenceCompositeInterface()) Then
                 GameNotificationEventHandler.getInstance().fireEvent(Me.f_selectBuildSpotGameNotificationEvent)
             End If
         End If
         End Sub
     
 
-        Public Overridable Overloads Function attemptBuild(ByVal rtsPlayerLayerInterface As RTSPlayerLayerInterface, ByVal layerManager As AllBinaryLayerManager, ByVal layerInterface As RTSLayer, ByVal itemIndex As Integer) As Boolean
-        Me.f_logUtil.putF(JR.toString(New StringMaker().append("Layer: ").append(StringUtil.getInstance().toString(layerInterface))), Me, "attemptBuild")
-        Dim geographicMapCellPositionArea As GeographicMapCellPositionAreaBase = layerInterface.f_geographicMapCellPositionAreaBase
+        Public Overridable Overloads Function attemptBuild(ByVal rtsPlayerLayerInterface_ As RTSPlayerLayerInterface, ByVal layerManager_ As AllBinaryLayerManager, ByVal layerInterface_ As RTSLayer, ByVal itemIndex As Integer) As Boolean
+        Me.f_logUtil.putF(JR.toString(New StringMaker().append("Layer: ").append(StringUtil.getInstance().toString(layerInterface_))), Me, "attemptBuild")
+        Dim geographicMapCellPositionArea As GeographicMapCellPositionAreaBase = layerInterface_.f_geographicMapCellPositionAreaBase
         Dim occupyList As BasicArrayList = geographicMapCellPositionArea.getOccupyingGeographicMapCellPositionList()
-        If Not (Me.isBuildAttemptValid(rtsPlayerLayerInterface, layerInterface)) Then
+        If Not (Me.isBuildAttemptValid(rtsPlayerLayerInterface_, layerInterface_)) Then
             Return False
         End If
-        Dim geographicMapCellType As GeographicMapCellType = Nothing
+        Dim geographicMapCellType_ As GeographicMapCellType = Nothing
         If True Then
         Dim index As Integer = occupyList.size() - 1
         Do While index >= 0
-            Dim geographicMapCompositeInterface As GeographicMapCompositeInterface = CType(layerManager, GeographicMapCompositeInterface)
-            Dim geographicMapInterface As BasicGeographicMap = geographicMapCompositeInterface.getGeographicMapInterface()(0)
-            geographicMapCellType = geographicMapInterface.getCellTypeAt(CType(occupyList.[get](index), GeographicMapCellPosition))
-            Dim raceTrackGeographicMapCellTypeFactory As RaceTrackGeographicMapCellTypeFactory = CType(geographicMapInterface.getGeographicMapCellTypeFactory(), RaceTrackGeographicMapCellTypeFactory)
-            If raceTrackGeographicMapCellTypeFactory.isPath(geographicMapCellType) Then
-                rtsPlayerLayerInterface.add(ErrorSound.getInstance())
-                If Not (rtsPlayerLayerInterface.implmentsArtificialIntelligenceCompositeInterface()) Then
+            Dim geographicMapCompositeInterface_ As GeographicMapCompositeInterface = CType(layerManager_, GeographicMapCompositeInterface)
+            Dim geographicMapInterface_ As BasicGeographicMap = geographicMapCompositeInterface_.getGeographicMapInterface()(0)
+            geographicMapCellType_ = geographicMapInterface_.getCellTypeAt(CType(occupyList.[get](index), GeographicMapCellPosition))
+            Dim raceTrackGeographicMapCellTypeFactory_ As RaceTrackGeographicMapCellTypeFactory = CType(geographicMapInterface_.getGeographicMapCellTypeFactory(), RaceTrackGeographicMapCellTypeFactory)
+            If raceTrackGeographicMapCellTypeFactory_.isPath(geographicMapCellType_) Then
+                rtsPlayerLayerInterface_.add(ErrorSound.getInstance())
+                If Not (rtsPlayerLayerInterface_.implmentsArtificialIntelligenceCompositeInterface()) Then
                     GameNotificationEventHandler.getInstance().fireEvent(Me.f_roadCollisionGameNotificationEvent)
                 End If
                 Return False
@@ -173,25 +173,25 @@ Namespace AllBinary
         Loop
         End If
         jbreak1:
-        Dim cost As Integer = layerInterface.getCost()
-        Dim capital As Capital = rtsPlayerLayerInterface.getCapital()
+        Dim cost As Integer = layerInterface_.getCost()
+        Dim capital_ As Capital = rtsPlayerLayerInterface_.getCapital()
         Dim stringBuffer As StringMaker = New StringMaker()
         stringBuffer.append("Trying to Build: ")
-        stringBuffer.append(layerInterface.getName())
+        stringBuffer.append(layerInterface_.getName())
         stringBuffer.append(" for: $")
         stringBuffer.appendint(cost)
         stringBuffer.append(" with ")
-        stringBuffer.appendint(capital.getTotalMoney())
+        stringBuffer.appendint(capital_.getTotalMoney())
         Me.f_logUtil.putF(JR.toString(stringBuffer), Me, "attemptBuild")
-        If cost <= capital.getTotalMoney() Then
-            layerInterface.construct(rtsPlayerLayerInterface)
+        If cost <= capital_.getTotalMoney() Then
+            layerInterface_.construct(rtsPlayerLayerInterface_)
             Me.f_newUnconstructedRTSLayerInterfaceArray(itemIndex) = CollidableDestroyableDamageableLayer.getNullInstance()
-            capital.removeMoney(cost)
-            Me.add(rtsPlayerLayerInterface, layerManager, layerInterface)
+            capital_.removeMoney(cost)
+            Me.add(rtsPlayerLayerInterface_, layerManager_, layerInterface_)
             Return True
         Else
-            rtsPlayerLayerInterface.add(ErrorSound.getInstance())
-            If Not (rtsPlayerLayerInterface.implmentsArtificialIntelligenceCompositeInterface()) Then
+            rtsPlayerLayerInterface_.add(ErrorSound.getInstance())
+            If Not (rtsPlayerLayerInterface_.implmentsArtificialIntelligenceCompositeInterface()) Then
                 GameNotificationEventHandler.getInstance().fireEvent(Me.f_noMoneyGameNotificationEvent)
             End If
             Return False
@@ -199,26 +199,26 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Function isBuildAttemptValid(ByVal rtsPlayerLayerInterface As RTSPlayerLayerInterface, ByVal layerInterface As RTSLayer) As Boolean
-        Dim geographicMapCellPositionArea As GeographicMapCellPositionAreaBase = layerInterface.f_geographicMapCellPositionAreaBase
+        Public Overridable Overloads Function isBuildAttemptValid(ByVal rtsPlayerLayerInterface_ As RTSPlayerLayerInterface, ByVal layerInterface_ As RTSLayer) As Boolean
+        Dim geographicMapCellPositionArea As GeographicMapCellPositionAreaBase = layerInterface_.f_geographicMapCellPositionAreaBase
         Dim occupyList As BasicArrayList = geographicMapCellPositionArea.getOccupyingGeographicMapCellPositionList()
         If Me.f_dropCellPositionHistory.anyCellPositionWithDrop(occupyList) Then
-            rtsPlayerLayerInterface.add(ErrorSound.getInstance())
-            If Not (rtsPlayerLayerInterface.implmentsArtificialIntelligenceCompositeInterface()) Then
+            rtsPlayerLayerInterface_.add(ErrorSound.getInstance())
+            If Not (rtsPlayerLayerInterface_.implmentsArtificialIntelligenceCompositeInterface()) Then
                 GameNotificationEventHandler.getInstance().fireEvent(Me.f_buildingCollisionGameNotificationEvent)
             End If
             Return False
         End If
         If Me.f_isUnitProducer AndAlso Me.f_dropCellPositionHistory.anyCellPositionWithDrop(geographicMapCellPositionArea.getSurroundingGeographicMapCellPositionList()) Then
-            rtsPlayerLayerInterface.add(ErrorSound.getInstance())
-            If Not (rtsPlayerLayerInterface.implmentsArtificialIntelligenceCompositeInterface()) Then
+            rtsPlayerLayerInterface_.add(ErrorSound.getInstance())
+            If Not (rtsPlayerLayerInterface_.implmentsArtificialIntelligenceCompositeInterface()) Then
                 GameNotificationEventHandler.getInstance().fireEvent(Me.f_structureToCloseCollisionGameNotificationEvent)
             End If
             Return False
         Else
-            If Me.isSurroundingCellsOffMap(layerInterface) Then
-                rtsPlayerLayerInterface.add(ErrorSound.getInstance())
-                If Not (rtsPlayerLayerInterface.implmentsArtificialIntelligenceCompositeInterface()) Then
+            If Me.isSurroundingCellsOffMap(layerInterface_) Then
+                rtsPlayerLayerInterface_.add(ErrorSound.getInstance())
+                If Not (rtsPlayerLayerInterface_.implmentsArtificialIntelligenceCompositeInterface()) Then
                     GameNotificationEventHandler.getInstance().fireEvent(Me.f_mapEdgeGameNotificationEvent)
                 End If
                 Return False
@@ -228,22 +228,22 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Sub add(ByVal rtsPlayerLayerInterface As RTSPlayerLayerInterface, ByVal layerManager As AllBinaryLayerManager, ByVal layerInterface As RTSLayer)
-        Dim geographicMapCellPositionArea As GeographicMapCellPositionAreaBase = layerInterface.f_geographicMapCellPositionAreaBase
+        Public Overridable Overloads Sub add(ByVal rtsPlayerLayerInterface_ As RTSPlayerLayerInterface, ByVal layerManager_ As AllBinaryLayerManager, ByVal layerInterface_ As RTSLayer)
+        Dim geographicMapCellPositionArea As GeographicMapCellPositionAreaBase = layerInterface_.f_geographicMapCellPositionAreaBase
         Dim occupyList As BasicArrayList = geographicMapCellPositionArea.getOccupyingGeographicMapCellPositionList()
-        Me.f_dropCellPositionHistory.addAll(occupyList, layerInterface)
-        Dim rtsPlayerGameInput As RTSPlayerGameInput = CType(rtsPlayerLayerInterface.getPlayerGameInput(), RTSPlayerGameInput)
-        rtsPlayerGameInput.setSelectedRTSLayer(layerInterface, Me.getSelectedGeographicCellPosition())
-        layerManager.append(layerInterface)
-        rtsPlayerLayerInterface.add(BuildingSound.getInstance())
-        If Not (rtsPlayerLayerInterface.implmentsArtificialIntelligenceCompositeInterface()) Then
+        Me.f_dropCellPositionHistory.addAll(occupyList, layerInterface_)
+        Dim rtsPlayerGameInput_ As RTSPlayerGameInput = CType(rtsPlayerLayerInterface_.getPlayerGameInput(), RTSPlayerGameInput)
+        rtsPlayerGameInput_.setSelectedRTSLayer(layerInterface_, Me.getSelectedGeographicCellPosition())
+        layerManager_.append(layerInterface_)
+        rtsPlayerLayerInterface_.add(BuildingSound.getInstance())
+        If Not (rtsPlayerLayerInterface_.implmentsArtificialIntelligenceCompositeInterface()) Then
             GameNotificationEventHandler.getInstance().fireEvent(Me.f_buildingGameNotificationEvent)
         End If
         End Sub
     
 
-        Public Overloads Function isSurroundingCellsOffMap(ByVal layerInterface As RTSLayer) As Boolean
-        Dim geographicMapCellPositionArea As GeographicMapCellPositionAreaBase = layerInterface.f_geographicMapCellPositionAreaBase
+        Public Overloads Function isSurroundingCellsOffMap(ByVal layerInterface_ As RTSLayer) As Boolean
+        Dim geographicMapCellPositionArea As GeographicMapCellPositionAreaBase = layerInterface_.f_geographicMapCellPositionAreaBase
         Dim occupyList As BasicArrayList = geographicMapCellPositionArea.getOccupyingGeographicMapCellPositionList()
         Dim surroundList As BasicArrayList = geographicMapCellPositionArea.getSurroundingGeographicMapCellPositionList()
         Dim occupySize As Integer = occupyList.size()

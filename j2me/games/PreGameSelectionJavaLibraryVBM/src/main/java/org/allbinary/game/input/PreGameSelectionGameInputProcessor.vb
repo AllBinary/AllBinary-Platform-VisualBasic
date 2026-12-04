@@ -39,10 +39,10 @@ Namespace AllBinary
         End Sub
     
 
-        Public Sub New(ByVal gameCanvas As AllBinaryGameCanvas, ByVal preGameSelectorPaintable As PreGameSelectorPaintable, ByVal nextGameState As GameState, ByVal lockedIndex As Integer)
+        Public Sub New(ByVal gameCanvas As AllBinaryGameCanvas, ByVal preGameSelectorPaintable_ As PreGameSelectorPaintable, ByVal nextGameState As GameState, ByVal lockedIndex As Integer)
             Me.jfields_PreGameSelectionGameInputProcessor()
         Me.f_gameCanvas = gameCanvas
-        Me.f_preGameSelectorPaintable = preGameSelectorPaintable
+        Me.f_preGameSelectorPaintable = preGameSelectorPaintable_
         Me.f_nextGameState = nextGameState
         Me.f_playerGameInput = New GameInputProcessorComposite("Pre Game Selection", Me)
         Me.f_lockedIndex = lockedIndex
@@ -93,7 +93,7 @@ Namespace AllBinary
         End Function
     
 
-        Public Overridable Overloads Sub processInput(ByVal layerManager As AllBinaryLayerManager)
+        Public Overridable Overloads Sub processInput(ByVal layerManager_ As AllBinaryLayerManager)
         End Sub
     
 
@@ -136,8 +136,8 @@ Namespace AllBinary
         Public f_inputProcessor As PreGameSelectionGameInputProcessor
         
 
-        Public Sub New(ByVal inputProcessor As PreGameSelectionGameInputProcessor)
-            Me.f_inputProcessor = inputProcessor
+        Public Sub New(ByVal inputProcessor_ As PreGameSelectionGameInputProcessor)
+            Me.f_inputProcessor = inputProcessor_
         End Sub
         
 
@@ -153,9 +153,9 @@ Namespace AllBinary
                 If TypeOf jt1 Is JException Then
                     Dim e As JException = jt1
                 Me.setRunning(False)
-                Dim logUtil As LogUtil = LogUtil.getInstance()
-                Dim commonStrings As CommonStrings = CommonStrings.getInstance()
-                logUtil.put(commonStrings.f_EXCEPTION, Me, commonStrings.f_RUN, e)
+                Dim logUtil_ As LogUtil = LogUtil.getInstance()
+                Dim commonStrings_ As CommonStrings = CommonStrings.getInstance()
+                logUtil_.put(commonStrings_.f_EXCEPTION, Me, commonStrings_.f_RUN, e)
                 Else
                     Throw
                 End If

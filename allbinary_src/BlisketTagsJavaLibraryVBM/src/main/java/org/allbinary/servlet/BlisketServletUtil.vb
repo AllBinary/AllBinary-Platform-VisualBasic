@@ -37,9 +37,9 @@ Namespace AllBinary
     
 
         Public Overridable Overloads Sub init(ByVal request As HttpServletRequest)
-        Dim urlGlobals As AppUrlGlobals = New AppUrlGlobals()
-        urlGlobals.setWebappPath(request.getServletContext().getRealPath(AbPathData.getInstance().f_SEPARATOR))
-        URLGLOBALS.init(urlGlobals)
+        Dim urlGlobals_ As AppUrlGlobals = New AppUrlGlobals()
+        urlGlobals_.setWebappPath(request.getServletContext().getRealPath(AbPathData.getInstance().f_SEPARATOR))
+        URLGLOBALS.init(urlGlobals_)
         WebappClassLoaderInfo.setLoader(ClassLoader.getSystemClassLoader())
         End Sub
     End Class

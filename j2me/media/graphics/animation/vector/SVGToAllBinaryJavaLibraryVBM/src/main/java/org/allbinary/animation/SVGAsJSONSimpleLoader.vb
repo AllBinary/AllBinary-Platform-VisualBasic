@@ -119,30 +119,30 @@ Namespace AllBinary
         End Function
     
 
-        Public Overloads Sub addShapes(ByVal pointVector As BasicArrayList, ByVal value As Object, ByVal shapeType As ShapeType)
+        Public Overloads Sub addShapes(ByVal pointVector As BasicArrayList, ByVal value As Object, ByVal shapeType_ As ShapeType)
         If TypeOf value Is JSONArray Then
             Dim array As JSONArray = CType(value, JSONArray)
             Dim size As Integer = array.length()
             If True Then
             Dim index As Integer = 0
             Do While index < size
-                Me.addShape(pointVector, array.opt(index), shapeType)
+                Me.addShape(pointVector, array.opt(index), shapeType_)
             jcontinue2:
                 index += 1
             Loop
             End If
             jbreak2:
         Else
-            Me.addShape(pointVector, value, shapeType)
+            Me.addShape(pointVector, value, shapeType_)
         End If
         End Sub
     
 
-        Public Overloads Sub addShape(ByVal pointVector As BasicArrayList, ByVal value As Object, ByVal shapeType As ShapeType)
-        Dim shape As JSONObject = Me.asObject(value, shapeType.getName())
-        If JR.same(shapeType, Me.f_shapeTypeFactory.f_LINE) Then
+        Public Overloads Sub addShape(ByVal pointVector As BasicArrayList, ByVal value As Object, ByVal shapeType_ As ShapeType)
+        Dim shape As JSONObject = Me.asObject(value, shapeType_.getName())
+        If JR.same(shapeType_, Me.f_shapeTypeFactory.f_LINE) Then
             Me.addLine(pointVector, shape)
-        ElseIf JR.same(shapeType, Me.f_shapeTypeFactory.f_CIRCLE) Then
+        ElseIf JR.same(shapeType_, Me.f_shapeTypeFactory.f_CIRCLE) Then
             Me.addCircle(pointVector, shape)
         Else
             Me.addRectangle(pointVector, shape)

@@ -26,7 +26,7 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Sub visit(ByVal lastMap As TiledMap, ByVal mapData As Integer()())
+        Public Overridable Overloads Sub visit(ByVal lastMap As TiledMap, ByVal mapData_ As Integer()())
         End Sub
     End Class
 

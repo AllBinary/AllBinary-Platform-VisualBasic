@@ -30,9 +30,9 @@ Namespace AllBinary
         End Sub
     
 
-        Public Sub New(ByVal imageCache As ImageCache)
+        Public Sub New(ByVal imageCache_ As ImageCache)
             Me.jfields_ConcurrentImageLoadingProcessor()
-        Me.f_runnable = New ImageCacheRunnable(imageCache)
+        Me.f_runnable = New ImageCacheRunnable(imageCache_)
         End Sub
     
 
@@ -48,30 +48,30 @@ Namespace AllBinary
         Public f_imageCache As ImageCache
         
 
-        Public Sub New(ByVal imageCache As ImageCache)
-            Me.f_imageCache = imageCache
+        Public Sub New(ByVal imageCache_ As ImageCache)
+            Me.f_imageCache = imageCache_
         End Sub
         
 
         Public Overridable Overloads Sub run()
-            Dim logUtil As LogUtil = LogUtil.getInstance()
+            Dim logUtil_ As LogUtil = LogUtil.getInstance()
             Try
                 Me.setRunning(True)
                 Me.f_imageCache.waitForLoadNow()
                 Me.f_imageCache.loadImages()
                 Me.f_imageCache.loadRemainingAnimations()
                 Me.setRunning(False)
-                Dim progressCanvas As ProgressCanvas = ProgressCanvasFactory.getInstance()
-                If Not (progressCanvas.f_inProgress) Then
-                    progressCanvas.endFromInitialLazyLoadingComplete()
+                Dim progressCanvas_ As ProgressCanvas = ProgressCanvasFactory.getInstance()
+                If Not (progressCanvas_.f_inProgress) Then
+                    progressCanvas_.endFromInitialLazyLoadingComplete()
                 End If
             Catch jex1 As System.Exception
                 Dim jt1 As Object = JR.throwable(jex1)
                 If TypeOf jt1 Is JException Then
                     Dim e As JException = jt1
                 Me.setRunning(False)
-                Dim commonStrings As CommonStrings = CommonStrings.getInstance()
-                logUtil.put(commonStrings.f_EXCEPTION, Me, commonStrings.f_RUN, e)
+                Dim commonStrings_ As CommonStrings = CommonStrings.getInstance()
+                logUtil_.put(commonStrings_.f_EXCEPTION, Me, commonStrings_.f_RUN, e)
                 Else
                     Throw
                 End If

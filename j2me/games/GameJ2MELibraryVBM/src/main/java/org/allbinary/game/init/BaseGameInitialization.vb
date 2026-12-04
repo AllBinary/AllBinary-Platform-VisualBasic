@@ -65,38 +65,38 @@ Namespace AllBinary
         End Sub
     
 
-        Public Overridable Overloads Sub init(ByVal abeClientInformation As AbeClientInformationInterface, ByVal commandListener As CommandListener, ByVal level As Integer)
-        Dim resourceLoadingLevelFactory As ResourceLoadingLevelFactory = ResourceLoadingLevelFactory.getInstance()
-        If (Not (Me.isInitialized())) AndAlso ((level = resourceLoadingLevelFactory.f_LOAD_ALL.getLevel()) OrElse (level = resourceLoadingLevelFactory.f_LOAD_EARLY.getLevel())) Then
+        Public Overridable Overloads Sub init(ByVal abeClientInformation As AbeClientInformationInterface, ByVal commandListener_ As CommandListener, ByVal level As Integer)
+        Dim resourceLoadingLevelFactory_ As ResourceLoadingLevelFactory = ResourceLoadingLevelFactory.getInstance()
+        If (Not (Me.isInitialized())) AndAlso ((level = resourceLoadingLevelFactory_.f_LOAD_ALL.getLevel()) OrElse (level = resourceLoadingLevelFactory_.f_LOAD_EARLY.getLevel())) Then
             Dim localPortion As Integer = 40
-            If level = resourceLoadingLevelFactory.f_LOAD_EARLY.getLevel() Then
+            If level = resourceLoadingLevelFactory_.f_LOAD_EARLY.getLevel() Then
                 localPortion = 8
             End If
             Me.setInitialized(True)
             Me.initKey(Me.getPortion())
             Me.initKeyMapping(abeClientInformation, Me.getPortion())
             GameKeyEventFactory.getInstance().init()
-            Dim progressCanvas As ProgressCanvas = ProgressCanvasFactory.getInstance()
-            progressCanvas.addNormalPortion(localPortion, "Game Key Events")
+            Dim progressCanvas_ As ProgressCanvas = ProgressCanvasFactory.getInstance()
+            progressCanvas_.addNormalPortion(localPortion, "Game Key Events")
             BasicTouchInputFactory.getInstance().init(PlatformInputMappingFactory.getInstance().getPersistentInputMappingInstance().getInputMapping())
             CancelTouchButtonInputFactory.getInstance()
-            progressCanvas.addNormalPortion(localPortion, "Touch Input")
+            progressCanvas_.addNormalPortion(localPortion, "Touch Input")
             CompleteMotionGestureInputToGameMotionGestureInput.getInstance().init()
-            progressCanvas.addNormalPortion(localPortion, "Motion Input")
+            progressCanvas_.addNormalPortion(localPortion, "Motion Input")
             GameFeatureImageCacheFactory.init()
-            progressCanvas.addNormalPortion(localPortion, "Image Cache")
+            progressCanvas_.addNormalPortion(localPortion, "Image Cache")
             Me.f_resourceInitializationArray(Me.f_EARLY_RESOURCES).init()
         End If
         End Sub
     
 
         Public Overridable Overloads Sub resourceInitialization(ByVal level As Integer)
-        Dim resourceLoadingLevelFactory As ResourceLoadingLevelFactory = ResourceLoadingLevelFactory.getInstance()
-        If Me.resourceAnimationChange() AndAlso (level = resourceLoadingLevelFactory.f_LOAD_EARLY.getLevel()) Then
+        Dim resourceLoadingLevelFactory_ As ResourceLoadingLevelFactory = ResourceLoadingLevelFactory.getInstance()
+        If Me.resourceAnimationChange() AndAlso (level = resourceLoadingLevelFactory_.f_LOAD_EARLY.getLevel()) Then
             Me.clearResources()
             Me.f_resourceInitializationArray(Me.f_EARLY_CHANGABLE_RESOURCES).init()
         End If
-        If Me.resourceAnimationChange() AndAlso (level = resourceLoadingLevelFactory.f_LOAD_ALL.getLevel()) Then
+        If Me.resourceAnimationChange() AndAlso (level = resourceLoadingLevelFactory_.f_LOAD_ALL.getLevel()) Then
             If Me.f_allLoaded Then
                 Me.clearResources()
             End If
@@ -110,9 +110,9 @@ Namespace AllBinary
     
 
         Public Overridable Overloads Function resourceAnimationChange() As Boolean
-        Dim changedGameFeatureListener As ChangedGameFeatureListener = ChangedGameFeatureListener.getInstance()
-        Dim gameConfigurationCentral As GameConfigurationCentral = GameConfigurationCentral.getInstance()
-        If changedGameFeatureListener.isChangedGameConfiguration(gameConfigurationCentral.f_SCALE) Then
+        Dim changedGameFeatureListener_ As ChangedGameFeatureListener = ChangedGameFeatureListener.getInstance()
+        Dim gameConfigurationCentral_ As GameConfigurationCentral = GameConfigurationCentral.getInstance()
+        If changedGameFeatureListener_.isChangedGameConfiguration(gameConfigurationCentral_.f_SCALE) Then
             Return True
         End If
         If ChangedGameFeatureListener.getInstance().isChangedFeature(MainFeatureFactory.getInstance().f_STATIC) Then
@@ -125,8 +125,8 @@ Namespace AllBinary
         Public Overloads Sub clearResources()
         Me.f_allLoaded = False
         GameFeatureImageCacheFactory.releaseAll()
-        Dim featuredAnimationInterfaceFactoryInterfaceFactory As FeaturedAnimationInterfaceFactoryInterfaceFactory = FeaturedAnimationInterfaceFactoryInterfaceFactory.getInstance()
-        featuredAnimationInterfaceFactoryInterfaceFactory.clear()
+        Dim featuredAnimationInterfaceFactoryInterfaceFactory_ As FeaturedAnimationInterfaceFactoryInterfaceFactory = FeaturedAnimationInterfaceFactoryInterfaceFactory.getInstance()
+        featuredAnimationInterfaceFactoryInterfaceFactory_.clear()
         FeaturedResourceRelativeRelationshipFactory.getInstance().clear()
         End Sub
     
