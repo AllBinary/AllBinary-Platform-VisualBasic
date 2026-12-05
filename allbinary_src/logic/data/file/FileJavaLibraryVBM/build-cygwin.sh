@@ -171,14 +171,24 @@ classpath_file="$(dirname "$object_dir")/vb-classpath.txt"
 classpath_chosen=" "
 if [ -f "$classpath_file" ]; then
     : > "$object_dir/classpath_libraries.txt"
+    # Per class path entry (in order): its library, the entry (jar or classes folder) and its sources (META-INF/vb/src)
+    : > "$object_dir/classpath_entries.txt"
+    : > "$object_dir/classpath_sources.txt"
     while IFS= read -r entry; do
         [ -z "$entry" ] && continue
         entry_u="$(cygpath -u "$entry")"
         if [ -f "$entry_u" ]; then
-            unzip -Z1 "$entry_u" 'META-INF/vb/lib/*.dll' 2>/dev/null | tr -d '\r'
-        elif [ -d "$entry_u/META-INF/vb/lib" ]; then
-            (cd "$entry_u" && ls META-INF/vb/lib/*.dll 2>/dev/null)
-        fi | sed -n 's#^META-INF/vb/lib/\([^/]*\)\.dll$#\1#p' | grep -v '^AllBinaryJava$' >> "$object_dir/classpath_libraries.txt"
+            unzip -Z1 "$entry_u" 'META-INF/vb/lib/*.dll' 'META-INF/vb/src/*' 2>/dev/null | tr -d '\r' > "$short_tree/entry_files.txt"
+        elif [ -d "$entry_u/META-INF/vb" ]; then
+            (cd "$entry_u" && find META-INF/vb/lib META-INF/vb/src -type f 2>/dev/null) > "$short_tree/entry_files.txt"
+        else
+            continue
+        fi
+        library="$(sed -n 's#^META-INF/vb/lib/\([^/]*\)\.dll$#\1#p' "$short_tree/entry_files.txt" | grep -v '^AllBinaryJava$' | head -1)"
+        [ -z "$library" ] && continue
+        echo "$library" >> "$object_dir/classpath_libraries.txt"
+        printf '%s\t%s\n' "$library" "$entry_u" >> "$object_dir/classpath_entries.txt"
+        sed -n 's#^META-INF/vb/src/\(.*\.vb\)$#\1#p' "$short_tree/entry_files.txt" | sed "s#^#$library\t#" >> "$object_dir/classpath_sources.txt"
     done < <(tr ';' '\n' < "$classpath_file" | tr -d '\r')
     while IFS= read -r name; do
         [ -f "$dep_libs/$name.dll" ] || continue
@@ -189,11 +199,13 @@ if [ -f "$classpath_file" ]; then
     done < "$object_dir/classpath_libraries.txt"
     echo "VB variant libraries in Java class path order:${classpath_chosen% }"
 fi
+direct_groups=" "
 for name in $(echo "$direct" | tac); do
     [ -f "$dep_libs/$name.dll" ] || continue
     group="$(variant_group "$name")"
     [ "$group" = "$name" ] && continue
     chosen="$(echo "$chosen" | sed "s/ $group=[^ ]* / /") $group=$name "
+    direct_groups="$direct_groups$group "
 done
 for library in "$dep_libs"/*.dll; do
     [ -f "$library" ] || continue
@@ -202,13 +214,18 @@ for library in "$dep_libs"/*.dll; do
     [ "$group" = "$name" ] && continue
     echo "$chosen" | grep -q " $group=" || chosen="$chosen$group=$name "
 done
+# The Java class path order chooses the group when no direct dependency does (Maven lists a transitive TouchButton before
+# the direct NoTouchButton; Java keeps both jars, a VB.NET group references one library, so the direct one keeps the
+# classes the project uses: F# precedent)
+for pair in $classpath_chosen; do
+    case "$direct_groups" in *" ${pair%%=*} "*) continue ;; esac
+    chosen="$(echo "$chosen" | sed "s/ ${pair%%=*}=[^ ]* / /") $pair "
+done
+# F# rule: J2SEForJ2ME wins the ForJ2ME group whenever it is there (its TsUtil with gc; fields typed TsUtil in other
+# libraries bind the AllBinaryVariantForJ2ME assembly)
 if [ -f "$dep_libs/J2SEForJ2MEJavaLibraryVB.dll" ]; then
     chosen="$(echo "$chosen" | sed "s/ AllBinaryVariantForJ2ME=[^ ]* / /") AllBinaryVariantForJ2ME=J2SEForJ2MEJavaLibraryVB "
 fi
-# The Java class path order wins over the Tier 4 rules
-for pair in $classpath_chosen; do
-    chosen="$(echo "$chosen" | sed "s/ ${pair%%=*}=[^ ]* / /") $pair "
-done
 for library in "$dep_libs"/*.dll; do
     [ -f "$library" ] || continue
     name="$(basename "$library" .dll)"
@@ -220,7 +237,122 @@ for library in "$dep_libs"/*.dll; do
     references+=("-r:$(cygpath -m "$library")")
 done
 
+# Tier 3, the Java class path order for classes (Beef precedent: the first class path entry wins): VB.NET reports a class
+# that two referenced libraries have as ambiguous (TsUtil of J2MEOnly and TempBase, the identical NullImage of NullJ2ME and
+# microemu-midp). A referenced library whose source files (META-INF/vb/src, one class per file) an earlier class path entry
+# that is referenced too also has is replaced by a copy compiled without those files (same assembly name, the references
+# it was compiled with: META-INF/vb/references.txt), cached by content like the runtime.
+if [ -s "$object_dir/classpath_sources.txt" ]; then
+    referenced_names=" "
+    for reference in "${references[@]}"; do
+        name="$(basename "${reference#-r:}" .dll)"
+        referenced_names="$referenced_names$name "
+    done
+    # A referenced library that is not on the Java class path (a closure/ copy: an optional dependency of a dependency)
+    # is not visible to Java at all: it comes after every class path entry (its jar from the local repository)
+    repository="$(sed -n 's#^[^\t]*\t\(.*\)/org/allbinary/.*#\1#p' "$object_dir/classpath_entries.txt" | head -1)"
+    # In a reactor build the class path has target/*.jar entries: the local repository of the Maven settings
+    if [ -z "$repository" ] && [ -f "$HOME/.m2/settings.xml" ]; then
+        repository="$(sed -n 's#.*<localRepository>\([^<]*\)</localRepository>.*#\1#p' "$HOME/.m2/settings.xml" | head -1)"
+        [ -n "$repository" ] && repository="$(cygpath -u "$repository")"
+    fi
+    [ -z "$repository" ] && repository="$HOME/.m2/repository"
+    for name in $referenced_names; do
+        [ "$name" = "AllBinaryJava" ] && continue
+        grep -q "^$name	" "$object_dir/classpath_entries.txt" && continue
+        jar="$repository/org/allbinary/$name/1.0.0-SNAPSHOT/$name-1.0.0-SNAPSHOT.jar"
+        [ -n "$repository" ] && [ -f "$jar" ] || continue
+        printf '%s\t%s\n' "$name" "$jar" >> "$object_dir/classpath_entries.txt"
+        unzip -Z1 "$jar" 'META-INF/vb/src/*' 2>/dev/null | tr -d '\r' | sed -n 's#^META-INF/vb/src/\(.*\.vb\)$#\1#p' | sed "s#^#$name\t#" >> "$object_dir/classpath_sources.txt"
+    done
+    # J2SEForJ2ME ranks first (the F# rule above: other libraries bind its TsUtil)
+    { grep "^J2SEForJ2MEJavaLibraryVB	" "$object_dir/classpath_sources.txt"; grep -v "^J2SEForJ2MEJavaLibraryVB	" "$object_dir/classpath_sources.txt"; } > "$object_dir/classpath_sources_ranked.txt"
+    mv "$object_dir/classpath_sources_ranked.txt" "$object_dir/classpath_sources.txt"
+    awk -F'\t' -v refs="$referenced_names" 'index(refs, " " $1 " ") { if (!($2 in first)) { first[$2] = $1 } else if (first[$2] != $1) { print $1 "\t" $2 "\t" first[$2] } }' "$object_dir/classpath_sources.txt" > "$object_dir/classpath_shadowed.txt"
+    for library_name in $(cut -f1 "$object_dir/classpath_shadowed.txt" | sort -u); do
+        entry_u="$(awk -F'\t' -v n="$library_name" '$1 == n { print $2; exit }' "$object_dir/classpath_entries.txt")"
+        shadowed="$(awk -F'\t' -v n="$library_name" '$1 == n { print $2 }' "$object_dir/classpath_shadowed.txt" | sort)"
+        winners="$(awk -F'\t' -v n="$library_name" '$1 == n { print $3 }' "$object_dir/classpath_shadowed.txt" | sort -u | tr '\n' ' ')"
+        echo "VB class path shadowed files of $library_name: $(echo "$shadowed" | wc -l) (first in: ${winners% })"
+        original="$dep_libs/$library_name.dll"
+        [ -f "$original" ] || continue
+        # Every file of the library is shadowed: Java sees none of its classes, so it is not referenced
+        all_count="$(awk -F'\t' -v n="$library_name" '$1 == n' "$object_dir/classpath_sources.txt" | sort -u | wc -l)"
+        if [ "$all_count" = "$(echo "$shadowed" | wc -l)" ]; then
+            echo "VB class path: every file of $library_name is shadowed: not referenced"
+            for index in "${!references[@]}"; do
+                [ "${references[$index]}" = "-r:$(cygpath -m "$original")" ] && unset 'references[index]'
+            done
+            references=("${references[@]}")
+            continue
+        fi
+        key="$( { md5sum < "$original"; echo "$shadowed"; } | md5sum | cut -d' ' -f1)"
+        filtered_dll="/tmp/vb_filtered_cache/$key/$library_name.dll"
+        if [ ! -f "$filtered_dll" ]; then
+            filtered_tree="$short_tree/filtered_$library_name"
+            mkdir -p "$filtered_tree"
+            if [ -f "$entry_u" ]; then
+                unzip -o -qq "$entry_u" 'META-INF/vb/src/*' 'META-INF/vb/references.txt' -d "$filtered_tree" > /dev/null 2>&1
+            else
+                mkdir -p "$filtered_tree/META-INF/vb"
+                cp -R "$entry_u/META-INF/vb/src" "$filtered_tree/META-INF/vb/" 2>/dev/null
+                cp "$entry_u/META-INF/vb/references.txt" "$filtered_tree/META-INF/vb/" 2>/dev/null
+            fi
+            echo "$shadowed" | while IFS= read -r path; do rm -f "$filtered_tree/META-INF/vb/src/$path"; done
+            source_lines "$filtered_tree/META-INF/vb/src" > "$short_tree/filtered_$library_name.rsp"
+            # The copy compiles with this project's references as resolved so far (they hold the class path copies made
+            # before it and the libraries that win the left out files, such as TrigBase's PositionStrings for BaseMath's
+            # own uses), without the library itself
+            filtered_references=()
+            for reference in "${references[@]}"; do
+                [ "$(basename "${reference#-r:}" .dll)" = "$library_name" ] || filtered_references+=("$reference")
+            done
+            for name in $winners; do
+                case " ${filtered_references[*]} " in *"/$name.dll "*) ;; *) [ -f "$dep_libs/$name.dll" ] && filtered_references+=("-r:$(cygpath -m "$dep_libs/$name.dll")") ;; esac
+            done
+            filtered_group="$(variant_group "$library_name")"
+            filtered_output="$(compile "$filtered_tree/$filtered_group.dll" "$short_tree/filtered_$library_name.rsp" "${filtered_references[@]}")"
+            if [ -f "$filtered_tree/$filtered_group.dll" ]; then
+                mkdir -p "$(dirname "$filtered_dll")"
+                cp "$filtered_tree/$filtered_group.dll" "$filtered_dll"
+            else
+                show_errors "$filtered_output"
+                echo "VB class path copy of $library_name failed: the full library stays referenced"
+                continue
+            fi
+        fi
+        for index in "${!references[@]}"; do
+            [ "${references[$index]}" = "-r:$(cygpath -m "$original")" ] && references[$index]="-r:$(cygpath -m "$filtered_dll")"
+        done
+    done
+fi
+
 source_lines "$source_dir" > "$short_tree/project.rsp"
+# Tier 3, identical duplicate definitions (C# precedent: a class identical to one in a dependency is not compiled): a
+# source file that a referenced dependency library also has at the same path with the same code (comments aside, such as
+# NullImage of NullJ2ME and microemu-midp) is left out, so the class has one assembly and dependents see no ambiguity.
+# It is also left out of this jar's sources (META-INF/vb/src).
+if [ -s "$object_dir/classpath_sources.txt" ] && [ -d "$dependency_dir/src" ]; then
+    referenced_names=" "
+    for reference in "${references[@]}"; do
+        referenced_names="$referenced_names$(basename "${reference#-r:}" .dll) "
+    done
+    : > "$object_dir/identical_dropped.txt"
+    (cd "$source_dir" && find . -type f -name '*.vb' | sed 's#^\./##') | while IFS= read -r path; do
+        [ -f "$dependency_dir/src/$path" ] || continue
+        awk -F'\t' -v p="$path" -v refs="$referenced_names" '$2 == p && index(refs, " " $1 " ") { found = 1 } END { exit !found }' "$object_dir/classpath_sources.txt" || continue
+        if cmp -s <(grep -v -E "^[[:space:]]*'" "$source_dir/$path" | tr -d '\r') <(grep -v -E "^[[:space:]]*'" "$dependency_dir/src/$path" | tr -d '\r'); then
+            echo "$path"
+        fi
+    done > "$object_dir/identical_dropped.txt"
+    if [ -s "$object_dir/identical_dropped.txt" ]; then
+        echo "VB identical duplicate definitions left out (a dependency has them): $(tr '\n' ' ' < "$object_dir/identical_dropped.txt")"
+        while IFS= read -r path; do
+            grep -v -F "/$path\"" "$short_tree/project.rsp" > "$short_tree/project.rsp.tmp"; mv "$short_tree/project.rsp.tmp" "$short_tree/project.rsp"
+            rm -f "$output_dir/src/$path"
+        done < "$object_dir/identical_dropped.txt"
+    fi
+fi
 project_flags=true
 output="$(compile "$short_tree/$own_group.dll" "$short_tree/project.rsp" "${references[@]}")"
 echo "$output" > "$object_dir/vbc.log"
@@ -239,6 +371,11 @@ if [ -f "$short_tree/$artifact.dll" ]; then
         [ -f "$library" ] && mkdir -p "$output_dir/closure" && cp "$library" "$output_dir/closure/"
     done
     cp "$short_tree/$artifact.dll" "$output_dir/lib/"
+    # The libraries this one references (Tier 3: a class path copy of it without shadowed files compiles with them)
+    for reference in "${references[@]}"; do
+        name="$(basename "${reference#-r:}" .dll)"
+        [ "$name" = "AllBinaryJava" ] || echo "$name"
+    done > "$output_dir/references.txt"
     echo "VB checked: $artifact"
     exit 0
 fi
